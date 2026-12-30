@@ -909,11 +909,16 @@ events:
   name: Gravenmoor Door (24,46)
   at: [24, 46]
   pages:
-  - trigger: action
+  - trigger: touch
+    through: true
     move: fixed
     commands:
     - {se: GUI sel buzzer}
     - Locked in quiet observance. Tall wax tapers burn softly behind the leaded glass.
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
   story: acts2_5_overhaul
 - type: event
   name: Gravenmoor Door (34,47)
@@ -973,10 +978,13 @@ events:
             - {opacity: 255}
             wait: true
         - {wait: 8}
-        - '\pf[YSOLDE,angry]Ysolde: Every paper lamp inside dimmed the moment your shadow crossed the flagstones, \PN.'
+        - '\pf[YSOLDE,angry]Ysolde: Every paper lantern dimmed the moment your boots hit my flagstones, \PN.'
         - 'Ysolde: My patients curl under their cots when stolen Plates rattle on your belt.'
-        - '\pf[YSOLDE,serious]Ysolde: This roof shelters the bruised—not the hand that bruises them. My hospice is closed to you.'
-        - '\pf[YSOLDE,angry]Ysolde: If you want Badge Fourteen, come to the Hollow Cathedral. Take your match and leave Gravenmoor to its dead.'
+        - '\pf[YSOLDE,sad]Ysolde: They don''t fear anger, child. They recoil from someone who weighs living things like fuel.'
+        - '\pf[YSOLDE,deadpan]Ysolde: Twelve years Harlan''s Zygarde fed cells into the seam so this town wouldn''t split.'
+        - 'Ysolde: Tear Antumbra''s seam open, and Crownhaven''s standing order is to blast the Gates shut.'
+        - '\pf[YSOLDE,deadpan]Ysolde: This roof shelters the bruised, not the hand that bruises them. My door stays barred.'
+        - '\pf[YSOLDE,angry]Ysolde: Want Badge Fourteen? Come to the Hollow Cathedral. Take your match and leave our dead.'
         - move:
             who: RB Ysolde (Hospice step)
             route:
@@ -1262,4 +1270,1557 @@ events:
     cond:
       var: [RB_CH14_STEP, 1]
   story: reboot_ch14
+- type: event
+  name: RB Brazier W (Steps)
+  at: [41, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_brazier_down, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+    step_anime: true
+  story: reboot_ch14
+- type: event
+  name: RB Brazier E (Steps)
+  at: [46, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_brazier_down, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+    step_anime: true
+  story: reboot_ch14
+- type: event
+  name: RB Gravenmoor gate 1
+  at: [40, 61]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_arrival_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_arrival_done)'}
+      - {script: '# walk 41 61 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 41).abs.times { r.push((px > 41) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 61).abs.times { r.push((py > 61) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - 'Gate Sexton: Wipe the red dust off your heels, mainlander. Gravenmoor keeps quiet cobbles.'
+      - {se: Anim/Knock}
+      - move:
+          who: RB Juno (Arrival)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {waitmove: true}
+      - '\pf[JUNO,happy]Juno: \PN! Thank goodness. I thought Downflame''s fog swallowed your trail!'
+      - 'Gate Sexton: Your friend with the flower''s been pacing my gatehouse since noon. Take her inside.'
+      - '\pf[JUNO,neutral]Juno: I rode up from Verdance with clean moss-salve and peat jars for Ysolde''s patients.'
+      - 'Juno: Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full.'
+      - move:
+          who: RB Juno (Arrival)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno (Arrival)
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,sad]Juno: Notice how quiet the eaves are here? Not one Pidove on the gutters.'
+      - 'Juno: Just wet slate and braziers burning upside down. It gets under your skin.'
+      - '\pf[JUNO,surprised]Juno: Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence.'
+      - 'Juno: She marched straight for Lantern Hospice on the east terrace. Wouldn''t touch hot tea.'
+      - '\pf[JUNO,happy]Juno: Walk over with me? Corvin even brought medicine crates up through Gate B from Mirefen.'
+      - 'Juno: First let me help Mrs. Mara up the east lane. Her slate roof is leaking again.'
+      - '\pf[JUNO,neutral]Juno: East terrace past the graves, \PN. Follow the copper lamps to the Hospice.'
+      - move:
+          who: RB Juno (Arrival)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Gravenmoor gate 2
+  at: [41, 61]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_arrival_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_arrival_done)'}
+      - {script: '# walk 41 61 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 41).abs.times { r.push((px > 41) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 61).abs.times { r.push((py > 61) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - 'Gate Sexton: Wipe the red dust off your heels, mainlander. Gravenmoor keeps quiet cobbles.'
+      - {se: Anim/Knock}
+      - move:
+          who: RB Juno (Arrival)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {waitmove: true}
+      - '\pf[JUNO,happy]Juno: \PN! Thank goodness. I thought Downflame''s fog swallowed your trail!'
+      - 'Gate Sexton: Your friend with the flower''s been pacing my gatehouse since noon. Take her inside.'
+      - '\pf[JUNO,neutral]Juno: I rode up from Verdance with clean moss-salve and peat jars for Ysolde''s patients.'
+      - 'Juno: Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full.'
+      - move:
+          who: RB Juno (Arrival)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno (Arrival)
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,sad]Juno: Notice how quiet the eaves are here? Not one Pidove on the gutters.'
+      - 'Juno: Just wet slate and braziers burning upside down. It gets under your skin.'
+      - '\pf[JUNO,surprised]Juno: Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence.'
+      - 'Juno: She marched straight for Lantern Hospice on the east terrace. Wouldn''t touch hot tea.'
+      - '\pf[JUNO,happy]Juno: Walk over with me? Corvin even brought medicine crates up through Gate B from Mirefen.'
+      - 'Juno: First let me help Mrs. Mara up the east lane. Her slate roof is leaking again.'
+      - '\pf[JUNO,neutral]Juno: East terrace past the graves, \PN. Follow the copper lamps to the Hospice.'
+      - move:
+          who: RB Juno (Arrival)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Gravenmoor gate 3
+  at: [42, 61]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_arrival_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_arrival_done)'}
+      - {script: '# walk 41 61 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 41).abs.times { r.push((px > 41) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 61).abs.times { r.push((py > 61) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - 'Gate Sexton: Wipe the red dust off your heels, mainlander. Gravenmoor keeps quiet cobbles.'
+      - {se: Anim/Knock}
+      - move:
+          who: RB Juno (Arrival)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {waitmove: true}
+      - '\pf[JUNO,happy]Juno: \PN! Thank goodness. I thought Downflame''s fog swallowed your trail!'
+      - 'Gate Sexton: Your friend with the flower''s been pacing my gatehouse since noon. Take her inside.'
+      - '\pf[JUNO,neutral]Juno: I rode up from Verdance with clean moss-salve and peat jars for Ysolde''s patients.'
+      - 'Juno: Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full.'
+      - move:
+          who: RB Juno (Arrival)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno (Arrival)
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,sad]Juno: Notice how quiet the eaves are here? Not one Pidove on the gutters.'
+      - 'Juno: Just wet slate and braziers burning upside down. It gets under your skin.'
+      - '\pf[JUNO,surprised]Juno: Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence.'
+      - 'Juno: She marched straight for Lantern Hospice on the east terrace. Wouldn''t touch hot tea.'
+      - '\pf[JUNO,happy]Juno: Walk over with me? Corvin even brought medicine crates up through Gate B from Mirefen.'
+      - 'Juno: First let me help Mrs. Mara up the east lane. Her slate roof is leaking again.'
+      - '\pf[JUNO,neutral]Juno: East terrace past the graves, \PN. Follow the copper lamps to the Hospice.'
+      - move:
+          who: RB Juno (Arrival)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Gravenmoor gate 4
+  at: [43, 61]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_arrival_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_arrival_done)'}
+      - {script: '# walk 41 61 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 41).abs.times { r.push((px > 41) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 61).abs.times { r.push((py > 61) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - 'Gate Sexton: Wipe the red dust off your heels, mainlander. Gravenmoor keeps quiet cobbles.'
+      - {se: Anim/Knock}
+      - move:
+          who: RB Juno (Arrival)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {waitmove: true}
+      - '\pf[JUNO,happy]Juno: \PN! Thank goodness. I thought Downflame''s fog swallowed your trail!'
+      - 'Gate Sexton: Your friend with the flower''s been pacing my gatehouse since noon. Take her inside.'
+      - '\pf[JUNO,neutral]Juno: I rode up from Verdance with clean moss-salve and peat jars for Ysolde''s patients.'
+      - 'Juno: Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full.'
+      - move:
+          who: RB Juno (Arrival)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Juno (Arrival)
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,sad]Juno: Notice how quiet the eaves are here? Not one Pidove on the gutters.'
+      - 'Juno: Just wet slate and braziers burning upside down. It gets under your skin.'
+      - '\pf[JUNO,surprised]Juno: Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence.'
+      - 'Juno: She marched straight for Lantern Hospice on the east terrace. Wouldn''t touch hot tea.'
+      - '\pf[JUNO,happy]Juno: Walk over with me? Corvin even brought medicine crates up through Gate B from Mirefen.'
+      - 'Juno: First let me help Mrs. Mara up the east lane. Her slate roof is leaking again.'
+      - '\pf[JUNO,neutral]Juno: East terrace past the graves, \PN. Follow the copper lamps to the Hospice.'
+      - move:
+          who: RB Juno (Arrival)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Gate Sexton (Arrival)
+  at: [44, 62]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - 'Gate Sexton: Wipe the red dust off your heels, mainlander. Gravenmoor keeps quiet cobbles.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_EMBALMER, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+  story: reboot_ch14
+- type: event
+  name: RB Juno (Arrival)
+  at: [41, 56]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down, opacity: 0}
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+  story: reboot_ch14
+- type: event
+  name: RB Hospice forecourt 1
+  at: [64, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_mara_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_mara_done)'}
+      - {script: '# walk 66 39 up y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 39).abs.times { r.push((py > 39) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 66).abs.times { r.push((px > 66) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_right]
+          wait: true
+      - 'Aunt Mara: Mind the puddle, dear. The fog drips straight through Antumbra''s mortar now.'
+      - '\pf[JUNO,happy]Juno: Grab that wool bundle before the mist soaks it, Mrs. Mara! Here, I''ve got the twine.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Bundle (Forecourt)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_left]
+          wait: true
+      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
+      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - if: pfm?(:rb_ilana_ch6_seen)
+        then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
+      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
+      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - {wait: 10}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: true
+      - 'Aunt Mara: Go on to Ysolde''s ward, you two. My kettle''s cracked, and hers still pours straight.'
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,neutral]Juno: See you inside the Hospice, \PN!'
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - through_on
+          - {speed: 4}
+          - left
+          - up
+          wait: true
+      - {se: Door enter}
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Hospice forecourt 2
+  at: [65, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_mara_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_mara_done)'}
+      - {script: '# walk 66 39 up y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 39).abs.times { r.push((py > 39) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 66).abs.times { r.push((px > 66) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_right]
+          wait: true
+      - 'Aunt Mara: Mind the puddle, dear. The fog drips straight through Antumbra''s mortar now.'
+      - '\pf[JUNO,happy]Juno: Grab that wool bundle before the mist soaks it, Mrs. Mara! Here, I''ve got the twine.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Bundle (Forecourt)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_left]
+          wait: true
+      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
+      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - if: pfm?(:rb_ilana_ch6_seen)
+        then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
+      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
+      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - {wait: 10}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: true
+      - 'Aunt Mara: Go on to Ysolde''s ward, you two. My kettle''s cracked, and hers still pours straight.'
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,neutral]Juno: See you inside the Hospice, \PN!'
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - through_on
+          - {speed: 4}
+          - left
+          - up
+          wait: true
+      - {se: Door enter}
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Hospice forecourt 3
+  at: [66, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_mara_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_mara_done)'}
+      - {script: '# walk 66 39 up y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 39).abs.times { r.push((py > 39) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 66).abs.times { r.push((px > 66) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_right]
+          wait: true
+      - 'Aunt Mara: Mind the puddle, dear. The fog drips straight through Antumbra''s mortar now.'
+      - '\pf[JUNO,happy]Juno: Grab that wool bundle before the mist soaks it, Mrs. Mara! Here, I''ve got the twine.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Bundle (Forecourt)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_left]
+          wait: true
+      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
+      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - if: pfm?(:rb_ilana_ch6_seen)
+        then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
+      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
+      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - {wait: 10}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: true
+      - 'Aunt Mara: Go on to Ysolde''s ward, you two. My kettle''s cracked, and hers still pours straight.'
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,neutral]Juno: See you inside the Hospice, \PN!'
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - through_on
+          - {speed: 4}
+          - left
+          - up
+          wait: true
+      - {se: Door enter}
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Hospice forecourt 4
+  at: [69, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_mara_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_mara_done)'}
+      - {script: '# walk 66 39 up y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 39).abs.times { r.push((py > 39) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 66).abs.times { r.push((px > 66) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_right]
+          wait: true
+      - 'Aunt Mara: Mind the puddle, dear. The fog drips straight through Antumbra''s mortar now.'
+      - '\pf[JUNO,happy]Juno: Grab that wool bundle before the mist soaks it, Mrs. Mara! Here, I''ve got the twine.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Bundle (Forecourt)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_left]
+          wait: true
+      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
+      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - if: pfm?(:rb_ilana_ch6_seen)
+        then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
+      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
+      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - {wait: 10}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: true
+      - 'Aunt Mara: Go on to Ysolde''s ward, you two. My kettle''s cracked, and hers still pours straight.'
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,neutral]Juno: See you inside the Hospice, \PN!'
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - through_on
+          - {speed: 4}
+          - left
+          - up
+          wait: true
+      - {se: Door enter}
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Hospice forecourt 5
+  at: [69, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_mara_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_mara_done)'}
+      - {script: '# walk 66 39 up y
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (py - 39).abs.times { r.push((py > 39) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          (px - 66).abs.times { r.push((px > 66) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: false
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_right]
+          wait: true
+      - 'Aunt Mara: Mind the puddle, dear. The fog drips straight through Antumbra''s mortar now.'
+      - '\pf[JUNO,happy]Juno: Grab that wool bundle before the mist soaks it, Mrs. Mara! Here, I''ve got the twine.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Bundle (Forecourt)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 6}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_left]
+          wait: true
+      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
+      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - if: pfm?(:rb_ilana_ch6_seen)
+        then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
+      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
+      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - {wait: 10}
+      - move:
+          who: RB Aunt Mara (Forecourt)
+          route: [turn_down]
+          wait: true
+      - 'Aunt Mara: Go on to Ysolde''s ward, you two. My kettle''s cracked, and hers still pours straight.'
+      - move:
+          who: RB Juno (Forecourt)
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,neutral]Juno: See you inside the Hospice, \PN!'
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - through_on
+          - {speed: 4}
+          - left
+          - up
+          wait: true
+      - {se: Door enter}
+      - move:
+          who: RB Juno (Forecourt)
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 14]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Aunt Mara (Forecourt)
+  at: [67, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - 'Aunt Mara: Dry wool and two clean coal slips. Tell my niece her roof''s patched if you ever meet her.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 11, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: RB Bundle (Forecourt)
+  at: [68, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_road_crate, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: RB Juno (Forecourt)
+  at: [66, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch14_mara_done)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 1]
+  story: reboot_ch14
+- type: event
+  name: RB Cathedral steps 1
+  at: [42, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_bellsteps_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_bellsteps_done)'}
+      - {script: '# walk 43 23 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 43).abs.times { r.push((px > 43) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 23).abs.times { r.push((py > 23) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - {se: Bell}
+      - {wait: 12}
+      - {se: Bell}
+      - {wait: 14}
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_up]
+          wait: false
+      - 'Synod Lantern-Priest: Hear that double chime, challenger? The Barrow doors east of town just unlatched.'
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
+      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
+      - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
+      - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_right]
+          wait: false
+      - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
+      - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
+      - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: true
+      - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_up]
+          wait: true
+      - if: pfm?(:rb_tessa_split)
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
+            Go see what''s down that Barrow before his drills try again.']
+        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
+            fought. Orin''s survey stakes stop ten yards short.']
+      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
+      - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
+      - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_up]
+          wait: true
+      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      - move:
+          who: RB Tessa (Steps)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Steps)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 8
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Cathedral steps 2
+  at: [43, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_bellsteps_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_bellsteps_done)'}
+      - {script: '# walk 43 23 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 43).abs.times { r.push((px > 43) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 23).abs.times { r.push((py > 23) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - {se: Bell}
+      - {wait: 12}
+      - {se: Bell}
+      - {wait: 14}
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_up]
+          wait: false
+      - 'Synod Lantern-Priest: Hear that double chime, challenger? The Barrow doors east of town just unlatched.'
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
+      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
+      - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
+      - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_right]
+          wait: false
+      - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
+      - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
+      - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: true
+      - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_up]
+          wait: true
+      - if: pfm?(:rb_tessa_split)
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
+            Go see what''s down that Barrow before his drills try again.']
+        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
+            fought. Orin''s survey stakes stop ten yards short.']
+      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
+      - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
+      - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_up]
+          wait: true
+      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      - move:
+          who: RB Tessa (Steps)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Steps)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 8
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Cathedral steps 3
+  at: [44, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_bellsteps_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_bellsteps_done)'}
+      - {script: '# walk 43 23 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 43).abs.times { r.push((px > 43) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 23).abs.times { r.push((py > 23) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - {se: Bell}
+      - {wait: 12}
+      - {se: Bell}
+      - {wait: 14}
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_up]
+          wait: false
+      - 'Synod Lantern-Priest: Hear that double chime, challenger? The Barrow doors east of town just unlatched.'
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
+      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
+      - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
+      - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_right]
+          wait: false
+      - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
+      - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
+      - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: true
+      - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_up]
+          wait: true
+      - if: pfm?(:rb_tessa_split)
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
+            Go see what''s down that Barrow before his drills try again.']
+        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
+            fought. Orin''s survey stakes stop ten yards short.']
+      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
+      - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
+      - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_up]
+          wait: true
+      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      - move:
+          who: RB Tessa (Steps)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Steps)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 8
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Cathedral steps 4
+  at: [45, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_bellsteps_done)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_bellsteps_done)'}
+      - {script: '# walk 43 23 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 43).abs.times { r.push((px > 43) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 23).abs.times { r.push((py > 23) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - {se: Bell}
+      - {wait: 12}
+      - {se: Bell}
+      - {wait: 14}
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_up]
+          wait: false
+      - 'Synod Lantern-Priest: Hear that double chime, challenger? The Barrow doors east of town just unlatched.'
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: player
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
+      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
+      - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
+      - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_right]
+          wait: false
+      - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
+      - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
+      - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: true
+      - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+      - move:
+          who: RB Tessa (Steps)
+          route: [turn_up]
+          wait: true
+      - if: pfm?(:rb_tessa_split)
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
+            Go see what''s down that Barrow before his drills try again.']
+        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
+            fought. Orin''s survey stakes stop ten yards short.']
+      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
+      - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
+      - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [turn_up]
+          wait: true
+      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      - move:
+          who: RB Tessa (Steps)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Juno (Steps)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 8
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Lantern-Priest (Steps)
+  at: [43, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - if: pfm?(:rb_ch14_bellsteps_done)
+      then:
+      - move:
+          who: RB Lantern-Priest (Steps)
+          route: [face_player]
+          wait: true
+      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      else:
+      - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_bellsteps_done)'
+        then:
+        - {script: 'pfm_set(:rb_ch14_bellsteps_done)'}
+        - {se: Bell}
+        - {wait: 12}
+        - {se: Bell}
+        - {wait: 14}
+        - move:
+            who: RB Lantern-Priest (Steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Juno (Steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Steps)
+            route: [face_player]
+            wait: false
+        - 'Synod Lantern-Priest: Hear that double chime, challenger? The Barrow doors east of town just unlatched.'
+        - move:
+            who: RB Juno (Steps)
+            route: [turn_left]
+            wait: true
+        - {wait: 6}
+        - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
+        - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
+        - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
+        - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+        - move:
+            who: RB Tessa (Steps)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: RB Lantern-Priest (Steps)
+            route: [turn_right]
+            wait: false
+        - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
+        - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
+        - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
+        - move:
+            who: RB Juno (Steps)
+            route: [turn_up]
+            wait: true
+        - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+        - move:
+            who: RB Tessa (Steps)
+            route: [turn_up]
+            wait: true
+        - if: pfm?(:rb_tessa_split)
+          then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
+              Go see what''s down that Barrow before his drills try again.']
+          else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
+              fought. Orin''s survey stakes stop ten yards short.']
+        - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
+        - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
+        - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+        - move:
+            who: RB Lantern-Priest (Steps)
+            route: [turn_up]
+            wait: true
+        - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+        - move:
+            who: RB Tessa (Steps)
+            route:
+            - through_on
+            - {speed: 4}
+            - right 6
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Juno (Steps)
+            route:
+            - through_on
+            - {speed: 4}
+            - right 8
+            - {opacity: 0}
+            wait: true
+        - {script: $game_map.need_refresh = true}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: up}
+    cond:
+      var: [RB_CH14_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: RB Juno (Steps)
+  at: [42, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch14_bellsteps_done)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: up}
+    cond:
+      var: [RB_CH14_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: RB Tessa (Steps)
+  at: [44, 25]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch14_bellsteps_done)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: up}
+    cond:
+      var: [RB_CH14_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: Gravenmoor Door (35,35)
+  at: [35, 35]
+  pages:
+  - trigger: touch
+    through: true
+    move: fixed
+    commands:
+    - {se: GUI sel buzzer}
+    - The weathered slate door is latched. A sprig of pale rosemary is tucked respectfully through the iron ring.
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+  story: acts2_5_overhaul
 raw: data/raw/380.npy

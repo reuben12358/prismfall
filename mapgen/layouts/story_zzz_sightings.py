@@ -186,12 +186,17 @@ def prism_falls():
 MAPS = {149: sea_cave, 160: ebbmouth, 180: lumen, 220: mirefen, 641: lake_sallow, 681: prism_falls}
 
 
-# What the two scenes stand on: every square somebody walks, and a trigger nobody can get past. (squares, trigger, from, to)
+# What these scenes stand on, and Chapter 12's and 14's: every square somebody walks, and a trigger nobody can get past. {map: [(squares, trigger, from, to)]}
 SQUARES = {
-    641: ([(x, y) for x in (59, 60, 61) for y in (14, 15, 16)] + [(x, 13) for x in range(60, 65)] + [(60, y) for y in (10, 11, 12)],
-          [(x, 17) for x in (59, 60, 61)], (58, 21), (60, 1)),
-    340: ([(35, 17), (34, 17), (36, 17), (35, 18), (34, 18)], [(34, 17), (36, 17), (35, 18)], (30, 23), (35, 17)),                     # Ilsa and the boot (story_reboot_ch12.py)
-    681: ([(x, 28) for x in range(35, 44)] + [(x, y) for x in range(35, 39) for y in range(23, 28)], [(x, 27) for x in range(35, 39)], (32, 31), (37, 20)),
+    340: [([(35, 17), (34, 17), (36, 17), (35, 18), (34, 18)], [(34, 17), (36, 17), (35, 18)], (30, 23), (35, 17))],                   # Ilsa and the boot (story_reboot_ch12.py)
+    380: [([(41, y) for y in range(56, 62)] + [(44, 62)], [(x, 61) for x in (40, 41, 42, 43)], (42, 66), (42, 48)),                      # Juno at the gate (story_reboot_ch14.py)
+          ([(x, 39) for x in range(64, 70)] + [(x, 38) for x in range(64, 70)] + [(65, 37)], [(64, 40), (65, 40), (66, 40), (69, 38), (69, 39)], (42, 66), (65, 37)),      # Aunt Mara
+          ([(x, 38) for x in (65, 66, 67, 68)], [(64, 40), (65, 40), (66, 40), (69, 38), (69, 39)], (82, 24), (65, 37)),                   # and by the other way in
+          ([(x, 25) for x in range(41, 51)] + [(x, 24) for x in range(42, 46)] + [(41, 23), (46, 23)], [(x, 23) for x in (42, 43, 44, 45)], (43, 16), (82, 24))],          # the bells
+    641: [([(x, y) for x in (59, 60, 61) for y in (14, 15, 16)] + [(x, 13) for x in range(60, 65)] + [(60, y) for y in (10, 11, 12)],
+           [(x, 17) for x in (59, 60, 61)], (58, 21), (60, 1))],
+    681: [([(x, 28) for x in range(35, 44)] + [(x, y) for x in range(35, 39) for y in range(23, 28)], [(x, 27) for x in range(35, 39)], (32, 31), (37, 20))],
+    806: [([(x, 40) for x in (27, 28)] + [(x, y) for x in (27, 28) for y in range(41, 48)], [(x, 38) for x in range(25, 30)], (27, 30), (27, 47))],       # what they say when you've come down from Giratina
 }
 
 
@@ -206,23 +211,23 @@ def squares(mids):
     for mid in mids:
         m = rmarshal.load_file('../maps_out/Data/Map%03d.rxdata' % mid)
         V = reach.MapView(mid, m, ts[m.tileset_id])
-        need, strip, start, goal = SQUARES[mid]
-
-        def walk(shut):
-            seen, todo = {start}, [start]
-            while todo:
-                for n in V.steps(*todo.pop()):
-                    if n not in seen and n not in shut and (V.ok(n[0], n[1], 0, True) or not V.water(*n)): seen.add(n); todo.append(n)
-            return seen
-        out = sorted(c for c in set(need) if not V.ok(c[0], c[1], 0, True))
-        wrong = (['nobody can stand on %s' % out] if out else []) + ([] if goal in walk(()) else ['no way from %s to %s' % (start, goal)]) + \
-            (['there is a way past the trigger at %s' % (strip,)] if goal in walk(set(strip)) else [])
+        wrong = []
+        for need, strip, start, goal in SQUARES[mid]:
+            def walk(shut):
+                seen, todo = {start}, [start]
+                while todo:
+                    for n in V.steps(*todo.pop()):
+                        if n not in seen and n not in shut and (V.ok(n[0], n[1], 0, True) or not V.water(*n)): seen.add(n); todo.append(n)
+                return seen
+            out = sorted(c for c in set(need) if not V.ok(c[0], c[1], 0, True))
+            wrong += (['nobody can stand on %s' % out] if out else []) + ([] if goal in walk(()) else ['no way from %s to %s' % (start, goal)]) + \
+                (['there is a way past the trigger at %s' % (strip,)] if goal in walk(set(strip)) else [])
         if mid == 681:                                                    # the fall that runs upward is the map's own: an autotile called "Waterfall"
             names = ts[m.tileset_id]['autotile_names']
             fall = sum(1 for x in range(57, 67) for y in range(21, 29) if any('Waterfall' in names[int(t) // 48 - 1] for t in V.L[:, y, x] if 48 <= t < 384))
             wrong += [] if fall >= 30 else ['only %d squares of waterfall between columns 57 and 66' % fall]
         bad += len(wrong)
-        print('%d %s' % (mid, '; '.join(wrong) if wrong else 'ok: %d squares, and no way past the trigger' % len(set(need))))
+        print('%d %s' % (mid, '; '.join(wrong) if wrong else 'ok: %d squares, and no way past the trigger' % len({c for t in SQUARES[mid] for c in t[0]})))
     return bad
 
 
