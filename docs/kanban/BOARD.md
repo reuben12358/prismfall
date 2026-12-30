@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-30T13:00:06Z` · **Base Commit:** `907798eb` · **Play Build:** `be108b2`
+> **Updated:** `2026-12-30T14:37:56Z` · **Base Commit:** `abeabd1f` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,10 +10,10 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 3 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 12 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 13 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 23 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **43** |
+| **Total Active Leftover** | **44** |
 | Recently Archived (`done`) | 40 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
@@ -26,7 +26,7 @@
 | **Gemini · Art/Media** | 12 | 2 | 2 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 9 | 4 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 4 | 4 | 0 | 0 | 0 |
+| **Claude · Code/Systems** | 5 | 4 | 1 | 0 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -47,7 +47,7 @@
 - **[P1 · task] `PF-76` (Claude)** Hand-drawn maps: the whole game, to the standard of the real ones (`gemini_recommends/REVIEW.md 82 to 90`)
   - 81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns. _(discovered by claude, 2026-12-27)_
 
-## Next Up (Ready Now) (12)
+## Next Up (Ready Now) (13)
 
 - **[P1 · bug] `PF-13` (Gemini Maps)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves (`REVIEW 55.9(a)`)
   - Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves. _(discovered by claude, 2026-12-26)_
@@ -73,6 +73,8 @@
   - Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit. _(discovered by gemini, 2026-12-26)_
 - **[P2 · task] `PF-63` (Gemini Art)** The Altar Floor's backdrop (three stages) and five lines (`gemini_recommends/REVIEW.md 73.2`)
   - Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced. _(discovered by claude, 2026-12-27)_
+- **[P1 · bug] `PF-80` (Claude)** Wire Mentor Tove OW sprite & portrait in 044b_DojoMentor.rb (`plugins/Prismfall Core/044b_DojoMentor.rb`)
+  - 044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE). _(discovered by gemini, 2026-12-30)_
 
 ## Backlog (Polish & Ideas) (23)
 
