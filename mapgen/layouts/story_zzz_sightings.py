@@ -186,13 +186,19 @@ def prism_falls():
 MAPS = {149: sea_cave, 160: ebbmouth, 180: lumen, 220: mirefen, 641: lake_sallow, 681: prism_falls}
 
 
-# What these scenes stand on, and Chapter 12's and 14's: every square somebody walks, and a trigger nobody can get past. {map: [(squares, trigger, from, to)]}
+# What these scenes stand on, and those of the chapters' own that lie across the only way on: every square somebody walks, and a trigger nobody can get past. {map: [(squares, trigger, from, to)]}
 SQUARES = {
-    340: [([(35, 17), (34, 17), (36, 17), (35, 18), (34, 18)], [(34, 17), (36, 17), (35, 18)], (30, 23), (35, 17))],                   # Ilsa and the boot (story_reboot_ch12.py)
+    160: [([(x, y) for x in (23, 24) for y in range(29, 38)] + [(24, 38)], [(25, y) for y in (37, 38, 39, 40, 41, 42, 44)], (28, 41), (46, 14))],                    # Reid and Mila, off the pier (story_reboot_ch3.py)
+    240: [([(27, y) for y in range(27, 33)] + [(28, y) for y in range(31, 37)] + [(26, 36), (27, 36)], [(x, 32) for x in range(25, 30)], (28, 35), (21, 4))],            # Mila on the stair (story_reboot_ch7.py)
+    340: [([(35, 17), (34, 17), (36, 17), (35, 18), (34, 18)], [(34, 17), (36, 17), (35, 18)], (30, 23), (35, 17)),                    # Ilsa and the boot (story_reboot_ch12.py)
+          ([(x, 22) for x in (33, 34, 35, 36)] + [(x, 23) for x in range(28, 36)], [(x, 22) for x in (33, 34, 35, 36)], (35, 17), (44, 24))],                       # Roman at the foot of the steps
+    363: [([(x, 20) for x in range(21, 28)] + [(24, 21), (25, 21), (26, 21)] + [(26, y) for y in range(17, 21)] + [(x, 17) for x in range(26, 31)], [(x, 20) for x in range(21, 28)], (24, 9), (39, 45))],      # Tessa (story_reboot_ch13.py)
     380: [([(41, y) for y in range(56, 62)] + [(44, 62)], [(x, 61) for x in (40, 41, 42, 43)], (42, 66), (42, 48)),                      # Juno at the gate (story_reboot_ch14.py)
           ([(x, 39) for x in range(64, 70)] + [(x, 38) for x in range(64, 70)] + [(65, 37)], [(64, 40), (65, 40), (66, 40), (69, 38), (69, 39)], (42, 66), (65, 37)),      # Aunt Mara
           ([(x, 38) for x in (65, 66, 67, 68)], [(64, 40), (65, 40), (66, 40), (69, 38), (69, 39)], (82, 24), (65, 37)),                   # and by the other way in
           ([(x, 25) for x in range(41, 51)] + [(x, 24) for x in range(42, 46)] + [(41, 23), (46, 23)], [(x, 23) for x in (42, 43, 44, 45)], (43, 16), (82, 24))],          # the bells
+    # Mila and Roman at the Works, from the west, the yard and the hill (story_reboot_ch15.py). The first three of the way in are the barricades
+    400: [([(66, 35), (67, 35), (67, 36), (67, 37), (67, 38), (68, 38), (68, 39), (68, 40)], [(63, 34), (64, 34), (68, 34), (63, 35), (63, 36), (68, 35), (68, 36), (68, 37), (67, 38)], s, (66, 36)) for s in ((52, 34), (71, 46), (62, 28))],
     641: [([(x, y) for x in (59, 60, 61) for y in (14, 15, 16)] + [(x, 13) for x in range(60, 65)] + [(60, y) for y in (10, 11, 12)],
            [(x, 17) for x in (59, 60, 61)], (58, 21), (60, 1))],
     681: [([(x, 28) for x in range(35, 44)] + [(x, y) for x in range(35, 39) for y in range(23, 28)], [(x, 27) for x in range(35, 39)], (32, 31), (37, 20))],

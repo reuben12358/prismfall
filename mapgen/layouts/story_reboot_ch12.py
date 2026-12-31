@@ -17,11 +17,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, strips, NAMES
-from story_reboot_ch13 import SHOW, TURN
+from story_reboot_ch13 import SHOW, TURN, WALK, extra
 
 TAG = 'reboot_ch12'
 STEP = 'RB_CH12_STEP'
-NAMES.update({'ILSA': 'Ilsa', 'HARLAN': 'Champion Harlan', 'ORIN': 'Director Orin', 'MILA': 'Mila'})
+NAMES.update({'ILSA': 'Ilsa', 'HARLAN': 'Champion Harlan', 'ORIN': 'Director Orin', 'MILA': 'Mila', 'ROMAN': 'Roman'})
 
 
 def SETV(n): return {'var': [STEP, n]}
@@ -51,13 +51,35 @@ def lucent():
     steps = strips('RB Gym door step', [(34, 17), (35, 18), (36, 17)], CH12, boot)
     for e in steps:
         e['pages'].append(page([], cond=AT(1), through=True))
+    # Roman's waiting at the foot of the gym's steps with his opinion of the pair of them (PF-79, SCRIPTBOOK 4.3; the words are Gemini's). The steps
+    # are the only way down from the gym: story_zzz_sightings.py --squares 340. He'll say it to somebody who flew over them, too.
+    ROM = 'RB Roman (Lucent)'
+
+    def bill(came_down): return [IF('$game_variables[161] == 1 && !pfm?(:rb_ch12_roman_lucent)', [
+        S('pfm_set(:rb_ch12_roman_lucent)'), *(WALK(35, 22, 'down', first='x') if came_down else []), TURN(ROM, 'face_player'),
+        SE('Bell'), {'wait': 14},
+        P('ROMAN', 'deadpan', "Hear Lucent's glass bells ringing flat, \\PN? Means two stubborn men are inside."),
+        TURN(ROM, 'right'), {'wait': 8},
+        P('ROMAN', 'neutral', "Harlan spent twelve years patching leaks by hand. Orin wants to weld the pipes shut."),
+        TURN(ROM, 'face_player'),
+        P('ROMAN', 'smug', "Everybody treats it like a sermon. It's an engineering question with an ugly bill."),
+        P('ROMAN', 'deadpan', "Mila already bolted up the steps behind Harlan. Typical Frostwick reflex."),
+        P('ROMAN', 'neutral', "Watch both of their hands inside the Veiled Throne. Neither old man blinks first."),
+        MV(ROM, ['turn_left', 'wait 6', 'face_player']),
+        P('ROMAN', 'smug', "Don't fold in there, \\PN. I still want a clean six-on-six when we hit Cogsworth."),
+        MV(ROM, ['through_on', {'speed': 4}, 'left 7', {'opacity': 0}]),
+        S('$game_map.need_refresh = true'),
+    ])]
+    foot = strips('RB Gym steps', [(x, 22) for x in (33, 34, 35, 36)], AT(1), bill(True))
+    for e in foot: e['pages'].append(page([], cond=AT(2), through=True))
+    foot.append(extra(ROM[3:], (35, 23), 'ROMAN', 'up', AT(1), AT(2), cond='!map_flag(:rb_ch12_roman_lucent)', hidden=False, through=False, cmds=bill(False)))
     return [
         ev('RB Ilsa (Palace Cue)', (34, 18),
            page([]),
            page(note, 'ILSA', 'down', cond=AT(1)),
            page(HIDE, cond=AT(2))),
         ev(ILS, (35, 17), page([]), page([], 'ILSA', 'down', cond=CH12, through=True, opacity=0), page(HIDE, cond=AT(1))),
-    ] + steps
+    ] + steps + foot
 
 
 # ---- 349: Palace of Glass - Veiled Throne — Act III Climax & Ruin Route PONR (Scene 12.2) --------------------------

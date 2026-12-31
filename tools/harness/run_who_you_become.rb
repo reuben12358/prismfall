@@ -655,6 +655,28 @@ begin
   fresh({ :ch12_ruin_ponr => :ruin }, 102 => 14, 163 => 0); one = words(play(380, "RB Hospice door (barred)"))
   check("and through the barred door you hear about the seam and the Gates all the same", one.include?("fed cells into the seam") && one.include?("standing order is to blast the Gates shut") && $game_variables[163] == 1, one[0, 200])
 
+  puts "== PF-79: a second friend in Chapters 3, 7, 12, 13 and 15 (REVIEW 93)"
+  who_said = lambda { |r| r.said.map { |t| t[/\A(?:\\pf\[[^\]]*\])?([A-Z][\w. -]+): /, 1] }.compact.uniq }
+  { "RB Ebbmouth pier end 2" => [160, { 102 => 3, 152 => 3 }, [{ 102 => 3, 152 => 2 }, { 102 => 4, 152 => 4 }], :rb_ch3_reid_quay, "you're the girl who cleared Rimewood's drift", %w[Reid Mila]],
+    "RB Forge stair 3" => [240, { 102 => 7, 156 => 1 }, [{ 102 => 7, 156 => 0 }, { 102 => 8, 156 => 2 }], :rb_ch7_mila_run, "stomping out the west gate toward the Ashmarch", %w[Mila]],
+    "RB Gym steps 2" => [340, { 102 => 12, 161 => 1 }, [{ 102 => 12, 161 => 0 }, { 102 => 13, 161 => 2 }], :rb_ch12_roman_lucent, "Mila already bolted up the steps behind Harlan", %w[Roman]],
+    "RB Gallery way down 4" => [363, { 102 => 13, 162 => 1 }, [{ 102 => 13, 162 => 0 }, { 102 => 14, 162 => 3 }], :rb_ch13_tessa, "Half those crates were stamped Gravenmoor", %w[Tessa]],
+    "RB Strade Works forecourt 2" => [400, { 102 => 15, 164 => 0 }, [{ 102 => 14, 163 => 3 }, { 102 => 15, 164 => 1 }], :rb_ch15_mila_coal, "eats the overflow", %w[Mila Roman]] }.each do |strip, (map, now, never, flag, say, cast)|
+    off = never.map { |v| pfm_set(flag, nil); tell.call({ :ch12_ruin_ponr => :canon }, v, map, strip).said }
+    pfm_set(flag, nil)
+    one = tell.call({ :ch12_ruin_ponr => :canon }, now, map, strip); two = play(map, strip)
+    check("#{map}: #{cast.join(' and ')}, once, and only then", words(one).include?(say) && who_said.call(one).sort == cast.sort && two.said.empty? && off.all?(&:empty?), [who_said.call(one), two.said.length, off.map(&:length)].inspect)
+    pfm_set(flag, nil)
+    next if map < 363
+    check("  and not on Ruin", tell.call({ :ch12_ruin_ponr => :ruin }, now, map, strip).said.empty?)
+  end
+  pfm_set(:rb_ch7_mila_run, true); fresh({}, 102 => 7, 156 => 1)
+  check("Mila's by the oil cart after that", words(play(240, "RB Mila (oil cart)")).include?("He walks too fast when he's hurt"))
+  two = [["RB Roman (Lucent)", 340, { 102 => 12, 161 => 1 }, :rb_ch12_roman_lucent, "ugly bill"], ["RB Tessa (Lifts)", 363, { 102 => 13, 162 => 2 }, :rb_ch13_tessa, "Lantern Hospice"]].map { |n, m, v, f, say| pfm_set(f, nil); words(tell.call({}, v, m, n)).include?(say) }
+  check("Roman and Tessa say it to somebody who comes at them the other way, too", two.all?, two.inspect)
+  cold = [{ :ch8_reids_bridge => :cover }, { :ch8_reids_bridge => :turn_in }].map { |h| pfm_set(:rb_ch13_tessa, nil); words(tell.call(h, { 102 => 13, 162 => 1 }, 363, "RB Gallery way down 1")) }
+  check("Tessa in the lifts knows whether she's still with you", cold[0].include?("not you") && !cold[0].include?("in one piece") && cold[1].include?("in one piece") && !cold[1].include?("not you"), cold.map { |t| t[0, 90] }.inspect)
+
   puts "== the rules of the house"
   mine = [[130, "RB Tessa (Loomhouse)"], [130, "RB Moth (Loomhouse)"], [308, "RB Kyogre (IceVault)"], [308, "RB Anja (IceVault)"], [349, "RB Mila (Throne)"], [349, "RB Zygarde small (Throne)"],
           [433, "RB Maren (Underveil Gym)"], [363, "RB Mila's Grandmother (Cragholm)"]] + people.map { |m, (nm, _c)| [m, nm] }

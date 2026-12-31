@@ -28,7 +28,7 @@ from story_reboot_ch2 import clone
 
 TAG = 'reboot_ch3'
 STEP = 'RB_CH3_STEP'
-NAMES.update({'MILA': 'Mila', 'MARISOL': 'Marisol'})
+NAMES.update({'MILA': 'Mila', 'MARISOL': 'Marisol', 'REID': 'Reid'})
 
 
 def SETV(n): return {'var': [STEP, n]}
@@ -184,6 +184,34 @@ def caves():
 
 
 # ---- 160 / 167: Ebbmouth ---------------------------------------------------------------------------------------------
+# Once Marisol has sorted the pier out, Reid comes back down from the Tidelock to find you, with Mila two steps behind him: she said she'd catch you up
+# here. It's the first time those two meet. (PF-79, SCRIPTBOOK 4.1; the words are Gemini's.) Column 25 is the only way off the pier, and
+# story_zzz_sightings.py --squares 160 checks that it still is after a redraw.
+REI_Q, MIL_Q = 'RB Reid (Ebbmouth quay)', 'RB Mila (Ebbmouth quay)'
+
+
+def reid_on_the_quay():
+    scene = [IF('$game_variables[152] == 3 && !pfm?(:rb_ch3_reid_quay)', [
+        S('pfm_set(:rb_ch3_reid_quay)'), SE('Anim/Knock'),
+        MV(REI_Q, [{'opacity': 255}, {'speed': 5}, 'down 4', {'jump': [0, 0]}, {'speed': 3}], wait=False), MV(MIL_Q, ['wait 6', {'opacity': 255}, {'speed': 4}, 'down 3', {'speed': 3}, 'face_player'], wait=False),
+        {'wait': 8}, S('pbTurnTowardEvent($game_player, pfm_event("%s"))' % REI_Q), {'wait': 6}, SE('Player bump'), {'waitmove': True}, TURN(REI_Q, 'face_player'),
+        P('REID', 'happy', "Ha! Took the barge and beat you here, \\PN! Already logged my pass for Badge Three!"),
+        P('MILA', 'smug', "Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets."),
+        TURN(REI_Q, 'left', wait=False), TURN(MIL_Q, 'right'), BUBBLE(REI_Q), {'wait': 6},
+        P('REID', 'blush', "Those pilings were slick! Wait, you're the girl who cleared Rimewood's drift with \\PN?"),
+        P('MILA', 'happy', "Mila, Frostwick waystation. And yeah, I'm running the Festival circuit too."),
+        MV(REI_Q, [{'jump': [0, 0]}, 'face_player']),
+        P('REID', 'happy', "Good, more real competition! Race you both past Marisol and straight to Lumen's grid!"),
+        MV(REI_Q, ['through_on', {'speed': 5}, 'up 5', {'opacity': 0}], wait=False), {'wait': 6}, TURN(MIL_Q, 'up'), {'wait': 8}, TURN(MIL_Q, 'face_player'),
+        P('MILA', 'deadpan', "Try tying both boots first, Ferrow. See you at Tidelock Pool, \\PN!"),
+        MV(MIL_Q, ['through_on', {'speed': 4}, 'up 5', {'opacity': 0}]),
+        S('$game_map.need_refresh = true'),
+    ])]
+    t = strips('RB Ebbmouth pier end', [(25, y) for y in (37, 38, 39, 40, 41, 42, 44)], AT(3), scene)
+    for e in t: e['pages'].append(page([], cond=AT(4), through=True))
+    return [extra(n[3:], at, who, 'down', AT(3), AT(4), cond='!map_flag(:rb_ch3_reid_quay)') for n, at, who in ((REI_Q, (24, 34), 'REID'), (MIL_Q, (23, 34), 'MILA'))] + t
+
+
 def ebbmouth():
     dispute = [IF('$game_variables[152] == 2', [
         N('Ebbmouth Skipper', 'Three weeks of drifting sea-ice clogging our Lapras lanes, and now Isenmar wants harbour tolls raised?!'),
@@ -239,7 +267,7 @@ def ebbmouth():
                ev('RB Specialty Clerk', (56, 48), page([]), page([{'comment': 'Condition: map_flag(:sq16_harbor_cable_done)'}] + clerk,
                                                                    'NPC 14', 'left')),
                ev('RB Open-Mat Coach', (32, 17), page(coach, 'trainer_BLACKBELT', 'down'))]
-            + towpath + packet(160))
+            + towpath + packet(160) + reid_on_the_quay())
 
 
 def mill_quay():
