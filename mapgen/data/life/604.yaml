@@ -1,0 +1,18 @@
+# Who lives on map 604.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PAWMI, at: [10, 17], does: stands, path: [], face: down, shy: 3, why: "at the stop.  The board on the car says EVENTUALLY, and she takes it to mean today"}
+- {who: GOLETT, at: [11, 17], does: stands, path: [], face: down, shy: 3, why: "second in the queue.  It's been in longer ones"}
+- {who: FLAAFFY, at: [12, 17], does: sleeps, path: [], face: left, shy: 3, why: "third.  Fell asleep standing up, and the lamp over it came on"}
+- {who: PAWMO, at: [17, 9], does: stands, path: [], face: up, shy: 3, why: "has both hands on the generator.  It isn't mending it"}
+- {who: KLINK, at: [23, 8], does: walks, path: [[23, 8], [24, 8], [24, 9], [23, 9]], face: left, shy: 3, why: "looking for whatever it is in that rack that's going round at the wrong speed"}
+- {who: BRONZOR, at: [28, 6], does: stands, path: [], face: down, shy: 3, why: "stood up against the wall between two dials, being a third"}
+- {who: JOLTIK, at: [25, 24], does: walks, path: [[25, 24], [25, 25], [25, 26], [25, 27], [25, 26], [25, 25]], face: down, shy: 3, why: "walks the red line up and down, having it a sip at a time"}
+- {who: JOLTIK, at: [26, 10], does: stands, path: [], face: left, shy: 3, why: "has found the join"}
+- {who: MAGNEMITE, at: [21, 16], does: flies, path: [[21, 16], [18, 16], [19, 16]], face: down, shy: 3, why: "stuck to the roof of the car, and quite likes it"}
+- {who: TYNAMO, at: [21, 28], does: swims, path: [[21, 28], [23, 28], [22, 27], [20, 27]], face: right, shy: 3, why: "in the cooling water, which comes out a bit livelier than it went in"}
+- {who: TYNAMO, at: [19, 27], does: swims, path: [[19, 27], [20, 28], [21, 27]], face: left, shy: 3, why: "the other one.  They keep to opposite ends, or it hurts"}
+- {who: VOLTORB, at: [6, 7], does: stands, path: [], face: down, shy: 3, why: "in the locker, on the floor, between two things in balls, keeping very still"}
+- {who: ORTHWORM, at: [30, 20], does: stands, path: [], face: left, shy: 3, why: "came in under the heap and found a railway.  That's why the track stops where it does"}
+- {who: BALTOY, at: [36, 21], does: walks, path: [[36, 21], [37, 21], [37, 22], [36, 22]], face: down, shy: 3, why: "came down in the sand still spinning and hasn't noticed the wind's stopped"}
+- {who: DRIFLOON, at: [37, 12], does: flies, path: [[37, 12], [39, 9], [38, 6], [36, 9]], face: up, shy: 3, why: "blew in at the hole and is going back up by it, and keeps coming down again with the sand"}
+- {who: SANDILE, at: [32, 22], does: sleeps, path: [], face: left, shy: 3, why: "asleep in the warm bit where the daylight's been, only its back showing"}
+- {who: TRAPINCH, at: [30, 29], does: stands, path: [], face: up, shy: 3, why: "sits at the bottom of the little heap with its mouth open, waiting for somebody to come over the top of it"}

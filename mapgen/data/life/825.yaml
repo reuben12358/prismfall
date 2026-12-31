@@ -1,0 +1,23 @@
+# Who lives on map 825.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DONDOZO, at: [35, 6], does: swims, path: [[36, 6]], face: down, shy: 3, turns: false, why: "has the middle of the front row, on its side of the glass"}
+- {who: LUMINEON, at: [41, 4], does: flies, path: [[28, 5], [41, 3]], face: down, shy: 3, why: "the evening show; it goes past the window and back"}
+- {who: FINNEON, at: [40, 5], does: flies, path: [[29, 4], [42, 5]], face: down, shy: 3, why: "in the show"}
+- {who: FINNEON, at: [39, 3], does: flies, path: [[28, 3], [40, 4]], face: down, shy: 3, why: "in the show, and behind"}
+- {who: STARMIE, at: [16, 38], does: swims, path: [[16, 44]], face: right, shy: 3, turns: false, why: "up and down the one pane; that's why you can see through it"}
+- {who: BRUXISH, at: [32, 42], does: swims, path: [[32, 43]], face: left, shy: 3, turns: false, why: "there's another one in the glass and it won't back down"}
+- {who: INKAY, at: [14, 28], does: swims, path: [[16, 28]], face: down, shy: 3, why: "hanging in the gap between two rooms, seeing both"}
+- {who: SHARPEDO, at: [33, 39], does: flies, path: [[35, 45], [37, 47], [36, 39]], face: down, shy: 3, why: "up and down outside the long glass; the only one here for a different reason"}
+- {who: TATSUGIRI, at: [34, 9], does: stands, path: [], face: up, shy: 3, turns: false, why: "got in; the big one couldn't.  They look at each other"}
+- {who: QUAGSIRE, at: [31, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "came in for the show, some time ago.  It hasn't finished"}
+- {who: BISHARP, at: [22, 9], does: stands, path: [], face: down, shy: 3, turns: false, why: "guards the vault with the other one, and hasn't noticed the other one's only armour"}
+- {who: HONCHKROW, at: [15, 10], does: stands, path: [], face: down, shy: 3, why: "came down the stair from Underveil; it does the counting"}
+- {who: MURKROW, at: [40, 10], does: flies, path: [[30, 8], [14, 11], [30, 12]], face: down, shy: 3, why: "brings the spoons over from the sideboard, one at a time"}
+- {who: MURKROW, at: [17, 12], does: flies, path: [[30, 10], [39, 11], [28, 13]], face: down, shy: 3, why: "the same, going the other way"}
+- {who: KLANG, at: [10, 22], does: stands, path: [], face: down, shy: 3, why: "turns when the wheel does"}
+- {who: MUK_1, at: [9, 37], does: stands, path: [], face: down, shy: 3, why: "lives in the drain, and comes up to see what else is going down it"}
+- {who: ARAQUANID, at: [20, 28], does: walks, path: [[20, 34]], face: down, shy: 3, why: "wears its own water to come in here; everybody else has to choose"}
+- {who: TOXAPEX, at: [30, 41], does: stands, path: [], face: left, shy: 3, turns: false, why: "sat down on the crack because of the draught.  It's all that's keeping the sea out"}
+- {who: GOLETT, at: [30, 52], does: stands, path: [], face: left, shy: 3, why: "still has everybody's coats"}
+- {who: KRABBY, at: [37, 24], does: walks, path: [[37, 25]], face: down, shy: 3, why: "up and down in front of the keys; the only tune anybody's played here since"}
+- {who: CRAWDAUNT, at: [42, 25], does: stands, path: [], face: down, shy: 3, turns: false, why: "keeps the tide back.  It's never come further than this"}
+- {who: BARBARACLE, at: [42, 33], does: stands, path: [], face: up, shy: 3, why: "has the last of the dance floor"}

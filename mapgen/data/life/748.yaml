@@ -1,0 +1,20 @@
+# Who lives on map 748.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MRMIME, at: [26, 33], does: stands, path: [], face: right, shy: 3, why: "showing the one across the gap what to do"}
+- {who: MRMIME, at: [37, 34], does: stands, path: [], face: left, shy: 3, why: "doing it, a beat late, and it used to be on the same street"}
+- {who: MINCCINO, at: [27, 35], does: walks, path: [[23, 35], [27, 35]], face: down, shy: 3, why: "sweeps the ring road as far as it goes, and turns round"}
+- {who: MINCCINO, at: [42, 36], does: walks, path: [[36, 36], [42, 36]], face: down, shy: 3, why: "sweeps the rest of it"}
+- {who: LUNATONE, at: [7, 15], does: stands, path: [], face: right, shy: 3, why: "on the west edge; there is one like it on the east that it used to rise after"}
+- {who: SOLROCK, at: [55, 18], does: stands, path: [], face: left, shy: 3, why: "on the east edge, still going first"}
+- {who: STOUTLAND, at: [20, 13], does: sleeps, path: [], face: left, shy: 3, why: "by the doors.  There is one by the real doors, too, downstairs"}
+- {who: BRAVIARY, at: [62, 10], does: flies, path: [[66, 24], [60, 24], [62, 10]], face: down, shy: 3, why: "hunts the updraught between the stones"}
+- {who: RUFFLET, at: [55, 6], does: stands, path: [], face: down, shy: 3, why: "is not allowed off the pinnacle yet, and stands at the edge of it"}
+- {who: SOLOSIS, at: [29, 13], does: flies, path: [[29, 7], [29, 13]], face: down, shy: 3, why: "drifting up the crack"}
+- {who: SOLOSIS, at: [40, 9], does: flies, path: [[41, 16], [40, 9]], face: down, shy: 3, why: "drifting down the other"}
+- {who: REUNICLUS, at: [33, 14], does: stands, path: [], face: down, shy: 3, why: "on the sliver, thinking; it has all of the street to itself"}
+- {who: ELGYEM, at: [60, 32], does: stands, path: [], face: up, shy: 3, why: "does not need the telescope"}
+- {who: BEHEEYEM, at: [57, 34], does: stands, path: [], face: up, shy: 3, why: "does not need Elgyem"}
+- {who: DRIFLOON, at: [32, 31], does: flies, path: [[32, 45], [32, 31]], face: down, shy: 3, why: "up and down the south crack on whatever wind there is"}
+- {who: SWABLU, at: [22, 23], does: flies, path: [[8, 24], [25, 24]], face: down, shy: 3, why: "along the west crack, where it is out of the wind"}
+- {who: ESPURR, at: [41, 34], does: stands, path: [], face: down, shy: 3, why: "on the step of the tower.  Somebody shut the door from the inside"}
+- {who: PATRAT, at: [45, 38], does: stands, path: [], face: left, shy: 3, why: "watching the grate for whoever laid it"}
+- {who: YAMASK, at: [24, 9], does: flies, path: [[30, 9], [24, 9]], face: down, shy: 3, why: "flies from the front half of the house to the back half, looking for the stairs"}

@@ -1,0 +1,20 @@
+# Who lives on map 765.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ARON, at: [10, 35], does: stands, path: [], face: down, shy: 3, why: "has started on the cart"}
+- {who: ARON, at: [13, 36], does: stands, path: [], face: left, shy: 3, why: "has started on the rail, from the other end"}
+- {who: SABLEYE, at: [45, 28], does: bolts, path: [], face: up, shy: 3, why: "is only looking at them"}
+- {who: PUPITAR, at: [35, 9], does: stands, path: [], face: down, shy: 3, why: "in the wall it was laid in.  It is why the big one has not gone home"}
+- {who: DWEBBLE, at: [7, 32], does: grazes, path: [], face: down, shy: 3, why: "came out of the Sand Den to look for a better stone"}
+- {who: CRUSTLE, at: [18, 42], does: stands, path: [], face: right, shy: 3, why: "found one"}
+- {who: GLIMMET, at: [28, 24], does: stands, path: [], face: left, shy: 3, why: "what the ones upstairs are growing into; watches the big one to see how it is done"}
+- {who: GLIMMET, at: [25, 27], does: stands, path: [], face: up, shy: 3, why: "the same"}
+- {who: BELDUM, at: [43, 27], does: flies, path: [[43, 31], [40, 31], [40, 27], [43, 27]], face: down, shy: 3, why: "goes round the Metang"}
+- {who: BELDUM, at: [39, 31], does: flies, path: [[39, 27], [43, 32], [39, 31]], face: down, shy: 3, why: "goes round the Metang, further out"}
+- {who: BRONZONG, at: [37, 11], does: stands, path: [], face: left, shy: 3, why: "sounds when a prism is struck.  It has sounded twice since it got here"}
+- {who: MINIOR, at: [46, 10], does: stands, path: [], face: left, shy: 3, why: "came through the roof after whatever that was"}
+- {who: GARGANACL, at: [46, 38], does: sleeps, path: [], face: down, shy: 3, why: "was brought here with a split hand"}
+- {who: NACLSTACK, at: [47, 40], does: stands, path: [], face: up, shy: 3, why: "brought it"}
+- {who: NACLI, at: [44, 38], does: stands, path: [], face: right, shy: 3, why: "brought what it could carry"}
+- {who: LANTURN, at: [18, 22], does: swims, path: [[18, 28], [18, 22]], face: down, shy: 3, why: "fell down the fall when it was a Chinchou"}
+- {who: CHINCHOU, at: [37, 46], does: swims, path: [[37, 48], [40, 48], [37, 48], [37, 46]], face: down, shy: 3, why: "going on down, and thinking better of it"}
+- {who: CHINCHOU, at: [24, 34], does: swims, path: [[32, 34], [24, 34]], face: down, shy: 3, why: "along under the pillar"}
+- {who: SWOOBAT, at: [21, 17], does: flies, path: [[16, 30], [34, 33], [35, 18], [21, 17]], face: down, shy: 3, why: "round the pit, where the air comes up"}

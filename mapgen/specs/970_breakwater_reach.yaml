@@ -11,7 +11,7 @@ metadata:
   HealingSpot: [970, 43, 18]
   MapPosition: [0, 32, 18]
 biome: city
-tileset: 55
+tileset: 65
 events:
 - type: warp
   name: North Causeway to Shatterglass 1

@@ -1,0 +1,16 @@
+# Who lives on map 685.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: THROH, at: [20, 28], does: stands, path: [], face: right, shy: 3, why: "is on his hundred and fourth bout with the other one"}
+- {who: SAWK, at: [23, 28], does: stands, path: [], face: left, shy: 3, why: "has won fifty-one and lost fifty-one, and there were two draws"}
+- {who: TYROGUE, at: [21, 31], does: stands, path: [], face: up, shy: 3, why: "sits at the ringside, and hasn't decided which of them he wants to be"}
+- {who: CHANSEY, at: [25, 31], does: stands, path: [], face: left, shy: 3, why: "has the water and the bandages, and keeps the count"}
+- {who: PRIMEAPE, at: [18, 21], does: stands, path: [], face: down, shy: 3, why: "knows how it ought to be done"}
+- {who: MANKEY, at: [19, 19], does: stands, path: [], face: down, shy: 3, why: "knows as well, because he was told"}
+- {who: SCRAGGY, at: [19, 38], does: stands, path: [], face: up, shy: 3, why: "has a good seat and stands on it"}
+- {who: SCRAGGY, at: [24, 37], does: stands, path: [], face: up, shy: 3, why: "can't see for the other one"}
+- {who: EXPLOUD, at: [33, 38], does: stands, path: [], face: up, shy: 3, why: "does the shouting for everybody at that end"}
+- {who: SKUNTANK, at: [45, 21], does: sleeps, path: [], face: down, shy: 3, why: "has the whole of that side to himself"}
+- {who: ONIX, at: [10, 20], does: sleeps, path: [], face: down, shy: 3, why: "was here when they cut the seats, and is counted as the back row"}
+- {who: RHYHORN, at: [34, 30], does: grazes, path: [], face: down, shy: 3, why: "sweeps the ring after a bout, by walking about in it"}
+- {who: SABLEYE, at: [29, 16], does: stands, path: [], face: right, shy: 3, why: "eats what the other one's guarding"}
+- {who: WHISCASH, at: [7, 30], does: swims, path: [[7, 29], [8, 30]], face: down, shy: 3, why: "always knows who is going to win.  Nobody has ever asked"}
+- {who: WOOBAT, at: [24, 18], does: flies, path: [[18, 24], [30, 27], [32, 18]], face: down, shy: 3, why: "goes from lamp to lamp"}

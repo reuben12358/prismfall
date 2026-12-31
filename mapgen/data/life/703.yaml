@@ -1,0 +1,35 @@
+# Who lives on map 703.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SAWSBUCK, at: [32, 27], does: stands, path: [], face: right, shy: 3, why: "licks the edge of the amber, the way its mother did in the same place"}
+- {who: DEERLING, at: [31, 26], does: stands, path: [], face: right, shy: 3, why: "is being shown how"}
+- {who: DEERLING, at: [28, 24], does: grazes, path: [], face: right, shy: 3, why: "isn't watching"}
+- {who: HERACROSS, at: [47, 22], does: stands, path: [], face: left, shy: 3, why: "has a piece to itself and one eye on Old Pincer"}
+- {who: PINSIR, at: [35, 26], does: stands, path: [], face: up, shy: 3, why: "a young one, practising standing like that"}
+- {who: BUTTERFREE, at: [34, 19], does: flies, path: [[40, 24], [46, 21], [43, 26], [36, 25]], face: right, shy: 3, why: "in and out of the light under the crown"}
+- {who: BUTTERFREE, at: [36, 18], does: flies, path: [[42, 23], [47, 20], [44, 26], [37, 26]], face: right, shy: 3, why: "with it"}
+- {who: BEAUTIFLY, at: [45, 25], does: flies, path: [[38, 22], [31, 22], [35, 27]], face: left, shy: 3, why: "the other way about"}
+- {who: BEEDRILL, at: [57, 32], does: flies, path: [[64, 34], [66, 41], [58, 42]], face: right, shy: 3, why: "goes round the Old Hive Tree, on guard"}
+- {who: BEEDRILL, at: [66, 38], does: flies, path: [[62, 44], [56, 38], [60, 32]], face: left, shy: 3, why: "goes round the other way, on guard against the first one"}
+- {who: COMBEE, at: [59, 39], does: flies, path: [[55, 28], [50, 24], [45, 22]], face: up, shy: 3, why: "from the hive to the lake and home"}
+- {who: COMBEE, at: [60, 38], does: flies, path: [[56, 27], [51, 23], [46, 21]], face: up, shy: 3, why: "the second in the line"}
+- {who: COMBEE, at: [61, 37], does: flies, path: [[57, 26], [52, 22], [47, 20]], face: up, shy: 3, why: "the third"}
+- {who: VESPIQUEN, at: [64, 43], does: stands, path: [], face: left, shy: 3, why: "whose tree it is. She'd like somebody to tell the Beedrill"}
+- {who: TEDDIURSA, at: [58, 38], does: stands, path: [], face: right, shy: 3, why: "under the hive, thinking about it. It has been told no"}
+- {who: URSARING, at: [65, 38], does: sleeps, path: [], face: right, shy: 3, why: "told it no, and then had some"}
+- {who: CHARJABUG, at: [14, 49], does: stands, path: [], face: up, shy: 3, why: "keeps the strings charged for Galvantula, and doesn't care for the tune"}
+- {who: CHARJABUG, at: [12, 50], does: stands, path: [], face: right, shy: 3, why: "the other one likes it"}
+- {who: LEAVANNY, at: [37, 48], does: stands, path: [], face: right, shy: 3, why: "has the middle loom, and works with her feet in the amber"}
+- {who: ORBEETLE, at: [42, 38], does: stands, path: [], face: left, shy: 3, why: "has been reading the shrine for a year. It's got to the second line"}
+- {who: CENTISKORCH, at: [27, 55], does: sleeps, path: [], face: right, shy: 3, why: "asleep on the firewood side of the fire. That's why there isn't one"}
+- {who: SHUCKLE, at: [45, 36], does: stands, path: [], face: left, shy: 3, why: "is making something out of sap and berries. Ready in about forty years"}
+- {who: AUDINO, at: [19, 13], does: sleeps, path: [], face: left, shy: 3, why: "overcome by the perfume"}
+- {who: RIBOMBEE, at: [14, 12], does: flies, path: [[18, 11], [21, 14], [17, 18], [13, 16]], face: right, shy: 3, why: "can't decide"}
+- {who: RIBOMBEE, at: [20, 16], does: flies, path: [[16, 18], [13, 15], [16, 11]], face: left, shy: 3, why: "can't either"}
+- {who: DOLLIV, at: [17, 18], does: stands, path: [], face: down, shy: 3, why: "opened at once with everything else and is a bit embarrassed about it"}
+- {who: DUSTOX, at: [59, 22], does: flies, path: [[55, 24], [58, 28], [61, 24]], face: left, shy: 3, why: "keeps getting its wings in the threads"}
+- {who: SPINARAK, at: [57, 21], does: stands, path: [], face: up, shy: 3, why: "waits for that"}
+- {who: PARASECT, at: [58, 57], does: grazes, path: [], face: left, shy: 3, why: "came up out of the Rootway for the leaves"}
+- {who: PARASECT, at: [54, 58], does: grazes, path: [], face: right, shy: 3, why: "the same"}
+- {who: SHIINOTIC, at: [54, 61], does: sleeps, path: [], face: left, shy: 3, why: "the lamp at the bottom of the steps"}
+- {who: GREEDENT, at: [24, 47], does: walks, path: [[31, 47], [31, 44]], face: right, shy: 3, why: "is burying lumps of amber. It thinks they are nuts, and in a thousand years it will be right about the leaves"}
+- {who: LOKIX, at: [7, 32], does: bolts, path: [], face: right, shy: 3, why: "keeps to the shade of the root-arch"}
+- {who: CATERPIE, at: [10, 31], does: walks, path: [[10, 29]], face: up, shy: 3, why: "crossing the road before the summer"}

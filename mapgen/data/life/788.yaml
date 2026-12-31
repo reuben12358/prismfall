@@ -1,0 +1,23 @@
+# Who lives on map 788.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: FINNEON, at: [40, 30], does: flies, path: [[38, 38], [24, 40], [10, 32], [7, 20], [18, 9], [38, 6], [52, 17], [53, 33], [48, 42]], face: left, shy: 3, why: "down the street with the rest of the shoal, round the wall and out over the village, at the height of the bedroom windows"}
+- {who: FINNEON, at: [41, 32], does: flies, path: [[37, 39], [22, 39], [9, 30], [8, 18], [20, 8], [40, 7], [52, 19], [52, 34], [46, 42]], face: left, shy: 3, why: "down the street with the rest of the shoal, round the wall and out over the village, at the height of the bedroom windows"}
+- {who: LUMINEON, at: [39, 34], does: flies, path: [[35, 40], [20, 40], [8, 28], [10, 15], [22, 7], [42, 8], [53, 20], [51, 35], [45, 41]], face: left, shy: 3, why: "down the street with the rest of the shoal, round the wall and out over the village, at the height of the bedroom windows"}
+- {who: MANTINE, at: [50, 20], does: flies, path: [[57, 24], [55, 37], [48, 33], [46, 12]], face: right, shy: 3, why: "over the roofs. There aren't any roofs"}
+- {who: TIRTOUGA, at: [56, 18], does: flies, path: [[56, 14], [54, 12], [50, 14], [52, 19]], face: up, shy: 3, why: "in at the door, round the sofa, and out through the wall"}
+- {who: OMANYTE, at: [32, 21], does: stands, path: [], face: left, shy: 3, why: "at the stone in the middle. It has got one just like this at home"}
+- {who: OMASTAR, at: [38, 12], does: sleeps, path: [], face: left, shy: 3, why: "up against the outside of the wall, measuring"}
+- {who: KABUTO, at: [26, 40], does: walks, path: [[33, 40]], face: right, shy: 3, why: "along the bottom, in case there's anything down there"}
+- {who: KABUTO, at: [22, 40], does: grazes, path: [], face: down, shy: 3, why: "the same, more slowly"}
+- {who: ANORITH, at: [25, 10], does: walks, path: [[35, 10]], face: right, shy: 3, why: "after a fish that has only just gone past"}
+- {who: ARMALDO, at: [45, 14], does: stands, path: [], face: up, shy: 3, why: "waiting for the shoal to come round again. It nearly had one"}
+- {who: LILEEP, at: [25, 20], does: stands, path: [], face: right, shy: 3, why: "by the pool, and letting on it's a flower"}
+- {who: CRADILY, at: [33, 33], does: stands, path: [], face: up, shy: 3, why: "letting on it's the grass"}
+- {who: CORSOLA_1, at: [47, 43], does: sleeps, path: [], face: down, shy: 3, why: "there was a reef here"}
+- {who: CURSOLA, at: [49, 43], does: stands, path: [], face: left, shy: 3, why: "sits up with it"}
+- {who: GOLETT, at: [55, 33], does: stands, path: [], face: up, shy: 3, why: "does the doorstep. It was told to do it every morning and nobody ever said stop"}
+- {who: SUDOWOODO, at: [52, 30], does: stands, path: [], face: left, shy: 3, why: "the only tree in the village that isn't stone, and it's hoping nobody looks closely"}
+- {who: DWEBBLE, at: [49, 34], does: stands, path: [], face: down, shy: 3, why: "viewing. It likes the light, but it had wanted something smaller"}
+- {who: DRILBUR, at: [40, 26], does: stands, path: [], face: left, shy: 3, why: "the dig's. It has been told to use the brush"}
+- {who: ARCHEN, at: [42, 12], does: bolts, path: [], face: left, shy: 3, why: "has got up on the end of the wall and is about to find out"}
+- {who: TYRUNT, at: [18, 11], does: sleeps, path: [], face: right, shy: 3, why: "five more minutes"}
+- {who: AMAURA, at: [41, 10], does: stands, path: [], face: left, shy: 3, why: "looking at the lights on its mother's neck"}

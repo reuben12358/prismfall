@@ -1,0 +1,22 @@
+# Who lives on map 710.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PURUGLY, at: [41, 27], does: sleeps, path: [], face: right, shy: 3, why: "on the hearthrug, in the middle, every day since before there wasn't a house"}
+- {who: INDEEDEE, at: [47, 26], does: stands, path: [], face: left, shy: 3, why: "takes your coat and gives you a rug, and at the end of the week it always comes out right"}
+- {who: CYNDAQUIL, at: [38, 28], does: walks, path: [[40, 27]], face: right, shy: 3, why: "a stick at a time, from the stack to the fire"}
+- {who: TEDDIURSA, at: [44, 30], does: stands, path: [], face: up, shy: 3, why: "doing its back now"}
+- {who: MACHOKE, at: [21, 35], does: walks, path: [[22, 45], [25, 48], [34, 52], [44, 53], [54, 51], [59, 44], [60, 34], [66, 31]], face: down, shy: 3, why: "from the woodyard to the gate, so that there's always something to carry in"}
+- {who: BIBAREL, at: [9, 36], does: stands, path: [], face: right, shy: 3, why: "saws. It doesn't need a saw"}
+- {who: SKWOVET, at: [14, 25], does: bolts, path: [], face: left, shy: 3, why: "there was a nut in that one"}
+- {who: EISCUE, at: [36, 47], does: stands, path: [], face: right, shy: 3, why: "in goal"}
+- {who: SPHEAL, at: [41, 47], does: walks, path: [[46, 47], [43, 45]], face: right, shy: 3, why: "the puck. It volunteered"}
+- {who: CUBCHOO, at: [47, 46], does: stands, path: [], face: left, shy: 3, why: "has been told it can't use its nose"}
+- {who: SNOVER, at: [24, 47], does: stands, path: [], face: left, shy: 3, why: "the Abomasnow's eldest"}
+- {who: SNOVER, at: [21, 50], does: grazes, path: [], face: down, shy: 3, why: "and the other one"}
+- {who: MIGHTYENA, at: [15, 49], does: sleeps, path: [], face: right, shy: 3, why: "the trapper's, across his doorstep"}
+- {who: GOGOAT, at: [61, 44], does: stands, path: [], face: right, shy: 3, why: "at the hay"}
+- {who: SKIDDO, at: [60, 44], does: stands, path: [], face: right, shy: 3, why: "waiting for it to finish with the hay"}
+- {who: FURFROU, at: [52, 18], does: sleeps, path: [], face: right, shy: 3, why: "on duty at the king's lodge. Nobody's come since its grandmother's time, and she had the same step"}
+- {who: DELIBIRD, at: [28, 18], does: stands, path: [], face: left, shy: 3, why: "in to get warm, and has forgotten which house was next"}
+- {who: SWINUB, at: [57, 23], does: grazes, path: [], face: down, shy: 3, why: "after something under the snow"}
+- {who: FLOETTE_4, at: [18, 7], does: flies, path: [[34, 5], [52, 6], [64, 10], [70, 20], [71, 38], [64, 50], [48, 56], [30, 56], [12, 51], [5, 40], [4, 26], [9, 12]], face: right, shy: 3, why: "goes round the whole hedge once a day, and that's why it's in flower"}
+- {who: RIBOMBEE, at: [14, 9], does: flies, path: [[34, 6], [52, 5], [64, 9], [71, 20], [70, 38], [64, 51], [48, 55], [30, 57], [12, 50], [4, 40], [5, 26], [9, 13]], face: right, shy: 3, why: "follows on behind"}
+- {who: SAWSBUCK_3, at: [24, 3], does: stands, path: [], face: down, shy: 3, why: "comes out of the wood as far as the hedge and looks at the fire over the top"}

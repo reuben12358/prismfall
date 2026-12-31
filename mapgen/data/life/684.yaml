@@ -1,0 +1,17 @@
+# Who lives on map 684.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HARIYAMA, at: [23, 33], does: stands, path: [], face: right, shy: 3, why: "is going through the block from this side"}
+- {who: HARIYAMA, at: [28, 33], does: stands, path: [], face: left, shy: 3, why: "is going through the block from the other side.  Whoever gets there first was right"}
+- {who: MACHAMP, at: [24, 27], does: stands, path: [], face: left, shy: 3, why: "works the big derrick.  He could do it with one hand, and uses all four so that nobody thinks he is showing off"}
+- {who: STONJOURNER, at: [22, 40], does: stands, path: [], face: down, shy: 3, why: "isn't one of the stones, but somebody has cut a name on it"}
+- {who: HOUNDOOM, at: [28, 45], does: stands, path: [], face: left, shy: 3, why: "is the foreman's, and has never forgotten anybody either"}
+- {who: PAWMO, at: [26, 26], does: stands, path: [], face: right, shy: 3, why: "is having it out with the other one"}
+- {who: PAWMO, at: [28, 26], does: stands, path: [], face: left, shy: 3, why: "says it was the other one who started it"}
+- {who: BOLDORE, at: [27, 38], does: grazes, path: [], face: down, shy: 3, why: "lives on the dust"}
+- {who: ROGGENROLA, at: [29, 40], does: grazes, path: [], face: down, shy: 3, why: "lives on the dust the Boldore leaves"}
+- {who: DRUDDIGON, at: [11, 13], does: sleeps, path: [], face: down, shy: 3, why: "sleeps on the seam, which is why nobody has ever finished it"}
+- {who: DRAPION, at: [11, 32], does: stands, path: [], face: up, shy: 3, why: "came up over the edge last night for what the hiker drops, and hasn't gone back down"}
+- {who: LIEPARD, at: [47, 30], does: sleeps, path: [], face: down, shy: 3, why: "lies where she can see both bridges"}
+- {who: GRAVELER, at: [42, 34], does: sleeps, path: [], face: down, shy: 3, why: "rolled as far as the edge and thought better of it"}
+- {who: SWOOBAT, at: [33, 21], does: flies, path: [[18, 21], [17, 38], [36, 40]], face: down, shy: 3, why: "goes round the pillar, out over the drop"}
+- {who: BASCULIN, at: [9, 43], does: swims, path: [[14, 44], [10, 41]], face: down, shy: 3, why: "has been down there since before the water was"}
+- {who: BASCULIN, at: [43, 44], does: swims, path: [[41, 42], [46, 42]], face: down, shy: 3, why: "is on the other side of the pillar from the other one, and that is how they like it"}

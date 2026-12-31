@@ -1,0 +1,10 @@
+# Who lives on map 931.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLETT, at: [7, 8], does: stands, path: [], face: right, shy: 3, why: "draws the water.  It did it before there was a rope"}
+- {who: CLODSIRE, at: [10, 10], does: stands, path: [], face: down, shy: 3, why: "lives down the well.  Comes up to see who it is, and goes down again if it's nobody"}
+- {who: WOOPER_1, at: [11, 11], does: stands, path: [], face: left, shy: 3, why: "has never been this far from the well before"}
+- {who: CUBCHOO, at: [5, 7], does: stands, path: [], face: right, shy: 3, why: "splashing.  Belongs to the sled-team"}
+- {who: FUECOCO, at: [7, 6], does: stands, path: [], face: left, shy: 3, why: "splashing back.  Belongs to the other lot.  Nobody's noticed, on purpose"}
+- {who: PILOSWINE, at: [4, 10], does: sleeps, path: [], face: right, shy: 3, why: "has pulled a sled for nine days to have a drink of water and lie down"}
+- {who: HOUNDOUR, at: [14, 10], does: stands, path: [], face: left, shy: 3, why: "has been told to stay on this side of the well.  It's got one foot on the paving"}
+- {who: SNEASEL, at: [6, 10], does: stands, path: [], face: right, shy: 3, why: "has been told the same.  It has two"}
+- {who: MUDBRAY, at: [14, 8], does: stands, path: [], face: down, shy: 3, why: "the keeper's.  White ribbon, white blaze, no opinion"}

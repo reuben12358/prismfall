@@ -1,0 +1,16 @@
+# Who lives on map 784.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MACHOKE, at: [24, 36], does: stands, path: [], face: right, shy: 3, why: "keeps the sump down; nobody has told it the shift is over"}
+- {who: CHARJABUG, at: [27, 42], does: stands, path: [], face: up, shy: 3, why: "is what the emergency lamps run on"}
+- {who: GOLURK, at: [33, 20], does: stands, path: [], face: down, shy: 3, why: "holds the roof up, and has since the first prop was cut"}
+- {who: ROLYCOLY, at: [18, 39], does: walks, path: [[18, 42], [18, 38]], face: down, shy: 3, why: "goes up and down its bit of the line"}
+- {who: DURANT, at: [23, 14], does: walks, path: [[20, 14], [23, 14]], face: down, shy: 3, why: "takes the vein away, a chip at a time"}
+- {who: DURANT, at: [24, 13], does: stands, path: [], face: right, shy: 3, why: "cutting the next"}
+- {who: DURANT, at: [18, 15], does: stands, path: [], face: up, shy: 3, why: "seeing it down the hole"}
+- {who: HOUNDOUR, at: [40, 30], does: stands, path: [], face: left, shy: 3, why: "the officer's; watches the grate"}
+- {who: MAGNEMITE, at: [24, 10], does: stands, path: [], face: left, shy: 3, why: "on the generator, for the current"}
+- {who: MAGNEMITE, at: [22, 11], does: stands, path: [], face: up, shy: 3, why: "on the generator, the other side"}
+- {who: DEINO, at: [42, 34], does: grazes, path: [], face: down, shy: 3, why: "never needed the lamps; goes by walking into things"}
+- {who: ZUBAT, at: [40, 37], does: flies, path: [[46, 34], [40, 30], [40, 37]], face: down, shy: 3, why: "likes it better now"}
+- {who: ZUBAT, at: [30, 24], does: flies, path: [[34, 28], [30, 28], [30, 24]], face: down, shy: 3, why: "over the sump"}
+- {who: DRILBUR, at: [45, 35], does: stands, path: [], face: down, shy: 3, why: "has started a drift of its own"}
+- {who: MAWILE, at: [26, 32], does: stands, path: [], face: down, shy: 3, why: "has seen somebody in the glass"}

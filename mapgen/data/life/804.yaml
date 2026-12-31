@@ -1,0 +1,14 @@
+# Who lives on map 804.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LITWICK, at: [42, 31], does: stands, path: [], face: right, shy: 3, why: "sitting at the empty place.  That's whose wax it is"}
+- {who: GOLURK, at: [21, 8], does: stands, path: [], face: down, shy: 3, turns: false, why: "guards the door.  Nobody's told it what from, or that it can stop"}
+- {who: LAMPENT, at: [3, 14], does: flies, path: [[3, 14], [3, 32]], face: down, shy: 3, why: "goes along the oars, seeing to the lamps"}
+- {who: LAMPENT, at: [46, 30], does: flies, path: [[46, 30], [46, 14]], face: down, shy: 3, why: "does the other side"}
+- {who: DHELMISE, at: [8, 38], does: swims, path: [[5, 38], [15, 38]], face: down, shy: 3, why: "the west ship's anchor.  It gets up now and then"}
+- {who: BASCULEGION, at: [31, 24], does: swims, path: [[31, 23], [31, 30]], face: down, shy: 3, why: "up and down between the ship and the quay"}
+- {who: FRILLISH, at: [16, 20], does: swims, path: [[16, 20], [16, 30]], face: down, shy: 3, why: "lives under the west ship"}
+- {who: FRILLISH, at: [12, 21], does: swims, path: [[12, 21], [13, 21]], face: down, shy: 3, why: "so does this one, and it has a window"}
+- {who: COFAGRIGUS, at: [13, 29], does: stands, path: [], face: left, shy: 3, why: "isn't one of the ones they brought in"}
+- {who: MIMIKYU, at: [9, 21], does: stands, path: [], face: left, shy: 3, why: "having a go at rowing"}
+- {who: SINISTEA, at: [34, 22], does: stands, path: [], face: down, shy: 3, why: "in with the good china"}
+- {who: BRONZOR, at: [42, 14], does: stands, path: [], face: left, shy: 3, why: "sits by Aldous's stone.  There's a bell it's related to, through the door"}
+- {who: HAUNTER, at: [26, 31], does: grazes, path: [], face: down, shy: 3, why: "moves the candles when nobody is looking"}

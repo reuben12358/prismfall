@@ -1,0 +1,16 @@
+# Who lives on map 294.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SUDOWOODO, at: [18, 25], does: stands, path: [], face: up, shy: 3, why: "has seen how she stands, with her arms up, and stands like it too"}
+- {who: LUVDISC, at: [10, 23], does: swims, path: [[13, 26], [18, 30]], face: down, shy: 3, why: "goes down the left side of the heart"}
+- {who: LUVDISC, at: [28, 23], does: swims, path: [[25, 26], [21, 30]], face: down, shy: 3, why: "goes down the right side of it, and they meet at the bottom"}
+- {who: COMBEE, at: [13, 18], does: flies, path: [[18, 18], [16, 16], [15, 20]], face: down, shy: 3, why: "does the rows, and keeps to the rows"}
+- {who: COMBEE, at: [26, 16], does: flies, path: [[21, 17], [24, 19], [22, 24]], face: down, shy: 3, why: "does the other side, and hasn't been seen since Tuesday"}
+- {who: LILLIGANT, at: [14, 19], does: stands, path: [], face: right, shy: 3, why: "waters up to the tree every morning, and stops there"}
+- {who: DIGLETT, at: [4, 8], does: stands, path: [], face: up, shy: 3, why: "turned his frames over for him while he was away.  Is still doing it"}
+- {who: CHERUBI, at: [6, 7], does: stands, path: [], face: up, shy: 3, why: "sat with the seedlings, to encourage them"}
+- {who: PIDGEY, at: [4, 18], does: stands, path: [], face: left, shy: 3, why: "sits by the post-box for the Gale Post, and lets on that it can read"}
+- {who: COMFEY, at: [31, 11], does: flies, path: [[34, 11]], face: down, shy: 3, why: "threads ribbon on to the prayer rope for people who can't reach"}
+- {who: GOGOAT, at: [34, 20], does: sleeps, path: [], face: down, shy: 3, why: "the only thing in Verdance that can keep up with the roses.  Is having a rest"}
+- {who: SKIDDO, at: [35, 24], does: grazes, path: [], face: down, shy: 3, why: "has just found out about roses"}
+- {who: FLABEBE_1, at: [23, 17], does: flies, path: [[25, 21], [22, 26]], face: down, shy: 3, why: "can't find a flower it wants more than this one"}
+- {who: ROSELIA, at: [33, 30], does: stands, path: [], face: left, shy: 3, why: "counts how far they've come since yesterday"}
+- {who: FURFROU, at: [25, 7], does: sleeps, path: [], face: down, shy: 3, why: "the Queen's, outside the chapel"}

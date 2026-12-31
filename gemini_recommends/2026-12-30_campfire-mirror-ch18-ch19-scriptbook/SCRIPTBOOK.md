@@ -1,8 +1,8 @@
 # Pokémon Prismfall: Pre-Festival Campfire Mirror, Chapters 18 & 19 Expansion, and Companion-Rotation Scriptbook
 
-> **Status:** Copy-wire-ready design & scriptbook package for Claude (zero edits to live repo files or active `PF-76` maps).
-> **Authority:** Aligned to `design/V8_SPEC.md`, `design/DENSITY_STANDARD.md`, `design/CONTENT_BY_CHAPTER.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `gemini_recommends/2026-12-28_external-feedback-v2/AUDIT.md` (§3) + `REVIEW_DRAFT.md` (`NN.5`), and `gemini_recommends/2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md` (§3.5).
-> **Reuben Sign-Off (2026-12-30):** Approved the **Pre-Festival Campfire Mirror** (`:ch18_fire`, `+2` weight, `LAST = :ch18_fire`, two friends who genuinely disagree over 2-3 factual deeds from your own history, visible emotional cost on both confirming and pushing back).
+> **Status:** Copy-wire-ready design & scriptbook package for Claude (updated 2026-12-31 for Feedback v3 §2.4 diegetic defiance cost & live portrait table at `244955c3`; zero edits to live repo files or active `PF-76` maps).
+> **Authority:** Aligned to `design/V8_SPEC.md`, `design/DENSITY_STANDARD.md`, `design/CONTENT_BY_CHAPTER.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `gemini_recommends/2026-12-28_external-feedback-v2/AUDIT.md` (§3) + `REVIEW_DRAFT.md` (`NN.5`), `gemini_recommends/2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md` (§3.5), and `gemini_recommends/2026-12-31_external-feedback-v3/GEMINI_RESPONSE.md`.
+> **Reuben Sign-Off (2026-12-30) + v3 Diegetic Cost Upgrade (2026-12-31):** Approved the **Pre-Festival Campfire Mirror** (`:ch18_fire`, two friends who genuinely disagree over 3 factual deeds from your own history). Upgraded per Feedback v3 §2.4 so defying at the brazier (`:rb_ch18_fire_defied`) carries a **felt, in-world cost** — the reader leaves the fire early, AND each defiance target incurs a tangible Ch 18/19 sacrifice (burning your League Challenger ribbon in the ash for `:land`, taking Harlan's security clipboard & skipping Huddle banter for `:sums`, or yielding Sigrun's dawn vanguard slot to the evacuee sleds for `:people`)! *(Toggle note: works identically WITH Reuben's approved `+2` flip for close histories, OR as recognition + diegetic cost only if Reuben opts to omit `:ch18_fire` from `085::WEIGHTS`.)*
 > **Machine-Verified Hard Guarantees (`check_ch18_19_scriptbook.py`):**
 > - Every spoken line (`P`, `N`, `DEED_LINES`, Ruby `pbMessage`) is **strictly `<= 95` rendered chars** (`\PN = 12`), `<= 2` lines; every `Roads::FORKS` label is `<= 24` chars.
 > - **0** pre-reboot names, **0** Earth firearms/explosives, **0** narration boxes, **0** invalid or fallback portrait expressions (`'serious'` used **only** on `MILA`, the sole character with `MILA_serious.png` on disk).
@@ -11,13 +11,13 @@
 
 ---
 
-## Portrait Expression Audit (Verified Against `graphics/Portraits/` & `014_Portraits.rb`)
+## Portrait Expression Audit (Verified Against `graphics/Portraits/` at `244955c3` & `014_Portraits.rb`)
 
 | Cast Group | Speakers Used Here | Verified On-Disk PNGs | Rule Enforced Here |
 | :--- | :--- | :--- | :--- |
 | **Full + Serious** | `MILA` | `angry, blush, crying, deadpan, happy, neutral, panic, sad, serious, shocked, smug, surprised` + `MILA.png` | Verified on-disk keys only (`'serious'` allowed **only** on `MILA`). |
-| **Full (11-12 Expr, No Serious)** | `SIGRUN`, `BRANN`, `HROTHGAR`, `JUNO`, `BASTIAN`, `MARISOL`, `ILSA`, `MAGNUS` | 11 official keys (+ `wink` on `JUNO`) + `ID.png`; **NO `*_serious.png`** | Verified on-disk keys only (**zero `'serious'`**). |
-| **Base-Only (`ID.png`)** | `TESSA`, `REID`, `ROMAN`, `ASTRID`, `HOLLIS`, `HARLAN`, `LARCH` | `ID.png` only | Official `014_Portraits.rb::EXPRESSIONS` keys only (**zero `'serious'`**). |
+| **Full (11-12 Expr, No Serious)** | `SIGRUN`, `HROTHGAR`, `JUNO`, `BASTIAN`, `MAGNUS` | 11 official keys (+ `wink` on `JUNO`) + `ID.png`; **NO `*_serious.png`** | Verified on-disk keys only (**zero `'serious'`**). |
+| **Base-Only (`ID.png`)** | `TESSA`, `REID`, `ROMAN`, `ASTRID`, `HOLLIS`, `HARLAN`, `LARCH`, `BRANN`, `ILSA`, `MARISOL` | `ID.png` only (Wave A/B purged stale clone sheets) | Official `014_Portraits.rb::EXPRESSIONS` keys only (**zero `'serious'`**). |
 | **Plain Name-Plate NPCs** | `Ashkaar Banner-Runner`, `Rimed Sands Medic`, `Vanguard`, `Ember-Marshal Kael`, `Flood-Marshal Yrsa`, `Pilgrim Gate-Warden`, `Stadium Announcer` | Plain message box (`N(...)`) | Clean `N('Name', ...)` calls. |
 
 ---
@@ -27,7 +27,7 @@
 ### Part 1A: Ruby Specification (`plugins/Prismfall Core/085_WhoYouBecome.rb` & `100_RoadsNotTaken.rb`)
 
 #### Design & Exact Combinatorial Math (All 51,030 Surviving Histories)
-1. **Twelfth Question (`:ch18_fire`):** Added to `Prismfall::Beliefs::WEIGHTS` with equal `+2` weight (`:people => {:people => 2}`, `:sums => {:sums => 2}`, `:land => {:land => 2}`) and registered in `Prismfall::Narrative::CHOICES`.
+1. **Twelfth Question (`:ch18_fire`):** Added to `Prismfall::Beliefs::WEIGHTS` with equal `+2` weight (`:people => {:people => 2}`, `:sums => {:sums => 2}`, `:land => {:land => 2}`) and registered in `Prismfall::Narrative::CHOICES`. *(If Reuben opts for recognition + diegetic cost with zero last-stair flip, simply omit `:ch18_fire` from `WEIGHTS` while keeping `CHOICES`, `DEED_LINES`, `campfire_deeds`, and all Ch 18/19 diegetic cost beats intact!)*
 2. **Dual-Cap Tie-Break Compatibility (`LAST = :ch18_fire`):**
    - **Important edge case caught during primary-source audit:** `tools/harness/run_who_you_become.rb:397` tests pre-fire tie-breaking at `:ch12_throne` when `:ch18_fire` has not yet been asked (`nil`). If `lead` subtracted only `LAST = :ch18_fire`, a pre-fire tie at the throne would wrongly fall through to `:ch12_throne` via `before.reverse_each`.
    - Fix: inside `lead(keys = WEIGHTS.keys)`, pick `cap = (keys.include?(LAST) && Prismfall::Choices.get(LAST)) ? LAST : (keys.include?(:ch12_throne) ? :ch12_throne : nil)`. When `cap == LAST` and `was = score(before)` is still tied (a `0`-margin history where the player pushes back toward the 3rd-place belief), apply `:ch12_throne`'s pre-throne tie-break too so the player's pre-fire `lead` is always respected.
@@ -517,22 +517,44 @@ def camp():
                 [P('REID', 'deadpan', "Kicking every lock off is half the job. Somebody still has to patch the hinge.")]
             ),
         }
+        defy_act = {
+            'land': [
+                SE('Anim/Fire1'), {'wait': 10},
+                P('MILA', 'shocked', "Did you just drop your League Challenger ribbon straight into the brazier ash?!")
+                if not is_roman else
+                P('ROMAN', 'shocked', "Dropping your League ribbon into the ash? Bold. Now enter Crownhaven unbadged."),
+            ],
+            'sums': [
+                SE('GUI storage pick up'), {'wait': 8},
+                P('MILA', 'sad', "Already grabbing Harlan's advance watch clipboard... fine. Go walk the perimeter.")
+                if not is_roman else
+                P('ROMAN', 'deadpan', "Picking up Harlan's watch clipboard before sunrise? You skip the Plaza huddle then."),
+            ],
+            'people': [
+                P('MILA', 'surprised', "Giving Sigrun's vanguard seat to the evacuee sleds? You'll hit the gate soaked and late.")
+                if not is_roman else
+                P('ROMAN', 'deadpan', "Yielding the dawn vanguard seat to the evacuee sleds? You'll reach the gate half-frozen."),
+            ],
+        }
         if is_roman:
             defy_lines = [
                 P('ROMAN', 'deadpan', "Easy to say over a tin of stew, \\PN. Eleven chapters don't flip on one sentence."),
-                P('ROMAN', 'smug', "Prove me wrong on Crownhaven's marble tomorrow. I'll be watching the tally."),
+                P('ROMAN', 'smug', "Prove me wrong on Crownhaven's marble tomorrow. I'm taking my bedroll off this ridge."),
+                MV(ROM, ['through_on', {'speed': 4}, 'down 3', {'opacity': 0}]),
             ]
         else:
             defy_lines = [
                 P('MILA', 'serious', "Easy to say over a warm bowl, \\PN. Folks judge by your boots, not midnight oaths."),
-                P('MILA', 'neutral', "If you mean it, show us at the Festival tomorrow. I'll hold you to every turn."),
+                P('MILA', 'sad', "Mean it upstairs tomorrow. I'm walking the sled line till dawn. Keep the fire."),
+                MV(MIL, ['through_on', {'speed': 4}, 'down 3', {'opacity': 0}]),
             ]
         tessa_cap = IF(no_tessa, [], [
             P('TESSA', 'deadpan', "Talk's cheap by a brazier. Get some sleep before Crownhaven puts you on the scales."),
         ])
         confirm_branch = [S('pf_choose(:ch18_fire, :%s)' % cur_lead)] + confirm_cost[cur_lead] + [tessa_cap]
         defy_branches = [
-            [S('pf_choose(:ch18_fire, :%s)' % target), S('pfm_set(:rb_ch18_fire_defied)')] + defy_lines + [tessa_cap]
+            [S('pf_choose(:ch18_fire, :%s)' % target), S('pfm_set(:rb_ch18_fire_defied)')]
+            + defy_act[target] + defy_lines + [tessa_cap]
             for target in others
         ]
         return CH(
@@ -604,7 +626,11 @@ def camp():
     ] + rotom_beat + [
         IF(roman, roman_mirror(), mila_mirror()),
         {'wait': 14},
-        P('MILA', 'happy', "Set extra bowls by your pack too, \\PN. Let your team eat warm before tomorrow."),
+        IF('pfm?(:rb_ch18_fire_defied) && !(' + roman + ')', [
+            P('REID', 'neutral', "Still set extra bowls by your pack, \\PN. Your team didn't pick that fight."),
+        ], [
+            P('MILA', 'happy', "Set extra bowls by your pack too, \\PN. Let your team eat warm before tomorrow."),
+        ]),
         SE('Heal'), {'wait': 16}, S('$player.heal_party'),
     ] + BLACK + [MV(n, [{'opacity': 0}], False) for n in (MIL, ROM, REI, TESS)] + [
         S('$game_player.moveto(22, 21)'), MV('player', ['turn_left']), {'wait': 10},
@@ -1003,6 +1029,12 @@ def coronation_road():
         *WALK(51, 48, 'up', first='x'),
         TURN(WDN_L, 'left', wait=False), TURN(MIL_L, 'down'),
         N('Pilgrim Gate-Warden', "Eighteen Warden seals, stamped clean! Welcome to Coronation Road, Challenger."),
+        IF('pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :land)', [
+            N('Pilgrim Gate-Warden', "No League ribbon on your coat? Bold. Entering the Festival unbadged, Challenger."),
+        ]),
+        IF('pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)', [
+            N('Pilgrim Gate-Warden', "Mud to the knees! Gave your vanguard seat to the evacuee sleds, didn't you?"),
+        ]),
         N('Pilgrim Gate-Warden', "Banners from all seven kingdoms have been climbing these steps since first bell."),
         IF('Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))', [
             N('Pilgrim Gate-Warden', "Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball."),
@@ -1177,6 +1209,10 @@ def processional_plaza():
         TURN(JU_H, 'down', wait=False), TURN(MI_H, 'down', wait=False),
         TURN(TE_H, 'right', wait=False),
         IF(roman, [TURN(RO_H, 'left')], [TURN(RE_H, 'left')]),
+        IF('pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :sums)', [
+            P('JUNO', 'sad', "Harlan's watch clipboard already... guess you're skipping the pastries for patrol."),
+            P('MILA', 'deadpan', "Fine. Go check your perimeter, Champion. We'll see you when the bell rings."),
+        ]),
         SE('Anim/metal'), MV(MI_H, [{'jump': [0, 0]}]),
         P('JUNO', 'surprised', "Mila! Your bread loaf just rang in B-flat!"),
         P('MILA', 'happy', "Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!"),

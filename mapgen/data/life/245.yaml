@@ -1,0 +1,17 @@
+# Who lives on map 245.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BISHARP, at: [12, 10], does: stands, path: [], face: down, shy: 3, turns: false, why: "on guard; does not look round"}
+- {who: BISHARP, at: [19, 10], does: stands, path: [], face: down, shy: 3, turns: false, why: "on guard; does not look round either"}
+- {who: GARCHOMP, at: [21, 10], does: sleeps, path: [], face: left, shy: 3, why: "out of the wind; the garrison walks round it"}
+- {who: SALAMENCE, at: [30, 18], does: flies, path: [[30, 9], [26, 5], [31, 12], [29, 22]], face: down, shy: 3, why: "under the bridge and up the other side"}
+- {who: GRAVELER, at: [5, 12], does: stands, path: [], face: left, shy: 3, why: "volunteered"}
+- {who: GRAVELER, at: [6, 12], does: stands, path: [], face: left, shy: 3, why: "next"}
+- {who: PAWNIARD, at: [19, 22], does: stands, path: [], face: up, shy: 3, turns: false, why: "the drill"}
+- {who: PAWNIARD, at: [20, 22], does: stands, path: [], face: up, shy: 3, turns: false, why: "the drill"}
+- {who: PAWNIARD, at: [21, 22], does: stands, path: [], face: left, shy: 3, why: "the drill; out of step"}
+- {who: PAWNIARD, at: [22, 22], does: stands, path: [], face: up, shy: 3, turns: false, why: "the drill"}
+- {who: AGGRON, at: [20, 21], does: stands, path: [], face: down, shy: 3, why: "takes the drill"}
+- {who: GOLURK, at: [24, 21], does: stands, path: [], face: left, shy: 3, turns: false, why: "was standing here before there was a Keep, so they built round it"}
+- {who: LAMPENT, at: [17, 14], does: stands, path: [], face: down, shy: 3, why: "the other rampart lamp"}
+- {who: CORVIKNIGHT, at: [8, 6], does: flies, path: [[24, 3], [16, 9], [4, 13]], face: down, shy: 3, why: "brings the letters"}
+- {who: LITLEO, at: [10, 21], does: stands, path: [], face: right, shy: 3, why: "copying the drill"}
+- {who: MIGHTYENA, at: [6, 10], does: walks, path: [[12, 14]], face: down, shy: 3, why: "does its rounds"}

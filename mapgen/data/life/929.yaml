@@ -1,0 +1,17 @@
+# Who lives on map 929.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PLUSLE, at: [16, 5], does: stands, path: [], face: up, shy: 3, why: "cheering for the left"}
+- {who: MINUN, at: [18, 5], does: stands, path: [], face: up, shy: 3, why: "cheering for the right.  They swap at teatime"}
+- {who: MAGNETON, at: [11, 10], does: flies, path: [[12, 10]], face: down, shy: 3, why: "is most of the generator"}
+- {who: MAGNEMITE, at: [16, 12], does: stands, path: [], face: left, shy: 3, why: "sees to the join in the cable"}
+- {who: ELGYEM, at: [10, 15], does: stands, path: [], face: up, shy: 3, why: "reads the dial out loud"}
+- {who: ELGYEM, at: [12, 15], does: stands, path: [], face: left, shy: 3, why: "writes it down.  It has written the same thing for an hour, very neatly"}
+- {who: BEHEEYEM, at: [23, 7], does: stands, path: [], face: up, shy: 3, why: "looks through the lens with one eye and at Dr. Quent with the other"}
+- {who: PORYGON, at: [24, 13], does: walks, path: [[19, 13], [19, 17]], face: left, shy: 3, why: "goes along the cable from one end to the other, to make sure that it is still a cable"}
+- {who: KADABRA, at: [21, 8], does: stands, path: [], face: up, shy: 3, why: "does the tea.  It hasn't touched the pot"}
+- {who: ROTOM, at: [28, 8], does: flies, path: [[29, 9]], face: left, shy: 3, why: "has got into the telegraph, and adds a word here and there"}
+- {who: NOCTOWL, at: [24, 10], does: stands, path: [], face: down, shy: 3, why: "the only one up here looking at the people instead"}
+- {who: GOGOAT, at: [3, 17], does: stands, path: [], face: right, shy: 3, why: "it's called a goat-path because it's theirs"}
+- {who: SKIDDO, at: [7, 11], does: stands, path: [], face: right, shy: 3, why: "on the ledge nobody else can get to, looking pleased"}
+- {who: SKIDDO, at: [30, 13], does: stands, path: [], face: up, shy: 3, why: "eating the telegraph"}
+- {who: BRAVIARY, at: [9, 7], does: flies, path: [[16, 1], [26, 3], [33, 12], [30, 24], [10, 24], [3, 15]], face: right, shy: 3, why: "goes round and round.  There used to be a nest where that tent is"}
+- {who: RUFFLET, at: [10, 9], does: stands, path: [], face: down, shy: 3, why: "stands by the nest, which is in the wrong place, and shouts"}

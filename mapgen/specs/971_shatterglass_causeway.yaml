@@ -10,7 +10,7 @@ metadata:
   Outdoor: true
   MapPosition: [0, 32, 17]
 biome: city
-tileset: 55
+tileset: 65
 events:
 - type: warp
   name: South Return to Breakwater Reach 1

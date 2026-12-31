@@ -1,0 +1,7 @@
+# Who lives on map 928.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CHANDELURE, at: [11, 7], does: flies, path: [[10, 7]], face: down, shy: 3, why: "is the chandelier.  They tried bringing one and this was easier"}
+- {who: HAXORUS, at: [14, 6], does: sleeps, path: [], face: left, shy: 3, why: "has slept by his chair since he was nine and it was the size of a cat"}
+- {who: KLEFKI, at: [5, 5], does: stands, path: [], face: left, shy: 3, why: "has been given the key of the cage to look after, and has never been so happy"}
+- {who: CHARCADET, at: [9, 13], does: stands, path: [], face: right, shy: 3, why: "on the door.  Has been told not to breathe"}
+- {who: CHARCADET, at: [14, 13], does: stands, path: [], face: left, shy: 3, why: "on the door.  Is breathing"}
+- {who: TALONFLAME, at: [16, 7], does: stands, path: [], face: left, shy: 3, why: "waits for the next order to come across the table"}

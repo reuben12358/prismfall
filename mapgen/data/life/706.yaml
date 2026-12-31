@@ -1,0 +1,8 @@
+# Who lives on map 706.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BEARTIC, at: [11, 12], does: stands, path: [], face: up, shy: 3, turns: false, why: "waiting for a fish to come down.  It was waiting when the fall stopped"}
+- {who: CUBCHOO, at: [10, 14], does: sleeps, path: [], face: up, shy: 3, why: "got bored"}
+- {who: SEALEO, at: [16, 25], does: stands, path: [], face: up, shy: 3, why: "came in by water, and now it would like to know where that went"}
+- {who: VANILLISH, at: [27, 5], does: stands, path: [], face: down, shy: 3, turns: false, why: "one of the row of icicles.  It isn't"}
+- {who: VANILLISH, at: [25, 5], does: stands, path: [], face: down, shy: 3, turns: false, why: "nor is this one"}
+- {who: FROSMOTH, at: [9, 2], does: flies, path: [[9, 2], [14, 3], [13, 7], [9, 7]], face: down, shy: 3, why: "round and round the boat"}
+- {who: BERGMITE, at: [7, 12], does: stands, path: [], face: up, shy: 3, why: "eating the wall, not the fall: it knows whose that is"}

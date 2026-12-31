@@ -137,6 +137,23 @@ swimming, with the gate shut, you must reach exactly the same people, items and 
 door and every edge, with people counted as walls too; copy it and set the folder to yours. Compare with the game as it was (08be95f2), never with somebody's first drawing: that's how a jetty to a Surf secret got through. If the original let you swim
 round a puzzle, shut it: people are meant to meet our puzzles.
 
+## The side caves
+
+There are 165 small caves off the roads (`design/SIDE_CAVES.md`: who draws which, and what's in each). A program carved every one of them on 20 December, three to five round rooms and three item balls,
+with names like "Rat Run" and "Glyph Hollow 3". They're the very thing Reuben said he'd have stopped. So each one becomes a place somebody could describe:
+
+- **One idea a cave, and it has to be yours for that cave only.** What made this hole, or who did, and what's happened in it since? A burrow is round because something turned round in it. A cellar has a house that used to be above it.
+  Write down all your caves' ideas together before you draw the first, side by side, and throw out any two that are the same idea. Nothing from another cave's file with the numbers changed.
+- **Small is good.** The picture is about 30 by 30; the cave needn't be. Two minutes, one good moment, and the way out. One or two rooms can be plenty. Leave the rest as rock.
+- **It belongs to the land above it.** Same rock, same weather, same trouble. If the map above is yours, you know what's under it.
+- **Give it a real name.** `NAME = "The Counting House"` at the top of your file, a name people nearby would use, no "Hollow 2". It's what the game shows when you walk in. No name of a person or place that isn't in `story/CANON.md`.
+  Gemini has the last word on names. Search the project for the old name first (`grep -rn`): if a sign or a quest says it, keep the old name or tell me the line.
+- **Two to six Pokémon, each doing something.** One of them is why you'd remember the place. Take them from who's wild there, or from who'd have moved in.
+- **The items go where they'd really be**, one of them where you have to look for it: `MOVED = {(10, 7): (14, 9)}`, old square to new square. No new items and none taken away. The way out and the square you arrive on stay.
+  A big Pokémon that's an event ("RB ...") can move the same way: give it the room it deserves.
+- **No puzzles unless there was one.** A ledge, a bit of ice or a squeeze is fine if nobody can get stuck.
+- Hand them in three or four at a time, a line or two on each. A cave takes a tenth of the time a road does, not a tenth of the care.
+
 **Traps other people fell into.**
 
 - A decal you can see through, laid over water or a wall with nothing above it, disappears when the map goes in (`passguard` takes it out so nobody walks through). These are safe: `pf_glow`, `lm_steam*`, `fw_smoke_*`.
