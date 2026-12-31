@@ -411,6 +411,13 @@ def check_definition(where, defn, all_ids, stage = false)
         check_int("#{w} key", n, 2)
         check_definition("#{w}[#{n}]", sdef, all_ids, true)
       end
+    when :ruin                                  # laid over the rest on the Ruin route: what a stage may hold, and stages of its own
+      if stage || !v.is_a?(Hash)
+        err(w, "must be a Hash at top level")
+        next
+      end
+      check_definition(w, v.reject { |rk, _rv| rk == :stages }, all_ids, true)
+      (v[:stages] || {}).each { |n, sdef| check_definition("#{w}[:stages][#{n}]", sdef, all_ids, true) }
     when :rules
       rules = v.is_a?(Hash) ? [v] : v
       if !rules.is_a?(Array)

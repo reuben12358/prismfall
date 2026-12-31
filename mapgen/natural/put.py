@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(_M, 'natural', 'drawn'))                       #
 
 
 def put(mid, force=False):
-    f = glob.glob(os.path.join(_M, 'natural', 'drawn', '*_%d.py' % mid))[0]; m = importlib.import_module(os.path.basename(f)[:-3]); h = m.h; out = h.paint()
+    f = glob.glob(os.path.join(_M, 'natural', 'drawn', '*_%d.py' % mid))[0]; m = importlib.import_module(os.path.basename(f)[:-3]); h = m.h; out = h.paint(); import house_swap; out = house_swap.at_home(out, mid)
     if getattr(m, 'MOVED', None): raise SystemExit('%d moves things: use move.py first' % mid)
     msg, _ = check(h, mid, None, getattr(m, 'WAIVE', ())); say = [l for l in msg if not l.startswith(('SHUT 0', 'CUT OFF 0'))]; bad = [l for l in say if not l.startswith('NOTHING TO SEE')]
     for l in say: print(mid, l)

@@ -1,0 +1,40 @@
+# Who lives on map 460.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRUDDIGON, at: [32, 27], does: sleeps, path: [], face: left, shy: 3, why: "lit.  Forty years old and says it'll go when they ask it properly"}
+- {who: TURTONATOR, at: [42, 27], does: sleeps, path: [], face: right, shy: 3, why: "lit.  They did ask that one.  It didn't wake up"}
+- {who: GIBLE, at: [48, 28], does: sleeps, path: [], face: right, shy: 3, why: "the Dominar's own place, the biggest in the Face, and it's been empty three weeks"}
+- {who: GIBLE, at: [49, 28], does: sleeps, path: [], face: left, shy: 3, why: "so they've moved in"}
+- {who: GIBLE, at: [51, 29], does: stands, path: [], face: down, shy: 3, why: "this one's on guard"}
+- {who: HYDREIGON, at: [26, 47], does: sleeps, path: [], face: left, shy: 3, why: "lit.  Two heads asleep and one not, by turns"}
+- {who: KANGASKHAN, at: [19, 24], does: stands, path: [], face: left, shy: 3, why: "nobody asked her to mind everyone's eggs.  She was going past"}
+- {who: TORKOAL, at: [14, 22], does: sleeps, path: [], face: right, shy: 3, why: "lit.  Sits between the nests, being warm.  It's the best job it's ever had"}
+- {who: NOIBAT, at: [35, 26], does: flies, path: [[39, 26], [55, 27], [65, 22], [39, 26]], face: right, shy: 3, why: "goes round the dark ones, one after another, and looks in"}
+- {who: MABOSTIFF, at: [51, 50], does: stands, path: [], face: up, shy: 3, why: "the candles are for his rider.  Word came on Tuesday"}
+- {who: GROWLITHE, at: [42, 65], does: stands, path: [], face: down, shy: 3, why: "hers said he'd be back by the thaw"}
+- {who: DRAMPA, at: [34, 22], does: stands, path: [], face: left, shy: 3, why: "looks west over the wall.  It's seen a good many wings go that way"}
+- {who: DRAGONITE, at: [37, 35], does: stands, path: [], face: down, shy: 3, why: "too old for the front and not too old for the post.  Somebody has to bring them"}
+- {who: CHARMELEON, at: [41, 40], does: stands, path: [], face: up, shy: 3, why: "keeps the fire in, while the one who does it's away"}
+- {who: FUECOCO, at: [54, 39], does: stands, path: [], face: left, shy: 3, why: "smelled today's"}
+- {who: TINKATINK, at: [46, 39], does: stands, path: [], face: up, shy: 3, why: "has looked at every sword twice.  Agrees they're adequate"}
+- {who: WOOLOO, at: [12, 42], does: grazes, path: [], face: left, shy: 3, why: "mutton, but nobody's told it"}
+- {who: WOOLOO, at: [14, 41], does: grazes, path: [], face: right, shy: 3, why: "mutton, but nobody's told it"}
+- {who: DUBWOOL, at: [15, 42], does: stands, path: [], face: right, shy: 3, why: "has an idea"}
+- {who: DEINO, at: [18, 42], does: stands, path: [], face: left, shy: 3, why: "can't see them.  Can hear them.  Has the fence in its teeth"}
+- {who: CHANSEY, at: [17, 36], does: stands, path: [], face: right, shy: 3, why: "changing the dressing"}
+- {who: VIBRAVA, at: [18, 36], does: sleeps, path: [], face: left, shy: 3, why: "the only one who's come back so far"}
+- {who: SNEASEL, at: [33, 32], does: bolts, path: [], face: up, shy: 3, why: "counting what's on the hooks"}
+- {who: NUMEL, at: [22, 32], does: walks, path: [[22, 36], [26, 38], [22, 36]], face: down, shy: 3, why: "brings the wood down from the wall and forgets, halfway, which way it was going"}
+- {who: FRIGIBAX, at: [57, 43], does: walks, path: [[60, 43], [60, 44], [57, 44]], face: right, shy: 3, why: "it's a slide, if you've polished it long enough"}
+- {who: FRIGIBAX, at: [59, 44], does: walks, path: [[57, 44], [57, 43], [60, 43]], face: left, shy: 3, why: "its turn next"}
+- {who: SWABLU, at: [63, 29], does: flies, path: [[68, 30], [60, 29], [57, 30]], face: left, shy: 3, why: "nests in a chimney at the longhouse, now that nobody lights it"}
+- {who: JANGMOO, at: [69, 12], does: stands, path: [], face: right, shy: 3, why: "does whatever the big one does"}
+- {who: JANGMOO, at: [69, 14], does: stands, path: [], face: right, shy: 3, why: "does whatever the big one does, a bit late"}
+- {who: HAKAMOO, at: [66, 15], does: stands, path: [], face: right, shy: 3, why: "is too old to be seen copying, and stands where it can see"}
+- {who: FRAXURE, at: [61, 11], does: stands, path: [], face: up, shy: 3, why: "puts an edge on its tusks, on the same stone its mother used"}
+- {who: ARMAROUGE, at: [79, 17], does: stands, path: [], face: right, shy: 3, why: "on the Rift gate.  It's the armour that takes the watch; nobody's sure about the rest"}
+- {who: SLUGMA, at: [65, 6], does: sleeps, path: [], face: right, shy: 3, why: "sleeps under the bed.  That's why the ground's warm, but the gardener thinks it's her compost"}
+- {who: DRAGONAIR, at: [24, 58], does: swims, path: [[28, 58], [24, 61], [18, 60], [20, 57]], face: left, shy: 3, why: "teaching two of them to turn"}
+- {who: DRATINI, at: [26, 57], does: swims, path: [[28, 59], [23, 61], [17, 60], [21, 58]], face: left, shy: 3, why: "learning to turn"}
+- {who: DRATINI, at: [27, 60], does: swims, path: [[24, 61], [18, 61], [17, 59], [23, 58]], face: left, shy: 3, why: "went the other way"}
+- {who: GOODRA, at: [12, 60], does: stands, path: [], face: right, shy: 3, why: "only came to put its tail in"}
+- {who: CHARIZARD, at: [26, 52], does: stands, path: [], face: down, shy: 3, why: "isn't going in.  Has been standing there not going in since lunch"}
+- {who: LARVITAR, at: [59, 58], does: stands, path: [], face: up, shy: 3, why: "looking up the nose of it"}

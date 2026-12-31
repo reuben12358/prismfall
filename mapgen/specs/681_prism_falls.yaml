@@ -389,4 +389,351 @@ events:
     cond:
       var: [STORY_CHAPTER, 9]
   story: optional_areas
+- type: event
+  name: RB Tessa (Prism Falls)
+  at: [43, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_prism)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: right}
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Ripple (Prism Falls)
+  at: [44, 28]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_prism)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_hush_ripple, dir: down}
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Prism Falls stairs 1
+  at: [35, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_prism)'}
+    - if: '!pfm?(:rb_anom_prism)'
+      then:
+      - {script: 'pfm_set(:rb_anom_prism)'}
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {se: Bell}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 18) : $game_screen.start_shake(2, 4, 18)'}
+      - anim: [RB Tessa (Prism Falls), 3]
+      - {wait: 12}
+      - {script: 'pbScrollMapTo(61, 25, 5)'}
+      - {waitmove: true}
+      - {wait: 14}
+      - {se: Anim/Water2}
+      - {script: 'pf_falls_up(57, 66, 2.0)'}
+      - {wait: 40}
+      - {se: Anim/Water2}
+      - {wait: 14}
+      - '\pf[TESSA,shocked]Tessa: Hold on, stop! Did the middle waterfall just run UPWARD for two seconds?!'
+      - {script: pbScrollMapToPlayer(5)}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Prism Falls)
+          route: [turn_down]
+          wait: true
+      - {wait: 16}
+      - move:
+          who: RB Tessa (Prism Falls)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[TESSA,serious]Tessa: My reflection didn''t blink when I did. That''s the glass behind Elowen, isn''t it?'
+      - '\pf[TESSA,sad]Tessa: Whatever Orin''s pulling out of these Plates, it''s cracking walls we can''t even see yet.'
+      - if: $game_player.x >= 37
+        then:
+        - move:
+            who: RB Tessa (Prism Falls)
+            route:
+            - through_on
+            - {speed: 5}
+            - left 8
+            - up 5
+            - {opacity: 0}
+            wait: true
+        else:
+        - move:
+            who: RB Tessa (Prism Falls)
+            route:
+            - through_on
+            - {speed: 5}
+            - left 5
+            - up 5
+            - {opacity: 0}
+            wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Prism Falls stairs 2
+  at: [36, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_prism)'}
+    - if: '!pfm?(:rb_anom_prism)'
+      then:
+      - {script: 'pfm_set(:rb_anom_prism)'}
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {se: Bell}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 18) : $game_screen.start_shake(2, 4, 18)'}
+      - anim: [RB Tessa (Prism Falls), 3]
+      - {wait: 12}
+      - {script: 'pbScrollMapTo(61, 25, 5)'}
+      - {waitmove: true}
+      - {wait: 14}
+      - {se: Anim/Water2}
+      - {script: 'pf_falls_up(57, 66, 2.0)'}
+      - {wait: 40}
+      - {se: Anim/Water2}
+      - {wait: 14}
+      - '\pf[TESSA,shocked]Tessa: Hold on, stop! Did the middle waterfall just run UPWARD for two seconds?!'
+      - {script: pbScrollMapToPlayer(5)}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Prism Falls)
+          route: [turn_down]
+          wait: true
+      - {wait: 16}
+      - move:
+          who: RB Tessa (Prism Falls)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[TESSA,serious]Tessa: My reflection didn''t blink when I did. That''s the glass behind Elowen, isn''t it?'
+      - '\pf[TESSA,sad]Tessa: Whatever Orin''s pulling out of these Plates, it''s cracking walls we can''t even see yet.'
+      - if: $game_player.x >= 37
+        then:
+        - move:
+            who: RB Tessa (Prism Falls)
+            route:
+            - through_on
+            - {speed: 5}
+            - left 8
+            - up 5
+            - {opacity: 0}
+            wait: true
+        else:
+        - move:
+            who: RB Tessa (Prism Falls)
+            route:
+            - through_on
+            - {speed: 5}
+            - left 5
+            - up 5
+            - {opacity: 0}
+            wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Prism Falls stairs 3
+  at: [37, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_prism)'}
+    - if: '!pfm?(:rb_anom_prism)'
+      then:
+      - {script: 'pfm_set(:rb_anom_prism)'}
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {se: Bell}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 18) : $game_screen.start_shake(2, 4, 18)'}
+      - anim: [RB Tessa (Prism Falls), 3]
+      - {wait: 12}
+      - {script: 'pbScrollMapTo(61, 25, 5)'}
+      - {waitmove: true}
+      - {wait: 14}
+      - {se: Anim/Water2}
+      - {script: 'pf_falls_up(57, 66, 2.0)'}
+      - {wait: 40}
+      - {se: Anim/Water2}
+      - {wait: 14}
+      - '\pf[TESSA,shocked]Tessa: Hold on, stop! Did the middle waterfall just run UPWARD for two seconds?!'
+      - {script: pbScrollMapToPlayer(5)}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Prism Falls)
+          route: [turn_down]
+          wait: true
+      - {wait: 16}
+      - move:
+          who: RB Tessa (Prism Falls)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[TESSA,serious]Tessa: My reflection didn''t blink when I did. That''s the glass behind Elowen, isn''t it?'
+      - '\pf[TESSA,sad]Tessa: Whatever Orin''s pulling out of these Plates, it''s cracking walls we can''t even see yet.'
+      - if: $game_player.x >= 37
+        then:
+        - move:
+            who: RB Tessa (Prism Falls)
+            route:
+            - through_on
+            - {speed: 5}
+            - left 8
+            - up 5
+            - {opacity: 0}
+            wait: true
+        else:
+        - move:
+            who: RB Tessa (Prism Falls)
+            route:
+            - through_on
+            - {speed: 5}
+            - left 5
+            - up 5
+            - {opacity: 0}
+            wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: sightings
+- type: event
+  name: RB Prism Falls stairs 4
+  at: [38, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_anom_prism)'}
+    - if: '!pfm?(:rb_anom_prism)'
+      then:
+      - {script: 'pfm_set(:rb_anom_prism)'}
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {se: Bell}
+      - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 18) : $game_screen.start_shake(2, 4, 18)'}
+      - anim: [RB Tessa (Prism Falls), 3]
+      - {wait: 12}
+      - {script: 'pbScrollMapTo(61, 25, 5)'}
+      - {waitmove: true}
+      - {wait: 14}
+      - {se: Anim/Water2}
+      - {script: 'pf_falls_up(57, 66, 2.0)'}
+      - {wait: 40}
+      - {se: Anim/Water2}
+      - {wait: 14}
+      - '\pf[TESSA,shocked]Tessa: Hold on, stop! Did the middle waterfall just run UPWARD for two seconds?!'
+      - {script: pbScrollMapToPlayer(5)}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Prism Falls)
+          route: [turn_down]
+          wait: true
+      - {wait: 16}
+      - move:
+          who: RB Tessa (Prism Falls)
+          route: [face_player]
+          wait: true
+      - {wait: 8}
+      - '\pf[TESSA,serious]Tessa: My reflection didn''t blink when I did. That''s the glass behind Elowen, isn''t it?'
+      - '\pf[TESSA,sad]Tessa: Whatever Orin''s pulling out of these Plates, it''s cracking walls we can''t even see yet.'
+      - if: $game_player.x >= 37
+        then:
+        - move:
+            who: RB Tessa (Prism Falls)
+            route:
+            - through_on
+            - {speed: 5}
+            - left 8
+            - up 5
+            - {opacity: 0}
+            wait: true
+        else:
+        - move:
+            who: RB Tessa (Prism Falls)
+            route:
+            - through_on
+            - {speed: 5}
+            - left 5
+            - up 5
+            - {opacity: 0}
+            wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH9_STEP, 2]
+  story: sightings
 raw: data/raw/681.npy

@@ -123,14 +123,14 @@ def canon():
         # beside you. Nobody asks: they look round at the front rows, and back at you.
         IF('Prismfall::EarnedEnding.door_open?', [
             SHAKE(3, 8, 20), SE('Earth4'), MV(PAR, ['turn_down', 'wait 14']), BUBBLE(PAR, 3), MV(PAR, ['turn_up', 'wait 6', 'turn_right']), MV('player', ['turn_left', 'wait 6']),
-            CH(["Stay on my flank. We break both of them here.", "Clear both stand doors. I'll take these two alone."],
+            CH(["Stay on my flank. We break both of them here.", "Three towns are waiting out there. Lead them out. I'll hold here."],
                [[S('pf_choose(:ch20_door, :together)')],
                 [S('pf_choose(:ch20_door, :alone)'), MV(PAR, ['through_on', 'wait 8', {'jump': [0, 0]}, 'wait 6', {'speed': 5}, 'left 2', 'down 3', {'jump': [0, 1]}, 'down 2', {'opacity': 0}])]], cancel=0),
             MV('player', ['turn_up']),
         ], [S('pf_choose(:ch20_door, :together)')]),
         IF(ALONE, [
             MV(SOL, ['turn_down', 'wait 6', 'down']),
-            P('SOLIS', 'serious', "Clearing the stands at your own expense? Poor math. Dropping governors, full output!"),
+            P('SOLIS', 'serious', "Sending your backup to herd civilians? Brave math. Dropping governors, full output!"),
             IF(ARENA + 'TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 3)', [
                 *spent('up 2'),
                 MV(ILA, ['down', 'turn_down', 'wait 6']),                                                                                          # and no rest between
@@ -158,12 +158,15 @@ def canon():
         P('ORIN', 'neutral', "Congratulations, Champion \\PN. You survived every trial I set—and proved your heart on every road."),
         P('ORIN', 'sad', "Before we raise a single Poké Ball, hear me once without a Directorate mask."),
         TURN(ORI, 'left'), {'wait': 6},
-        P('ORIN', 'neutral', "I watched Saltmere's tides die. I watched Frostwick's winter clinics go dark while the Council argued."),
-        P('ORIN', 'neutral', "I watched Ashkaar and Isenmar bury their young over shrinking miracles. I swore I would end that hunger."),
+        # He says it himself (PF-78, SCRIPTBOOK 2.4; Gemini's words)
+        P('ORIN', 'sad', "Forty winters ago, Zenith froze and ice choked Elowen's ports. I tapped the Tide Stone."),
+        N('Director Orin', "I did it to keep winter clinics warm while the Council argued. That pull cracked the balance."),
+        P('ORIN', 'neutral', "Twelve years it's bled because of me. I built the Crucible so nobody else pays my debt."),
+        N('Director Orin', "Ashkaar and Isenmar buried their young over shrinking miracles. I won't let it continue."),
         MV(ORI, ['turn_down', 'wait 4', 'down']),
-        P('ORIN', 'happy', "Take the Champion's seat beside me, \\PN. Bind the Jewel with me—no more dead tides, no more freezing roofs."),
-        P('ORIN', 'happy', "Your heart, my discipline. Seven kingdoms kept warm forever."),
-        CH(["Refuse Orin's seat — fight for Velmora's Open Sky", "Accept Director Orin Vey's Gilded Seat"],
+        P('ORIN', 'happy', "Take the seat beside me, \\PN. Bind the Jewel: no dead tides, no freezing roofs."),
+        N('Director Orin', "Your nerve, my discipline. Seven kingdoms kept warm forever."),
+        CH(["Refuse Orin's seat. Let Velmora answer for itself.", "Accept Director Orin Vey's Gilded Seat"],
            [[S('pf_choose(:ch20_seat, :refuse)')],
             [S('pf_choose(:ch20_seat, :accept)'), MV('player', ['up']), PLATES('slam'), FLASH(255, 240, 200, 230, 14), PLATES('off'), S('Prismfall.game_over(:GO_RB_GILDED_SEAT)')]], cancel=0),
     ])]
@@ -375,7 +378,7 @@ def epilogue():
     who = {k: v[0] for k, v in FIVE.items()}
     EP = 'pfm_get(:rb_epilogue)'
     # SCRIPTBOOK D.3: every ending has its own conversation. It's the spring after (Mila's snow, Gran's letter), and nobody is owed a rematch
-    door = [P('TESSA', 'neutral', "You took that breach solo so none of us bled. Just don't you dare turn into a statue on me.")]             # SHOWCASE_SCRIPTBOOK, 1E
+    door = [P('TESSA', 'neutral', "You trusted us with the stands and held that floor solo. Don't turn into a statue on me.")]             # PF-77 section 5, 1E
     alone = [                                                              # 1D: two of them came, and they aren't here to cheer
         TURN(who['ROMAN'], 'face_player'),
         P('ROMAN', 'deadpan', "No victory parade, no town flags. You broke the Crucible on raw math and six Pokémon."),
@@ -383,6 +386,16 @@ def epilogue():
         P('TESSA', 'neutral', "Nobody marched up from Mirefen, Verdance, or Frostwick. Still—the tides are moving again."),
         {'wait': 14},
         P('TESSA', 'sad', "You won. Just try not to spend the rest of your life walking out of every room alone.")]
+    alone_vigil = [                                                         # 1D inside 1C: nobody came, and you wound it down by hand and took the watch (PF-78, 3.1)
+        TURN(who['ROMAN'], 'face_player'),
+        P('ROMAN', 'deadpan', "No flags, no parade. You wound the Crucible down by hand and took Harlan's desk."),
+        P('ROMAN', 'neutral', "Not one town marched up those stairs for you. You still signed on to audit their valves."),
+        TURN(who['TESSA'], 'face_player'),
+        P('TESSA', 'neutral', "Mirefen, Verdance, Frostwick: none of them sent a boat. Yet you took the watch anyway."),
+        {'wait': 14},
+        P('TESSA', 'sad', "You kept the gauges steady, \\PN. Don't sit behind that desk till you turn into Orin."),
+        TURN(who['ROMAN'], 'face_player'),
+        P('ROMAN', 'smug', "Send the quarterly sheets if Magnus touches a breaker. Someone should check your math.")]
     lines = {
         'open_sky': [
             P('JUNO', 'happy', "Look past the breakwater—three Lapras riding the spring swell without a single beacon buoy."),
@@ -442,7 +455,7 @@ def epilogue():
         *[IF(EMPTY, [S('e = pfm_event("%s"); e.opacity = 255 if e' % who[k]) for k in ('ROMAN', 'TESSA')], [S('e = pfm_event("%s"); e.opacity = 255 if e' % v) for v in who.values()])], *[S('e = pfm_event("%s"); e.opacity = 255 if e' % p) for p in POD],
         *[IF('%s == :%s' % (EP, k), [{'tone': v + [24]}]) for k, v in light.items()], S('PrismfallStaging.black = false'), {'wait': 16},
         *swim, {'wait': 40}, SE('Cries/LAPRAS'), {'wait': 40},
-        IF(EMPTY, alone, [IF('%s == :%s' % (EP, k), v) for k, v in lines.items()]),
+        IF(EMPTY, [IF('%s == :quiet_vigil' % EP, alone_vigil, alone)], [IF('%s == :%s' % (EP, k), v) for k, v in lines.items()]),
         {'wait': 20}, TURN(who['ROMAN'], 'down', wait=False), TURN(who['REID'], 'down', wait=False), TURN(who['MILA'], 'down', wait=False), TURN(who['TESSA'], 'down', wait=False), MV('player', ['turn_down']),
         SE('Cries/LAPRAS'), {'wait': 70}, *BLACK, *ROADS, S('pfm_set(:rb_epilogue, nil); $game_map.need_refresh = true'), {'wait': 10}, *FADEIN, S('PrismfallStaging.black = false')]
     # Ruin: the pier you came in on. A gull goes, a door shuts, and somebody behind it is talking to Mina. That's all anybody says. (Dr. Solis's

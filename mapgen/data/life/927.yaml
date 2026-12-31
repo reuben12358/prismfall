@@ -1,0 +1,34 @@
+# Who lives on map 927.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRAMPA, at: [5, 7], does: stands, path: [], face: right, shy: 3, why: "flew in the last war.  Comes up here every morning to watch them do it wrong"}
+- {who: DARUMAKA, at: [4, 45], does: stands, path: [], face: right, shy: 3, why: "about to jump"}
+- {who: DARUMAKA, at: [6, 46], does: stands, path: [], face: left, shy: 3, why: "says it is easy"}
+- {who: DARUMAKA, at: [7, 54], does: stands, path: [], face: up, shy: 3, why: "has jumped, and now has to jump back"}
+- {who: DRUDDIGON, at: [16, 21], does: sleeps, path: [], face: down, shy: 3, why: "lives at the second door, and lies outside it because he no longer fits"}
+- {who: SHELGON, at: [11, 21], does: stands, path: [], face: right, shy: 3, why: "sits in the first door.  Isn't coming out until it can come out properly"}
+- {who: NOIVERN, at: [22, 20], does: sleeps, path: [], face: down, shy: 3, why: "has the third door.  Flies nights"}
+- {who: DUNSPARCE, at: [24, 21], does: stands, path: [], face: left, shy: 3, why: "has put its name down for the next door that comes free.  It has been told, but it has not listened"}
+- {who: VULLABY, at: [13, 23], does: stands, path: [], face: down, shy: 3, why: "collects what the lairs throw out"}
+- {who: SALAMENCE, at: [47, 24], does: flies, path: [[64, 26], [77, 30], [77, 10], [62, 4], [50, 20]], face: down, shy: 3, why: "round and in again: the last of the morning flight"}
+- {who: BAGON, at: [45, 14], does: stands, path: [], face: right, shy: 3, why: "next off the edge.  It has never worked yet"}
+- {who: BAGON, at: [44, 14], does: stands, path: [], face: right, shy: 3, why: "next after that"}
+- {who: BAGON, at: [52, 14], does: sleeps, path: [], face: down, shy: 3, why: "has been.  Is having a lie down on the sacks"}
+- {who: CYCLIZAR, at: [32, 32], does: walks, path: [[31, 28], [31, 22]], face: down, shy: 3, why: "runs messages from the gate to the keep, and looks both ways"}
+- {who: GIBLE, at: [41, 15], does: stands, path: [], face: down, shy: 3, why: "has a sack of the Quartermaster's and is not giving it back"}
+- {who: ARMAROUGE, at: [43, 8], does: stands, path: [], face: down, shy: 3, why: "drills the recruits"}
+- {who: CHARCADET, at: [43, 9], does: stands, path: [], face: up, shy: 3, why: "a recruit"}
+- {who: CHARCADET, at: [45, 9], does: stands, path: [], face: left, shy: 3, why: "a recruit, looking the wrong way"}
+- {who: CONKELDURR, at: [35, 31], does: stands, path: [], face: right, shy: 3, why: "winds the engines"}
+- {who: GEODUDE, at: [37, 33], does: stands, path: [], face: up, shy: 3, why: "has volunteered.  It wants to see the sea"}
+- {who: JANGMOO, at: [29, 33], does: stands, path: [], face: down, shy: 3, why: "drums on its own scales by the fire, badly"}
+- {who: JANGMOO, at: [31, 33], does: stands, path: [], face: down, shy: 3, why: "drums on its own scales by the fire, worse"}
+- {who: SMEARGLE, at: [19, 34], does: stands, path: [], face: up, shy: 3, why: "paints the legion's mark on anything that stands still"}
+- {who: AXEW, at: [16, 36], does: stands, path: [], face: down, shy: 3, why: "sharpens its tusks on the stakes, and is nearly through"}
+- {who: HOUNDOOM, at: [6, 36], does: walks, path: [[10, 35], [14, 35]], face: down, shy: 3, why: "goes along the ditch and back.  Nobody comes over the ditch"}
+- {who: KLEFKI, at: [27, 46], does: stands, path: [], face: down, shy: 3, why: "has the key of the gate, and of everything else"}
+- {who: STOUTLAND, at: [26, 55], does: stands, path: [], face: down, shy: 3, why: "has stood at this gate for eleven years"}
+- {who: HERDIER, at: [23, 55], does: stands, path: [], face: down, shy: 3, why: "has stood at it for two"}
+- {who: LILLIPUP, at: [24, 56], does: grazes, path: [], face: down, shy: 3, why: "started today"}
+- {who: LUXIO, at: [57, 44], does: stands, path: [], face: left, shy: 3, why: "keeps the telegraph going when the engine stops"}
+- {who: CORVISQUIRE, at: [49, 42], does: stands, path: [], face: right, shy: 3, why: "sits under the wire and hears everything first"}
+- {who: GYARADOS, at: [71, 25], does: swims, path: [[77, 25], [77, 35], [68, 36], [69, 25]], face: down, shy: 3, why: "goes round under the ramps, for the ones that do not make it"}
+- {who: DRAGALGE, at: [64, 45], does: swims, path: [[68, 41], [72, 42], [68, 50]], face: down, shy: 3, why: "nobody up there has noticed it.  It has noticed them"}

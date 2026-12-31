@@ -38,6 +38,7 @@ module Prismfall
         pf_plates(:quiet)
         pf_plates(:choir, i.to_i)
       end
+      Prismfall::EighteenVoices.say(i.to_i)                   # the six are standing there, and somebody has something to say about it (028)
       if $game_screen && i.to_i == 2
         $game_screen.start_tone_change(Tone.new(0, 0, 0, 0), 14) rescue nil
       end

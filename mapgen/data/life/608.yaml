@@ -1,0 +1,12 @@
+# Who lives on map 608.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PURRLOIN, at: [52, 19], does: stands, path: [], face: left, shy: 3, why: "in the patch of sun, awake"}
+- {who: SKITTY, at: [55, 20], does: sleeps, path: [], face: right, shy: 3, why: "in the patch of sun"}
+- {who: LAMPENT, at: [37, 12], does: flies, path: [[37, 14], [35, 14], [35, 12]], face: left, shy: 3, why: "goes round and round Hob Carrow, who lit the lamps with it"}
+- {who: MORPEKO, at: [23, 17], does: stands, path: [], face: right, shy: 3, why: "at the noodle pot, where Benno would have fed it"}
+- {who: CHARJABUG, at: [41, 25], does: stands, path: [], face: left, shy: 3, why: "beside Nessa. Its light is out"}
+- {who: MACHOKE, at: [8, 33], does: stands, path: [], face: up, shy: 3, why: "at the lift. It won't wind without Sukie's hand on the lever"}
+- {who: GLAMEOW, at: [14, 24], does: sleeps, path: [], face: right, shy: 3, why: "against Old Jory's boots"}
+- {who: PANCHAM, at: [19, 38], does: stands, path: [], face: up, shy: 3, why: "at Ilo and Mattie's step"}
+- {who: PIDOVE, at: [45, 33], does: stands, path: [], face: up, shy: 3, why: "the one Gran Osk was bending to. It flew, and it came back"}
+- {who: HOUNDOUR, at: [26, 35], does: sleeps, path: [], face: right, shy: 3, why: "by the sofa and the bucket. The fire is out"}
+- {who: LITWICK, at: [9, 13], does: stands, path: [], face: right, shy: 3, why: "on its corner. It is the only light on Shadow Row"}

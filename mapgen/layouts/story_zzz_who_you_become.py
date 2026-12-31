@@ -764,6 +764,8 @@ def main():
     SL.patch(spec_of(730), 730, anchorhold(), tag=TAG)
     SL.patch(spec_of(400), 400, cogsworth(), tag=TAG)
     SL.patch(spec_of(440), 440, gloaming(), tag=TAG)
+    import story_zzz_drift
+    story_zzz_drift.main()                # it speaks inside Rook's call (680), which this has just written again
     print('story_zzz_who_you_become: 18 maps')
 
 

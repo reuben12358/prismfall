@@ -2169,9 +2169,37 @@ events:
                 route:
                 - {opacity: 255}
                 wait: false
+          - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+            then:
+            - move:
+                who: RB Brann (Camp)
+                route:
+                - {opacity: 255}
+                wait: false
+            - move:
+                who: RB Rotom (Camp)
+                route:
+                - {opacity: 255}
+                wait: false
           - {se: Anim/Fire1}
           - tone: [-46, -52, -8, 30, 26]
           - {wait: 40}
+          - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+            then:
+            - move:
+                who: RB Mila (Camp)
+                route: [turn_up, wait 6, turn_left]
+                wait: true
+            - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+            - {se: Cries/ROTOM}
+            - move:
+                who: RB Rotom (Camp)
+                route:
+                - jump: [0, 0]
+                wait: true
+            - {wait: 8}
+            - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+            - {wait: 20}
           - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
           - if: pf_chose?(:ch8_reids_bridge, :turn_in)
             then:
@@ -2206,6 +2234,12 @@ events:
             - {wait: 24}
             - if: Prismfall::Tallies.tessa_splits?
               then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+          - {wait: 14}
+          - move:
+              who: RB Mila (Camp)
+              route: [face_player]
+              wait: true
+          - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
           - {wait: 30}
           - {script: $player.heal_party}
           - tone: [-255, -255, -255, 0, 18]
@@ -2227,6 +2261,16 @@ events:
               wait: false
           - move:
               who: RB Tessa (Camp)
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Brann (Camp)
+              route:
+              - {opacity: 0}
+              wait: false
+          - move:
+              who: RB Rotom (Camp)
               route:
               - {opacity: 0}
               wait: false
@@ -3152,9 +3196,37 @@ events:
                         route:
                         - {opacity: 255}
                         wait: false
+                  - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                    then:
+                    - move:
+                        who: RB Brann (Camp)
+                        route:
+                        - {opacity: 255}
+                        wait: false
+                    - move:
+                        who: RB Rotom (Camp)
+                        route:
+                        - {opacity: 255}
+                        wait: false
                   - {se: Anim/Fire1}
                   - tone: [-46, -52, -8, 30, 26]
                   - {wait: 40}
+                  - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                    then:
+                    - move:
+                        who: RB Mila (Camp)
+                        route: [turn_up, wait 6, turn_left]
+                        wait: true
+                    - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+                    - {se: Cries/ROTOM}
+                    - move:
+                        who: RB Rotom (Camp)
+                        route:
+                        - jump: [0, 0]
+                        wait: true
+                    - {wait: 8}
+                    - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+                    - {wait: 20}
                   - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
                   - if: pf_chose?(:ch8_reids_bridge, :turn_in)
                     then:
@@ -3189,6 +3261,12 @@ events:
                     - {wait: 24}
                     - if: Prismfall::Tallies.tessa_splits?
                       then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                  - {wait: 14}
+                  - move:
+                      who: RB Mila (Camp)
+                      route: [face_player]
+                      wait: true
+                  - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                   - {wait: 30}
                   - {script: $player.heal_party}
                   - tone: [-255, -255, -255, 0, 18]
@@ -3210,6 +3288,16 @@ events:
                       wait: false
                   - move:
                       who: RB Tessa (Camp)
+                      route:
+                      - {opacity: 0}
+                      wait: false
+                  - move:
+                      who: RB Brann (Camp)
+                      route:
+                      - {opacity: 0}
+                      wait: false
+                  - move:
+                      who: RB Rotom (Camp)
                       route:
                       - {opacity: 0}
                       wait: false
@@ -4975,9 +5063,37 @@ events:
               route:
               - {opacity: 255}
               wait: false
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Brann (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
         - {se: Anim/Fire1}
         - tone: [-46, -52, -8, 30, 26]
         - {wait: 40}
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Mila (Camp)
+              route: [turn_up, wait 6, turn_left]
+              wait: true
+          - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+          - {se: Cries/ROTOM}
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 8}
+          - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+          - {wait: 20}
         - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
         - if: pf_chose?(:ch8_reids_bridge, :turn_in)
           then:
@@ -5012,6 +5128,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -5033,6 +5155,16 @@ events:
             wait: false
         - move:
             who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Brann (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Rotom (Camp)
             route:
             - {opacity: 0}
             wait: false
@@ -5958,9 +6090,37 @@ events:
                       route:
                       - {opacity: 255}
                       wait: false
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Brann (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
                 - {se: Anim/Fire1}
                 - tone: [-46, -52, -8, 30, 26]
                 - {wait: 40}
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Mila (Camp)
+                      route: [turn_up, wait 6, turn_left]
+                      wait: true
+                  - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+                  - {se: Cries/ROTOM}
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 8}
+                  - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+                  - {wait: 20}
                 - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
                 - if: pf_chose?(:ch8_reids_bridge, :turn_in)
                   then:
@@ -5995,6 +6155,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -6016,6 +6182,16 @@ events:
                     wait: false
                 - move:
                     who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Brann (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Rotom (Camp)
                     route:
                     - {opacity: 0}
                     wait: false
@@ -7783,9 +7959,37 @@ events:
               route:
               - {opacity: 255}
               wait: false
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Brann (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
         - {se: Anim/Fire1}
         - tone: [-46, -52, -8, 30, 26]
         - {wait: 40}
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Mila (Camp)
+              route: [turn_up, wait 6, turn_left]
+              wait: true
+          - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+          - {se: Cries/ROTOM}
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 8}
+          - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+          - {wait: 20}
         - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
         - if: pf_chose?(:ch8_reids_bridge, :turn_in)
           then:
@@ -7820,6 +8024,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -7841,6 +8051,16 @@ events:
             wait: false
         - move:
             who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Brann (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Rotom (Camp)
             route:
             - {opacity: 0}
             wait: false
@@ -8766,9 +8986,37 @@ events:
                       route:
                       - {opacity: 255}
                       wait: false
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Brann (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
                 - {se: Anim/Fire1}
                 - tone: [-46, -52, -8, 30, 26]
                 - {wait: 40}
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Mila (Camp)
+                      route: [turn_up, wait 6, turn_left]
+                      wait: true
+                  - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+                  - {se: Cries/ROTOM}
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 8}
+                  - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+                  - {wait: 20}
                 - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
                 - if: pf_chose?(:ch8_reids_bridge, :turn_in)
                   then:
@@ -8803,6 +9051,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -8824,6 +9078,16 @@ events:
                     wait: false
                 - move:
                     who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Brann (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Rotom (Camp)
                     route:
                     - {opacity: 0}
                     wait: false
@@ -10591,9 +10855,37 @@ events:
               route:
               - {opacity: 255}
               wait: false
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Brann (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
         - {se: Anim/Fire1}
         - tone: [-46, -52, -8, 30, 26]
         - {wait: 40}
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Mila (Camp)
+              route: [turn_up, wait 6, turn_left]
+              wait: true
+          - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+          - {se: Cries/ROTOM}
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 8}
+          - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+          - {wait: 20}
         - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
         - if: pf_chose?(:ch8_reids_bridge, :turn_in)
           then:
@@ -10628,6 +10920,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -10649,6 +10947,16 @@ events:
             wait: false
         - move:
             who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Brann (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Rotom (Camp)
             route:
             - {opacity: 0}
             wait: false
@@ -11574,9 +11882,37 @@ events:
                       route:
                       - {opacity: 255}
                       wait: false
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Brann (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
                 - {se: Anim/Fire1}
                 - tone: [-46, -52, -8, 30, 26]
                 - {wait: 40}
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Mila (Camp)
+                      route: [turn_up, wait 6, turn_left]
+                      wait: true
+                  - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+                  - {se: Cries/ROTOM}
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 8}
+                  - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+                  - {wait: 20}
                 - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
                 - if: pf_chose?(:ch8_reids_bridge, :turn_in)
                   then:
@@ -11611,6 +11947,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -11632,6 +11974,16 @@ events:
                     wait: false
                 - move:
                     who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Brann (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Rotom (Camp)
                     route:
                     - {opacity: 0}
                     wait: false
@@ -13399,9 +13751,37 @@ events:
               route:
               - {opacity: 255}
               wait: false
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Brann (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
         - {se: Anim/Fire1}
         - tone: [-46, -52, -8, 30, 26]
         - {wait: 40}
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Mila (Camp)
+              route: [turn_up, wait 6, turn_left]
+              wait: true
+          - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+          - {se: Cries/ROTOM}
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 8}
+          - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+          - {wait: 20}
         - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
         - if: pf_chose?(:ch8_reids_bridge, :turn_in)
           then:
@@ -13436,6 +13816,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -13457,6 +13843,16 @@ events:
             wait: false
         - move:
             who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Brann (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Rotom (Camp)
             route:
             - {opacity: 0}
             wait: false
@@ -14382,9 +14778,37 @@ events:
                       route:
                       - {opacity: 255}
                       wait: false
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Brann (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
                 - {se: Anim/Fire1}
                 - tone: [-46, -52, -8, 30, 26]
                 - {wait: 40}
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Mila (Camp)
+                      route: [turn_up, wait 6, turn_left]
+                      wait: true
+                  - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+                  - {se: Cries/ROTOM}
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 8}
+                  - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+                  - {wait: 20}
                 - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
                 - if: pf_chose?(:ch8_reids_bridge, :turn_in)
                   then:
@@ -14419,6 +14843,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -14440,6 +14870,16 @@ events:
                     wait: false
                 - move:
                     who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Brann (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Rotom (Camp)
                     route:
                     - {opacity: 0}
                     wait: false
@@ -16207,9 +16647,37 @@ events:
               route:
               - {opacity: 255}
               wait: false
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Brann (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - {opacity: 255}
+              wait: false
         - {se: Anim/Fire1}
         - tone: [-46, -52, -8, 30, 26]
         - {wait: 40}
+        - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+          then:
+          - move:
+              who: RB Mila (Camp)
+              route: [turn_up, wait 6, turn_left]
+              wait: true
+          - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+          - {se: Cries/ROTOM}
+          - move:
+              who: RB Rotom (Camp)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {wait: 8}
+          - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+          - {wait: 20}
         - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
         - if: pf_chose?(:ch8_reids_bridge, :turn_in)
           then:
@@ -16244,6 +16712,12 @@ events:
           - {wait: 24}
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+        - {wait: 14}
+        - move:
+            who: RB Mila (Camp)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -16265,6 +16739,16 @@ events:
             wait: false
         - move:
             who: RB Tessa (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Brann (Camp)
+            route:
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: RB Rotom (Camp)
             route:
             - {opacity: 0}
             wait: false
@@ -17190,9 +17674,37 @@ events:
                       route:
                       - {opacity: 255}
                       wait: false
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Brann (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - {opacity: 255}
+                      wait: false
                 - {se: Anim/Fire1}
                 - tone: [-46, -52, -8, 30, 26]
                 - {wait: 40}
+                - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+                  then:
+                  - move:
+                      who: RB Mila (Camp)
+                      route: [turn_up, wait 6, turn_left]
+                      wait: true
+                  - '\pf[MILA,deadpan]Mila: Brann lent us his Rotom to heat the stew. It''s glaring at me like I owe it coal.'
+                  - {se: Cries/ROTOM}
+                  - move:
+                      who: RB Rotom (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - {wait: 8}
+                  - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
+                  - {wait: 20}
                 - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
                 - if: pf_chose?(:ch8_reids_bridge, :turn_in)
                   then:
@@ -17227,6 +17739,12 @@ events:
                   - {wait: 24}
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                - {wait: 14}
+                - move:
+                    who: RB Mila (Camp)
+                    route: [face_player]
+                    wait: true
+                - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -17248,6 +17766,16 @@ events:
                     wait: false
                 - move:
                     who: RB Tessa (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Brann (Camp)
+                    route:
+                    - {opacity: 0}
+                    wait: false
+                - move:
+                    who: RB Rotom (Camp)
                     route:
                     - {opacity: 0}
                     wait: false
@@ -19101,6 +19629,46 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: TESSA, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH18_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: reboot_ch18
+- type: event
+  name: RB Brann (Camp)
+  at: [24, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: BRANN, dir: left, opacity: 0}
+    cond:
+      var: [RB_CH18_STEP, 4]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: reboot_ch18
+- type: event
+  name: RB Rotom (Camp)
+  at: [21, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/ROTOM_1, dir: right, opacity: 0}
     cond:
       var: [RB_CH18_STEP, 4]
     through: true

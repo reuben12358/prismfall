@@ -144,13 +144,21 @@ def processional_plaza():
             SE('Door enter'), SHAKE(2, 3, 30), MV('player', ['through_on', 'up 3', {'opacity': 0}]), *BLACK, S('$game_player.moveto(25, 14); $game_player.opacity = 255; $game_player.through = false'),
         ] + TO_CHAPTER_20 + FADEIN),
     ])]
-    eve = [IF('!' + RUIN, [
+    # Ask him again and it's cowbells (PF-77 section 8; Gemini's words). Not if you left Frostwick to the storm: then he only says the first part.
+    bells = [
+        TURN(HAR_P, 'face_player'),
+        P('HARLAN', 'deadpan', "Fourteen cowbells in row three. Security took two, and Mila's gran smuggled six more in a loaf."),
+        SE('Cries/ZYGARDE'), MV(ZY_P, [{'jump': [0, 0]}, 'turn_down']), {'wait': 8},
+        P('HARLAN', 'happy', "Twelve years Champion, and nothing scares me like Frostwick on a tournament morning."),
+    ]
+    eve = [IF('!' + RUIN, [IF('pfm?(:rb_ch19_eve) && !pf_chose?(:ch10_mila_split, :stop_solis)', bells, [
+        S('pfm_set(:rb_ch19_eve)'),
         SE('Cries/ZYGARDE'), MV(ZY_P, [{'jump': [0, 0]}, 'face_player']), {'wait': 8}, TURN(HAR_P, 'face_player'),
         P('HARLAN', 'happy', "Opening Day tomorrow. Twelve years wearing this coat, one Opening Day in all of it, and I still can't sleep the night before."),
         P('HARLAN', 'neutral', "Remember backstage in Lumen, \\PN? Three badges on your clip, ground humming under the city."),
         P('HARLAN', 'happy', "I hoped you'd make it to this plaza. Didn't expect you to bring half the continent's hope with you."),
         P('HARLAN', 'serious', "Whatever happens when that bell rings tomorrow—you already walked the road the right way."),
-    ], ruin)]
+    ])], ruin)]
     t = strips('RB Basilica steps (Ruin)', [(x, 17) for x in (23, 24, 25, 26)], AT(1), ruin)
     for e in t:
         e['pages'].append(page([], cond=AT(5), through=True))

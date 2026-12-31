@@ -47,6 +47,7 @@ def fight(stage, mine, theirs, my_moves, their_moves, field = :ALTAR_FLOOR, &eac
   $player.badges = Array.new(18, true)
   Prismfall.state.level_cap_override = 100
   Prismfall.set_difficulty(:STANDARD)
+  pf_choose(:ch12_ruin_ponr, :ruin) if $ruin
   $player.party = mine
   rows = []
   plan = { 0 => my_moves.dup, 1 => their_moves.dup }
@@ -138,6 +139,23 @@ begin
     { :hp => bt.battlers[0].hp }
   end
   check("the Dawn gives a quarter of its HP back", rows[1][:hp] == 10 && rows[2][:hp] == 10 + (seen / 4.0).ceil && text.include?("mends Blastoise"), [rows.map { |r| r[:hp] }, seen].inspect)
+
+  puts "== on Ruin it's cold (Gemini, PF-77 section 7)"
+  $ruin = true
+  rows, text = fight(1, [mine.call], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SURF SURF], %i[SPLASH LEER SPLASH]) { |bt| { :def => bt.battlers[0].stages[:DEFENSE], :ring => bt.battlers[0].effects[PBEffects::AquaRing] } }
+  check("a fallen Plate goes cold", text.include?("The fallen Splash Plate goes cold on the stone. The floor offers you nothing.") && !text.include?("settles on the altar stone"), text[-500..])
+  check("  nobody takes it up, and nothing hits harder for it", !text.include?("claimed the fallen") && (drops(text, "foe")[1].to_f / off[1] - 1.0).abs < 0.03, [drops(text, "foe"), off].inspect)
+  check("  and nothing is washed away", rows.last[:def] == -1 && !rows.last[:ring], rows.map { |r| [r[:def], r[:ring]] }.inspect)
+  _r, tx = fight(2, [mine.call], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SURF SPLASH SPLASH], %i[SPLASH SPLASH JUDGMENT JUDGMENT])
+  check("  no dark closes round anybody", (drops(tx, "player")[0].to_f / light[0] - 1.0).abs < 0.03 && !tx.include?("Eclipse shadow"), [drops(tx, "player"), light].inspect)
+  _r, tx = fight(3, [mine.call], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SURF SPLASH], %i[SPLASH SPLASH SPLASH])
+  check("  and the Dawn doesn't warm it", tx.include?("The floor stays cold.") && !tx.include?("warms to gold") && !tx.include?("mends"), tx[0, 400])
+  told = [FieldEffects.get(:ALTAR_FLOOR)[:description], *FieldEffects::FieldNotes.effect_lines(:ALTAR_FLOOR)].join(" ")
+  check("  and the Field Notes say so", told.include?("goes cold") && !told.include?("x1.5"), told)
+  $ruin = false
+  Harness.new_game_state
+  $prismfall = Prismfall::SaveState.new
+  check("  on every other road it's what it was", FieldEffects.get(:ALTAR_FLOOR)[:description].include?("x1.5") && FieldEffects.definition_for(:ALTAR_FLOOR, 3)[:intro_message].include?("warms to gold"))
 
   puts "== the last fight itself"
   # until 2026-12-27 all eighteen went into battle as Normal types (Base Fixes 012)

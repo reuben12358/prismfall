@@ -19,6 +19,10 @@
 # time, and here 7, 12 and 1% (180 fights each on Standard; the 33, 7 and 3% written before 2026-12-27 were against eighteen Normal types: Base
 # Fixes 012). The engine's AI takes a Plate up when it happens to have the move; a person plans it.
 #
+# ON RUIN IT'S COLD (2026-12-28; Gemini, PF-77 section 7). It is the one floor that gives you something, and there is nobody left in the
+# stands for it to be warm for. A Plate that falls goes cold: you can't take it up, so no x1.5 and no gift. The three teams are beaten 6, 8
+# and 1% of the time there, and it was 4, 12 and 1% with the floor still giving (180 fights each on Standard, the same seeds, on Ruin).
+#
 # Prismfall::Eighteen (Bosses 122) starts it, on the stage that belongs to the team.
 # Family: Magical. Backdrop: the Prism Arena's until Gemini's is drawn. Test: tools/harness/run_altar_floor.rb.
 #===============================================================================
@@ -42,6 +46,8 @@ module FieldEffects
 
     def yours?(battler); return battler && battler.idxOwnSide == 0; end
 
+    def cold?; return defined?(Prismfall::Tallies) && Prismfall::Tallies.ruin? ? true : false; end
+
     # The Plate of an Arceus: what it holds, or nil for the one that needs none (Normal).
     def plate_of(pkmn)
       item = GameData::Item.try_get(pkmn.item_id || pkmn.initialItem) rescue nil
@@ -57,6 +63,10 @@ module FieldEffects
         s[:seen] << i
         type, plate = plate_of(pkmn)
         next if !type
+        if cold?
+          battle.pbDisplay(FieldEffects.format("The fallen {1} goes cold on the stone. The floor offers you nothing.", GameData::Item.get(plate).name))
+          next
+        end
         s[:down][type] = plate
         battle.pbDisplay(FieldEffects.format("The {1} drops free of the ring and settles on the altar stone.", GameData::Item.get(plate).name))
       end
@@ -133,6 +143,16 @@ FieldEffects.register(:ALTAR_FLOOR,
              :intro_message => "The light drains out of the floor. The Eclipse holds the Plates of night and steel." },
       3 => { :description => "The Dawn: a Plate taken up gives the Pokemon a quarter of its HP.",
              :intro_message => "The floor warms to gold. The Dawn holds the last Plates, and Arceus's own heart." }
+    },
+    :ruin => {                                                                                # what the Field Notes say of it there, and the Dawn's first line
+      :description => "Under the Eighteen. When an Arceus falls its Plate goes cold on the floor, and the floor gives you nothing. Arceus keeps its own type here.",
+      :notes       => ["When an Arceus falls, its Plate goes cold. Nobody can take it up.",
+                       "Arceus keeps the type of its own Plate.",
+                       "Magical Seed: +1 Sp. Def."],
+      :stages      => {
+        2 => { :intro_message => "The light drains out of the floor. The Eclipse holds the Plates of night and steel." },
+        3 => { :intro_message => "The floor stays cold. The Dawn holds the last Plates, and Arceus's own heart." }    # Gemini's "warms to gold", which it doesn't
+      }
     }
   }
 )

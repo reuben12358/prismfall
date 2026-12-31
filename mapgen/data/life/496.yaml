@@ -1,0 +1,23 @@
+# Who lives on map 496.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KECLEON, at: [21, 25], does: stands, path: [], face: down, shy: 3, why: "has a stall of its own and won't say what it paid for any of it"}
+- {who: KECLEON, at: [26, 25], does: stands, path: [], face: down, shy: 3, why: "is its brother, and will tell you the other one's a swindle"}
+- {who: MACHOKE, at: [38, 17], does: walks, path: [[16, 16]], face: left, shy: 3, why: "carries for whoever pays"}
+- {who: MUDSDALE, at: [45, 18], does: stands, path: [], face: right, shy: 3, why: "has brought the flour, and is going back up to the square with the next lot"}
+- {who: AIPOM, at: [35, 17], does: bolts, path: [], face: left, shy: 3, why: "has had an apple off the green stall and is not stopping"}
+- {who: GROWLITHE, at: [38, 20], does: stands, path: [], face: up, shy: 3, why: "saw it, and is counting to three"}
+- {who: GUMSHOOS, at: [20, 21], does: walks, path: [[20, 24]], face: down, shy: 3, why: "is the inspector: looks at everybody's scales, twice"}
+- {who: SNORLAX, at: [9, 22], does: sleeps, path: [], face: down, shy: 3, why: "sat down behind the bakery in the spring; people go round"}
+- {who: SABLEYE, at: [41, 33], does: stands, path: [], face: up, shy: 3, why: "has its nose on the lapidary's window, and is not allowed in"}
+- {who: FARFETCHD, at: [14, 25], does: stands, path: [], face: down, shy: 3, why: "sells leeks, and has its eye on you"}
+- {who: MILTANK, at: [34, 25], does: stands, path: [], face: down, shy: 3, why: "is the dairy"}
+- {who: PERSIAN, at: [29, 11], does: sleeps, path: [], face: left, shy: 3, why: "is the Clerk-Superior's, and lies on whatever has just been filed"}
+- {who: PIDOVE, at: [24, 25], does: bolts, path: [], face: left, shy: 3, why: "has what falls off the pie stall"}
+- {who: PIDOVE, at: [22, 19], does: bolts, path: [], face: right, shy: 3, why: "has what falls off the other one"}
+- {who: MAUSHOLD, at: [11, 31], does: stands, path: [], face: left, shy: 3, why: "is waiting for a table for four"}
+- {who: SINISTEA, at: [9, 34], does: stands, path: [], face: down, shy: 3, why: "is one of the cups that did not get washed up"}
+- {who: MIMIKYU, at: [13, 34], does: stands, path: [], face: up, shy: 3, why: "came to see if they did a better one"}
+- {who: SMEARGLE, at: [21, 32], does: stands, path: [], face: left, shy: 3, why: "letters the price cards, and spells it how it sounds"}
+- {who: ORANGURU, at: [26, 32], does: stands, path: [], face: left, shy: 3, why: "has read every one of the archivist's discs and thinks they were better in the original"}
+- {who: CHANSEY, at: [9, 26], does: stands, path: [], face: right, shy: 3, why: "is helping the apothecary, and gives half of it away"}
+- {who: GREEDENT, at: [5, 26], does: stands, path: [], face: up, shy: 3, why: "is at the baker's window with something behind its back"}
+- {who: TAUROS, at: [44, 33], does: sleeps, path: [], face: down, shy: 3, why: "has the afternoon off"}

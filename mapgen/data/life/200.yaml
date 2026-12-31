@@ -1,0 +1,23 @@
+# Who lives on map 200.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PERSIAN, at: [21, 15], does: sleeps, path: [], face: right, shy: 3, why: "on the best carpet, which has been unsellable for a year"}
+- {who: TORKOAL, at: [27, 13], does: stands, path: [], face: right, shy: 3, why: "keeps the carpet-seller's kettle hot"}
+- {who: LUCARIO, at: [34, 8], does: stands, path: [], face: down, shy: 3, why: "stands at the tombs; nobody asked it to"}
+- {who: RIOLU, at: [33, 9], does: stands, path: [], face: down, shy: 3, why: "learning to stand like that"}
+- {who: YAMASK, at: [41, 6], does: flies, path: [[38, 8], [43, 8]], face: left, shy: 3, why: "lives there, or did"}
+- {who: KABUTO, at: [9, 13], does: grazes, path: [], face: right, shy: 3, why: "woke up in the lab last week and is still looking for the sea"}
+- {who: GOLDEEN, at: [24, 23], does: swims, path: [[26, 22], [24, 22]], face: right, shy: 3, why: "came up from the well in somebody's bucket"}
+- {who: AIPOM, at: [22, 26], does: stands, path: [], face: right, shy: 3, why: "working out how to get at the dates"}
+- {who: AIPOM, at: [30, 24], does: stands, path: [], face: left, shy: 3, why: "keeping the date-seller busy"}
+- {who: DONPHAN, at: [9, 27], does: stands, path: [], face: left, shy: 3, why: "in the shafts since dawn, and the wagon isn't loaded"}
+- {who: MUDBRAY, at: [7, 26], does: grazes, path: [], face: right, shy: 3, why: "hers, and in the way"}
+- {who: GOGOAT, at: [24, 38], does: walks, path: [[24, 33], [18, 30], [18, 26]], face: up, shy: 3, why: "milk for the market, up from the lower street and down again"}
+- {who: SPHEAL, at: [27, 33], does: sleeps, path: [], face: left, shy: 3, why: "asleep where the ice used to be"}
+- {who: SWINUB, at: [30, 32], does: stands, path: [], face: down, shy: 3, why: "standing in the puddle, looking at it"}
+- {who: DACHSBUN, at: [35, 39], does: sleeps, path: [], face: left, shy: 3, why: "against the bakery wall, because it's warm even before the embers are lit"}
+- {who: FIDOUGH, at: [34, 39], does: stands, path: [], face: up, shy: 3, why: "hers, waiting for the first loaf"}
+- {who: LEAVANNY, at: [38, 37], does: stands, path: [], face: right, shy: 3, why: "pegs out the weaver's linen"}
+- {who: CUBONE, at: [7, 33], does: stands, path: [], face: right, shy: 3, why: "sits by the ribs all day"}
+- {who: DRILBUR, at: [9, 30], does: stands, path: [], face: down, shy: 3, why: "Sahar's, digging to a string line"}
+- {who: DRILBUR, at: [5, 32], does: stands, path: [], face: down, shy: 3, why: "Sahar's, and off the line"}
+- {who: TAILLOW, at: [22, 16], does: flies, path: [[30, 14], [36, 20], [26, 25], [18, 24]], face: right, shy: 3, why: "in and out under the sails"}
+- {who: TAILLOW, at: [38, 21], does: flies, path: [[30, 26], [20, 20], [30, 17]], face: left, shy: 3, why: "after the other one"}

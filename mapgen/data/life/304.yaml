@@ -1,0 +1,20 @@
+# Who lives on map 304.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAMOSWINE, at: [37, 18], does: stands, path: [], face: right, shy: 3, why: "is in harness, and waits for the horn"}
+- {who: MAMOSWINE, at: [43, 18], does: stands, path: [], face: right, shy: 3, why: "is at the head of the line, and leans on the traces"}
+- {who: WYRDEER, at: [27, 17], does: walks, path: [[32, 18], [35, 22], [33, 26], [28, 30], [21, 31]], face: right, shy: 3, why: "goes round with the post-sled as far as the hole, and is the only one who has learnt to come back backwards"}
+- {who: HERDIER, at: [28, 22], does: stands, path: [], face: left, shy: 3, why: "is the handler's lead dog, and is looking at him"}
+- {who: LILLIPUP, at: [29, 23], does: grazes, path: [], face: down, shy: 3, why: "wants to be a lead dog"}
+- {who: CUBCHOO, at: [19, 23], does: stands, path: [], face: up, shy: 3, why: "is listening to the storyteller with its nose running"}
+- {who: SWINUB, at: [20, 23], does: stands, path: [], face: up, shy: 3, why: "is listening to the storyteller"}
+- {who: SNOVER, at: [21, 23], does: stands, path: [], face: up, shy: 3, why: "has heard it before, and knows the dragon's part by heart"}
+- {who: THIEVUL, at: [20, 26], does: bolts, path: [], face: down, shy: 3, why: "is waiting for the fishmonger to look round"}
+- {who: ROOKIDEE, at: [26, 26], does: bolts, path: [], face: down, shy: 3, why: "is after the crumbs under the tables"}
+- {who: ROOKIDEE, at: [28, 27], does: bolts, path: [], face: down, shy: 3, why: "is after the crumbs under the tables"}
+- {who: FURFROU, at: [34, 30], does: stands, path: [], face: left, shy: 3, why: "stands by the furrier's rack all day and is taken for the best coat on it"}
+- {who: ABOMASNOW, at: [28, 32], does: sleeps, path: [], face: down, shy: 3, why: "was ploughed up with the bank, and has not noticed"}
+- {who: SEEL, at: [14, 30], does: swims, path: [[16, 31], [14, 32]], face: down, shy: 3, why: "has had the cushions off the sled that went in"}
+- {who: DEWGONG, at: [8, 34], does: swims, path: [[14, 34], [4, 34]], face: right, shy: 3, why: "comes under the ice from the harbour, now that there are places to come up"}
+- {who: URSARING, at: [19, 10], does: stands, path: [], face: down, shy: 3, why: "bends the runners for the wright.  He does it by hugging them"}
+- {who: TEDDIURSA, at: [27, 9], does: sleeps, path: [], face: down, shy: 3, why: "has been left the honey-pot"}
+- {who: FROSMOTH, at: [30, 20], does: flies, path: [[24, 21], [17, 17], [31, 16]], face: down, shy: 3, why: "goes from fire to fire, and is not a moth that burns"}
+- {who: SLUGMA, at: [28, 10], does: stands, path: [], face: right, shy: 3, why: "is the inn's, and keeps the top of the steps from icing over"}

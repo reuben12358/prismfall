@@ -1,0 +1,11 @@
+# Who lives on map 347.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HONEDGE, at: [26, 11], does: stands, path: [], face: down, shy: 3, why: "the other side of the door from the Aegislash, and some way off being one"}
+- {who: KLEFKI, at: [16, 11], does: stands, path: [], face: right, shy: 3, why: "has a key to a building with no walls"}
+- {who: MIMIKYU, at: [13, 22], does: stands, path: [], face: down, shy: 3, why: "behind the veil, it thinks"}
+- {who: GREAVARD, at: [29, 19], does: sleeps, path: [], face: up, shy: 3, why: "somebody went down the stair and said to stay"}
+- {who: LITWICK, at: [29, 22], does: stands, path: [], face: up, shy: 3, why: "lit for somebody"}
+- {who: LITWICK, at: [30, 22], does: stands, path: [], face: up, shy: 3, why: "lit for somebody else"}
+- {who: CHANDELURE, at: [26, 17], does: flies, path: [[26, 16], [26, 17]], face: down, shy: 3, why: "hangs in the crypt window; lit so long ago that it stayed"}
+- {who: DUSKULL, at: [24, 25], does: flies, path: [[24, 27], [22, 25], [24, 25]], face: down, shy: 3, why: "under the neck of rock, saying names"}
+- {who: FROSMOTH, at: [7, 18], does: flies, path: [[9, 20], [6, 20], [7, 18]], face: down, shy: 3, why: "over the pool; it has no reflection either"}
+- {who: CARBINK, at: [11, 22], does: stands, path: [], face: up, shy: 3, why: "in with the crystals, where it does not think it shows"}

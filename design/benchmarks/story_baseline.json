@@ -20,19 +20,19 @@
   "scenes": 6
  },
  "6": {
-  "lines": 105,
+  "lines": 109,
   "scenes": 8
  },
  "7": {
-  "lines": 63,
-  "scenes": 6
+  "lines": 69,
+  "scenes": 7
  },
  "8": {
   "lines": 86,
   "scenes": 6
  },
  "9": {
-  "lines": 97,
+  "lines": 108,
   "scenes": 6
  },
  "10": {
@@ -44,7 +44,7 @@
   "scenes": 7
  },
  "12": {
-  "lines": 76,
+  "lines": 83,
   "scenes": 4
  },
  "13": {
@@ -52,11 +52,11 @@
   "scenes": 7
  },
  "14": {
-  "lines": 32,
-  "scenes": 4
+  "lines": 107,
+  "scenes": 8
  },
  "15": {
-  "lines": 67,
+  "lines": 69,
   "scenes": 5
  },
  "16": {
@@ -64,19 +64,19 @@
   "scenes": 4
  },
  "17": {
-  "lines": 71,
+  "lines": 75,
   "scenes": 3
  },
  "18": {
-  "lines": 51,
+  "lines": 54,
   "scenes": 4
  },
  "19": {
-  "lines": 39,
+  "lines": 41,
   "scenes": 4
  },
  "20": {
-  "lines": 71,
+  "lines": 78,
   "scenes": 2
  }
 }

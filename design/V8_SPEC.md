@@ -37,7 +37,7 @@ Names nobody uses any more: The Living Migration (1A), The Eighteenth Altar (1B)
 |---|---|---|---|---|---|
 | I | The Open Road | | the shared road, 1 to 20 | everybody | built |
 | II | Accord Oversight | 5 | 5, 15, 20 | the sums at 3 or more in Act I, and saying yes to Orin at the Ossuary | paper |
-| III | Behind the Glass | 9 | 9, 14, 20 | two of the three sightings, land and people at 5 or more together by Chapter 8, not on Route II, and following Ilana | paper |
+| III | Behind the Glass | 9 | 9, 14, 20 | two of the three sightings (149, 160, 180), land and people at 5 or more together by Chapter 8, not on Route II, and following Ilana | paper |
 | IV | Ruin | 12 | 12, 16, 20 | past the tipping point at the Veiled Throne, and taking the Plate for yourself. From any of the other three | built |
 
 - **A route owns three chapters. It doesn't stage the others again.** Everywhere else it's the shared road, with a handful of lines changed where the company is
@@ -103,18 +103,29 @@ For a built row the check has to find the words in the file. For a paper row it 
 | 1E, the door and the two fights | built | `:ch20_door, :alone` | `mapgen/layouts/story_reboot_ch20.py` |
 | Seventeen Plates and eighteen types, said at the Altar | built | `Normal is Arceus's own` | `mapgen/layouts/story_reboot_ch20.py` |
 | The credits, then the roads not taken | built | `pf_roads_not_taken` | `mapgen/layouts/story_reboot_ch20.py` |
-| Tessa on who you're becoming, after Chapters 4 and 8 | built | `Beliefs.leaning` | `mapgen/layouts/story_zzz_drift.py` |
+| Tessa and Mila on who you're becoming, after Chapter 4 | built | `Beliefs.leaning` | `maps_out/Data/Map180.rxdata` |
+| Tessa on it again, after Chapter 8 | built | `Beliefs.leaning` | `maps_out/Data/Map680.rxdata` |
 | Vex says back what you did, at the throne, if you're past the tipping point | built | `def vex_pitch` | `mapgen/layouts/story_zzz_tipping_point.py` |
 | Frostwick is asked on every road, Reid's or not | built | `rb_ch10_reid_back` | `mapgen/layouts/story_reboot_ch10.py` |
 | The three sightings (149, 160, 180) | built | `rb_anom_3` | `mapgen/layouts/story_zzz_sightings.py` |
 | Ilana off the clock in Mirefen | built | `rb_ilana_ch6_seen` | `mapgen/layouts/story_zzz_sightings.py` |
 | Ilana wrong about the Crucible, on the bridge | built | `rb_ilana_ch8_seen` | `mapgen/layouts/story_reboot_ch8.py` |
+| Ilana, her Gardevoir and a burned Maschiff at Lake Sallow, in Chapter 7. Nothing to do with the Directorate | built | `rb_ilana_ch7_sallow` | `maps_out/Data/Map641.rxdata` |
+| The fall that runs upward, at Prism Falls, in Chapter 9. It isn't one of the three sightings | built | `rb_anom_prism` | `maps_out/Data/Map681.rxdata` |
+| Orin's forty years, 1: the manifest a clerk drops in Mirefen, with his initials on it | built | `Saltmere Tide Stone siphon transfer` | `maps_out/Data/Map220.rxdata` |
+| 2: Harlan puts the ledger to him at the throne, and says what Zygarde has done for the seam for twelve years | built | `left Zygarde holding the seam` | `maps_out/Data/Map349.rxdata` |
+| 3: Celestine's root-logs name him, and she tells you Crownhaven's order to blast the Gates | built | `Orin drained it himself` | `maps_out/Data/Map440.rxdata` |
+| 4: he says so himself, before he offers you the seat | built | `I tapped the Tide Stone` | `maps_out/Data/Map491.rxdata` |
+| Chapter 14, in Gravenmoor: Juno at the gate, Ilana's aunt by the hospice, the bells and what Giratina is | built | `Giratina folded this realm` | `maps_out/Data/Map380.rxdata` |
+| Ysolde tells you about the seam and the order to blast the Gates, in the hospice | built | `Crownhaven keeps an old standing order` | `maps_out/Data/Map384.rxdata` |
+| and on Ruin, on the step of it | built | `standing order is to blast the Gates shut` | `maps_out/Data/Map380.rxdata` |
+| Juno and Ysolde at the bottom of the stair, after Giratina | built | `Third proof` | `maps_out/Data/Map806.rxdata` |
+| The Quiet Vigil has a lonely pier of its own | built | `Send the quarterly sheets` | `maps_out/Data/Map100.rxdata` |
 | A night by the fire after the war | built | `def camp` | `mapgen/layouts/story_reboot_ch18.py` |
 | The Altar Floor | built | `setBattleRule("field", :ALTAR_FLOOR)` | `plugins/Prismfall Bosses/122_Boss_ArceusEighteen.rb` |
+| On Ruin the Altar Floor is cold: no Plate to take up, and no gift | built | `goes cold on the stone` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
+| Somebody speaks as each of the Eighteen's three teams comes down: Harlan, Orin, and before the Dawn whoever fits who you've been. Nobody on Ruin | built | `EighteenVoices.say` | `plugins/Prismfall Cutscenes/026_RebootStaging_Hooks.rb` |
 | The Altar Floor's own picture | paper | `field_altar_floor` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
-| **Orin's forty years**: that he drained the Tide Stone. The manifest in Mirefen, the ledger at the throne, Celestine's logs, and Orin saying so | paper | `(?i)forty (years\|winters) ago` | `mapgen/layouts/story_reboot_ch6.py`, `mapgen/layouts/story_reboot_ch12.py`, `mapgen/layouts/story_reboot_ch17.py`, `mapgen/layouts/story_reboot_ch20.py` |
-| **The order to blast the Gates**, told on every route | paper | `(?i)standing order\|blast the gates` | `mapgen/layouts/story_*.py` |
-| **What Zygarde has done for the seam** for twelve years | paper | `(?i)hold(s\|ing)? the seam\|cells? in(to)? the seam` | `mapgen/layouts/story_*.py` |
 | Dr. Solis beside the Ruin player | paper | `P\('SOLIS'` | `mapgen/layouts/story_reboot_ch16.py`, `mapgen/layouts/story_reboot_ch17.py` |
 | Route II | paper | `The Unchained Sky` | `plugins/Prismfall Core/059_RebootLedger.rb` |
 | Route III | paper | `Spring Behind the Glass` | `plugins/Prismfall Core/059_RebootLedger.rb` |

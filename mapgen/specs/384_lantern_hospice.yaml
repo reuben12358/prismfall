@@ -162,7 +162,7 @@ events:
           who: RB Ysolde (Hospice)
           route: [turn_left]
           wait: true
-      - '\pf[YSOLDE,neutral]Ysolde: Another traveller wandered in out of the moor mist an hour ago—stubborn boots, ink-stained sleeves.'
+      - '\pf[YSOLDE,neutral]Ysolde: Another traveller came in from the moor mist earlier: muddy boots, ink-stained sleeves.'
       - if: pfm?(:rb_tessa_split)
         then:
         - {se: Anim/Water2}
@@ -181,20 +181,14 @@ events:
             who: RB Tessa (Hospice)
             route: [turn_right]
             wait: true
-        - '\pf[TESSA,serious]Tessa: Don''t look surprised, \PN. We don''t have to walk together to chase the same ghosts through this fog.'
-        - 'Tessa: Directorate scouts turned back from the Barrow steps an hour ago. Whatever''s down there rattled them badly.'
-        - '\pf[TESSA,neutral]Tessa: Earn Ysolde''s badge and see for yourself. Just don''t expect me to cover your flank on the way out.'
+        - '\pf[TESSA,deadpan]Tessa: Don''t look surprised, \PN. We don''t have to walk together to hunt the same ghosts.'
+        - 'Tessa: Directorate scouts bolted off the Barrow steps an hour ago. Something rattled them bad.'
         - move:
-            who: RB Tessa (Hospice)
-            route:
-            - through_on
-            - down
-            - right 2
-            - down
-            - {opacity: 0}
+            who: RB Juno (Hospice)
+            route: [turn_left]
             wait: true
-        - {se: Door exit}
-        - {wait: 10}
+        - '\pf[JUNO,sad]Juno: Tessa, please, you''re shivering. At least take a cup of ginger broth before you go.'
+        - '\pf[TESSA,neutral]Tessa: I''m fine, Juno. Earn Ysolde''s badge, \PN. Don''t expect me watching your back.'
         else:
         - {se: Anim/Water2}
         - move:
@@ -211,10 +205,117 @@ events:
             who: RB Tessa (Hospice)
             route: [turn_right, right, up, right]
             wait: true
-        - '\pf[TESSA,neutral]Tessa: Glad you made it through the fog, \PN. Half the trail-markers out on Downflame Road vanished overnight.'
-        - '\pf[TESSA,serious]Tessa: I followed Orin''s survey flags all the way to the Barrow steps—and found out his teams won''t go near the arch.'
-        - 'Tessa: Whatever sleeps beneath Gravenmoor actually scares the Directorate. Which tells me we''re in the right place.'
-        - '\pf[TESSA,happy]Tessa: Win Ysolde''s badge and steady your squad. I''ll keep an eye on the moor road till you''re back.'
+        - '\pf[TESSA,neutral]Tessa: Glad you made it through the fog, \PN. Half Downflame''s markers vanished overnight.'
+        - '\pf[TESSA,deadpan]Tessa: I tracked Orin''s flags to the Barrow arch. His teams refuse to cross the steps.'
+        - 'Tessa: Whatever sleeps under Gravenmoor scares the Directorate. Means we''re in the right town.'
+        - move:
+            who: RB Juno (Hospice)
+            route: [turn_left]
+            wait: true
+        - '\pf[JUNO,happy]Juno: Tessa! Your boots are leaking peat across Ysolde''s rug. Sit by the hearth two minutes!'
+        - '\pf[TESSA,smug]Tessa: My boots are fine, Juno. Keep your moss jars away from my notebook.'
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Juno (Hospice)
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Corvin (Hospice)
+          route: [turn_down]
+          wait: true
+      - '\pf[CORVIN,deadpan]Corvin: I brought three crates of carbolic salve from Mirefen, and nobody mentioned the damp.'
+      - move:
+          who: RB Shuppet (Hospice)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 5
+          - down 2
+          - turn_right
+          wait: true
+      - {se: Cries/SHUPPET}
+      - {se: GUI storage pick up}
+      - move:
+          who: RB Shuppet (Hospice)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - anim: [RB Corvin (Hospice), 3]
+      - move:
+          who: RB Corvin (Hospice)
+          route: [turn_left]
+          wait: true
+      - move:
+          who: RB Shuppet (Hospice)
+          route:
+          - through_on
+          - {speed: 5}
+          - left 5
+          - up 2
+          - turn_down
+          - {speed: 3}
+          wait: false
+      - '\pf[CORVIN,surprised]Corvin: Oi! My ginger biscuits! That Shuppet just picked my coat pocket clean!'
+      - move:
+          who: RB Ysolde (Hospice)
+          route: [turn_left]
+          wait: true
+      - '\pf[YSOLDE,happy]Ysolde: Forgive her, Doctor Mott. She smells clove and brown sugar from three cots away.'
+      - move:
+          who: RB Corvin (Hospice)
+          route: [turn_right]
+          wait: true
+      - '\pf[CORVIN,deadpan]Corvin: Honestly? Better manners than Crownhaven''s auditors. At least ghosts eat what they steal.'
+      - '\pf[JUNO,happy]Juno: Hah! Should''ve wrapped them in waxed cloth, Corvin. Nothing in a clinic survives ginger.'
+      - move:
+          who: RB Corvin (Hospice)
+          route: [turn_down]
+          wait: true
+      - if: pfm?(:rb_tessa_split)
+        then: ['\pf[TESSA,deadpan]Tessa: ...Hmph. Keep your pockets buttoned, doc.']
+        else: ['\pf[TESSA,happy]Tessa: First honest laugh since Cragholm. Don''t worry, doc, I''ll buy you a fresh tin.']
+      - {wait: 14}
+      - move:
+          who: RB Ysolde (Hospice)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[YSOLDE,sad]Ysolde: You saw my cots fill whenever Orin pulls a Plate, \PN. Hear the rest of it.'
+      - 'Ysolde: Twelve years ago, when the Bleed began fraying Antumbra, Harlan came through Gate A alone.'
+      - '\pf[YSOLDE,deadpan]Ysolde: Until Lucent, his Zygarde fed its cells into the seam, holding the seam shut by will.'
+      - move:
+          who: RB Corvin (Hospice)
+          route: [turn_right]
+          wait: true
+      - '\pf[CORVIN,shocked]Corvin: Wait. Zygarde isn''t just patrolling borders? It''s been acting as Antumbra''s stitchwork?'
+      - '\pf[YSOLDE,sad]Ysolde: Quietly, without a single thank-you from the Council. And there is a worse clause on file.'
+      - 'Ysolde: If Antumbra''s cracks ever reach Elowen, Crownhaven keeps an old standing order.'
+      - '\pf[YSOLDE,angry]Ysolde: Their engineers are instructed to blast the Gates shut from outside and bury this kingdom.'
+      - anim: [RB Juno (Hospice), 3]
+      - '\pf[JUNO,shocked]Juno: Blast the Gates?! With Gravenmoor and Lucent full of families, and Mrs. Mara right outside!'
+      - '\pf[CORVIN,deadpan]Corvin: Tidy Crownhaven triage. Cut off the limb so the capital never feels the chill.'
+      - '\pf[TESSA,angry]Tessa: Damn them. Not a line in the charter, and they''ve had strike teams slated to seal the Gates.'
+      - if: pfm?(:rb_tessa_split)
+        then:
+        - 'Tessa: I''m logging every word of that. Stay out of my way at the Barrow.'
+        - move:
+            who: RB Tessa (Hospice)
+            route:
+            - through_on
+            - down
+            - right 2
+            - down
+            - {opacity: 0}
+            wait: true
+        else:
+        - 'Tessa: I''m logging every word of that. Win Ysolde''s badge. I''ll watch the Barrow lane.'
         - move:
             who: RB Tessa (Hospice)
             route:
@@ -223,8 +324,17 @@ events:
             - down 3
             - {opacity: 0}
             wait: true
-        - {se: Door exit}
-        - {wait: 10}
+      - {se: Door exit}
+      - {wait: 10}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - move:
+          who: RB Corvin (Hospice)
+          route: [turn_down]
+          wait: true
+      - '\pf[CORVIN,neutral]Corvin: I''ll finish shelving Ysolde''s tonics before catching the Gate B coach home. Mind yourself.'
       - move:
           who: RB Ysolde (Hospice)
           route: [face_player]
@@ -233,15 +343,15 @@ events:
           who: player
           route: [turn_right]
           wait: true
-      - '\pf[YSOLDE,happy]Ysolde: The living always hurry so loudly through fog. Meet me inside the Hollow Cathedral when your lantern is steady.'
-      - 'Ysolde: Let the quiet test whether you carry anger, \PN—or care.'
+      - '\pf[YSOLDE,happy]Ysolde: The living hurry so loudly through fog. Meet me in the Hollow Cathedral when ready.'
+      - 'Ysolde: Let the quiet test whether you bring anger, \PN, or care.'
       - var: [RB_CH14_STEP, 1]
     trigger: autorun
     move: fixed
     graphic: {sprite: YSOLDE, dir: up}
     cond:
       var: [STORY_CHAPTER, 14]
-  - commands: ['\pf[YSOLDE,neutral]Ysolde: The Hollow Cathedral waits north of the plaza, \PN. Listen to the bells before you knock.']
+  - commands: ['\pf[YSOLDE,neutral]Ysolde: The Hollow Cathedral sits north of the square, \PN. Listen to the bells first.']
     trigger: action
     move: fixed
     graphic: {sprite: YSOLDE, dir: down}
@@ -436,5 +546,61 @@ events:
     move: fixed
     cond:
       var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
+- type: event
+  name: RB Juno (Hospice)
+  at: [13, 13]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: up}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - '\pf[JUNO,neutral]Juno: I rode up from Verdance with clean moss-salve and peat jars for Ysolde''s patients.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: up}
+    cond:
+      var: [RB_CH14_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
+  story: reboot_ch14
+- type: event
+  name: RB Corvin (Hospice)
+  at: [11, 9]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: up}
+    cond:
+      var: [STORY_CHAPTER, 14]
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - '\pf[CORVIN,neutral]Corvin: I''ll finish shelving Ysolde''s tonics before catching the Gate B coach home. Mind yourself.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: up}
+    cond:
+      var: [RB_CH14_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 2]
   story: reboot_ch14
 raw: data/raw/384.npy

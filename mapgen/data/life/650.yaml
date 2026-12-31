@@ -1,0 +1,29 @@
+# Who lives on map 650.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PAWNIARD, at: [27, 18], does: stands, path: [], face: down, shy: 3, why: "steel stops at the top step, and it is steel all the way through"}
+- {who: INDEEDEE, at: [34, 17], does: walks, path: [[24, 18], [34, 17], [44, 17]], face: down, shy: 3, why: "carries towels from the bathhouse, for ever"}
+- {who: MANKEY, at: [34, 22], does: sleeps, path: [], face: down, shy: 3, why: "the only way it ever sleeps"}
+- {who: MANKEY, at: [34, 23], does: sleeps, path: [], face: down, shy: 3, why: "the same"}
+- {who: PRIMEAPE, at: [33, 22], does: sleeps, path: [], face: down, shy: 3, why: "their mother; do not splash"}
+- {who: DARUMAKA, at: [52, 21], does: stands, path: [], face: left, shy: 3, why: "seeing how long it can stand next to the hot one"}
+- {who: MAGMAR, at: [33, 30], does: stands, path: [], face: right, shy: 3, why: "is holding both towels and not saying anything"}
+- {who: POLIWHIRL, at: [30, 29], does: swims, path: [[30, 31], [30, 28], [40, 28]], face: down, shy: 3, why: "does lengths"}
+- {who: QUAGSIRE, at: [34, 28], does: swims, path: [[35, 28]], face: down, shy: 3, why: "has been in since Tuesday"}
+- {who: CHARMELEON, at: [44, 31], does: stands, path: [], face: right, shy: 3, why: "the legion's; staring"}
+- {who: IVYSAUR, at: [46, 31], does: stands, path: [], face: left, shy: 3, why: "Elowen's; staring back; they will share the soap in the end"}
+- {who: SNORLAX, at: [38, 36], does: swims, path: [[39, 36]], face: down, shy: 3, why: "when it got in, the pool below filled up"}
+- {who: MARILL, at: [44, 36], does: swims, path: [[46, 36], [42, 35]], face: down, shy: 3, why: "bobbing"}
+- {who: AZUMARILL, at: [34, 36], does: swims, path: [[36, 35]], face: down, shy: 3, why: "keeping an eye on the bobbing"}
+- {who: PSYDUCK, at: [47, 35], does: swims, path: [[47, 36]], face: down, shy: 3, why: "for once nothing hurts"}
+- {who: MEDITITE, at: [34, 48], does: stands, path: [], face: down, shy: 3, why: "at the end of the jetty, where it is quiet"}
+- {who: LAPRAS, at: [45, 53], does: swims, path: [[28, 54], [45, 54]], face: down, shy: 3, why: "the ferry is suspended, so it is doing what it can"}
+- {who: SWANNA, at: [38, 46], does: swims, path: [[45, 47], [44, 45]], face: down, shy: 3, why: "a pair, keeping their distance from the Lapras"}
+- {who: SWANNA, at: [39, 45], does: swims, path: [[46, 47], [45, 45]], face: down, shy: 3, why: "the other of the pair"}
+- {who: SAWSBUCK, at: [12, 34], does: grazes, path: [], face: down, shy: 3, why: "Elowen's camp came on it"}
+- {who: BELLOSSOM, at: [13, 49], does: stands, path: [], face: right, shy: 3, why: "practising, by lantern"}
+- {who: BELLOSSOM, at: [18, 49], does: stands, path: [], face: left, shy: 3, why: "practising the other half"}
+- {who: CHERUBI, at: [8, 44], does: bolts, path: [], face: down, shy: 3, why: "under the maples"}
+- {who: GROWLITHE, at: [60, 33], does: stands, path: [], face: down, shy: 3, why: "on guard over a line of tents with nobody in them"}
+- {who: RAPIDASH, at: [65, 36], does: grazes, path: [], face: down, shy: 3, why: "an officer's"}
+- {who: MUNCHLAX, at: [57, 30], does: stands, path: [], face: up, shy: 3, why: "eggs, boiled in the spring, two for one"}
+- {who: BIDOOF, at: [28, 45], does: swims, path: [[28, 47], [27, 46]], face: down, shy: 3, why: "is looking at the jetty in a way the bath-keeper does not like"}
+- {who: WOOPER, at: [50, 43], does: grazes, path: [], face: down, shy: 3, why: "waiting to be old enough for the middle pool"}

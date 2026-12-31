@@ -1913,7 +1913,7 @@ events:
                 who: player
                 route: [turn_left, wait 6]
                 wait: true
-            - choices: [Stay on my flank. We break both of them here., Clear both stand doors. I'll take these two alone.]
+            - choices: [Stay on my flank. We break both of them here., Three towns are waiting out there. Lead them out. I'll hold here.]
               branches:
               - - {script: 'pf_choose(:ch20_door, :together)'}
               - - {script: 'pf_choose(:ch20_door, :alone)'}
@@ -1944,7 +1944,7 @@ events:
                 who: RB Solis (Crucible)
                 route: [turn_down, wait 6, down]
                 wait: true
-            - '\pf[SOLIS,serious]Dr. Solis: Clearing the stands at your own expense? Poor math. Dropping governors, full output!'
+            - '\pf[SOLIS,serious]Dr. Solis: Sending your backup to herd civilians? Brave math. Dropping governors, full output!'
             - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:DOCTOR_SOLIS, "Dr. Solis", 3)
               then:
               - move:
@@ -2134,15 +2134,17 @@ events:
               route: [turn_left]
               wait: true
           - {wait: 6}
-          - '\pf[ORIN,neutral]Director Orin: I watched Saltmere''s tides die. I watched Frostwick''s winter clinics go dark while the Council argued.'
-          - '\pf[ORIN,neutral]Director Orin: I watched Ashkaar and Isenmar bury their young over shrinking miracles. I swore I would end that hunger.'
+          - '\pf[ORIN,sad]Director Orin: Forty winters ago, Zenith froze and ice choked Elowen''s ports. I tapped the Tide Stone.'
+          - 'Director Orin: I did it to keep winter clinics warm while the Council argued. That pull cracked the balance.'
+          - '\pf[ORIN,neutral]Director Orin: Twelve years it''s bled because of me. I built the Crucible so nobody else pays my debt.'
+          - 'Director Orin: Ashkaar and Isenmar buried their young over shrinking miracles. I won''t let it continue.'
           - move:
               who: RB Orin (Crucible)
               route: [turn_down, wait 4, down]
               wait: true
-          - '\pf[ORIN,happy]Director Orin: Take the Champion''s seat beside me, \PN. Bind the Jewel with me—no more dead tides, no more freezing roofs.'
-          - '\pf[ORIN,happy]Director Orin: Your heart, my discipline. Seven kingdoms kept warm forever.'
-          - choices: [Refuse Orin's seat — fight for Velmora's Open Sky, Accept Director Orin Vey's Gilded Seat]
+          - '\pf[ORIN,happy]Director Orin: Take the seat beside me, \PN. Bind the Jewel: no dead tides, no freezing roofs.'
+          - 'Director Orin: Your nerve, my discipline. Seven kingdoms kept warm forever.'
+          - choices: [Refuse Orin's seat. Let Velmora answer for itself., Accept Director Orin Vey's Gilded Seat]
             branches:
             - - {script: 'pf_choose(:ch20_seat, :refuse)'}
             - - {script: 'pf_choose(:ch20_seat, :accept)'}

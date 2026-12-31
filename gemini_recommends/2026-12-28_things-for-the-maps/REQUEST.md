@@ -42,6 +42,30 @@ RPG Maker XP autotiles, laid out exactly like the ones in `reference/`: a still 
 
 Any Pokémon that's in one of these (the snowman) is somebody's idea of a Pokémon, not one of ours redrawn.
 
+## 3. Things for the towns (after parts 1 and 2)
+
+Asked for by the people who drew the cities this week.
+
+| File | Size, px | What it is | Where |
+|---|---|---|---|
+| `mp_sovereign_a/b/c.png` | 64 x 96 each | Three different old rulers in stone, on plinths, each with a Pokémon at their feet: one stern, one young, one laughing | The Coronation Road has twelve of them and today they're all one winged statue |
+| `mp_shrine_dark.png` | 64 x 96 | A roadside shrine that isn't lit. Same shape as `reference/shrine_lit.png`, no glow | The Pilgrim Pass: eighteen shrines, and you light them |
+| `mp_ropebridge.png` | 32 x 64, three pieces (left end, middle, right end) | A rope and plank bridge strung between big trees, to hang above your head | Briarwick: the text promises them |
+| `mp_flag_survey.png` | 32 x 64 | A small orange survey flag on a stake | Wherever the Directorate has been measuring |
+| `mp_pylon_gold.png` and `mp_chain_gold.png` | 64 x 128, and 32 x 32 (one link that repeats, across and down) | A Directorate pylon turned to gold, and the links of the Chain | The Ruined Crown |
+| `mp_lantern_string.png` | 32 x 32, three pieces (left, middle, right) | Paper lanterns on a string that sags | Every town. Ours are dead level |
+| `mp_washing_white.png` | 96 x 64 | Big white sheets on a line, moving a little to one side | Sunbleach, the hospice, everywhere |
+| `mp_linen_ground.png` | 96 x 128, autotile | A long sheet of linen pegged out on the ground, creased, with pegs along its edge. In white and in pink | Sunbleach Flats |
+| `mp_window_rock.png` and `mp_door_rock.png` | 32 x 32 and 32 x 64 | A lit window and a small wooden door for a rock face | Barrow Row in Gravenmoor, Cragholm |
+| `mp_backcloth.png` | 192 x 128 | A painted stage backcloth on a frame: a sea that is obviously painted | Saltmere, the pageant |
+| `mp_hedge_green.png` and `mp_hedge_rose.png` | 96 x 128, autotiles | A clipped hedge with proper corners; the same with roses out of control | Verdance, Saltmere's churchyard |
+| `mp_root_flat.png` | 96 x 128, autotile | A root lying across a street, thin, matching the bark of our giant tree (`reference/giant_tree.png`) | Lanternroot, Rootward |
+| `mp_mart_snow.png` | 160 x 160 | The Mart with a foot of snow on it, same door | Rimeholt, Frostwick |
+| `mp_icefloor.png` | 96 x 128, autotile | Ice with snow blown across it that you can walk on without sliding | Rimeholt: the square is a lake |
+| `mp_hive.png` | 32 x 32 | A straw beehive | Gravenmoor |
+| `mp_tidegate.png` | 128 x 128 | A wooden tide gate with a wheel, half open | Saltmere harbour |
+| `mp_moon_water.png` | 128 x 96 | The moon lying in water, round, with two small cuts of ripple across it | Glassmere |
+
 ## Exactly
 
 Same rules as the houses request: draw at half size and double it with nearest-neighbour; light from the top left; outlines in the darkest tone of the thing itself, never black; 4 to 6 tones to a material; painted at midday; its foot on the bottom edge of the canvas; no ground shadow, because the game lays one. The player is 32 x 48 px, so a doorway or an arch is at least that.

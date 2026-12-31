@@ -1,0 +1,15 @@
+# Who lives on map 309.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SNORLAX, at: [24, 18], does: sleeps, path: [], face: down, shy: 3, why: "is asleep where the ice is thinnest.  Nobody can shift him, and everybody goes round on tiptoe"}
+- {who: FLOATZEL, at: [18, 15], does: stands, path: [], face: down, shy: 3, why: "is on duty by the bell, and has never had to go yet"}
+- {who: VANILLITE, at: [15, 14], does: stands, path: [], face: left, shy: 3, why: "stands by the tower because it is warm.  It was taller in the spring"}
+- {who: MACHOKE, at: [20, 13], does: walks, path: [[20, 9], [20, 4]], face: up, shy: 3, why: "carries people's things up to the market side, for nothing"}
+- {who: MACHOP, at: [25, 15], does: stands, path: [], face: up, shy: 3, why: "is guarding the clock till he comes back"}
+- {who: TIMBURR, at: [15, 18], does: stands, path: [], face: left, shy: 3, why: "is adding a board to the bridge.  It was one board shorter yesterday"}
+- {who: SLOWPOKE, at: [19, 23], does: stands, path: [], face: down, shy: 3, why: "has its tail in the warm crack.  Nothing has bitten since the spring, and it's in no hurry"}
+- {who: KRABBY, at: [11, 27], does: bolts, path: [], face: down, shy: 3, why: "lives under the bridge"}
+- {who: CRAMORANT, at: [19, 28], does: stands, path: [], face: right, shy: 3, why: "has something in its bill.  It isn't a fish"}
+- {who: WAILMER, at: [7, 30], does: swims, path: [[5, 30], [8, 29]], face: down, shy: 3, why: "has never been able to get this far in before"}
+- {who: FRILLISH, at: [28, 26], does: swims, path: [[28, 24], [27, 22]], face: up, shy: 3, why: "comes up the crack after dark, and it has been getting dark earlier"}
+- {who: LAPRAS, at: [38, 26], does: swims, path: [[38, 29], [36, 30]], face: left, shy: 3, why: "goes up and down outside the nets, calling for somebody"}
+- {who: CORVISQUIRE, at: [31, 8], does: flies, path: [[33, 13], [31, 5]], face: up, shy: 3, why: "takes bread to the house nobody can get to, so there must be somebody in it"}
+- {who: ESPURR, at: [10, 5], does: stands, path: [], face: down, shy: 3, why: "belongs to one of the lower houses, and has moved in with the neighbours"}

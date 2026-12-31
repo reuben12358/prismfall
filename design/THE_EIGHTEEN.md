@@ -60,6 +60,17 @@ A prepared team, 180 fights a team on Standard and 90 on Hard (`E18_*`; `E18N_*`
 | the Eclipse | 8% | 12% | 0% |
 | the Dawn | 2% | 1% | 0% |
 
+**On Ruin the floor is cold** (Gemini, PF-77; 2026-12-28): a fallen Plate can't be taken up, so there is no x1.5 and no gift. A prepared team on Standard, 180 fights a team, the same seeds:
+
+| | Ruin, the floor still giving | Ruin, the floor cold |
+|---|---|---|
+| the Tide | 4% | 6% |
+| the Eclipse | 12% | 8% |
+| the Dawn | 1% | 1% |
+
+180 fights are worth about 4 points either way, so what the cold floor takes is most likely the Eclipse's shade and not much else. To measure it: `PRISM_RUIN=1 PRISM_PREPARED=1
+PRISM_FIGHTS=E18_TIDE,E18_ECLIPSE,E18_DAWN PRISM_SEEDS=60 PRISM_MODES=STANDARD` (until that day `PRISM_RUIN=1` turned on the route and not the answer at the throne, and the floor stayed warm).
+
 Two or three of the six fall in a lost fight. HP is x0.5 a bar and their offence x0.8 on Standard, as they were set on 2026-12-19 to
 come out at about 7%, which is where they are again.
 

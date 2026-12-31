@@ -9,6 +9,8 @@ what is built. This reads the plugins and the story layers and says where that p
     python3 -I tools/audit/v8_spec.py --theirs   only Gemini's: file, line, and what it should say
 
 A `built` row of section 5 has to find its words in the file; a `paper` row must not find them, so building a thing makes you say so.
+A row about something people say is best looked for on the COMPILED map (maps_out/Data): on 2026-12-28 two sets of lines were in a layer that another layer
+had written over, and nobody had heard them for a day while three documents said built.
 """
 import glob
 import os
@@ -91,7 +93,7 @@ def check_spec(T, names, by_belief, num):
         files = [f for w in re.findall(r'`([^`]+)`', where) for f in (glob.glob(os.path.join(ROOT, w)) or ['?' + w])]
         gone = [f for f in files if f.startswith('?')]
         if gone: bad.append('%s: no such file as %s' % (what, gone[0][1:])); continue
-        text = '\n'.join(re.sub(r'(?m)^\s*#.*$', '', open(f, encoding='utf-8').read()) for f in files)
+        text = '\n'.join(re.sub(r'(?m)^\s*#.*$', '', open(f, encoding='utf-8', errors='replace').read()) for f in files)
         found = re.search(look, text) if state == 'paper' else look in text
         if state == 'built' and not found: bad.append('%s: the spec says built, and "%s" is not in %s' % (what, look, where))
         if state == 'paper' and found: bad.append('%s: the spec says paper, and "%s" is in %s. Built now?' % (what, found.group(0), where))

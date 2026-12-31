@@ -310,24 +310,42 @@ events:
   - commands:
     - if: '!Prismfall::Tallies.ruin?'
       then:
-      - {se: Cries/ZYGARDE}
-      - move:
-          who: RB Zygarde (Processional Plaza)
-          route:
-          - jump: [0, 0]
-          - face_player
-          wait: true
-      - {wait: 8}
-      - move:
-          who: RB Harlan (Processional Plaza)
-          route: [face_player]
-          wait: true
-      - '\pf[HARLAN,happy]Champion Harlan: Opening Day tomorrow. Twelve years wearing this coat, one Opening Day in all of it, and I still can''t sleep the night
-        before.'
-      - '\pf[HARLAN,neutral]Champion Harlan: Remember backstage in Lumen, \PN? Three badges on your clip, ground humming under the city.'
-      - '\pf[HARLAN,happy]Champion Harlan: I hoped you''d make it to this plaza. Didn''t expect you to bring half the continent''s hope with you.'
-      - {script: 'Prismfall::FestivalWeb.lines(Prismfall::FestivalWeb.harlan_says(:bench))'}
-      - '\pf[HARLAN,serious]Champion Harlan: Whatever happens when that bell rings tomorrow—you already walked the road the right way.'
+      - if: pfm?(:rb_ch19_eve) && !pf_chose?(:ch10_mila_split, :stop_solis)
+        then:
+        - move:
+            who: RB Harlan (Processional Plaza)
+            route: [face_player]
+            wait: true
+        - '\pf[HARLAN,deadpan]Champion Harlan: Fourteen cowbells in row three. Security took two, and Mila''s gran smuggled six more in a loaf.'
+        - {se: Cries/ZYGARDE}
+        - move:
+            who: RB Zygarde (Processional Plaza)
+            route:
+            - jump: [0, 0]
+            - turn_down
+            wait: true
+        - {wait: 8}
+        - '\pf[HARLAN,happy]Champion Harlan: Twelve years Champion, and nothing scares me like Frostwick on a tournament morning.'
+        else:
+        - {script: 'pfm_set(:rb_ch19_eve)'}
+        - {se: Cries/ZYGARDE}
+        - move:
+            who: RB Zygarde (Processional Plaza)
+            route:
+            - jump: [0, 0]
+            - face_player
+            wait: true
+        - {wait: 8}
+        - move:
+            who: RB Harlan (Processional Plaza)
+            route: [face_player]
+            wait: true
+        - '\pf[HARLAN,happy]Champion Harlan: Opening Day tomorrow. Twelve years wearing this coat, one Opening Day in all of it, and I still can''t sleep the night
+          before.'
+        - '\pf[HARLAN,neutral]Champion Harlan: Remember backstage in Lumen, \PN? Three badges on your clip, ground humming under the city.'
+        - '\pf[HARLAN,happy]Champion Harlan: I hoped you''d make it to this plaza. Didn''t expect you to bring half the continent''s hope with you.'
+        - {script: 'Prismfall::FestivalWeb.lines(Prismfall::FestivalWeb.harlan_says(:bench))'}
+        - '\pf[HARLAN,serious]Champion Harlan: Whatever happens when that bell rings tomorrow—you already walked the road the right way.'
       else:
       - if: Prismfall::Tallies.ruin? && $game_variables[168] == 1
         then:

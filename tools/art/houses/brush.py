@@ -56,6 +56,23 @@ R = {   # the colours are the old fronts' own, picked off them and evened out in
     'gold':   [(255, 236, 150), (248, 206, 92), (228, 170, 58), (198, 134, 46), (160, 100, 42), (120, 72, 38), (80, 48, 32), (48, 30, 30)],
     'pink':   [(255, 206, 214), (244, 160, 182), (224, 118, 152), (196, 88, 128), (158, 66, 106), (120, 48, 84), (84, 34, 62), (50, 22, 42)],
     'violet': [(214, 196, 240), (180, 154, 220), (146, 116, 196), (116, 88, 168), (90, 66, 138), (68, 50, 108), (50, 36, 80), (32, 22, 52)],
+    # Lumen, picked off the good buildings that were there already, and the Lowlight under it
+    'marble': [(253, 249, 228), (241, 231, 202), (223, 210, 177), (199, 183, 152), (169, 153, 130), (131, 118, 106), (91, 83, 84), (47, 43, 57)],
+    'lime':   [(251, 233, 202), (235, 212, 176), (213, 184, 146), (188, 156, 120), (158, 126, 98), (122, 94, 77), (84, 64, 59), (50, 36, 41)],
+    'keep':   [(162, 184, 184), (124, 148, 152), (99, 121, 130), (80, 100, 114), (64, 80, 98), (50, 62, 82), (38, 46, 66), (24, 28, 46)],
+    'nave':   [(160, 146, 172), (128, 115, 144), (104, 92, 122), (83, 73, 104), (66, 58, 88), (52, 46, 74), (40, 34, 60), (26, 22, 44)],
+    'snow':   [(255, 255, 255), (238, 246, 252), (212, 228, 242), (182, 204, 226), (150, 176, 206), (118, 144, 180), (86, 110, 148), (52, 70, 104)],
+    'spire':  [(255, 249, 234), (236, 228, 212), (216, 206, 188), (192, 180, 164), (166, 153, 140), (128, 118, 112), (90, 86, 88), (44, 50, 70)],
+    'verdi':  [(132, 190, 164), (88, 158, 136), (60, 132, 114), (45, 109, 97), (34, 88, 82), (26, 68, 69), (20, 48, 55), (14, 30, 41)],
+    'zinc':   [(162, 182, 190), (128, 150, 162), (102, 126, 144), (81, 103, 125), (64, 84, 107), (50, 66, 88), (38, 48, 68), (26, 32, 48)],
+    'bronze': [(234, 199, 144), (206, 161, 107), (173, 126, 80), (141, 99, 63), (111, 77, 53), (83, 57, 45), (59, 41, 39), (38, 26, 31)],
+    'glow':   [(255, 254, 232), (253, 241, 198), (245, 219, 156), (225, 187, 123), (184, 144, 96), (136, 102, 76), (92, 68, 60), (54, 40, 45)],
+    'volt':   [(228, 255, 250), (160, 247, 241), (90, 223, 225), (47, 183, 197), (32, 139, 159), (26, 98, 121), (22, 64, 85), (16, 36, 53)],
+    'tar':    [(122, 118, 124), (98, 94, 104), (78, 76, 88), (62, 60, 73), (49, 48, 61), (39, 37, 50), (30, 27, 39), (20, 17, 27)],
+    'ox':     [(172, 96, 72), (144, 74, 57), (118, 58, 47), (96, 46, 40), (78, 37, 35), (61, 29, 31), (46, 22, 26), (30, 15, 20)],
+    'low':    [(190, 124, 82), (160, 97, 63), (130, 75, 50), (106, 60, 43), (86, 48, 38), (67, 37, 33), (50, 28, 29), (32, 19, 22)],
+    'ash':    [(160, 150, 156), (132, 123, 133), (108, 100, 113), (88, 81, 96), (70, 65, 81), (55, 50, 66), (41, 37, 51), (26, 23, 34)],
+    'ember':  [(255, 236, 168), (255, 209, 112), (251, 172, 72), (229, 133, 52), (181, 94, 43), (129, 62, 39), (85, 41, 35), (47, 24, 29)],
 }
 MATS = list(R); MI = {k: i for i, k in enumerate(MATS)}; TAB = np.array([R[k] for k in MATS], np.uint8)
 
@@ -186,6 +203,57 @@ class Board:
         if tails:
             for x in range(a + 2, b - 1, tails): s.dot(wood, 2, (x, y + 3)); s.dot(wood, 4, (x + 1, y + 3)); s.dot(wood, 5, (x, y + 4), (x + 1, y + 4))
 
+    def mansard(s, x0, x1, E, T, inset, mat, dp=10, curve=1.6, kind='slate', lit=1, face=2, dim=4, rib='bronze', crest=0, gutter='bronze', wx=None, drop=4, **k):
+        """a steep roof with a flat top, its sides curving in.  E the row of the eave, T where the steep part stops, inset how far in it has come by then, dp how deep the house is on the screen (the flat
+        top is a strip dp high).  Returns the corners of the flat top: x0, x1, y0, y1"""
+        k = {**dict(ch=4, tw=6, top=1, low=1), **k}; w = lambda y: np.floor(inset * (1 - np.clip((y - T) / max(1, E - T), 0, 1)) ** curve + .5); a, b = w(s.Y), w(s.Y + dp); f = (s.Y >= T) & (s.Y < E) & (s.X >= x0 + a) & (s.X <= x1 - a); s.front(f, T, mat, face, kind=kind, **k); q = {**k, 'ch': 3, 'top': 0, 'low': 0}
+        on = (s.Y >= T - dp) & (s.Y < E); s.side(on & (s.X >= x0 + b) & (s.X < x0 + a), x0 + inset, -1, mat, lit, 0, kind=kind, **q); s.side(on & (s.X <= x1 - b) & (s.X > x1 - a), x1 - inset, 1, mat, dim, 0, kind=kind, seed=5, **q)
+        t = s.box(x0 + inset, T - dp, x1 - inset, T - 1); s.rows(t, s.Y, s.X, mat, max(0, lit - 1), kind='seam', ch=9, tw=99, top=0, low=0); s.shade(t & ((s.X - x0) % 11 == 0), 1); s.hl(x0 + inset, x1 - inset, T - dp, mat, 5)
+        if rib:
+            for y in range(T, E): i = int(np.floor(inset * (1 - (y - T) / max(1, E - T)) ** curve + .5)); s.dot(rib, 1, (x0 + i, y)); s.dot(rib, 4, (x0 + i + 1, y), (x1 - i, y)); s.dot(rib, 3, (x1 - i - 1, y))
+            s.hl(x0 + inset, x1 - inset, T, rib, 1); s.hl(x0 + inset, x1 - inset, T + 1, rib, 4); s.hl(x0 + inset + 1, x1 - inset - 1, T + 2, mat, 5)
+        if crest:
+            for x in range(x0 + inset, x1 - inset + 1, 3): s.vl(x, T - crest, T - 1, rib or 'iron', 3 if (x - x0) % 9 else 1)
+            s.hl(x0 + inset, x1 - inset, T - crest + 1, rib or 'iron', 2)
+        c, d = wx or (x0 + 4, x1 - 4); s.hl(x0, x1, E, gutter, 0); s.hl(x0, x1, E + 1, gutter, 3); s.hl(x0, x1, E + 2, gutter, 6); s.sb(c, E + 3, d, E + 2 + drop, 2); s.sb(c, E + 3 + drop, d, E + 3 + drop, 1); return x0 + inset, x1 - inset, T - dp, T - 1
+    def swell(s, m, n=1):
+        """m and everything n pixels round it"""
+        for i in range(n):
+            p = np.pad(m, 1); m = p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+            if i % 2 == 0: m = m | p[:-2, :-2] | p[:-2, 2:] | p[2:, :-2] | p[2:, 2:]
+        return m
+    def arched(s, x, y, w, h, lit=True, frame='bronze', stone='marble', t=1, cols=2, rows=3, arch=None, curtain=None, key=True, sill=True, light='glow', edge=2):
+        """a tall window with a round head in a dressed stone surround, set back in the wall: x, y, w, h are the hole.  arch: how high the round part is (None: half the width; 0: square)"""
+        r = w / 2 if arch is None else arch; m = s.box(x, y, x + w - 1, y + h - 1) if not r else s.box(x, int(y + np.ceil(r)), x + w - 1, y + h - 1) | s.disc(x + w / 2, y + r, w / 2, r) & (s.Y < y + np.ceil(r)); q = s.swell(m, edge) & (s.Y < y + h); s.fill(q, stone, t); s.shade(s.edge(q, -1, 0) | s.edge(q, 0, -1), -1); s.shade(s.edge(q, 1, 0), 2); s.fill(m, frame, 5); g = m & ~s.edge(m, -1, 0) & ~s.edge(m, 1, 0) & ~s.edge(m, 0, -1)
+        k = (s.X - x) + (s.Y - y); s.fill(g, light if lit else 'glass', np.where(s.Y < y + 3, 3, np.where(s.Y < y + h * .4, 2, 1)) if lit else np.where(k % 9 == 3, 2, np.where(k % 9 == 4, 3, 4))); s.shade(s.edge(g, -1, 0) | s.edge(g, 0, -1), 1)
+        if curtain: s.fill(g & (s.edge(g, -1, 0) | (s.X == x + 2) & (s.Y < y + h * .5)), curtain, 2); s.fill(g & (s.edge(g, 1, 0) | (s.X == x + w - 3) & (s.Y < y + h * .5)), curtain, 3)
+        for c in range(1, cols): s.fill(g & (s.X == x + round(c * w / cols) - (w % 2 == 0 and c * 2 > cols)), frame, 3)
+        for c in range(1, rows): s.fill(g & (s.Y == y + round(c * h / rows)), frame, 3)
+        if key: s.b(x + w // 2 - 1, y - edge, x + (w - 1) // 2 + 1, y - 1, stone, max(0, t - 1)); s.vl(x + (w - 1) // 2 + 1, y - edge, y - 1, stone, t + 2)
+        if sill: s.hl(x - edge, x + w + edge - 1, y + h, stone, 0); s.hl(x - edge, x + w + edge - 1, y + h + 1, stone, t + 3); s.sb(x - edge + 1, y + h + 2, x + w + edge, y + h + 2, 1)
+    def balcony(s, x0, x1, y, h=7, stone='marble', t=1, drop=3, mat='iron', every=2):
+        """an iron balcony on a stone shelf: y is the top of its rail.  What is painted behind shows through the bars"""
+        s.sb(x0 + 1, y + h + 2, x1 + 2, y + h + 1 + drop, 2)
+        for i, x in enumerate(range(x0, x1 + 1, every)): s.vl(x, y + 1, y + h - 1, mat, 4 if x < x1 - 4 else 5)
+        for x in range(x0 + 2, x1 - 1, 6): s.dot(mat, 3, (x + 1, y + 2), (x + 1, y + h - 3), (x - 1, y + h // 2), (x + 3, y + h // 2))
+        s.hl(x0, x1, y, mat, 2); s.hl(x0, x1, y + h - 1, mat, 5); s.b(x0 - 1, y + h, x1 + 1, y + h + 1, stone, t); s.hl(x0 - 1, x1 + 1, y + h, stone, 0); s.hl(x0 - 1, x1 + 1, y + h + 1, stone, t + 2); s.b(x1 - 1, y + h, x1 + 1, y + h + 1, stone, t + 3)
+    def pilaster(s, x, y0, y1, w=5, stone='marble', t=1):
+        """a flat column on a wall, with its head and its foot"""
+        s.b(x, y0, x + w - 1, y1, stone, t); s.vl(x, y0, y1, stone, max(0, t - 1)); s.vl(x + w - 1, y0, y1, stone, t + 2); s.vl(x + w, y0 + 2, y1, stone, t + 3); s.b(x - 1, y0, x + w, y0 + 2, stone, max(0, t - 1)); s.hl(x - 1, x + w, y0 + 3, stone, t + 3); s.b(x - 1, y1 - 2, x + w, y1, stone, t); s.hl(x - 1, x + w, y1 - 2, stone, max(0, t - 1)); s.hl(x - 1, x + w, y1, stone, t + 3)
+    def cornice(s, x0, x1, y, stone='marble', t=1, h=4, teeth=4):
+        """the shelf at the top of a wall, with a row of teeth and the shadow it throws"""
+        s.b(x0, y, x1, y + h - 1, stone, t); s.hl(x0, x1, y, stone, 0); s.hl(x0, x1, y + h - 2, stone, t + 1); s.hl(x0, x1, y + h - 1, stone, t + 3); s.b(x1 - 3, y, x1, y + h - 1, stone, t + 2)
+        s.sb(x0 + 2, y + h, x1 - 2, y + h + 2, 2)
+        if teeth: [s.b(x, y + h, x + 1, y + h, stone, t + 1) for x in range(x0 + 3, x1 - 3, teeth)]
+    def tub(s, x, y, kind='ball', pot='terra', flower=None):
+        """a small tree in a pot, 9 wide; y the foot of the pot.  kind: ball, cone, two (one ball over another)"""
+        if kind == 'cone': m = s.poly((x + 4.5, y - 17), (x + 9.4, y - 5), (x - .4, y - 5))
+        elif kind == 'two': m = s.disc(x + 4.5, y - 9, 4.2) | s.disc(x + 4.5, y - 16, 3)
+        else: m = s.disc(x + 4.5, y - 11, 4.6, 5)
+        if kind != 'cone': s.vl(x + 4, y - 8, y - 4, 'wood', 4)
+        s.fill(m, 'leaf', 3); s.shade(m & (s.X + s.Y > x + y - 5), 1); s.shade(m & (hsh(s.X, s.Y, 5) < .22), -1); s.shade(s.edge(m, -1, 0) | s.edge(m, 0, -1), -1); s.shade(s.edge(m, 1, 0) | s.edge(m, 0, 1), 1)
+        if flower: s.dot(flower, 1, (x + 2, y - 11), (x + 5, y - 13), (x + 6, y - 9), (x + 3, y - 8))
+        s.b(x + 2, y - 4, x + 6, y, pot, 3); s.hl(x + 1, x + 7, y - 4, pot, 1); s.vl(x + 6, y - 3, y, pot, 5); s.hl(x + 2, x + 6, y, pot, 6)
     def cone(s, cx, r, tip, base, mat, bend=3, ch=4, tw=5, lit=1, flare=0, kind='slate'):
         """a pointed round roof: r at the foot, its courses bend round it, lit on the left, dark on the right"""
         h = base - tip; u = (s.Y + .5 - tip) / h; w = r * u + flare * np.clip(u - .7, 0, 1) / .3; z = np.where(w > 0, (s.X + .5 - cx) / np.maximum(w, .01), 9); y = s.Y - bend * np.sqrt(np.clip(1 - z * z, 0, 1)) * u; m = (abs(z) <= 1) & (y < base - bend) & (s.Y >= tip); m |= (abs(z) <= 1) & (s.Y < base - bend) & (s.Y >= tip)
@@ -236,7 +304,7 @@ class Board:
     def quoins(s, x, y0, y1, side, mat='stone', t=1, step=5, w=(5, 3)):
         """dressed stones up a corner, long and short"""
         for i, y in enumerate(range(y1, y0 - 1, -step)):
-            k = w[i % 2]; a, b = (x, x + k - 1) if side < 0 else (x - k + 1, x); y2 = max(y0, y - step + 1); s.b(a, y2, b, y, mat, t + (side > 0) + (i % 3 == 1)); s.hl(a, b, y, mat, t + 3); s.hl(a, b, y2, mat, t - 1 + (side > 0))
+            k = w[i % 2]; a, b = (x, x + k - 1) if side < 0 else (x - k + 1, x); y2 = max(y0, y - step + 1); s.b(a, y2, b, y, mat, t + (side > 0) + (i % 3 == 1)); s.hl(a, b, y, mat, t + 3); s.hl(a, b, y2, mat, max(0, t - 1 + (side > 0)))
     def band(s, x0, x1, y, mat='stone', t=1, h=2, out=1):
         """a string course: light on top, its shadow under it"""
         s.b(x0 - out, y, x1 + out, y + h - 1, mat, t); s.hl(x0 - out, x1 + out, y + h - 1, mat, t + 2); s.sb(x0, y + h, x1, y + h, 2); s.b(x1 - 4, y, x1 + out, y + h - 1, mat, t + 2)
@@ -364,6 +432,14 @@ class Board:
         r = ['.aa..', '.aab.', 'caaa.', '.dda.', '..e..']; s.art(x, y, r, {'a': (body, 2), 'b': ('dark', 6), 'c': (body, 5), 'd': ('cream', 1), 'e': (body, 6)}, way < 0)
     def bench(s, x0, x1, y): s.b(x0, y, x1, y + 1, 'wood', 2); s.hl(x0, x1, y, 'wood', 1); s.hl(x0, x1, y + 2, 'wood', 6); s.b(x0 + 1, y + 2, x0 + 2, y + 5, 'wood', 5); s.b(x1 - 2, y + 2, x1 - 1, y + 5, 'wood', 5)
     def board(s, x, y, w, h, mat='wood', t=2): s.b(x, y, x + w - 1, y + h - 1, mat, t); s.hl(x, x + w - 1, y, mat, max(0, t - 2)); s.vl(x + w - 1, y, y + h - 1, mat, t + 3); s.hl(x, x + w - 1, y + h - 1, mat, 6); s.vl(x, y, y + h - 1, mat, t + 2); s.sb(x + 1, y + h, x + w, y + h, 1)
+
+    def night(s, lights=('lamp', 'glow', 'ember', 'volt')):
+        """the lights go out: every pane that was lit is black glass with a little of the sky in it, and whoever stood in it isn't there"""
+        on = np.isin(s.m, [MI[k] for k in lights]) & s.on; who = (s.m == MI['dark']) & (s.t >= 3) & (s.t <= 5) & s.on; got = on.copy()
+        for _ in range(9): n = got.copy(); n[1:] |= got[:-1]; n[:-1] |= got[1:]; n[:, 1:] |= got[:, :-1]; n[:, :-1] |= got[:, 1:]; got = n & (on | who)
+        top = got & ~np.roll(got, 1, 0); s.fill(got, 'glass', np.where(top, 7, 6)); s.fill(got & ((s.X + s.Y) % 23 < 2) & ~top, 'glass', 5); hung = np.isin(s.m, [MI[k] for k in ('gold', 'red', 'violet', 'pink', 'cloth')]) & s.on; near = got.copy()
+        for _ in range(5): n = near.copy(); n[1:] |= near[:-1]; n[:-1] |= near[1:]; n[:, 1:] |= near[:, :-1]; n[:, :-1] |= near[:, 1:]; near = n & (got | hung)
+        s.shade(near & ~got, 3); return got                                                          # and the curtains have no light behind them
 
     # ---- done (the shadow on the ground isn't painted here: tools/art/hand_houses.py lays the same one round every building)
     def picture(s, scale=1):

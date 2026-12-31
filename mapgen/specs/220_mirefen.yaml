@@ -1703,12 +1703,78 @@ events:
             route: [turn_left, left, turn_right]
             wait: false
         - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - through_on
+            - {speed: 4}
+            - wait 3
+            - down
+            - left
+            - down 2
+            - left 3
+            - down 2
+            - turn_down
+            wait: false
+        - move:
             who: RB Inspector 1 (Infirmary)
-            route: [down, right, turn_left]
+            route:
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 3
             wait: true
+        - {se: GUI storage put down}
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route: [left, down 2, turn_down]
+            wait: false
+        - {wait: 8}
+        - {se: GUI storage pick up}
+        - move:
+            who: RB Maren (Infirmary)
+            route: [right, turn_right]
+            wait: true
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - '\pf[MAREN,angry]Maren: Wait. Their clerk dropped a salvage folio. Harbour seal''s dated forty years ago.'
         - move:
             who: RB Corvin (Infirmary)
             route: [turn_left]
+            wait: true
+        - {wait: 8}
+        - '\pf[CORVIN,surprised]Corvin: Let me see that ink. Saltmere Tide Stone siphon transfer... signed ''O.V.''.'
+        - '\pf[MAREN,deadpan]Maren: Before the Directorate even had a crest. Orin Vey didn''t find a dead stone. He tapped it.'
+        - '\pf[CORVIN,deadpan]Corvin: Keep that manifest dry, Maren. Crownhaven would torch this porch to bury that date.'
+        - move:
+            who: RB Maren (Infirmary)
+            route: [left, turn_right]
+            wait: false
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route:
+            - up 2
+            - right 4
+            - up 2
+            - right
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - up 2
+            - right 3
+            - up 2
+            - right
+            - up
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: player
+            route: [turn_up]
             wait: true
         - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
         - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
@@ -2489,12 +2555,78 @@ events:
             route: [turn_left, left, turn_right]
             wait: false
         - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - through_on
+            - {speed: 4}
+            - wait 3
+            - down
+            - left
+            - down 2
+            - left 3
+            - down 2
+            - turn_down
+            wait: false
+        - move:
             who: RB Inspector 1 (Infirmary)
-            route: [down, right, turn_left]
+            route:
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 3
             wait: true
+        - {se: GUI storage put down}
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route: [left, down 2, turn_down]
+            wait: false
+        - {wait: 8}
+        - {se: GUI storage pick up}
+        - move:
+            who: RB Maren (Infirmary)
+            route: [right, turn_right]
+            wait: true
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - '\pf[MAREN,angry]Maren: Wait. Their clerk dropped a salvage folio. Harbour seal''s dated forty years ago.'
         - move:
             who: RB Corvin (Infirmary)
             route: [turn_left]
+            wait: true
+        - {wait: 8}
+        - '\pf[CORVIN,surprised]Corvin: Let me see that ink. Saltmere Tide Stone siphon transfer... signed ''O.V.''.'
+        - '\pf[MAREN,deadpan]Maren: Before the Directorate even had a crest. Orin Vey didn''t find a dead stone. He tapped it.'
+        - '\pf[CORVIN,deadpan]Corvin: Keep that manifest dry, Maren. Crownhaven would torch this porch to bury that date.'
+        - move:
+            who: RB Maren (Infirmary)
+            route: [left, turn_right]
+            wait: false
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route:
+            - up 2
+            - right 4
+            - up 2
+            - right
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - up 2
+            - right 3
+            - up 2
+            - right
+            - up
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: player
+            route: [turn_up]
             wait: true
         - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
         - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
@@ -2875,12 +3007,78 @@ events:
             route: [turn_left, left, turn_right]
             wait: false
         - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - through_on
+            - {speed: 4}
+            - wait 3
+            - down
+            - left
+            - down 2
+            - left 3
+            - down 2
+            - turn_down
+            wait: false
+        - move:
             who: RB Inspector 1 (Infirmary)
-            route: [down, right, turn_left]
+            route:
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 3
             wait: true
+        - {se: GUI storage put down}
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route: [left, down 2, turn_down]
+            wait: false
+        - {wait: 8}
+        - {se: GUI storage pick up}
+        - move:
+            who: RB Maren (Infirmary)
+            route: [right, turn_right]
+            wait: true
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - '\pf[MAREN,angry]Maren: Wait. Their clerk dropped a salvage folio. Harbour seal''s dated forty years ago.'
         - move:
             who: RB Corvin (Infirmary)
             route: [turn_left]
+            wait: true
+        - {wait: 8}
+        - '\pf[CORVIN,surprised]Corvin: Let me see that ink. Saltmere Tide Stone siphon transfer... signed ''O.V.''.'
+        - '\pf[MAREN,deadpan]Maren: Before the Directorate even had a crest. Orin Vey didn''t find a dead stone. He tapped it.'
+        - '\pf[CORVIN,deadpan]Corvin: Keep that manifest dry, Maren. Crownhaven would torch this porch to bury that date.'
+        - move:
+            who: RB Maren (Infirmary)
+            route: [left, turn_right]
+            wait: false
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route:
+            - up 2
+            - right 4
+            - up 2
+            - right
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - up 2
+            - right 3
+            - up 2
+            - right
+            - up
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: player
+            route: [turn_up]
             wait: true
         - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
         - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
@@ -3118,12 +3316,78 @@ events:
             route: [turn_left, left, turn_right]
             wait: false
         - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - through_on
+            - {speed: 4}
+            - wait 3
+            - down
+            - left
+            - down 2
+            - left 3
+            - down 2
+            - turn_down
+            wait: false
+        - move:
             who: RB Inspector 1 (Infirmary)
-            route: [down, right, turn_left]
+            route:
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 3
             wait: true
+        - {se: GUI storage put down}
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route: [left, down 2, turn_down]
+            wait: false
+        - {wait: 8}
+        - {se: GUI storage pick up}
+        - move:
+            who: RB Maren (Infirmary)
+            route: [right, turn_right]
+            wait: true
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - '\pf[MAREN,angry]Maren: Wait. Their clerk dropped a salvage folio. Harbour seal''s dated forty years ago.'
         - move:
             who: RB Corvin (Infirmary)
             route: [turn_left]
+            wait: true
+        - {wait: 8}
+        - '\pf[CORVIN,surprised]Corvin: Let me see that ink. Saltmere Tide Stone siphon transfer... signed ''O.V.''.'
+        - '\pf[MAREN,deadpan]Maren: Before the Directorate even had a crest. Orin Vey didn''t find a dead stone. He tapped it.'
+        - '\pf[CORVIN,deadpan]Corvin: Keep that manifest dry, Maren. Crownhaven would torch this porch to bury that date.'
+        - move:
+            who: RB Maren (Infirmary)
+            route: [left, turn_right]
+            wait: false
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route:
+            - up 2
+            - right 4
+            - up 2
+            - right
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - up 2
+            - right 3
+            - up 2
+            - right
+            - up
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: player
+            route: [turn_up]
             wait: true
         - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
         - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
@@ -3361,12 +3625,78 @@ events:
             route: [turn_left, left, turn_right]
             wait: false
         - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - through_on
+            - {speed: 4}
+            - wait 3
+            - down
+            - left
+            - down 2
+            - left 3
+            - down 2
+            - turn_down
+            wait: false
+        - move:
             who: RB Inspector 1 (Infirmary)
-            route: [down, right, turn_left]
+            route:
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 3
             wait: true
+        - {se: GUI storage put down}
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route: [left, down 2, turn_down]
+            wait: false
+        - {wait: 8}
+        - {se: GUI storage pick up}
+        - move:
+            who: RB Maren (Infirmary)
+            route: [right, turn_right]
+            wait: true
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - '\pf[MAREN,angry]Maren: Wait. Their clerk dropped a salvage folio. Harbour seal''s dated forty years ago.'
         - move:
             who: RB Corvin (Infirmary)
             route: [turn_left]
+            wait: true
+        - {wait: 8}
+        - '\pf[CORVIN,surprised]Corvin: Let me see that ink. Saltmere Tide Stone siphon transfer... signed ''O.V.''.'
+        - '\pf[MAREN,deadpan]Maren: Before the Directorate even had a crest. Orin Vey didn''t find a dead stone. He tapped it.'
+        - '\pf[CORVIN,deadpan]Corvin: Keep that manifest dry, Maren. Crownhaven would torch this porch to bury that date.'
+        - move:
+            who: RB Maren (Infirmary)
+            route: [left, turn_right]
+            wait: false
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route:
+            - up 2
+            - right 4
+            - up 2
+            - right
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - up 2
+            - right 3
+            - up 2
+            - right
+            - up
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: player
+            route: [turn_up]
             wait: true
         - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
         - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
@@ -3604,12 +3934,78 @@ events:
             route: [turn_left, left, turn_right]
             wait: false
         - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - through_on
+            - {speed: 4}
+            - wait 3
+            - down
+            - left
+            - down 2
+            - left 3
+            - down 2
+            - turn_down
+            wait: false
+        - move:
             who: RB Inspector 1 (Infirmary)
-            route: [down, right, turn_left]
+            route:
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 3
             wait: true
+        - {se: GUI storage put down}
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route: [left, down 2, turn_down]
+            wait: false
+        - {wait: 8}
+        - {se: GUI storage pick up}
+        - move:
+            who: RB Maren (Infirmary)
+            route: [right, turn_right]
+            wait: true
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - '\pf[MAREN,angry]Maren: Wait. Their clerk dropped a salvage folio. Harbour seal''s dated forty years ago.'
         - move:
             who: RB Corvin (Infirmary)
             route: [turn_left]
+            wait: true
+        - {wait: 8}
+        - '\pf[CORVIN,surprised]Corvin: Let me see that ink. Saltmere Tide Stone siphon transfer... signed ''O.V.''.'
+        - '\pf[MAREN,deadpan]Maren: Before the Directorate even had a crest. Orin Vey didn''t find a dead stone. He tapped it.'
+        - '\pf[CORVIN,deadpan]Corvin: Keep that manifest dry, Maren. Crownhaven would torch this porch to bury that date.'
+        - move:
+            who: RB Maren (Infirmary)
+            route: [left, turn_right]
+            wait: false
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route:
+            - up 2
+            - right 4
+            - up 2
+            - right
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - up 2
+            - right 3
+            - up 2
+            - right
+            - up
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: player
+            route: [turn_up]
             wait: true
         - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
         - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'
@@ -3847,12 +4243,78 @@ events:
             route: [turn_left, left, turn_right]
             wait: false
         - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - through_on
+            - {speed: 4}
+            - wait 3
+            - down
+            - left
+            - down 2
+            - left 3
+            - down 2
+            - turn_down
+            wait: false
+        - move:
             who: RB Inspector 1 (Infirmary)
-            route: [down, right, turn_left]
+            route:
+            - through_on
+            - {speed: 4}
+            - down 3
+            - left 3
             wait: true
+        - {se: GUI storage put down}
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route: [left, down 2, turn_down]
+            wait: false
+        - {wait: 8}
+        - {se: GUI storage pick up}
+        - move:
+            who: RB Maren (Infirmary)
+            route: [right, turn_right]
+            wait: true
+        - move:
+            who: player
+            route: [turn_left]
+            wait: true
+        - '\pf[MAREN,angry]Maren: Wait. Their clerk dropped a salvage folio. Harbour seal''s dated forty years ago.'
         - move:
             who: RB Corvin (Infirmary)
             route: [turn_left]
+            wait: true
+        - {wait: 8}
+        - '\pf[CORVIN,surprised]Corvin: Let me see that ink. Saltmere Tide Stone siphon transfer... signed ''O.V.''.'
+        - '\pf[MAREN,deadpan]Maren: Before the Directorate even had a crest. Orin Vey didn''t find a dead stone. He tapped it.'
+        - '\pf[CORVIN,deadpan]Corvin: Keep that manifest dry, Maren. Crownhaven would torch this porch to bury that date.'
+        - move:
+            who: RB Maren (Infirmary)
+            route: [left, turn_right]
+            wait: false
+        - move:
+            who: RB Inspector 1 (Infirmary)
+            route:
+            - up 2
+            - right 4
+            - up 2
+            - right
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: RB Inspector 2 (Infirmary)
+            route:
+            - up 2
+            - right 3
+            - up 2
+            - right
+            - up
+            - turn_left
+            - {speed: 3}
+            wait: false
+        - move:
+            who: player
+            route: [turn_up]
             wait: true
         - 'Corvin: Annoyingly, Vex''s diagnosis is right—if Maren and the Zenith convoy don''t settle by dusk...'
         - 'Corvin: ...the runoff swamps my intakes and the Toxic Plate fractures straight into Orin''s lap.'

@@ -1,39 +1,80 @@
+"""Geode Hollow (764).  The idea: a lock is the colour of its key.  You see both locks from the shore before you've done anything: rose columns on the bridge, blue-green ones across the way north.  The
+rose prism's up in the west, the green one's over the water in the east, and the crystals get bigger the nearer you come to the one that made them.
+THE BIG THING  It's the inside of a geode, and you can see that it is: the walls go round it in bands, violet, white, violet, blue, the way a cut agate does, and there's a black lake where the middle was.
+The west wall puts an arm out into the lake, and the bridge goes through a gap in it: that's the first lock, a gate in a rib of agate with the lake sheer on its far side.  Nobody swims round it.  The water off
+the north wall stops in its own pool up there; it doesn't come over the edge, because what comes over an edge can be climbed.
+Small places: Tamsen's camp, with a row of samples sorted by colour and one gone; the two prisms, each on its own step; the gate in the rib, where the lamps stop; and what the Sableye did with the one that's gone.
+1 the floor and the lake, 2 the prisms' steps, 3 the north chamber; then the bands, and rock for ever."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-from natural.land import *
-"""Geode Hollow (764), hollowed out of solid rock: 0 the floor, 1 the galleries and the bank under the mine, 2 the back of the west gallery, 3 and 4 the
-rock itself, which runs off every side.  The lock is the colour of its key: the rose prism up in the west opens the rose columns on the bridge, the green
-prism across the water opens the green ones in front of the mine.  The lamps stop where Tamsen stopped."""
-h = Land(52, 47, 57, DARK, 3, water=('auto', 'Cave Pool', 'pf')); B = h.box; h.floor = [K.P1('S_f%d' % i) for i in range(4)]
-WAY = ('patch', 'S_floorpatch_')
-# ------------------------------ heights.  0 the floor, 1 the two galleries and the bank between them, everything else is the rock they were hollowed out of
-h.ht[:] = 4
-def low(v, *boxes):
-    for b in boxes: h.ht[B(*b)] = np.minimum(h.ht[B(*b)], v)
-low(0, (15, 16, 35, 31), (36, 16, 36, 20), (14, 24, 15, 31), (15, 14, 21, 16), (18, 32, 31, 33), (21, 34, 27, 35), (21, 36, 26, 46), (8, 31, 17, 33), (9, 34, 14, 35), (32, 31, 44, 34), (36, 35, 41, 36))
-low(2, (8, 14, 13, 22), (7, 16, 8, 19)); low(1, (14, 15, 14, 22), (7, 23, 14, 23), (7, 23, 13, 30), (6, 25, 7, 28), (22, 13, 38, 15), (37, 13, 45, 30), (36, 21, 37, 30), (39, 11, 44, 13), (46, 16, 46, 24))
-low(2, (4, 26, 5, 28), (28, 10, 35, 12), (47, 17, 49, 22)); low(3, (1, 24, 4, 30), (22, 8, 26, 10), (14, 10, 21, 12), (45, 27, 50, 33), (4, 36, 7, 40))
-h.settle()
-h.raise_(1, B(18, 20, 20, 22)); h.raise_(1, B(33, 27, 34, 29))                 # two stumps of the old rock left standing on the floor
-h.raise_(2, B(41, 19, 43, 22))                                          # and one up on the east gallery
-h.rocky = h.ht >= 1
-h.wet |= B(17, 0, 19, 14) | B(16, 14, 20, 17) | B(16, 16, 31, 17) | B(29, 16, 31, 33) | B(28, 30, 32, 32)
-h.pier(28, 32, 25); h.flight(10, 30, 2, 1, 'stone'); h.flight(8, 22, 2, 1, 'stone'); h.flight(40, 30, 2, 1, 'stone')
-h.road(WAY, h.line([(23.6, 48), (23.6, 33), (23.6, 29), (20, 28.4), (15, 31), (11, 32.4)], 2.4) | h.line([(23.6, 29), (24, 26), (27.6, 26)], 2.2))
-def cr(c, *at):
-    for k, x, y in at: h.put('cr_%s_%s' % (c, k), x, y - (k != 'c'))           # y is the row it stands on
-R, T = 'pink', 'teal'
-cr(R, ('t', 27, 25), ('t', 27, 26)); cr(T, ('t', 24, 13), ('t', 25, 13), ('t', 26, 13), ('t', 27, 13)); h.put('pf_minemouth', 24, 10)
-# rose quartz: a little on the floor by the west steps, more up in the gallery, then a wall of it
-cr(R, ('c', 16, 29), ('c', 13, 33), ('e', 9, 32), ('c', 8, 29), ('e', 12, 28), ('t', 12, 26), ('c', 11, 26), ('e', 7, 25), ('e', 12, 21), ('t', 12, 19), ('c', 11, 20), ('t', 8, 17), ('e', 8, 18), ('t', 8, 15), ('t', 9, 15), ('e', 12, 16), ('t', 12, 15))
-h.put('gd_spire_rose', 10, 14)
-# tourmaline the same on the east
-cr(T, ('c', 34, 24), ('c', 39, 33), ('e', 43, 32), ('c', 42, 28), ('e', 39, 28), ('c', 38, 25), ('e', 44, 26), ('t', 45, 24), ('c', 43, 24), ('e', 44, 22), ('t', 45, 20), ('c', 40, 18), ('t', 45, 17), ('e', 44, 18), ('t', 44, 15), ('e', 45, 15), ('e', 41, 14), ('t', 40, 13), ('c', 40, 16), ('c', 39, 18))
-h.put('gd_spire', 42, 13)
-cr(R, ('e', 23, 14), ('c', 30, 14)); cr(T, ('e', 32, 13))
-# how far anybody has got: the lamps stop at the bridge
-h.put('wr_tent_w', 18, 25); h.put('cv_lamp_on', 22, 29); h.put('cv_lamp_on', 27, 21); h.put('cv_lamp_on', 14, 28); h.put('hb_boxes', 19, 31); h.put('cv_tools', 25, 31); h.put('pf_signpost', 26, 34)
-for x, y in ((16, 19), (33, 19), (37, 32), (13, 34), (44, 29), (24, 19), (47, 25), (36, 13)): h.tile(10550 if (x + y) % 2 else 10551, (x, y))
-h.tile('S_rubble0', (22, 20), (34, 32), (15, 25)); h.tile('S_rubble1', (26, 19), (36, 33), (17, 33)); h.tile('gd_sheen2', (9, 22), (44, 27), (25, 22)); h.tile('hb_glint0', (18, 16), (30, 22)); h.tile('hb_glint1', (26, 17), (30, 30))
-for s, x, y, d in (('trainer_SCIENTIST', 21, 31, 6), ('Followers/CARBINK', 11, 19, 2), ('Followers/SABLEYE', 40, 20, 6), ('Followers/MAWILE', 29, 14, 4), ('Object ball', 11, 35, 2), ('Object ball', 39, 35, 2), ('pf_box_plaque', 34, 14, 2), ('pf_oa_ossaria', 37, 14, 2), ('pf_oa_ossaria', 21, 19, 2)): h.who(s, x, y, d)
-if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], 1), h.bad, h.deep)
+from natural.sketch import *
+d = Canvas(54, 50, '#')
+# ---- the way in, and the camp
+d.area('.', (23, 43), (27, 43), (27, 51), (23, 51)); d.area('.', (19, 35), (28, 33), (28, 38), (28, 41), (29, 44), (27, 47), (22, 47), (20, 44), (18, 39))
+# ---- the west: a shore, and the prism's step behind it
+d.area('.', (5, 28), (8, 24), (13, 22), (17, 24), (20, 28), (24, 28), (27, 31), (28, 35), (20, 37), (18, 40), (14, 39), (10, 41), (6, 37), (4, 32))
+# ---- the east, the same turned round
+d.area('.', (35, 21), (41, 19), (46, 20), (50, 25), (50, 31), (47, 35), (45, 40), (41, 39), (38, 41), (36, 36), (35, 31))
+# ---- round the north of the lake to the second lock
+d.area('.', (23, 21), (38, 21), (39, 27), (35, 27), (34, 26), (23, 26), (22, 24))
+# ---- the north chamber
+d.area('.', (24, 16), (28, 16), (28, 22), (24, 22)); d.area('.', (16, 13), (20, 9), (24, 8), (36, 8), (39, 11), (39, 14), (37, 17), (36, 19), (28, 19), (22, 19), (17, 17))
+# ---- the lake, that fills the middle and goes south under the bridge; and the rib, from the west wall to the south one, with the bridge through it
+d.area('.', (24, 23), (37, 23), (37, 34), (28, 34), (28, 40), (26, 36), (26, 31), (24, 29)); d.area('~', (25, 24), (34, 24), (37, 27), (36, 31), (35, 35), (35, 38), (33, 41), (31, 41), (31, 30), (28, 27), (25, 26))
+d.area('#', (20, 25), (25, 26), (28, 27), (31, 30), (31, 31), (27, 31), (24, 29), (20, 29)); d.area('#', (28, 34), (31, 34), (31, 42), (28, 42))
+d.area('~', (8, 35), (13, 34), (16, 36), (15, 39), (11, 40), (8, 38)); d.area('~', (39, 35), (44, 35), (46, 36), (43, 39), (39, 39), (37, 37))
+d.run('~', 3, (33, -2), (33, 12)); d.area('~', (32, 9), (36, 9), (37, 12), (35, 15), (32, 15), (31, 12))
+# ---- where Tamsen walks, and as far as she's walked
+d.run('_', 3, (25, 52), (25, 45), (25, 38), (25, 34), (28, 32), on='.'); d.run('_', 2, (24, 34), (19, 32), (17, 31), on='.')
+COVER = d.text()
+G4 = [[K.P1('S_f1'), K.P1('S_f0')], [K.P1('S_f3'), K.P1('S_f1')]]
+h = Sketch(54, 50, 57, rock('slate'), "0-49| 0", COVER, {}, water=('auto', 'Cave Pool', 'pf'), roads=[('patch', 'S_floorpatch_')], steps='night', ground=G4, hedge='night')
+ground = h.c != '#'; ground[:8, 31:36] = False; low = np.ones((50, 54), int)
+low[:20] = 3; low[20] = 2; low[20:27, 38:] = 2; low[22:30, :21] = 2; low[17:20, 38:] = 2                                                       # the north chamber stands two up, each prism one
+iy, ix = ND.distance_transform_edt(~ground, return_indices=True)[1]; far = ND.distance_transform_cdt(np.pad(~ground, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]
+h.ht = np.where(ground, low, np.minimum(low[iy, ix] + far, 8)); h.ridges = True; h.settle(); h.wild[:] = False; h.rocky = ~ground; h.wet &= h.c == '~'
+h.flight(24, 19, 4, 2, 'night'); h.flight(16, 29, 2, 1, 'night'); h.flight(40, 26, 2, 1, 'night')
+# ---- the bands.  Every line of the wall is its own stone, and past the last of them it's dark
+BAND = {1: 'night', 2: 'chalk', 3: 'night', 4: 'ice', 5: 'slate', 6: 'night'}
+def late(L, was=h.late):
+    lo = h.F['rock']['nw']; R = h.pieces
+    for y, x in np.argwhere(~ground):
+        n = int(far[y, x]); hi = K.STAMPS['rk_' + BAND.get(n, 'night')]['layers'][1][0][0]
+        for z in (0, 1):
+            if lo <= L[z, y, x] < lo + 48: L[z, y, x] += hi - lo
+        if (x, y) not in R and h.ht[y, x] >= 8 and not h.wet[y, x] and not h.fell[y, x]: L[0, y, x] = K.P1('S_m%d%s' % (min(3, max(0, n - 6)), 'ab'[int((x * 3 + y * 5) % 7 < 3)]))
+    was(L)
+h.late = late
+h.planks(27, 31, 36, 33, 'pier')
+def cr(colour, *at):
+    """a crystal: t tall, e a small one, c a cluster; y is the row it stands on"""
+    for k, x, y in at: h.put('cr_%s_%s' % (colour, k), x, y - (k != 'c'))
+# ---- rose: nothing much on the shore, more by the steps, and up there a wall of it
+h.put('gd_spire_rose', 8, 25); h.put('gd_spire_rose', 14, 23)
+cr('pink', ('t', 11, 23), ('t', 12, 23), ('t', 10, 25), ('e', 13, 25), ('t', 16, 25), ('t', 17, 26), ('e', 18, 27), ('t', 6, 27), ('e', 7, 28), ('c', 5, 28), ('c', 16, 27), ('t', 19, 28), ('e', 5, 31), ('e', 4, 32), ('c', 6, 34), ('t', 5, 35), ('c', 19, 30), ('e', 7, 38), ('c', 17, 38), ('c', 20, 34), ('e', 19, 41))
+# ---- and the other
+h.put('gd_spire', 41, 20); h.put('gd_spire', 46, 22)
+cr('teal', ('t', 40, 21), ('t', 43, 20), ('t', 44, 21), ('e', 45, 22), ('t', 48, 24), ('e', 39, 23), ('c', 39, 25), ('c', 47, 25), ('t', 49, 26), ('c', 45, 25), ('e', 49, 29), ('t', 50, 31), ('c', 48, 33), ('e', 47, 35), ('c', 37, 28), ('e', 38, 28), ('c', 36, 35), ('e', 37, 39), ('c', 45, 38))
+# ---- the locks, each in its own colour
+cr('pink', ('t', 30, 30), ('t', 29, 29), ('t', 30, 35), ('t', 29, 35), ('e', 29, 37)); cr('teal', ('t', 23, 21), ('t', 28, 21), ('t', 23, 23), ('e', 29, 21))
+# ---- the stairwell, that's neither
+h.put('pf_minemouth', 25, 5); cr('clear', ('t', 24, 8), ('t', 28, 8), ('e', 22, 9), ('e', 30, 8), ('c', 20, 10), ('c', 18, 12), ('t', 17, 14), ('e', 18, 17), ('c', 37, 12), ('t', 37, 15), ('e', 34, 16), ('c', 21, 17))
+# ---- the camp: the samples, laid out by colour.  There's one gone
+for c, x, y in (('red', 19, 37), ('orange', 20, 37), ('yellow', 21, 37), ('green', 22, 37), ('blue', 20, 39), ('purple', 21, 39), ('pink', 22, 39)): cr(c, ('c', x, y))
+for n, x, y in (('wr_tent_w', 21, 41), ('hb_boxes', 27, 39), ('cv_tools', 23, 40), ('pf_signpost', 21, 44), ('wr_firering', 28, 42)): h.put(n, x, y)
+# ---- lamps, to the end of the bridge.  She took one over, and it went out
+for n, x, y in (('cv_lamp_on', 27, 44), ('cv_lamp_on', 23, 34), ('cv_lamp_on', 25, 29), ('cv_lamp_on', 15, 30), ('cv_lamp_off', 37, 29)): h.put(n, x, y)
+# ---- and here it is
+h.tile('cv_nest', (46, 30)); cr('teal', ('c', 47, 30)); h.tile('hb_glint0', (46, 31), (44, 30)); h.tile('hb_glint1', (47, 31)); h.tile('hb_glint0', (12, 37), (29, 25)); h.tile('hb_glint1', (34, 29), (41, 37))
+h.tile('S_rubble0', (21, 31), (38, 32), (26, 22), (20, 14), (43, 28)); h.tile('S_rubble1', (9, 33), (38, 26), (30, 17), (42, 32), (22, 31))
+# ---- who lives in it
+h.life('CARBINK', 13, 27, 'sleeps', face='down', why='in with the rose quartz, where you would never pick it out')
+h.life('SABLEYE', 38, 35, 'bolts', face='left', why='has seen the lamp go out on the bridge before, and thinks it knows what that means')
+h.life('NOSEPASS', 41, 30, 'stands', face='up', why='points at the green prism.  It will point at the rose one when that has been struck')
+h.life('KLEFKI', 30, 23, 'stands', face='left', why='in front of the second lock.  It has tried them all')
+h.life('TYNAMO', 28, 25, 'swims', path=[(34, 25), (34, 28)], face='right', why='goes across the black water and lights it up')
+h.life('TYNAMO', 32, 39, 'swims', path=[(32, 35)], face='up', why='up the south arm as far as the bridge')
+h.life('GLIMMET', 19, 13, 'stands', face='right', why='growing')
+h.life('GLIMMET', 21, 15, 'stands', face='left', why='growing next to it')
+h.life('WOOBAT', 20, 11, 'flies', path=[(30, 11), (30, 16), (20, 16)], face='right', why='round the north chamber, a hand off the wall')
+if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

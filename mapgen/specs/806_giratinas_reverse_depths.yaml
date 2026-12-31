@@ -595,21 +595,21 @@ events:
               - up 7
               wait: true
           - {wait: 8}
-          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
-          - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN! I rode from Verdance praying every rumor was a lie!'
+          - '\pf[JUNO,sad]Juno: They said you shattered Lucent''s throne. I swore they were wrong. I swore I knew you!'
           - move:
               who: RB Juno (Depths)
               route:
               - {speed: 3}
               - up
               wait: true
-          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Laughing about who''d reach Crownhaven''s gate first?!'
           - {wait: 14}
           - move:
               who: RB Juno (Depths)
               route: [up]
               wait: true
-          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
+          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Drop the Spooky Plate, or go straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
             - move:
@@ -813,14 +813,14 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow you here. No cheering crowd. Only the mirror between what broke and what remains.'
+        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Do you carry fourteen Badges to mend Velmora—or only to break the man who would cage it?'
-        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
+        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
           branches:
           - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
             - move:
@@ -830,13 +830,13 @@ events:
                 - wait 8
                 - {opacity: 110}
                 wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter world. Even fading light still warms the hands that hold it.'
+            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
           - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
             - move:
                 who: RB Reflection (Depths)
                 route: [turn_left, wait 8, turn_right, wait 8, turn_down]
                 wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter—for a mirror remembers what a crown forgets.'
+            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
           cancel: 0
         - move:
             who: RB Reflection (Depths)
@@ -1008,7 +1008,8 @@ events:
           - {waitmove: true}
           - tone: [0, 0, 0, 0, 40]
           - {wait: 30}
-          - 'Echo of the Rift: It stays below. Let him bring his drums, and ask for it.'
+          - 'Echo of the Rift: The Spooky Plate stays below, folded in cold glass where brass drills cannot reach.'
+          - 'Echo of the Rift: Let Orin bring his drums to the arch. The mirror will not answer.'
           - move:
               who: RB Drifting stone 1 (Depths)
               route:
@@ -1423,21 +1424,21 @@ events:
               - up 7
               wait: true
           - {wait: 8}
-          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
-          - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN! I rode from Verdance praying every rumor was a lie!'
+          - '\pf[JUNO,sad]Juno: They said you shattered Lucent''s throne. I swore they were wrong. I swore I knew you!'
           - move:
               who: RB Juno (Depths)
               route:
               - {speed: 3}
               - up
               wait: true
-          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Laughing about who''d reach Crownhaven''s gate first?!'
           - {wait: 14}
           - move:
               who: RB Juno (Depths)
               route: [up]
               wait: true
-          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
+          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Drop the Spooky Plate, or go straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
             - move:
@@ -1641,14 +1642,14 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow you here. No cheering crowd. Only the mirror between what broke and what remains.'
+        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Do you carry fourteen Badges to mend Velmora—or only to break the man who would cage it?'
-        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
+        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
           branches:
           - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
             - move:
@@ -1658,13 +1659,13 @@ events:
                 - wait 8
                 - {opacity: 110}
                 wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter world. Even fading light still warms the hands that hold it.'
+            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
           - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
             - move:
                 who: RB Reflection (Depths)
                 route: [turn_left, wait 8, turn_right, wait 8, turn_down]
                 wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter—for a mirror remembers what a crown forgets.'
+            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
           cancel: 0
         - move:
             who: RB Reflection (Depths)
@@ -1836,7 +1837,8 @@ events:
           - {waitmove: true}
           - tone: [0, 0, 0, 0, 40]
           - {wait: 30}
-          - 'Echo of the Rift: It stays below. Let him bring his drums, and ask for it.'
+          - 'Echo of the Rift: The Spooky Plate stays below, folded in cold glass where brass drills cannot reach.'
+          - 'Echo of the Rift: Let Orin bring his drums to the arch. The mirror will not answer.'
           - move:
               who: RB Drifting stone 1 (Depths)
               route:
@@ -2251,21 +2253,21 @@ events:
               - up 7
               wait: true
           - {wait: 8}
-          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
-          - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN! I rode from Verdance praying every rumor was a lie!'
+          - '\pf[JUNO,sad]Juno: They said you shattered Lucent''s throne. I swore they were wrong. I swore I knew you!'
           - move:
               who: RB Juno (Depths)
               route:
               - {speed: 3}
               - up
               wait: true
-          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Laughing about who''d reach Crownhaven''s gate first?!'
           - {wait: 14}
           - move:
               who: RB Juno (Depths)
               route: [up]
               wait: true
-          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
+          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Drop the Spooky Plate, or go straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
             - move:
@@ -2469,14 +2471,14 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow you here. No cheering crowd. Only the mirror between what broke and what remains.'
+        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Do you carry fourteen Badges to mend Velmora—or only to break the man who would cage it?'
-        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
+        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
           branches:
           - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
             - move:
@@ -2486,13 +2488,13 @@ events:
                 - wait 8
                 - {opacity: 110}
                 wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter world. Even fading light still warms the hands that hold it.'
+            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
           - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
             - move:
                 who: RB Reflection (Depths)
                 route: [turn_left, wait 8, turn_right, wait 8, turn_down]
                 wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter—for a mirror remembers what a crown forgets.'
+            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
           cancel: 0
         - move:
             who: RB Reflection (Depths)
@@ -2664,7 +2666,8 @@ events:
           - {waitmove: true}
           - tone: [0, 0, 0, 0, 40]
           - {wait: 30}
-          - 'Echo of the Rift: It stays below. Let him bring his drums, and ask for it.'
+          - 'Echo of the Rift: The Spooky Plate stays below, folded in cold glass where brass drills cannot reach.'
+          - 'Echo of the Rift: Let Orin bring his drums to the arch. The mirror will not answer.'
           - move:
               who: RB Drifting stone 1 (Depths)
               route:
@@ -3079,21 +3082,21 @@ events:
               - up 7
               wait: true
           - {wait: 8}
-          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
-          - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN! I rode from Verdance praying every rumor was a lie!'
+          - '\pf[JUNO,sad]Juno: They said you shattered Lucent''s throne. I swore they were wrong. I swore I knew you!'
           - move:
               who: RB Juno (Depths)
               route:
               - {speed: 3}
               - up
               wait: true
-          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Laughing about who''d reach Crownhaven''s gate first?!'
           - {wait: 14}
           - move:
               who: RB Juno (Depths)
               route: [up]
               wait: true
-          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
+          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Drop the Spooky Plate, or go straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
             - move:
@@ -3297,14 +3300,14 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow you here. No cheering crowd. Only the mirror between what broke and what remains.'
+        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Do you carry fourteen Badges to mend Velmora—or only to break the man who would cage it?'
-        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
+        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
           branches:
           - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
             - move:
@@ -3314,13 +3317,13 @@ events:
                 - wait 8
                 - {opacity: 110}
                 wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter world. Even fading light still warms the hands that hold it.'
+            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
           - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
             - move:
                 who: RB Reflection (Depths)
                 route: [turn_left, wait 8, turn_right, wait 8, turn_down]
                 wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter—for a mirror remembers what a crown forgets.'
+            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
           cancel: 0
         - move:
             who: RB Reflection (Depths)
@@ -3492,7 +3495,8 @@ events:
           - {waitmove: true}
           - tone: [0, 0, 0, 0, 40]
           - {wait: 30}
-          - 'Echo of the Rift: It stays below. Let him bring his drums, and ask for it.'
+          - 'Echo of the Rift: The Spooky Plate stays below, folded in cold glass where brass drills cannot reach.'
+          - 'Echo of the Rift: Let Orin bring his drums to the arch. The mirror will not answer.'
           - move:
               who: RB Drifting stone 1 (Depths)
               route:
@@ -4271,21 +4275,21 @@ events:
               - up 7
               wait: true
           - {wait: 8}
-          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
-          - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN! I rode from Verdance praying every rumor was a lie!'
+          - '\pf[JUNO,sad]Juno: They said you shattered Lucent''s throne. I swore they were wrong. I swore I knew you!'
           - move:
               who: RB Juno (Depths)
               route:
               - {speed: 3}
               - up
               wait: true
-          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Laughing about who''d reach Crownhaven''s gate first?!'
           - {wait: 14}
           - move:
               who: RB Juno (Depths)
               route: [up]
               wait: true
-          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
+          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Drop the Spooky Plate, or go straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
             - move:
@@ -4489,14 +4493,14 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow you here. No cheering crowd. Only the mirror between what broke and what remains.'
+        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Do you carry fourteen Badges to mend Velmora—or only to break the man who would cage it?'
-        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
+        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
           branches:
           - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
             - move:
@@ -4506,13 +4510,13 @@ events:
                 - wait 8
                 - {opacity: 110}
                 wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter world. Even fading light still warms the hands that hold it.'
+            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
           - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
             - move:
                 who: RB Reflection (Depths)
                 route: [turn_left, wait 8, turn_right, wait 8, turn_down]
                 wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter—for a mirror remembers what a crown forgets.'
+            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
           cancel: 0
         - move:
             who: RB Reflection (Depths)
@@ -4684,7 +4688,8 @@ events:
           - {waitmove: true}
           - tone: [0, 0, 0, 0, 40]
           - {wait: 30}
-          - 'Echo of the Rift: It stays below. Let him bring his drums, and ask for it.'
+          - 'Echo of the Rift: The Spooky Plate stays below, folded in cold glass where brass drills cannot reach.'
+          - 'Echo of the Rift: Let Orin bring his drums to the arch. The mirror will not answer.'
           - move:
               who: RB Drifting stone 1 (Depths)
               route:
@@ -5099,21 +5104,21 @@ events:
               - up 7
               wait: true
           - {wait: 8}
-          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
-          - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN! I rode from Verdance praying every rumor was a lie!'
+          - '\pf[JUNO,sad]Juno: They said you shattered Lucent''s throne. I swore they were wrong. I swore I knew you!'
           - move:
               who: RB Juno (Depths)
               route:
               - {speed: 3}
               - up
               wait: true
-          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Laughing about who''d reach Crownhaven''s gate first?!'
           - {wait: 14}
           - move:
               who: RB Juno (Depths)
               route: [up]
               wait: true
-          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
+          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Drop the Spooky Plate, or go straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
             - move:
@@ -5317,14 +5322,14 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow you here. No cheering crowd. Only the mirror between what broke and what remains.'
+        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Do you carry fourteen Badges to mend Velmora—or only to break the man who would cage it?'
-        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
+        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
           branches:
           - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
             - move:
@@ -5334,13 +5339,13 @@ events:
                 - wait 8
                 - {opacity: 110}
                 wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter world. Even fading light still warms the hands that hold it.'
+            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
           - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
             - move:
                 who: RB Reflection (Depths)
                 route: [turn_left, wait 8, turn_right, wait 8, turn_down]
                 wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter—for a mirror remembers what a crown forgets.'
+            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
           cancel: 0
         - move:
             who: RB Reflection (Depths)
@@ -5512,7 +5517,8 @@ events:
           - {waitmove: true}
           - tone: [0, 0, 0, 0, 40]
           - {wait: 30}
-          - 'Echo of the Rift: It stays below. Let him bring his drums, and ask for it.'
+          - 'Echo of the Rift: The Spooky Plate stays below, folded in cold glass where brass drills cannot reach.'
+          - 'Echo of the Rift: Let Orin bring his drums to the arch. The mirror will not answer.'
           - move:
               who: RB Drifting stone 1 (Depths)
               route:
@@ -5927,21 +5933,21 @@ events:
               - up 7
               wait: true
           - {wait: 8}
-          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
-          - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN! I rode from Verdance praying every rumor was a lie!'
+          - '\pf[JUNO,sad]Juno: They said you shattered Lucent''s throne. I swore they were wrong. I swore I knew you!'
           - move:
               who: RB Juno (Depths)
               route:
               - {speed: 3}
               - up
               wait: true
-          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Laughing about who''d reach Crownhaven''s gate first?!'
           - {wait: 14}
           - move:
               who: RB Juno (Depths)
               route: [up]
               wait: true
-          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
+          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Drop the Spooky Plate, or go straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
             - move:
@@ -6145,14 +6151,14 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow you here. No cheering crowd. Only the mirror between what broke and what remains.'
+        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Do you carry fourteen Badges to mend Velmora—or only to break the man who would cage it?'
-        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
+        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
           branches:
           - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
             - move:
@@ -6162,13 +6168,13 @@ events:
                 - wait 8
                 - {opacity: 110}
                 wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter world. Even fading light still warms the hands that hold it.'
+            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
           - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
             - move:
                 who: RB Reflection (Depths)
                 route: [turn_left, wait 8, turn_right, wait 8, turn_down]
                 wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter—for a mirror remembers what a crown forgets.'
+            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
           cancel: 0
         - move:
             who: RB Reflection (Depths)
@@ -6340,7 +6346,8 @@ events:
           - {waitmove: true}
           - tone: [0, 0, 0, 0, 40]
           - {wait: 30}
-          - 'Echo of the Rift: It stays below. Let him bring his drums, and ask for it.'
+          - 'Echo of the Rift: The Spooky Plate stays below, folded in cold glass where brass drills cannot reach.'
+          - 'Echo of the Rift: Let Orin bring his drums to the arch. The mirror will not answer.'
           - move:
               who: RB Drifting stone 1 (Depths)
               route:
@@ -6755,21 +6762,21 @@ events:
               - up 7
               wait: true
           - {wait: 8}
-          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
-          - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN! I rode from Verdance praying every rumor was a lie!'
+          - '\pf[JUNO,sad]Juno: They said you shattered Lucent''s throne. I swore they were wrong. I swore I knew you!'
           - move:
               who: RB Juno (Depths)
               route:
               - {speed: 3}
               - up
               wait: true
-          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Laughing about who''d reach Crownhaven''s gate first?!'
           - {wait: 14}
           - move:
               who: RB Juno (Depths)
               route: [up]
               wait: true
-          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
+          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Drop the Spooky Plate, or go straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
             - move:
@@ -6973,14 +6980,14 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow you here. No cheering crowd. Only the mirror between what broke and what remains.'
+        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Do you carry fourteen Badges to mend Velmora—or only to break the man who would cage it?'
-        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
+        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
           branches:
           - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
             - move:
@@ -6990,13 +6997,13 @@ events:
                 - wait 8
                 - {opacity: 110}
                 wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter world. Even fading light still warms the hands that hold it.'
+            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
           - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
             - move:
                 who: RB Reflection (Depths)
                 route: [turn_left, wait 8, turn_right, wait 8, turn_down]
                 wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter—for a mirror remembers what a crown forgets.'
+            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
           cancel: 0
         - move:
             who: RB Reflection (Depths)
@@ -7168,7 +7175,8 @@ events:
           - {waitmove: true}
           - tone: [0, 0, 0, 0, 40]
           - {wait: 30}
-          - 'Echo of the Rift: It stays below. Let him bring his drums, and ask for it.'
+          - 'Echo of the Rift: The Spooky Plate stays below, folded in cold glass where brass drills cannot reach.'
+          - 'Echo of the Rift: Let Orin bring his drums to the arch. The mirror will not answer.'
           - move:
               who: RB Drifting stone 1 (Depths)
               route:
@@ -7583,21 +7591,21 @@ events:
               - up 7
               wait: true
           - {wait: 8}
-          - '\pf[JUNO,angry]Juno: STOP! \PN—I rode all the way from Verdance hoping every single rumor was a lie!'
-          - '\pf[JUNO,sad]Juno: Everyone told me you shattered Lucent''s throne. I told them they were wrong—I told them I *knew* you!'
+          - '\pf[JUNO,angry]Juno: STOP! \PN! I rode from Verdance praying every rumor was a lie!'
+          - '\pf[JUNO,sad]Juno: They said you shattered Lucent''s throne. I swore they were wrong. I swore I knew you!'
           - move:
               who: RB Juno (Depths)
               route:
               - {speed: 3}
               - up
               wait: true
-          - 'Juno: Remember Gossamer Wood?! Remember laughing about who''d hit Crownhaven''s gate first?!'
+          - 'Juno: Remember Gossamer Wood?! Laughing about who''d reach Crownhaven''s gate first?!'
           - {wait: 14}
           - move:
               who: RB Juno (Depths)
               route: [up]
               wait: true
-          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Put down the Spooky Plate—or you''re going straight through ME!'
+          - '\pf[JUNO,angry]Juno: Look at your hands, \PN! Drop the Spooky Plate, or go straight through ME!'
           - if: setBattleRule("field", :HOLLOW_CATHEDRAL); TrainerBattle.start(:RIVAL_JUNO, "Juno", 7)
             then:
             - move:
@@ -7801,14 +7809,14 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow you here. No cheering crowd. Only the mirror between what broke and what remains.'
+        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Do you carry fourteen Badges to mend Velmora—or only to break the man who would cage it?'
-        - choices: [For Velmora—even if the miracles fade gently., For every friend and town caught between the Plates.]
+        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
+        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
           branches:
           - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
             - move:
@@ -7818,13 +7826,13 @@ events:
                 - wait 8
                 - {opacity: 110}
                 wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter world. Even fading light still warms the hands that hold it.'
+            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
           - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
             - move:
                 who: RB Reflection (Depths)
                 route: [turn_left, wait 8, turn_right, wait 8, turn_down]
                 wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter—for a mirror remembers what a crown forgets.'
+            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
           cancel: 0
         - move:
             who: RB Reflection (Depths)
@@ -7996,7 +8004,8 @@ events:
           - {waitmove: true}
           - tone: [0, 0, 0, 0, 40]
           - {wait: 30}
-          - 'Echo of the Rift: It stays below. Let him bring his drums, and ask for it.'
+          - 'Echo of the Rift: The Spooky Plate stays below, folded in cold glass where brass drills cannot reach.'
+          - 'Echo of the Rift: Let Orin bring his drums to the arch. The mirror will not answer.'
           - move:
               who: RB Drifting stone 1 (Depths)
               route:
@@ -8056,5 +8065,440 @@ events:
     cond:
       var: [RB_CH14_STEP, 3]
     through: true
+  story: reboot_ch14
+- type: event
+  name: RB Depths stair foot 1
+  at: [25, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_depths_debrief)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_depths_debrief)'}
+      - {script: '# walk 28 40 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 28).abs.times { r.push((px > 28) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 40).abs.times { r.push((py > 40) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno (Depths exit)
+          route: [turn_right]
+          wait: true
+      - '\pf[JUNO,shocked]Juno: \PN! You''re freezing. Did Giratina actually let you walk back down that stair?!'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_left]
+          wait: true
+      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: true
+      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
+      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
+      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
+      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
+      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
+      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
+      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - move:
+          who: RB Juno (Depths exit)
+          route:
+          - through_on
+          - {speed: 4}
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Ysolde (Depths exit)
+          route:
+          - through_on
+          - {speed: 3}
+          - down 6
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {se: Door exit}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Depths stair foot 2
+  at: [26, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_depths_debrief)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_depths_debrief)'}
+      - {script: '# walk 28 40 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 28).abs.times { r.push((px > 28) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 40).abs.times { r.push((py > 40) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno (Depths exit)
+          route: [turn_right]
+          wait: true
+      - '\pf[JUNO,shocked]Juno: \PN! You''re freezing. Did Giratina actually let you walk back down that stair?!'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_left]
+          wait: true
+      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: true
+      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
+      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
+      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
+      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
+      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
+      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
+      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - move:
+          who: RB Juno (Depths exit)
+          route:
+          - through_on
+          - {speed: 4}
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Ysolde (Depths exit)
+          route:
+          - through_on
+          - {speed: 3}
+          - down 6
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {se: Door exit}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Depths stair foot 3
+  at: [27, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_depths_debrief)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_depths_debrief)'}
+      - {script: '# walk 28 40 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 28).abs.times { r.push((px > 28) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 40).abs.times { r.push((py > 40) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno (Depths exit)
+          route: [turn_right]
+          wait: true
+      - '\pf[JUNO,shocked]Juno: \PN! You''re freezing. Did Giratina actually let you walk back down that stair?!'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_left]
+          wait: true
+      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: true
+      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
+      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
+      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
+      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
+      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
+      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
+      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - move:
+          who: RB Juno (Depths exit)
+          route:
+          - through_on
+          - {speed: 4}
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Ysolde (Depths exit)
+          route:
+          - through_on
+          - {speed: 3}
+          - down 6
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {se: Door exit}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Depths stair foot 4
+  at: [28, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_depths_debrief)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_depths_debrief)'}
+      - {script: '# walk 28 40 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 28).abs.times { r.push((px > 28) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 40).abs.times { r.push((py > 40) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno (Depths exit)
+          route: [turn_right]
+          wait: true
+      - '\pf[JUNO,shocked]Juno: \PN! You''re freezing. Did Giratina actually let you walk back down that stair?!'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_left]
+          wait: true
+      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: true
+      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
+      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
+      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
+      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
+      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
+      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
+      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - move:
+          who: RB Juno (Depths exit)
+          route:
+          - through_on
+          - {speed: 4}
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Ysolde (Depths exit)
+          route:
+          - through_on
+          - {speed: 3}
+          - down 6
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {se: Door exit}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Depths stair foot 5
+  at: [29, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_depths_debrief)'
+      then:
+      - {script: 'pfm_set(:rb_ch14_depths_debrief)'}
+      - {script: '# walk 28 40 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 28).abs.times { r.push((px > 28) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 40).abs.times { r.push((py > 40) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: false
+      - move:
+          who: RB Juno (Depths exit)
+          route: [turn_right]
+          wait: true
+      - '\pf[JUNO,shocked]Juno: \PN! You''re freezing. Did Giratina actually let you walk back down that stair?!'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_left]
+          wait: true
+      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - move:
+          who: RB Ysolde (Depths exit)
+          route: [turn_up]
+          wait: true
+      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
+      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
+      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
+      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
+      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
+      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
+      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - move:
+          who: RB Juno (Depths exit)
+          route:
+          - through_on
+          - {speed: 4}
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Ysolde (Depths exit)
+          route:
+          - through_on
+          - {speed: 3}
+          - down 6
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {se: Door exit}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+    through: true
+  story: reboot_ch14
+- type: event
+  name: RB Ysolde (Depths exit)
+  at: [28, 41]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch14_depths_debrief)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: YSOLDE, dir: up}
+    cond:
+      var: [RB_CH14_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
+  story: reboot_ch14
+- type: event
+  name: RB Juno (Depths exit)
+  at: [27, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch14_depths_debrief)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: right}
+    cond:
+      var: [RB_CH14_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 16]
   story: reboot_ch14
 raw: data/raw/806.npy

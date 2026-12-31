@@ -26,7 +26,7 @@ B('_', 0, 39, 83, 48); B('_', 0, 49, 83, 58)
 # ---- the lip
 A('.', (0, 59), (84, 59), (84, 62), (0, 62)); B('_', 7, 59, 11, 61); B('.', 30, 59, 83, 61); A('_', (70, 58), (80, 58), (80, 60), (77, 62), (72, 62), (70, 60)); A('_', (36, 58), (47, 58), (45, 61), (38, 61))
 # ---- the landing, that belongs to the people down the steps
-B('-', 84, 47, 95, 62)
+B('-', 84, 47, 95, 62); A(';', (88, 51), (91, 51), (92, 52), (96, 52), (96, 59), (92, 59), (89, 58), (88, 61), (86, 61), (86, 57), (88, 56))
 # ---- the water: over the first wall, into the garden, under the trams, over the second, under the market, over the third, and off the edge
 B('~', 61, 0, 63, 12); B('_', 61, 7, 63, 8); I((60, 13), (65, 13), (65, 20), (64, 25), (64, 32), (61, 32), (61, 27), (60, 22), (59, 17)); B('~', 61, 24, 63, 31); B('~', 61, 39, 63, 45); B('~', 61, 49, 63, 56); I((58, 59), (67, 59), (66, 61), (64, 62), (61, 62), (59, 61)); B('~', 61, 59, 63, 61)
 B('v', 0, 62, 95, 71); B('~', 61, 59, 63, 66); B('_', 7, 59, 11, 62)
@@ -35,12 +35,12 @@ A('.', (74, 24), (79, 25), (82, 26), (82, 31), (74, 31)); B('~', 76, 27, 79, 29)
 COVER = d.text(); KEY = {}
 h = Sketch(96, 72, 60, rock('chalk'), "0-71| 0", COVER, KEY, wood=['tr_oak2', 'tr_oak', 'tr_oak2'], water=('auto', 'Still water', 'rejuvenation'), steps='marble')
 h.ridges = True; on = lambda k: np.isin(h.c, list(k))
-h.road(('street', 'pale'), on('_=')); h.road(('street', 'warm'), on('+')); h.road(('street', 'slate'), on('=')); h.road(('street', 'iron'), on('-'))
+h.road(('street', 'pale'), on('_=')); h.road(('street', 'warm'), on('+')); h.road(('street', 'slate'), on('='))
 # ---- the stair the city is.  12 the top street, 11 and 10 the hill, 9 the plaza and the trams, 7 the market, 5 South Walk, 3 the landing, 0 the air
 edge(h, 12, (0, 9), (72, 17)); edge(h, 11, (0, 17), (31, 10), (72, 18)); edge(h, 10, (0, 25), (31, 11), (72, 19))
 edge(h, 9, (0, 39), (84, 47)); edge(h, 8, (0, 40), (84, 48)); edge(h, 7, (0, 49)); edge(h, 6, (0, 50))
-edge(h, 5, (0, 62), (4, 63), (15, 62), (33, 61), (37, 62), (46, 61), (56, 62), (69, 63), (80, 62), (85, 63)); edge(h, 4, (0, 63), (4, 64), (16, 63), (32, 62), (38, 63), (47, 62), (55, 63), (69, 64), (81, 63), (85, 64)); edge(h, 3, (0, 65), (17, 64), (30, 63), (39, 64), (48, 63), (54, 64), (70, 65), (82, 64), (86, 65))
-edge(h, 2, (0, 66), (19, 65), (28, 64), (40, 65), (50, 64), (53, 65), (71, 66), (83, 65), (87, 66)); edge(h, 1, (0, 67), (21, 66), (27, 65), (41, 66), (51, 66), (72, 67), (84, 66), (88, 67))
+edge(h, 5, (0, 62), (4, 63), (15, 62), (33, 61), (37, 62), (46, 61), (56, 62), (69, 63), (80, 62)); edge(h, 4, (0, 63), (4, 64), (16, 63), (32, 62), (38, 63), (47, 62), (55, 63), (69, 64), (81, 63)); edge(h, 3, (0, 65), (17, 64), (30, 63), (39, 64), (48, 63), (54, 64), (70, 65), (82, 64))
+edge(h, 2, (0, 66), (19, 65), (28, 64), (40, 65), (50, 64), (53, 65), (71, 66), (83, 65), (88, 71)); edge(h, 1, (0, 67), (21, 66), (27, 65), (41, 66), (51, 66), (72, 67), (84, 66), (88, 71))
 for i in range(4): h.raise_(16 - i, h.box(43 - i, 0, 51 + i, 2 + i))                                   # the Council's stair
 for i in range(3): h.raise_(15 - i, h.box(72 - i, 0, 80 + i, 1 + i))                                   # the Skyport's
 a = h.ht[:, 92].copy()
@@ -51,10 +51,12 @@ h.flight(28, 9, 3, 1, 'marble'); h.flight(28, 17, 3, 1, 'marble'); h.flight(28, 
 h.flight(16, 39, 3, 2, 'marble'); h.flight(64, 39, 2, 2, 'marble'); h.flight(16, 49, 3, 2, 'marble'); h.flight(64, 49, 2, 2, 'marble'); h.flight(88, 47, 3, 4, 'marble')
 for y, x in np.argwhere(on('v') & (h.ht == 0)): h.raws += [(0, int(x), int(y), K.P1('lm_nadir%d' % ((x * 5 + y) % 3) if y in (68, 69) else 'lm_deep%d' % ((x * 7 + y * 3) % 6))), (1, int(x), int(y), 0), (2, int(x), int(y), 0)]
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
-SLABS = {k: themes.TINT['street_' + k][0] for k in ('pale', 'warm', 'slate', 'iron')}; _late = h.late
+SLABS = {k: themes.TINT['street_' + k][0] for k in ('pale', 'warm', 'slate')}; _late = h.late; CHALK, SLATE = (int(K.STAMPS['rk_' + k]['layers'][1][0][0]) for k in ('chalk', 'slate'))
 def late(L):
     """where the paving is whole it goes on the bottom, so that two things can stand on one slab"""
-    for y, x in np.argwhere(on('_=+-')):
+    for y, x in np.argwhere(h.box(86, 59, 95, 71)):                                             # past the pier the rock is the Lowlight's
+        if CHALK <= L[1, y, x] < CHALK + 48: L[1, y, x] += SLATE - CHALK
+    for y, x in np.argwhere(on('_=+')):
         v = int(L[1, y, x])
         if any(v == s or s + 48 <= v < s + 51 for s in SLABS.values()): L[0, y, x], L[1, y, x] = v, 0
     _late(L)
@@ -93,6 +95,7 @@ ink(2, 'lm_railing_w', (44, 6)); ink(2, 'lm_railing_m', *[(x, 6) for x in range(
 ink(2, 'lm_railing_m', (83, 57), (83, 58), (83, 59)); h.tile('lm_bollard', (83, 60), (83, 61))
 for x0, x1, y in ((7, 11, 63), (37, 46, 61), (71, 76, 62)): ink(2, 'lm_railing_m', *[(x, y) for x in range(x0, x1 + 1) if h.ht[y, x] == 5])
 ink(2, 'lm_railing_m', (61, 61), (62, 61), (63, 61), (60, 61), (64, 61))                                     # nobody swims off the end of the city
+h.tile('lm_bollard', *[(95, y) for y in (51, 59, 60, 61)]); ink(2, 505, *[(95, y) for y in range(62, 72)])                                      # the way down to the Lowlight is rows 52 to 58 and no wider, as it always was
 # ---- the carpet
 for y in [*range(13, 17), *range(20, 32)]:
     for x, k in ((84, 'w'), (85, 'c'), (86, 'e')): ink(1, 'lm_carpet_' + ({'w': 'nw', 'c': 'n', 'e': 'ne'}[k] if y == 20 else {'w': 'sw', 'c': 's', 'e': 'se'}[k] if y in (16, 31) else k), (x, y))
@@ -121,6 +124,13 @@ P(('lm_bench', 88, 34), ('lm_viewer', 92, 38), ('lm_bench', 90, 43), ('lm_topiar
 # ---- the landing.  Same stone, no lamps that work
 h.house('lb_l4a', 86, 56); P(('lm_lift', 84, 58)); P(('lm_noodles', 89, 58), ('lm_arclamp_off', 92, 53), ('lm_arclamp_off', 87, 58), ('hb_barrel2', 88, 54), ('hb_barrel2', 88, 53), ('lm_steam0', 91, 51), ('lm_junk0', 92, 57), ('lm_junk3', 92, 58), ('lm_vent', 91, 53)); h.tile('lm_wear3', (89, 56), (90, 60), (87, 61))
 h.tile('lm_bulbs0', (38, 46), (44, 46), (68, 46), (5, 46), (77, 46)); h.tile('lm_bulbs1', (40, 46), (46, 46), (70, 46), (7, 46), (79, 46)); h.tile('lm_bulbs2', (42, 46), (72, 46), (75, 46), (9, 46), (11, 46))
+# ---- where one city turns into the other.  Over the landing the plateau is faced in the brick the Lowlight sees all day; at the south end the chalk stops against a pier of it, and after that it's their rock
+for y, x in np.argwhere((on('-;') | h.box(88, 65, 95, 71)) & (h.ht > 0) & (np.arange(72)[:, None] > 50)): ink(0, 'lm_road%d' % ((x * 3 + y) % 2) if h.c[y, x] == ';' else 'lm_low%d' % ((x * 5 + y * 3) % 3), (int(x), int(y)))
+def brick(xs, top, foot, rail):
+    for x in xs:
+        for y in range(top, foot + 1): ink(0, 'lm_low0', (x, y)); ink(1, 'qy_lipm%d' % (x % 2) if y == top else 'qy_f%dm%d' % (2 if y == foot else 1, (x + y) % 2), (x, y)); ink(2, (K.P1('qy_rail_m') if rail else 505) if y == top else 0, (x, y))
+brick((84, 85, 86, 87, 91, 92, 93, 94, 95), 47, 50, True); brick((84, 85), 62, 66, False); ink(2, 'cv_walllamp', (87, 49), (91, 49), (94, 49))
+h.house('lb_l4a', 93, 71)
 # ---- who lives here, from the top down
 L = h.life
 # the top street

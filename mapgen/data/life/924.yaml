@@ -1,0 +1,21 @@
+# Who lives on map 924.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TORKOAL, at: [8, 13], does: stands, path: [], face: right, shy: 3, why: "firing the wall.  It's done this stretch four times and it can still hear a dull bit"}
+- {who: TORKOAL, at: [6, 25], does: stands, path: [], face: right, shy: 3, why: "firing the other end of it.  They mean to meet at the gate"}
+- {who: HOUNDOOM, at: [15, 19], does: stands, path: [], face: left, shy: 3, why: "gate guard.  Doing it properly"}
+- {who: HOUNDOUR, at: [15, 22], does: stands, path: [], face: right, shy: 3, why: "gate guard.  Facing the wrong way, because the mess is that way"}
+- {who: CHARCADET, at: [20, 14], does: stands, path: [], face: right, shy: 3, why: "stands in line"}
+- {who: CHARCADET, at: [20, 16], does: stands, path: [], face: right, shy: 3, why: "stands in line"}
+- {who: CHARCADET, at: [21, 15], does: stands, path: [], face: down, shy: 3, why: "has seen a beetle"}
+- {who: ARMAROUGE, at: [24, 15], does: stands, path: [], face: left, shy: 3, why: "sergeant.  Has seen it see the beetle"}
+- {who: FUECOCO, at: [30, 24], does: stands, path: [], face: left, shy: 3, why: "joins in with the marching song.  It only knows one word of it but it is the main word"}
+- {who: LITTEN, at: [25, 26], does: sleeps, path: [], face: down, shy: 3, why: "as near the fire as you can get and still be a cat"}
+- {who: RAPIDASH, at: [48, 26], does: stands, path: [], face: left, shy: 3, why: "next for shoes"}
+- {who: PONYTA, at: [49, 27], does: stands, path: [], face: left, shy: 3, why: "next but one, and dreading it"}
+- {who: MAGMORTAR, at: [46, 27], does: stands, path: [], face: left, shy: 3, why: "is the forge, really.  The kiln is just what it stands next to"}
+- {who: CAMERUPT, at: [45, 34], does: stands, path: [], face: right, shy: 3, why: "carries the water.  Nobody in the legion has remarked on it"}
+- {who: SALAMENCE, at: [38, 3], does: sleeps, path: [], face: left, shy: 3, why: "first one up gets the warm spot, and it is always first"}
+- {who: BAGON, at: [29, 6], does: stands, path: [], face: down, shy: 3, why: "has worked out how high this is, and is going"}
+- {who: SHELGON, at: [24, 3], does: stands, path: [], face: right, shy: 3, why: "went, last summer.  Has come to watch"}
+- {who: DRUDDIGON, at: [44, 12], does: sleeps, path: [], face: right, shy: 3, why: "not chained.  There was a chain"}
+- {who: TALONFLAME, at: [30, 9], does: flies, path: [[14, 12], [12, 28], [30, 24], [48, 30], [46, 8]], face: left, shy: 3, why: "carries the orders round.  Tent, gate, wall, stores, dragons, and back to the tent"}
+- {who: SALANDIT, at: [6, 30], does: bolts, path: [], face: left, shy: 3, why: "just back from counting braziers.  There are nine"}

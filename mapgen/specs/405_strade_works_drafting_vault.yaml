@@ -508,7 +508,23 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[MAGNUS,serious]Magnus: Touch my calipers without asking, boy, and I''ll weld your boots down. These are my relays—speak plainly.']
+  - commands:
+    - if: '!pfm?(:rb_ch15_rail)'
+      then:
+      - {script: 'pfm_set(:rb_ch15_rail)'}
+      - move:
+          who: self
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - '\pf[MAGNUS,angry]Magnus: Four millimeters! Your friend''s last match put a four-millimeter bow in my walkway rail!'
+      - '\pf[ROMAN,deadpan]Roman: Send the invoice to Orin, Warden. Consider it a durability test.'
+      - {wait: 6}
+      - move:
+          who: self
+          route: [turn_right]
+          wait: true
+      else: ['\pf[MAGNUS,serious]Magnus: Touch my calipers without asking, boy, and I''ll weld your boots down. These are my relays—speak plainly.']
     trigger: action
     move: fixed
     graphic: {sprite: MAGNUS, dir: right}

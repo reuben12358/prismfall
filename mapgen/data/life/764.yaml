@@ -1,0 +1,10 @@
+# Who lives on map 764.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CARBINK, at: [13, 27], does: sleeps, path: [], face: down, shy: 3, why: "in with the rose quartz, where you would never pick it out"}
+- {who: SABLEYE, at: [38, 35], does: bolts, path: [], face: left, shy: 3, why: "has seen the lamp go out on the bridge before, and thinks it knows what that means"}
+- {who: NOSEPASS, at: [41, 30], does: stands, path: [], face: up, shy: 3, why: "points at the green prism.  It will point at the rose one when that has been struck"}
+- {who: KLEFKI, at: [30, 23], does: stands, path: [], face: left, shy: 3, why: "in front of the second lock.  It has tried them all"}
+- {who: TYNAMO, at: [28, 25], does: swims, path: [[34, 25], [34, 28]], face: right, shy: 3, why: "goes across the black water and lights it up"}
+- {who: TYNAMO, at: [32, 39], does: swims, path: [[32, 35]], face: up, shy: 3, why: "up the south arm as far as the bridge"}
+- {who: GLIMMET, at: [19, 13], does: stands, path: [], face: right, shy: 3, why: "growing"}
+- {who: GLIMMET, at: [21, 15], does: stands, path: [], face: left, shy: 3, why: "growing next to it"}
+- {who: WOOBAT, at: [20, 11], does: flies, path: [[30, 11], [30, 16], [20, 16]], face: right, shy: 3, why: "round the north chamber, a hand off the wall"}

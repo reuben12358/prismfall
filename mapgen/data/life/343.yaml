@@ -1,0 +1,17 @@
+# Who lives on map 343.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AUDINO, at: [16, 19], does: stands, path: [], face: up, shy: 3, why: "can hear through the wall, and is not telling"}
+- {who: FURFROU, at: [14, 20], does: stands, path: [], face: up, shy: 3, why: "belongs to a judge, and sits like one"}
+- {who: LILLIPUP, at: [13, 22], does: stands, path: [], face: up, shy: 3, why: "was told five minutes"}
+- {who: BRELOOM, at: [26, 19], does: stands, path: [], face: up, shy: 3, why: "came up from the Meadow on foot with somebody who could not get a seat"}
+- {who: PERSIAN, at: [28, 20], does: sleeps, path: [], face: up, shy: 3, why: "a lawyer's; has been to forty of these"}
+- {who: PANCHAM, at: [29, 22], does: stands, path: [], face: up, shy: 3, why: "keeps standing up to see, and there is nobody in front of it"}
+- {who: STOUTLAND, at: [19, 10], does: sleeps, path: [], face: right, shy: 3, why: "by the doors, where it was left.  It has been let stay because nobody could shift it"}
+- {who: SPEAROW, at: [18, 3], does: flies, path: [[24, 3], [24, 5], [18, 5]], face: down, shy: 3, why: "nests in the glass; the ushers have given up"}
+- {who: BOUFFALANT, at: [9, 28], does: stands, path: [], face: left, shy: 3, why: "brought a Warden from the plains; has the end bay and will not back up"}
+- {who: RAPIDASH, at: [12, 27], does: stands, path: [], face: up, shy: 3, why: "brought one from the coast; is looking at the sky"}
+- {who: CAMERUPT, at: [19, 28], does: stands, path: [], face: down, shy: 3, why: "brought the Ossarian seat, four days without a drink, and has mentioned it"}
+- {who: PILOSWINE, at: [27, 28], does: stands, path: [], face: right, shy: 3, why: "brought the two from Isenmar, and is too hot"}
+- {who: PELIPPER, at: [40, 7], does: flies, path: [[40, 12], [37, 14], [40, 12]], face: down, shy: 3, why: "the hourly broadsheets, from the press's back window to the ship"}
+- {who: MACHOKE, at: [40, 13], does: stands, path: [], face: up, shy: 3, why: "throws up the sacks it can't manage"}
+- {who: POLTEAGEIST, at: [6, 20], does: grazes, path: [], face: down, shy: 3, why: "works at the tea stall, in the pot"}
+- {who: LITWICK, at: [5, 6], does: stands, path: [], face: right, shy: 3, why: "carries the light for the lamplighter"}
