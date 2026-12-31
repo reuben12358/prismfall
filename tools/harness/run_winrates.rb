@@ -500,6 +500,32 @@ end
 if ENV["PRISM_FOE_NOMEGA"] == "1"
   EventHandlers.add(:on_trainer_load, :winrates_foe_nomega, proc { |tr| tr.items.delete(:MEGARING) if tr && tr.respond_to?(:items) })
 end
+# PRISM_PLATES=1: the player's team always has the move for a Plate that's lying on the Altar Floor. The engine's AI takes one up in one fight out of
+# five, when it happens to have the type; a person who has read the Field Notes brings the types. For comparing what the floor gives, not for a win rate.
+if ENV["PRISM_PLATES"] == "1"
+  module FieldEffects
+    module AltarFloor
+      class << self
+        alias pf_hx_landed landed
+        def landed(battle, user, targets, move)
+          type = state(battle)[:down].keys.first
+          return pf_hx_landed(battle, user, targets, move) if !type || !yours?(user)
+          was = move.calcType
+          move.calcType = type
+          pf_hx_landed(battle, user, targets, move)
+          move.calcType = was
+        end
+
+        alias pf_hx_damage damage
+        def damage(battle, user, target, type, mults)
+          type = state(battle)[:down].keys.first || type if yours?(user)
+          pf_hx_damage(battle, user, target, type, mults)
+        end
+      end
+    end
+  end
+end
+
 # Fought on the Ruin route and nowhere else, so with its rules on. Until 2026-12-27 you had to ask for them (PRISM_RUIN=1), and the benchmark
 # hadn't: Kaito's last stand read 42% where it's 1%.
 RUIN_ONLY = /_R\z|\AR14JUN\z|\AR15HOLROM\z|\AR16(ROMTES|REIMIL)\z|\AR20(TESMIL|REIROM)\z/
@@ -516,6 +542,10 @@ MODES.each do |mode|
       Prismfall::Narrative.store[:choices].delete(:ch12_ruin_ponr) rescue nil
       %i[ruin_act4 ruin_route].each { |k| Prismfall.state.narrative.delete(k) }
       Prismfall::Narrative.refresh_mirrors rescue nil
+    end
+    # PRISM_LEAD=people|sums|land: who the player has been (Core 085). What the Dawn's floor gives hangs on it, and so does a line or two
+    if ENV["PRISM_LEAD"]
+      pf_choose(:ch2_moths, { "people" => :them, "sums" => :proof, "land" => :tamsin }.fetch(ENV["PRISM_LEAD"]))
     end
     WR::STARTERS.each do |sname, lines|
       next if ENV["PRISM_STARTERS"] && !ENV["PRISM_STARTERS"].split(",").map(&:strip).include?(sname)
@@ -537,6 +567,8 @@ MODES.each do |mode|
         log = Harness.run_battle("#{f[:label]} #{mode} #{sname} seed #{s}", :seed => seed,
                                  :setup => proc { |b|
                                    b.ally_items = [bag.dup]
+                                   # counted before the battle packs up: afterwards everybody on the other side is on their feet again (it read 6.00 for ever)
+                                   b.define_singleton_method(:pbEndOfBattle) { foe_left = pbParty(1).count { |pk| pk && !pk.fainted? }; super() }
                                    next if !PRISM_TIMED
                                    b.define_singleton_method(:pbCommandPhase) do
                                      pr = (FieldEffects.state(self)[:prism] rescue nil)
@@ -547,7 +579,7 @@ MODES.each do |mode|
         Prismfall::LevelCap.clear_override
         b = log.battle
         if b
-          foe_left = b.pbParty(1).count { |pk| pk && !pk.fainted? }
+          foe_left ||= b.pbParty(1).count { |pk| pk && !pk.fainted? }
           mine_left = b.pbParty(0).count { |pk| pk && !pk.fainted? }
         end
         if KEEP_LOGS || log.errors.any?

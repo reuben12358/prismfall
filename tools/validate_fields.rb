@@ -411,6 +411,15 @@ def check_definition(where, defn, all_ids, stage = false)
         check_int("#{w} key", n, 2)
         check_definition("#{w}[#{n}]", sdef, all_ids, true)
       end
+    when :by_belief                             # { :people / :sums / :land => what is laid over the rest }
+      if stage || !v.is_a?(Hash) || !(v.keys - [:people, :sums, :land]).empty?
+        err(w, "must be a Hash { :people / :sums / :land => {...} } at top level")
+        next
+      end
+      v.each do |b, bdef|
+        check_definition("#{w}[:#{b}]", bdef.reject { |rk, _rv| rk == :stages }, all_ids, true)
+        (bdef[:stages] || {}).each { |n, sdef| check_definition("#{w}[:#{b}][:stages][#{n}]", sdef, all_ids, true) }
+      end
     when :ruin                                  # laid over the rest on the Ruin route: what a stage may hold, and stages of its own
       if stage || !v.is_a?(Hash)
         err(w, "must be a Hash at top level")

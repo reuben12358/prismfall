@@ -48,6 +48,7 @@ def fight(stage, mine, theirs, my_moves, their_moves, field = :ALTAR_FLOOR, &eac
   Prismfall.state.level_cap_override = 100
   Prismfall.set_difficulty(:STANDARD)
   pf_choose(:ch12_ruin_ponr, :ruin) if $ruin
+  pf_choose(:ch2_moths, $who) if $who                       # :them, :proof or :tamsin: who you've been
   $player.party = mine
   rows = []
   plan = { 0 => my_moves.dup, 1 => their_moves.dup }
@@ -139,6 +140,32 @@ begin
     { :hp => bt.battlers[0].hp }
   end
   check("the Dawn gives a quarter of its HP back", rows[1][:hp] == 10 && rows[2][:hp] == 10 + (seen / 4.0).ceil && text.include?("mends Blastoise"), [rows.map { |r| r[:hp] }, seen].inspect)
+
+  puts "== and the Dawn, for the other two (Gemini, PF-78 section 3.4)"
+  $who = :tamsin
+  _r, tx = fight(3, [mine.call], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SURF SPLASH], %i[SPLASH SPLASH SPLASH])
+  check("kept it wild: the same as if you'd never been asked", !tx.include?("crosses the ring") && !tx.include?("Dawn reads"))
+  $who = :them
+  bench = mine.call; bench.calc_stats; bench.hp = 20                                          # a real one: the party is worked out afresh when a fight starts
+  hurt2 = mine.call; hurt2.calc_stats; hurt2.hp = 150
+  _r, tx = fight(3, [hurt2, bench], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SPLASH SURF], %i[SPLASH SPLASH SPLASH])
+  check("the nearest hand: a quarter to whoever is hurt worst, and that's the one on the bench", tx.include?("Dawn warmth crosses the ring to mend #{bench.name}!") && bench.hp == 20 + (bench.totalhp / 4.0).ceil && !tx.include?("HP Blastoise (player)"), [bench.hp, bench.totalhp].inspect)
+  bench.hp = bench.totalhp
+  _r, tx = fight(3, [mine.call, bench], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SPLASH SURF], %i[SPLASH SPLASH SPLASH])
+  check("  nothing, if nobody has a scratch on them", tx.include?("claimed the fallen") && !tx.include?("crosses the ring"))
+  $who = :proof
+  read = lambda do
+    _r, t = fight(3, [mine.call], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SURF SPLASH SPLASH SPLASH], %i[SPLASH SPLASH JUDGMENT JUDGMENT JUDGMENT])
+    [drops(t, "player"), t]
+  end
+  seen_coming, tx = read.call
+  $who = :tamsin
+  plain, = read.call
+  check("the count: you see its hardest hit coming", tx.include?("Dawn reads the opposing Arceus's Judgment, steadying your guard!"), tx[-900..])
+  check("  and the next two blows do a third less, those two and no more", seen_coming.length == 3 && seen_coming.zip(plain, [0.65, 0.65, 1.0]).all? { |a, b, k| (a.to_f / b - k).abs < 0.03 }, [seen_coming, plain].inspect)
+  notes = %i[them proof tamsin].map { |w| $who = w; fight(3, [mine.call], [arceus(:STONEPLATE)], %i[SPLASH], %i[SPLASH]); FieldEffects::FieldNotes.effect_lines(:ALTAR_FLOOR).find { |l| l.include?("The Dawn") } }
+  check("  and the Field Notes say what yours is", notes[0].include?("hurt worst") && notes[1].include?("a third less") && notes[2].include?("it gets a quarter") && notes.uniq.length == 3, notes.inspect)
+  $who = nil
 
   puts "== on Ruin it's cold (Gemini, PF-77 section 7)"
   $ruin = true

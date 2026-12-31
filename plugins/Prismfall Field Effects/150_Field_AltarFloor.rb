@@ -11,7 +11,11 @@
 # What it gives is what changes:
 #   stage 1, the Tide      cold water runs over it, and goes on running: its status and its lowered stats are gone, and it has an Aqua Ring
 #   stage 2, the Eclipse   the dark closes round it: the next blow it takes does half
-#   stage 3, the Dawn      the floor's warmth runs into it: a quarter of its HP
+#   stage 3, the Dawn      it depends on who you've been (Core 085; Gemini, PF-78 section 3.4, 2026-12-30). Nobody says so; the Field Notes say what yours is:
+#       kept it wild (or never asked)     the floor's warmth runs into it: a quarter of its HP
+#       went to the nearest hand          the warmth crosses the ring to whoever is hurt worst, on the bench or not: a quarter of theirs
+#       kept the count                    you see the foe's hardest hit coming, and the next two blows on your side do a third less (one, in the script:
+#                                         one kept 9% of an HP bar on average, where the other two give 22%; two keep about 18%)
 # Each Plate is taken up once. Which one, when, and by whom is up to you: a Splash Plate is no use to a team with no Water
 # move, and a Tide of six leaves you five to choose from. Arceus never takes one up: they have theirs.
 #
@@ -32,6 +36,8 @@ module FieldEffects
     MULT  = 1.5             # the move that takes a Plate up
     HEAL  = 1 / 4r          # the Dawn's gift
     SHADE = 0.5             # the Eclipse's
+    READ  = 0.65            # the Dawn's, for somebody who keeps the count: a blow on your side, whoever it lands on
+    READS = 2               # and how many of them
 
     module_function
 
@@ -39,7 +45,7 @@ module FieldEffects
       return battle && battle.respond_to?(:field_effect) && battle.field_effect == ID
     end
 
-    # { :down => { type => Plate item }, :seen => [their fallen, by index], :shade => the Pokemon the dark is round, or nil }
+    # { :down => { type => Plate item }, :seen => [their fallen, by index], :shade => the Pokemon the dark is round, or nil, :read => how many blows are seen coming }
     def state(battle)
       return FieldEffects.state(battle)[:altar] ||= { :down => {}, :seen => [], :shade => nil }
     end
@@ -79,10 +85,7 @@ module FieldEffects
       when 2
         state(battle)[:shade] = battler.pokemon
         battle.pbDisplay(FieldEffects.format("Eclipse shadow folds over {1}, blunting the next blow!", battler.pbThis(true)))
-      when 3
-        return if !battler.canHeal?
-        battler.pbRecoverHP((battler.totalhp * HEAL).ceil)
-        battle.pbDisplay(FieldEffects.format("Golden warmth rises from the floor and mends {1}!", battler.pbThis(true)))
+      when 3 then dawn(battle, battler)
       else
         battler.pbCureStatus(false)
         battler.stages.each_key { |id| battler.stages[id] = 0 if battler.stages[id].to_i < 0 }
@@ -92,12 +95,39 @@ module FieldEffects
       end
     end
 
+    def dawn(battle, battler)
+      case Prismfall::Beliefs.lead
+      when :people
+        hurt = battle.pbParty(0).select { |pk| pk && !pk.egg? && !pk.fainted? && pk.hp < pk.totalhp }.min_by { |pk| pk.hp.to_f / pk.totalhp }
+        return if !hurt                                                             # nobody has a scratch on them
+        out = battle.allSameSideBattlers(battler.index).find { |b| b.pokemon.equal?(hurt) }
+        return if out && !out.canHeal?
+        heal = (hurt.totalhp * HEAL).ceil
+        out ? out.pbRecoverHP(heal) : hurt.hp = [hurt.hp + heal, hurt.totalhp].min
+        battle.pbDisplay(FieldEffects.format("Dawn warmth crosses the ring to mend {1}!", out ? out.pbThis(true) : hurt.name))
+      when :sums
+        state(battle)[:read] = READS
+        foe = battle.allOtherSideBattlers(battler.index).find { |b| b && !b.fainted? }
+        hit = foe&.moves&.select { |m| m && m.damagingMove? }&.max_by { |m| m.power.to_i }
+        if hit
+          battle.pbDisplay(FieldEffects.format("Dawn reads {1}'s {2}, steadying your guard!", foe.pbThis(true), hit.name))
+        else                                                                        # the one you took it up on has just fallen
+          battle.pbDisplay(FieldEffects.format("Dawn reads the next turn, steadying your guard!"))
+        end
+      else
+        return if !battler.canHeal?
+        battler.pbRecoverHP((battler.totalhp * HEAL).ceil)
+        battle.pbDisplay(FieldEffects.format("Golden warmth rises from the stone and mends {1}!", battler.pbThis(true)))
+      end
+    end
+
     # A move that landed: it takes up its type's Plate, if one is down and it's one of yours. And a blow breaks the dark round whoever it hits.
     def landed(battle, user, targets, move)
       hit = Array(targets).select { |t| t && !t.damageState.unaffected && t.damageState.calcDamage.to_i > 0 }
       return if hit.empty?
       s = state(battle)
       s[:shade] = nil if s[:shade] && !yours?(user) && hit.any? { |t| t.pokemon.equal?(s[:shade]) }
+      s[:read] -= 1 if s[:read].to_i > 0 && !yours?(user) && hit.any? { |t| yours?(t) }
       type = move.calcType
       if yours?(user) && s[:down][type]
         plate = s[:down].delete(type)
@@ -111,6 +141,7 @@ module FieldEffects
       s = state(battle)
       mults[:power_multiplier] *= MULT if yours?(user) && s[:down][type]
       mults[:final_damage_multiplier] *= SHADE if s[:shade] && !yours?(user) && target && target.pokemon.equal?(s[:shade])
+      mults[:final_damage_multiplier] *= READ if s[:read].to_i > 0 && !yours?(user) && yours?(target)
     end
   end
 end
@@ -144,6 +175,24 @@ FieldEffects.register(:ALTAR_FLOOR,
       3 => { :description => "The Dawn: a Plate taken up gives the Pokemon a quarter of its HP.",
              :intro_message => "The floor warms to gold. The Dawn holds the last Plates, and Arceus's own heart." }
     },
+    # who you've been changes what the Dawn gives, and the Field Notes say what yours is
+    :by_belief => {
+      :people => ["a quarter of its HP to whichever of yours is hurt worst, on the bench or not.", "it gives a quarter of its HP back to whichever of yours is hurt worst, on the bench or not."],
+      :sums   => ["sight of the foe's hardest hit: the next two blows on your side do a third less.", "you see the foe's hardest hit coming, and the next two blows on your side do a third less."]
+    }.transform_values { |stage, note|
+      { :notes  => ["When an Arceus falls, its Plate lies on the floor.",
+                    "The first of your Pokemon to land a move of that Plate's type takes it up: that move does x1.5. Each Plate is taken up once.",
+                    "The Tide: taking up a Plate washes the Pokemon clean (its status and its lowered stats) and leaves it an Aqua Ring.",
+                    "The Eclipse: the dark closes round it, and the next blow it takes does half.",
+                    "The Dawn: " + note,
+                    "Arceus keeps the type of its own Plate, and never takes one up.",
+                    "Magical Seed: +1 Sp. Def."],
+        :stages => {
+          2 => { :description => "The Eclipse: a Plate taken up closes the dark round the Pokemon, and the next blow does half.",
+                 :intro_message => "The light drains out of the floor. The Eclipse holds the Plates of night and steel." },
+          3 => { :description => "The Dawn: a Plate taken up gives " + stage,
+                 :intro_message => "The floor warms to gold. The Dawn holds the last Plates, and Arceus's own heart." }
+        } } },
     :ruin => {                                                                                # what the Field Notes say of it there, and the Dawn's first line
       :description => "Under the Eighteen. When an Arceus falls its Plate goes cold on the floor, and the floor gives you nothing. Arceus keeps its own type here.",
       :notes       => ["When an Arceus falls, its Plate goes cold. Nobody can take it up.",

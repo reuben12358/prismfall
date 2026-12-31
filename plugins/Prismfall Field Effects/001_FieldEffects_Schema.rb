@@ -208,6 +208,7 @@ module FieldEffects
     :hooks             => :hooks,
     :stages            => :stages,
     :ruin              => :ruin,         # laid over the rest on the Ruin route (002, FieldEffects.today)
+    :by_belief         => :by_belief,    # the same for who you've been: { :people => {...}, :sums => {...} }
     :family            => :family,            # v1.1 (:elemental/:telluric/:synthetic/:magical)
     :activate_abilities => :ability_list,     # v1.1
     :effect_durations  => :duration_hash      # v1.1 { MOVE => extra turns }
