@@ -1,0 +1,23 @@
+# Who lives on map 260.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: RIOLU, at: [19, 22], does: stands, path: [], face: right, shy: 3, why: "copying the one on the left"}
+- {who: MAKUHITA, at: [26, 20], does: stands, path: [], face: left, shy: 3, why: "next"}
+- {who: HARIYAMA, at: [24, 18], does: stands, path: [], face: left, shy: 3, why: "referee; nobody argues"}
+- {who: TYROGUE, at: [19, 27], does: stands, path: [], face: up, shy: 3, why: "leaning on the rail"}
+- {who: MANKEY, at: [21, 27], does: stands, path: [], face: up, shy: 3, why: "on the rail, furious about something"}
+- {who: PANCHAM, at: [24, 13], does: stands, path: [], face: down, shy: 3, why: "over the edge, being unimpressed"}
+- {who: CROAGUNK, at: [26, 13], does: stands, path: [], face: left, shy: 3, why: "taking bets"}
+- {who: SCRAGGY, at: [16, 11], does: stands, path: [], face: down, shy: 3, why: "watching from the good seats, over the edge"}
+- {who: MACHAMP, at: [37, 14], does: stands, path: [], face: left, shy: 3, why: "on the door of the Iron Pit"}
+- {who: GURDURR, at: [18, 28], does: walks, path: [[28, 28], [28, 26]], face: down, shy: 3, why: "ore to the smelter"}
+- {who: TIMBURR, at: [13, 25], does: walks, path: [[4, 25]], face: down, shy: 3, why: "ore to the smelter, dropping some"}
+- {who: ARON, at: [30, 26], does: grazes, path: [], face: down, shy: 3, why: "picking up what the Timburr drops"}
+- {who: CARKOL, at: [36, 26], does: grazes, path: [], face: down, shy: 3, why: "the smelter's"}
+- {who: DRILBUR, at: [39, 21], does: stands, path: [], face: down, shy: 3, why: "came up in the wrong yard"}
+- {who: GRIMER, at: [40, 34], does: swims, path: [[42, 34], [42, 36]], face: down, shy: 3, why: "the sump is his"}
+- {who: STUNFISK, at: [41, 32], does: swims, path: [[42, 33]], face: down, shy: 3, why: "under the bench, more or less, waiting to be stepped on"}
+- {who: WOOBAT, at: [6, 5], does: flies, path: [[16, 4], [24, 6], [12, 8]], face: down, shy: 3, why: "round the top of the shaft, where the draught is"}
+- {who: NOIBAT, at: [34, 3], does: flies, path: [[28, 5], [20, 2], [38, 6]], face: down, shy: 3, why: "the same, and louder"}
+- {who: TRUBBISH, at: [3, 28], does: grazes, path: [], face: down, shy: 3, why: "behind the Union Hall, where the tea leaves go"}
+- {who: SABLEYE, at: [41, 12], does: stands, path: [], face: left, shy: 3, why: "eats the lamp oil when the kids are not looking"}
+- {who: ROGGENROLA, at: [38, 6], does: sleeps, path: [], face: down, shy: 3, why: "has been here longer than the hole"}
+- {who: MEDITITE, at: [39, 38], does: stands, path: [], face: up, shy: 3, why: "the only quiet place in town"}

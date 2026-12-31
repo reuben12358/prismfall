@@ -1,0 +1,43 @@
+# Who lives on map 400.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KLINK, at: [25, 17], does: stands, path: [], face: down, shy: 3, why: "in for repair: the tinker is counting its teeth"}
+- {who: KLINK, at: [27, 17], does: stands, path: [], face: down, shy: 3, why: "waiting for its friend, with one of the teeth"}
+- {who: CHARCADET, at: [14, 18], does: stands, path: [], face: up, shy: 3, why: "wants to be a welder.  Has its own mask"}
+- {who: METANG, at: [43, 19], does: stands, path: [], face: down, shy: 3, why: "on the Citadel door.  Clocks everybody in, and has never once been early"}
+- {who: METANG, at: [49, 18], does: stands, path: [], face: down, shy: 3, why: "on the Citadel door.  Clocks everybody in, and has never once been early"}
+- {who: GOLURK, at: [73, 13], does: stands, path: [], face: right, shy: 3, why: "holds the ship.  There is a mooring mast, but the Sallows had it before they had the mast"}
+- {who: SWANNA, at: [68, 13], does: sleeps, path: [], face: down, shy: 3, why: "the Councillor's, up before dawn because she is"}
+- {who: SNORLAX, at: [9, 35], does: sleeps, path: [], face: down, shy: 3, why: "against the canteen wall, where the kitchen flue comes out"}
+- {who: MUNCHLAX, at: [13, 37], does: stands, path: [], face: up, shy: 3, why: "in the queue for the canteen, which is only a queue because they are in it"}
+- {who: SWALOT, at: [14, 37], does: stands, path: [], face: up, shy: 3, why: "in the queue for the canteen, which is only a queue because they are in it"}
+- {who: MAKUHITA, at: [15, 37], does: stands, path: [], face: up, shy: 3, why: "in the queue for the canteen, which is only a queue because they are in it"}
+- {who: TRUBBISH, at: [18, 34], does: bolts, path: [], face: left, shy: 3, why: "has the lid off the canteen's bins"}
+- {who: PIDOVE, at: [24, 36], does: bolts, path: [], face: right, shy: 3, why: "one of the pigeon-keeper's, come down for the corn"}
+- {who: PIDOVE, at: [26, 36], does: bolts, path: [], face: left, shy: 3, why: "one of the pigeon-keeper's, come down for the corn"}
+- {who: PIDOVE, at: [26, 39], does: bolts, path: [], face: down, shy: 3, why: "the third one, which prefers the Mart's roof"}
+- {who: MACHAMP, at: [11, 45], does: walks, path: [[15, 45]], face: down, shy: 3, why: "four arms, four crates: the freight house has worked it out"}
+- {who: ELECTIVIRE, at: [31, 38], does: stands, path: [], face: right, shy: 3, why: "pushes the tram every morning, to see"}
+- {who: KLANG, at: [45, 25], does: flies, path: [[52, 28], [56, 35], [52, 43], [45, 46], [38, 43], [34, 35], [38, 28]], face: down, shy: 3, why: "goes round the edge at the speed the wheel used to"}
+- {who: PORYGON, at: [48, 30], does: stands, path: [], face: up, shy: 3, why: "watches the screens.  It knows the words"}
+- {who: PAWMO, at: [46, 46], does: stands, path: [], face: left, shy: 3, why: "works the kiosk's hotplate, and has eaten most of the takings"}
+- {who: FERROSEED, at: [55, 40], does: flies, path: [[55, 40]], face: down, shy: 3, why: "where the two wheels meet.  It got wedged there in the spring, and that was the day it all stopped.  Nobody has looked"}
+- {who: BRONZOR, at: [60, 46], does: stands, path: [], face: up, shy: 3, why: "stopped with the pinion, and is waiting to be told to go on"}
+- {who: MAGMORTAR, at: [78, 36], does: stands, path: [], face: up, shy: 3, why: "breathes on the furnace when the bellows are off sick"}
+- {who: MAGBY, at: [79, 37], does: stands, path: [], face: up, shy: 3, why: "breathes on it too.  They say it helps"}
+- {who: AGGRON, at: [76, 46], does: stands, path: [], face: left, shy: 3, why: "eats the off-cuts from the rolling mill; it is down in the books as wastage"}
+- {who: ARON, at: [74, 47], does: grazes, path: [], face: down, shy: 3, why: "has the swarf"}
+- {who: ORTHWORM, at: [69, 39], does: stands, path: [], face: down, shy: 3, why: "does the drains.  They only have to show it a hole"}
+- {who: MAGNEZONE, at: [50, 52], does: flies, path: [[55, 57], [50, 60], [48, 54]], face: down, shy: 3, why: "fishes out what the shifts drop"}
+- {who: MAGNETON, at: [34, 30], does: flies, path: [[34, 26], [36, 25]], face: down, shy: 3, why: "fishes out what the shifts drop"}
+- {who: BIBAREL, at: [32, 54], does: swims, path: [[29, 54]], face: down, shy: 3, why: "has built a dam against the water-wheel, and had a letter about it"}
+- {who: CLAUNCHER, at: [29, 62], does: swims, path: [[30, 68], [28, 71]], face: down, shy: 3, why: "practises on the crates that go over the catwalk"}
+- {who: OCTILLERY, at: [21, 62], does: stands, path: [], face: left, shy: 3, why: "has its arms round the diving bell and won't have it opened"}
+- {who: GOLDUCK, at: [16, 65], does: stands, path: [], face: up, shy: 3, why: "certified to dive.  It was certified before there were suits"}
+- {who: STOUTLAND, at: [56, 63], does: stands, path: [], face: up, shy: 3, why: "meets the five o'clock lift.  It has met every one for nine years, and they have not had the heart to tell it about the union"}
+- {who: PRIMEAPE, at: [66, 63], does: stands, path: [], face: left, shy: 3, why: "on the picket; has never been happier"}
+- {who: HONCHKROW, at: [45, 67], does: stands, path: [], face: left, shy: 3, why: "the wind here takes your hat clean off.  It has four"}
+- {who: HITMONCHAN, at: [72, 62], does: walks, path: [[82, 62]], face: down, shy: 3, why: "the knocker-up: goes along the row at half past four and hits every door"}
+- {who: ROTOM_2, at: [76, 67], does: stands, path: [], face: down, shy: 3, why: "does the row's washing, when it feels like it"}
+- {who: CINCCINO, at: [74, 68], does: stands, path: [], face: up, shy: 3, why: "does the row's washing, and doesn't trust the other one with whites"}
+- {who: SUNKERN, at: [69, 68], does: sleeps, path: [], face: down, shy: 3, why: "has been entered for the leek show"}
+- {who: KLINKLANG, at: [53, 53], does: flies, path: [[53, 54]], face: down, shy: 3, why: "on the little wheel below.  Thinks it is holding everything up"}
+- {who: KLINK, at: [51, 71], does: flies, path: [[54, 68], [57, 71]], face: down, shy: 3, why: "going round on the big one, for fun"}

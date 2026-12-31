@@ -132,13 +132,14 @@ class Sketch(Land):
         self.boards.append((x0, y0, x1, y1, open_)); self.clear(x0, y0, x1, y1)
     def clear(self, x0, y0, x1, y1): b = self.box(max(0, x0), max(0, y0), x1, y1); self.wild[b] = False; self.cleared |= b; self.others = [(m & ~b, v) for m, v in self.others]
     DOES = ('stands', 'walks', 'grazes', 'sleeps', 'bolts', 'swims', 'flies')
-    def life(self, who, x, y, does='stands', path=(), face='down', why='', shy=3):
+    def life(self, who, x, y, does='stands', path=(), face='down', why='', shy=3, turns=True):
         """a Pokemon that lives here.  who: its internal name (Followers/NAME.png).  does: stands (on the spot), walks (path: squares it goes to, one after another, and back round), grazes (wanders a
         step or two from home), sleeps, bolts (gone when you come within `shy`), swims (path, on water), flies (path, over everything).  why: what it's doing there, for whoever reads this next; the
-        player never sees it.  Never in a doorway, on a sign, or where the way is one tile wide."""
+        player never sees it.  turns=False: it never looks round at you, not when you pass and not when you speak to it; you hear its cry and that's all.
+        Never in a doorway, on a sign, or where the way is one tile wide."""
         assert does in self.DOES, does; assert why, 'say why %s is there' % who
         if not hasattr(self, 'alive'): self.alive = []
-        self.alive.append(dict(who=who, at=(x, y), does=does, path=[tuple(q) for q in path], face=face, why=why, shy=shy))
+        self.alive.append(dict(who=who, at=(x, y), does=does, path=[tuple(q) for q in path], face=face, why=why, shy=shy, turns=bool(turns)))
     def flight(self, x, y, w=2, n=1, kind='red'): super().flight(x, y, w, n, kind); self.clear(x, y, x + w - 1, y + n - 1); self.meet(x, y, w, n)
     def meet(self, x, y, w, n, reach=2):
         """a road comes to its steps exactly as wide as they are, and square on: the last rows above and below take the steps' own columns"""

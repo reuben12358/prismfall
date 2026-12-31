@@ -1,0 +1,49 @@
+# Who lives on map 480.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SLOWPOKE, at: [17, 13], does: stands, path: [], face: up, shy: 3, why: "is first in the queue at the Chancery; it was sent to keep somebody's place, in the spring"}
+- {who: TORKOAL, at: [17, 14], does: stands, path: [], face: up, shy: 3, why: "is second"}
+- {who: SHUCKLE, at: [17, 15], does: stands, path: [], face: up, shy: 3, why: "is third, and brought something to drink"}
+- {who: ESCAVALIER, at: [43, 8], does: stands, path: [], face: down, shy: 3, why: "one side of the foot of the stair"}
+- {who: ESCAVALIER, at: [48, 8], does: stands, path: [], face: down, shy: 3, why: "the other side"}
+- {who: GURDURR, at: [65, 16], does: walks, path: [[76, 16]], face: right, shy: 3, why: "carries stone along to the crane, one block at a time"}
+- {who: CONKELDURR, at: [78, 15], does: stands, path: [], face: left, shy: 3, why: "minds the crane and shouts"}
+- {who: SALAMENCE, at: [84, 5], does: flies, path: [[64, 3], [40, 4], [12, 3], [30, 6], [60, 5]], face: left, shy: 3, why: "one of Ashkaar's, going round and round the rim till somebody blows a horn"}
+- {who: GOLDEEN, at: [59, 11], does: swims, path: [[62, 11], [60, 13]], face: right, shy: 3, why: "was put in the pool afterwards, so there would be something alive in it"}
+- {who: HERDIER, at: [57, 16], does: stands, path: [], face: left, shy: 3, why: "sits by the same tree every day"}
+- {who: AUDINO, at: [60, 28], does: stands, path: [], face: right, shy: 3, why: "sits by the same tree every day, with its ear against it"}
+- {who: LINOONE, at: [36, 48], does: sleeps, path: [], face: down, shy: 3, why: "sleeps under the same tree every day"}
+- {who: GROWLITHE, at: [51, 67], does: stands, path: [], face: up, shy: 3, why: "sits by the one at the gate, that is on its own; whoever that was had nearly got out"}
+- {who: CHIMECHO, at: [12, 32], does: flies, path: [[9, 32], [8, 36], [13, 36]], face: left, shy: 3, why: "hangs in the tree at the Choir's step, and rings when they come in on time"}
+- {who: CHATOT, at: [13, 36], does: stands, path: [], face: down, shy: 3, why: "sings the top line"}
+- {who: JIGGLYPUFF, at: [15, 36], does: stands, path: [], face: down, shy: 3, why: "sings the middle, and nobody is to listen too long"}
+- {who: LOUDRED, at: [17, 36], does: stands, path: [], face: down, shy: 3, why: "has been asked to mouth the words"}
+- {who: KRICKETUNE, at: [15, 38], does: stands, path: [], face: up, shy: 3, why: "conducts"}
+- {who: MEOWTH, at: [11, 26], does: stands, path: [], face: up, shy: 3, why: "goes through the bins behind the ministries; they throw away good paper"}
+- {who: BLISSEY, at: [21, 35], does: stands, path: [], face: down, shy: 3, why: "stands outside the Center and looks people over as they go by"}
+- {who: MUDSDALE, at: [30, 38], does: walks, path: [[21, 38]], face: left, shy: 3, why: "brings flour from the Market Ring up to the tart stall, and goes back for more"}
+- {who: PIDOVE, at: [35, 36], does: bolts, path: [], face: right, shy: 3, why: "has the crumbs from the tart stall, till you walk through"}
+- {who: PIDOVE, at: [37, 35], does: bolts, path: [], face: down, shy: 3, why: "has the crumbs from the tart stall, till you walk through"}
+- {who: PIDOVE, at: [36, 37], does: bolts, path: [], face: left, shy: 3, why: "has the crumbs from the tart stall, till you walk through"}
+- {who: PIDOVE, at: [38, 37], does: bolts, path: [], face: up, shy: 3, why: "has the crumbs from the tart stall, till you walk through"}
+- {who: LEAVANNY, at: [36, 42], does: stands, path: [], face: left, shy: 3, why: "cuts the ribbon for the weaver, eighteen colours, and never wastes any"}
+- {who: SWIRLIX, at: [55, 41], does: stands, path: [], face: right, shy: 3, why: "is minding the tarts, and there are fewer than there were"}
+- {who: SMEARGLE, at: [53, 43], does: stands, path: [], face: up, shy: 3, why: "chalks in the missing half of the sun every morning; it is always gone by night"}
+- {who: FALINKS, at: [85, 31], does: walks, path: [[90, 31]], face: right, shy: 3, why: "drills"}
+- {who: PAWNIARD, at: [87, 30], does: stands, path: [], face: right, shy: 3, why: "is winning, against hay"}
+- {who: ARCANINE, at: [80, 35], does: sleeps, path: [], face: left, shy: 3, why: "lies across the barracks' front step; it is older than the captain"}
+- {who: CHARMELEON, at: [4, 46], does: stands, path: [], face: up, shy: 3, why: "blows for the smith"}
+- {who: SPINDA, at: [22, 47], does: stands, path: [], face: left, shy: 3, why: "is learning the dance for the opening, and it is not going well"}
+- {who: LUDICOLO, at: [20, 47], does: stands, path: [], face: right, shy: 3, why: "is teaching it"}
+- {who: MIMEJR, at: [27, 47], does: stands, path: [], face: up, shy: 3, why: "makes faces at the masks in the window, and waits for one to do it back"}
+- {who: PORYGON, at: [80, 47], does: stands, path: [], face: left, shy: 3, why: "checks the professor's charts, and has found a mistake"}
+- {who: GREEDENT, at: [71, 47], does: stands, path: [], face: up, shy: 3, why: "is choosing"}
+- {who: GLAMEOW, at: [67, 57], does: stands, path: [], face: right, shy: 3, why: "has one end of a fish head"}
+- {who: PURRLOIN, at: [68, 57], does: stands, path: [], face: left, shy: 3, why: "has the other end"}
+- {who: PELIPPER, at: [67, 59], does: stands, path: [], face: up, shy: 3, why: "will have it in a minute"}
+- {who: ABOMASNOW, at: [65, 60], does: stands, path: [], face: right, shy: 3, why: "came with the Isenmar pilgrims; it is the Peace of Plates, so it is only looking"}
+- {who: DRUDDIGON, at: [69, 60], does: stands, path: [], face: left, shy: 3, why: "came with the Outrider; it is only looking back"}
+- {who: RAPIDASH, at: [41, 67], does: stands, path: [], face: left, shy: 3, why: "has a drink before the hill"}
+- {who: TAUROS, at: [59, 70], does: stands, path: [], face: left, shy: 3, why: "brought the wagon in, and has turned round to see what it was pulling"}
+- {who: LUCARIO, at: [43, 70], does: stands, path: [], face: right, shy: 3, why: "stands in the gate with its eyes shut and knows everybody who comes in"}
+- {who: POLIWHIRL, at: [18, 69], does: stands, path: [], face: up, shy: 3, why: "does the city's sheets in what comes down from the palace"}
+- {who: POLIWAG, at: [29, 62], does: swims, path: [[27, 62], [28, 63]], face: down, shy: 3, why: "gets in the way"}
+- {who: KANGASKHAN, at: [11, 70], does: stands, path: [], face: right, shy: 3, why: "takes the baskets round, with somebody riding in the front"}

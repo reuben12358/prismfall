@@ -7,6 +7,11 @@ Heights: 0 the street, 4 the foot of the Glasshouse Ward."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
+class Town(Sketch):
+    """h.knock: doors you knock at, drawn and shut (Fern's line)"""
+    def brush(self, L, ts):
+        super().brush(L, ts)
+        for x, y in getattr(self, 'knock', ()): L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505
 d = Canvas(44, 32, '#'); A = lambda *p: d.area('.', *p)
 A((-1, 7), (45, 7), (45, 30), (39, 31), (5, 31), (3, 27), (-1, 24)); A((18, -1), (25, -1), (25, 8), (18, 8))
 # ---- the drain: what comes down off the Glasshouse Ward, and as much of it as gets this far
@@ -17,7 +22,7 @@ d.run('=', 3, (21.5, -2), (21.5, 14)); d.run('+', 3, (-3, 15.5), (8, 15.5), (16,
 d.area('+', (11, 22), (18, 22), (24, 21), (26, 24), (24, 28), (17, 28), (11, 26), **W)
 d.area('&', (25, -1), (45, -1), (45, 8), (25, 8), on='#'); d.area('&', (-1, -1), (18, -1), (18, 8), (-1, 8), on='#')
 COVER = d.text().replace('+', 'e')
-h = Sketch(44, 32, 53, rock('chalk'), "0-31| 0", COVER, {}, wood=['x_tree_ash', 'x_tree_ash', 'x_pine_ash'], wood2={'&': ['tr_oak']}, ground=K.P1('S_floorpatch_00'), hedge='ash', water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'pale')], steps='chalk')
+h = Town(44, 32, 53, rock('chalk'), "0-31| 0", COVER, {}, wood=['x_tree_ash', 'x_tree_ash', 'x_pine_ash'], wood2={'&': ['tr_oak']}, ground=K.P1('S_floorpatch_00'), hedge='ash', water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'pale')], steps='chalk')
 edge(h, 4, (0, 2), (8, 3), (15, 3), (28, 3), (37, 2), (41, 1)); edge(h, 3, (0, 3), (7, 4), (16, 4), (27, 4), (38, 3), (42, 2)); edge(h, 2, (0, 5), (6, 5), (17, 5), (26, 5), (39, 4), (42, 3)); edge(h, 1, (0, 6), (18, 6), (37, 6), (42, 5))
 h.ridges = True; h.settle(); h.flight(20, 3, 3, 4, 'chalk')
 # ---- the ground: ash, all of it, right up to the foot of the wall; and trodden earth where people go
@@ -51,6 +56,7 @@ put(('hb_crates4', 38, 25), ('sh_crates', 41, 25), ('lm_lift', 42, 18), ('hb_cra
 # ---- a grating where the drain comes out from under the street above
 h.tile('lm_grate', (36, 17), (37, 17)); put(('hb_barrel2', 19, 12), ('fw_wood', 10, 13), ('gl_lamp', 19, 9), ('gl_lamp', 23, 7), ('pf_lantern', 39, 27), ('pf_lantern', 9, 23))
 tree('x_tree_ash', (3, 24), (1, 27), (42, 10)); tree('x_dead_ash', (23, 29))
+h.knock = ((29, 28),)                    # nobody in
 # ---- who lives here
 L = h.life
 L('EXCADRILL', 30, 20, 'stands', face='down', why='digs with the digger, and has never seen a root win before'); L('DRILBUR', 27, 24, 'stands', face='right', why='is allowed to do the edges')

@@ -64,7 +64,7 @@
 602 Candle Down
 603 The Highwold
 621 The Leach Canyons
-628 Sinkfield
+628 Sinkfield  box=85 the last of the barley, still in the square it was sown in
 632 The Kneeling Stones
 633 The Gutterfall
 634 Wormwood Lea
@@ -92,7 +92,7 @@
 240 Cindervault - Forge Terraces
 249 Cindervault - Slag Ward
 280 Verdance - Market Terraces
-283 Verdance - Glasshouse Ward
+283 Verdance - Glasshouse Ward  box=86 the ferns are in beds, between glasshouses
 296 Verdance - Rootward
 300 Rimeholt - Thane's Harbour
 320 Skyreach - Mast Ward
@@ -108,7 +108,7 @@
 620 The Marrow Road
 690 Lanternroot
 732 The Tetherline
-742 Mirror Mere
+742 Mirror Mere  open=25 the Mere's ice, with nothing on it: the scene stands there, and it's a mirror
 743 Antumbra Threshold
 753 Glassmere
 760 The Obsidian Barrows
@@ -128,3 +128,27 @@
 205 Elector's Palace - Courtyard
 927 Cinder Cape Warfort
 977 The Nineteenth Dais
+194 Lumen City - Council Ward
+195 Lumen City - Spire District
+196 Lumen City - Skyport Terrace
+220 Mirefen
+260 Ironreach
+304 Rimeholt - Sled Market
+309 Rimeholt - Sinking Quarter
+324 Skyreach - Skybridge Ward
+326 Skyreach - Smugglers' Gantry
+346 The Speculum - Mirror City
+347 Palace of Glass - Gate of Veils
+400 Cogsworth
+480 Lower Crownhaven
+495 Temple-Arena of the Blessing - Processional Plaza
+496 Lower Crownhaven - Market Ring
+608 The Lowlight (Shattered)
+650 Scaldwater
+746 Stormwatch Spire Roof
+770 Vigil
+920 The Rimed Sands
+921 Skaldfast - Outer Walls
+922 Skaldfast - Rime Keep
+924 Ashkaar Siege Camp
+925 The Steamline

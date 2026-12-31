@@ -79,12 +79,17 @@ for x, y in ((28, 14), (29, 15), (28, 16), (30, 14), (31, 16)): P('nt_log', x, y
 P('nt_log', 25, 9); P('nt_log', 32, 12)
 # ---- ladder-town.  The roofs are copper, and the nearer the falls the longer they've been wet: brown, turning, green
 h.house('gl_shed', 15, 30); P('turn_flat', 18, 35); P('turn_shed', 26, 19); P('cu_shed', 31, 19); P('cu_flat', 36, 25); P('turn_shed', 56, 25)
-h.raws += [(2, 30, y, K.P1('cv_ladder_q')) for y in (26, 27)] + [(2, 34, y, K.P1('cv_ladder_q')) for y in (44, 45, 46)]
+h.raws += [(2, 30, y, K.P1('cv_ladder_q')) for y in (26, 27)]             # (there was one at 34, 44 to 46 too: it went straight past the Bog Steps)
 P('hb_washline', 25, 28); h.tile('dl_post', (45, 42), (49, 42)); h.tile('dl_cloth_b0', (46, 42), (48, 42)); h.tile('dl_cloth_b1', (47, 42)); P('hb_barrel2', 25, 40); P('hb_barrels', 60, 29); P('hb_barrel2', 19, 29); P('fw_brazier', 20, 33); P('fw_brazier', 24, 32); P('hb_boat1', 43, 30); P('hb_boat3', 33, 37)
 # ---- the sluices
 for x in (31, 34, 37, 40): h.tile('cv_sluice_hi', (x, 56))
 h.raws += [(2, x, 59, K.P1('cv_race%d' % (x % 2))) for x in (31, 32, 34, 35, 37, 38, 40, 41)]
-P('eb_wheel0', 34, 47); P('gl_shed', 57, 46); P('eb_intake', 57, 61); h.raws += [(2, 59, y, K.P1('cv_pit0')) for y in (64, 65, 66)]
+P('eb_wheel0', 34, 47)
+# ---- the sluice wall: the room is the only way through it.  The keeper's shed stands against it on the cliff side, and there's a fence from it to the river (Claude, 2026-12-30: you could walk round the puzzle on both sides)
+P('gl_shed', 56, 50)
+for x in (41, 42, 43, 44, 45, 46): P('wr_pal_h', x, 55)
+for x in (60, 61, 62): P('wr_pal_h', x, 54)
+P('eb_intake', 57, 61); h.raws += [(2, 59, y, K.P1('cv_pit0')) for y in (64, 65, 66)]
 P('pf_p_net', 27, 60); h.tile('lm_junk0', (23, 63), (24, 63)); h.tile('lm_junk2', (24, 65), (25, 65)); h.tile('lm_junk3', (28, 63), (29, 63)); P('cv_cart', 21, 63)
 # ---- the lift
 P('hb_crane', 45, 87); P('hb_wheelhouse', 32, 88); P('hb_crates4', 32, 94); P('hb_boxes', 45, 93); P('pf_lantern', 37, 88); h.raws += [(z_, x, 95, K.P1('cv_pit0') if z_ == 0 else 0) for x in range(36, 45) for z_ in (0, 1, 2)]

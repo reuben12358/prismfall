@@ -14,11 +14,11 @@ STEPS['marble'] = tuple(K.P1('lm_stair_' + e) for e in 'lmr')
 d = Canvas(60, 44, '.'); A = lambda k, *p: d.area(k, *p); L_ = lambda w, *p: d.run('_', w, *p, off='~wv'); I = lambda w, *p: d.run('~', w, *p)
 def B(k, x0, y0, x1, y1): d.g[y0:y1 + 1, x0:x1 + 1] = k
 # ---- the wall the city stands on, and the hole in it
-B('w', 0, 0, 59, 4); B('w', 23, 5, 24, 9); B('w', 28, 5, 29, 9); B('.', 0, 3, 7, 10)
+B('w', 0, 0, 59, 4); B('w', 23, 5, 24, 9); B('w', 28, 5, 29, 9); B('.', 0, 0, 8, 11); B('w', 0, 0, 1, 2)
 # ---- the Gutter
 B('~', 25, 5, 27, 13); B('~', 27, 13, 34, 14); B('~', 32, 15, 34, 29); B('~', 24, 29, 34, 30); B('~', 23, 29, 25, 41)
 # ---- the lanes: setts where the carts go, brick for the rest
-B('_', 0, 4, 6, 9); L_(3, (4, 9), (5, 13), (9, 13)); L_(2, (8, 12), (56, 12)); B('_', 22, 16, 31, 22); L_(3, (7, 13), (7, 26)); L_(2, (1, 25), (56, 25)); L_(3, (7, 26), (7, 38)); L_(2, (46, 12), (46, 38)); L_(2, (1, 38), (56, 38)); L_(2, (48, 5), (48, 12))
+B('_', 0, 4, 6, 10); B('_', 2, 0, 4, 4); L_(3, (4, 9), (5, 13), (9, 13)); L_(2, (8, 12), (56, 12)); B('_', 22, 16, 31, 22); L_(3, (7, 13), (7, 26)); L_(2, (1, 25), (56, 25)); L_(3, (7, 26), (7, 38)); L_(2, (46, 12), (46, 38)); L_(2, (1, 38), (56, 38)); L_(2, (48, 5), (48, 12))
 # ---- the one green place: the sun gets down to it for twenty minutes a day
 A('`', (51, 17), (54, 16), (56, 17), (56, 21), (54, 22), (51, 21))
 B('v', 57, 0, 59, 43); B('v', 0, 42, 59, 43)
@@ -26,8 +26,8 @@ COVER = d.text(); KEY = {}
 BR = [K.P1('lm_low%d' % i) for i in range(4)]
 h = Sketch(60, 44, 60, rock('slate'), "0-43| 0", COVER, KEY, water=('auto', 'Cave Pool', 'pf'), steps='slate', ground=[[BR[0], BR[1]], [BR[2], BR[0]]])
 h.ridges = True; on = lambda k: np.isin(h.c, list(k))
-edge(h, 7, (0, 10), (9, 4)); edge(h, 6, (0, 15), (9, 14), (25, 15)); edge(h, 5, (0, 16), (9, 15), (25, 16)); edge(h, 4, (0, 27)); edge(h, 3, (0, 28)); edge(h, 2, (0, 40)); edge(h, 1, (0, 41)); h.ht[:5, 9:] = 6; h.settle()
-h.flight(3, 10, 3, 1, 'slate'); h.flight(6, 15, 3, 2, 'slate'); h.flight(22, 14, 2, 2, 'slate'); h.flight(45, 15, 2, 2, 'slate'); h.flight(6, 27, 3, 2, 'slate'); h.flight(45, 27, 2, 2, 'slate')
+edge(h, 7, (0, 14), (3, 11), (9, -1)); edge(h, 6, (0, 15), (9, 14), (25, 15)); edge(h, 5, (0, 16), (9, 15), (25, 16)); edge(h, 4, (0, 27)); edge(h, 3, (0, 28)); edge(h, 2, (0, 40)); edge(h, 1, (0, 41)); h.ht[:5, 9:] = 6; h.settle()
+h.flight(3, 11, 3, 1, 'slate'); h.flight(6, 15, 3, 2, 'slate'); h.flight(22, 14, 2, 2, 'slate'); h.flight(45, 15, 2, 2, 'slate'); h.flight(6, 27, 3, 2, 'slate'); h.flight(45, 27, 2, 2, 'slate')
 def ink(z, t, *at):
     for x, y in at: h.raws.append((z, x, y, K.P1(t) if isinstance(t, str) else t))
 for y, x in np.argwhere(on('w')): ink(0, BR[0], (int(x), int(y))); ink(1, 'qy_f%dm%d' % (2 if y == 43 or h.c[y + 1, x] != 'w' else 1, (x + y) % 2), (int(x), int(y))); ink(2, 0, (int(x), int(y)))
@@ -50,9 +50,9 @@ P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 # ---- the wall: what's bolted to it
 for x in [*range(9, 23), *range(30, 48), *range(49, 57)]: ink(2, 'lm_cable_h', (x, 1))
 for x in (14, 22, 30, 41, 47, 55): ink(2, 'lm_cable_v', (x, 2), (x, 3), (x, 4))
-ink(2, 'cv_sluice', (14, 1), (22, 1), (30, 1), (41, 1), (55, 1)); ink(2, 'cv_walllamp', (24, 3), (28, 3), (47, 3), (49, 3), (3, 1), (12, 3), (36, 3), (52, 3)); ink(2, 'rw_ivy0', (23, 7), (29, 6)); ink(2, 'rw_ivy1', (23, 8), (24, 5), (28, 7), (29, 7)); ink(2, 'pf_bill1', (29, 9)); ink(2, 'pf_bill3', (23, 9))
+ink(2, 'cv_sluice', (14, 1), (22, 1), (30, 1), (41, 1), (55, 1)); ink(2, 'cv_walllamp', (24, 3), (28, 3), (47, 3), (49, 3), (12, 3), (36, 3), (52, 3)); ink(2, 'rw_ivy0', (23, 7), (29, 6)); ink(2, 'rw_ivy1', (23, 8), (24, 5), (28, 7), (29, 7)); ink(2, 'pf_bill1', (29, 9)); ink(2, 'pf_bill3', (23, 9))
 # ---- the landing: a soda stand, and the reason for it
-P(('lm_stall_b', 4, 5), ('hb_keg', 7, 7), ('hb_boxes', 1, 5), ('cv_lamp_on', 2, 8), ('cv_lamp_on', 7, 8), ('lm_bench', 0, 9))
+P(('lm_stall_b', 4, 5), ('hb_keg', 7, 7), ('hb_boxes', 1, 5), ('cv_lamp_on', 2, 8), ('cv_lamp_on', 7, 8), ('lm_bench', 1, 10), ('hb_keg', 0, 11), ('hb_boxes', 0, 12), ('cv_lamp_on', 5, 1), ('lm_planter', 6, 2))
 # ---- Shadow Row, that has a rail on one side and shops on the other
 ink(2, 'qy_rail_m', *[(x, 13) for x in range(29, 34)]); ink(2, 'qy_rail_w', (28, 13)); ink(2, 'qy_rail_e', (34, 13))
 P(('cv_lamp_on', 10, 12), ('cv_lamp_on', 20, 12), ('cv_lamp_on', 38, 12), ('cv_lamp_on', 52, 12), ('lm_cobbler', 14, 13), ('hb_barrel2', 40, 12), ('hb_barrel2', 41, 12), ('hb_boxes', 14, 9), ('lm_junk0', 49, 13), ('lm_junk3', 50, 13), ('lm_bench', 54, 13), ('hb_keg', 24, 10))
@@ -76,6 +76,8 @@ ink(2, 'qy_rail_m', *[(x, 40) for x in [*range(1, 22), *range(27, 56)]]); ink(2,
 P(('cv_lamp_on', 5, 38), ('cv_lamp_on', 17, 38), ('cv_lamp_on', 28, 38), ('cv_lamp_on', 39, 38), ('cv_lamp_on', 51, 38), ('lm_bench', 9, 39), ('lm_bench', 31, 39), ('lm_viewer', 35, 38), ('lm_bench', 43, 39), ('hb_crates4', 14, 39), ('hb_boxes', 47, 38), ('lm_washline', 32, 37), ('hb_keg', 20, 39))
 h.tile('pf_lstring1', (13, 37), (36, 37), (49, 37)); h.tile('pf_lstring0', (14, 37), (37, 37), (50, 37)); h.tile('pf_lstring2', (15, 37), (38, 37), (51, 37))
 h.tile('lm_vent', (19, 13), (47, 26), (33, 39)); P(('lm_steam0', 19, 11), ('lm_steam1', 47, 24), ('lm_steam0', 33, 37))
+# ---- the west side is shut but for the seven rows of the landing
+ink(2, 'cv_walllamp', (1, 1)); h.tile('lm_bollard', (0, 3)); ink(1, 'qy_W0', *[(0, y) for y in (*range(24, 27), *range(29, 40))]); ink(2, 505, *[(0, y) for y in range(11, 42)])
 # ---- who lives here
 L = h.life
 L('PURRLOIN', 52, 19, 'sleeps', face='left', why='in the sun. It has eleven minutes left'); L('GLAMEOW', 55, 21, 'sleeps', face='right', why='in the sun'); L('SKITTY', 51, 18, 'sleeps', face='right', why='in the sun'); L('LITTEN', 54, 19, 'stands', face='up', why='watching it go up the wall')

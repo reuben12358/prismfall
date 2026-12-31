@@ -28,7 +28,7 @@ metadata:
   BattleBack: snow
 biome: snow
 rubric: true
-tileset: 52
+tileset: 56
 events:
 - type: warp
   name: Gate to Rime Keep 1

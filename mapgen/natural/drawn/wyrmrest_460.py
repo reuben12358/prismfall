@@ -62,8 +62,8 @@ roost(30, 25, 3, 3, 0); roost(34, 25, 3, 3); roost(38, 25, 3, 3); roost(42, 25, 
 roost(14, 20, 4, 3, 3, 1); roost(19, 21, 2, 2); roost(64, 21, 3, 2)
 roost(24, 46, 3, 2, 0); roost(42, 47, 3, 2); roost(49, 47, 3, 2); roost(14, 47, 2, 2); roost(72, 47, 3, 2)
 # ---- the wall
-B = (20606, 20609)
-def wall(x0, x1, y): h.raws += [t for x in range(x0, x1 + 1) for t in ((2, x, y - 1, B[x % 2]), (1, x, y, 20594))]
+B = K.STAMPS['gt_wall_e']['layers']
+def wall(x0, x1, y): h.raws += [t for x in range(x0, x1 + 1) for t in ((2, x, y - 1, B[2][0][x % 4]), (1, x, y, B[1][4][x % 4]))]
 wall(6, 13, 19); wall(25, 27, 19); wall(29, 42, 23); wall(47, 53, 23); wall(66, 74, 19)
 P(('cv_lantern', 38, 7), ('wb_long', 6, 8), ('wb_hut', 21, 9), ('wb_gate', 13, 3), ('wb_pc', 11, 29), ('wb_short', 24, 29), ('wb_inn', 34, 28), ('wb_short', 56, 29), ('wb_long3', 66, 30), ('wb_hut', 70, 39), ('gt_gate6', 36, 54), ('wb_hut', 7, 51), ('fw_fall', 21, 64))
 P(('pf_signpost', 56, 14), ('pf_signpost', 20, 34), ('pf_signpost', 36, 15), ('pf_signpost', 59, 17), ('pf_roadstone', 35, 61))
@@ -81,8 +81,8 @@ P(('sh_campfire', 39, 38), ('lm_junk1', 41, 38), ('pf_well', 30, 37), ('fw_stall
 h.rail(9, 39, 17, 44, gaps=((13, 39), (14, 39))); P(('pf_hayrick', 10, 40), ('pf_sledge', 18, 45))
 # ---- harness, that nobody's taken in.  One set for every rider on the roll
 P(('wr_rack', 50, 30), ('mn_dummy', 46, 30), ('mn_dummy', 53, 30), ('hb_rugline', 25, 5), ('fw_rack', 28, 12), ('mn_dummy', 19, 13), ('wr_rack', 4 + 1, 14), ('fw_wood', 15, 12), ('fw_wood', 26, 12), ('hb_boxes', 26, 9))
-# ---- the wall's own: a tower at the far end, a light at the head of each stair, and the Hall's banners
-P(('gt_tower', 75, 13), ('fw_brazier', 21, 18), ('fw_brazier', 57, 18), ('fw_brazier', 42, 21), ('fw_brazier', 47, 21), ('wr_ban_ash', 35, 12), ('wr_ban_ash', 50, 13), ('fw_brazier', 12, 1), ('fw_brazier', 18, 1), ('fw_brazier', 81, 12), ('fw_brazier', 31, 43), ('fw_brazier', 61, 45))
+# ---- the wall's own: a tower by the Rift gate (it stood on the wall's end, across the only way to the gate), a light at the head of each stair, and the Hall's banners
+P(('gt_tower', 79, 7), ('fw_brazier', 21, 18), ('fw_brazier', 57, 18), ('fw_brazier', 42, 21), ('fw_brazier', 47, 21), ('wr_ban_ash', 35, 12), ('wr_ban_ash', 50, 13), ('fw_brazier', 12, 1), ('fw_brazier', 18, 1), ('fw_brazier', 82, 12), ('fw_brazier', 31, 43), ('fw_brazier', 61, 45))
 # ---- the Proving Ground: a ring of standing rock, and benches for the legions to watch from
 P(('L_stal', 60, 9), ('L_stal', 64, 8), ('L_stal', 69, 8), ('L_stal', 73, 10), ('L_stal', 73, 15), ('L_stal', 71, 16), ('L_stal', 65, 16), ('L_stal', 60, 16), ('pf_logbench', 57, 10), ('pf_logbench', 58, 8), ('pf_logbench', 71, 7), ('wr_ban_ash', 62, 6), ('wr_ban_ash', 74, 7), ('cr_grey_c', 62, 15), ('cr_grey_c', 70, 11))
 # ---- the only garden: a bed over a crack where it's warm, and nothing up yet

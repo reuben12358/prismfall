@@ -1,0 +1,21 @@
+# Who lives on map 925.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SANDSHREW_1, at: [24, 15], does: stands, path: [], face: right, shy: 3, why: "there is one just like it over there, but the wrong colour"}
+- {who: SANDSHREW, at: [38, 17], does: stands, path: [], face: left, shy: 3, why: "there is one just like it over there, but the wrong colour"}
+- {who: BERGMITE, at: [26, 5], does: stands, path: [], face: right, shy: 3, why: "sits on the edge to look at the steam, and drips"}
+- {who: BERGMITE, at: [22, 6], does: stands, path: [], face: right, shy: 3, why: "was told not to sit on the edge"}
+- {who: CRYOGONAL, at: [31, 12], does: stands, path: [], face: right, shy: 3, why: "goes into the steam, and is gone, and comes out again a minute later quite unhurt"}
+- {who: FROSLASS, at: [37, 1], does: stands, path: [], face: down, shy: 3, why: "waits at the steam wall for the ones who come out"}
+- {who: LAPRAS, at: [17, 13], does: sleeps, path: [], face: right, shy: 3, why: "used to pull that whaleboat"}
+- {who: WYRDEER, at: [12, 20], does: stands, path: [], face: right, shy: 3, why: "in harness since the last convoy, waiting for somebody who can walk it through"}
+- {who: GLIMMET, at: [32, 6], does: stands, path: [], face: left, shy: 3, why: "likes it best where it is worst"}
+- {who: GLIMMET, at: [35, 19], does: stands, path: [], face: down, shy: 3, why: "the same"}
+- {who: GLIMMORA, at: [38, 4], does: stands, path: [], face: down, shy: 3, why: "open.  It only opens when both sides are at it"}
+- {who: DRIFBLIM, at: [34, 28], does: flies, path: [[33, 20], [31, 12], [33, 6], [39, 1], [34, 8], [33, 17]], face: up, shy: 3, why: "goes up the seam and down again on the hot air, all day, for the ride"}
+- {who: CHIMECHO, at: [49, 13], does: flies, path: [[51, 13], [47, 13]], face: down, shy: 3, why: "the bells rang once and it answered, and it has been waiting since for its turn"}
+- {who: MAGCARGO, at: [41, 13], does: walks, path: [[41, 17]], face: down, shy: 3, why: "walks along, and the sand behind it is glass"}
+- {who: SLUGMA, at: [42, 13], does: stands, path: [], face: left, shy: 3, why: "follows, on the warm bit"}
+- {who: TURTONATOR, at: [43, 8], does: sleeps, path: [], face: left, shy: 3, why: "asleep on the hottest part of the bank, shell up"}
+- {who: CHARMELEON, at: [46, 18], does: stands, path: [], face: left, shy: 3, why: "keeps the sentry company, and keeps its tail out of the draught from over there"}
+- {who: VULPIX_1, at: [24, 13], does: stands, path: [], face: right, shy: 3, why: "has walked right up to where the snow stops"}
+- {who: VULPIX, at: [40, 14], does: stands, path: [], face: left, shy: 3, why: "has walked right up to where the ash stops"}
+- {who: LAMPENT, at: [33, 24], does: flies, path: [[34, 26], [31, 25]], face: down, shy: 3, why: "lights the way through for people, if they do not mind where to"}

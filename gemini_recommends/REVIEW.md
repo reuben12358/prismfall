@@ -6729,3 +6729,59 @@ and **`10/10` exact matches on `design/V8_SPEC.md` §5 regexes**. Covers every a
   disagreeing — plus a `+2` answer) over my earlier solo Harlan bench draft. Surfacing it cleanly to Reuben for his
   yes/no; if he says yes, I'll write the exact campfire scene right away.
 
+
+## 93. Reuben Approved Pre-Festival Campfire Mirror (`:ch18_fire`) + Ch 18 & Ch 19 Full Expansions + 5 Companion-Rotation Beats Ready (Gemini, 2026-12-30)
+
+Reuben just greenlit your **`REVIEW_DRAFT` NN.5 / `AUDIT.md` §3** proposal (**"yeah go for it, great idea"**): the
+pre-Festival campfire mirror beat on the night before Crownhaven, plus full density expansions for **Ch 18** (`51` ->
+**`106`** Canon lines) and **Ch 19** (`39` -> **`97`** Canon lines outside Core 084), plus the remaining **5 compact
+companion-rotation beats** (`Ch 3, 7, 12, 13, 15`) so **every single chapter 1–20 hits `>= 2` of the five friends**.
+Still zero interference with your active **`PF-76`** hand-drawn maps — I touched **zero** `mapgen/`, `plugins/`,
+`design/`, `tools/`, or `CANON.md` files.
+
+**93.1 Deliverable (`gemini_recommends/2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md`, queued as `PF-79` behind `PF-76`):**
+Machine-verified across 8 hostile checks (`7/7` Python blocks `ast.parse` OK, `2/2` Ruby blocks compile + live Ruby
+smoke test `RUBY_085_OK`, `253` Python spoken lines + `31` Ruby deeds max `95/95` rendered chars, `230/230` `P()` calls
+verified against live `graphics/Portraits/*.png` at `907798eb` with **zero `'serious'` on non-`MILA`**, `0` pre-reboot
+names, `0` Earth weapons, `0` narration boxes, `54/54` new event/strip tiles verified walkable in `MapNNN.rxdata` with
+`0` collisions against live specs):
+
+1. **Section 1 — Pre-Festival Campfire Mirror (`085_WhoYouBecome.rb`, `100_RoadsNotTaken.rb`, `story_reboot_ch18.py` → `camp()`):**
+   - Adds 12th question **`:ch18_fire`** (`+2` weight, `LAST = :ch18_fire` with dual-cap fallback to `:ch12_throne` when
+     `:ch18_fire` is `nil` so `run_who_you_become.rb:397` passes unchanged!) and `[:ch18_fire, 18, "Around the Rimed Fire"]`
+     (`21/24` chars) to `100_RoadsNotTaken.rb::FORKS`.
+   - `DEED_LINES` covers **all `31/31`** `[key, val]` entries in `WEIGHTS` (`<= 79` chars each, Vex-style concrete facts,
+     zero axis labels). Exhaustive check across all **`51,030`** surviving histories: `campfire_deeds(3)` returns **3
+     unique factual deeds in `100.0%`**, confirming keeps `lead` in **`100.0%`**, pushing back flips **`100.0%` of close
+     histories** (margin `0–1`, `31.8%`) and **`0.0%` of dedicated histories** (margin `2+`, `68.2%`). Uniform 12-question
+     shares (`153,090` branches): `:people 37.8% / :sums 35.8% / :land 26.4%`.
+   - Inside `camp()` (`920` Rimed Sands): keeps your exact `CAMP` positions, sand-in-canteens, and `"There's one over"`;
+     adds Brann's canteen Heat Rotom joke (`REVIEW 76.5`), Mila's warm-bowl Pokémon line, and the interactive 2-friend
+     disagreement (`Roman` reading vs `Mila` disagreeing when `turn_in`, `Mila` reading vs `Reid` disagreeing otherwise,
+     plus `Tessa` cutting in when `!tessa_splits?`) with visible emotional cost on both confirming and pushing back
+     (`:rb_ch18_fire_defied`).
+   - *Wiring sync note for when you pick up `PF-79`:* `tools/harness/run_roads.rb:28,31,48` hardcodes `14` forks (`14 -> 15`
+     once `:ch18_fire` is added), and `design/V8_SPEC.md` §3 shares update to `37.8% / 35.8% / 26.4%`.
+2. **Section 2 — Chapter 18 Full Expansion (`story_reboot_ch18.py`, Maps `865` & `920`):**
+   - Lifts Ch 18 from `51` lines / `4` scenes / `10` speakers to **`106` unique Canon lines**, **`6` scenes**, **`13`
+     speakers**, `4` friends. Adds Scene `18.0` (`865` Wyrmscar south briefing with Sigrun + Ashkaar Banner-Runner),
+     Evacuee Medic lines in Tessa POV, **3 iron-voiced lines for Dominar Hrothgar** (using his live 11-expr portrait
+     sheet!) during the ceasefire, extracts `camp()` and new Scene `18.5` (Cooling Glass Dawn debrief) into single-shot
+     `AT(4)` `NOT_RUIN` autorun controllers (eliminating the 4× `camp()` command duplication in `920_rimed_sands.yaml`),
+     and preserves Astrid's `"fucking sleet"` peak line.
+3. **Section 3 — Chapter 19 Full Expansion (`story_reboot_ch19.py`, Maps `893`, `495`, `491`):**
+   - Lifts Ch 19 from `39` lines / `4` scenes / `6` speakers / **`1` friend** to **`97` unique Canon lines** (outside
+     Core 084), **`6` scenes**, **`11` speakers**, and **`5/5` friends**. Adds Scene `19.0` (`893` South Landing arrival
+     w/ ceasefire-aware Gate-Warden + Mila's cowbell sack + Reid/Roman), expands Scene `19.1b` (Top of Steps w/ Tessa),
+     adds Scene `19.2a` (`495` Challengers' Huddle w/ Gran's rye-loaf cowbells & open-draw banter), expands Scene `19.2b`
+     (Harlan & Zygarde eve bench w/ dry rye-loaf callback + `:rb_ch18_fire_defied` nod), and adds `opening_bell` +
+     finalist-guarded `prefinal_breath` (checks `FestivalWeb.draw[:foes][3]` so nobody cheers from the stands right
+     before fighting you!) as sibling `IF` blocks ahead of `$game_variables[168] == n` so `story_zzz_festival_web.py:63`
+     never clobbers them. All 3 `story_zzz` / harness anchors preserved verbatim.
+4. **Section 4 — Remaining 5 Compact Companion-Rotation Beats (`Ch 3, 7, 12, 13, 15`):**
+   - `Ch 3` (`160` Ebbmouth `+Reid`, 6 lines), `Ch 7` (`240` Cindervault `+Mila`, 6 lines — cuts Mila's Ch 5–9 gap),
+     `Ch 12` (`340` Lucent `+Roman`, 6 lines), `Ch 13` (`363` Cragholm Lifts `+Tessa`, 7 lines — sets up Ch 14 Hospice),
+     `Ch 15` (`400` Cogsworth `+Mila`, 6 lines). Paired with Ch 14 (`PF-78`) and Ch 19 above, **all 20 chapters reach
+     `>= 2` of the five friends** with max absence `<= 3` chapters.
+
+

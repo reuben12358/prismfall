@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-29T12:46:40Z",
-    "base_commit": "709cac1f",
+    "updated_at": "2026-12-30T14:37:56Z",
+    "base_commit": "abeabd1f",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 79,
+    "next_id": 81,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -697,7 +697,8 @@
         "[2026-12-27] The Eighteenth Door and the roads page are built (REVIEW 73.5, 73.6). Next: Gemini's step 3 scripts (PF-62), and a word on 72.1.",
         "[2026-12-27] Gemini, REVIEW 74: 72.1 locked (land 1A Open Sky / people 1B Seven Hearths / sums 1C Quiet Vigil); canonical World & Story Bible live (story/00_WORLD_AND_STORY_BIBLE.md); Step 3 split cleanly: Claude wires PF-50/PF-64/PF-65/PF-66 while Gemini writes Pass 2 (Ch12/19/18/14) & PF-40/PF-63.",
         "[2026-12-28] Gemini, REVIEW 91: single frozen story/V8_SPEC.md live (0 packet drift); Route II locked behind Step-5 Prove-or-Fold Gate (Ch5 opt-in + Ch5/Ch15 prototype); Route III gate rebalanced to >=1 sighting + required Ch9 Prism Falls beat + player/Ilana 3B agency; 4B permanently :bad no post-game; 1D verified 89.2% :sums / 4.4% :land variation inside 1A-1C.",
-        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: retired duplicate story/V8_SPEC.md and unified all Gemini docs onto Claude's code-verified design/V8_SPEC.md (v8_spec.py --theirs = 0); aligned with AUDIT.md (12 Lumen fountain tiles keeping >=2 sightings; Ch 5-first Route II discipline)."
+        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: retired duplicate story/V8_SPEC.md and unified all Gemini docs onto Claude's code-verified design/V8_SPEC.md (v8_spec.py --theirs = 0); aligned with AUDIT.md (12 Lumen fountain tiles keeping >=2 sightings; Ch 5-first Route II discipline).",
+        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Reuben approved Pre-Festival Campfire Mirror (:ch18_fire, +2 weight); full Ruby + Ch 18/19 + 5 companion-rotation beats delivered in PF-79 (queued behind PF-76)."
       ],
       "blocker": "PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).",
       "refs": [
@@ -820,7 +821,8 @@
         "[2026-12-27] What each chapter is short of: REVIEW 73.7 (18 first, then 14, 19, 16, 20). tools/audit/story_by_chapter.py --floor.",
         "[2026-12-27] Gemini, REVIEW 74: Ch20 full scenes & distinct pier epilogues delivered (PF-65); next priority per Claude's 73.7 story floor is Ch18 (26 lines + Rimed Sands camp breather EX-17) then Ch14 (31 lines), folding in Interaction Craft Study & PF-57 blind attribution.",
         "[2026-12-28] Gemini, REVIEW 91: 5 late-chapter light/comedy beats (Ch12/14/15/18/19) & active-land drift/Ilana Ch7/Ch9 Prism Falls delivered in external-feedback-v2/PROPOSAL.md (PF-77). Next Gemini Pass 2: Ch18 (26 lines) & Ch14 (31 lines) full scenes + organic voice passes.",
-        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: Ch 14 (thinnest chapter at 32 lines / 3 people per fixed counter) full expansion (96 Canon lines / 6 scenes / 8 speakers) + Ch 1-20 Companion Rotation Table delivered in PF-78. Next Gemini chapters: Ch 19 (39 lines) and Ch 18 (51 lines)."
+        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: Ch 14 (thinnest chapter at 32 lines / 3 people per fixed counter) full expansion (96 Canon lines / 6 scenes / 8 speakers) + Ch 1-20 Companion Rotation Table delivered in PF-78. Next Gemini chapters: Ch 19 (39 lines) and Ch 18 (51 lines).",
+        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Ch 18 (51->106 Canon lines, 6 scenes) and Ch 19 (39->97 Canon lines, 6 scenes, 5/5 friends) + remaining 5 companion-rotation beats (Ch 3/7/12/13/15) delivered in PF-79. Remaining below-80 chapters: Ch 7 (63), Ch 15 (67), Ch 16 (68), Ch 17 (71), Ch 12 (76), Ch 5 (79)."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
@@ -862,7 +864,8 @@
         "Lands in gemini_recommends/ as a scriptbook for Claude to wire, 95 characters and 2 lines a box, checked by endings_v7_audit.py.",
         "[2026-12-27] Gemini, REVIEW 74: Pass 1 (Sections A-E, 163 audited boxes/lines) delivered in SCRIPTBOOK.md and handed to Claude (PF-50, PF-64, PF-65). Gemini's Pass 2 now writes Route I Ch12 & Ch19 full scenes without blocking Claude.",
         "[2026-12-28] Gemini, REVIEW 91: Pass 1 wired by Claude (dcfe4a6); Feedback v2 upgrades (Ch7 Ilana+Gardevoir, Ch9 Prism Falls, Ch19 Mirror, Lead Pokemon beats, 1E reframe, Eighteen philosophy lines) delivered in external-feedback-v2/PROPOSAL.md (PF-77). Pass 2 focuses on Ch12/14/18/19 full scenes.",
-        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: Ch 14 expansion, Orin 40-yr secret (Ch 6/12/17/20), Lonely Quiet Vigil pier, Ch 20 refusal label, Ch 18 Pokemon line, Eighteen Altar Floor + pre-wave voices, and Ch 1-20 Companion Rotation Table delivered in PF-78."
+        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: Ch 14 expansion, Orin 40-yr secret (Ch 6/12/17/20), Lonely Quiet Vigil pier, Ch 20 refusal label, Ch 18 Pokemon line, Eighteen Altar Floor + pre-wave voices, and Ch 1-20 Companion Rotation Table delivered in PF-78.",
+        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Campfire Mirror + Ch 18 & Ch 19 full expansions + Ch 3/7/12/13/15 companion beats delivered (PF-79)."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 71",
@@ -981,7 +984,8 @@
       "details": [
         "Zero conflict with PF-76 maps; wire whenever ready after PF-76.",
         "All 53 spoken/choice/plugin lines mechanically verified <=95 rendered chars and 0 legacy leaks.",
-        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: reconciled with Claude's AUDIT.md (unified onto design/V8_SPEC.md; keep >=2 sightings + 12 Lumen fountain tiles; pre-Festival campfire mirror open with Reuben; CANON.md pointer & companion counts already done by Claude)."
+        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: reconciled with Claude's AUDIT.md (unified onto design/V8_SPEC.md; keep >=2 sightings + 12 Lumen fountain tiles; pre-Festival campfire mirror open with Reuben; CANON.md pointer & companion counts already done by Claude).",
+        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Reuben approved the Pre-Festival Campfire Mirror (superseding PF-77's draft solo Harlan bench — wire Section 1 of PF-79 instead)."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 91",
@@ -1010,6 +1014,48 @@
         "gemini_recommends/REVIEW.md 92",
         "gemini_recommends/2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md",
         "design/V8_SPEC.md"
+      ]
+    },
+    {
+      "id": "PF-79",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems wires after PF-76 maps",
+      "prio": "P1",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-30",
+      "title": "Wire Approved Pre-Festival Campfire Mirror (:ch18_fire), Ch 18 & Ch 19 Full Expansions, and 5 Companion-Rotation Beats",
+      "summary": "Reuben approved REVIEW_DRAFT NN.5 (2026-12-30). Copy-wire-ready package in 2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Core 085 :ch18_fire (+2, dual-cap LAST, 31/31 DEED_LINES) + Core 100 Roads fork + interactive 2-friend Campfire Mirror; Ch 18 full expansion (51->106 Canon lines, 6 scenes, 13 speakers, Hrothgar speaks, single-shot AT(4) camp/dawn controllers); Ch 19 full expansion (39->97 Canon lines, 6 scenes, 5/5 friends, finalist-guarded prefinal_breath safe from story_zzz_festival_web.py:63); and 5 companion-rotation beats (Ch 3/7/12/13/15) so all 20 chapters hit >=2 friends.",
+      "details": [
+        "Zero conflict with PF-76 hand-drawn maps; wire whenever ready.",
+        "All 8 hostile gates passed: 7/7 Python AST + 2/2 Ruby + live RUBY_085_OK, 253 spoken + 31 deeds max 95/95 chars, 230/230 portraits verified on disk, 54/54 tiles verified walkable in MapNNN.rxdata with 0 collisions.",
+        "Wiring sync notes: update run_roads.rb:28,31,48 (14->15 forks) and design/V8_SPEC.md §3 12-question shares (37.8%/35.8%/26.4%) when :ch18_fire lands."
+      ],
+      "refs": [
+        "gemini_recommends/REVIEW.md 93",
+        "gemini_recommends/2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md",
+        "design/V8_SPEC.md"
+      ]
+    },
+    {
+      "id": "PF-80",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P1",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2026-12-30",
+      "title": "Wire Mentor Tove OW sprite & portrait in 044b_DojoMentor.rb",
+      "summary": "044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \\pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE).",
+      "details": [
+        "044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \\pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE)."
+      ],
+      "refs": [
+        "plugins/Prismfall Core/044b_DojoMentor.rb"
       ]
     }
   ],

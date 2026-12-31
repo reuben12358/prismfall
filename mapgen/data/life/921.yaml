@@ -1,0 +1,31 @@
+# Who lives on map 921.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MACHOKE, at: [50, 42], does: walks, path: [[50, 38], [57, 34]], face: up, shy: 3, why: "up full and down empty, from the pump to the top of the wall, since it got light"}
+- {who: GOLDUCK, at: [51, 37], does: walks, path: [[57, 33]], face: right, shy: 3, why: "up full and down empty, from the pump to the top of the wall, since it got light"}
+- {who: BIBAREL, at: [57, 27], does: walks, path: [[57, 18]], face: up, shy: 3, why: "up full and down empty, from the pump to the top of the wall, since it got light"}
+- {who: BLASTOISE, at: [59, 13], does: stands, path: [], face: right, shy: 3, why: "puts it on in coats, thin, one after another"}
+- {who: GLACEON, at: [60, 16], does: stands, path: [], face: right, shy: 3, why: "breathes on it before it can run"}
+- {who: CRYOGONAL, at: [63, 14], does: flies, path: [[63, 5], [65, 12], [62, 24]], face: down, shy: 3, why: "down the outside, over and over, where nobody can stand"}
+- {who: AVALUGG, at: [58, 21], does: sleeps, path: [], face: right, shy: 3, why: "there was some wall here on Thursday. It is filling in"}
+- {who: BEARTIC, at: [10, 45], does: walks, path: [[15, 46]], face: right, shy: 3, why: "cuts them out of the glacier with its claws, near enough square"}
+- {who: CRABOMINABLE, at: [11, 47], does: stands, path: [], face: down, shy: 3, why: "knocks the corners off"}
+- {who: CUBCHOO, at: [15, 44], does: stands, path: [], face: left, shy: 3, why: "was told to watch and learn"}
+- {who: MUDSDALE, at: [18, 37], does: stands, path: [], face: left, shy: 3, why: "came over the glacier last night and goes back tonight"}
+- {who: PERRSERKER, at: [22, 34], does: stands, path: [], face: left, shy: 3, why: "counts the sacks in. There was one short, and it has a good idea who"}
+- {who: SNEASEL, at: [20, 26], does: bolts, path: [], face: up, shy: 3, why: "it was that one"}
+- {who: SWINUB, at: [20, 30], does: grazes, path: [], face: down, shy: 3, why: "the Mamoswine's, in the hay"}
+- {who: SNORUNT, at: [45, 39], does: stands, path: [], face: right, shy: 3, why: "in the queue for soup"}
+- {who: SWINUB, at: [43, 39], does: stands, path: [], face: right, shy: 3, why: "in the queue for soup"}
+- {who: PILOSWINE, at: [41, 39], does: stands, path: [], face: right, shy: 3, why: "in the queue for soup"}
+- {who: MUNCHLAX, at: [39, 39], does: stands, path: [], face: right, shy: 3, why: "in the queue for soup, for the third time"}
+- {who: FALINKS, at: [44, 36], does: walks, path: [[38, 36], [38, 34], [44, 34]], face: left, shy: 3, why: "drills all day. Nobody has asked them to; they were doing it when they came"}
+- {who: SMOOCHUM, at: [35, 42], does: grazes, path: [], face: down, shy: 3, why: "one of the children's"}
+- {who: SPHEAL, at: [36, 44], does: stands, path: [], face: left, shy: 3, why: "one of the children's, and at the moment the ball"}
+- {who: SNOM, at: [34, 43], does: stands, path: [], face: right, shy: 3, why: "one of the children's"}
+- {who: MILTANK, at: [28, 45], does: stands, path: [], face: right, shy: 3, why: "the creche would shut without her"}
+- {who: STOUTLAND, at: [30, 31], does: sleeps, path: [], face: right, shy: 3, why: "under the skald's bench. It knows all of them by heart"}
+- {who: KRICKETOT, at: [37, 32], does: stands, path: [], face: left, shy: 3, why: "keeps time"}
+- {who: MIGHTYENA, at: [16, 23], does: sleeps, path: [], face: left, shy: 3, why: "the new one is its trainer's"}
+- {who: SKARMORY, at: [55, 6], does: flies, path: [[60, 2], [66, 8], [60, 14]], face: right, shy: 3, why: "the wall's own, and the only one of ours that goes up at all"}
+- {who: MANDIBUZZ, at: [74, 31], does: flies, path: [[77, 35], [73, 40], [70, 35]], face: right, shy: 3, why: "round and round over where the gate was. It isn't on anybody's side"}
+- {who: CHARIZARD, at: [79, 17], does: stands, path: [], face: left, shy: 3, why: "on the dune, exactly as far away as the trebuchet can't throw"}
+- {who: VULLABY, at: [72, 27], does: stands, path: [], face: right, shy: 3, why: "under the carter's flag, being polite"}
