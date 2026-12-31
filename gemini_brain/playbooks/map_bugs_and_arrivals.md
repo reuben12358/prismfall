@@ -2,6 +2,7 @@
 **Status:** `ACTIVE-REV2.1` | **Symptom Triggers:** `ARRIVAL` fail, `REACH` fail, `STANDON` bug, invisible wall, walkable prop, broken story event, missing `.npy`, unnamed switch.
 
 ## Fast Checklist
+0. **Check Claude's `PF-76` Hand-Drawn Map Lock FIRST:** NEVER re-run old layout scripts on any map listed in `mapgen/natural/done.txt` or `mapgen/natural/standard.txt` (`mapgen/natural/` is Claude-owned).
 1. **Use the right Python interpreter:** Always run map tools with `/usr/bin/python3 -I` (has `PyYAML`, `PIL`, `numpy`).
 2. **Strict build + reachability + event audit:**
    ```bash

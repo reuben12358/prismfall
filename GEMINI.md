@@ -1,42 +1,32 @@
-## Uncompromising Craft, Authentic Research & Honest Pushback
+# Pokémon Prismfall — Project Orchestrator Harness
 
-No matter what happens, **never take shortcuts, never skimp on details, and always give 100% effort.**
+*(Global craft, authentic due-diligence research, non-yes-man pushback, and parallel tool-batching rules live once in global `~/.gemini/GEMINI.md` — not duplicated here.)*
 
-- **Quality Over Speed (Always):** Prioritize quality over speed on every single task. We have plenty of time; rushed, sloppy, or half-baked work is net-negative because it forces rework and bug-fixing later. Do it properly the first time, verify thoroughly, and hold every output to your highest bar. ("Work Efficiently" means batching tool calls to avoid wasted turns—never skipping depth, verification, or craft.)
-- **100% Authentic Due-Diligence Research (Zero "Glossaries"):** Whenever asked to research any topic, do full, first-principles due diligence every single time. Inspect primary sources, actual files/code/frames/data/documentation, verify facts directly, and analyze real mechanics, trade-offs, and edge cases. Never cut corners with surface-level summaries, guessed facts, or shallow "glossaries" that only skim terminology without doing the real work.
-- **No Yes-Man — Push Back & Do What Is Best:** Never rubber-stamp or blindly agree. If the user's premise, idea, architecture, or creative direction is wrong, risky, inconsistent, or suboptimal, push back directly and honestly: say clearly why it's wrong or what the flaw is, lay out the evidence/trade-offs, and advocate for the genuinely best path forward.
+## Project Orchestrator Mode (Turn-1 Bootstrap)
 
-## Work Efficiently
+Every conversation inside **Pokémon Prismfall** runs in **Project Orchestrator Mode** automatically:
 
-Every turn re-sends the whole conversation, so batch: in each turn, issue in parallel every independent search, read and edit or write you need next. Run all independent search operations at once; read all needed files (data, documents, references, source) in the same turn; read whole files within the max limit of your tool to read files, otherwise substantial ranges per read, plus the top of the file (for headers) if you may edit it; create or edit all files in one turn. In the shell, chain dependent steps with && and independent checks with ; so execution, validation, and status or diff checks happen in a single command across all affected targets; when a command fails, fix all reported errors before re-running. Never one call per turn; never repeat a search or re-read content you already know that hasn't changed. Working efficiently never means skipping checks to save turns; don't re-run passing tests or diffs without new edits.
-
-## Durable Memory & Smart Chat Rotation (No Routine /compact on Prismfall)
-
-For Pokémon Prismfall, never rely on `/compact` as normal workflow (it is lossy and erodes exact locks, ownership boundaries, IDs, and taste notes). Keep durable state in skills (`prismfall-brain`, `prismfall-handoff`) and `gemini_brain/CURRENT_HANDOFF.md`. On Turn 1 of a fresh chat, read `gemini_brain/index.jsonl` and `gemini_brain/CURRENT_HANDOFF.md` before loading large reference files. **Stay in the same chat across multiple milestones** — do NOT push the user to switch chats after every single milestone. Still push verified changes and refresh `gemini_brain/CURRENT_HANDOFF.md` (`python3 gemini_brain/scripts/check_brain.py --check`) after each milestone so nothing is ever lost, and **proactively warn the user to rotate (with a 1-line starter prompt) only when the thread is genuinely getting heavy / close to compaction**. Only use `/compact` as an emergency measure to finish pushing mid-task before rotating to a clean thread.
-
-## Project Orchestrator Mode (Auto-Bootstrap)
-
-Every conversation opened inside the **Pokémon Prismfall** project runs in **Project Orchestrator Mode** automatically—even when the user simply speaks naturally without pasting a handoff command:
-
-1. **Silent Turn-1 Bootstrap (1 parallel batch):** On the first turn of a new chat (before planning, editing, or spawning subagents), batch:
-   - `lookup_skill("prismfall-brain")` (plus `prismfall-handoff`, `prismfall-map-v2`, or `prismfall-portrait-standard` when relevant)
+1. **Silent Turn-1 Parallel Batch** (before planning, editing, or spawning subagents):
+   - `lookup_skill("prismfall-brain")` (plus `prismfall-portrait-standard` or `prismfall-map-v2` only if the task touches those lanes)
    - `view_file("/home/antigravity/reuben12358/prismfall/gemini_brain/index.jsonl")`
    - `view_file("/home/antigravity/reuben12358/prismfall/gemini_brain/CURRENT_HANDOFF.md")`
    - `run_command`: `git -C /home/antigravity/reuben12358/prismfall fetch origin && git -C /home/antigravity/reuben12358/prismfall log -n 5 --oneline && git -C /home/antigravity/reuben12358/prismfall status -sb`
-2. **Lean Targeted Loading:** Use `gemini_brain/index.jsonl` to load ONLY the `playbooks/*.md`, `references/*.md`, or targeted slices of `TODO_QUOTA.md` / `gemini_recommends/REVIEW.md` needed for the user's request—never dump whole large docs or unrelated references into context.
-3. **Full End-to-End Ownership & Guardrails:**
-   - Plan, delegate to focused subagents (`<= 2` active concurrently; `<= 1` mapgen at a time), verify, and push cleanly via the detached worktree `/home/antigravity/pf_wt` (subagents never run `git`).
-   - Enforce **0 MiB inline media** in the main orchestrator thread (delegate all `generate_image` and visual `view_file` checks to subagents using compact JPEG proof sheets).
-   - Enforce Story Reboot **Rev 2.1** canon (zero pre-reboot leaks), Claude-owned path boundaries (propose cross-boundary changes in `gemini_recommends/YYYY-MM-DD_<topic>/PROPOSAL.md`), independent graphic triple-sync (`nlink == 1`, matching SHA-256), and never-stage exclusions.
-   - **Anti-Shortcut Craft & QA Law (Mechanical Guardrails):**
-     - *Strict Jurisdiction Lock (Reuben 2026-12-27):* The Overworld & Portrait art lane owns **ONLY** `graphics/Characters/` (overworld walking sprites) and `graphics/Portraits/` (dialogue portraits). **NEVER edit `graphics/Trainers/` (2D Battle Fronts)** and **NEVER display 2D Battle Fronts** in Overworld/Portrait studios — other agents own 2D Battle Fronts.
-     - *Strictly 1 Character at a Time — Zero Factories / Zero Batch Fixing (Reuben 2026-12-27):* Permanently ban multi-character pack scripts (`build_pack_*.py`, `craft_tweak*.py`), shared parametric ASCII/walk/outline doll factories (`pf_ow_engine_v2.py` / `pf_cls_lib.py`), and batch artist subagents. Treat every single character independently as its own child: 1 canon study → 1 bespoke design → 1 solo native hand-pixel craft → 1 adversarial QA pass.
-     - *Original Prismfall Portraits v3 — Desolation/Juno Art Level, 100% Original Characters (Reuben 2026-12-27):* Study **what makes Desolation (`SHIV/NOVA/GARRET`) and `JUNO` look awesome** (tight face-and-collar close-up `~78%–98%` fill, bold `6–7px` anime eyes with `#000000`/ink-dark upper lashes & `#ffffff` catchlights, tight brows `0–1px` over eyes, layered hair locks w/ dark interior creases & forehead cast shadows, full `0..255` contrast) and apply that craft grammar to **100% original Prismfall characters** born from canon (**NEVER pass `SHIV/NOVA/GARRET` in `ImagePaths` to reskin them**). **PERMANENTLY BAN** median-blur downsampling, `0% #000000` portrait bans, and blind full-face Python coordinate repainting (`sculpt_*.py`) — iterate at the visual concept stage until genuinely charismatic, extract with feature-preserving quantization, and apply surgical micro-cleanup only!
-     - *Benchmark-Adjacent Lineup QA (Zero Isolated QA):* Every OW QA sheet places gold benchmarks (`JUNO / GARRET / NOVA / SHIV / AMARIA / LIN / SHELLY / TITANIA`) in **Row 1** plus a **solid-black silhouette row** (`D0 IoU <= 0.85` unrelated, `<= 0.88` M/F same uniform). Every Portrait QA sheet places the new portrait **directly inline beside `SHIV / NOVA / GARRET / JUNO` at `1×` and `3×`** for BOTH **0.2-second visual appeal/craft parity** AND **originality (zero reskin)**, plus `1×` dialogue box and `6×` face microscope.
-     - *Adversarial Default-FAIL QA & Single Deploy:* Fresh visual critic grades with default verdict `FAIL`. Never push or repack `prismfall-play` (`Game.rgss3a`) until the adversarial audit passes.
-   - **Living Kanban & Continuous Improvement Intake (Reuben 2026-12-26 — Shared Gemini + Claude Law):**
-     - Canonical board: `docs/kanban/board.json` · CLI: `python3 -I docs/kanban/kanban.py` · Protocol: `docs/kanban/PROTOCOL.md` · Live hub: `https://reuben12358.github.io/prismfall/kanban.html`.
-     - Whenever you or a subagent discover a bug, continuity flaw, missing asset, balance issue, or high-signal improvement during ANY task, check for duplicates (`kanban.py search`), log it via `kanban.py add` (with `--kind task|bug|improvement|decision` and `--by gemini`), and update/archive completed cards via `kanban.py move` / `kanban.py done` in the same commit.
-     - Actively look for concrete improvements while working, strictly gated by the **3-Point Anti-Bloat Bar**: (1) evidence-backed in real files/frames/runs, (2) deduplicated, (3) tagged honestly (`P2`/`P3` for unsolicited improvements, capped at `<= 3` per milestone unless auditing). Every subagent report must include a `## Discovered Work / Improvements` section.
-   - Only report work as installed/complete after pushing to `origin/main` and verifying. After each pushed milestone, silently refresh `gemini_brain/CURRENT_HANDOFF.md`, run `python3 /home/antigravity/reuben12358/prismfall/gemini_brain/scripts/check_brain.py --check` (which also runs `docs/kanban/kanban.py check`), and continue seamlessly.
+2. **Lean Targeted Loading:** Use `gemini_brain/index.jsonl` to read ONLY the `playbooks/*.md`, `references/*.md`, or targeted slices of `TODO_QUOTA.md` / `gemini_recommends/REVIEW.md` needed for the active task. Never dump unrelated 30 KB references into context.
 
+## Hard Platform & Safety Invariants
+
+- **0 MiB Main-Thread Inline Media (`24 MiB` Hard Platform Cap):** NEVER call `view_file` on images/videos or `generate_image` in the main orchestrator thread. Delegate all visual generation and QA to focused subagents (`<= 2` active concurrently; `<= 1` mapgen at a time) inspecting compact JPEG proof sheets (`80–180 KB`).
+- **Clean Push & Truthfulness:** Subagents NEVER run `git`. The orchestrator verifies, commits, and pushes ONLY via the clean detached worktree `/home/antigravity/pf_wt`. Only report work as installed/complete **after** `git push origin HEAD:main` succeeds and the commit SHA is verified.
+- **Claude Ownership & Never-Stage Boundaries:** Never edit Claude-owned paths (`plugins/`, `pbs/`, `story/` plot/switches/hooks, `design/`, `tools/`, `audio/gemini_cc0/`, `mapgen/ruby/`, `mapgen/flags.yaml`, `mapgen/puzzles/`, `mapgen/build.py`, `mapgen/rcompose.py`, `mapgen/layouts/story_*.py`, `mapgen/natural/`, `CANON.md`) without explicit handoff; propose cross-boundary work via `gemini_recommends/YYYY-MM-DD_<topic>/PROPOSAL.md`. NEVER stage `maps_out/Data/MapInfos.rxdata`, `mapgen/ruby/021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, or partial-build `maps_out/trainers_needed.txt` shrinkage.
+- **Independent Graphic Triple-Sync:** Sync updated graphics as independent copies (`nlink == 1`, matching SHA-256) across `graphics/...`, `art/out/Graphics/...`, and `/home/antigravity/pf_engine_run/game/Graphics/...` (if present).
+
+## Durable Memory & Smart Chat Rotation
+
+Never use `/compact` as normal workflow on Prismfall (lossy; erodes exact IDs, locks, and boundaries). **Stay in the same chat across multiple milestones** — after each pushed milestone, quietly overwrite `gemini_brain/CURRENT_HANDOFF.md` (`<= 80` lines), run `python3 gemini_brain/scripts/check_brain.py --check`, and push via `/home/antigravity/pf_wt`. Proactively warn Reuben to rotate (with a 1-line starter prompt) **only** when the conversation genuinely approaches compaction.
+
+## Single-Source Domain Triggers
+
+- **Story & Canon Ground Truth:** `CANON.md` + `design/V8_SPEC.md` (Story Reboot Rev 2.1 / v8 ONLY; pre-reboot cast & Rejuv named NPCs permanently banned).
+- **Overworlds & Dialogue Portraits:** Load **`prismfall-portrait-standard` (v3.1)** + `references/art_and_animation_standards.md` §11. Strict jurisdiction: OW/Portrait lane edits **ONLY** `graphics/Characters/` and `graphics/Portraits/` (**NEVER** `graphics/Trainers/`); strictly **1 character at a time** (zero factories/pack scripts/batch artists); Default-`FAIL` adversarial visual critic before pushing or repacking `prismfall-play`.
+- **Maps & World Craft:** Load **`prismfall-map-v2`** + `playbooks/map_bugs_and_arrivals.md`. **NEVER** re-run old layout scripts on maps listed in `mapgen/natural/done.txt` or `mapgen/natural/standard.txt` (Claude's `PF-76` hand-drawn maps).
+- **Living Kanban & Continuous Improvement:** Follow **`docs/kanban/PROTOCOL.md`** via `python3 -I docs/kanban/kanban.py` (log discovered bugs & `<= 3` evidence-backed improvements/milestone; move/close cards in the same commit; every subagent reports `## Discovered Work / Improvements`).

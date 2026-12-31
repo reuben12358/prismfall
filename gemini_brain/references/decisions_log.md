@@ -59,10 +59,10 @@ Do NOT re-litigate, undo, or contradict any locked decision below.
   - Ceremonial obsidian/gold top-right HUD (`HUD_X = 222`, `z = 95`, `fx.z = 94`) reading `FieldEffects.prism_ring(battle)` live.
   - Bespoke NB3 padless battlebacks (`384×308` SD + `864×693` HD) & ambient FX for **`:STARLIGHT`**, **`:CHESS_BOARD`**, **`:DEEP_EARTH`**, and **`:ECLIPSE_FINALIS`** (`148_Field_EclipseFinalis.rb`, `40.1%` horizon, 5-round Eclipse clock `Penumbra 2t → Totality 2t → Diamond Ring 1t`, Syzygy/Totality/Flare rules, `70/70` verified in `run_eclipse_finalis.rb`).
 - **Art, Portrait & Animation Pipeline Locks (`LOCKED`):**
-  - **Non-Main Cast = ONE Portrait (`ID.png`)** in Desolation Close-Up 3/4 Style (`prismfall-portrait-standard`).
+  - **Original Portraits (`prismfall-portrait-standard` v3.1 — Sole Authority):** Base neutral portraits (`ID.png`) first across the cast (no expression packs yet), strictly 1-by-1 solo craft, Greyscale Inner-Face Same-Face + Periodic-Mixel + Warm Cream `#f6f0e0` gates.
   - **7 Compliant Forefathers Cameos (`LOCKED`):** `Shelly, Amaria, Titania, Lin, Shiv, Nova, Garret` — untouched 1:1 VS cut-ins/portraits, 60 locked OWs, `FESTIVAL_NOVA` untouched.
   - **V6/V7 Golden Law:** ZERO AI redraw on animation Frames 1–15; ZERO Python geometric stick-arms; preserve untouched `F0` pixels & palette with `<= 16` colors and official B2W2 motion curves (`art_and_animation_standards.md` §9).
-  - **Locked Approvals (`DO NOT ALTER`):** 28/28 Velmoran Regional Forms, 12/19 Gym Leaders (`KAITO, ROOK, CORVIN, BRANN, ANJA, ILSA, BASTIAN, YSOLDE, MAGNUS, NYX, CELESTINE, ROWAN`), and `PLAYER_A`, `PLAYER_C`, `PLAYER_F`.
+  - **Locked Approvals (`DO NOT ALTER`):** 28/28 Velmoran Regional Forms, 12/19 Gym Leaders' approved BFs (`KAITO, ROOK, CORVIN, BRANN, ANJA, ILSA, BASTIAN, YSOLDE, MAGNUS, NYX, CELESTINE, ROWAN`), `PLAYER_A`, `PLAYER_C`, `PLAYER_F`, and locked portraits **`JUNO`, `MILA`, `MINA`**.
   - **Harlan VS v8 (`LOCKED`, 2026-12-20, `1af4d54`):** Harlan lifted `+19px` at `0.98×` matching Iris + feathered center plasma bolts.
   - **`@haopanyo` Milestone Stage Tableaus (`LOCKED`, 2026-12-16):** `512×384` `exact2x` key plate (`pf_stage_<id>.png`) + `4096×384` 8-frame loop strip (`pf_stage_<id>_anim.png`) + 24/7 GIF preview.
   - **In-Engine Cutscenes Only:** Zero `.ogv` movies; Dynamic Title Screens signed off (`223_locked_dynamic_title_screens_proof.png`); Froslass Yuki-onna & 10 Pokédex-lore quests queued as **P1** (`2026-12-05_froslass-yokai-and-dex-lore-quests`).
