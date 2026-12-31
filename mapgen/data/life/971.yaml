@@ -1,0 +1,24 @@
+# Who lives on map 971.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BARRASKEWDA, at: [12, 20], does: swims, path: [[24, 11]], face: down, shy: 3, why: "racing the swell"}
+- {who: BARRASKEWDA, at: [10, 22], does: swims, path: [[22, 13]], face: down, shy: 3, why: "a length behind"}
+- {who: BARRASKEWDA, at: [9, 24], does: swims, path: [[20, 15]], face: down, shy: 3, why: "wants a rematch"}
+- {who: GYARADOS, at: [24, 38], does: swims, path: [[26, 42]], face: down, shy: 3, why: "has been trying to knock it down since it landed"}
+- {who: BRAVIARY, at: [6, 27], does: flies, path: [[16, 18], [27, 10]], face: down, shy: 3, why: "the falconer has it out along the windward side"}
+- {who: RUFFLET, at: [10, 34], does: stands, path: [], face: up, shy: 3, why: "watching how it is done"}
+- {who: RUFFLET, at: [11, 35], does: stands, path: [], face: up, shy: 3, why: "has been told it can go next"}
+- {who: HOPPIP, at: [18, 24], does: flies, path: [[34, 19], [58, 26]], face: down, shy: 3, why: "gets blown over the top every afternoon"}
+- {who: SKIPLOOM, at: [21, 23], does: flies, path: [[37, 18], [61, 26]], face: down, shy: 3, why: "so does this"}
+- {who: JUMPLUFF, at: [24, 21], does: flies, path: [[40, 18], [64, 27]], face: down, shy: 3, why: "this one does it on purpose"}
+- {who: MIENFOO, at: [26, 24], does: stands, path: [], face: down, shy: 3, why: "practises standing on the edge"}
+- {who: CHIMECHO, at: [41, 18], does: stands, path: [], face: down, shy: 3, why: "hangs about the arch for the wind"}
+- {who: EMOLGA, at: [42, 21], does: flies, path: [[48, 37], [46, 40]], face: down, shy: 3, why: "jumps off the crest and walks back up"}
+- {who: SABLEYE, at: [43, 46], does: stands, path: [], face: right, shy: 3, why: "it is why there are no blue ones"}
+- {who: MIMEJR, at: [43, 35], does: stands, path: [], face: up, shy: 3, why: "has met somebody in the glass"}
+- {who: AZURILL, at: [32, 40], does: grazes, path: [], face: down, shy: 3, why: "on the beach with the pickers"}
+- {who: SWANNA, at: [62, 21], does: swims, path: [[54, 22]], face: down, shy: 3, why: "on the quiet side"}
+- {who: DUCKLETT, at: [64, 21], does: swims, path: [[56, 22]], face: down, shy: 3, why: "first"}
+- {who: DUCKLETT, at: [66, 21], does: swims, path: [[58, 22]], face: down, shy: 3, why: "second"}
+- {who: DUCKLETT, at: [69, 20], does: swims, path: [[61, 21]], face: down, shy: 3, why: "third, and looking at something"}
+- {who: MILOTIC, at: [71, 40], does: swims, path: [[68, 39]], face: down, shy: 3, why: "comes where the water is flat enough to see itself"}
+- {who: LUVDISC, at: [54, 41], does: swims, path: [[57, 40]], face: down, shy: 3, why: "with the other one"}
+- {who: LUVDISC, at: [55, 42], does: swims, path: [[58, 41]], face: down, shy: 3, why: "with the other one"}

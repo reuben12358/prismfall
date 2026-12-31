@@ -1,0 +1,30 @@
+# Who lives on map 630.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: COALOSSAL, at: [33, 17], does: walks, path: [[43, 17]], face: right, shy: 3, why: "carries to the second bed what the carts can't"}
+- {who: CARKOL, at: [57, 26], does: walks, path: [[57, 33]], face: down, shy: 3, why: "brakes the carts down the incline, backwards"}
+- {who: ROLYCOLY, at: [55, 11], does: grazes, path: [], face: down, shy: 3, why: "under the kiln wall, where it's warm"}
+- {who: TORKOAL, at: [53, 16], does: sleeps, path: [], face: left, shy: 3, why: "second shift, supposedly"}
+- {who: MANDIBUZZ, at: [46, 5], does: flies, path: [[41, 9], [45, 12], [50, 7]], face: left, shy: 3, why: "keeps finding the heap and then remembering there's nothing on them"}
+- {who: HOUNDOUR, at: [43, 15], does: stands, path: [], face: up, shy: 3, why: "choosing one"}
+- {who: HOUNDOUR, at: [45, 15], does: stands, path: [], face: left, shy: 3, why: "has chosen one"}
+- {who: MUDSDALE, at: [38, 7], does: stands, path: [], face: down, shy: 3, why: "brought the bones in off the Marrow Road"}
+- {who: MACHOKE, at: [14, 13], does: stands, path: [], face: left, shy: 3, why: "rakes the red bed"}
+- {who: CUTIEFLY, at: [66, 15], does: flies, path: [[69, 11], [64, 16]], face: right, shy: 3, why: "in the herbwife's yarrow"}
+- {who: TIMBURR, at: [46, 23], does: sleeps, path: [], face: down, shy: 3, why: "off the night gang"}
+- {who: GURDURR, at: [50, 26], does: stands, path: [], face: up, shy: 3, why: "waiting for oatcakes"}
+- {who: GROWLITHE, at: [38, 41], does: sleeps, path: [], face: left, shy: 3, why: "sleeps on the kiln-side paving, which keeps the heat"}
+- {who: PIDOVE, at: [34, 44], does: bolts, path: [], face: right, shy: 3, why: "after crumbs off the stall"}
+- {who: PIDOVE, at: [36, 43], does: bolts, path: [], face: left, shy: 3, why: "after crumbs off the stall"}
+- {who: PIDOVE, at: [38, 44], does: bolts, path: [], face: left, shy: 3, why: "after crumbs off the stall"}
+- {who: TRUBBISH, at: [11, 45], does: grazes, path: [], face: right, shy: 3, why: "doing very well down here"}
+- {who: TRUBBISH, at: [9, 44], does: grazes, path: [], face: right, shy: 3, why: "doing very well down here"}
+- {who: CROAGUNK, at: [22, 49], does: stands, path: [], face: up, shy: 3, why: "likes the red water best"}
+- {who: WOOPER, at: [21, 40], does: stands, path: [], face: down, shy: 3, why: "waiting for it to be clean enough"}
+- {who: MARILL, at: [53, 41], does: grazes, path: [], face: left, shy: 3, why: "as far up as she'll let them come"}
+- {who: AZURILL, at: [54, 42], does: grazes, path: [], face: left, shy: 3, why: "hers"}
+- {who: AZURILL, at: [55, 41], does: grazes, path: [], face: left, shy: 3, why: "hers too"}
+- {who: DUCKLETT, at: [50, 43], does: swims, path: [[47, 44], [50, 47]], face: up, shy: 3, why: "won't go a yard further up than this"}
+- {who: DUCKLETT, at: [49, 46], does: swims, path: [[52, 49], [48, 45]], face: up, shy: 3, why: "behind the other one"}
+- {who: GOLDEEN, at: [51, 51], does: swims, path: [[52, 54], [50, 48]], face: down, shy: 3, why: "the first fish on the river"}
+- {who: LOTAD, at: [46, 41], does: swims, path: [[48, 41]], face: right, shy: 3, why: "sits right under the fall, because it comes out like glass"}
+- {who: DEERLING, at: [66, 46], does: stands, path: [], face: left, shy: 3, why: "at the edge of the wood, deciding about the river"}
+- {who: SKWOVET, at: [70, 34], does: bolts, path: [], face: left, shy: 3, why: "in Mara's kitchen bed"}

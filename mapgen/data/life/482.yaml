@@ -1,0 +1,19 @@
+# Who lives on map 482.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGIKARP, at: [31, 37], does: swims, path: [[31, 36], [31, 40]], face: up, shy: 3, why: "has been trying to get up the fall for ten years"}
+- {who: MAGIKARP, at: [32, 23], does: swims, path: [[32, 19], [32, 24]], face: up, shy: 3, why: "got up one"}
+- {who: GYARADOS, at: [31, 11], does: swims, path: [[33, 11], [33, 9], [31, 9]], face: right, shy: 3, why: "got up both"}
+- {who: GOLURK, at: [25, 44], does: stands, path: [], face: down, shy: 3, turns: false, why: "guards this half of the gate"}
+- {who: GOLURK, at: [38, 44], does: stands, path: [], face: down, shy: 3, turns: false, why: "guards that half of the gate"}
+- {who: GALLADE, at: [28, 5], does: stands, path: [], face: down, shy: 3, why: "one side of the top gate"}
+- {who: GALLADE, at: [35, 5], does: stands, path: [], face: down, shy: 3, why: "the other side"}
+- {who: CARBINK, at: [25, 5], does: stands, path: [], face: right, shy: 3, why: "has come to be near the eighteen stones over the gate, and would like to know if there is room for one more"}
+- {who: CHINGLING, at: [38, 29], does: stands, path: [], face: up, shy: 3, why: "is in the Choir, and can count to eighteen, but not every time"}
+- {who: CHINGLING, at: [39, 29], does: stands, path: [], face: up, shy: 3, why: "is in the Choir, and can count to eighteen, but not every time"}
+- {who: CHINGLING, at: [40, 29], does: stands, path: [], face: up, shy: 3, why: "is in the Choir, and can count to eighteen, but not every time"}
+- {who: GALVANTULA, at: [24, 25], does: stands, path: [], face: right, shy: 3, why: "is doing the last hem on the last banner"}
+- {who: GRAFAIAI, at: [53, 25], does: stands, path: [], face: up, shy: 3, why: "has not been asked to help with the dyeing, and is about to"}
+- {who: SCEPTILE, at: [12, 22], does: stands, path: [], face: up, shy: 3, why: "does the hedges, with its elbows"}
+- {who: MIGHTYENA, at: [13, 42], does: sleeps, path: [], face: down, shy: 3, why: "is the West Gatehouse Watch"}
+- {who: SNUBBULL, at: [49, 42], does: stands, path: [], face: down, shy: 3, why: "is the East one, and is awake"}
+- {who: STARAVIA, at: [26, 11], does: bolts, path: [], face: left, shy: 3, why: "is on the lawn it is not allowed on, or was"}
+- {who: STARAVIA, at: [39, 11], does: bolts, path: [], face: right, shy: 3, why: "the same, on the other side"}

@@ -1,0 +1,18 @@
+# Who lives on map 699.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DITTO, at: [21, 27], does: stands, path: [], face: down, shy: 3, why: "it was asked to be the animal in the north room, so that they could try things on it first. It's still being it, as near as it can remember"}
+- {who: KECLEON, at: [24, 27], does: stands, path: [], face: right, shy: 3, why: "the label on this one says EMPTY"}
+- {who: CASTFORM, at: [33, 27], does: stands, path: [], face: down, shy: 3, why: "the only thing they ever found that changes what it is and doesn't mind; they wanted to know how, and it could only show them"}
+- {who: WOBBUFFET, at: [37, 27], does: stands, path: [], face: down, shy: 3, why: "the impact room. The glass has been gone for years. It hasn't come out"}
+- {who: BEHEEYEM, at: [20, 31], does: stands, path: [], face: up, shy: 3, why: "at the desk, on the side of the glass where the desk is. It was never in the books, and nobody has liked to ask"}
+- {who: HYPNO, at: [21, 32], does: sleeps, path: [], face: right, shy: 3, why: "put the rest of them under when the power was cut, and then there was nobody to put it under but itself"}
+- {who: GOLETT, at: [29, 48], does: walks, path: [[29, 35]], face: up, shy: 3, why: "walks the line. It was told to until further notice"}
+- {who: PORYGON, at: [47, 27], does: stands, path: [], face: up, shy: 3, why: "the night shift: writes a report every morning and files it"}
+- {who: PORYGON, at: [44, 37], does: stands, path: [], face: up, shy: 3, why: "the night shift: reads the reports"}
+- {who: PORYGONZ, at: [49, 37], does: flies, path: [[50, 35], [48, 34], [45, 35]], face: left, shy: 3, why: "was improved, by somebody who then left"}
+- {who: ARCTOZOLT, at: [13, 35], does: stands, path: [], face: down, shy: 3, why: "came out of the broken tank. Two halves of two things, put together here by somebody who thought it would be stronger; it has had a cold ever since"}
+- {who: CLAYDOL, at: [35, 13], does: stands, path: [], face: left, shy: 3, why: "was dug up and brought here to see if it would know the animal for what it was meant to be. It hasn't looked away from it since"}
+- {who: JOLTIK, at: [9, 35], does: stands, path: [], face: left, shy: 3, why: "on the pump, drinking"}
+- {who: JOLTIK, at: [8, 13], does: stands, path: [], face: left, shy: 3, why: "on the other one"}
+- {who: MAGNEMITE, at: [36, 32], does: flies, path: [[33, 32], [33, 29]], face: left, shy: 3, why: "comes back to the breakers whenever somebody turns them on"}
+- {who: WOOBAT, at: [50, 6], does: flies, path: [[44, 10], [41, 16], [53, 15]], face: left, shy: 3, why: "lives in Room Six, and was here first"}
+- {who: WOOBAT, at: [42, 12], does: flies, path: [[49, 16], [54, 11], [46, 7]], face: right, shy: 3, why: "the same"}

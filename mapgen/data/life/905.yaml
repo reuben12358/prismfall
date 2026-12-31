@@ -1,0 +1,23 @@
+# Who lives on map 905.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGIKARP, at: [6, 35], does: swims, path: [[2, 37]], face: down, shy: 3, why: "the orange one"}
+- {who: LANTURN, at: [14, 10], does: swims, path: [[11, 5]], face: down, shy: 3, why: "the yellow one"}
+- {who: LOMBRE, at: [36, 9], does: swims, path: [[38, 6]], face: down, shy: 3, why: "the green one"}
+- {who: HORSEA, at: [39, 31], does: swims, path: [[44, 34]], face: down, shy: 3, why: "the blue one"}
+- {who: SKRELP, at: [25, 35], does: swims, path: [[25, 44]], face: down, shy: 3, why: "the violet one"}
+- {who: CARBINK, at: [22, 18], does: grazes, path: [], face: down, shy: 3, why: "grew here, the year after"}
+- {who: GLIMMET, at: [21, 24], does: grazes, path: [], face: down, shy: 3, why: "so did this"}
+- {who: TOGEDEMARU, at: [26, 8], does: grazes, path: [], face: down, shy: 3, why: "lives off what the crystals catch in a storm"}
+- {who: TOGEDEMARU, at: [28, 7], does: grazes, path: [], face: down, shy: 3, why: "and so does this"}
+- {who: COMFEY, at: [11, 15], does: flies, path: [[7, 22]], face: down, shy: 3, why: "brings flowers to the stone every morning"}
+- {who: CUTIEFLY, at: [10, 19], does: flies, path: [[12, 26], [6, 17]], face: down, shy: 3, why: "round the flowers"}
+- {who: CUTIEFLY, at: [5, 23], does: flies, path: [[4, 29], [9, 18]], face: down, shy: 3, why: "round the other way"}
+- {who: KOMALA, at: [38, 22], does: sleeps, path: [], face: down, shy: 3, why: "fell out of the tree some time ago and has not noticed"}
+- {who: PASSIMIAN, at: [39, 20], does: stands, path: [], face: right, shy: 3, why: "has a berry and nobody to throw it to"}
+- {who: MORELULL, at: [38, 14], does: stands, path: [], face: down, shy: 3, why: "under the leaves, where it is always evening"}
+- {who: PYUKUMUKU, at: [31, 44], does: stands, path: [], face: left, shy: 3, why: "has not moved"}
+- {who: PYUKUMUKU, at: [37, 41], does: stands, path: [], face: down, shy: 3, why: "has not moved either"}
+- {who: DEWPIDER, at: [33, 36], does: swims, path: [[32, 35]], face: down, shy: 3, why: "in the biggest pool, tidying"}
+- {who: CLAUNCHER, at: [36, 41], does: grazes, path: [], face: down, shy: 3, why: "the tide comes to it now"}
+- {who: SMEARGLE, at: [19, 34], does: stands, path: [], face: left, shy: 3, why: "sits up here every evening trying to mix that orange"}
+- {who: WINGULL, at: [11, 47], does: stands, path: [], face: down, shy: 3, why: "on the end of the pier"}
+- {who: CRABRAWLER, at: [15, 43], does: stands, path: [], face: right, shy: 3, why: "wants a go at anyone off the ferry"}

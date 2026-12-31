@@ -1,0 +1,14 @@
+# Who lives on map 314.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SPIDOPS, at: [18, 14], does: stands, path: [], face: left, shy: 3, why: "mends with the net-mender.  Its knots are better, and they've both noticed"}
+- {who: DELCATTY, at: [13, 12], does: sleeps, path: [], face: down, shy: 3, why: "has the warm end of the smokehouse wall"}
+- {who: PELIPPER, at: [26, 20], does: stands, path: [], face: down, shy: 3, why: "has the end of the long jetty, and minds who comes past"}
+- {who: PYUKUMUKU, at: [14, 21], does: stands, path: [], face: down, shy: 3, why: "is put back in the water every evening by the child, and has climbed out again by morning"}
+- {who: OCTILLERY, at: [20, 19], does: swims, path: [[22, 18], [20, 21]], face: down, shy: 3, why: "untangles lines, eight at a time, for a fish each"}
+- {who: SPHEAL, at: [12, 18], does: swims, path: [[12, 20], [11, 18]], face: down, shy: 3, why: "stays in by the legs.  They all do now"}
+- {who: SPHEAL, at: [8, 17], does: swims, path: [[7, 18], [8, 18]], face: down, shy: 3, why: "stays in by the legs"}
+- {who: DHELMISE, at: [2, 22], does: swims, path: [[2, 26], [5, 26]], face: down, shy: 3, why: "came up in a net in the spring, and they put it back"}
+- {who: FINIZEN, at: [22, 23], does: swims, path: [[32, 24], [24, 22]], face: right, shy: 3, why: "meets the boats, and is wrong about which ones have fish"}
+- {who: TENTACOOL, at: [18, 2], does: swims, path: [[18, 0], [18, 4]], face: down, shy: 3, why: "has come up the lead from the open sea"}
+- {who: TENTACOOL, at: [9, 2], does: swims, path: [[15, 2], [7, 2]], face: down, shy: 3, why: "has come up the lead from the open sea"}
+- {who: FRIGIBAX, at: [23, 3], does: stands, path: [], face: down, shy: 3, why: "has moved into the camp and is keeping the fire in"}
+- {who: RATTATA, at: [27, 16], does: bolts, path: [], face: down, shy: 3, why: "lives in the nets"}

@@ -14,7 +14,7 @@ metadata:
   BattleBack: forest
 biome: forest
 rubric: true
-tileset: 53
+tileset: 57
 events:
 - type: warp
   name: South Rift to Reverse Depths 1

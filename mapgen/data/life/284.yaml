@@ -1,0 +1,16 @@
+# Who lives on map 284.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TORTERRA, at: [16, 13], does: stands, path: [], face: right, shy: 3, why: "first in the queue.  Has been first in the queue long enough to have flowered"}
+- {who: MUDSDALE, at: [14, 12], does: stands, path: [], face: right, shy: 3, why: "brought the wagon, and is thinking about eating it"}
+- {who: DACHSBUN, at: [12, 15], does: sleeps, path: [], face: down, shy: 3, why: "the baker's, on what is left of the flour.  Something green has come up behind its ear"}
+- {who: GREEDENT, at: [9, 13], does: bolts, path: [], face: up, shy: 3, why: "has worked out that the sacks refill themselves"}
+- {who: CHESNAUGHT, at: [6, 12], does: sleeps, path: [], face: down, shy: 3, why: "on the guard; doesn't fit in the tent"}
+- {who: STOUTLAND, at: [22, 19], does: stands, path: [], face: left, shy: 3, why: "the sergeant's.  Is supposed to smell for contraband and can only smell roses"}
+- {who: PINSIR, at: [25, 9], does: stands, path: [], face: right, shy: 3, why: "one of the royal clippers.  This is as far as they've got"}
+- {who: PINSIR, at: [26, 13], does: stands, path: [], face: right, shy: 3, why: "one of the royal clippers.  This is as far as they've got"}
+- {who: DRILBUR, at: [23, 15], does: stands, path: [], face: up, shy: 3, why: "digs where she shows it.  Finds last year"}
+- {who: BEAUTIFLY, at: [27, 10], does: flies, path: [[31, 12], [33, 9], [29, 8]], face: down, shy: 3, why: "can't believe it"}
+- {who: BEAUTIFLY, at: [34, 6], does: flies, path: [[30, 4], [27, 6], [32, 8]], face: down, shy: 3, why: "can't believe it"}
+- {who: WATCHOG, at: [13, 17], does: flies, path: [[11, 17]], face: down, shy: 3, why: "up and down that bit of wall, eyes front.  It is all happening behind it"}
+- {who: QUAGSIRE, at: [35, 19], does: swims, path: [[31, 22]], face: down, shy: 3, why: "waits under the wall for the petals, and is in no hurry about it"}
+- {who: DUCKLETT, at: [2, 17], does: swims, path: [[6, 20], [9, 22]], face: down, shy: 3, why: "going round the ditch.  It doesn't go all the way round, and they have never minded"}
+- {who: DUCKLETT, at: [1, 18], does: swims, path: [[6, 21], [8, 23]], face: down, shy: 3, why: "going round the ditch.  It doesn't go all the way round, and they have never minded"}

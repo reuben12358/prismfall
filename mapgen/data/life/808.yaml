@@ -1,0 +1,26 @@
+# Who lives on map 808.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: EXPLOUD, at: [14, 32], does: sleeps, path: [], face: left, shy: 3, why: "it snores. This is the only place it can go"}
+- {who: LOUDRED, at: [17, 32], does: sleeps, path: [], face: left, shy: 3, why: "asleep on the trunk with her. At home nobody sleeps when she does"}
+- {who: WHISMUR, at: [12, 33], does: sleeps, path: [], face: right, shy: 3, why: "asleep on the trunk with her. At home nobody sleeps when she does"}
+- {who: WHISMUR, at: [16, 34], does: stands, path: [], face: down, shy: 3, why: "shouting as hard as it can. You can see it trying"}
+- {who: JIGGLYPUFF, at: [19, 31], does: stands, path: [], face: right, shy: 3, why: "on the end of the trunk, singing. They're all asleep, so it thinks it's going well"}
+- {who: RILLABOOM, at: [17, 38], does: stands, path: [], face: up, shy: 3, why: "drumming on the tree. It has never had such a good one, and it's the only one who knows"}
+- {who: NOIVERN, at: [43, 20], does: sleeps, path: [], face: right, shy: 3, why: "hears a leaf come down four miles off. It gets one good sleep a year and has it here"}
+- {who: ELECTRODE, at: [31, 41], does: stands, path: [], face: left, shy: 3, why: "went off this morning. Nobody minded"}
+- {who: KRICKETUNE, at: [33, 16], does: stands, path: [], face: up, shy: 3, why: "conducting the bells"}
+- {who: BRONZONG, at: [41, 15], does: stands, path: [], face: left, shy: 3, why: "has been ringing since Tuesday, and wonders why nobody comes"}
+- {who: MISDREAVUS, at: [29, 47], does: flies, path: [[33, 44], [30, 39], [27, 43]], face: right, shy: 3, why: "gets right up behind people and screams, and goes away and thinks about it"}
+- {who: TOXTRICITY, at: [52, 8], does: stands, path: [], face: left, shy: 3, why: "has come out here to write something quiet"}
+- {who: HATTERENE, at: [16, 28], does: stands, path: [], face: up, shy: 3, why: "in the glade, with her eyes shut. She has nobody's feelings in her head but her own"}
+- {who: HATENNA, at: [18, 28], does: stands, path: [], face: left, shy: 3, why: "hers. It has let go of her skirt for the first time"}
+- {who: HATENNA, at: [14, 27], does: grazes, path: [], face: down, shy: 3, why: "hers. It's playing"}
+- {who: PSYDUCK, at: [40, 30], does: swims, path: [[42, 27], [38, 32]], face: left, shy: 3, why: "no headache"}
+- {who: SWANNA, at: [44, 24], does: swims, path: [[46, 26], [42, 32], [37, 31]], face: left, shy: 3, why: "keeps clear of the ring in the water"}
+- {who: MEOWSTIC, at: [30, 36], does: stands, path: [], face: right, shy: 3, why: "with its ears open, for once"}
+- {who: ZUBAT, at: [41, 8], does: stands, path: [], face: left, shy: 3, why: "can't hear where the trees are, so it's sitting down till somebody comes"}
+- {who: ZUBAT, at: [46, 11], does: stands, path: [], face: right, shy: 3, why: "the same. Neither of them knows the other's there"}
+- {who: AUDINO, at: [32, 22], does: stands, path: [], face: down, shy: 3, why: "with a feeler against the bark, in case"}
+- {who: TREVENANT, at: [8, 28], does: stands, path: [], face: down, shy: 3, why: "the only one who did hear. It felt it through the ground, and came"}
+- {who: CHATOT, at: [36, 7], does: flies, path: [[35, 2]], face: up, shy: 3, why: "in and out over the line. It has found out it does something"}
+- {who: FLETCHLING, at: [33, 3], does: stands, path: [], face: down, shy: 3, why: "sings right up to the line and won't come over it"}
+- {who: STARLY, at: [32, 2], does: stands, path: [], face: down, shy: 3, why: "the same"}

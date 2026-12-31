@@ -8,11 +8,6 @@ Heights: 0 the way down to Rootward, 3 the walk, 6 the Gym; the tank's cut one s
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
-class Town(Sketch):
-    """h.knock: doors you knock at, drawn and shut (Fern's line)"""
-    def brush(self, L, ts):
-        super().brush(L, ts)
-        for x, y in getattr(self, 'knock', ()): L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505
 d = Canvas(48, 40, '#'); A = lambda *p: d.area('.', *p)
 A((-1, 5), (4, 3), (46, 3), (49, 8), (49, 15), (-1, 15)); A((-1, 15), (49, 14), (49, 21), (44, 23), (44, 33), (39, 36), (32, 37), (32, 41), (-1, 41), (-1, 37), (5, 36), (3, 33), (2, 28), (-1, 28))
 # ---- the tank
@@ -26,7 +21,7 @@ d.area('B', (-1, 5), (4, 4), (5, 9), (6, 11), (4, 15), (4, 18), (-1, 18), on='.#
 d.area('"', (33, 22), (34, 22), (34, 27), (32, 28), (31, 24)); d.area('"', (37, 27), (43, 27), (43, 30), (37, 28), on='.'); d.area('"', (3, 28), (12, 28), (12, 29), (3, 29), on='.')
 COVER = d.text()
 KEY = dict(v='tg_violet')
-h = Town(48, 40, 53, rock('chalk'), "0-39| 0", COVER, KEY, wood=['tr_oak'], water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'pale'), ('street', 'warm'), ('auto', 'Gravel(G)', 'rejuvenation')], steps='chalk')
+h = Sketch(48, 40, 53, rock('chalk'), "0-39| 0", COVER, KEY, wood=['tr_oak'], water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'pale'), ('street', 'warm'), ('auto', 'Gravel(G)', 'rejuvenation')], steps='chalk')
 mass(h, 0, 3, (-9, -9), (57, -9), (57, 50), (17, 50), (17, 39), (-9, 39)); mass(h, 3, 3, (-9, -9), (57, -9), (57, 18), (-9, 18))
 h.ht[h.c == '~'] = 2; h.ridges = True; h.settle()
 h.flight(22, 15, 5, 3, 'chalk'); h.flight(14, 36, 3, 3, 'chalk')

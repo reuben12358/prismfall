@@ -1,0 +1,21 @@
+# Who lives on map 726.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MANTINE, at: [30, 14], does: flies, path: [[30, 4], [38, 0], [46, 8], [42, 22], [31, 17]], face: up, shy: 3, why: "through the gap, round the horn, and through it again.  Nobody showed them"}
+- {who: MANTINE, at: [32, 17], does: flies, path: [[30, 6], [36, 0], [45, 6], [43, 20], [33, 19]], face: up, shy: 3, why: "behind the first"}
+- {who: MANTYKE, at: [34, 19], does: flies, path: [[31, 8], [34, 1], [44, 4], [44, 18], [35, 20]], face: up, shy: 3, why: "behind the second, and clips the edge every time"}
+- {who: ELGYEM, at: [34, 27], does: stands, path: [], face: up, shy: 3, why: "looking up through it, counting"}
+- {who: ELGYEM, at: [37, 28], does: stands, path: [], face: up, shy: 3, why: "counting the same thing and getting a different answer"}
+- {who: BEHEEYEM, at: [38, 23], does: stands, path: [], face: down, shy: 3, turns: false, why: "doesn't need to count.  Was here"}
+- {who: HELIOPTILE, at: [19, 28], does: stands, path: [], face: up, shy: 3, why: "as near the lamp as you can lie without setting it off"}
+- {who: HELIOPTILE, at: [15, 29], does: sleeps, path: [], face: right, shy: 3, why: "it's warm"}
+- {who: HELIOLISK, at: [23, 28], does: sleeps, path: [], face: left, shy: 3, why: "it's warm, and she got here first"}
+- {who: VOLBEAT, at: [16, 25], does: flies, path: [[18, 24], [16, 25]], face: right, shy: 3, why: "thinks the lamp's the biggest one of them he's ever seen"}
+- {who: ILLUMISE, at: [24, 29], does: flies, path: [[21, 27], [24, 29]], face: left, shy: 3, why: "isn't jealous"}
+- {who: MINCCINO, at: [24, 27], does: stands, path: [], face: left, shy: 3, why: "does the glass.  Nobody asked"}
+- {who: WATCHOG, at: [34, 25], does: stands, path: [], face: left, shy: 3, why: "looks where the lamp looks"}
+- {who: PATRAT, at: [32, 26], does: stands, path: [], face: left, shy: 3, why: "looks where he looks"}
+- {who: SOLROCK, at: [40, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "has the sun floor till noon"}
+- {who: LUNATONE, at: [43, 9], does: stands, path: [], face: left, shy: 3, turns: false, why: "has it after"}
+- {who: GLISCOR, at: [24, 15], does: sleeps, path: [], face: right, shy: 3, why: "on the lip of it.  Taught them both, and look"}
+- {who: GLIGAR, at: [22, 8], does: stands, path: [], face: right, shy: 3, why: "watches the Mantine and thinks it could do that"}
+- {who: GLIGAR, at: [21, 9], does: stands, path: [], face: right, shy: 3, why: "is going to push it"}
+- {who: NOCTOWL, at: [6, 30], does: sleeps, path: [], face: down, shy: 3, why: "as far from that lamp as the mountain goes"}

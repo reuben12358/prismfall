@@ -1,0 +1,22 @@
+# Who lives on map 525.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DUSTOX, at: [21, 20], does: flies, path: [[18, 25], [19, 32], [26, 34], [33, 31], [34, 23], [28, 19]], face: left, shy: 3, why: "goes round the Moth Tree all night, and it is always night"}
+- {who: DUSTOX, at: [23, 19], does: flies, path: [[18, 24], [19, 31], [25, 34], [33, 32], [34, 24], [29, 19]], face: left, shy: 3, why: "goes after the first one"}
+- {who: MOTHIM, at: [32, 27], does: flies, path: [[33, 32], [28, 34], [20, 33], [18, 26], [22, 20]], face: down, shy: 3, why: "goes round the other way"}
+- {who: VENOMOTH, at: [19, 22], does: sleeps, path: [], face: right, shy: 3, why: "so old that the silk has grown over one wing"}
+- {who: NOCTOWL, at: [33, 25], does: stands, path: [], face: left, shy: 3, why: "sits across from the tree the way you would sit across from a bakery"}
+- {who: SHIINOTIC, at: [18, 5], does: sleeps, path: [], face: left, shy: 3, why: "leads the dance. Only after dark, and it has stopped being able to tell"}
+- {who: MORELULL, at: [13, 4], does: sleeps, path: [], face: right, shy: 3, why: "danced itself out"}
+- {who: MORELULL, at: [17, 7], does: sleeps, path: [], face: up, shy: 3, why: "the same"}
+- {who: JOLTIK, at: [16, 5], does: sleeps, path: [], face: down, shy: 3, why: "asleep in the exact middle of the ring"}
+- {who: ARIADOS, at: [14, 9], does: stands, path: [], face: up, shy: 3, why: "has been using the weavers' racks since they went. She thinks they were badly strung"}
+- {who: PARAS, at: [5, 22], does: grazes, path: [], face: left, shy: 3, why: "out for the damp"}
+- {who: PARAS, at: [5, 26], does: grazes, path: [], face: right, shy: 3, why: "out for the damp as well"}
+- {who: RELLOR, at: [2, 29], does: walks, path: [[4, 29], [4, 31]], face: right, shy: 3, why: "has been pushing the same ball round the fern bank since spring"}
+- {who: LEDYBA, at: [18, 31], does: stands, path: [], face: up, shy: 3, why: "waits for the big one to land"}
+- {who: LEDYBA, at: [17, 28], does: stands, path: [], face: right, shy: 3, why: "waits with it"}
+- {who: SURSKIT, at: [9, 30], does: swims, path: [[13, 31], [11, 34], [9, 33]], face: down, shy: 3, why: "the only thing on the pool that moves"}
+- {who: PHANTUMP, at: [30, 34], does: bolts, path: [], face: left, shy: 3, why: "follows whoever goes round, three trees behind"}
+- {who: DEERLING, at: [33, 20], does: stands, path: [], face: right, shy: 3, why: "has come to look at the first glass tree. It grew up under that tree"}
+- {who: DEERLING, at: [32, 21], does: bolts, path: [], face: right, shy: 3, why: "came with it, and would like to go now"}
+- {who: HERDIER, at: [33, 29], does: stands, path: [], face: right, shy: 3, why: "the rangers' dog, and the only one at the fire who is facing the glass"}
+- {who: PINSIR, at: [39, 33], does: stands, path: [], face: left, shy: 3, why: "took a tent pole. Isn't giving it back"}

@@ -1,0 +1,18 @@
+# Who lives on map 588.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLDEEN, at: [6, 6], does: flies, path: [[6, 9], [5, 17], [8, 23], [12, 28], [19, 28], [24, 24], [32, 24], [6, 4]], face: down, shy: 3, why: "still going downstream"}
+- {who: GOLDEEN, at: [7, 5], does: flies, path: [[7, 8], [6, 16], [9, 22], [13, 27], [20, 27], [25, 23], [33, 23], [7, 3]], face: down, shy: 3, why: "still going downstream, second"}
+- {who: GOLDEEN, at: [5, 4], does: flies, path: [[6, 7], [5, 15], [8, 21], [12, 26], [19, 26], [24, 22], [32, 22], [6, 2]], face: down, shy: 3, why: "still going downstream, third, as they were"}
+- {who: MAGIKARP, at: [30, 15], does: flies, path: [[23, 15], [14, 15], [9, 11], [20, 5]], face: left, shy: 3, why: "comes up the lane at head height, and minds the washing"}
+- {who: BASCULIN, at: [21, 14], does: flies, path: [[19, 14]], face: left, shy: 3, why: "asleep, and drifting a bit"}
+- {who: LANTURN, at: [5, 23], does: flies, path: [[6, 22], [4, 21]], face: right, shy: 3, why: "keeps a light on over the weir"}
+- {who: FINNEON, at: [29, 5], does: flies, path: [[31, 6], [30, 4], [28, 6]], face: right, shy: 3, why: "round and round the boat"}
+- {who: FINNEON, at: [21, 8], does: flies, path: [[20, 7]], face: left, shy: 3, why: "in among the beans"}
+- {who: SLOWPOKE, at: [6, 13], does: sleeps, path: [], face: left, shy: 3, turns: false, why: "tail over the end of the jetty, waiting for a bite.  It's been seven years"}
+- {who: BIBAREL, at: [25, 25], does: stands, path: [], face: left, shy: 3, why: "mending the dam"}
+- {who: BIDOOF, at: [26, 22], does: stands, path: [], face: left, shy: 3, why: "passing the logs"}
+- {who: BARBOACH, at: [14, 29], does: sleeps, path: [], face: left, shy: 3, why: "where the last of the wet was"}
+- {who: DUCKLETT, at: [7, 26], does: grazes, path: [], face: right, shy: 3, why: "paddling"}
+- {who: DUCKLETT, at: [9, 27], does: grazes, path: [], face: right, shy: 3, why: "paddling too"}
+- {who: LOTAD, at: [28, 24], does: sleeps, path: [], face: down, shy: 3, why: "sitting where the top of the water would be, if you stood on something"}
+- {who: POLIWAG, at: [7, 25], does: stands, path: [], face: up, shy: 3, why: "under the drip, where the mud still shines"}
+- {who: WINGULL, at: [13, 9], does: flies, path: [[18, 6], [25, 9], [12, 17]], face: right, shy: 3, why: "has never had it so easy"}

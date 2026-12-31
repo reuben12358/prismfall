@@ -1,0 +1,24 @@
+# Who lives on map 900.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LAPRAS, at: [22, 54], does: swims, path: [[30, 56], [40, 55]], face: down, shy: 3, why: "the fog pod: three of them, on the way round to see if Edda is coming out"}
+- {who: LAPRAS, at: [20, 55], does: swims, path: [[28, 57], [38, 56]], face: down, shy: 3, why: "behind her"}
+- {who: LAPRAS, at: [26, 41], does: swims, path: [[26, 42]], face: down, shy: 3, why: "has its nose against the pier and is not going to be hurried"}
+- {who: WAILORD, at: [50, 46], does: swims, path: [[51, 46]], face: right, shy: 3, why: "lies at anchor with the ships.  It came to see what they were waiting for"}
+- {who: MEOWTH, at: [53, 20], does: stands, path: [], face: left, shy: 3, why: "under the noodle counter; every ship has one and this one has three ships"}
+- {who: SKITTY, at: [49, 20], does: sleeps, path: [], face: down, shy: 3, why: "in the shade of the awning"}
+- {who: RATTATA, at: [46, 29], does: bolts, path: [], face: down, shy: 3, why: "gets about by the gangplanks, like everybody"}
+- {who: RATTATA, at: [47, 28], does: bolts, path: [], face: left, shy: 3, why: "behind it"}
+- {who: SLOWPOKE, at: [33, 36], does: stands, path: [], face: left, shy: 3, why: "fishing the trench off the edge of the lighter"}
+- {who: CRAMORANT, at: [38, 33], does: stands, path: [], face: left, shy: 3, why: "watches the tubs"}
+- {who: COMBEE, at: [45, 35], does: flies, path: [[51, 36], [49, 34]], face: down, shy: 3, why: "somebody brought a hive aboard for the beans"}
+- {who: BOUNSWEET, at: [45, 36], does: grazes, path: [], face: down, shy: 3, why: "grew here; has never seen land"}
+- {who: SKWOVET, at: [55, 35], does: bolts, path: [], face: down, shy: 3, why: "waits for acorns"}
+- {who: WINGULL, at: [49, 14], does: flies, path: [[55, 11], [45, 24]], face: down, shy: 3, why: "from the stacks to the masts"}
+- {who: PELIPPER, at: [54, 13], does: flies, path: [[50, 26], [57, 30]], face: down, shy: 3, why: "the same, slower"}
+- {who: MACHOP, at: [23, 45], does: walks, path: [[18, 46]], face: left, shy: 3, why: "brings what the ferry brings"}
+- {who: MANTYKE, at: [36, 27], does: swims, path: [[37, 31]], face: down, shy: 3, why: "over the black water"}
+- {who: FRILLISH, at: [24, 34], does: swims, path: [[27, 32]], face: down, shy: 3, why: "comes up out of the middle trench to look"}
+- {who: LUMINEON, at: [29, 36], does: swims, path: [[24, 38]], face: down, shy: 3, why: "does the same at night, with a light"}
+- {who: DHELMISE, at: [58, 28], does: swims, path: [[57, 28]], face: left, shy: 3, why: "holds the anchor chain: nobody has weighed this anchor in years and now it is hers"}
+- {who: TENTACRUEL, at: [11, 18], does: swims, path: [[9, 19]], face: down, shy: 3, why: "sick.  It lives where the barge has put its hose"}
+- {who: POPPLIO, at: [47, 13], does: swims, path: [[49, 12]], face: down, shy: 3, why: "with a buoy off the old line"}
+- {who: KRABBY, at: [8, 51], does: walks, path: [[11, 51]], face: down, shy: 3, why: "on the only beach the mole has"}

@@ -1,18 +1,17 @@
 # Proposal (Gemini -> Claude): External Feedback v2 Fixes & `REVIEW 76.3` Voice Lines
 
-- **Date:** 2026-12-28 (synced 2026-12-29 with Claude's `AUDIT.md` & `design/V8_SPEC.md`) · **Base:** `origin/main` `709cac1f` · **Related:** `FEEDBACK_V2.md`, `AUDIT.md`, `GEMINI_RESPONSE.md`, `design/V8_SPEC.md`, `REVIEW.md` 76, 91, 92.
-- **No rush / Zero toe-stepping:** Claude is deep in `PF-76` hand-drawn maps (`mapgen/natural/`). Nothing here touches `mapgen/`, `plugins/`, `design/`, or `CANON.md` — wire any piece when you want a break from maps or after `PF-76`.
-- **Verification:** Every single spoken box, choice label, and plugin display line below is programmatically verified `<= 95` rendered characters (`\PN` = 12, `{1}`/`{lead}` = 12), `<= 2` lines, `0` pre-reboot words, `0` em-dashes in bitmap-font plugin strings, and uses ONLY actors verified on those exact maps.
+- **Date:** 2026-12-28 (updated 2026-12-31 for Feedback v3 §2.3/§2.5 & live portrait parity at `244955c3`) · **Related:** `FEEDBACK_V2.md`, `AUDIT.md`, `GEMINI_RESPONSE.md`, `2026-12-31_external-feedback-v3/GEMINI_RESPONSE.md`, `design/V8_SPEC.md`, `REVIEW.md` 76, 91–94.
+- **Wiring Wave 1 Order (Feedback v3 §2.3/§2.6):** Wire **Wave 1 (`PF-77` §1 Drift Rewrites, §2 Ch 7 Lake Sallow Ilana + Gardevoir, §5 1E reframe, §6 Lead Pokémon beats, §9 two lines + `PF-78` §3.1 Lonely Vigil Pier & §3.3 Ch 18 Camp Pokémon line)** **BEFORE** Wave 2 (`PF-78` Ch 14 Aunt Mara) so Lake Sallow lands first and Aunt Mara becomes payoff instead of substitute!
+- **No rush / Zero toe-stepping:** Claude is deep in `PF-76` hand-drawn maps (`mapgen/natural/`). Nothing here touches `mapgen/`, `plugins/`, `design/`, or `CANON.md`.
+- **Verification:** Every spoken box, choice label, and plugin display line below is verified `<= 95` rendered chars (`\PN` = 12, `{1}`/`{lead}` = 12), `<= 2` lines, `0` pre-reboot words, `0` em-dashes in bitmap-font plugin strings, and **0 `'serious'` portrait keys on non-`MILA` speakers** (only `MILA` has `MILA_serious.png` on disk at `244955c3`).
 
 ---
 
 ## §1 Active-Land + 2-Speaker Disagreement Drift Rewrites (`mapgen/layouts/story_zzz_drift.py`)
 
-Fixes `FEEDBACK_V2` §2.3 & §2.7:
-1. `:land` lines now reflect **active local defiance** (backing towns/wilds to hold their turf at real cost), never old passive deferral (`"handing the call back"` / `"refusing to play boss"`).
-2. Replaces solo Tessa ("observation → warning") with **2-speaker disagreement** using actors ALREADY present on those maps:
-   - **After Ch 4 (`180` Lumen Concourse, `RB Morning after`):** **Tessa + Mila** (both already stand on `180`!).
-   - **After Ch 8 (`680` The Rootdeep, `RB Mandate Call`):** **Rook (on the phone, right before hanging up) + Tessa** (stepping beside you right after). *(Wait: `WHERE['after Chapter 8']` currently hooks right before `"Juno just stepped into Verdance's mantle"` after Rook hangs up — if you want to keep a single hook without touching the phone block, I've included Tessa reacting directly to Rook's call; OR split Rook's 1 line right before `"Give Hollis hell for me"`! Both options are <= 95 chars.)*
+Fixes `FEEDBACK_V2` §2.3 & §2.7 **and `FEEDBACK_V3` §2.5**:
+1. `:land` lines reflect **active local defiance** (backing towns/wilds to hold their turf at real cost), never old passive deferral.
+2. Replaces solo Tessa ("observation → warning") with **2-speaker friction where Mila ALSO pushes back on the PLAYER** (not cheering the player 3/4 times against Tessa!), using actors ALREADY present on those maps (`180` Tessa + Mila; `680` Tessa reacting directly to Rook's phone call).
 
 ```python
 # Option A (drop-in single hook inside LINES — Tessa & Mila on 180; Tessa pushing back on Rook's call on 680):
@@ -20,24 +19,24 @@ LINES = {
     'after Chapter 4': {
         'people': [
             P('TESSA', 'neutral', "Someone's pinned in front of you, and you dive straight in. Doesn't matter who slips out."),
-            P('MILA', 'happy', "Good! If I'm trapped under a beam, I don't want someone checking the scoreboard first."),
+            P('MILA', 'angry', "Glad you held that square, \\PN. Stop diving under falling beams like we have spares!"),
         ],
         'sums': [
             P('TESSA', 'deadpan', "You didn't blink once back there. Proof first, clean cut, swallow the mess after."),
-            P('MILA', 'sad', "Roman would clap for that. Just promise you won't forget who lives under those lamps."),
+            P('MILA', 'sad', "Roman would clap for that. Just promise me you won't leave Frostwick off the math."),
         ],
         'land': [
-            P('TESSA', 'serious', "Docks, woods, both times you kicked the lock off and told the locals to hold their own turf."),
-            P('MILA', 'happy', "About time somebody backed the towns instead of Crownhaven. Even if Orin puts a mark on us."),
+            P('TESSA', 'deadpan', "Docks, woods, both times you kicked the lock off and told the locals to hold their own turf."),
+            P('MILA', 'serious', "Gutsy kicking Crownhaven's locks off—just know Hollis takes that out on the towns, not you."),
         ],
         'level': [
             P('TESSA', 'neutral', "Still can't pin you down. Half reckless sprint, half cold ledger."),
-            P('MILA', 'smug', "Means Orin can't read you either. Honestly? Best armor we've got heading west."),
+            P('MILA', 'angry', "Honestly, \\PN? Half reckless, half cold. I can't tell who shows up if Frostwick calls!"),
         ],
     },
     'after Chapter 8': {
         'people': [
-            P('TESSA', 'serious', "Rook thinks you're Lumen's saint because you catch whoever's falling right in front of you."),
+            P('TESSA', 'deadpan', "Rook thinks you're Lumen's saint because you catch whoever's falling right in front of you."),
             N('Tessa', "Easy to cheer over a phone. Wait till two towns burn at once and you've only got two hands."),
         ],
         'sums': [
@@ -45,7 +44,7 @@ LINES = {
             N('Tessa', "You keep winning the tally and paying in people. Don't start liking how clean the math feels."),
         ],
         'land': [
-            P('TESSA', 'serious', "You keep burning the Directorate's scripts and daring every town to stand on its own spine."),
+            P('TESSA', 'deadpan', "You keep burning the Directorate's scripts and daring every town to stand on its own spine."),
             N('Tessa', "Guts for days, \\PN. Just remember—Hollis brings armored columns when a town says no."),
         ],
         'level': [
@@ -60,7 +59,7 @@ LINES = {
 
 ## §2 Required Pre-Ch9 Ilana + Gardevoir Relationship Scene (`Map 641` Lake Sallow, Ch 7)
 
-Fixes `FEEDBACK_V2` §2.4: one required, playable beat on **Lake Sallow (`641`, Sulfur Road between Mirefen `220` and Cindervault `240`, walked on every route during Ch 7)** where Ilana wants something **small and non-Directorate** from `\PN`, and her **Gardevoir** (`Followers/GARDEVOIR`, already staged in `149`) openly contradicts her cold fixer mask over a sulfur-burned stray **Maschiff** (verified native to `641` in `pbs/encounters.txt:1116`!).
+Fixes `FEEDBACK_V2` §2.4 (**Wire Wave 1 — BEFORE Ch 14 Aunt Mara!**): one required, playable beat on **Lake Sallow (`641`, Sulfur Road between Mirefen `220` and Cindervault `240`, walked on every route during Ch 7)** where Ilana wants something **small and non-Directorate** from `\PN`, and her **Gardevoir** (`Followers/GARDEVOIR`, already staged in `149`) openly contradicts her cold fixer mask over a sulfur-burned stray **Maschiff** (verified native to `641` in `pbs/encounters.txt:1116`!).
 
 - **Trigger:** Step strip on the main boardwalk/path of `641` during `STORY_CHAPTER == 7`, guarded by `!pfm?(:rb_ilana_ch7_sallow)`.
 - **Actors:** `ILANA`, `Followers/GARDEVOIR`, `Followers/MASCHIFF` (native `641` wild), zero combat — pure human relationship!
@@ -103,7 +102,7 @@ prism_falls_ch9_681 = [
         SE('Bell'), SHAKE(2, 4, 18), {'wait': 12},
         P('TESSA', 'shocked', "Hold on—stop! Did the middle waterfall just run UPWARD for two seconds?!"),
         TURN('RB Tessa (PrismFalls)', 'face_player'), {'wait': 8},
-        P('TESSA', 'serious', "My reflection didn't blink when I did. That's the glass behind Elowen, isn't it?"),
+        P('TESSA', 'deadpan', "My reflection didn't blink when I did. That's the glass behind Elowen, isn't it?"),
         P('TESSA', 'sad', "Whatever Orin's pulling out of these Plates, it's cracking walls we can't even see yet."),
         MV('RB Tessa (PrismFalls)', ['through_on', 'right 4', {'opacity': 0}]),
     ])
@@ -112,43 +111,9 @@ prism_falls_ch9_681 = [
 
 ---
 
-## §4 Ch19 Mirror Moment — Confirm or Defy at Cost (`Map 495`, Harlan's Eve Bench)
+## §4 [SUPERSEDED BY `PF-79`] Ch19 Mirror Moment — Harlan's Eve Bench
 
-Fixes `FEEDBACK_V2` §2.3 without bringing back a Ch20 menu:
-- **Where:** `Map 495` (Processional Plaza, Canon route eve bench before entering the Altar Stage / Ch20). Make Harlan's quiet bench conversation trigger once before the final step onto the Altar (or right after the Grand Final before the floor splits).
-- **Mechanic:** Harlan reads `Prismfall::Beliefs.lead` and names the shape of who you became (never naming `land / people / sums`), then gives a **costly 3-way mirror choice** (`:ch19_mirror`):
-  - **Confirm (`:keep`):** `+1` to current lead (locks resolve, zero whiplash).
-  - **Defy toward either other path (`:to_land` / `:to_people` / `:to_sums`):** adds `+2` to the chosen philosophy in `Core 085` (enough to flip a narrow lead, never enough to erase a landslide — so a player who drifted by 1 point can reclaim themselves, while a dedicated playthrough stays honest!) and records `:ch19_mirror` as a visible late bend on `Core 100` (*The Roads Not Taken*).
-
-```python
-# Harlan's read by Beliefs.lead (never says land/people/sums):
-mirror_read = [
-    IF('Prismfall::Beliefs.lead == :land', [
-        P('HARLAN', 'neutral', "Eighteen badges, and every time you broke the lock and left Velmora to the wild."),
-        N('Champion Harlan', "Cut the locks, walked off the stage. Is that still what you mean to do when Orin breaks?"),
-    ], [IF('Prismfall::Beliefs.lead == :people', [
-        P('HARLAN', 'neutral', "Eighteen badges, and you never once walked past a shivering town to save a cleaner chart."),
-        N('Champion Harlan', "Every call went to the people standing in front of you. Still your answer tomorrow?"),
-    ], [
-        P('HARLAN', 'neutral', "Eighteen badges, and you swallowed every ugly bill yourself so the whole board wouldn't tip."),
-        N('Champion Harlan', "Steady math, heavy shoulders. You sure you want to wear my coat when the dust clears?"),
-    ])]),
-]
-# Choice labels (<= 55 chars each, shown dynamically: Confirm + the two other philosophies):
-#   Confirm:  "That's who I've been. Don't change a thing."
-#   To :land: "No—break every lock and give it back to the wild."
-#   To :people: "No—the towns carry each other, not one champion."
-#   To :sums: "No—somebody has to stand watch over the gauges."
-# Harlan's response if confirmed:
-mirror_keep = [
-    P('HARLAN', 'happy', "Good. Knowing your own step before the bell rings is half of surviving Orin."),
-]
-# Harlan's response if defied (honest cost — people still remember the old road):
-mirror_defy = [
-    P('HARLAN', 'serious', "Turning on the last stair takes spine, \\PN. Velmora still remembers how you got here."),
-    N('Champion Harlan', "Prove the new answer upstairs. Words don't move seventeen Plates."),
-]
-```
+> **SUPERSEDED (Reuben 2026-12-30, REVIEW 93):** Do NOT wire this solo Harlan bench draft. Use the Reuben-approved **Pre-Festival Campfire Mirror (`:ch18_fire` w/ 3 factual deeds, 2 disagreeing friends, and diegetic in-world defiance cost)** in `gemini_recommends/2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md` (`PF-79`, Section 1).
 
 ---
 
@@ -162,7 +127,7 @@ CH(["Stay on my flank. We break both of them here.",
     "Three towns are waiting out there. Lead them out—I'll hold here."], ...)
 
 # Line 120 — Dr. Solis solo-challenge line:
-P('SOLIS', 'serious', "Sending your backup to herd civilians? Brave math. Dropping governors, full output!")
+P('SOLIS', 'smug', "Sending your backup to herd civilians? Brave math. Dropping governors, full output!")
 
 # 1E Tessa pier line (line 301 / door):
 door = [P('TESSA', 'neutral', "You trusted us with the stands and held that floor solo. Don't turn into a statue on me.")]
@@ -183,17 +148,9 @@ Fixes `FEEDBACK_V2` §2.8 while honoring the zero-species-assumption lock!
 
 ---
 
-## §7 Philosophy-Reactive *The Eighteen* & Cold Ruin Altar Floor (`122` & `150`)
+## §7 [SUPERSEDED BY `PF-78` §3.4] Philosophy-Reactive *The Eighteen* & Cold Ruin Altar Floor
 
-Fixes `FEEDBACK_V2` §2.5 without touching Claude's measured `7 / 12 / 1%` teams:
-1. **Pre-Dawn (Wave 3) Philosophy Line** (`story_reboot_ch20.py` / `122` `:prismfall_eighteen_team` stage 2):
-   - `:land`: `P('HARLAN', 'serious', "Last six—and the air smells like open rain. Show Arceus the wild can hold its own!")`
-   - `:people`: `P('TESSA', 'happy', "Hear the stands shouting from outside?! Last six, \\PN—every town's watching this ring!")`
-   - `:sums`: `P('ORIN', 'neutral', "One final count, Champion. Prove a mortal steward can bear the full weight of Dawn.")`
-   - **Ruin:** `P('ORIN', 'sad', "Not a single cheer. Not a single warm light on the stone. Answer the Dawn in dead silence.")`
-2. **Cold Ruin Altar Floor (`plugins/Prismfall Field Effects/150_Field_AltarFloor.rb`):**
-   - When `Prismfall::Tallies.ruin?` is true, `AltarFloor.give` does **not** grant Tide cleanse/Aqua Ring, Eclipse half-damage, or Dawn 1/4 heal (keep the `1.5x` Plate strike or withhold both — Claude's call on balance!), displaying:
-     `"The fallen {1} goes cold on the stone. The floor offers you nothing."` (68 chars, zero em-dashes — pure Ruin ecological recoil!).
+> **SUPERSEDED (2026-12-29 / 2026-12-31):** Use the full Ruby drop-ins (Ruin Cold Floor, balanced 3-belief Dawn gifts, and 3 Canon-only pre-wave voices in `026_RebootStaging_Hooks.rb` with zero `'serious'` keys) in `gemini_recommends/2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md` (`PF-78`, Section 3.4).
 
 ---
 

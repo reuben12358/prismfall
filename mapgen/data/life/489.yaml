@@ -1,0 +1,11 @@
+# Who lives on map 489.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: STOUTLAND, at: [8, 31], does: sleeps, path: [], face: down, shy: 3, why: "has been at this rail for ten years, and sleeps here"}
+- {who: FURFROU, at: [11, 31], does: stands, path: [], face: down, shy: 3, why: "will not let anybody else cut its coat"}
+- {who: MACHOKE, at: [28, 37], does: stands, path: [], face: down, shy: 3, why: "is still holding somebody's bag"}
+- {who: UNFEZANT, at: [33, 37], does: stands, path: [], face: down, shy: 3, why: "comes in the evenings"}
+- {who: COMFEY, at: [25, 32], does: flies, path: [[31, 31], [22, 31]], face: up, shy: 3, why: "makes the wreath, every morning, and does not fill the gap"}
+- {who: FLORGES, at: [32, 9], does: stands, path: [], face: left, shy: 3, why: "sees to the white ones"}
+- {who: CHIMECHO, at: [13, 31], does: flies, path: [[12, 30], [13, 29]], face: right, shy: 3, why: "gives Carol the note"}
+- {who: SWANNA, at: [30, 23], does: swims, path: [[31, 26], [27, 27]], face: down, shy: 3, why: "has the pool"}
+- {who: MINCCINO, at: [37, 28], does: stands, path: [], face: down, shy: 3, why: "does the sweeping, and there is only the one tree"}
+- {who: HOOTHOOT, at: [42, 9], does: stands, path: [], face: left, shy: 3, why: "has got up early"}

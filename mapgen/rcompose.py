@@ -179,6 +179,7 @@ TILESETS = {
     64: ('PF Rejuv Cove', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Waterfall'), ('rejuvenation', 'Sand shore'), ('rejuvenation', 'Sea(Grass)'),
                            ('rejuvenation', 'DirtDark'), ('rejuvenation', 'Dirt'), ('rejuvenation', 'Waterfall bottom')]),
     65: ('PF Rejuv Port', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Sea deep'), ('rejuvenation', 'Sand shore_2'), ('pf', 'Saltmere Cobbles'), ('pf', 'Saltmere Flags'), ('pf', 'Salt Lake'), ('pf', 'Gravel Spring')]),   # Saltmere: the city with the salt lake's water (Bryony)
+    66: ('PF Rejuv Shoals', [('pf', 'Stream'), ('rejuvenation', 'Sea deep'), ('rejuvenation', 'Sand shore_2'), ('pf', 'Sea Cave'), ('rejuvenation', 'Sea(Grass)'), ('rejuvenation', 'DirtDark'), ('pf', 'Gravel Spring')]),   # the Tide-Vault Shoals: a warm sea and a cold one with a sandbar between (Bryony)
     55: ('PF Rejuv City', [('rejuvenation', 'Ocean'), ('rejuvenation', 'Sea deep'), ('rejuvenation', 'Sand shore_2'),
                            ('pf', 'Saltmere Cobbles'), ('pf', 'Saltmere Flags'), ('rejuvenation', 'DirtDark'),
                            ('pf', 'Gravel Spring')]),

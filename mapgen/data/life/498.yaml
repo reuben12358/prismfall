@@ -1,0 +1,16 @@
+# Who lives on map 498.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: POLITOED, at: [15, 19], does: stands, path: [], face: down, shy: 3, why: "claps, whatever it is"}
+- {who: XATU, at: [13, 20], does: stands, path: [], face: right, shy: 3, why: "knows how it ends"}
+- {who: SLAKING, at: [24, 20], does: stands, path: [], face: down, shy: 3, why: "has not moved since the last one, which was in the spring"}
+- {who: LOUDRED, at: [27, 22], does: stands, path: [], face: left, shy: 3, why: "has some advice"}
+- {who: WOBBUFFET, at: [30, 25], does: stands, path: [], face: left, shy: 3, why: "has brought its own"}
+- {who: WYNAUT, at: [30, 26], does: stands, path: [], face: left, shy: 3, why: "is what it has brought"}
+- {who: SKWOVET, at: [32, 30], does: stands, path: [], face: down, shy: 3, why: "is here for lunch"}
+- {who: PANCHAM, at: [29, 27], does: stands, path: [], face: left, shy: 3, why: "boos"}
+- {who: HAWLUCHA, at: [19, 25], does: stands, path: [], face: down, shy: 3, why: "is practising the bow"}
+- {who: MACHAMP, at: [23, 27], does: stands, path: [], face: left, shy: 3, why: "is refereeing, and can point four ways at once"}
+- {who: TIMBURR, at: [30, 17], does: stands, path: [], face: right, shy: 3, why: "carries the one plank"}
+- {who: GURDURR, at: [32, 18], does: stands, path: [], face: left, shy: 3, why: "does the lifting"}
+- {who: NOCTOWL, at: [2, 27], does: stands, path: [], face: right, shy: 3, why: "is the Archive's, and is reading the clock"}
+- {who: PIDOVE, at: [5, 18], does: bolts, path: [], face: right, shy: 3, why: "is in the road"}
+- {who: PIDOVE, at: [11, 16], does: bolts, path: [], face: left, shy: 3, why: "is in the road as well"}

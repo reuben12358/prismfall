@@ -29,7 +29,7 @@ metadata:
   - 2
   BattleBack: rocky
 biome: city
-tileset: 56
+tileset: 57
 events:
 - type: warp
   name: North Rim Trail to The Jawbone Ridge 1

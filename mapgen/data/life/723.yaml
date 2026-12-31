@@ -1,0 +1,20 @@
+# Who lives on map 723.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SPHEAL, at: [9, 34], does: swims, path: [[10, 32], [15, 32], [17, 34], [15, 36], [10, 36]], face: right, shy: 3, why: "goes round with the stone, twice a day. At slack water it goes round by itself"}
+- {who: GEODUDE, at: [19, 32], does: stands, path: [], face: left, shy: 3, why: "came in with the stones, and has been getting rounder ever since. It's very pleased with it"}
+- {who: ROGGENROLA, at: [12, 29], does: bolts, path: [], face: down, shy: 3, why: "marbles, with what's left of the first one"}
+- {who: WUGTRIO, at: [8, 38], does: bolts, path: [], face: right, shy: 3, why: "in the ring, keeping an eye out for the stone"}
+- {who: KRABBY, at: [22, 27], does: stands, path: [], face: up, shy: 3, why: "has the Directorate's intake. It's brass, there's a dial, and the door shuts"}
+- {who: BARBARACLE, at: [23, 31], does: stands, path: [], face: right, shy: 3, why: "on the weir's post at every tide but this one, and doesn't know what to do with itself"}
+- {who: CLAWITZER, at: [27, 34], does: swims, path: [[27, 32], [28, 35]], face: down, shy: 3, why: "in with the tide, out with the tide, and takes what comes off the weir"}
+- {who: DEWGONG, at: [31, 40], does: swims, path: [[30, 41], [31, 45]], face: up, shy: 3, why: "comes in out of the wind"}
+- {who: SEALEO, at: [23, 38], does: sleeps, path: [], face: left, shy: 3, why: "by the fire. It isn't cold"}
+- {who: WINGULL, at: [25, 45], does: stands, path: [], face: right, shy: 3, why: "minding the skiff"}
+- {who: GOLEM, at: [34, 31], does: sleeps, path: [], face: right, shy: 3, why: "got into the ring last winter and went round with it for a month, and is waiting for the spring tides to go again"}
+- {who: GOLISOPOD, at: [44, 33], does: bolts, path: [], face: left, shy: 3, why: "six foot of armour, and it's off"}
+- {who: ARAQUANID, at: [29, 21], does: walks, path: [[35, 22]], face: right, shy: 3, why: "takes its own water with it, and doesn't trust the tide's"}
+- {who: CETODDLE, at: [38, 29], does: stands, path: [], face: down, shy: 3, why: "would like to go in after the stone, and has been told how that ends"}
+- {who: LANTURN, at: [17, 10], does: swims, path: [[14, 11], [18, 11]], face: left, shy: 3, why: "is the light down past the second chamber. She's right, don't follow it"}
+- {who: SLOWPOKE, at: [21, 12], does: stands, path: [], face: left, shy: 3, why: "with its tail in, next to somebody it wants to be like"}
+- {who: SHELLDER, at: [20, 13], does: stands, path: [], face: up, shy: 3, why: "has seen how the other one did it, and has its eye on that tail"}
+- {who: SPHEAL, at: [35, 15], does: stands, path: [], face: up, shy: 3, why: "came up to see the big one go round. It has been here for three tides and it doesn't like to say"}
+- {who: WAILMER, at: [11, 3], does: swims, path: [[15, 2]], face: right, shy: 3, why: "got up here on the highest tide of the year and is the only thing in the pot that's any good at rolling"}
