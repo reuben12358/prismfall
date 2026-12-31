@@ -1,0 +1,14 @@
+# Who lives on map 563.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CHIMECHO, at: [18, 6], does: flies, path: [[18, 7]], face: down, shy: 3, why: "hung up in the silk by its tail.  This is what rings.  Everybody thinks it is the silk"}
+- {who: CHINGLING, at: [13, 7], does: flies, path: [[13, 6]], face: down, shy: 3, why: "learning; half a note flat"}
+- {who: SNOM, at: [12, 9], does: stands, path: [], face: up, shy: 3, why: "eating the edge of the Silk-fall.  At this rate it has got four hundred years left"}
+- {who: SNOM, at: [23, 10], does: stands, path: [], face: left, shy: 3, why: "eating the edge of the Silk-fall.  At this rate it has got four hundred years left"}
+- {who: TEDDIURSA, at: [27, 22], does: stands, path: [], face: up, shy: 3, why: "sitting in front of the honey.  Hasn't touched it"}
+- {who: CUBCHOO, at: [30, 23], does: stands, path: [], face: up, shy: 3, why: "sitting in front of the eel.  Hasn't touched it either"}
+- {who: DEERLING_3, at: [28, 1], does: sleeps, path: [], face: down, shy: 3, why: "pretending to be asleep, like the big ones, with one eye open"}
+- {who: DROWZEE, at: [24, 2], does: stands, path: [], face: right, shy: 3, why: "has walked here from Briarwick, for what stags dream about"}
+- {who: SWINUB, at: [12, 16], does: flies, path: [[24, 16]], face: down, shy: 3, why: "went out on the ice on Tuesday and has not met a block yet"}
+- {who: PILOSWINE, at: [26, 17], does: stands, path: [], face: left, shy: 3, why: "its mother, on the bank, turning her head one way and then the other"}
+- {who: BERGMITE, at: [10, 18], does: stands, path: [], face: up, shy: 3, why: "sits by the trapper's note in case anybody needs a block"}
+- {who: BUNEARY, at: [6, 18], does: bolts, path: [], face: right, shy: 3, why: "was only passing, and froze"}
+- {who: MORELULL, at: [24, 25], does: stands, path: [], face: left, shy: 3, why: "saving its light for whoever stays till dark"}

@@ -1,0 +1,22 @@
+# Who lives on map 704.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NOSEPASS, at: [21, 25], does: stands, path: [], face: up, shy: 3, turns: false, why: "points north.  The wardens set their needles by it"}
+- {who: BOLDORE, at: [14, 39], does: stands, path: [], face: right, shy: 3, why: "rock lives on the rock side"}
+- {who: ROGGENROLA, at: [13, 41], does: grazes, path: [], face: down, shy: 3, why: "with the Boldore"}
+- {who: ROGGENROLA, at: [24, 23], does: stands, path: [], face: left, shy: 3, why: "come to see what the Nosepass is looking at"}
+- {who: AVALUGG, at: [35, 39], does: stands, path: [], face: left, shy: 3, turns: false, why: "ice lives on the ice side"}
+- {who: BERGMITE, at: [37, 41], does: stands, path: [], face: right, shy: 3, why: "eating the glacier"}
+- {who: BERGMITE, at: [37, 43], does: stands, path: [], face: right, shy: 3, why: "eating the glacier"}
+- {who: BERGMITE, at: [48, 44], does: stands, path: [], face: left, shy: 3, why: "eating the glacier: it was here first, there are bits of this one left over"}
+- {who: EISCUE, at: [32, 40], does: stands, path: [], face: up, shy: 3, why: "under the drip, till its head's back on"}
+- {who: SEALEO, at: [21, 41], does: swims, path: [[19, 43], [24, 38], [28, 38], [23, 42]], face: down, shy: 3, why: "round and round where the fall comes in"}
+- {who: SEALEO, at: [18, 45], does: swims, path: [[16, 45], [22, 44]], face: down, shy: 3, why: "the other one, waiting for something to come down the fall"}
+- {who: BEARTIC, at: [26, 46], does: stands, path: [], face: left, shy: 3, why: "fishing"}
+- {who: CUBCHOO, at: [25, 48], does: stands, path: [], face: left, shy: 3, why: "being taught to fish"}
+- {who: MAMOSWINE, at: [49, 46], does: sleeps, path: [], face: left, shy: 3, why: "came out of the ice last spring, a good while after it went in, and hasn't gone far"}
+- {who: SWINUB, at: [49, 48], does: grazes, path: [], face: down, shy: 3, why: "adopted it"}
+- {who: SWINUB, at: [53, 46], does: grazes, path: [], face: down, shy: 3, why: "so did this one"}
+- {who: DELIBIRD, at: [26, 57], does: stands, path: [], face: right, shy: 3, why: "on its way down, thawing out"}
+- {who: VANILLISH, at: [28, 9], does: stands, path: [], face: right, shy: 3, why: "blown in with the snow"}
+- {who: VANILLISH, at: [36, 11], does: stands, path: [], face: left, shy: 3, why: "blown in with the snow"}
+- {who: CRYOGONAL, at: [30, 32], does: flies, path: [[30, 33], [40, 30], [44, 40], [38, 34]], face: down, shy: 3, why: "goes along the front of the ice, all day, looking at it"}
+- {who: MRMIME_1, at: [20, 22], does: grazes, path: [], face: down, shy: 3, why: "has found the slippery bit"}

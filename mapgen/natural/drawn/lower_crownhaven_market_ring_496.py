@@ -10,7 +10,7 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
 class Town(Sketch):
-    """h.knock: doors you knock at, drawn and shut (Fern's line).  And the paving goes on under whatever stands on it, instead of turf"""
+    """the paving goes on under whatever stands on it, instead of turf"""
     def late(self, L):
         for ch, t in (('_', 'street_pale'), ('=', 'street_warm')):
             a = themes.TINT[t][0]
@@ -19,9 +19,6 @@ class Town(Sketch):
                 elif L[0, y, x] < 28400: L[0, y, x] = a
         for y, x in np.argwhere((self.c == '+') & (self.ht == 0)): L[0, y, x], L[1, y, x] = RC.vauto('pf', 'Saltmere Flags', 0), 0
         super().late(L)
-    def brush(self, L, ts):
-        super().brush(L, ts)
-        for x, y in getattr(self, 'knock', ()): L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505
 d = Canvas(50, 36, '=')
 # ---- the ring's floor; the road in from the square; the way from the Hall down to it
 d.area('+', (20, 18), (28, 18), (31, 21), (31, 26), (28, 29), (20, 29), (17, 26), (17, 21))

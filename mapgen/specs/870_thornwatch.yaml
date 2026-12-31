@@ -15,7 +15,7 @@ metadata:
   BattleBack: mountain
 biome: city
 rubric: true
-tileset: 52
+tileset: 53
 events:
 - type: door
   at: [12, 23]

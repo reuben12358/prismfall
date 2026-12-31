@@ -1,0 +1,20 @@
+# Who lives on map 930.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAROWAK, at: [31, 8], does: stands, path: [], face: left, shy: 3, why: "sets the stones.  Knocks each one twice, and listens"}
+- {who: CUBONE, at: [34, 8], does: stands, path: [], face: up, shy: 3, why: "hands them up"}
+- {who: CUBONE, at: [30, 12], does: stands, path: [], face: up, shy: 3, why: "hands them up.  Hasn't dropped one yet"}
+- {who: CUBONE, at: [35, 15], does: stands, path: [], face: up, shy: 3, why: "sits with the ones that have no name.  Nobody told it to"}
+- {who: ROLYCOLY, at: [26, 11], does: stands, path: [], face: up, shy: 3, why: "is the charcoal.  They write the names with a corner of it"}
+- {who: LITWICK, at: [16, 9], does: stands, path: [], face: down, shy: 3, why: "lit for one of the ones who came in today"}
+- {who: LITWICK, at: [14, 12], does: stands, path: [], face: down, shy: 3, why: "and another"}
+- {who: LITWICK, at: [11, 11], does: stands, path: [], face: down, shy: 3, why: "and another.  They turned up by themselves the first night"}
+- {who: MUDSDALE, at: [11, 21], does: stands, path: [], face: left, shy: 3, why: "in harness, between two carts, with the ribbon in its mane"}
+- {who: MUDSDALE, at: [16, 21], does: sleeps, path: [], face: left, shy: 3, why: "out of harness until tonight"}
+- {who: MUDBRAY, at: [16, 25], does: stands, path: [], face: down, shy: 3, why: "at the hay.  Will be let to pull something next year"}
+- {who: KRICKETUNE, at: [33, 20], does: stands, path: [], face: left, shy: 3, why: "plays while the embalmer works.  It knows the song better than she does"}
+- {who: NACLI, at: [27, 23], does: stands, path: [], face: right, shy: 3, why: "is the salt, and doesn't mind"}
+- {who: DUSCLOPS, at: [17, 13], does: stands, path: [], face: down, shy: 3, why: "walks in front of the carts at night with its eye lit.  By day it stands about being no trouble"}
+- {who: DRIFLOON, at: [17, 22], does: flies, path: [[18, 23], [16, 22]], face: left, shy: 3, why: "tied to the wagon, to make it lighter.  It isn't clear that it does"}
+- {who: HIPPOWDON, at: [41, 28], does: sleeps, path: [], face: left, shy: 3, why: "has slept in that pocket since before there was a camp"}
+- {who: VULLABY, at: [5, 9], does: stands, path: [], face: up, shy: 3, why: "has been given a job in the kitchen, so as to give it something else to think about"}
+- {who: HOUNDSTONE, at: [6, 18], does: sleeps, path: [], face: left, shy: 3, why: "sleeps in the gap, and every cart goes round it"}
+- {who: GREAVARD, at: [7, 14], does: stands, path: [], face: right, shy: 3, why: "counts them in"}

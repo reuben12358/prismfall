@@ -1,0 +1,25 @@
+# Who lives on map 483.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PRIMARINA, at: [19, 15], does: stands, path: [], face: up, shy: 3, why: "takes the Choir through it once more"}
+- {who: POPPLIO, at: [18, 14], does: stands, path: [], face: down, shy: 3, why: "is a soprano"}
+- {who: POPPLIO, at: [21, 14], does: stands, path: [], face: down, shy: 3, why: "is another, and they are not speaking"}
+- {who: VESPIQUEN, at: [8, 8], does: stands, path: [], face: down, shy: 3, why: "keeps the bees, being one"}
+- {who: COMBEE, at: [4, 12], does: flies, path: [[9, 8], [8, 11]], face: right, shy: 3, why: "is on the lavender"}
+- {who: COMBEE, at: [10, 14], does: flies, path: [[12, 13], [8, 12]], face: left, shy: 3, why: "is on its way home"}
+- {who: BRONZONG, at: [28, 17], does: stands, path: [], face: left, shy: 3, why: "has come to sit by the bell, in case one of them is ill"}
+- {who: PYROAR, at: [10, 28], does: stands, path: [], face: down, shy: 3, turns: false, why: "lies on one side of the palace door"}
+- {who: PYROAR, at: [13, 28], does: stands, path: [], face: down, shy: 3, turns: false, why: "lies on the other"}
+- {who: ESPEON, at: [36, 41], does: stands, path: [], face: up, shy: 3, why: "sits in the clear one, and has from the day the window was put in"}
+- {who: HELIOLISK, at: [22, 37], does: stands, path: [], face: up, shy: 3, why: "has its frill out, in the yellow"}
+- {who: VIVILLON, at: [28, 26], does: flies, path: [[20, 36], [30, 43], [24, 30]], face: left, shy: 3, why: "goes through all of them, one after another, to see which it is"}
+- {who: EKANS, at: [43, 40], does: sleeps, path: [], face: down, shy: 3, why: "is asleep on one of the purple ones, which it matches"}
+- {who: ZORUA, at: [31, 32], does: stands, path: [], face: down, shy: 3, why: "is understudy for everybody"}
+- {who: BONSLY, at: [29, 33], does: stands, path: [], face: down, shy: 3, why: "has been cast as a tree"}
+- {who: GRANBULL, at: [28, 36], does: stands, path: [], face: up, shy: 3, why: "has the King's guard, and one line"}
+- {who: BLASTOISE, at: [41, 24], does: stands, path: [], face: left, shy: 3, why: "does the steps, before the crowds"}
+- {who: CINCCINO, at: [53, 40], does: stands, path: [], face: up, shy: 3, why: "does the statues, with its tail"}
+- {who: SERPERIOR, at: [60, 41], does: stands, path: [], face: down, shy: 3, why: "is keeping the best seats, for the Queen"}
+- {who: EMPOLEON, at: [64, 39], does: stands, path: [], face: left, shy: 3, why: "is keeping them for the Thane, and got here first"}
+- {who: PELIPPER, at: [20, 40], does: flies, path: [[14, 41], [24, 33]], face: left, shy: 3, why: "brings the petitions, a bag at a time"}
+- {who: MIENSHAO, at: [27, 50], does: stands, path: [], face: right, shy: 3, why: "does its forms along the rail, before anybody is up"}
+- {who: MIENFOO, at: [24, 50], does: stands, path: [], face: right, shy: 3, why: "does them half a beat behind"}
+- {who: GLACEON, at: [56, 50], does: stands, path: [], face: down, shy: 3, turns: false, why: "looks down over the city for somebody"}

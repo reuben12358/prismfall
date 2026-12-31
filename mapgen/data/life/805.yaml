@@ -1,0 +1,11 @@
+# Who lives on map 805.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TREVENANT, at: [31, 21], does: stands, path: [], face: left, shy: 3, turns: false, why: "came down the roots to see where they went, and hasn't been able to leave"}
+- {who: PHANTUMP, at: [17, 23], does: grazes, path: [], face: down, shy: 3, why: "playing on the lawn: it has never seen one"}
+- {who: PHANTUMP, at: [22, 16], does: stands, path: [], face: left, shy: 3, why: "playing on the lawn"}
+- {who: SWABLU, at: [20, 18], does: flies, path: [[20, 18], [23, 15], [18, 14], [15, 18], [18, 21]], face: down, shy: 3, why: "came up through the door, and thinks this is down"}
+- {who: SWABLU, at: [17, 21], does: flies, path: [[17, 21], [22, 22], [24, 18], [20, 16]], face: down, shy: 3, why: "came to fetch the first one"}
+- {who: DUSCLOPS, at: [24, 19], does: stands, path: [], face: left, shy: 3, turns: false, why: "looking down it.  There's nothing in the Dusclops, either"}
+- {who: BRONZOR, at: [9, 20], does: stands, path: [], face: left, shy: 3, why: "learning to be a bell"}
+- {who: BRONZOR, at: [8, 21], does: stands, path: [], face: right, shy: 3, why: "learning to be a bell"}
+- {who: LAMPENT, at: [33, 17], does: stands, path: [], face: down, shy: 3, why: "keeps Ysolde's lantern lit"}
+- {who: COMBEE, at: [23, 19], does: flies, path: [[23, 19], [25, 17], [14, 20], [17, 23]], face: down, shy: 3, why: "there are flowers.  It hasn't thought any further than that"}

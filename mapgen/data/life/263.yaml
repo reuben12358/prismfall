@@ -1,0 +1,18 @@
+# Who lives on map 263.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LOUDRED, at: [27, 28], does: stands, path: [], face: down, shy: 3, why: "the Announcer's; he doesn't need it, but it was a good deal"}
+- {who: AUDINO, at: [32, 29], does: stands, path: [], face: left, shy: 3, why: "first aid; has seen worse; has seen worse tonight"}
+- {who: SLAKING, at: [2, 18], does: sleeps, path: [], face: down, shy: 3, why: "has paid for this seat every year since the Pit opened and has yet to see a bout"}
+- {who: PRIMEAPE, at: [3, 14], does: stands, path: [], face: right, shy: 3, why: "disagrees with the referee; there is no referee"}
+- {who: MANKEY, at: [3, 15], does: stands, path: [], face: right, shy: 3, why: "disagrees with whatever Primeape disagrees with"}
+- {who: PANGORO, at: [2, 20], does: stands, path: [], face: right, shy: 3, why: "chewing; has money on it"}
+- {who: SNUBBULL, at: [2, 14], does: stands, path: [], face: right, shy: 3, why: "likes the front row"}
+- {who: MEDITITE, at: [36, 13], does: sleeps, path: [], face: down, shy: 3, why: "is not asleep; is on the shelf, sweeping it in its mind"}
+- {who: HARIYAMA, at: [14, 15], does: walks, path: [[14, 21]], face: down, shy: 3, why: "rakes the sand between bouts"}
+- {who: MAKUHITA, at: [25, 21], does: walks, path: [[25, 15]], face: up, shy: 3, why: "does the other side, with a smaller rake"}
+- {who: TYROGUE, at: [24, 14], does: stands, path: [], face: left, shy: 3, why: "watching their feet"}
+- {who: SCRAFTY, at: [10, 20], does: stands, path: [], face: right, shy: 3, why: "leaning on the rail like it owns the rail"}
+- {who: SCRAGGY, at: [10, 21], does: stands, path: [], face: right, shy: 3, why: "leaning, and has to stand on something to do it"}
+- {who: MACHOP, at: [30, 17], does: stands, path: [], face: left, shy: 3, why: "next year"}
+- {who: ZUBAT, at: [12, 24], does: flies, path: [[30, 6], [34, 26], [7, 12]], face: down, shy: 3, why: "lives in the roof, and wants everybody to go home"}
+- {who: NOSEPASS, at: [34, 20], does: stands, path: [], face: up, shy: 3, turns: false, why: "faces north, away from the bout; cannot help it"}
+- {who: DIGLETT, at: [12, 29], does: bolts, path: [], face: down, shy: 3, why: "was here before any of them"}

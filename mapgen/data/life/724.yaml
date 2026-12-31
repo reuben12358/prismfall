@@ -1,0 +1,25 @@
+# Who lives on map 724.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MUDBRAY, at: [38, 47], does: walks, path: [[38, 38], [30, 38]], face: up, shy: 3, why: "a sack of earth, up"}
+- {who: MUDBRAY, at: [40, 47], does: walks, path: [[40, 38], [32, 38]], face: up, shy: 3, why: "her daughter.  Half a sack"}
+- {who: DIGLETT, at: [22, 51], does: stands, path: [], face: down, shy: 3, why: "came up in a sack.  Has looked for the bottom and there isn't one"}
+- {who: SMOLIV, at: [26, 53], does: stands, path: [], face: up, shy: 3, why: "has planted herself next to the big ones and is waiting"}
+- {who: SKWOVET, at: [12, 53], does: bolts, path: [], face: left, shy: 3, why: "says it was like that when he got here"}
+- {who: PIDOVE, at: [4, 45], does: stands, path: [], face: up, shy: 3, why: "nothing's come up yet"}
+- {who: PIDOVE, at: [6, 46], does: stands, path: [], face: up, shy: 3, why: "give it a minute"}
+- {who: FARFETCHD, at: [24, 37], does: stands, path: [], face: down, shy: 3, why: "his bed.  He picked every one of these himself and he'll be the one who picks them"}
+- {who: FARFETCHD, at: [13, 38], does: walks, path: [[16, 38], [16, 37]], face: right, shy: 3, why: "has a very short leek and has seen that bed"}
+- {who: FLAMIGO, at: [28, 36], does: stands, path: [], face: right, shy: 3, why: "one foot in the rain"}
+- {who: FLAMIGO, at: [32, 35], does: stands, path: [], face: left, shy: 3, why: "the other foot"}
+- {who: SUNKERN, at: [37, 36], does: stands, path: [], face: down, shy: 3, turns: false, why: "third from the left, standing very straight"}
+- {who: SUNFLORA, at: [38, 35], does: stands, path: [], face: down, shy: 3, turns: false, why: "says nobody can tell"}
+- {who: LYCANROC, at: [50, 39], does: sleeps, path: [], face: left, shy: 3, why: "the rock's warm here till five"}
+- {who: BUTTERFREE, at: [20, 21], does: flies, path: [[26, 22], [20, 21]], face: right, shy: 3, why: "works the west bed"}
+- {who: VIVILLON, at: [43, 19], does: flies, path: [[46, 21], [43, 19]], face: right, shy: 3, why: "works the east one.  They don't speak"}
+- {who: COMBEE, at: [25, 23], does: flies, path: [[45, 20], [25, 23]], face: right, shy: 3, why: "works both"}
+- {who: MINIOR, at: [50, 19], does: sleeps, path: [], face: down, shy: 3, why: "everybody blames the frost"}
+- {who: SWELLOW, at: [25, 29], does: stands, path: [], face: right, shy: 3, why: "the only one with a way to this garden, and it doesn't garden"}
+- {who: SWELLOW, at: [8, 30], does: flies, path: [[2, 24], [6, 14], [12, 24]], face: up, shy: 3, why: "hers"}
+- {who: SIGILYPH, at: [50, 6], does: flies, path: [[57, 12], [59, 30], [52, 10]], face: right, shy: 3, why: "goes round the mountain at the height of a wall that isn't there any more"}
+- {who: DODRIO, at: [33, 24], does: walks, path: [[41, 24], [50, 24]], face: right, shy: 3, why: "up and down the stair since six, for the exercise"}
+- {who: NOIBAT, at: [27, 7], does: sleeps, path: [], face: down, shy: 3, why: "outside the tunnel.  It's too loud in there"}
+- {who: SUNKERN, at: [34, 10], does: stands, path: [], face: left, shy: 3, why: "has been round the box twice and there's no room"}

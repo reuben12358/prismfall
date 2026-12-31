@@ -1,0 +1,14 @@
+# Who lives on map 733.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TOGEDEMARU, at: [7, 0], does: stands, path: [], face: up, shy: 3, why: "the lightning rod.  It volunteered"}
+- {who: EMPOLEON, at: [25, 8], does: stands, path: [], face: up, shy: 3, why: "the mate: stands behind whoever has the wheel and looks at the horizon as if it owed him money"}
+- {who: PASSIMIAN, at: [24, 7], does: stands, path: [], face: up, shy: 3, why: "has the wheel"}
+- {who: PASSIMIAN, at: [9, 9], does: stands, path: [], face: up, shy: 3, why: "deckhand: they do whatever the one at the wheel shouts, all at once"}
+- {who: PASSIMIAN, at: [13, 9], does: stands, path: [], face: left, shy: 3, why: "deckhand: they do whatever the one at the wheel shouts, all at once"}
+- {who: CARKOL, at: [24, 16], does: stands, path: [], face: up, shy: 3, why: "feeds the boilers, and is looked at by the boilers"}
+- {who: SWELLOW, at: [15, 5], does: flies, path: [[12, 1], [16, 0], [19, 4]], face: down, shy: 3, why: "the pilot: goes ahead, comes back, and says what the wind is doing"}
+- {who: WAILMER, at: [15, 18], does: flies, path: [[15, 19]], face: down, shy: 3, why: "the brake.  They pay it out over the stern on a chain and it breathes in"}
+- {who: QUAXLY, at: [20, 8], does: stands, path: [], face: right, shy: 3, why: "swabs the deck; has just seen the state of their boots"}
+- {who: SNORUNT, at: [6, 16], does: sleeps, path: [], face: down, shy: 3, why: "asleep in the warm behind the crates.  Got on at Anchorhold to have a look round"}
+- {who: SQUAWKABILLY, at: [5, 12], does: stands, path: [], face: right, shy: 3, why: "calls the watches: right number of bells, wrong time of day"}
+- {who: MAGNEZONE, at: [29, 5], does: flies, path: [[29, 4]], face: down, shy: 3, why: "one of the two holding the Directorate's ship up; it has not been asked how long for"}
+- {who: MAGNEZONE, at: [33, 19], does: flies, path: [[33, 20]], face: down, shy: 3, why: "one of the two holding the Directorate's ship up; it has not been asked how long for"}

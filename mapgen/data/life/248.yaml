@@ -1,0 +1,14 @@
+# Who lives on map 248.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CHANSEY, at: [15, 9], does: stands, path: [], face: down, shy: 3, why: "on loan from the Center; sits on the ones whose mothers are flying"}
+- {who: SHELGON, at: [11, 11], does: stands, path: [], face: down, shy: 3, why: "waiting; it is what Shelgon do"}
+- {who: HAXORUS, at: [24, 12], does: sleeps, path: [], face: down, shy: 3, why: "the Axew's; one eye open"}
+- {who: TURTONATOR, at: [16, 9], does: stands, path: [], face: up, shy: 3, why: "checking the temperature, by being it"}
+- {who: MACHOP, at: [8, 9], does: walks, path: [[19, 12]], face: down, shy: 3, why: "sweeps up after them; it is a big job"}
+- {who: DRAGONITE, at: [27, 14], does: flies, path: [[33, 9], [29, 20], [20, 17]], face: down, shy: 3, why: "out over the lake and back in time for supper"}
+- {who: ALTARIA, at: [5, 4], does: flies, path: [[16, 3], [24, 8]], face: down, shy: 3, why: "sings the little ones down"}
+- {who: DRAMPA, at: [17, 16], does: stands, path: [], face: down, shy: 3, why: "taught the ones who taught these ones"}
+- {who: JANGMOO, at: [8, 20], does: stands, path: [], face: right, shy: 3, why: "practising"}
+- {who: JANGMOO, at: [10, 20], does: stands, path: [], face: left, shy: 3, why: "practising harder"}
+- {who: GIBLE, at: [19, 18], does: stands, path: [], face: right, shy: 3, why: "has jumped off twice today"}
+- {who: SWABLU, at: [16, 20], does: grazes, path: [], face: down, shy: 3, why: "somebody told it that it is a dragon"}
+- {who: DEINO, at: [4, 19], does: stands, path: [], face: up, shy: 3, why: "eating a saddle"}

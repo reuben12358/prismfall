@@ -8,6 +8,7 @@ event reachable from the arrival). Gemini owns the art: redraw any of these, kee
 
     python3 -I layouts/gen_optional_areas.py [ids...]
 """
+import glob
 import os
 import random
 import sys
@@ -699,6 +700,7 @@ def main():
     changed_arrive = False
     for a in areas:
         if want and a['id'] not in want: continue
+        if glob.glob(os.path.join(HERE, 'natural', 'drawn', '*_%d.py' % a['id'])): print('%d is drawn by hand now: left alone' % a['id']); continue
         arrive = build_bespoke(a) if a['id'] in BESPOKE_CAVES else build(a)
         if a.get('arrive') != list(arrive):
             a['arrive'] = list(arrive)

@@ -1,0 +1,20 @@
+# Who lives on map 664.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SLUGMA, at: [23, 33], does: walks, path: [[23, 33], [26, 33], [28, 34], [31, 34], [28, 34], [26, 33]], face: right, shy: 3, why: "moving from the west arm to the east one, now the west one's gone cold.  It keeps going back for the one behind"}
+- {who: SLUGMA, at: [24, 35], does: walks, path: [[24, 35], [27, 35], [30, 35], [27, 35]], face: right, shy: 3, why: "the same, with less far to go"}
+- {who: SLUGMA, at: [22, 36], does: stands, path: [], face: left, shy: 3, why: "the littlest.  It's come over the bridge and stopped, and it's looking back at the bed: it was born there"}
+- {who: MAGCARGO, at: [36, 31], does: flies, path: [[36, 31], [36, 32], [37, 33], [36, 32]], face: left, shy: 3, why: "went over first, and is in, and is saying it's lovely"}
+- {who: MAGCARGO, at: [35, 24], does: flies, path: [[35, 24], [35, 21], [35, 19], [35, 22]], face: up, shy: 3, why: "was here already.  Isn't pleased"}
+- {who: LARVESTA, at: [29, 16], does: sleeps, path: [], face: left, shy: 3, why: "sits on the plug with its back to the cold side, where the last of the west's heat comes through.  It isn't going anywhere till it's something else"}
+- {who: DURANT, at: [17, 32], does: walks, path: [[17, 32], [17, 33]], face: up, shy: 3, why: "eating the track, a sleeper at a time.  Nobody's told the smiths"}
+- {who: DURANT, at: [16, 28], does: stands, path: [], face: right, shy: 3, why: "on the cart, deciding where to start"}
+- {who: DURANT, at: [18, 38], does: walks, path: [[18, 38], [18, 39]], face: down, shy: 3, why: "eating it from the other end"}
+- {who: GOLBAT, at: [24, 17], does: sleeps, path: [], face: down, shy: 3, why: "under the overhang at the back, where it never used to be able to hang for the heat"}
+- {who: ROLYCOLY, at: [11, 21], does: stands, path: [], face: right, shy: 3, why: "living on what fell out of the cart.  It's too small for the Druddigon to have noticed"}
+- {who: LAIRON, at: [9, 42], does: stands, path: [], face: left, shy: 3, why: "waits for Ragnar to finish with one, and has the chips"}
+- {who: LITWICK, at: [8, 11], does: stands, path: [], face: down, shy: 3, why: "the lamp up here went out, so it's stood under it, being the lamp.  Nobody's been up to see"}
+- {who: COALOSSAL, at: [22, 47], does: stands, path: [], face: right, shy: 3, why: "the smiths' forge.  They haven't got another one: it stands by the door and they hold things against it"}
+- {who: MAGBY, at: [24, 43], does: grazes, path: [], face: left, shy: 3, why: "keeps the hearth in.  It's only small, but it's never been out on its watch"}
+- {who: LITLEO, at: [30, 47], does: sleeps, path: [], face: left, shy: 3, why: "in the ash that's blown in at the door, as near the fire as you can lie and still see out"}
+- {who: NUMEL, at: [45, 45], does: sleeps, path: [], face: left, shy: 3, why: "Magda's.  It carries the tent.  It thinks they live here now"}
+- {who: CHARCADET, at: [42, 27], does: stands, path: [], face: down, shy: 3, why: "on guard at the head of the steps with a bit of rail.  It salutes everybody, and nobody's ever told it who it's guarding them from"}
+- {who: HEATMOR, at: [44, 10], does: stands, path: [], face: up, shy: 3, why: "nose in behind the big crystal, where there's something it can hear and can't reach"}

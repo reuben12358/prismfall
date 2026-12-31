@@ -10,7 +10,7 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
 class Town(Sketch):
-    """h.knock: doors you knock at, drawn and shut (Fern's line).  And the paving goes on under whatever stands on it, instead of turf"""
+    """the paving goes on under whatever stands on it, instead of turf"""
     def late(self, L):
         for ch, t in (('_', 'street_pale'), ('=', 'street_warm')):
             a = themes.TINT[t][0]
@@ -18,9 +18,6 @@ class Town(Sketch):
                 if L[1, y, x] == a or L[1, y, x] >= a + 48 and L[1, y, x] < a + 51: L[1, y, x], L[0, y, x] = 0, L[1, y, x]
                 elif L[0, y, x] < 28400: L[0, y, x] = a
         super().late(L)
-    def brush(self, L, ts):
-        super().brush(L, ts)
-        for x, y in getattr(self, 'knock', ()): L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505
 d = Canvas(92, 76, '=')
 # ---- the strip
 d.area('.', (54, 7), (67, 7), (68, 14), (66, 19), (64, 21), (64, 30), (62, 34), (53, 34), (53, 23), (55, 20), (54, 15)); d.area('.', (58, 33), (61, 33), (60, 37), (58, 36)); d.area('.', (31, 46), (46, 46), (46, 48), (31, 48))

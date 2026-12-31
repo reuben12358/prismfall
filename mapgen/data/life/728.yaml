@@ -1,0 +1,23 @@
+# Who lives on map 728.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SLOWPOKE, at: [21, 31], does: stands, path: [], face: down, shy: 3, why: "lives here.  Put its tail in after breakfast.  Hasn't noticed"}
+- {who: DELIBIRD, at: [16, 43], does: stands, path: [], face: up, shy: 3, why: "has a parcel for the weaver.  Comes every year and gets this far"}
+- {who: SNEASEL, at: [18, 43], does: bolts, path: [], face: up, shy: 3, why: "reading the labels"}
+- {who: STOUTLAND, at: [13, 42], does: sleeps, path: [], face: up, shy: 3, why: "the fisher's.  Or the fisher's dog's grandson, by now; they've always waited here"}
+- {who: BANETTE, at: [11, 42], does: stands, path: [], face: up, shy: 3, turns: false, why: "was left on the grass by somebody who only went in for a minute"}
+- {who: MRMIME_1, at: [23, 41], does: stands, path: [], face: up, shy: 3, why: "there's a wall there.  For once he isn't pretending"}
+- {who: SAWSBUCK_3, at: [31, 39], does: stands, path: [], face: left, shy: 3, why: "can smell grass"}
+- {who: DEERLING_3, at: [30, 40], does: stands, path: [], face: left, shy: 3, why: "has never seen any"}
+- {who: DEERLING_3, at: [32, 41], does: stands, path: [], face: left, shy: 3, why: "thinks it's been made up"}
+- {who: BEARTIC, at: [36, 34], does: stands, path: [], face: right, shy: 3, why: "fishes where the stream's running"}
+- {who: CUBCHOO, at: [35, 30], does: stands, path: [], face: left, shy: 3, why: "fishes the other side of the line.  There's one right there, and it won't come any nearer"}
+- {who: HOOTHOOT, at: [41, 21], does: stands, path: [], face: left, shy: 3, why: "always knows what time it is.  Is having a bad time of it here"}
+- {who: CHIMECHO, at: [45, 18], does: stands, path: [], face: left, shy: 3, turns: false, why: "Runa's.  It'll ring if anything down there moves"}
+- {who: FROSMOTH, at: [36, 38], does: flies, path: [[30, 42], [36, 38], [35, 29]], face: left, shy: 3, why: "goes to the flowers, the way the others go to a lamp"}
+- {who: DUCKLETT, at: [42, 37], does: swims, path: [[42, 39], [43, 39], [43, 37]], face: left, shy: 3, why: "came down on the one that's wet.  The other's like a floor"}
+- {who: DUCKLETT, at: [43, 37], does: swims, path: [[43, 39], [44, 39], [44, 37]], face: left, shy: 3, why: "came down on the one that's wet.  The other's like a floor"}
+- {who: DUCKLETT, at: [44, 37], does: swims, path: [[44, 39], [45, 39], [45, 37]], face: left, shy: 3, why: "came down on the one that's wet.  The other's like a floor"}
+- {who: SWINUB, at: [34, 43], does: walks, path: [[28, 42]], face: left, shy: 3, why: "can smell mud"}
+- {who: SWINUB, at: [36, 43], does: walks, path: [[30, 42]], face: left, shy: 3, why: "behind the first"}
+- {who: SWINUB, at: [37, 42], does: walks, path: [[32, 42]], face: left, shy: 3, why: "behind the second"}
+- {who: BERGMITE, at: [41, 43], does: stands, path: [], face: up, shy: 3, why: "watches the Barbaracle"}
+- {who: BERGMITE, at: [43, 42], does: stands, path: [], face: right, shy: 3, why: "closer than its mother would like"}

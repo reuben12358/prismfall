@@ -1,0 +1,23 @@
+# Who lives on map 666.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CENTISKORCH, at: [32, 43], does: sleeps, path: [], face: left, shy: 3, why: "wrapped round the foot of the rest-fire.  Everybody who gets up here says how kind it is that somebody keeps it lit.  It's never been a fire; it's whatever she's lying against"}
+- {who: TORKOAL, at: [19, 43], does: stands, path: [], face: right, shy: 3, why: "watching the needle on the gauge.  When it goes over he lets his own steam off, to keep it company"}
+- {who: CAMERUPT, at: [38, 36], does: sleeps, path: [], face: left, shy: 3, why: "asleep on the piece of the horn that nobody can get to, two humps in a heap of rock, and has been long enough that it's on the climbers' map as two rocks"}
+- {who: MAGCARGO, at: [16, 34], does: flies, path: [[16, 34], [21, 36], [24, 37], [21, 38], [17, 37]], face: right, shy: 3, why: "going across the lava the way you'd go across a wet field, not hurrying"}
+- {who: SLUGMA, at: [15, 36], does: flies, path: [[15, 36], [18, 35], [22, 36], [22, 38], [18, 38]], face: right, shy: 3, why: "hers, behind, going round everything she went straight through"}
+- {who: SALAZZLE, at: [47, 38], does: stands, path: [], face: left, shy: 3, why: "has the warm side of the tip, where it's stuck in the shore, and doesn't fetch anything herself"}
+- {who: SALANDIT, at: [44, 37], does: walks, path: [[44, 37], [45, 37], [46, 37], [45, 37]], face: right, shy: 3, why: "first in the line, with something for her"}
+- {who: SALANDIT, at: [43, 36], does: stands, path: [], face: right, shy: 3, why: "second, holding his up already"}
+- {who: SALANDIT, at: [43, 34], does: stands, path: [], face: down, shy: 3, why: "third, and he's just seen that there's a ball lying there and nobody's said whose"}
+- {who: HEATMOR, at: [47, 27], does: stands, path: [], face: up, shy: 3, why: "found the rig when it was hissing and has been licking the pump ever since.  It's why the needle on the rack says what it says"}
+- {who: HOUNDOOM, at: [16, 43], does: stands, path: [], face: right, shy: 3, why: "counting people up the steps, and her own two behind her"}
+- {who: HOUNDOUR, at: [14, 45], does: sleeps, path: [], face: right, shy: 3, why: "hers, in the ash, which is warm from underneath"}
+- {who: HOUNDOUR, at: [15, 45], does: bolts, path: [], face: up, shy: 3, why: "hers too, supposed to be asleep"}
+- {who: NUMEL, at: [38, 44], does: grazes, path: [], face: down, shy: 3, why: "its hump's alight.  It's got a feeling there was something"}
+- {who: TURTONATOR, at: [10, 37], does: stands, path: [], face: right, shy: 3, why: "sits at the edge with its back to you, all spikes, and waits for somebody to try it"}
+- {who: GEODUDE, at: [9, 31], does: stands, path: [], face: down, shy: 3, why: "lying in with the bits of horn as if it had come down with them.  It's the wrong colour"}
+- {who: DRAMPA, at: [30, 11], does: stands, path: [], face: right, shy: 3, why: "comes up to hear Dorn practise what he's going to say when he wins.  It's the only one who hasn't told him to stop"}
+- {who: SIZZLIPEDE, at: [29, 23], does: sleeps, path: [], face: left, shy: 3, why: "under the altar, on the side the heat comes from"}
+- {who: SIZZLIPEDE, at: [30, 23], does: sleeps, path: [], face: right, shy: 3, why: "end to end with the other, so they make one long one, like their mother"}
+- {who: DRUDDIGON, at: [43, 4], does: stands, path: [], face: up, shy: 3, why: "on the top edge with its wings open to the fire, getting warm for the night.  It's got the cold side of the mountain to go home to"}
+- {who: TALONFLAME, at: [34, 22], does: flies, path: [[34, 22], [38, 21], [39, 25], [36, 28], [32, 27]], face: right, shy: 3, why: "going round and round over the middle, where the air goes up by itself, not moving a feather"}
+- {who: SKARMORY, at: [4, 5], does: flies, path: [[4, 5]], face: down, shy: 3, why: "nests on the shoulder of the horn that's left.  She was on the other one before"}

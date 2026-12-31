@@ -1,0 +1,18 @@
+# Who lives on map 564.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PELIPPER, at: [30, 21], does: flies, path: [[30, 21]], face: down, shy: 3, why: "has the top of the stack, and the whole of the daylight"}
+- {who: WINGULL, at: [28, 18], does: flies, path: [[28, 18], [32, 18], [33, 23], [29, 25], [26, 22]], face: right, shy: 3, why: "round and round the stack.  When they all go up at once the tide's on the turn"}
+- {who: WINGULL, at: [31, 24], does: flies, path: [[31, 24], [26, 23], [27, 19], [31, 17], [33, 20]], face: left, shy: 3, why: "the other way round, which causes trouble"}
+- {who: WATTREL, at: [30, 8], does: stands, path: [], face: down, shy: 3, why: "stands at the edge of the roost and shouts down at the Wingull on the stack.  They say they were here first.  So does it"}
+- {who: PELIPPER, at: [26, 5], does: sleeps, path: [], face: down, shy: 3, why: "on her eggs.  Her bill's open a bit, in case"}
+- {who: KRABBY, at: [13, 32], does: walks, path: [[13, 32], [13, 33], [13, 34], [13, 33]], face: down, shy: 3, why: "keeps to the line.  It walks the edge of the last tide till the next one comes and moves it"}
+- {who: KRABBY, at: [14, 33], does: stands, path: [], face: left, shy: 3, why: "the same, and they've met, and neither can go round because they only go sideways"}
+- {who: CLOBBOPUS, at: [26, 35], does: stands, path: [], face: up, shy: 3, why: "has found something shut and is knocking"}
+- {who: DELIBIRD, at: [8, 34], does: stands, path: [], face: left, shy: 3, why: "on Asta's books.  Carries the salt over the cliff in his tail and has never once asked what it is"}
+- {who: SEEL, at: [18, 20], does: swims, path: [[18, 20], [20, 19], [21, 21], [17, 22], [16, 21]], face: right, shy: 3, why: "in the deep pool, waiting till there's enough on the bars to go over them"}
+- {who: BUIZEL, at: [26, 25], does: swims, path: [[26, 25], [24, 26], [23, 25], [25, 24]], face: left, shy: 3, why: "up and down the far side, waiting for the same thing, to come back"}
+- {who: SPHEAL, at: [37, 21], does: stands, path: [], face: down, shy: 3, why: "claps when the water comes in and claps when it goes out"}
+- {who: SEALEO, at: [36, 26], does: sleeps, path: [], face: left, shy: 3, why: "stopped clapping years ago"}
+- {who: CORSOLA, at: [43, 19], does: stands, path: [], face: left, shy: 3, why: "behind the weed, where the sea gets in and the crabs don't"}
+- {who: EISCUE, at: [10, 8], does: stands, path: [], face: right, shy: 3, why: "stands by the spring because it's the coldest thing in here, with its head as near as it can get it"}
+- {who: SNOM, at: [17, 6], does: sleeps, path: [], face: down, shy: 3, why: "on the ice that's grown round the hole in the wall, eating it, asleep"}
+- {who: OCTILLERY, at: [32, 36], does: swims, path: [[32, 36], [33, 36]], face: up, shy: 3, why: "came in with the boat.  It's the only one of them that likes it here"}

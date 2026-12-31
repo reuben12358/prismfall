@@ -1,0 +1,24 @@
+# Who lives on map 830.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CONKELDURR, at: [47, 25], does: stands, path: [], face: down, shy: 3, why: "has put the pillars down, and that means nobody is picking anything up"}
+- {who: GURDURR, at: [50, 26], does: stands, path: [], face: left, shy: 3, why: "next in line to put something down"}
+- {who: TIMBURR, at: [45, 26], does: stands, path: [], face: right, shy: 3, why: "hasn't been on strike before and keeps forgetting not to carry the plank"}
+- {who: KLANG, at: [38, 5], does: stands, path: [], face: down, shy: 3, why: "runs the winding gear, and has stopped at a quarter past"}
+- {who: KLINK, at: [40, 4], does: stands, path: [], face: down, shy: 3, why: "the small wheel; stopped when the big one did"}
+- {who: MAGNETON, at: [25, 9], does: flies, path: [[27, 7], [24, 4], [27, 4]], face: down, shy: 3, why: "is holding the top cage up, since the brake won't"}
+- {who: ARIADOS, at: [27, 33], does: stands, path: [], face: left, shy: 3, why: "the splicer: every cable in the shaft has been through its legs, and it hasn't been let near the new one"}
+- {who: MUDSDALE, at: [17, 24], does: sleeps, path: [], face: down, shy: 3, why: "front of the queue since Tuesday, asleep on its feet"}
+- {who: MUDBRAY, at: [10, 25], does: grazes, path: [], face: down, shy: 3, why: "behind it"}
+- {who: MUNCHLAX, at: [21, 21], does: stands, path: [], face: up, shy: 3, why: "the only one doing well out of it: nothing on the stall will keep"}
+- {who: PERSIAN, at: [11, 7], does: sleeps, path: [], face: down, shy: 3, why: "asleep on somebody's good luggage"}
+- {who: LILLIPUP, at: [17, 7], does: stands, path: [], face: up, shy: 3, why: "looks up the shaft for whoever went up on Monday"}
+- {who: MEOWTH, at: [13, 21], does: stands, path: [], face: left, shy: 3, why: "the toll-keeper's; there's nothing to count and it is counting it"}
+- {who: DRIFLOON, at: [23, 48], does: flies, path: [[27, 38], [29, 22], [28, 10], [31, 2], [27, 12], [24, 30]], face: down, shy: 3, why: "takes the post up, now the lifts are off"}
+- {who: DRIFLOON, at: [38, 50], does: flies, path: [[39, 44], [38, 30], [39, 20], [31, 11], [38, 21], [43, 44]], face: down, shy: 3, why: "takes the post up on the other side; they don't share a bag"}
+- {who: DRIFBLIM, at: [27, 41], does: flies, path: [[26, 30], [28, 20], [27, 11], [29, 4], [27, 20]], face: down, shy: 3, why: "takes parcels, and one small passenger who swore not to look down"}
+- {who: MACHOKE, at: [21, 34], does: walks, path: [[21, 29], [19, 25], [17, 20], [17, 7]], face: down, shy: 3, why: "carries it all up by the stairs, and is not in the union"}
+- {who: SPINARAK, at: [55, 33], does: grazes, path: [], face: down, shy: 3, why: "goes round the stage tying things down"}
+- {who: MURKROW, at: [42, 14], does: flies, path: [[43, 17], [40, 14], [39, 18]], face: down, shy: 3, why: "the stuck cage has somebody's lunch in it"}
+- {who: MURKROW, at: [39, 17], does: flies, path: [[41, 14], [43, 16], [40, 19]], face: down, shy: 3, why: "the same lunch"}
+- {who: COMFEY, at: [35, 36], does: stands, path: [], face: left, shy: 3, why: "sees to the flowers"}
+- {who: GROWLITHE, at: [36, 38], does: sleeps, path: [], face: down, shy: 3, why: "its person worked that cage; it's all right, he's in the Center, but this is where it last saw him"}
+- {who: WOOBAT, at: [36, 46], does: flies, path: [[30, 48], [24, 50], [32, 46]], face: down, shy: 3, why: "lives under the stage and has had a quiet week"}

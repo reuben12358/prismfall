@@ -1,0 +1,26 @@
+# Who lives on map 730.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: EISCUE, at: [43, 5], does: stands, path: [], face: right, shy: 3, why: "Halvard's.  Fishes off the edge of it.  There's nothing down there but it's peaceful"}
+- {who: PELIPPER, at: [40, 17], does: flies, path: [[40, 8], [40, 17]], face: up, shy: 3, why: "takes him his bread"}
+- {who: FROSLASS, at: [40, 19], does: stands, path: [], face: up, shy: 3, why: "comes to the bay every night and looks at the light"}
+- {who: DURANT, at: [36, 18], does: walks, path: [[36, 20], [38, 20], [38, 18]], face: down, shy: 3, why: "eating the rust off.  They pay it"}
+- {who: DURANT, at: [43, 20], does: walks, path: [[43, 19], [41, 19], [41, 20]], face: left, shy: 3, why: "eating the rust off the other one"}
+- {who: DELIBIRD, at: [28, 17], does: walks, path: [[28, 14], [29, 11], [28, 14]], face: up, shy: 3, why: "a sack at a time"}
+- {who: DELIBIRD, at: [27, 20], does: walks, path: [[27, 16], [29, 13], [27, 16]], face: up, shy: 3, why: "a sack at a time, behind the first"}
+- {who: CRAMORANT, at: [34, 33], does: stands, path: [], face: up, shy: 3, why: "that's one of theirs in its mouth and it's hoping nobody'll ask"}
+- {who: MAGMORTAR, at: [45, 36], does: stands, path: [], face: right, shy: 3, why: "keeps the forge lit.  Is the forge, some mornings"}
+- {who: TINKATON, at: [48, 37], does: stands, path: [], face: left, shy: 3, why: "does the finishing.  Nobody's ever had to ask her to hit it harder"}
+- {who: CONKELDURR, at: [52, 42], does: sleeps, path: [], face: left, shy: 3, why: "carried that one down from the quay by itself, and would like to be left alone now"}
+- {who: CETITAN, at: [26, 47], does: sleeps, path: [], face: left, shy: 3, why: "pulls the first sledge"}
+- {who: CETODDLE, at: [23, 48], does: stands, path: [], face: right, shy: 3, why: "wants to pull the second"}
+- {who: CETODDLE, at: [28, 47], does: stands, path: [], face: left, shy: 3, why: "is on the third, and thinks that's pulling"}
+- {who: CASTFORM, at: [18, 47], does: stands, path: [], face: left, shy: 3, why: "rain, since four o'clock.  He's written it down"}
+- {who: GLACEON, at: [15, 36], does: sleeps, path: [], face: right, shy: 3, why: "outside the Center.  Won't go in, it's too warm"}
+- {who: SNORUNT, at: [18, 12], does: stands, path: [], face: up, shy: 3, why: "throws a bit of ice off the edge"}
+- {who: SNORUNT, at: [17, 12], does: stands, path: [], face: up, shy: 3, why: "counts"}
+- {who: SNORUNT, at: [16, 13], does: stands, path: [], face: right, shy: 3, why: "it's never got to the end of the numbers it knows"}
+- {who: DEWGONG, at: [27, 36], does: stands, path: [], face: right, shy: 3, why: "waits by the fisher's door for the one who said dusk"}
+- {who: SEALEO, at: [25, 36], does: sleeps, path: [], face: right, shy: 3, why: "has stopped waiting"}
+- {who: MURKROW, at: [53, 14], does: flies, path: [[55, 7], [52, 6], [50, 12]], face: left, shy: 3, why: "after the Klefki"}
+- {who: MORPEKO, at: [49, 17], does: bolts, path: [], face: right, shy: 3, why: "in the impounded crates.  Isn't supposed to be in the impounded crates"}
+- {who: YAMPER, at: [34, 54], does: walks, path: [[34, 57], [36, 57], [36, 54]], face: down, shy: 3, why: "meets every sledge that comes up the glacier"}
+- {who: SNOVER, at: [28, 56], does: stands, path: [], face: right, shy: 3, why: "holds on as well"}

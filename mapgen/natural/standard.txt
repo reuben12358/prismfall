@@ -152,3 +152,75 @@
 922 Skaldfast - Rime Keep
 924 Ashkaar Siege Camp
 925 The Steamline
+423 Underveil - Moon Market
+424 Underveil - Sump Docks
+730 Anchorhold
+828 Ironbloom
+830 Midstair
+886 Sovereign's Ascent Summit
+610 Copperdune
+630 Charwell
+926 The Glass Dunes
+928 Ashkaar Siege Camp - Command Pavilion
+243 Cindervault - Caldera Gate
+284 Verdance - Kingsgate Barbican
+285 Briar Hall - Upper Court
+294 The Heartgarden
+303 Rimeholt - Icewall Gate
+305 Whalebone Keep - Bailey
+314 Rimeholt - Net Row
+482 Crownhaven - The Eighteen Gates
+497 Lower Crownhaven - Pilgrims' Quarter
+499 Festival Grounds - Court of Eight Pavilions
+525 Gossamer Deepwood
+548 Cocoonfall Hollow
+563 Rimewood Glade
+568 The Rehearsal
+666 The Cinderhorn Caldera
+670 Glasswake
+688 Echo Coliseum
+703 Gossamer Heartwood
+704 Frostfang Pass
+705 Frostfang Pass 2F
+706 Frostfang Pass Icefall
+710 Snowbriar
+733 Airship Windcutter - Deck
+748 The Shattered Sky
+768 The Dreaming Quarter
+788 Stonesleep
+808 The Hush
+870 Thornwatch
+900 Hallow Strait
+905 Shardfall Isles
+929 The Observers' Mesa
+930 The Bone-Carters' Camp
+931 The Caravan Well
+245 Pyre Keep - Rampart
+248 Pyre Keep - Dragon Roosts
+263 The Iron Pit
+588 Ebb Hollow
+699 Directorate Black Site
+723 Ebbmouth Sea Grotto
+724 Cloudstair - Lower
+725 Cloudstair - Inner
+726 Cloudstair - Summit
+728 Stillwater
+765 Geode Hollow B1F
+784 Darkglass Mine
+804 Barrow of the Wardens
+805 Barrow Sanctum
+824 Aurelia - Drowned Spires
+825 Aurelia - Air Halls
+970 Breakwater Reach
+976 The Unfiled Vault
+483 Upper Crownhaven - Basilica Close
+486 Accord Palace - Court of Wardens
+489 Glassfall Memorial Garden
+498 Concordance Spire - Exterior
+564 Gullcry Caves
+604 Static Tunnels
+664 The Cinderhorn 1F
+665 The Cinderhorn 2F
+684 Grudgestone Quarry
+685 Grudgestone Quarry B1F
+971 Shatterglass Causeway

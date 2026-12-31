@@ -1,0 +1,13 @@
+# Who lives on map 548.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LEAVANNY, at: [21, 21], does: stands, path: [], face: up, shy: 3, why: "the hamlet's own. She isn't glass. She's standing where she was standing"}
+- {who: FIDOUGH, at: [23, 31], does: stands, path: [], face: up, shy: 3, why: "waits to be let in. It has been a while"}
+- {who: VOLBEAT, at: [6, 20], does: stands, path: [], face: right, shy: 3, why: "flashes across the hollow every few minutes and waits for an answer"}
+- {who: ILLUMISE, at: [34, 19], does: stands, path: [], face: left, shy: 3, why: "answers. There's a grove in the way"}
+- {who: JOLTIK, at: [9, 19], does: walks, path: [[9, 15], [10, 12]], face: up, shy: 3, why: "runs the thread, because it's the one thing here that still hums"}
+- {who: JOLTIK, at: [23, 19], does: walks, path: [[21, 15], [20, 12]], face: up, shy: 3, why: "runs the next one"}
+- {who: JOLTIK, at: [28, 24], does: walks, path: [[14, 24]], face: left, shy: 3, why: "has the long one"}
+- {who: FROSMOTH, at: [26, 16], does: flies, path: [[30, 15], [33, 19], [30, 23], [26, 20]], face: right, shy: 3, why: "goes round the grove, looking in. She got out the morning before"}
+- {who: SILCOON, at: [30, 22], does: sleeps, path: [], face: down, shy: 3, why: "not glass yet, and nobody has told it"}
+- {who: SKWOVET, at: [15, 28], does: stands, path: [], face: left, shy: 3, why: "can see the nut. It's under the ice"}
+- {who: RELLOR, at: [12, 25], does: walks, path: [[19, 25]], face: right, shy: 3, why: "has been rolling the same marble along the thread all week, very pleased with how it goes"}
+- {who: SPINARAK, at: [6, 17], does: stands, path: [], face: right, shy: 3, why: "came in through the veil after the thread and can't get a grip on it"}

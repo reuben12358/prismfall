@@ -1,0 +1,26 @@
+# Who lives on map 976.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: FALINKS, at: [14, 43], does: stands, path: [], face: down, shy: 3, why: "signed in as one item. There's a form open about whether it's six"}
+- {who: EXEGGCUTE, at: [18, 43], does: stands, path: [], face: down, shy: 3, why: "signed in as six, on one signature"}
+- {who: MAGNETON, at: [22, 43], does: stands, path: [], face: down, shy: 3, why: "signed in as three, and has since asked to be amended"}
+- {who: DUNSPARCE, at: [14, 47], does: walks, path: [[19, 47]], face: right, shy: 3, why: "has been going up and down beside the belt since it opened. Nobody could say what it was, so it never came off the end"}
+- {who: STUNFISK, at: [28, 50], does: sleeps, path: [], face: left, shy: 3, why: "was filed, being flat. Came back"}
+- {who: MIMIKYU, at: [15, 25], does: stands, path: [], face: down, shy: 3, why: "was under P for years, until somebody looked"}
+- {who: MINIOR, at: [19, 25], does: stands, path: [], face: down, shy: 3, why: "filed under rocks, and then under weather"}
+- {who: SIGILYPH, at: [23, 25], does: stands, path: [], face: down, shy: 3, why: "the label says NOT A BIRD, and nothing else"}
+- {who: SHEDINJA, at: [16, 33], does: stands, path: [], face: right, shy: 3, why: "the form says occupied and the label says empty"}
+- {who: SPIRITOMB, at: [21, 33], does: stands, path: [], face: up, shy: 3, why: "a hundred and eight entries, one drawer, and it wants them read out"}
+- {who: ALAKAZAM, at: [46, 50], does: stands, path: [], face: up, shy: 3, why: "the clerk. Hasn't used the index in years; the index has been wrong for longer than that"}
+- {who: GULPIN, at: [41, 45], does: stands, path: [], face: up, shy: 3, why: "has had K to M"}
+- {who: SHUCKLE, at: [43, 32], does: sleeps, path: [], face: left, shy: 3, why: "holds the papers down"}
+- {who: DRAKLOAK, at: [38, 28], does: flies, path: [[47, 28], [46, 29], [39, 30]], face: right, shy: 3, why: "fetches what's asked for, or something else that was near it"}
+- {who: ELGYEM, at: [24, 10], does: walks, path: [[28, 10]], face: right, shy: 3, why: "counts the cradles. It gets nineteen, and starts again"}
+- {who: GOLURK, at: [32, 59], does: walks, path: [[32, 48]], face: up, shy: 3, why: "walks the line, on the same orders as the small one at the Black Site"}
+- {who: BELDUM, at: [10, 10], does: flies, path: [[7, 19], [4, 26], [12, 18]], face: down, shy: 3, why: "still puts things back on the shelf they came from, if the shelf is there"}
+- {who: BELDUM, at: [52, 26], does: flies, path: [[58, 18], [60, 25], [55, 34]], face: up, shy: 3, why: "the other one"}
+- {who: UNOWN_9, at: [12, 10], does: flies, path: [[13, 16], [10, 17], [14, 11]], face: down, shy: 3, why: "was on a page once"}
+- {who: UNOWN_23, at: [8, 24], does: flies, path: [[10, 27], [8, 25]], face: down, shy: 3, why: "the same"}
+- {who: UNOWN_16, at: [21, 19], does: flies, path: [[24, 19], [19, 19]], face: down, shy: 3, why: "the same"}
+- {who: UNOWN_6, at: [51, 11], does: flies, path: [[49, 15], [52, 17], [50, 12]], face: down, shy: 3, why: "the same"}
+- {who: UNOWN_21, at: [54, 33], does: flies, path: [[52, 36], [57, 34]], face: down, shy: 3, why: "the same"}
+- {who: UNOWN_1, at: [9, 50], does: flies, path: [[9, 53], [7, 50]], face: down, shy: 3, why: "the same"}
+- {who: UNOWN_24, at: [51, 56], does: flies, path: [[49, 60], [45, 56]], face: down, shy: 3, why: "the same"}

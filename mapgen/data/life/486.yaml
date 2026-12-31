@@ -1,0 +1,21 @@
+# Who lives on map 486.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KINGAMBIT, at: [32, 25], does: stands, path: [], face: down, shy: 3, why: "is the black king"}
+- {who: SALAZZLE, at: [34, 33], does: stands, path: [], face: down, shy: 3, why: "is the black queen, and has just come all the way down the edge"}
+- {who: COPPERAJAH, at: [20, 25], does: stands, path: [], face: down, shy: 3, why: "is a black rook, and has not been needed yet"}
+- {who: MUDSDALE, at: [24, 29], does: stands, path: [], face: down, shy: 3, why: "is the black knight"}
+- {who: BISHARP, at: [22, 27], does: stands, path: [], face: right, shy: 3, why: "is the black bishop, naturally"}
+- {who: PAWNIARD, at: [30, 27], does: stands, path: [], face: down, shy: 3, why: "is a pawn"}
+- {who: PAWNIARD, at: [22, 31], does: stands, path: [], face: down, shy: 3, why: "is a pawn, and has got further than anybody expected"}
+- {who: SLOWKING, at: [32, 39], does: stands, path: [], face: up, shy: 3, why: "is the white king, and it is its move"}
+- {who: NIDOQUEEN, at: [24, 37], does: stands, path: [], face: up, shy: 3, why: "is the white queen, and is tired of waiting"}
+- {who: STONJOURNER, at: [30, 39], does: stands, path: [], face: up, shy: 3, why: "is a white rook"}
+- {who: RAPIDASH, at: [30, 35], does: stands, path: [], face: up, shy: 3, why: "is a white knight"}
+- {who: DELPHOX, at: [20, 35], does: stands, path: [], face: up, shy: 3, why: "is a white bishop"}
+- {who: FALINKS, at: [32, 37], does: stands, path: [], face: up, shy: 3, why: "is all the pawns"}
+- {who: PAWNIARD, at: [20, 40], does: stands, path: [], face: up, shy: 3, why: "was taken on Tuesday and is still going over it"}
+- {who: GALLADE, at: [33, 40], does: stands, path: [], face: up, shy: 3, why: "was the other white knight, and has taken it better"}
+- {who: HITMONLEE, at: [16, 17], does: stands, path: [], face: left, shy: 3, why: "has a foot that wants looking at"}
+- {who: MILOTIC, at: [7, 30], does: swims, path: [[7, 33], [6, 27]], face: down, shy: 3, why: "has the pool to itself"}
+- {who: SNORLAX, at: [48, 34], does: sleeps, path: [], face: down, shy: 3, why: "heard there was a banquet"}
+- {who: DACHSBUN, at: [46, 35], does: stands, path: [], face: down, shy: 3, why: "is in charge of the bread"}
+- {who: GREEDENT, at: [44, 38], does: stands, path: [], face: up, shy: 3, why: "is in charge of whatever falls off the table"}
