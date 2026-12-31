@@ -16,19 +16,19 @@
 - **`prismfall` `gh-pages`:** Live **26/26 Cast Original Portrait v3.1 + 84 OW Studio** (`overworld-redos.html`) + Kanban (`kanban.html`).
 
 ## Active Milestone
-- **REVIEW 94 Shipped:** All genuine Feedback v3 fixes applied cleanly inside Gemini's jurisdiction with zero Claude toe-stepping (`PF-77/78/79` ordered Wave 1 → Wave 2 → Wave 3 behind `PF-76`).
-- **Claude's lane:** Continuing **`PF-76` hand-drawn maps** uninterrupted; explicit Wave 1 (`PF-77`) → Wave 2 (`PF-78`) → Wave 3 (`PF-79`) + `PF-80` ready when Claude picks up wiring.
-- **Reuben's lane:** 5 crisp open rulings from Feedback v3 §4 surfaced (Campfire `+2` vs recognition-only, `PF-76` vs Wave 1 interleave, Orin 4-stage escalation, `:ch14_gate_order` weighed in `085` vs world-only, `v8_spec.py --check` failing on `--theirs`).
+- **REVIEW 94 + `PF-70` Shipped:** Feedback v3 fixes applied inside Gemini's jurisdiction (`PF-77/78/79` ordered Wave 1 → Wave 2 → Wave 3 behind `PF-76`), AND **`PF-70` DONE** (`art/previews/33_gemini_dorian.gif` & `33_gemini_tamsin.gif` repacked bit-exact losslessly, `alpha_mismatch=0`, `max_rgb_err=0`).
+- **Auto-Scheduled Post-NB3-Cooldown (`08:35 PST` / `16:35 UTC`, trigger `2e252d87`):** **`PF-63`** (Altar Floor 3-stage battleback — Step 1 visual/camera study complete) + **`PF-75a`** (`field_starlight_hd.png` baked purple disc at `x=388..664, y=312..438` NanoBanana 4-layer removal). **`PF-75b`** (`LEADER_DORIAN.png` 7 white dots/frame + newly found `F04–F14` detached dark fragments) deferred honestly to full NanoBanana redo under **`PF-25`** (Zero Code-Generated Pixel Art Law).
+- **Claude's lane:** Continuing **`PF-76` hand-drawn maps** uninterrupted; Wave 1 (`PF-77`) → Wave 2 (`PF-78`) → Wave 3 (`PF-79`) + `PF-80` ready.
 
 ## Exact Technical State
 - **Permanent 2026-12-27/31 Craft & Governance Locks (`GEMINI.md`, `prismfall-brain`, `prismfall-portrait-standard` v3.1):**
   1. **Hard Wiring-First Cap (2026-12-31):** Zero new unwired multi-chapter story scriptbooks queued onto Claude until Wave 1 (`PF-77`) & Wave 2 (`PF-78`) are wired & playtested.
-  2. **Strict OW/Portrait Jurisdiction + 1-by-1 Solo Craft + Original Portraits v3.1:** Edits ONLY `graphics/Characters/` and `graphics/Portraits/`; 4 Hard Gates; auto-schedule `create_trigger` on NB3 quota cooldown.
+  2. **Zero Code-Generated Pixel Art Law (2026-12-31):** ONLY NanoBanana (`generate_image`) may create/edit/clean up any sprite or battleback art pixels; zero Python pixel painting/cleanup.
   3. **Hard `v8_spec` Red Gate:** `check_brain.py --check` hard-fails on `v8_spec.py --theirs > 0` across `repo` and `pf_wt`.
 - **Checks green:** `check_ch14_scriptbook.py` OK, `check_ch18_19_scriptbook.py` OK, `v8_spec.py --check` & `--theirs` (`0`/`0`), `endings_v7_audit.py --check` OK, `kanban.py check` OK, `check_brain.py --check` PASSED.
 - **Boundaries:** Push only from `/home/antigravity/pf_wt`. Claude owns `plugins/ pbs/ design/ tools/ mapgen/layouts/story_*.py mapgen/natural/ CANON.md`. Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, partial `trainers_needed.txt`.
 
-## Next Milestone (Zero-Claude-Wiring Direct Gemini Deliverables)
-1. **Direct Art / Bug Deliverables (Zero Wiring Debt):** **`PF-63`** (Altar Floor 3-stage battleback `field_altar_floor_{tide,eclipse,dawn}.png` — `V8_SPEC` §5 paper item!), **`PF-75`/`PF-70`** (`field_starlight_hd.png` purple disc, `LEADER_DORIAN.png` stray white halo, corrupted `33_gemini_dorian/tamsin.gif`), and **Wave C Original Portraits v3.1** (`BASTIAN, YSOLDE, MAGNUS, NYX, CELESTINE, ROWAN`).
+## Next Milestone (Auto-Resumes `2026-12-31T08:35:00-08:00` After NB3 Reset)
+1. **Direct Art / Bug Deliverables (Zero Wiring Debt):** Execute **`PF-63`** (Altar Floor 3-stage battleback) + **`PF-75a`** (`field_starlight_hd.png` NanoBanana sky cleanup) → Adversarial Critic QA → dual-sync & push; plus **Wave C Original Portraits v3.1** (`BASTIAN, YSOLDE, MAGNUS, NYX, CELESTINE, ROWAN`).
 2. **Unpark Ch 5/7/12/15/16/17 density draft (`PF-52`) ONLY after** Waves 1–2 (`PF-77`, `PF-78`) are wired into maps and playtested!
 - **Read first:** `gemini_brain/index.jsonl`, this file, `CANON.md`, `design/V8_SPEC.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/kanban/BOARD.md`.
