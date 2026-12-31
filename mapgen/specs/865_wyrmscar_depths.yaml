@@ -216,7 +216,7 @@ events:
         - tone: [34, 10, -22, 0, 30]
         - {se: Anim/Wind1}
         - {wait: 26}
-        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates weren''t enough. Even a dragon smells when a hunter rots inside.'
         - {se: Anim/HyperBeam}
         - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
         - {script: 'pfm_shake(6, 10, 24)'}
@@ -317,12 +317,12 @@ events:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re burning. You aren''t even going to look.'
           - move:
               who: player
               route: [through_on, down 4, through_off]
               wait: true
-          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - '\pf[SIGRUN,neutral]Sigrun: All seventeen, then. Pilgrim Pass is open. I told them to step aside so some live.'
           - move:
               who: player
               route: [right, down, down, down]
@@ -357,8 +357,8 @@ events:
             who: RB Sigrun (White-Flame altar)
             route: [down, right, turn_up]
             wait: true
-        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
-        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - '\pf[SIGRUN,neutral]Sigrun: Ashkaar lords swore oaths on this slab, \PN. The White Flame strips every lie bare.'
+        - '\pf[SIGRUN,deadpan]Sigrun: Hrothgar marched onto those dunes thinking steel makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
         - {script: 'pfm_shake(4, 9, 34)'}
@@ -379,8 +379,8 @@ events:
         - {script: 'pfm_shake(5, 10, 40)'}
         - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
-        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to ruin! It clears the smoke. Reshiram sees eighteen honest badges!'
+        - '\pf[SIGRUN,angry]Sigrun: Hold your ground, Challenger! Answer the White Flame with everything you brought here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
@@ -429,12 +429,12 @@ events:
               - {script: self.y_offset = 0}
               - wait 2
               wait: true
-          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,happy]Sigrun: Not one step back. Even my father would have dropped his lance watching that.'
           - move:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - '\pf[SIGRUN,neutral]Sigrun: Climb aboard, \PN! Reshiram''s wings can drop us straight onto Ossaria''s war-front!'
           - move:
               who: RB Sigrun (White-Flame altar)
               route:
@@ -529,7 +529,7 @@ events:
         - tone: [34, 10, -22, 0, 30]
         - {se: Anim/Wind1}
         - {wait: 26}
-        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates weren''t enough. Even a dragon smells when a hunter rots inside.'
         - {se: Anim/HyperBeam}
         - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
         - {script: 'pfm_shake(6, 10, 24)'}
@@ -630,12 +630,12 @@ events:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re burning. You aren''t even going to look.'
           - move:
               who: player
               route: [through_on, down 4, through_off]
               wait: true
-          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - '\pf[SIGRUN,neutral]Sigrun: All seventeen, then. Pilgrim Pass is open. I told them to step aside so some live.'
           - move:
               who: player
               route: [right, down, down, down]
@@ -670,8 +670,8 @@ events:
             who: RB Sigrun (White-Flame altar)
             route: [down, right, turn_up]
             wait: true
-        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
-        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - '\pf[SIGRUN,neutral]Sigrun: Ashkaar lords swore oaths on this slab, \PN. The White Flame strips every lie bare.'
+        - '\pf[SIGRUN,deadpan]Sigrun: Hrothgar marched onto those dunes thinking steel makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
         - {script: 'pfm_shake(4, 9, 34)'}
@@ -692,8 +692,8 @@ events:
         - {script: 'pfm_shake(5, 10, 40)'}
         - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
-        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to ruin! It clears the smoke. Reshiram sees eighteen honest badges!'
+        - '\pf[SIGRUN,angry]Sigrun: Hold your ground, Challenger! Answer the White Flame with everything you brought here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
@@ -742,12 +742,12 @@ events:
               - {script: self.y_offset = 0}
               - wait 2
               wait: true
-          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,happy]Sigrun: Not one step back. Even my father would have dropped his lance watching that.'
           - move:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - '\pf[SIGRUN,neutral]Sigrun: Climb aboard, \PN! Reshiram''s wings can drop us straight onto Ossaria''s war-front!'
           - move:
               who: RB Sigrun (White-Flame altar)
               route:
@@ -843,7 +843,7 @@ events:
         - tone: [34, 10, -22, 0, 30]
         - {se: Anim/Wind1}
         - {wait: 26}
-        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates weren''t enough. Even a dragon smells when a hunter rots inside.'
         - {se: Anim/HyperBeam}
         - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
         - {script: 'pfm_shake(6, 10, 24)'}
@@ -944,12 +944,12 @@ events:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re burning. You aren''t even going to look.'
           - move:
               who: player
               route: [through_on, down 4, through_off]
               wait: true
-          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - '\pf[SIGRUN,neutral]Sigrun: All seventeen, then. Pilgrim Pass is open. I told them to step aside so some live.'
           - move:
               who: player
               route: [right, down, down, down]
@@ -984,8 +984,8 @@ events:
             who: RB Sigrun (White-Flame altar)
             route: [down, right, turn_up]
             wait: true
-        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
-        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - '\pf[SIGRUN,neutral]Sigrun: Ashkaar lords swore oaths on this slab, \PN. The White Flame strips every lie bare.'
+        - '\pf[SIGRUN,deadpan]Sigrun: Hrothgar marched onto those dunes thinking steel makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
         - {script: 'pfm_shake(4, 9, 34)'}
@@ -1006,8 +1006,8 @@ events:
         - {script: 'pfm_shake(5, 10, 40)'}
         - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
-        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to ruin! It clears the smoke. Reshiram sees eighteen honest badges!'
+        - '\pf[SIGRUN,angry]Sigrun: Hold your ground, Challenger! Answer the White Flame with everything you brought here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
@@ -1056,12 +1056,12 @@ events:
               - {script: self.y_offset = 0}
               - wait 2
               wait: true
-          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,happy]Sigrun: Not one step back. Even my father would have dropped his lance watching that.'
           - move:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - '\pf[SIGRUN,neutral]Sigrun: Climb aboard, \PN! Reshiram''s wings can drop us straight onto Ossaria''s war-front!'
           - move:
               who: RB Sigrun (White-Flame altar)
               route:
@@ -1157,7 +1157,7 @@ events:
         - tone: [34, 10, -22, 0, 30]
         - {se: Anim/Wind1}
         - {wait: 26}
-        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates weren''t enough. Even a dragon smells when a hunter rots inside.'
         - {se: Anim/HyperBeam}
         - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
         - {script: 'pfm_shake(6, 10, 24)'}
@@ -1258,12 +1258,12 @@ events:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re burning. You aren''t even going to look.'
           - move:
               who: player
               route: [through_on, down 4, through_off]
               wait: true
-          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - '\pf[SIGRUN,neutral]Sigrun: All seventeen, then. Pilgrim Pass is open. I told them to step aside so some live.'
           - move:
               who: player
               route: [right, down, down, down]
@@ -1298,8 +1298,8 @@ events:
             who: RB Sigrun (White-Flame altar)
             route: [down, right, turn_up]
             wait: true
-        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
-        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - '\pf[SIGRUN,neutral]Sigrun: Ashkaar lords swore oaths on this slab, \PN. The White Flame strips every lie bare.'
+        - '\pf[SIGRUN,deadpan]Sigrun: Hrothgar marched onto those dunes thinking steel makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
         - {script: 'pfm_shake(4, 9, 34)'}
@@ -1320,8 +1320,8 @@ events:
         - {script: 'pfm_shake(5, 10, 40)'}
         - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
-        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to ruin! It clears the smoke. Reshiram sees eighteen honest badges!'
+        - '\pf[SIGRUN,angry]Sigrun: Hold your ground, Challenger! Answer the White Flame with everything you brought here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
@@ -1370,12 +1370,12 @@ events:
               - {script: self.y_offset = 0}
               - wait 2
               wait: true
-          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,happy]Sigrun: Not one step back. Even my father would have dropped his lance watching that.'
           - move:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - '\pf[SIGRUN,neutral]Sigrun: Climb aboard, \PN! Reshiram''s wings can drop us straight onto Ossaria''s war-front!'
           - move:
               who: RB Sigrun (White-Flame altar)
               route:
@@ -1471,7 +1471,7 @@ events:
         - tone: [34, 10, -22, 0, 30]
         - {se: Anim/Wind1}
         - {wait: 26}
-        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates weren''t enough. Even a dragon smells when a hunter rots inside.'
         - {se: Anim/HyperBeam}
         - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
         - {script: 'pfm_shake(6, 10, 24)'}
@@ -1572,12 +1572,12 @@ events:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re burning. You aren''t even going to look.'
           - move:
               who: player
               route: [through_on, down 4, through_off]
               wait: true
-          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - '\pf[SIGRUN,neutral]Sigrun: All seventeen, then. Pilgrim Pass is open. I told them to step aside so some live.'
           - move:
               who: player
               route: [right, down, down, down]
@@ -1612,8 +1612,8 @@ events:
             who: RB Sigrun (White-Flame altar)
             route: [down, right, turn_up]
             wait: true
-        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
-        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - '\pf[SIGRUN,neutral]Sigrun: Ashkaar lords swore oaths on this slab, \PN. The White Flame strips every lie bare.'
+        - '\pf[SIGRUN,deadpan]Sigrun: Hrothgar marched onto those dunes thinking steel makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
         - {script: 'pfm_shake(4, 9, 34)'}
@@ -1634,8 +1634,8 @@ events:
         - {script: 'pfm_shake(5, 10, 40)'}
         - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
-        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to ruin! It clears the smoke. Reshiram sees eighteen honest badges!'
+        - '\pf[SIGRUN,angry]Sigrun: Hold your ground, Challenger! Answer the White Flame with everything you brought here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
@@ -1684,12 +1684,12 @@ events:
               - {script: self.y_offset = 0}
               - wait 2
               wait: true
-          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,happy]Sigrun: Not one step back. Even my father would have dropped his lance watching that.'
           - move:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - '\pf[SIGRUN,neutral]Sigrun: Climb aboard, \PN! Reshiram''s wings can drop us straight onto Ossaria''s war-front!'
           - move:
               who: RB Sigrun (White-Flame altar)
               route:
@@ -1785,7 +1785,7 @@ events:
         - tone: [34, 10, -22, 0, 30]
         - {se: Anim/Wind1}
         - {wait: 26}
-        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates weren''t enough. Even a dragon smells when a hunter rots inside.'
         - {se: Anim/HyperBeam}
         - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
         - {script: 'pfm_shake(6, 10, 24)'}
@@ -1886,12 +1886,12 @@ events:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re burning. You aren''t even going to look.'
           - move:
               who: player
               route: [through_on, down 4, through_off]
               wait: true
-          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - '\pf[SIGRUN,neutral]Sigrun: All seventeen, then. Pilgrim Pass is open. I told them to step aside so some live.'
           - move:
               who: player
               route: [right, down, down, down]
@@ -1926,8 +1926,8 @@ events:
             who: RB Sigrun (White-Flame altar)
             route: [down, right, turn_up]
             wait: true
-        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
-        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - '\pf[SIGRUN,neutral]Sigrun: Ashkaar lords swore oaths on this slab, \PN. The White Flame strips every lie bare.'
+        - '\pf[SIGRUN,deadpan]Sigrun: Hrothgar marched onto those dunes thinking steel makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
         - {script: 'pfm_shake(4, 9, 34)'}
@@ -1948,8 +1948,8 @@ events:
         - {script: 'pfm_shake(5, 10, 40)'}
         - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
-        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to ruin! It clears the smoke. Reshiram sees eighteen honest badges!'
+        - '\pf[SIGRUN,angry]Sigrun: Hold your ground, Challenger! Answer the White Flame with everything you brought here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
@@ -1998,12 +1998,12 @@ events:
               - {script: self.y_offset = 0}
               - wait 2
               wait: true
-          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,happy]Sigrun: Not one step back. Even my father would have dropped his lance watching that.'
           - move:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - '\pf[SIGRUN,neutral]Sigrun: Climb aboard, \PN! Reshiram''s wings can drop us straight onto Ossaria''s war-front!'
           - move:
               who: RB Sigrun (White-Flame altar)
               route:
@@ -2099,7 +2099,7 @@ events:
         - tone: [34, 10, -22, 0, 30]
         - {se: Anim/Wind1}
         - {wait: 26}
-        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates wasn''t enough for you. Even a dragon knows when a hunter has lost their soul.'
+        - '\pf[SIGRUN,angry]Sigrun: Sixteen stolen Plates weren''t enough. Even a dragon smells when a hunter rots inside.'
         - {se: Anim/HyperBeam}
         - {script: 'pfm_flash(255, 180, 80, 18, 230)'}
         - {script: 'pfm_shake(6, 10, 24)'}
@@ -2200,12 +2200,12 @@ events:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re on fire. ...You''re not even going to look.'
+          - '\pf[SIGRUN,sad]Sigrun: My father''s down on those dunes. They''re burning. You aren''t even going to look.'
           - move:
               who: player
               route: [through_on, down 4, through_off]
               wait: true
-          - '\pf[SIGRUN,neutral]Sigrun: That''s all seventeen, then. The Pilgrim Pass is open. I told them to stand aside. I''d like some of them to live.'
+          - '\pf[SIGRUN,neutral]Sigrun: All seventeen, then. Pilgrim Pass is open. I told them to step aside so some live.'
           - move:
               who: player
               route: [right, down, down, down]
@@ -2240,8 +2240,8 @@ events:
             who: RB Sigrun (White-Flame altar)
             route: [down, right, turn_up]
             wait: true
-        - '\pf[SIGRUN,serious]Sigrun: Ancient Ashkaar lords swore their oaths on this stone, \PN—because the White Flame burns every lie away.'
-        - '\pf[SIGRUN,neutral]Sigrun: My father Hrothgar marched down onto those dunes thinking steel alone makes a king. Let''s wake an older judge.'
+        - '\pf[SIGRUN,neutral]Sigrun: Ashkaar lords swore oaths on this slab, \PN. The White Flame strips every lie bare.'
+        - '\pf[SIGRUN,deadpan]Sigrun: Hrothgar marched onto those dunes thinking steel makes a king. Let''s wake an older judge.'
         - {se: Anim/HyperBeam}
         - {wait: 10}
         - {script: 'pfm_shake(4, 9, 34)'}
@@ -2262,8 +2262,8 @@ events:
         - {script: 'pfm_shake(5, 10, 40)'}
         - {se: Anim/Fire5}
         - {script: 'Prismfall::StageTableau.show("pf_stage_ch18_reshiram", 2.6)'}
-        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to destroy—it burns to clear the smoke! Reshiram recognizes eighteen honest badges!'
-        - '\pf[SIGRUN,serious]Sigrun: Stand your ground, Challenger! Answer the White Flame with everything you carried here!'
+        - '\pf[SIGRUN,happy]Sigrun: Truth doesn''t burn to ruin! It clears the smoke. Reshiram sees eighteen honest badges!'
+        - '\pf[SIGRUN,angry]Sigrun: Hold your ground, Challenger! Answer the White Flame with everything you brought here!'
         - {script: 'Prismfall::StageTableau.hide'}
         - if: Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)
           then:
@@ -2312,12 +2312,12 @@ events:
               - {script: self.y_offset = 0}
               - wait 2
               wait: true
-          - '\pf[SIGRUN,happy]Sigrun: ...Not a single step back. Even my father would''ve dropped his lance watching that.'
+          - '\pf[SIGRUN,happy]Sigrun: Not one step back. Even my father would have dropped his lance watching that.'
           - move:
               who: RB Sigrun (White-Flame altar)
               route: [turn_right]
               wait: true
-          - '\pf[SIGRUN,serious]Sigrun: Climb aboard, \PN! Reshiram''s wings can carry us straight south over Ossaria''s war-front!'
+          - '\pf[SIGRUN,neutral]Sigrun: Climb aboard, \PN! Reshiram''s wings can drop us straight onto Ossaria''s war-front!'
           - move:
               who: RB Sigrun (White-Flame altar)
               route:
@@ -2435,5 +2435,432 @@ events:
     move: fixed
     cond:
       var: [RB_CH18_STEP, 2]
+  story: reboot_ch18
+- type: event
+  name: RB Sigrun (Causeway)
+  at: [18, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch18_wyrmscar_brief) && choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: right}
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+  story: reboot_ch18
+- type: event
+  name: RB Banner-Runner (Causeway)
+  at: [20, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch18_wyrmscar_brief) && choice(:ch12_ruin_ponr) != :ruin'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_EMBER_RIDER, dir: left}
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+  story: reboot_ch18
+- type: event
+  name: RB Causeway 1
+  at: [17, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch18_wyrmscar_brief) && choice(:ch12_ruin_ponr) != :ruin'}
+    - if: $game_variables[167] == 1 && !pfm?(:rb_ch18_wyrmscar_brief)
+      then:
+      - {script: 'pfm_set(:rb_ch18_wyrmscar_brief)'}
+      - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 18 - $game_player.y   # walk 19,18 8 y
+
+          across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+          down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+          pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
+      - 'Ashkaar Banner-Runner: Lady Sigrun! Your father''s vanguard already crossed onto Ossaria''s dunes!'
+      - 'Ashkaar Banner-Runner: Isenmar''s flood-line is cresting the west berm. Medical sleds are pinned between them!'
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_right]
+          wait: true
+      - '\pf[SIGRUN,angry]Sigrun: Medical sleds? Tell Marshal Kael I gave zero orders to ride down evacuees!'
+      - 'Ashkaar Banner-Runner: The Dominar holds the banner himself, my lady. He says Ashkaar yields no sand to ice.'
+      - '\pf[SIGRUN,deadpan]Sigrun: Pride in a sleet storm. My father would burn the whole coast to win an argument.'
+      - 'Ashkaar Banner-Runner: What answer do I carry back to the ridge?'
+      - '\pf[SIGRUN,neutral]Sigrun: Tell Brann to keep his boots near the front rank. Help is dropping from above.'
+      - 'Ashkaar Banner-Runner: From above? Lady Sigrun, the blizzard grounded every wyvern in Wyrmrest!'
+      - '\pf[SIGRUN,smug]Sigrun: Not every wing answers to a saddle. Ride fast and stay off the center berm.'
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - through_on
+          - {speed: 5}
+          - down 7
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_down]
+          wait: true
+      - {wait: 6}
+      - '\pf[SIGRUN,neutral]Sigrun: You heard him, \PN. My father''s pride is about to hand Orin''s Crucible a bonfire.'
+      - '\pf[SIGRUN,angry]Sigrun: I won''t watch refugees roasted for an old feud. Come up to the altar stone.'
+      - '\pf[SIGRUN,happy]Sigrun: Time to wake the one witness even Dominar Hrothgar cannot shout down.'
+      - move:
+          who: RB Sigrun (Causeway)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
+- type: event
+  name: RB Causeway 2
+  at: [18, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch18_wyrmscar_brief) && choice(:ch12_ruin_ponr) != :ruin'}
+    - if: $game_variables[167] == 1 && !pfm?(:rb_ch18_wyrmscar_brief)
+      then:
+      - {script: 'pfm_set(:rb_ch18_wyrmscar_brief)'}
+      - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 18 - $game_player.y   # walk 19,18 8 y
+
+          across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+          down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+          pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
+      - 'Ashkaar Banner-Runner: Lady Sigrun! Your father''s vanguard already crossed onto Ossaria''s dunes!'
+      - 'Ashkaar Banner-Runner: Isenmar''s flood-line is cresting the west berm. Medical sleds are pinned between them!'
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_right]
+          wait: true
+      - '\pf[SIGRUN,angry]Sigrun: Medical sleds? Tell Marshal Kael I gave zero orders to ride down evacuees!'
+      - 'Ashkaar Banner-Runner: The Dominar holds the banner himself, my lady. He says Ashkaar yields no sand to ice.'
+      - '\pf[SIGRUN,deadpan]Sigrun: Pride in a sleet storm. My father would burn the whole coast to win an argument.'
+      - 'Ashkaar Banner-Runner: What answer do I carry back to the ridge?'
+      - '\pf[SIGRUN,neutral]Sigrun: Tell Brann to keep his boots near the front rank. Help is dropping from above.'
+      - 'Ashkaar Banner-Runner: From above? Lady Sigrun, the blizzard grounded every wyvern in Wyrmrest!'
+      - '\pf[SIGRUN,smug]Sigrun: Not every wing answers to a saddle. Ride fast and stay off the center berm.'
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - through_on
+          - {speed: 5}
+          - down 7
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_down]
+          wait: true
+      - {wait: 6}
+      - '\pf[SIGRUN,neutral]Sigrun: You heard him, \PN. My father''s pride is about to hand Orin''s Crucible a bonfire.'
+      - '\pf[SIGRUN,angry]Sigrun: I won''t watch refugees roasted for an old feud. Come up to the altar stone.'
+      - '\pf[SIGRUN,happy]Sigrun: Time to wake the one witness even Dominar Hrothgar cannot shout down.'
+      - move:
+          who: RB Sigrun (Causeway)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
+- type: event
+  name: RB Causeway 3
+  at: [19, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch18_wyrmscar_brief) && choice(:ch12_ruin_ponr) != :ruin'}
+    - if: $game_variables[167] == 1 && !pfm?(:rb_ch18_wyrmscar_brief)
+      then:
+      - {script: 'pfm_set(:rb_ch18_wyrmscar_brief)'}
+      - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 18 - $game_player.y   # walk 19,18 8 y
+
+          across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+          down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+          pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
+      - 'Ashkaar Banner-Runner: Lady Sigrun! Your father''s vanguard already crossed onto Ossaria''s dunes!'
+      - 'Ashkaar Banner-Runner: Isenmar''s flood-line is cresting the west berm. Medical sleds are pinned between them!'
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_right]
+          wait: true
+      - '\pf[SIGRUN,angry]Sigrun: Medical sleds? Tell Marshal Kael I gave zero orders to ride down evacuees!'
+      - 'Ashkaar Banner-Runner: The Dominar holds the banner himself, my lady. He says Ashkaar yields no sand to ice.'
+      - '\pf[SIGRUN,deadpan]Sigrun: Pride in a sleet storm. My father would burn the whole coast to win an argument.'
+      - 'Ashkaar Banner-Runner: What answer do I carry back to the ridge?'
+      - '\pf[SIGRUN,neutral]Sigrun: Tell Brann to keep his boots near the front rank. Help is dropping from above.'
+      - 'Ashkaar Banner-Runner: From above? Lady Sigrun, the blizzard grounded every wyvern in Wyrmrest!'
+      - '\pf[SIGRUN,smug]Sigrun: Not every wing answers to a saddle. Ride fast and stay off the center berm.'
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - through_on
+          - {speed: 5}
+          - down 7
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_down]
+          wait: true
+      - {wait: 6}
+      - '\pf[SIGRUN,neutral]Sigrun: You heard him, \PN. My father''s pride is about to hand Orin''s Crucible a bonfire.'
+      - '\pf[SIGRUN,angry]Sigrun: I won''t watch refugees roasted for an old feud. Come up to the altar stone.'
+      - '\pf[SIGRUN,happy]Sigrun: Time to wake the one witness even Dominar Hrothgar cannot shout down.'
+      - move:
+          who: RB Sigrun (Causeway)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
+- type: event
+  name: RB Causeway 4
+  at: [20, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch18_wyrmscar_brief) && choice(:ch12_ruin_ponr) != :ruin'}
+    - if: $game_variables[167] == 1 && !pfm?(:rb_ch18_wyrmscar_brief)
+      then:
+      - {script: 'pfm_set(:rb_ch18_wyrmscar_brief)'}
+      - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 18 - $game_player.y   # walk 19,18 8 y
+
+          across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+          down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+          pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
+      - 'Ashkaar Banner-Runner: Lady Sigrun! Your father''s vanguard already crossed onto Ossaria''s dunes!'
+      - 'Ashkaar Banner-Runner: Isenmar''s flood-line is cresting the west berm. Medical sleds are pinned between them!'
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_right]
+          wait: true
+      - '\pf[SIGRUN,angry]Sigrun: Medical sleds? Tell Marshal Kael I gave zero orders to ride down evacuees!'
+      - 'Ashkaar Banner-Runner: The Dominar holds the banner himself, my lady. He says Ashkaar yields no sand to ice.'
+      - '\pf[SIGRUN,deadpan]Sigrun: Pride in a sleet storm. My father would burn the whole coast to win an argument.'
+      - 'Ashkaar Banner-Runner: What answer do I carry back to the ridge?'
+      - '\pf[SIGRUN,neutral]Sigrun: Tell Brann to keep his boots near the front rank. Help is dropping from above.'
+      - 'Ashkaar Banner-Runner: From above? Lady Sigrun, the blizzard grounded every wyvern in Wyrmrest!'
+      - '\pf[SIGRUN,smug]Sigrun: Not every wing answers to a saddle. Ride fast and stay off the center berm.'
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - through_on
+          - {speed: 5}
+          - down 7
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_down]
+          wait: true
+      - {wait: 6}
+      - '\pf[SIGRUN,neutral]Sigrun: You heard him, \PN. My father''s pride is about to hand Orin''s Crucible a bonfire.'
+      - '\pf[SIGRUN,angry]Sigrun: I won''t watch refugees roasted for an old feud. Come up to the altar stone.'
+      - '\pf[SIGRUN,happy]Sigrun: Time to wake the one witness even Dominar Hrothgar cannot shout down.'
+      - move:
+          who: RB Sigrun (Causeway)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
+  story: reboot_ch18
+- type: event
+  name: RB Causeway 5
+  at: [21, 18]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch18_wyrmscar_brief) && choice(:ch12_ruin_ponr) != :ruin'}
+    - if: $game_variables[167] == 1 && !pfm?(:rb_ch18_wyrmscar_brief)
+      then:
+      - {script: 'pfm_set(:rb_ch18_wyrmscar_brief)'}
+      - {script: 'm = PBMoveRoute; dx = 19 - $game_player.x; dy = 18 - $game_player.y   # walk 19,18 8 y
+
+          across = [dx < 0 ? m::LEFT : m::RIGHT] * dx.abs
+
+          down = [dy < 0 ? m::UP : m::DOWN] * dy.abs
+
+          pbMoveRoute($game_player, down + across + [m::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - turn_left
+          - jump: [0, 0]
+          wait: true
+      - 'Ashkaar Banner-Runner: Lady Sigrun! Your father''s vanguard already crossed onto Ossaria''s dunes!'
+      - 'Ashkaar Banner-Runner: Isenmar''s flood-line is cresting the west berm. Medical sleds are pinned between them!'
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_right]
+          wait: true
+      - '\pf[SIGRUN,angry]Sigrun: Medical sleds? Tell Marshal Kael I gave zero orders to ride down evacuees!'
+      - 'Ashkaar Banner-Runner: The Dominar holds the banner himself, my lady. He says Ashkaar yields no sand to ice.'
+      - '\pf[SIGRUN,deadpan]Sigrun: Pride in a sleet storm. My father would burn the whole coast to win an argument.'
+      - 'Ashkaar Banner-Runner: What answer do I carry back to the ridge?'
+      - '\pf[SIGRUN,neutral]Sigrun: Tell Brann to keep his boots near the front rank. Help is dropping from above.'
+      - 'Ashkaar Banner-Runner: From above? Lady Sigrun, the blizzard grounded every wyvern in Wyrmrest!'
+      - '\pf[SIGRUN,smug]Sigrun: Not every wing answers to a saddle. Ride fast and stay off the center berm.'
+      - move:
+          who: RB Banner-Runner (Causeway)
+          route:
+          - through_on
+          - {speed: 5}
+          - down 7
+          - {opacity: 0}
+          wait: false
+      - {wait: 14}
+      - move:
+          who: RB Sigrun (Causeway)
+          route: [turn_down]
+          wait: true
+      - {wait: 6}
+      - '\pf[SIGRUN,neutral]Sigrun: You heard him, \PN. My father''s pride is about to hand Orin''s Crucible a bonfire.'
+      - '\pf[SIGRUN,angry]Sigrun: I won''t watch refugees roasted for an old feud. Come up to the altar stone.'
+      - '\pf[SIGRUN,happy]Sigrun: Time to wake the one witness even Dominar Hrothgar cannot shout down.'
+      - move:
+          who: RB Sigrun (Causeway)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH18_STEP, 2]
+    through: true
   story: reboot_ch18
 raw: data/raw/865.npy

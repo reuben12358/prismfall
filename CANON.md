@@ -14,7 +14,7 @@ document is stale. Numbers (levels, teams, win rates) come from `pbs/trainers.tx
 ## 2. The built story: the reboot (December 2026)
 
 Twenty chapters. Orin Vey, Champion Harlan, the four friends (Tessa, Reid, Mila, Roman), Ilana and Vex as Orin's
-fixers, Dr. Solis. Eleven weighed choices, Vex's five offers, the Festival web, four endings.
+fixers, Dr. Solis. Twelve weighed choices, Vex's five offers, the Festival web, four endings.
 
 | What | Where |
 |---|---|

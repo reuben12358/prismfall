@@ -181,3 +181,29 @@ if defined?(pbMessageDisplay) && !defined?(prismfall_nameplate_pbMessageDisplay)
     end
   end
 end
+
+# The answers too, when they need it (2026-12-31). The game makes a choice box as wide as its longest answer, and one over about 43 letters is wider
+# than the screen: the box started off the left of it and took the first words with it ("Refuse Orin's seat. Let Velmora..." was "e Orin's seat. ...").
+# Such a box is the width of the screen at most, in the narrow face, and whatever is still too long is drawn closer together.
+if defined?(Window_CommandPokemonEx) && !Window_CommandPokemonEx.method_defined?(:prismfall_narrow?)
+  class Window_CommandPokemonEx
+    def prismfall_narrow?; return @prismfall_narrow ? true : false; end
+
+    def resizeToFit(commands, width = nil)
+      super
+      return if self.width <= Graphics.width || !Prismfall::NamePlate::ON
+      @prismfall_narrow = true
+      ruler = Bitmap.new(1, 1)
+      Prismfall::NamePlate.speech_font(ruler)
+      longest = commands.map { |c| ruler.text_size(c).width }.max
+      ruler.dispose
+      self.width = [longest + 32 + SpriteWindow_Base::TEXT_PADDING + self.borderX, Graphics.width].min
+      refresh
+    end
+
+    def drawItem(index, count, rect)
+      Prismfall::NamePlate.speech_font(self.contents) if @prismfall_narrow
+      super
+    end
+  end
+end

@@ -122,10 +122,17 @@ class << DemoRun
     [:tree,     17, 0, 440, "RB Celestine (Great Tree)"],
     [:alone14,  14, 0, 384, nil, { :stand => [12, 14], :flags => [:rb_tessa_split] }],     # Tessa on her own road
     [:treereid, 17, 0, 440, "RB Celestine (Great Tree)", { :set => { :ch8_reids_bridge => :cover } }],
-    [:altar,    18, 1, 865, "RB White-Flame altar 3"],
+    [:runner,   18, 1, 865, "RB Causeway 3"],
+    [:altar,    18, 1, 865, "RB White-Flame altar 3", { :flags => [:rb_ch18_wyrmscar_brief] }],
     [:sands,    18, 2, 920, nil, { :stand => [20, 21], :pov => 10 }],
-    [:front,    18, 3, 920, "RB Glass Dunes front 1"],
-    [:camp,     18, 3, 920, "RB Glass Dunes front 1", { :flags => [:sq_bone_carters_banner_done], :set => { :ch10_standoff => :mediate } }],      # the war stops, and Brann's oven is in camp
+    [:front,    18, 3, 920, nil, { :stand => [12, 15] }],                                  # it starts when you're back on the sands
+    # the fire: Roman tells you, and Mila does; you push back, and you don't
+    [:fireroman, 18, 3, 920, nil, { :stand => [12, 15], :pick => "No\\. Tomorrow I put", :set => { :ch2_moths => :proof, :ch4_lumen_split => :hold_square, :ch6_mirefen_strike => :convoy, :ch8_reids_bridge => :turn_in, :ch9_siege => :vault,
+                                     :ch10_standoff => :hollis, :ch10_mila_split => :stop_solis, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch12_throne => :plate } }],
+    [:firemila, 18, 3, 920, nil, { :stand => [12, 15], :pick => "No\\. Tomorrow somebody", :flags => [:sq_bone_carters_banner_done], :set => { :ch2_moths => :proof, :ch4_lumen_split => :hold_square, :ch6_mirefen_strike => :convoy, :ch8_reids_bridge => :cover, :ch9_siege => :gates,
+                                     :ch10_standoff => :mediate, :ch10_mila_split => :save_frostwick, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch12_throne => :harlan } }],
+    [:fireland, 18, 3, 920, nil, { :stand => [12, 15], :set => { :ch2_moths => :tamsin, :ch6_mirefen_strike => :strike, :ch8_reids_bridge => :let_cross, :ch9_siege => :juno, :ch10_standoff => :mediate, :ch10_kyogre => :stay, :ch11_broadcast => :mila, :ch12_throne => :zygarde } }],
+    [:camp,     18, 3, 920, nil, { :stand => [12, 15], :flags => [:sq_bone_carters_banner_done], :set => { :ch10_standoff => :mediate } }],      # the war stops, and Brann's oven is in camp
     [:gates,    19, 0, 893, "RB Eighteen Gates approach 3"],
     [:steps,    19, 1, 893, "RB Prof. Larch (Coronation steps)"],
     [:bench,    19, 1, 495, "RB Harlan (Processional Plaza)"],

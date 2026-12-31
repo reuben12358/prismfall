@@ -53,7 +53,7 @@ Names nobody uses any more: The Living Migration (1A), The Eighteenth Altar (1B)
 
 | Key | Value | Where |
 |---|---|---|
-| `throne_weight` | 2 | Core 085, the same as any other answer. A tie goes to who you were when you walked in |
+| `throne_weight` | 2 | Core 085, the same as any other answer, the fire included. A tie goes to who you were when you walked in |
 | `tip` | 8 | Core 079 |
 | `offers` | 5 | Core 079, Vex's |
 | `offer_weight` | 2 | Core 079 |
@@ -61,13 +61,15 @@ Names nobody uses any more: The Living Migration (1A), The Eighteenth Altar (1B)
 | `ignition_plates` | 7 | Core 052: that many lost and nobody turns out, and it's a game over. Not on Ruin |
 | `plates_always_lost` | 4 | Core 052 |
 | `seven_ways` | 3 | Core 099: that often on the side of the outer towns, out of four, and the Plates part seven ways in the Open Sky |
-| `histories` | 51,030 | every set of answers a new save can carry past Chapter 16 |
-| `land` | 26.1% | who leads |
-| `people` | 38.0% | |
-| `sums` | 35.9% | |
+| `histories` | 51,030 | every set of answers a new save can carry past Chapter 16: the eleven questions of Chapters 1 to 12 |
+| `land` | 26.4% | who leads in the end: after the fire in Chapter 18, with each of its three answers as likely as the next (153,090 ways). Before it: 26.1, 38.0 and 35.9% |
+| `people` | 37.8% | |
+| `sums` | 35.8% | |
+| `fire_owned` | 100.0% | own who you've been, by the fire (`:ch18_fire`), and you stay who you were |
+| `fire_turns` | 31.8% | push back towards the next one, and it makes you that. These are the stories where the two were level or a point apart; in the other 68.2% you've said it, and your ending is still the one you earned |
 | `nobody_turned_out` | 2.9% | 1D |
 | `door_open` | 5.1% | 1E, if everybody finishes the White Banner. An upper bound |
-| `throne_turns` | 33.9% | another answer at the throne, and nothing else, makes you somebody else |
+| `throne_turns` | 33.9% | another answer at the throne, and nothing else, makes you somebody else (before the fire) |
 | `throne_any` | 5.4% | the throne alone could make you any of the three |
 | `route_2_gate` | 24.9% | |
 | `2A` | 72.8% | of the stories through that gate |
@@ -121,7 +123,11 @@ For a built row the check has to find the words in the file. For a paper row it 
 | and on Ruin, on the step of it | built | `standing order is to blast the Gates shut` | `maps_out/Data/Map380.rxdata` |
 | Juno and Ysolde at the bottom of the stair, after Giratina | built | `Third proof` | `maps_out/Data/Map806.rxdata` |
 | The Quiet Vigil has a lonely pier of its own | built | `Send the quarterly sheets` | `maps_out/Data/Map100.rxdata` |
-| A night by the fire after the war | built | `def camp` | `mapgen/layouts/story_reboot_ch18.py` |
+| A night by the fire after the war | built | `Official verdict` | `maps_out/Data/Map920.rxdata` |
+| By that fire a friend tells you who you've been, from three things you really did; another friend doesn't agree; you own it or push back | built | `say_campfire_deeds(:ROMAN` | `maps_out/Data/Map920.rxdata` |
+| The morning after it, and whether you still stand by what you said | built | `Four acres of dune glass` | `maps_out/Data/Map920.rxdata` |
+| A Banner-Runner with news of the front, on Wyrmscar's causeway | built | `Medical sleds are pinned` | `maps_out/Data/Map865.rxdata` |
+| Dominar Hrothgar speaks when he lowers his banner | built | `I lower this banner` | `maps_out/Data/Map920.rxdata` |
 | The Altar Floor | built | `setBattleRule("field", :ALTAR_FLOOR)` | `plugins/Prismfall Bosses/122_Boss_ArceusEighteen.rb` |
 | On Ruin the Altar Floor is cold: no Plate to take up, and no gift | built | `goes cold on the stone` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
 | The Dawn's gift depends on who you've been | built | `crosses the ring to mend` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |

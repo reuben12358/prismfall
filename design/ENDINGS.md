@@ -15,8 +15,10 @@ The new story (S195). Checked against the built maps, not the scripts. Choice ke
 | **The Hollow Jewel** | Ruin. Pass the tipping point (below), take the Plate in Ch12, and win everything after it. No post-game |
 
 The first three open the post-game. Nobody picks one: `Prismfall::EarnedEnding` (Core 099) reads who you became (Core 085, `WHO_YOU_BECOME.md`).
+The last word on that is in Chapter 18, by the fire on the Rimed Sands: a friend says who you've been, and you own it or push back. Owning it changes nothing. Pushing back only
+makes you somebody else if you were level with that, or a point away (32% of histories).
 Three things change what you see inside whichever it is, and none of them changes which it is. If **nobody turned out for you** in Chapter 16 and you got through anyway
-(2.9%), the case on Tessa's porch stays shut, Harlan and Orin say less, and only Roman and Tessa are on the pier. That's nearly always the Quiet Vigil (1,300 of the 1,458 histories), and somebody who does the sums every single time always gets it: signing for the convoy, guarding the
+(2.9%), the case on Tessa's porch stays shut, Harlan and Orin say less, and only Roman and Tessa are on the pier. That's nearly always the Quiet Vigil (1,300 of the 1,458 histories, before the fire), and somebody who does the sums every single time always gets it: signing for the convoy, guarding the
 vault and stopping Dr. Solis leave no town that owes them anything. If **all three towns** turned out, you told the truth on Reid's bridge, and Astrid respects you
 (5.1%), you can send your friend up to clear the stands and take Dr. Solis and Ilana alone. And if you stood with the outer towns **three times out of four** (the
 dockworkers' survey, Maren's strike, Astrid, Frostwick) the Plates part seven ways as they leave in the Open Sky. That used to be the hidden gate of the Seven Hearths. (Shares count every answer as equally likely. Players don't: see the end of this page.)

@@ -89,3 +89,37 @@ decision of their own.
 **Chapter 11 has one of its own since the evening of 2026-12-23** (`:ch11_broadcast`). Before Mila goes up to the relay she asks whether to say it was Reid who
 pulled the deep-rail codes. *Say all of it* is sums, *leave Reid out of it* is people, *your broadcast, your call; I'll hold the deck* is land. Mina rings in the same night, Rook brings it up in Chapter 15 and Reid in Chapter
 17. (That night the three were at 35, 36 and 29% of 43,740 histories. The numbers now are above, and in `design/V8_SPEC.md`.)
+
+## The fire (2026-12-31, `PF-79`; Gemini's REVIEW 93)
+Until now nothing in the game ever told you which of the three you were, and by the ending it was settled. So the night before Crownhaven, round the skald's fire on the Rimed
+Sands, a friend tells you, from three things you really did, and a friend who doesn't agree answers them. Then it's yours: *that's who I've been*, or *no*, and which of the other two
+you mean to be from tomorrow. It's the twelfth question (`:ch18_fire`) and it weighs 2, like the rest.
+
+- **Who tells you.** Roman, if you gave Reid up on the bridge (he's read Tessa's notes), and Mila won't have it. Otherwise Mila, and it's Reid across the fire. Tessa puts a word in if she's still with you.
+- **What they say you did** (`Beliefs::DEED_LINES`, Core 085): an early one, one from the middle and the latest, out of those that made you who you are. One line for each of the 31 answers, and
+  another for seven of them when the teller was there (`IN_IT`: Mila says "my gran", Roman says "against me"). There are always at least four to choose from.
+- **Owning it changes nothing**, on any history. The friend who doesn't agree says what it's going to cost.
+- **Pushing back** makes you what you said if you were level with it or a point behind (31.8% of histories). If you were two or more away it doesn't: you've said it, and you haven't done it. The friend can tell
+  which it was (`Beliefs.turned?`): "you were halfway there already", or "eighteen badges don't flip on one sentence". So it isn't a menu for the ending, and it isn't a trick either.
+- **What it costs.** Whoever liked you that way is hurt, says so, and turns away from the fire. The other one is glad. They don't agree by the end, and in the morning somebody asks if you still
+  mean it. Chapter 19 brings it up again (`:rb_ch18_fire_defied`).
+- **A save that was never asked is who it always was.** `lead` without an answer at the fire is the rule of 2026-12-27, checked against a copy of it on all 52,488 histories and 4,000 half-finished
+  ones. A save already in Chapter 19 isn't asked.
+- After it: people 37.8%, sums 35.8%, land 26.4% (before it 38.0, 35.9 and 26.1).
+
+What was changed in the deeds so that each is true whenever it's said:
+
+| Answer | It was written | Why it isn't always so | Now |
+|---|---|---|---|
+| `:them` (Ch2) | "...to pull those moth cages open" | if Tessa sprang the ambush, the cages were open already | went back up "for twelve moths in cages" |
+| `:proof` (Ch2) | "left twelve moths caged till dawn so Tessa could map four more woods" | the same: open, and they wouldn't come out | followed the cart, and left them "sat in their cages till morning" |
+| `:strike` (Ch6) | "sent Zenith's barges back dry" | they came for salts; everybody else says empty | "empty" |
+| `:convoy` (Ch6) | "signed Mirefen's quay over so Zenith's convoy could keep Lumen lit" | you signed nothing, and it lit one street (Reid, Ch8; Rook, Ch15) | backed the convoy. "One barge got through, and it lit one street" |
+| `:turn_in` (Ch8) | "on the Ironway Bridge" | it's the Ore-Bridge in the other two, and in the game | "the Ore-Bridge" |
+| `:cover` (Ch8) | "lied to Kaito's face" | Kaito isn't there. It's Tessa: "Don't lie to my face, \PN" | "lied to Tessa's face" |
+| `:gates` (Ch9) | "let Hollis walk off with the Plate" | Juno fought him for it and lost | "and Hollis walked off with the Plate" |
+| `:vault` (Ch9) | "while the market stalls burned" | the stalls stood. The east gate came down, and Perrin's oven was under it | "while the east gate came down on a baker's oven" |
+| `:hollis` (Ch10) | "and shut the northern pass" | he shut the road (Anja, Ch13) | "and he shut the road" |
+| `:save_frostwick` (Ch10) | "rode the sled-track back to Frostwick" | Mila goes down; the scene never shows you there | "picked Frostwick over the Icicle Plate, and Solis crated it up and left" |
+| `:stop_solis` (Ch10) | "while Frostwick's roof fell" | one roof did, the waystation's, and everybody got out | "while a roof came down in Frostwick" |
+| `:ch11_broadcast`, all three | "On Skyreach's roof" | she asks you down in the Mast Ward | "At Skyreach" |
