@@ -74,7 +74,7 @@ h.house('red_cot', 50, 44); h.house('red_shed', 106, 52); h.put('red_shed', 41, 
 for x, y, k in [(x, 58, 'm') for x in range(89, 93)] + [(x, 64, 'm') for x in range(89, 93)] + [(88, y, 'v') for y in (59, 62, 63)] + [(93, y, 'v') for y in range(59, 64)] + [(88, 58, 'w'), (93, 58, 'e'), (88, 64, 'w'), (93, 64, 'e')]: h.tile('nr_wall_' + k, (x, y))      # the walled garden
 for n, x, y in (('pf_well', 45, 49), ('hb_washline', 54, 44), ('hb_crates4', 47, 51), ('pf_hayrick', 39, 45),                       # the yard
                 ('pf_wagon', 62, 41), ('pf_stall2', 67, 48), ('hb_boxes2', 70, 48),                                                            # the hay cart, the farm stand
-                ('hb_keg', 38, 41), ('hb_keg', 39, 41), ('hb_keg', 38, 39), ('nt_stonering', 37, 42),                                         # the potter, by the water and the clay
+                ('hb_keg', 38, 41), ('hb_keg', 39, 41), ('hb_keg', 38, 39), ('wr_firering', 37, 42),                                         # the potter, by the water and the clay
                 ('nr_wall_w', 39, 23), ('nr_wall_e', 40, 23),                                                                                  # the bee wall
                 ('cv_pump', 101, 53), ('hb_barrels', 104, 53), ('hb_barrels', 99, 50), ('hb_cask', 98, 50), ('hb_cask', 97, 51), ('hb_barrel2', 109, 53),          # the press
                 ('hb_plank', 99, 32), ('hb_plank', 103, 34), ('hb_plank', 104, 36),                                                            # what came down off the mill
