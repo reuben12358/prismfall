@@ -1,0 +1,18 @@
+# Who lives on map 243.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: FARFETCHD, at: [15, 14], does: stands, path: [], face: right, shy: 3, why: "next; has been asked if that is a weapon"}
+- {who: MIMIKYU, at: [14, 14], does: stands, path: [], face: right, shy: 3, why: "has just heard what they ask you, and has gone very quiet"}
+- {who: ZORUA, at: [12, 13], does: walks, path: [[2, 13]], face: left, shy: 3, why: "has remembered it left something at home"}
+- {who: GUMSHOOS, at: [3, 16], does: stands, path: [], face: right, shy: 3, why: "the Clerk's; it can always tell"}
+- {who: TAUROS, at: [13, 16], does: stands, path: [], face: right, shy: 3, why: "the Drover's; the wheels are still smoking"}
+- {who: MACHAMP, at: [22, 16], does: stands, path: [], face: left, shy: 3, why: "winds the portcullis up; four arms, two handles"}
+- {who: TALONFLAME, at: [6, 4], does: flies, path: [[13, 1], [20, 6], [9, 8]], face: down, shy: 3, why: "riding the hot air off the lake"}
+- {who: SALANDIT, at: [13, 8], does: stands, path: [], face: up, shy: 3, why: "as near to the lake as it dares"}
+- {who: SLUGMA, at: [11, 8], does: stands, path: [], face: up, shy: 3, why: "wondering if it should"}
+- {who: PONYTA, at: [32, 13], does: stands, path: [], face: up, shy: 3, why: "at the trough"}
+- {who: LILLIPUP, at: [30, 13], does: sleeps, path: [], face: down, shy: 3, why: "the inn's"}
+- {who: RHYDON, at: [32, 17], does: stands, path: [], face: up, shy: 3, why: "was not let any further; it was honest about the statue"}
+- {who: MUNCHLAX, at: [32, 15], does: stands, path: [], face: down, shy: 3, why: "waiting for the pot"}
+- {who: GURDURR, at: [27, 14], does: walks, path: [[33, 14]], face: left, shy: 3, why: "is meant to be mending the wall"}
+- {who: DEINO, at: [25, 15], does: stands, path: [], face: up, shy: 3, why: "the Oath-Guard's; bites anything that says it doesn't bite"}
+- {who: MURKROW, at: [27, 12], does: flies, path: [[10, 16], [31, 17], [18, 13]], face: down, shy: 3, why: "works the queue"}
+- {who: ESPEON, at: [22, 4], does: sleeps, path: [], face: down, shy: 3, why: "the warmest spot on the overlook"}

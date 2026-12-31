@@ -1,0 +1,29 @@
+# Who lives on map 670.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PALOSSAND, at: [13, 8], does: stands, path: [], face: down, shy: 3, why: "has been one of the heaps since spring; the men have started stacking round it"}
+- {who: NUMEL, at: [9, 16], does: stands, path: [], face: right, shy: 3, why: "waiting for the cart to be weighed"}
+- {who: KANGASKHAN, at: [17, 8], does: stands, path: [], face: down, shy: 3, why: "came to help the Orphan-Keeper for a day"}
+- {who: CUBONE, at: [20, 7], does: sleeps, path: [], face: down, shy: 3, why: "sleeps better out here"}
+- {who: PHANPY, at: [23, 6], does: grazes, path: [], face: down, shy: 3, why: "one of the smaller ones"}
+- {who: MAGBY, at: [15, 8], does: stands, path: [], face: up, shy: 3, why: "wants a go on the horse"}
+- {who: CARBINK, at: [29, 15], does: stands, path: [], face: down, shy: 3, why: "sitting in the broken glass, being valuable, waiting for somebody to notice"}
+- {who: CARKOL, at: [33, 17], does: walks, path: [[26, 17]], face: left, shy: 3, why: "fuel; brings itself"}
+- {who: SLUGMA, at: [48, 7], does: stands, path: [], face: down, shy: 3, why: "on the weir, looking at the black side, where its grandmother went"}
+- {who: ELGYEM, at: [64, 12], does: stands, path: [], face: up, shy: 3, why: "is what they saw through the telescope last Tuesday; it came to see who was looking"}
+- {who: GEODUDE, at: [71, 15], does: stands, path: [], face: right, shy: 3, why: "the Quarryman's"}
+- {who: GEODUDE, at: [74, 13], does: stands, path: [], face: down, shy: 3, why: "the Quarryman's as well"}
+- {who: GOLETT, at: [66, 16], does: walks, path: [[53, 16]], face: left, shy: 3, why: "carries slabs from the crane to the guild, and does not drop them"}
+- {who: CAMERUPT, at: [18, 26], does: sleeps, path: [], face: left, shy: 3, why: "walked here from Duneholt with a wagon on"}
+- {who: TRAPINCH, at: [11, 28], does: stands, path: [], face: up, shy: 3, why: "came in with the sand"}
+- {who: HOUNDOOM, at: [8, 28], does: stands, path: [], face: right, shy: 3, why: "the Watchman's"}
+- {who: ROLYCOLY, at: [30, 24], does: stands, path: [], face: up, shy: 3, why: "next to the cold furnace, ready"}
+- {who: MRMIME, at: [38, 46], does: walks, path: [[33, 47]], face: right, shy: 3, why: "carrying a big pane, very carefully; there is no pane"}
+- {who: SUDOWOODO, at: [44, 45], does: stands, path: [], face: up, shy: 3, why: "has never seen a tree that good-looking"}
+- {who: ESPURR, at: [50, 44], does: stands, path: [], face: left, shy: 3, why: "has been staring at the same mirror since they opened, and the mirror is going to blink first"}
+- {who: BRONZOR, at: [48, 44], does: stands, path: [], face: down, shy: 3, why: "one of the mirrors is not a mirror"}
+- {who: ONIX, at: [73, 44], does: stands, path: [], face: left, shy: 3, why: "does the first cut"}
+- {who: RHYHORN, at: [64, 51], does: walks, path: [[58, 49]], face: left, shy: 3, why: "pulls what Onix cuts"}
+- {who: GOLETT, at: [71, 45], does: walks, path: [[62, 45]], face: left, shy: 3, why: "the second shift; there has only ever been one shift"}
+- {who: VIBRAVA, at: [30, 44], does: flies, path: [[8, 37], [20, 53], [44, 34]], face: down, shy: 3, why: "likes the noise its wings make over the glass"}
+- {who: TORKOAL, at: [7, 46], does: sleeps, path: [], face: down, shy: 3, why: "it lives here; it has not occurred to anybody that this may be why the fire went round"}
+- {who: MUDBRAY, at: [67, 26], does: stands, path: [], face: right, shy: 3, why: "in front of the supply wagon, ready since dawn"}
+- {who: GIBLE, at: [61, 50], does: stands, path: [], face: up, shy: 3, why: "has bitten the slab, and is thinking about it"}

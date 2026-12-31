@@ -28,7 +28,6 @@ class Lit(Sketch):
         self.isgreen = green
     def brush(self, L, ts):
         super().brush(L, ts)
-        for x, y in getattr(self, 'knock', ()): L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505              # a door you knock at: there, and shut
         a, b = themes.TINT['street_dusk'][0], themes.TINT['street_warm'][0]
         for z, y, x in np.argwhere((L >= a) & (L < a + 51)):
             if self.lit[y, x]: L[z, y, x] = b + min(int(L[z, y, x]) - a, 48)

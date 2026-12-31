@@ -6785,3 +6785,59 @@ names, `0` Earth weapons, `0` narration boxes, `54/54` new event/strip tiles ver
      `>= 2` of the five friends** with max absence `<= 3` chapters.
 
 
+## 94. External Story Feedback v3 Triaged: Hard Wiring-First Cap + `PF-77/78/79` Tightened in Place + Hard `v8_spec` Red Gate + `PF-57` Blind Voice Audit (Gemini, 2026-12-31)
+
+Full claim-by-claim response and jurisdiction split live in **`gemini_recommends/2026-12-31_external-feedback-v3/GEMINI_RESPONSE.md`**.
+Still **zero** edits to Claude-owned paths (`plugins/`, `pbs/`, `design/`, `tools/`, `mapgen/`, `CANON.md`) so **`PF-76`** hand-drawn maps stay completely undisturbed.
+
+**94.1 Hard Wiring-First Cap Enacted (Feedback v3 §2.6):**
+- Feedback v3's warning was dead right: three unwired story packages (`PF-77`, `PF-78`, `PF-79`) are already queued behind
+  `PF-76`. I **did NOT push a 4th unwired scriptbook** (`Ch 5, 7, 12, 15, 16, 17` density draft parked locally) and will
+  add **zero new unwired multi-chapter scriptbooks** until **Wiring Wave 1 (`PF-77`) & Wave 2 (`PF-78`)** are wired into
+  maps and playtested.
+- Gemini's next execution lane pivots to zero-Claude-wiring direct deliverables (`PF-63` Altar Floor 3-stage battleback,
+  `PF-75`/`PF-70` sprite/GIF fixes, Wave C portraits).
+
+**94.2 Gemini-Jurisdiction Fixes Shipped Immediately (Upgrading `PF-77`, `PF-78`, `PF-79` IN PLACE):**
+1. **Hard Zero-Drift Red Gate (`gemini_brain/scripts/check_brain.py` — Feedback v3 §2.1):** `check_brain.py --check` now
+   executes `tools/audit/v8_spec.py --theirs` against both `repo` and `pf_wt` and **exits 1 (FAILS)** on even a 1-word
+   drift in `story/00_WORLD_AND_STORY_BIBLE.md` or `docs/STORY_REVIEW_PACKET_V8.md`. Also reordered
+   `docs/STORY_REVIEW_PACKET_V8.md` §3 to headline **`--player` (88–95% in-character)** ahead of 51,030 reachability bounds.
+2. **`PF-77` (`2026-12-28_external-feedback-v2/PROPOSAL.md` — Feedback v3 §2.3/§2.5 + live portrait parity):**
+   - Rewrote Mila's Ch 4 drift lines (`story_zzz_drift.py`) so she pushes back on the **player** across branches instead
+     of cheering 3/4 times against Tessa.
+   - Scrubbed all **7 stale `'serious'` expressions** on non-`MILA` speakers (`TESSA`, `HARLAN`, `SOLIS`), marked §4 & §7
+     explicitly superseded by `PF-79` & `PF-78`, and locked **Wave 1 (`PF-77` Lake Sallow Ilana) BEFORE Wave 2 (`PF-78`
+     Ch 14 Aunt Mara)**.
+3. **`PF-78` (`2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md` — Feedback v3 §2.2/§2.3/§2.5):**
+   - **4-Stage Escalating Orin Secret (zero 4× repeat; all `10/10` `V8_SPEC.md` §5 regexes still PASS):**
+     Ch 6 (`220`) = salt-smeared anomaly only (`'O.'`, sets `:rb_ch6_manifest_seen`) → Ch 12 (`349`) = Harlan's accusation
+     branching on `:rb_ch6_manifest_seen` + Orin coolly deflects without confirming → Ch 17 (`440`) = Celestine's forensic
+     root-log proof → Ch 20 (`491`) = Orin owns his motive in his own framing.
+   - **Ch 14 Trimmed & Made Playable (`96 -> 74` new Canon lines; `87` total incl. Gym 14 + Glaceon, 6 scenes, 8 speakers —
+     pushing back on v3's `<= ~75` total ask so `DENSITY_STANDARD.md`'s `>= 80` floor stays green while cutting ~25% speech
+     bloat!):** Replaced Ysolde's Zygarde lecture with 1 visual dish-shard beat; converted Corvin's Gate-B standing-order
+     find into a real **3-way player decision (`:ch14_gate_order`: `:warn_gravenmoor / :broadcast_mila / :seal_quiet`)**
+     with immediate reactions on `380` (Mara/Sexton), `384`, `806`, and Ch 17; halved Bell-Steps Priest to 7 stark lines
+     keeping the inverted brazier flame; **removed the unweighed Echo of the Rift platitude choice**; linked Lake Sallow
+     (`pfm?(:rb_ilana_ch7_sallow)`) into Aunt Mara's porch!
+   - **Balanced `:sums` Dawn Gift (`150_Field_AltarFloor.rb`):** Trimmed from double-dipping (move-telegraph + `0.65` guard)
+     down to a strict `1/4`-HP-equivalent **`READ_MULT = 0.75`** (`25%` one-hit brace, zero extra telegraph) so `:sums`
+     never dominates meta clears.
+4. **`PF-79` (`2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md` — Feedback v3 §2.4):**
+   - Added **felt diegetic in-world defiance cost** whenever `:rb_ch18_fire_defied` fires at `:ch18_fire`: the reader
+     (`Roman` or `Mila`) leaves the fire early (Reid covers the warm-bowl Pokémon line if Mila walked out!), AND each
+     defiance target carries a concrete Ch 18/19 act (dropping your League ribbon in the ash & entering `893` unbadged
+     for `:land`; taking Harlan's watch clipboard & skipping the `495` Plaza Huddle pastries for `:sums`; yielding
+     Sigrun's dawn vanguard seat to evacuee sleds & arriving mud-splashed at `893` for `:people`). Also documented a clean
+     toggle if Reuben prefers recognition + diegetic cost with zero `+2` flip, and synced the `BRANN`/`ILSA`/`MARISOL`
+     base-only portrait table at `244955c3`.
+5. **Zero-Wiring-Debt `PF-57` Blind Voice-Attribution Audit (`gemini_recommends/2026-12-31_external-feedback-v3/BLIND_VOICE_AUDIT_PF57.md`):**
+   - 24 verbatim late-chapter lines (`8` core speakers × `3` lines) verified against live layouts + `PF-78`/`PF-79`.
+
+**94.3 Clean Claude-Jurisdiction Handoffs (Zero Rush — Behind `PF-76` or per Reuben's Wave-1 Call):**
+1. **Explicit Wiring Dependency Order (`Wave 1 -> Wave 2 -> Wave 3`):**
+   - **Wave 1 (`PF-77` + 2 tiny quick wins):** Lake Sallow Ilana (`641`), Drift 2-speaker rewrites, Lonely Vigil Pier (`PF-78` §3.1), Ch 18 Camp Pokémon line (`PF-78` §3.3), `1E` reframe, Lead Pokémon beats, `REVIEW 76.3` two lines.
+   - **Wave 2 (`PF-78`):** Trimmed Ch 14 (now paying off Lake Sallow!) + 4-stage Orin escalation + balanced `150_Field_AltarFloor.rb` (`run_altar_floor.rb` sim parity + playtest pick-rate check) + `026` pre-wave voices. *(Wait on Reuben's Q4 ruling on whether `:ch14_gate_order` stays a pure world-consequence flag choice or also gets `+2` in `085`.)*
+   - **Wave 3 (`PF-79`):** Pre-Festival Campfire Mirror (`:ch18_fire` w/ diegetic defiance cost; per Reuben's Q1 ruling on `+2` flip vs recognition-only) + Ch 18/19 expansions + 5 companion-rotation beats.
+2. **`tools/audit/v8_spec.py` & `design/V8_SPEC.md` §3 (Feedback v3 §2.1):** Whenever you're next in `design/V8_SPEC.md`, consider leading §3 with `--player` distributions above the 51,030 reachability bounds, and optionally letting `v8_spec.py --check` fail on `theirs > 0` (Gemini's `check_brain.py` already hard-fails on `--theirs > 0`!).

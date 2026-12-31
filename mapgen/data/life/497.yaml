@@ -1,0 +1,17 @@
+# Who lives on map 497.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SWINUB, at: [20, 11], does: stands, path: [], face: left, shy: 3, why: "is next: came down with the Isenmar people, and it's the smell"}
+- {who: NUMEL, at: [21, 12], does: stands, path: [], face: left, shy: 3, why: "came with an Ashkaar family; it could walk past the Swinub and has not thought of it"}
+- {who: BUNNELBY, at: [21, 13], does: stands, path: [], face: up, shy: 3, why: "is from Elowen, and is holding a place for six"}
+- {who: CROAGUNK, at: [21, 14], does: stands, path: [], face: up, shy: 3, why: "is from Nadir, and has its own bowl"}
+- {who: TRAPINCH, at: [21, 15], does: stands, path: [], face: up, shy: 3, why: "is from Ossaria, and will have it cold if they've got it"}
+- {who: PACHIRISU, at: [20, 16], does: stands, path: [], face: right, shy: 3, why: "is from Zenith, and this is its second time round"}
+- {who: SLAKOTH, at: [19, 16], does: stands, path: [], face: right, shy: 3, why: "is last, and does not mind"}
+- {who: KRABBY, at: [30, 11], does: stands, path: [], face: left, shy: 3, why: "chops the carrots; nobody taught it"}
+- {who: VULPIX, at: [11, 27], does: stands, path: [], face: left, shy: 3, why: "goes along and lights the ones the wind has had"}
+- {who: EEVEE, at: [5, 24], does: stands, path: [], face: right, shy: 3, turns: false, why: "was the granddaughter's, and sits on her step at the time she used to come in"}
+- {who: GOLETT, at: [7, 16], does: stands, path: [], face: left, shy: 3, turns: false, why: "was laying the wall; it is still waiting for somebody to pass it the next block"}
+- {who: NOCTOWL, at: [3, 9], does: stands, path: [], face: left, shy: 3, why: "sits by the first lantern and looks out for people, all night"}
+- {who: QUAXWELL, at: [21, 24], does: stands, path: [], face: down, shy: 3, why: "does the sheets, very fast and extremely well, and hopes it is being watched"}
+- {who: KOMALA, at: [34, 29], does: sleeps, path: [], face: down, shy: 3, why: "has the cot by the door of the annex; it has had it ten years and nobody has ever seen it awake"}
+- {who: SKITTY, at: [17, 21], does: sleeps, path: [], face: down, shy: 3, why: "sleeps by whichever tent has the fire"}
+- {who: MUDBRAY, at: [41, 11], does: stands, path: [], face: left, shy: 3, why: "brings the blankets round to the Aid House, and has one on"}

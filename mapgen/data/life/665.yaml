@@ -1,0 +1,19 @@
+# Who lives on map 665.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LOTAD, at: [10, 9], does: swims, path: [[10, 9], [12, 9], [11, 10], [10, 10]], face: right, shy: 3, why: "in the only pond in the mountain.  It rained for a week and he came with it"}
+- {who: SUNKERN, at: [9, 6], does: stands, path: [], face: up, shy: 3, why: "blew in as a seed.  Looks up all day at the place it came from"}
+- {who: SUNKERN, at: [14, 13], does: stands, path: [], face: up, shy: 3, why: "the same, off the same flower"}
+- {who: COTTONEE, at: [13, 8], does: flies, path: [[13, 8], [15, 7], [16, 9], [13, 10], [11, 7]], face: down, shy: 3, why: "on its way down the shaft.  The warm air from the floor keeps taking it back up again"}
+- {who: SHROOMISH, at: [8, 12], does: sleeps, path: [], face: right, shy: 3, why: "in the shade of the one tree, where it's never dry"}
+- {who: CRUSTLE, at: [13, 21], does: stands, path: [], face: left, shy: 3, why: "has a piece of the horn on for a house.  It's the only one here that thinks the horn coming down was good news"}
+- {who: CARKOL, at: [11, 20], does: stands, path: [], face: up, shy: 3, why: "stands just where the rain stops, and hisses"}
+- {who: MAGMAR, at: [9, 14], does: stands, path: [], face: right, shy: 3, why: "has been trying to set light to the grass.  It's wet.  It can't make it out"}
+- {who: GRAVELER, at: [6, 30], does: stands, path: [], face: right, shy: 3, why: "one end of a game: they roll the small one across to each other"}
+- {who: GEODUDE, at: [8, 30], does: walks, path: [[8, 30], [8, 33], [7, 34], [8, 33]], face: down, shy: 3, why: "the small one"}
+- {who: GRAVELER, at: [7, 35], does: stands, path: [], face: up, shy: 3, why: "the other end of it"}
+- {who: MAGNEMITE, at: [31, 18], does: stands, path: [], face: down, shy: 3, why: "stuck to the Directorate's rig by its own choosing"}
+- {who: MAGNEMITE, at: [36, 18], does: flies, path: [[36, 18], [34, 18], [32, 17], [34, 16]], face: left, shy: 3, why: "wants its turn"}
+- {who: DRIFLOON, at: [43, 7], does: flies, path: [[43, 7], [48, 6], [49, 10], [44, 11], [40, 9]], face: right, shy: 3, why: "goes up on the hot air over the east throat and never gets to the top before it cools"}
+- {who: FLETCHLING, at: [43, 25], does: stands, path: [], face: right, shy: 3, why: "fell out of a nest a long way up.  It's warm, it's fed, and it's stopped shouting"}
+- {who: MAGMORTAR, at: [40, 38], does: sleeps, path: [], face: left, shy: 3, why: "asleep with both its arms in the lake, cooling them"}
+- {who: TORRACAT, at: [24, 43], does: sleeps, path: [], face: left, shy: 3, why: "the vent-watcher's.  It has the warm side of the brazier, and he has the other"}
+- {who: MACHOKE, at: [30, 46], does: stands, path: [], face: left, shy: 3, why: "brings the coal up.  He's done the stairs eleven times today and he's having a minute"}

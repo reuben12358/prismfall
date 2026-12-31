@@ -50,7 +50,7 @@ events:
   post: false
   text: An iron cage, the kind they keep hawks in, made larger.
 raw: data/raw/928.npy
-tileset: 59
+tileset: 56
 events:
 - type: exit
   at: [11, 16]

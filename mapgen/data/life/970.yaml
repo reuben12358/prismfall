@@ -1,0 +1,23 @@
+# Who lives on map 970.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TIMBURR, at: [25, 29], does: walks, path: [[19, 29]], face: down, shy: 3, why: "carries the boards to the shed, one at a time"}
+- {who: GURDURR, at: [24, 27], does: stands, path: [], face: left, shy: 3, why: "says how it should be stacked"}
+- {who: BIDOOF, at: [17, 28], does: stands, path: [], face: right, shy: 3, why: "has been told about the deck"}
+- {who: GLAMEOW, at: [11, 33], does: sleeps, path: [], face: down, shy: 3, why: "on the tavern step"}
+- {who: OCTILLERY, at: [45, 29], does: stands, path: [], face: left, shy: 3, why: "has its eye on the fish table"}
+- {who: YAMPER, at: [36, 39], does: walks, path: [[45, 38]], face: down, shy: 3, why: "after the gulls"}
+- {who: MUDSDALE, at: [16, 40], does: walks, path: [[29, 41]], face: down, shy: 3, why: "pulls the shrimp net at low water"}
+- {who: SANDYGAST, at: [29, 40], does: stands, path: [], face: down, shy: 3, why: "somebody built it this morning and it has stayed"}
+- {who: WIGLETT, at: [47, 40], does: bolts, path: [], face: down, shy: 3, why: "down its hole"}
+- {who: WIGLETT, at: [49, 41], does: bolts, path: [], face: down, shy: 3, why: "down its hole"}
+- {who: WIGLETT, at: [50, 40], does: bolts, path: [], face: down, shy: 3, why: "down its hole"}
+- {who: WIMPOD, at: [9, 40], does: bolts, path: [], face: down, shy: 3, why: "lives under the stern"}
+- {who: WIMPOD, at: [11, 41], does: bolts, path: [], face: down, shy: 3, why: "and so does this"}
+- {who: STARYU, at: [9, 16], does: swims, path: [[9, 18]], face: down, shy: 3, why: "forgotten by the tide"}
+- {who: CLOYSTER, at: [52, 39], does: swims, path: [[53, 39]], face: down, shy: 3, why: "shut until further notice"}
+- {who: CORSOLA, at: [43, 41], does: swims, path: [[44, 41]], face: down, shy: 3, why: "in the best pool"}
+- {who: DWEBBLE, at: [48, 22], does: stands, path: [], face: left, shy: 3, why: "wears a brass lamp off the cutter"}
+- {who: BINACLE, at: [51, 20], does: stands, path: [], face: down, shy: 3, why: "holds on"}
+- {who: KLAWF, at: [37, 14], does: stands, path: [], face: down, shy: 3, why: "walks up and down the cliff as if it were flat"}
+- {who: WATTREL, at: [36, 7], does: stands, path: [], face: right, shy: 3, why: "waits for wind"}
+- {who: WATTREL, at: [56, 40], does: flies, path: [[61, 34], [59, 20], [53, 12]], face: down, shy: 3, why: "has found some, and is taking a fish home"}
+- {who: SHARPEDO, at: [2, 12], does: swims, path: [[2, 23]], face: down, shy: 3, why: "goes up and down, waiting for the tide"}

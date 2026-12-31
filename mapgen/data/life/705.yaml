@@ -1,0 +1,15 @@
+# Who lives on map 705.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CORVISQUIRE, at: [23, 10], does: stands, path: [], face: right, shy: 3, why: "Bryn's.  It carries what she counts down the mountain, and brings the answer back"}
+- {who: EISCUE, at: [22, 35], does: stands, path: [], face: down, shy: 3, why: "in a line behind the rock.  The one at the front's the only one that's cold, and they take turns"}
+- {who: EISCUE, at: [21, 36], does: stands, path: [], face: down, shy: 3, why: "in a line behind the rock.  The one at the front's the only one that's cold, and they take turns"}
+- {who: EISCUE, at: [20, 37], does: stands, path: [], face: down, shy: 3, why: "in a line behind the rock.  The one at the front's the only one that's cold, and they take turns"}
+- {who: EISCUE, at: [19, 38], does: stands, path: [], face: down, shy: 3, why: "in a line behind the rock.  The one at the front's the only one that's cold, and they take turns"}
+- {who: BEARTIC, at: [11, 34], does: sleeps, path: [], face: left, shy: 3, why: "asleep on the windy side of its cubs"}
+- {who: CUBCHOO, at: [10, 35], does: stands, path: [], face: right, shy: 3, why: "out of the wind"}
+- {who: CUBCHOO, at: [9, 36], does: stands, path: [], face: up, shy: 3, why: "out of the wind"}
+- {who: SANDSHREW_1, at: [38, 30], does: walks, path: [[38, 30], [34, 36], [31, 42]], face: left, shy: 3, why: "curled up and blowing down the hall.  It'll walk back up and do it again"}
+- {who: SANDSHREW_1, at: [41, 32], does: stands, path: [], face: left, shy: 3, why: "next go"}
+- {who: CRABOMINABLE, at: [40, 43], does: stands, path: [], face: down, shy: 3, why: "digging out its front door, again"}
+- {who: CRYOGONAL, at: [30, 26], does: flies, path: [[30, 26], [24, 36], [14, 36], [8, 30]], face: down, shy: 3, why: "the only thing up here that likes it: it goes where the wind goes"}
+- {who: BERGMITE, at: [45, 31], does: stands, path: [], face: up, shy: 3, why: "gets bigger on the windy side"}
+- {who: DELIBIRD, at: [25, 44], does: stands, path: [], face: left, shy: 3, why: "at the fire, waiting for a better day"}

@@ -1,0 +1,18 @@
+# Who lives on map 688.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CARBINK, at: [33, 27], does: stands, path: [], face: down, shy: 3, why: "in the front row, in a gap, being very still"}
+- {who: GASTLY, at: [41, 21], does: stands, path: [], face: down, shy: 3, why: "in the back row; it came with somebody"}
+- {who: GASTLY, at: [33, 25], does: stands, path: [], face: down, shy: 3, why: "a good seat, on the aisle side"}
+- {who: WHISMUR, at: [25, 45], does: stands, path: [], face: up, shy: 3, why: "heard it from the Tailings, and has not made a sound since it sat down"}
+- {who: NOIBAT, at: [24, 20], does: flies, path: [[20, 40], [52, 44], [54, 24], [24, 20]], face: down, shy: 3, why: "round and round the bowl; it can see every one of them"}
+- {who: HITMONTOP, at: [36, 36], does: grazes, path: [], face: down, shy: 3, why: "practises, and stops, and listens, and practises"}
+- {who: MACHOP, at: [29, 32], does: stands, path: [], face: right, shy: 3, why: "sparring"}
+- {who: TYROGUE, at: [30, 32], does: stands, path: [], face: left, shy: 3, why: "sparring; thinks the noise is for him"}
+- {who: MIENSHAO, at: [60, 33], does: stands, path: [], face: left, shy: 3, why: "watches from the ring outside, on one leg"}
+- {who: MEDICHAM, at: [13, 34], does: stands, path: [], face: right, shy: 3, why: "opposite; they are not speaking"}
+- {who: CHATOT, at: [35, 30], does: stands, path: [], face: down, shy: 3, why: "by the bell.  Says what the stone says, a bit wrong"}
+- {who: LUCARIO, at: [33, 16], does: stands, path: [], face: down, shy: 3, why: "can feel how many there are"}
+- {who: PANGORO, at: [45, 14], does: stands, path: [], face: up, shy: 3, why: "in the queue for the pie stall, which shut thirty years ago"}
+- {who: SABLEYE, at: [50, 16], does: stands, path: [], face: right, shy: 3, why: "eating the seam from the top end"}
+- {who: DUSCLOPS, at: [40, 48], does: stands, path: [], face: up, shy: 3, why: "shows people to their seats"}
+- {who: STUFFUL, at: [57, 14], does: grazes, path: [], face: down, shy: 3, why: "has found the soft grass"}
+- {who: CUBONE, at: [14, 20], does: grazes, path: [], face: down, shy: 3, why: "bangs its bone on the wall and gets an answer"}

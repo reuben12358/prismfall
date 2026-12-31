@@ -1,0 +1,23 @@
+# Who lives on map 499.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ARIADOS, at: [16, 16], does: stands, path: [], face: down, shy: 3, why: "does the other loom, eight threads at a time"}
+- {who: FLAPPLE, at: [3, 21], does: stands, path: [], face: left, shy: 3, why: "minds the cider and is a good part of the way down it"}
+- {who: SNORLAX, at: [23, 19], does: stands, path: [], face: left, shy: 3, why: "has been moved on from every other stall"}
+- {who: CETODDLE, at: [15, 26], does: walks, path: [[19, 26]], face: right, shy: 3, why: "goes across the ice on its front"}
+- {who: CETODDLE, at: [19, 28], does: walks, path: [[15, 28]], face: left, shy: 3, why: "comes back the other way"}
+- {who: WALREIN, at: [19, 30], does: sleeps, path: [], face: down, shy: 3, why: "is what they brought to impress people"}
+- {who: SNEASEL, at: [11, 32], does: stands, path: [], face: down, shy: 3, why: "has its toes on the line"}
+- {who: CHARCADET, at: [11, 34], does: stands, path: [], face: up, shy: 3, why: "has its toes on the other side of it"}
+- {who: TORKOAL, at: [19, 36], does: stands, path: [], face: down, shy: 3, why: "is boiling the tea; it is for both of them"}
+- {who: NOIVERN, at: [12, 35], does: flies, path: [[22, 32], [18, 42], [6, 40]], face: right, shy: 3, why: "is not allowed over anybody else, and keeps forgetting"}
+- {who: TOXTRICITY, at: [37, 35], does: stands, path: [], face: down, shy: 3, why: "is the band"}
+- {who: GARBODOR, at: [24, 40], does: stands, path: [], face: right, shy: 3, why: "was asked not to come"}
+- {who: GOTHITELLE, at: [47, 37], does: stands, path: [], face: up, shy: 3, why: "is in front of the glass and will be some time"}
+- {who: POLTEAGEIST, at: [46, 34], does: stands, path: [], face: left, shy: 3, why: "takes the tea round"}
+- {who: MARACTUS, at: [40, 28], does: stands, path: [], face: right, shy: 3, why: "shakes"}
+- {who: MARACTUS, at: [41, 28], does: stands, path: [], face: left, shy: 3, why: "shakes back"}
+- {who: HIPPOWDON, at: [41, 30], does: stands, path: [], face: up, shy: 3, why: "has seen the well, and is not going to be the one to say it"}
+- {who: MAGNEZONE, at: [50, 14], does: flies, path: [[54, 12], [46, 12]], face: right, shy: 3, why: "holds the tram up, so that it hums"}
+- {who: TOGEDEMARU, at: [53, 12], does: sleeps, path: [], face: down, shy: 3, why: "sleeps against the pylon, for the warmth"}
+- {who: BISHARP, at: [26, 15], does: stands, path: [], face: down, shy: 3, why: "stands at the bottom of the steps and would like to see everybody's pass"}
+- {who: MRMIME, at: [39, 9], does: stands, path: [], face: right, shy: 3, why: "is directing the pageant from behind the director"}
+- {who: DRIFLOON, at: [25, 20], does: flies, path: [[35, 19], [34, 27], [26, 26]], face: right, shy: 3, why: "got away from the balloon man"}

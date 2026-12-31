@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-30T14:37:56Z",
-    "base_commit": "abeabd1f",
+    "updated_at": "2026-12-31T13:06:36Z",
+    "base_commit": "70f0cd05",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 81,
@@ -409,7 +409,8 @@
       "summary": "Legacy 2px stretch-idle trainer strips need personalized, poised B2W2 animations (0a598a2 reverted an earlier Gym 18 attempt). 7 Gym Leaders & 3 Players also remain open.",
       "details": [
         "Strictly enforce V6/V7 golden law: 0 AI redraw on F1-F15, 0px foot/head drift, pixel-locked body, distinct silhouettes/rhythms, benchmarked against official B2W2 fronts.",
-        "NEVER alter 12 locked Gym Leaders or PLAYER_A/C/F F0 idle art; open redesign slots are DORIAN, TAMSIN, MARISOL, SAHAR, JUNO, ODESSA, SIGRUN & PLAYER_B/D/E."
+        "NEVER alter 12 locked Gym Leaders or PLAYER_A/C/F F0 idle art; open redesign slots are DORIAN, TAMSIN, MARISOL, SAHAR, JUNO, ODESSA, SIGRUN & PLAYER_B/D/E.",
+        "[2026-12-31] 2026-12-31 audit (from PF-75): LEADER_DORIAN.png has 6-7 exterior 2x2 white dots/frame clinging directly to #16101c outline PLUS 1-3 floating detached #16101c dark fragments in F04-F14 (x=96..103, y=86..113) -> fix via full NanoBanana coherent-sheet redo here, never Python cleanup."
       ],
       "refs": [
         "TODO_QUOTA.md L113",
@@ -822,7 +823,8 @@
         "[2026-12-27] Gemini, REVIEW 74: Ch20 full scenes & distinct pier epilogues delivered (PF-65); next priority per Claude's 73.7 story floor is Ch18 (26 lines + Rimed Sands camp breather EX-17) then Ch14 (31 lines), folding in Interaction Craft Study & PF-57 blind attribution.",
         "[2026-12-28] Gemini, REVIEW 91: 5 late-chapter light/comedy beats (Ch12/14/15/18/19) & active-land drift/Ilana Ch7/Ch9 Prism Falls delivered in external-feedback-v2/PROPOSAL.md (PF-77). Next Gemini Pass 2: Ch18 (26 lines) & Ch14 (31 lines) full scenes + organic voice passes.",
         "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: Ch 14 (thinnest chapter at 32 lines / 3 people per fixed counter) full expansion (96 Canon lines / 6 scenes / 8 speakers) + Ch 1-20 Companion Rotation Table delivered in PF-78. Next Gemini chapters: Ch 19 (39 lines) and Ch 18 (51 lines).",
-        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Ch 18 (51->106 Canon lines, 6 scenes) and Ch 19 (39->97 Canon lines, 6 scenes, 5/5 friends) + remaining 5 companion-rotation beats (Ch 3/7/12/13/15) delivered in PF-79. Remaining below-80 chapters: Ch 7 (63), Ch 15 (67), Ch 16 (68), Ch 17 (71), Ch 12 (76), Ch 5 (79)."
+        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Ch 18 (51->106 Canon lines, 6 scenes) and Ch 19 (39->97 Canon lines, 6 scenes, 5/5 friends) + remaining 5 companion-rotation beats (Ch 3/7/12/13/15) delivered in PF-79. Remaining below-80 chapters: Ch 7 (63), Ch 15 (67), Ch 16 (68), Ch 17 (71), Ch 12 (76), Ch 5 (79).",
+        "[2026-12-31] REVIEW 94 Hard Wiring-First Cap (Feedback v3 §2.6): Ch5/7/12/15/16/17 density draft parked locally (NOT piled onto Claude). Zero new unwired scriptbooks until Waves 1-2 (PF-77/PF-78) are wired & playtested!"
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/AUDIT.md"
@@ -842,7 +844,8 @@
       "summary": "Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit.",
       "details": [
         "Outside review 1.8a, measured (REVIEW 70.5). Test: hide the names on twenty late lines; each of the four friends, Orin, Harlan and Ilana must be identifiable. Do it inside each chapter's PF-52 pass.",
-        "[2026-12-27] Gemini, REVIEW 74: primary-source craft study complete (CHARACTER_INTERACTION_CRAFT_STUDY.md: 36 URLs, 81 verbatim quotes, 8 laws, 28 exchanges). STORY_ACE_BREAKS overhaul handed to Claude (PF-66); apply blind-attribution + sparing profanity tiers across remaining chapter passes."
+        "[2026-12-27] Gemini, REVIEW 74: primary-source craft study complete (CHARACTER_INTERACTION_CRAFT_STUDY.md: 36 URLs, 81 verbatim quotes, 8 laws, 28 exchanges). STORY_ACE_BREAKS overhaul handed to Claude (PF-66); apply blind-attribution + sparing profanity tiers across remaining chapter passes.",
+        "[2026-12-31] REVIEW 94: published zero-wiring-debt 24-line Blind Voice-Attribution Audit (8 core voices x 3 verbatim late-chapter lines) in gemini_recommends/2026-12-31_external-feedback-v3/BLIND_VOICE_AUDIT_PF57.md."
       ],
       "refs": [
         "gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a"
@@ -886,7 +889,8 @@
       "summary": "Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced.",
       "details": [
         "Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced.",
-        "[2026-12-27] Gemini, REVIEW 74: all 5 Altar Floor combat lines delivered in SCRIPTBOOK.md §A.5 (wired by Claude under PF-64). Only the 3-stage backdrop (field_altar_floor, _2, _3) remains on Gemini Art."
+        "[2026-12-27] Gemini, REVIEW 74: all 5 Altar Floor combat lines delivered in SCRIPTBOOK.md §A.5 (wired by Claude under PF-64). Only the 3-stage backdrop (field_altar_floor, _2, _3) remains on Gemini Art.",
+        "[2026-12-31] 2026-12-31: Step 1 visual/geometry study complete (EBDX 864x693 / 512x384 viewport & horizon locks verified vs field_prism_arena_hd, field_grand_stage_1..3, field_hollow_cathedral_consecrated); NanoBanana 3-stage generation (Tide/Eclipse/Dawn) auto-scheduled 08:35 PST after NB3 quota cooldown."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 73.2"
@@ -912,25 +916,6 @@
       ]
     },
     {
-      "id": "PF-70",
-      "col": "backlog",
-      "agent": "gemini-art",
-      "handoff": "Gemini · Art/Media owns execution",
-      "prio": "P2",
-      "cat": "Art & Media",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-27",
-      "title": "Regenerate Corrupted art/previews/33_gemini_dorian.gif & 33_gemini_tamsin.gif",
-      "summary": "Stale preview GIFs art/previews/33_gemini_dorian.gif and 33_gemini_tamsin.gif have corrupted neon-green/magenta palettes even though canonical graphics/Trainers/LEADER_DORIAN.png and LEADER_TAMSIN.png are clean.",
-      "details": [
-        "Discovered during showcase asset curation; rebuild or purge both stale preview GIFs so future tools and studios do not accidentally pull corrupted previews."
-      ],
-      "refs": [
-        "art/previews/33_gemini_dorian.gif"
-      ]
-    },
-    {
       "id": "PF-75",
       "col": "backlog",
       "agent": "gemini-art",
@@ -943,7 +928,8 @@
       "title": "Clean baked purple disc in field_starlight_hd.png & stray white halo pixels in LEADER_DORIAN.png",
       "summary": "field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix).",
       "details": [
-        "field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix)."
+        "field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix).",
+        "[2026-12-31] 2026-12-31 audit: (a) field_starlight_hd.png baked purple disc mapped at x=388..664, y=312..438 straddling 4 layers (Milky Way, horizon glow, mountain peaks, cloud sea) + redundant RGBA alpha -> NanoBanana visual removal auto-scheduled 08:35 PST after NB3 cooldown; (b) LEADER_DORIAN.png audited read-only (7 exterior 2x2 white clusters/frame + newly found 1-3 floating detached dark-outline fragments in F04-F14) -> deferred to full NanoBanana redo under PF-25 (zero Python pixel edits per Zero Code-Generated Pixel Art Law)."
       ],
       "refs": [
         "graphics/EBDX/Battlebacks/battlebg/field_starlight_hd.png"
@@ -985,7 +971,8 @@
         "Zero conflict with PF-76 maps; wire whenever ready after PF-76.",
         "All 53 spoken/choice/plugin lines mechanically verified <=95 rendered chars and 0 legacy leaks.",
         "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: reconciled with Claude's AUDIT.md (unified onto design/V8_SPEC.md; keep >=2 sightings + 12 Lumen fountain tiles; pre-Festival campfire mirror open with Reuben; CANON.md pointer & companion counts already done by Claude).",
-        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Reuben approved the Pre-Festival Campfire Mirror (superseding PF-77's draft solo Harlan bench — wire Section 1 of PF-79 instead)."
+        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Reuben approved the Pre-Festival Campfire Mirror (superseding PF-77's draft solo Harlan bench — wire Section 1 of PF-79 instead).",
+        "[2026-12-31] REVIEW 94 (Wave 1 — WIRE FIRST before PF-78 Ch14 Mara!): fixed Feedback v3 Mila Ch4 pushback & scrubbed 7 stale non-MILA 'serious' keys; §4/§7 marked superseded by PF-79/PF-78."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 91",
@@ -1008,7 +995,8 @@
       "summary": "Copy-wire-ready scriptbook in 2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Ch 14 full expansion (32->96 Canon lines, 6 scenes, 8 speakers, Juno + Aunt Mara + Shuppet heist + Giratina/seam/Gate-order lore), Orin's 40-yr Tide Stone secret across Ch 6/12/17/20 (10/10 V8_SPEC §5 regexes), Lonely Quiet Vigil pier (1D+1C), Ch 20 refusal label, Ch 18 camp Pokemon line, Ruin cold Altar Floor + 3 belief Dawn gifts + 3 Canon pre-wave Altar voices, and Ch 1-20 Companion Rotation Table.",
       "details": [
         "Zero conflict with PF-76 hand-drawn maps; wire whenever ready.",
-        "Machine-verified: 8/8 Python blocks ast.parse OK, 2/2 Ruby blocks compile OK, 133 spoken Python lines max 94/95 chars, 8 Ruby battle lines max 73/75 (0 em-dashes), 0 fallback portrait expressions."
+        "Machine-verified: 8/8 Python blocks ast.parse OK, 2/2 Ruby blocks compile OK, 133 spoken Python lines max 94/95 chars, 8 Ruby battle lines max 73/75 (0 em-dashes), 0 fallback portrait expressions.",
+        "[2026-12-31] REVIEW 94 (Wave 2 — wire after PF-77 Sallow!): upgraded per Feedback v3 — 4-stage Orin escalation (Ch6->12->17->20), Ch14 trimmed 96->74 new (87 total) w/ active :ch14_gate_order choice, Bell-Steps halved, unweighed Echo choice cut, Sallow->Mara callback, balanced :sums READ_MULT=0.75 Dawn gift."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 92",
@@ -1031,7 +1019,8 @@
       "details": [
         "Zero conflict with PF-76 hand-drawn maps; wire whenever ready.",
         "All 8 hostile gates passed: 7/7 Python AST + 2/2 Ruby + live RUBY_085_OK, 253 spoken + 31 deeds max 95/95 chars, 230/230 portraits verified on disk, 54/54 tiles verified walkable in MapNNN.rxdata with 0 collisions.",
-        "Wiring sync notes: update run_roads.rb:28,31,48 (14->15 forks) and design/V8_SPEC.md §3 12-question shares (37.8%/35.8%/26.4%) when :ch18_fire lands."
+        "Wiring sync notes: update run_roads.rb:28,31,48 (14->15 forks) and design/V8_SPEC.md §3 12-question shares (37.8%/35.8%/26.4%) when :ch18_fire lands.",
+        "[2026-12-31] REVIEW 94 (Wave 3): added felt diegetic in-world defiance cost to :ch18_fire (reader walks out, Reid covers warm-bowl line, Ch19 893/495 ribbon/clipboard/vanguard payoffs) + clean recognition-only toggle + synced BRANN/ILSA/MARISOL portrait table."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 93",
@@ -1060,6 +1049,16 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-70",
+      "agent": "gemini-art",
+      "cat": "Art & Media",
+      "kind": "bug",
+      "completed_date": "2026-12-31",
+      "commit": "70f0cd05",
+      "title": "Regenerate Corrupted art/previews/33_gemini_dorian.gif & 33_gemini_tamsin.gif",
+      "note": "Regenerated both art/previews/33_gemini_dorian.gif (44,126B) & 33_gemini_tamsin.gif (48,000B) bit-exact losslessly (16 frames, 160x160, alpha_mismatch=0, max_rgb_err=0, disposal=2) from untouched canonical graphics/Trainers/LEADER_DORIAN.png & LEADER_TAMSIN.png; visually verified on pf70_gif_qa_proof.jpg."
+    },
     {
       "id": "PF-74",
       "agent": "claude",

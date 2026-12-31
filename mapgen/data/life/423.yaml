@@ -1,0 +1,23 @@
+# Who lives on map 423.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CLEFAIRY, at: [20, 24], does: grazes, path: [], face: down, shy: 3, why: "came for the moon"}
+- {who: CLEFAIRY, at: [26, 24], does: grazes, path: [], face: down, shy: 3, why: "came for the moon; is beginning to wonder, since it never sets"}
+- {who: LUNATONE, at: [23, 18], does: flies, path: [[27, 20], [28, 25], [23, 28], [19, 24], [20, 19]], face: down, shy: 3, why: "goes round the edge of it all day and thinks it has found a relation"}
+- {who: UMBREON, at: [30, 25], does: stands, path: [], face: left, shy: 3, why: "sits just outside the light and looks at it"}
+- {who: HOUNDOUR, at: [9, 27], does: sleeps, path: [], face: down, shy: 3, why: "its mother's in the middle cage"}
+- {who: KECLEON, at: [36, 33], does: stands, path: [], face: right, shy: 3, why: "that's its stall; it is not at its stall, it is over here and you haven't seen it"}
+- {who: MIMIKYU, at: [12, 22], does: stands, path: [], face: right, shy: 3, why: "the mask shop's best customer"}
+- {who: GENGAR, at: [17, 19], does: stands, path: [], face: down, shy: 3, why: "tries them on when there's nobody looking, and there's never anybody looking"}
+- {who: GRAFAIAI, at: [33, 23], does: stands, path: [], face: right, shy: 3, why: "did the picture; Zara did the words"}
+- {who: MURKROW, at: [31, 11], does: grazes, path: [], face: down, shy: 3, why: "waits for the scraps from the noodles that are not there any more"}
+- {who: LITWICK, at: [22, 10], does: stands, path: [], face: down, shy: 3, why: "hired by the hour"}
+- {who: LITWICK, at: [28, 9], does: stands, path: [], face: down, shy: 3, why: "hired by the hour, on its break"}
+- {who: LITWICK, at: [39, 23], does: stands, path: [], face: left, shy: 3, why: "hired by the hour"}
+- {who: GIMMIGHOUL, at: [20, 31], does: stands, path: [], face: down, shy: 3, why: "in with the stock; there is a price on it"}
+- {who: MEOWTH_1, at: [29, 33], does: stands, path: [], face: up, shy: 3, why: "can see all the hands at the table"}
+- {who: PURRLOIN, at: [18, 33], does: bolts, path: [], face: down, shy: 3, why: "has a hand in the rumour man's boxes"}
+- {who: HOOTHOOT, at: [35, 10], does: stands, path: [], face: down, shy: 3, why: "the astronomer's; it's the only clock down here that doesn't need winding"}
+- {who: SCRAFTY, at: [26, 35], does: stands, path: [], face: left, shy: 3, why: "on the door, to say who may come in; says nothing"}
+- {who: TRUBBISH, at: [13, 12], does: sleeps, path: [], face: down, shy: 3, why: "behind the tavern, full"}
+- {who: SKUNTANK, at: [33, 35], does: sleeps, path: [], face: down, shy: 3, why: "nobody has asked it to move"}
+- {who: CHINCHOU, at: [44, 23], does: swims, path: [[44, 25], [42, 28], [38, 29]], face: down, shy: 3, why: "carries its own"}
+- {who: BARBOACH, at: [10, 31], does: swims, path: [[5, 32], [3, 32]], face: down, shy: 3, why: "on its way under the wall"}

@@ -1,0 +1,22 @@
+# Who lives on map 870.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LEAVANNY, at: [22, 9], does: stands, path: [], face: right, shy: 3, why: "does Elowen's side: a stitch here and there, and lets it grow"}
+- {who: SCIZOR, at: [27, 10], does: stands, path: [], face: left, shy: 3, why: "does Ashkaar's side. Square. Starts at the bell every morning, and by night it's grown"}
+- {who: BURMY, at: [21, 34], does: stands, path: [], face: right, shy: 3, why: "out of the hedge, in leaves"}
+- {who: BURMY_2, at: [26, 31], does: stands, path: [], face: left, shy: 3, why: "out of the same hedge, in rivets"}
+- {who: MACHOP, at: [11, 36], does: walks, path: [[19, 34], [22, 33], [27, 33], [33, 34]], face: right, shy: 3, why: "charcoal over, nails back, and it isn't in either country's books"}
+- {who: LILLIPUP, at: [20, 32], does: walks, path: [[27, 32]], face: right, shy: 3, why: "was born on that side and has its dinner on this"}
+- {who: HOUNDOUR, at: [28, 34], does: walks, path: [[28, 33], [20, 33]], face: left, shy: 3, why: "the other way about"}
+- {who: SLOWBRO, at: [22, 26], does: stands, path: [], face: right, shy: 3, why: "thinking"}
+- {who: TURTONATOR, at: [25, 26], does: stands, path: [], face: left, shy: 3, why: "has made its move. That was in the spring"}
+- {who: STOUTLAND, at: [20, 25], does: sleeps, path: [], face: right, shy: 3, why: "on duty, for Elowen"}
+- {who: HOUNDOOM, at: [27, 25], does: sleeps, path: [], face: left, shy: 3, why: "on duty, for the Dominar"}
+- {who: MAGMAR, at: [39, 23], does: stands, path: [], face: up, shy: 3, why: "brings them up to colour"}
+- {who: TORKOAL, at: [37, 23], does: sleeps, path: [], face: right, shy: 3, why: "the bellows"}
+- {who: CARKOL, at: [43, 23], does: grazes, path: [], face: down, shy: 3, why: "the fuel. It doesn't mind"}
+- {who: GOGOAT, at: [7, 35], does: stands, path: [], face: left, shy: 3, why: "brings the wood down, and eats what's growing on it"}
+- {who: AXEW, at: [38, 36], does: stands, path: [], face: left, shy: 3, why: "sharpening its tusks on the war"}
+- {who: CAPSAKID, at: [34, 36], does: bolts, path: [], face: up, shy: 3, why: "is very nearly paid for"}
+- {who: SKIDDO, at: [5, 21], does: stands, path: [], face: up, shy: 3, why: "at the washing"}
+- {who: SPEAROW, at: [15, 9], does: stands, path: [], face: right, shy: 3, why: "watches the other tent"}
+- {who: MURKROW, at: [34, 10], does: stands, path: [], face: left, shy: 3, why: "watches the other tent"}
+- {who: TALONFLAME, at: [30, 4], does: flies, path: [[42, 12], [38, 28], [24, 36], [8, 28], [6, 12], [18, 4]], face: right, shy: 3, why: "round the whole of it, through both, and nobody has ever asked to see its papers"}

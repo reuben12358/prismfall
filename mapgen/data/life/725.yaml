@@ -1,0 +1,18 @@
+# Who lives on map 725.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BRONZONG, at: [31, 27], does: stands, path: [], face: down, shy: 3, turns: false, why: "in with the bells.  Somebody'll ring it one of these days"}
+- {who: DELIBIRD, at: [26, 39], does: stands, path: [], face: right, shy: 3, why: "sorting them.  It'll get to yours"}
+- {who: PIDOVE, at: [28, 40], does: bolts, path: [], face: left, shy: 3, why: "for a nest.  Only takes the bills"}
+- {who: MACHOKE, at: [18, 36], does: sleeps, path: [], face: down, shy: 3, why: "four trips today"}
+- {who: WOOBAT, at: [8, 28], does: flies, path: [[8, 20], [8, 28]], face: up, shy: 3, why: "up the shaft on the wind"}
+- {who: WOOBAT, at: [10, 29], does: flies, path: [[10, 21], [10, 29]], face: up, shy: 3, why: "behind her"}
+- {who: SWOOBAT, at: [11, 27], does: flies, path: [[9, 19], [6, 26], [11, 27]], face: up, shy: 3, why: "shows them how, again"}
+- {who: ALTARIA, at: [40, 21], does: sleeps, path: [], face: left, shy: 3, why: "looked in out of the weather in October and the wind won't have her back"}
+- {who: KLANG, at: [36, 21], does: stands, path: [], face: down, shy: 3, turns: false, why: "thinks it's part of the damper"}
+- {who: KLINK, at: [39, 19], does: stands, path: [], face: down, shy: 3, turns: false, why: "thinks it's part of the other bit"}
+- {who: ORTHWORM, at: [27, 29], does: stands, path: [], face: up, shy: 3, why: "can smell the shutter.  It's a lot of iron"}
+- {who: LAIRON, at: [31, 30], does: sleeps, path: [], face: left, shy: 3, why: "has had a bit of the shutter, and is lying down"}
+- {who: CARBINK, at: [10, 32], does: stands, path: [], face: up, shy: 3, why: "chalk to look at, till you've gone by"}
+- {who: PAWMO, at: [19, 31], does: stands, path: [], face: left, shy: 3, why: "stands where the draught is till all its fur's up, and then goes and finds somebody to touch"}
+- {who: NOIBAT, at: [21, 12], does: stands, path: [], face: down, shy: 3, why: "sings back at the hall"}
+- {who: NOIBAT, at: [27, 13], does: stands, path: [], face: down, shy: 3, why: "a third above"}
+- {who: BOLDORE, at: [29, 11], does: sleeps, path: [], face: left, shy: 3, why: "has the boulder on its other side for company"}

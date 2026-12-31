@@ -1,0 +1,35 @@
+# Who lives on map 824.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLETT, at: [18, 39], does: walks, path: [[18, 43]], face: down, shy: 3, why: "still waters the garden"}
+- {who: GOLETT, at: [37, 31], does: walks, path: [[37, 37]], face: down, shy: 3, why: "still sweeps the steps; the silt's winning"}
+- {who: BRONZONG, at: [46, 15], does: stands, path: [], face: down, shy: 3, turns: false, why: "calls the hours to an empty square"}
+- {who: KLINK, at: [42, 26], does: stands, path: [], face: up, shy: 3, why: "keeps the clock right"}
+- {who: KLINK, at: [41, 26], does: stands, path: [], face: up, shy: 3, why: "checks that the other one has; it's right"}
+- {who: JELLICENT, at: [31, 15], does: stands, path: [], face: down, shy: 3, why: "the palace has a king; he drifted in"}
+- {who: FRILLISH, at: [32, 16], does: stands, path: [], face: up, shy: 3, why: "his court"}
+- {who: FRILLISH, at: [33, 15], does: stands, path: [], face: left, shy: 3, why: "his court"}
+- {who: CLAWITZER, at: [49, 15], does: stands, path: [], face: left, shy: 3, why: "has the guardhouse"}
+- {who: LANTURN, at: [43, 30], does: stands, path: [], face: down, shy: 3, turns: false, why: "the one lamp on the royal road that went out was here, and it stood in for it"}
+- {who: CHINCHOU, at: [43, 34], does: flies, path: [[43, 40], [42, 47], [36, 53], [34, 46], [35, 39], [34, 33]], face: down, shy: 3, why: "goes round the lamps, learning the work"}
+- {who: CHINCHOU, at: [34, 30], does: flies, path: [[34, 24], [30, 24], [24, 31], [19, 38]], face: down, shy: 3, why: "does the other side"}
+- {who: WISHIWASHI, at: [38, 24], does: flies, path: [[39, 37], [39, 52], [47, 58], [58, 61], [70, 61]], face: down, shy: 3, why: "the only traffic on the royal road"}
+- {who: WISHIWASHI, at: [39, 26], does: flies, path: [[39, 40], [40, 53], [49, 59], [60, 61], [72, 61]], face: down, shy: 3, why: "the traffic"}
+- {who: WISHIWASHI, at: [40, 28], does: flies, path: [[40, 42], [39, 54], [48, 60], [59, 62], [71, 62]], face: down, shy: 3, why: "the traffic"}
+- {who: WISHIWASHI, at: [38, 30], does: flies, path: [[38, 44], [38, 53], [46, 59], [57, 62], [69, 62]], face: down, shy: 3, why: "the traffic, and late"}
+- {who: MANTINE, at: [60, 6], does: flies, path: [[68, 9], [73, 16], [66, 18], [58, 13]], face: down, shy: 3, why: "goes round the towers, the way gulls do up there"}
+- {who: MANTINE, at: [66, 14], does: flies, path: [[58, 9], [64, 5], [72, 11]], face: down, shy: 3, why: "goes round the towers"}
+- {who: MANTINE, at: [72, 8], does: flies, path: [[64, 12], [59, 17], [69, 18]], face: down, shy: 3, why: "goes round the towers"}
+- {who: SEADRA, at: [74, 33], does: flies, path: [[66, 34], [62, 37], [66, 34]], face: down, shy: 3, why: "brings the young ones in by the aqueduct every day, as if it was still the road into town"}
+- {who: HORSEA, at: [75, 34], does: flies, path: [[67, 35], [63, 38], [67, 35]], face: down, shy: 3, why: "behind their mother"}
+- {who: HORSEA, at: [75, 36], does: flies, path: [[68, 36], [64, 38], [68, 36]], face: down, shy: 3, why: "behind their mother, looking at everything"}
+- {who: LUVDISC, at: [53, 31], does: flies, path: [[56, 33], [60, 31], [57, 27]], face: down, shy: 3, why: "round the fountain, being in love"}
+- {who: LUVDISC, at: [60, 30], does: flies, path: [[57, 27], [53, 30], [56, 33]], face: down, shy: 3, why: "the same, the other half"}
+- {who: RELICANTH, at: [64, 28], does: stands, path: [], face: left, shy: 3, turns: false, why: "hasn't been further off than this since they chained the other one"}
+- {who: DRAGALGE, at: [12, 40], does: stands, path: [], face: right, shy: 3, why: "the garden has one more weed in it than anybody planted"}
+- {who: OMASTAR, at: [47, 44], does: grazes, path: [], face: down, shy: 3, why: "was here before the city and didn't notice it come or go"}
+- {who: CORSOLA, at: [19, 50], does: grazes, path: [], face: down, shy: 3, why: "growing on what fell"}
+- {who: CORSOLA, at: [15, 52], does: grazes, path: [], face: down, shy: 3, why: "growing on what fell"}
+- {who: HUNTAIL, at: [57, 52], does: stands, path: [], face: right, shy: 3, why: "saw it first"}
+- {who: CLAMPERL, at: [59, 51], does: stands, path: [], face: down, shy: 3, why: "it"}
+- {who: GOREBYSS, at: [62, 51], does: stands, path: [], face: left, shy: 3, why: "saw it first"}
+- {who: CLAUNCHER, at: [15, 28], does: bolts, path: [], face: down, shy: 3, why: "has a hole under the bell frame"}
+- {who: WAILORD, at: [72, 58], does: flies, path: [[60, 61], [49, 63], [60, 61]], face: down, shy: 3, why: "goes by underneath, along what used to be the lower town"}

@@ -1,0 +1,23 @@
+# Who lives on map 926.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CHANSEY, at: [20, 38], does: walks, path: [[26, 38], [29, 36]], face: right, shy: 3, why: "goes along the rows and then back to the carts, in case one of them was only asleep"}
+- {who: AUDINO, at: [38, 21], does: stands, path: [], face: down, shy: 3, why: "has its ears on the glass, listening for anybody who's still under it"}
+- {who: STOUTLAND, at: [23, 29], does: stands, path: [], face: down, shy: 3, why: "found one here an hour ago.  Has come back to the same place to be sure"}
+- {who: COMFEY, at: [21, 41], does: flies, path: [[24, 38], [27, 39], [19, 37]], face: right, shy: 3, why: "has done one row and is starting on the other.  It uses the same flowers for both"}
+- {who: MUDSDALE, at: [48, 34], does: stands, path: [], face: right, shy: 3, why: "pulls the bone cart, with the ribbon in its mane.  Third trip today"}
+- {who: WAILMER, at: [27, 19], does: stands, path: [], face: left, shy: 3, why: "the wave put it down here and went away without it"}
+- {who: AZUMARILL, at: [22, 21], does: walks, path: [[26, 19]], face: right, shy: 3, why: "carries water to the Wailmer in its ears.  Most of it gets there"}
+- {who: KRABBY, at: [23, 23], does: stands, path: [], face: right, shy: 3, why: "came in with the sea, and thinks this is a beach.  It's a very good beach"}
+- {who: KRABBY, at: [25, 26], does: grazes, path: [], face: left, shy: 3, why: "has been walking inland for an hour looking for where the beach stops"}
+- {who: WINGULL, at: [10, 22], does: flies, path: [[18, 15], [26, 20], [16, 28], [4, 25]], face: right, shy: 3, why: "followed the sea here, and is waiting for it to go home"}
+- {who: WINGULL, at: [6, 24], does: flies, path: [[2, 33], [12, 38], [8, 28]], face: left, shy: 3, why: "the same"}
+- {who: PELIPPER, at: [17, 32], does: stands, path: [], face: right, shy: 3, why: "has bread in it.  Opens its beak for anybody who walks up"}
+- {who: SPHEAL, at: [27, 22], does: stands, path: [], face: right, shy: 3, why: "warm pool, warm glass, warm friend.  Hasn't been told whose side the friend's on"}
+- {who: CHARCADET, at: [28, 21], does: stands, path: [], face: left, shy: 3, why: "hasn't been told either, and it was meant to be on parade"}
+- {who: RAPIDASH, at: [34, 34], does: stands, path: [], face: up, shy: 3, why: "there's a saddle on it and nobody in the saddle.  It drinks, and looks up the road, and drinks"}
+- {who: MAMOSWINE, at: [9, 30], does: sleeps, path: [], face: right, shy: 3, why: "lay down in front of the fire with three people behind it.  They got up.  It says it will in a minute"}
+- {who: PAWNIARD, at: [45, 27], does: stands, path: [], face: left, shy: 3, why: "holding the line.  Nobody's told it"}
+- {who: PAWNIARD, at: [45, 28], does: stands, path: [], face: left, shy: 3, why: "holding the line beside it"}
+- {who: SANDILE, at: [23, 5], does: stands, path: [], face: down, shy: 3, why: "has met another Sandile, in the glass, and is waiting politely for it to go first"}
+- {who: MANDIBUZZ, at: [38, 9], does: stands, path: [], face: right, shy: 3, why: "sits under the white banner with its wings shut.  It's not that sort of day"}
+- {who: WALREIN, at: [5, 41], does: stands, path: [], face: right, shy: 3, why: "came through the wave on purpose, the other way, to get them out"}
+- {who: SABLEYE, at: [55, 46], does: bolts, path: [], face: left, shy: 3, why: "picking up the best bits of the glass while nobody is looking"}

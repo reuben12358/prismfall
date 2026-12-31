@@ -179,6 +179,8 @@ class Sketch(Land):
 
     def brush(self, L, ts):
         """a bush wherever the wood has no trunk: what you can't walk on is never blank"""
+        for x, y in getattr(self, 'knock', ()):
+            if L[2, y, x] != 505: L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505     # h.knock = [(x, y)...]: doors with nothing behind them, drawn and shut, so nobody stands in them (Fern)
         P = ts['passages']; solid = lambda y, x: any(0 < t < len(P) and P[t] & 15 == 15 for t in (int(L[z, y, x]) for z in range(3)))
         b = np.array([[self.wild[y, x] and not solid(y, x) and not self.wet[y, x] and not self.fell[y, x] for x in range(self.W)] for y in range(self.H)])
         for y, x in np.argwhere(b):
@@ -348,7 +350,6 @@ class Lit(Dyed):
             if dust[y, x]: L[1, y, x] = L[1, y, x] or K.P1('S_floorpatch_%02d' % s[y, x])
     def brush(self, L, ts):
         super().brush(L, ts); a, b = themes.TINT['street_dusk'][0], themes.TINT['street_warm'][0]
-        for x, y in getattr(self, 'knock', ()): L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505     # h.knock: doors you knock at, drawn and shut.  Any town could use this line
         for z, y, x in np.argwhere((L >= a) & (L < a + 51)):
             if self.lit[y, x]: L[z, y, x] = b + min(int(L[z, y, x]) - a, 48)
         for z, y, x in np.argwhere(L == self.water):                                                     # only out in the middle, where there's no bank to match

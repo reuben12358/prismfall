@@ -9,7 +9,7 @@ import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); sys.path[:0] = [os.path.join(ROOT, 'mapgen'), os.path.join(ROOT, 'mapgen', 'layouts')]
 import render as RD, rmarshal as M
 BEFORE = '08be95f2'; C = '/tmp/prismfall_before'
-SHUT = re.compile(r'gate\b(?! to| \()|barrier|barricade|curtain|cordon|chain|sapling|cut tree|smash|boulder|brambl|thorn|portcullis|roadblock|blockade|veil(?! to)|hedge|shutter|silk', re.I)
+SHUT = re.compile(r'gate\b(?! to| \()|barrier|barricade|curtain|cordon|chain|sapling|cut tree|smash|boulder|brambl|thorn|portcullis|roadblock|blockade|veil(?! to)|hedge|shutter|silk|searchlight beam|blast door|bulkhead|vault door|tidal weir', re.I)
 NOT = re.compile(r'sign|plaque|notice|^Life:|warp|exit|weaver|\bguard|trainer|gatekeeper|keeper', re.I)
 
 JOIN = []                                                                                          # (map, side, offset, map, side, offset)

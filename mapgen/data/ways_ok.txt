@@ -33,3 +33,27 @@
 925 | both | War front@0,0 | | a mark for a script, in the corner
 925 | GONE | War front@0,0 | | the same mark
 925 | both | * | 10,31 or 18,31 or 63,1 | the crest of a dune along the south-west edge: you step on to it out of 926 and see the ice from above. The way in is further east. (Look again when 926 is drawn.)
+730 | both | Larch Speaks Tonight | | the sea is sky now; the scene runs by itself
+730 | GONE | Larch Speaks Tonight | | the same scene
+905 | NEW | Monolith@ | | the four Tapus' stones. The bridge from the ferry ended in a hedge and open water, so nobody could walk past the landing. Nothing was meant to hold you there (the lead, 2026-12-31)
+905 | NEW | Paradox | | the Roaring Moon and the Iron Valiant in the crater: the same bridge
+905 | NEW | Star Crater Prism Core@24,17 | | the same bridge
+905 | NEW | Professor Larch@24,23 | | the same bridge
+905 | NEW | Quest: | | the Guardians of the Shardfall and the Prism Echoes, beside Larch: the same bridge
+905 | NEW | Mega Stone: LATI | | on the north piece, across the crater: the same bridge
+905 | NEW | Item PP Max@43,27 | | on the east piece: the same bridge
+905 | NEW | Item Star Piece@7,27 | | on the west piece: the same bridge
+905 | NEW | Hidden Max Revive@35,43 | | on the south-east piece. You could swim to it before, and now you can walk
+699 | LOST | * | swimming or climbing | the lake is coolant now and can't be swum: you used to be able to swim from the airlock to Type: Null with no switch touched (Reuben: puzzles that can't be skipped)
+699 | GONE | * | anywhere | the four rooms are only reached by the walks, and the walks are events, which this tool can't see. All sixteen settings of them were walked and match the old map on foot (Iris's look/buses.py)
+726 | LOST | * | gates shut | the Directorate's light is the only way through the old wall. You could walk round it at (8-10,26) (Reuben: people are meant to meet our puzzles)
+723 | LOST | * | swimming gates shut or falls gates shut | the first weir can't be swum round any more: the tide's run has rock down its far side (Reuben: people are meant to meet our puzzles)
+684 | LOST | * | swimming or climbing | the spans can't be swum round (the lead, 2026-12-31): there's a drop under them now and not a pond. On foot nothing's lost, whichever of the four are up
+684 | GONE | Bridge | | the squares of the four spans. A span is an event you walk on when its lever has brought it up, and the walk doesn't raise them. Raised, they all join
+684 | GONE | Capstan C2 | | over Haul A
+684 | GONE | Hiker Slate | | over Haul A
+684 | GONE | Capstan C3 | | over Haul B
+684 | GONE | Black Belt Harlan | | over Haul B
+684 | GONE | Relic Sumo Belt | | over Haul B
+684 | GONE | Item 684 | | over Haul A and then Seam C: the TM and the Hard Stone
+684 | NEW | Bridge North Derrick | 26,48 or 28,48 | you can stand on the rim beside the bottom of it. It opens nothing until it's up

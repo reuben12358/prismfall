@@ -1,48 +1,51 @@
 # Pokémon Prismfall — Chapter 14 Full Expansion, Hidden Truths & v8 Quick-Wins Scriptbook
 
-> **Status:** Copy-wire-ready proposal & scriptbook for Claude (`origin/main` baseline `709cac1f`).
-> **Authority:** Strictly aligned to `design/V8_SPEC.md`, `design/DENSITY_STANDARD.md`, `design/CONTENT_BY_CHAPTER.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `gemini_recommends/2026-12-28_external-feedback-v2/AUDIT.md` + `REVIEW_DRAFT.md`, and `SHOWCASE_SCRIPTBOOK.md`.
+> **Status:** Copy-wire-ready proposal & scriptbook for Claude (updated 2026-12-31 for External Story Feedback v3 §2.2/§2.3/§2.5 & live portraits at `244955c3`).
+> **Wiring Order Lock (Feedback v3 §2.3/§2.6):** Wire **Wave 1 (`PF-77`: Ch 7 Lake Sallow Ilana + Drift Rewrites + Lonely Vigil Pier + Ch 18 Camp Line)** **BEFORE** wiring **Wave 2 (`PF-78`: Ch 14 Aunt Mara & Hospice)** so Lake Sallow establishes Ilana directly first and Aunt Mara lands as payoff instead of substitute.
+> **Authority:** Strictly aligned to `design/V8_SPEC.md`, `design/DENSITY_STANDARD.md`, `design/CONTENT_BY_CHAPTER.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `gemini_recommends/2026-12-28_external-feedback-v2/AUDIT.md`, and `gemini_recommends/2026-12-31_external-feedback-v3/GEMINI_RESPONSE.md`.
 > **Hard Guarantees (Machine-Verified):**
 > - Every spoken box, choice label, and plugin line is **strictly `<= 95` rendered chars** (counting `\PN = 12`, `{1}`/`{2} = 14`), `<= 2` rows; every Ruby Altar Floor battle line is **`<= 75` rendered chars** with **0 em-dashes**.
 > - **0** pre-reboot names · **0** narration boxes · **0** invalid portrait expressions · **0** Earth weapons/explosives · **0** map-geometry edits (`380`, `384`, `806`, `220`, `349`, `440`, `920`, `491`, `100` coordinates all verified against live specs).
-> - Satisfies **all three** `design/V8_SPEC.md` §5 paper regexes across their exact target files (`story_reboot_ch6.py`, `ch12.py`, `ch14.py`, `ch17.py`, `ch20.py`).
+> - Satisfies **all three** `design/V8_SPEC.md` §5 paper regexes across their exact target files (`story_reboot_ch6.py`, `ch12.py`, `ch14.py`, `ch17.py`, `ch20.py`) via **escalating certainty** (never 4× identical reveals!).
 
 ---
 
-## Portrait Expression Audit (Verified Against `graphics/Portraits/` & `014_Portraits.rb`)
-
-Before wiring, note a live asset finding discovered while checking `graphics/Portraits/` against `plugins/Prismfall Cutscenes/014_Portraits.rb`:
+## Portrait Expression Audit (Verified Against `graphics/Portraits/` at `244955c3` & `014_Portraits.rb`)
 
 | Cast Group | Speakers Used Here | On-Disk Portrait PNGs | Rule Applied in This Scriptbook |
 | :--- | :--- | :--- | :--- |
-| **Full Expression Sheets** | `YSOLDE`, `JUNO`, `CORVIN`, `CELESTINE` | `angry, blush, crying, deadpan, happy, neutral, panic, sad, shocked, smug, surprised` (+ `wink` on `JUNO`, + base `ID.png`). **NO `_serious.png`!** | Every `P(who, expr, ...)` uses **strictly an on-disk `ID_<expr>.png`** (zero silent fallback to `ID.png`; `'serious'` eliminated). |
+| **Full Expression Sheets** | `YSOLDE`, `JUNO`, `CELESTINE` | `angry, blush, crying, deadpan, happy, neutral, panic, sad, shocked, smug, surprised` (+ `wink` on `JUNO`, + base `ID.png`). **NO `_serious.png`!** | Every `P(who, expr, ...)` uses **strictly an on-disk `ID_<expr>.png`** (zero silent fallback to `ID.png`; `'serious'` eliminated). |
 | **Full + Serious** | `MILA` | All 11 above **plus** `MILA_serious.png` + `MILA.png` | Uses verified on-disk `MILA_<expr>.png` only. |
-| **Base-Only (`ID.png`)** | `TESSA`, `ROMAN`, `REID`, `HARLAN`, `ORIN`, `ILANA`, `MAREN` | Base `ID.png` only (until expression sheets are generated) | Every `P(who, expr, ...)` uses **only official `014_Portraits.rb::EXPRESSIONS` keys** (`neutral, happy, sad, angry, deadpan, shocked, smug, surprised, panic, crying, blush` — zero `'serious'`). |
+| **Base-Only (`ID.png`)** | `TESSA`, `ROMAN`, `REID`, `HARLAN`, `ORIN`, `ILANA`, `MAREN`, `CORVIN` | Base `ID.png` only (Wave B purged stale clone sheets) | Every `P(who, expr, ...)` uses **only official `014_Portraits.rb::EXPRESSIONS` keys** (`neutral, happy, sad, angry, deadpan, shocked, smug, surprised, panic, crying, blush` — zero `'serious'`). |
 | **Plain Name-Plate NPCs** | `Gate Sexton`, `Aunt Mara`, `Synod Lantern-Priest`, `Echo of the Rift`, `Lantern-Sister` | None (`N(...)` plain box) | Standard `N('Name', ...)` calls — zero missing portrait calls. |
 
 ---
 
 ## SECTION 1 — CHAPTER 14 FULL EXPANSION (`mapgen/layouts/story_reboot_ch14.py`)
 
-### Chapter 14 Density Upgrade (`design/DENSITY_STANDARD.md` Floor: `80 lines / 6 scenes / 6 people`)
+### Chapter 14 Density & Pacing Balance (`design/DENSITY_STANDARD.md` Floor + Feedback v3 §2.2/§2.3 Trim)
 
-| Metric (Canon Main Road, `story_reboot_ch14.py`) | Before (`709cac1f`) | After (This Scriptbook, excl. Glaceon side-event & Gym 14) | Floor |
+Per Feedback v3 §2.2 & §2.3, we cut ~25% of Ch 14's front-loaded exposition (`96 -> 74` new Canon lines), halved the Bell-Steps priest lecture while keeping the inverted brazier flame, replaced Ysolde's Zygarde lecture with a single visual dish-shard beat, **converted Crownhaven's Gate-blast standing order into a real 3-way player decision (`:ch14_gate_order`) with immediate map consequences on `380`/`384`**, cut the unweighed Echo of the Rift platitude choice, and connected Lake Sallow (`:rb_ilana_ch7_sallow`) straight into Aunt Mara's porch. Combined with existing Gym 14 + Glaceon side-event (`+13` built lines), Ch 14 lands cleanly at **`87` total Canon lines / `6` scenes / `8` speakers** — clearing `DENSITY_STANDARD.md`'s `>= 80` floor without bloat!
+
+| Metric (Canon Main Road, `story_reboot_ch14.py`) | Before (`709cac1f`) | After (v3 Trim + Active Choice) | Floor |
 | :--- | :---: | :---: | :---: |
-| **Unique Canon Spoken Lines** | `32` *(incl. Gym 14 & side-event)* | **`96`** *(109+ incl. existing side-event & Gym 14)* | `>= 80` |
-| **Distinct Canon Scenes (`>= 4` lines)** | `4` *(incl. Gym 14 & side-event)* | **`6`** *(8 incl. existing side-event & Gym 14)* | `>= 6` |
+| **Unique Canon Spoken Lines** | `32` *(incl. Gym 14 & side-event)* | **`74` new (`87` total incl. Gym 14 & side-event)** | `>= 80` |
+| **Distinct Canon Scenes (`>= 4` lines)** | `4` *(incl. Gym 14 & side-event)* | **`6` (`8` incl. Gym 14 & side-event)** | `>= 6` |
 | **Unique Canon Speakers** | `3` | **`8`** (`Gate Sexton`, `Juno`, `Aunt Mara`, `Ysolde`, `Tessa`, `Corvin`, `Synod Lantern-Priest`, `Echo of the Rift`) | `>= 6` |
+| **Playable Decision with Visible Consequence** | `0` *(1 unweighed Echo quiz)* | **`1` (`:ch14_gate_order` — immediate `380`/`384` world reaction; unweighed Echo quiz removed!)** | `>= 1` |
 | **Five-Friends Companions Present** | `1` (`Tessa` only) | **`2`** (`Tessa` + **`Juno`**, closing Juno's Ch 10–15 main-road gap!) | `>= 2` |
 
 ### Staging & Coordinate Verification (Zero Geometry Edits, Zero Overlap, Ruin-Safe Actors)
 
 All new events stay inside `story_reboot_ch14.py` (`TAG = 'reboot_ch14'`) on existing built maps `380`, `384`, and `806`. Every Canon-only actor passes `cond=NOT_RUIN` (`choice(:ch12_ruin_ponr) != :ruin`, matching `story_reboot_ch20.py:354`) plus `!map_flag(...)` gating so zero Canon actors stand around on a Ruin save or after their scene completes:
 
-- **Scene 14.0A — Gravenmoor South Causeway (`380`):** Touch strip `[(x, 57) for x in range(40, 47)]` across the open Funeral Way between the twin south towers `(36, 53)` and `(47, 53)`. `RB Gate Sexton (Arrival)` (`trainer_EMBALMER`) at `(41, 55)` and `RB Juno (Arrival)` at `(43, 55)`. Zero existing events in `x=40..46, y=48..60`.
-- **Scene 14.0B — Aunt Mara's Bundle (`380`):** East Hospice Promenade (`m.rect(48, 37, 27, 3, 'p')`), completely clear between `x=49..59`. `RB Aunt Mara (Promenade)` (`NPC 23`) at `(54, 37)`, `RB Mara Crate (Promenade)` (`pf_road_crate`) at `(55, 37)`, `RB Juno (Mara)` at `(53, 37)`. Touch strip `[(54, y) for y in (38, 39)]` on the mandatory path to Lantern Hospice `(65, 36)`.
-- **Scene 14.1 — Lantern Hospice (`384`):** Existing room (`x=3..16, y=5..14`). Keeps `RB Ysolde (Hospice)` `(14, 8)`, `RB Tessa (Hospice)` `(9, 13)`, `RB Snorunt` `(14, 7)`, `RB Shuppet` `(5, 7)`, `RB Cubchoo` `(5, 10)`, `RB Phantump` `(8, 6)`, `RB Lampent` `(9, 11)`. Adds `RB Juno (Hospice)` at `(13, 13)` and `RB Corvin (Hospice)` at `(11, 9)`. During the ginger-biscuit comedy beat, existing `RB Shuppet (Hospice)` glides `through_on` behind Corvin at `(10, 9)`, grabs his wrapped biscuits, and darts back to `(5, 7)`. Tessa's exit route branches on `pfm?(:rb_tessa_split)` so both warm `(11, 12)` and cool `(9, 13)` positions walk cleanly out door `(11, 15)`.
-- **Scene 14.1b — Hollow Cathedral Bell-Steps (`380`):** Post-Gym 14 (`AT(2)`, `NOT_RUIN`, `!pfm?(:rb_ch14_bellsteps_done)`). Touch strip `[(x, 25) for x in range(41, 47)]` directly below the 7-wide Cathedral stair `x=40..46, y=19..23` (skipping `(40, 25)` `Hollow Cathedral Sign`!). `RB Synod Lantern-Priest (Steps)` (`trainer_LANTERN_ACOLYTE`) at `(43, 26)`, `RB Juno (Steps)` at `(42, 26)`, `RB Tessa (Steps)` at `(44, 26)`, all facing up toward the steps. *(Optional skip-guard: Claude may mirror the same trigger check on `(78, 23..25)` before NE Gate `83, 23..25` in case a player Flies.)*
-- **Scene 14.2 — Reverse Depths Mirror Trial (`806`):** Preserves Claude's exact `tilt` / `MIRROR` / `StageTableau` / `GIRATINA_DEPTHS` / Ruin `JUNO` staging; tightens every over-95 line to `<= 95` chars.
-- **Scene 14.3 — Reverse Depths Exit Debrief (`806`):** Post-Giratina Canon (`AT(3)`, `NOT_RUIN`, `!pfm?(:rb_ch14_depths_debrief)`). South Arrival Island (`x=20..34, y=41..49`), clear of `(26, 41)` OA way, `(31, 45)` Brazier, and `(26..28, 48)` return warps. Touch strip `[(x, 44) for x in range(25, 30)]`; `RB Ysolde (Depths Exit)` at `(26, 45)` and `RB Juno (Depths Exit)` at `(28, 45)` facing up.
+- **Scene 14.0A — Gravenmoor South Causeway (`380`):** Touch strip `[(x, 57) for x in range(40, 47)]` across the open Funeral Way between the twin south towers `(36, 53)` and `(47, 53)`. `RB Gate Sexton (Arrival)` (`trainer_EMBALMER`) at `(41, 55)` (talks afterwards, reacting if `:ch14_gate_order == :warn_gravenmoor`!) and `RB Juno (Arrival)` at `(43, 55)`. Zero existing events in `x=40..46, y=48..60`.
+- **Scene 14.0B — Aunt Mara's Bundle (`380`):** East Hospice Promenade (`m.rect(48, 37, 27, 3, 'p')`), completely clear between `x=49..59`. `RB Aunt Mara (Promenade)` (`NPC 23`) at `(54, 37)`, `RB Mara Crate (Promenade)` (`pf_road_crate`) at `(55, 37)`, `RB Juno (Mara)` at `(53, 37)`. Touch strip `[(54, y) for y in (38, 39)]` on the mandatory path to Lantern Hospice `(65, 36)`. Fires Sallow payoff (`pfm?(:rb_ilana_ch7_sallow)`), and `mara_after` visibly shifts if you chose `:warn_gravenmoor`!
+- **Scene 14.1 — Lantern Hospice (`384`):** Existing room (`x=3..16, y=5..14`). Keeps `RB Ysolde (Hospice)` `(14, 8)`, `RB Tessa (Hospice)` `(9, 13)`, `RB Snorunt` `(14, 7)`, `RB Shuppet` `(5, 7)`, `RB Cubchoo` `(5, 10)`, `RB Phantump` `(8, 6)`, `RB Lampent` `(9, 11)`. Adds `RB Juno (Hospice)` at `(13, 13)` and `RB Corvin (Hospice)` at `(11, 9)`. Preserves the Shuppet ginger-biscuit heist, replaces the Zygarde lecture with a single dish-shard beat, and converts Corvin's Gate-B standing-order find into `:ch14_gate_order` (`:warn_gravenmoor / :broadcast_mila / :seal_quiet`).
+  - *Claude / Reuben Note on `:ch14_gate_order`:* Works immediately as a real `pf_choose(:ch14_gate_order, ...)` choice with immediate `380`/`384`/`806` & Ch 17 reactions (zero `51,030`-history breakage in `endings_reach.py`!). If Reuben also wants it weighed on `085_WhoYouBecome.rb`, register `:warn_gravenmoor => {:people => 2}`, `:broadcast_mila => {:land => 2}`, `:seal_quiet => {:sums => 2}`!
+- **Scene 14.1b — Hollow Cathedral Bell-Steps (`380`):** Post-Gym 14 (`AT(2)`, `NOT_RUIN`, `!pfm?(:rb_ch14_bellsteps_done)`). Halved to 7 stark lines around the inverted brazier flame! Touch strip `[(x, 25) for x in range(41, 47)]` below stair `x=40..46, y=19..23` (skipping `(40, 25)` sign). `RB Synod Lantern-Priest (Steps)` `(43, 26)`, `RB Juno (Steps)` `(42, 26)`, `RB Tessa (Steps)` `(44, 26)`.
+- **Scene 14.2 — Reverse Depths Mirror Trial (`806`):** Preserves Claude's exact `tilt` / `MIRROR` / `StageTableau` / `GIRATINA_DEPTHS` / Ruin `JUNO` staging; tightens over-95 lines AND **removes the unweighed Echo of the Rift platitude choice**.
+- **Scene 14.3 — Reverse Depths Exit Debrief (`806`):** Post-Giratina Canon (`AT(3)`, `NOT_RUIN`, `!pfm?(:rb_ch14_depths_debrief)`), tightened to 6–7 crisp lines with `:ch14_gate_order` payoff on South Arrival Island (`(25..29, 44)`, `YS_EX (26, 45)`, `JU_EX (28, 45)`).
 
 ### Drop-In Python Code (`mapgen/layouts/story_reboot_ch14.py`)
 
@@ -63,7 +66,7 @@ YS_STEP = 'RB Ysolde (Hospice step)'
 
 
 def gravenmoor_expanded():
-    # -- Scene 14.0A: South Causeway Arrival (Canon; closes Juno's Ch 10-15 gap, mirrors Ruin 806) --
+    # -- Scene 14.0A: South Causeway Arrival (Canon; tight 9 lines, closes Juno's Ch 10-15 gap) --
     arrival = [IF('!' + RUIN + ' && !pfm?(:rb_ch14_arrival_done)', [
         S('pfm_set(:rb_ch14_arrival_done)'),
         *WALK(43, 57, 'up', first='x'),
@@ -72,24 +75,24 @@ def gravenmoor_expanded():
         MV(JU_ARR, ['down', {'jump': [0, 0]}]),
         P('JUNO', 'happy', "\\PN! Thank goodness. I thought Downflame's fog swallowed your trail!"),
         N('Gate Sexton', "Your green-coated friend's been pacing my gatehouse since noon. Take her inside."),
-        P('JUNO', 'neutral', "I rode up from Verdance with clean moss-salve and peat jars for Ysolde's patients."),
-        N('Juno', "Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full."),
+        P('JUNO', 'neutral', "I brought clean moss-salve from Verdance for Ysolde's patients. Her cots stay full."),
         TURN(JU_ARR, 'left'), {'wait': 10}, TURN(JU_ARR, 'down'),
-        P('JUNO', 'sad', "Notice how quiet the eaves are here? No Pidove on the gutters, no wind-chimes."),
-        N('Juno', "Just wet slate and braziers burning upside down. It gets under your skin."),
-        P('JUNO', 'surprised', "Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence."),
-        N('Juno', "She marched straight for Lantern Hospice on the east terrace. Wouldn't touch hot tea."),
-        P('JUNO', 'happy', "Walk over with me? Corvin even sent medicine crates up through Gate B from Mirefen."),
-        N('Juno', "First let me help Mrs. Mara up the east lane. Her slate roof is leaking again."),
-        P('JUNO', 'neutral', "East terrace past the square, \\PN. Follow the copper braziers to the Hospice."),
+        P('JUNO', 'sad', "Notice the eaves? No Pidove on the gutters, just braziers burning upside down."),
+        P('JUNO', 'surprised', "Tessa beat us in by an hour, mud to her shins. Marched straight for Lantern Hospice."),
+        P('JUNO', 'happy', "Corvin sent medicine crates up through Gate B too. Walk with me past Mrs. Mara's lane?"),
         MV(JU_ARR, ['through_on', {'speed': 4}, 'up 6', {'opacity': 0}]),
         S('$game_map.need_refresh = true'),
+    ])]
+    sexton_talk = [IF('pf_chose?(:ch14_gate_order, :warn_gravenmoor)', [
+        N('Gate Sexton', "Word reached the gatehouse. We're stacking dry lantern oil by the Barrow arch tonight."),
+    ], [
+        N('Gate Sexton', "Lantern Hospice sits east past the square. Keep your voice down near the cots."),
     ])]
     arr_strips = strips('RB Gravenmoor arrival', [(x, 57) for x in range(40, 47)], CH14, arrival)
     for e in arr_strips:
         e['pages'].append(page([], cond=AT(1), through=True))
 
-    # -- Scene 14.0B: Aunt Mara's Leaking Eaves (Canon; grounds Ilana's home with zero Route III spoilers) --
+    # -- Scene 14.0B: Aunt Mara's Leaking Eaves (Canon; Sallow payoff + :warn_gravenmoor reaction!) --
     mara_scene = [IF('!' + RUIN + ' && !pfm?(:rb_ch14_mara_done)', [
         S('pfm_set(:rb_ch14_mara_done)'),
         *WALK(54, 38, 'up', first='x'),
@@ -97,55 +100,48 @@ def gravenmoor_expanded():
         N('Aunt Mara', "Mind the puddle, dear. November drips straight through Antumbra's mortar now."),
         P('JUNO', 'happy', "Grab that wool bundle before the mist soaks it, Mrs. Mara! Here, I've got the twine."),
         SE('GUI storage put down'), MV(MARA_CRATE, [{'jump': [0, 0]}]), {'wait': 6},
-        N('Aunt Mara', "Bless your quick hands. Half the slate on my north gable slid off Tuesday night."),
-        N('Aunt Mara', "Coal's triple what it cost last autumn, and dry birch might as well be gold leaf."),
+        N('Aunt Mara', "Bless your quick hands. Half my north gable slid off Tuesday, and coal's triple last year."),
         P('JUNO', 'surprised', "Wait. These coal vouchers have a Mirefen harbor stamp on the corner!"),
-        N('Aunt Mara', "My stubborn niece sends them up from the mainland whenever the frost turns mean."),
+        N('Aunt Mara', "My stubborn niece sends them up from the mainland whenever frost turns mean."),
+        IF('pfm?(:rb_ilana_ch7_sallow)', [
+            P('JUNO', 'surprised', "Wait... didn't that fixer at Lake Sallow carry a silver clasp just like this stamp?"),
+        ]),
         IF('pfm?(:rb_ilana_ch6_seen)', [
             N('Aunt Mara', "A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual."),
         ]),
-        N('Aunt Mara', "Works for big folks in Crownhaven now. Thinks I can't tell her handwriting on the slip."),
-        P('JUNO', 'sad', "She doesn't come home for winter?"),
-        N('Aunt Mara', "Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl."),
+        N('Aunt Mara', "Works for big folks in Crownhaven now. Says the mainland needs fixing so our roofs hold."),
         N('Aunt Mara', "Go on to Ysolde's ward, you two. My kettle's cracked, and hers still pours straight."),
         P('JUNO', 'neutral', "See you inside the Hospice, \\PN! Door's just east down this terrace."),
         MV(JU_MARA, ['through_on', {'speed': 4}, 'right 6', {'opacity': 0}]),
         S('$game_map.need_refresh = true'),
     ])]
-    mara_after = [
-        N('Aunt Mara', "Dry wool and two clean coal slips. Tell my niece her roof's patched if you ever meet her."),
-    ]
+    mara_after = [IF('pf_chose?(:ch14_gate_order, :warn_gravenmoor)', [
+        N('Aunt Mara', "Juno told me about Crownhaven's order. My crates are packed. Moving cots to the Barrow."),
+    ], [
+        N('Aunt Mara', "Dry wool and two clean coal slips. Tell my niece her roof's patched if you meet her."),
+    ])]
     mara_strips = strips('RB Mara promenade', [(54, 38), (54, 39)], CH14, mara_scene)
     for e in mara_strips:
         e['pages'].append(page([], cond=AT(1), through=True))
 
-    # -- Scene 14.1b: Cathedral Bell-Steps (Post-Gym 14, BEFORE 806; names Giratina & mirror seam!) --
+    # -- Scene 14.1b: Cathedral Bell-Steps (Halved to 7 stark lines around inverted brazier flame!) --
     tessa_steps_cool = [
-        P('TESSA', 'deadpan', "Don't look at me like we're a squad, \\PN. I'm logging what spooked Orin's scouts."),
-        N('Tessa', "You've got Badge Fourteen. Go see what's down that Barrow before his drills try again."),
+        P('TESSA', 'deadpan', "We're not a squad, \\PN. You've got Badge Fourteen. Go see what spooked Orin's crews."),
     ]
     tessa_steps_warm = [
-        P('TESSA', 'smug', "Fourteen badges, and you didn't even let Ysolde's Chandelure roast your coat."),
-        N('Tessa', "I checked the east arch while you fought. Orin's survey stakes stop ten yards short."),
+        P('TESSA', 'smug', "Fourteen badges, coat unsinged. Orin's survey stakes stop ten yards short of that arch."),
     ]
     bellsteps = [IF('!' + RUIN + ' && !pfm?(:rb_ch14_bellsteps_done)', [
         S('pfm_set(:rb_ch14_bellsteps_done)'),
         *WALK(43, 25, 'down', first='x'),
         SE('Bell'), {'wait': 14},
         N('Synod Lantern-Priest', "Hear that double chime, challenger? The Barrow doors east of town just unlatched."),
-        P('JUNO', 'surprised', "Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!"),
-        N('Synod Lantern-Priest', "Old Antumbra's glass is thin tonight. Our Synod keeps the bells so mainlanders remember why."),
-        N('Synod Lantern-Priest', "When the Plates fell three centuries back, Giratina folded this realm behind the mirror."),
-        N('Synod Lantern-Priest', "Antumbra took the shock so Velmora wouldn't split. Our seam is the hinge between both sides."),
-        P('TESSA', 'shocked', "Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?"),
-        N('Synod Lantern-Priest', "Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched."),
-        N('Synod Lantern-Priest', "Directorate crews marched down twice with brass drills. Both teams bolted at the stair."),
-        P('JUNO', 'sad', "Because Giratina doesn't guard a vault for Crownhaven. It guards the mirror hinge itself."),
+        P('JUNO', 'surprised', "Look at the brazier beside the steps. Its flame is hanging straight down off the rim!"),
+        N('Synod Lantern-Priest', "Giratina folded Antumbra behind that flame. Orin's brass drills bolted on the third stair."),
+        P('TESSA', 'neutral', "At least one relic down here doesn't need a brass padlock to keep Crownhaven out."),
         IF('pfm?(:rb_tessa_split)', tessa_steps_cool, tessa_steps_warm),
-        P('TESSA', 'neutral', "At least one relic down here doesn't need a brass padlock to keep Orin's clerks out."),
-        P('JUNO', 'neutral', "Ysolde said she'll meet us down at the Reverse Depths landing once the mist settles."),
-        N('Juno', "East through the Noonless Gate, \\PN, into the Barrow Sanctum. Come back in one piece!"),
-        N('Synod Lantern-Priest', "Walk steady across the inverted stone. Giratina listens to footsteps, not titles."),
+        P('JUNO', 'neutral', "Ysolde's meeting us at the Reverse Depths landing. East through Noonless Gate, \\PN!"),
+        N('Synod Lantern-Priest', "Walk steady on inverted stone. Giratina listens to footsteps, not titles."),
         MV(TE_STEP, ['through_on', {'speed': 4}, 'right 6', {'opacity': 0}], wait=False),
         MV(JU_STEP, ['through_on', {'speed': 4}, 'right 7', {'opacity': 0}]),
         S('$game_map.need_refresh = true'),
@@ -175,7 +171,9 @@ def gravenmoor_expanded():
     ])]
 
     return arr_strips + mara_strips + step_strips + [
-        extra(SEXTON_A[3:], (41, 55), 'trainer_EMBALMER', 'right', CH14, AT(1), cond=NOT_RUIN, hidden=False, through=False),
+        ev(SEXTON_A, (41, 55), page([]),
+           page([{'comment': 'Condition: ' + NOT_RUIN}] + sexton_talk, 'trainer_EMBALMER', 'right', cond=CH14),
+           page(HIDE, cond=AT(3))),
         extra(JU_ARR[3:], (43, 55), 'JUNO', 'down', CH14, AT(1), cond=NOT_RUIN + ' && !map_flag(:rb_ch14_arrival_done)', hidden=False, through=False),
         ev(MARA, (54, 37), page([]),
            page([{'comment': 'Condition: ' + NOT_RUIN}, IF('pfm?(:rb_ch14_mara_done)', mara_after, mara_scene)], 'NPC 23', 'down', cond=CH14),
@@ -192,7 +190,7 @@ def gravenmoor_expanded():
     ]
 
 
-# ---- 384: Lantern Hospice — Scene 14.1 Expanded (Canon: Ysolde, Tessa, Juno, Corvin + Shuppet Heist + v8 Truths) ----
+# ---- 384: Lantern Hospice — Scene 14.1 (Biscuit Heist + Dish Shard + Active Gate-Order Choice!) ----
 YS, TE, SNORUNT = 'RB Ysolde (Hospice)', 'RB Tessa (Hospice)', 'RB Snorunt (Hospice)'
 JU_H, CO_H, SHU_H = 'RB Juno (Hospice)', 'RB Corvin (Hospice)', 'RB Shuppet (Hospice)'
 
@@ -201,9 +199,7 @@ def hospice_expanded():
     tessa_warm = [
         SE('Anim/Water2'), MV(TE, [{'jump': [0, 0]}]), {'wait': 6}, TURN('player', 'left'),
         MV(TE, ['turn_right', 'right', 'up', 'right']),
-        P('TESSA', 'neutral', "Glad you made it through the fog, \\PN. Half Downflame's markers vanished overnight."),
-        P('TESSA', 'deadpan', "I tracked Orin's flags to the Barrow arch. His teams refuse to cross the steps."),
-        N('Tessa', "Whatever sleeps under Gravenmoor scares the Directorate. Means we're in the right town."),
+        P('TESSA', 'neutral', "Glad you made it through the fog, \\PN. Orin's scouts bolted off the Barrow arch."),
         P('JUNO', 'happy', "Tessa! Your boots are leaking peat across Ysolde's rug. Sit by the hearth two minutes!"),
         P('TESSA', 'smug', "My boots are fine, Juno. Keep your moss jars away from my notebook."),
     ]
@@ -211,7 +207,6 @@ def hospice_expanded():
         SE('Anim/Water2'), MV(TE, [{'jump': [0, 0]}]), {'wait': 6}, TURN('player', 'left'), {'wait': 16},
         TURN(TE, 'right'),
         P('TESSA', 'deadpan', "Don't look surprised, \\PN. We don't have to walk together to hunt the same ghosts."),
-        N('Tessa', "Directorate scouts bolted off the Barrow steps an hour ago. Something rattled them bad."),
         P('JUNO', 'sad', "Tessa, please, you're shivering. At least take a cup of ginger broth before you go."),
         P('TESSA', 'neutral', "I'm fine, Juno. Earn Ysolde's badge, \\PN. Don't expect me watching your back."),
     ]
@@ -235,31 +230,49 @@ def hospice_expanded():
         ]),
     ]
 
-    # Shared-Road v8 Truths (BOTH V8_SPEC.md §5 regexes satisfied cleanly on every Canon run!)
+    # Visual Zygarde Beat (1 shard in dish, zero lecture!) + Active Gate-Blast Order Decision (:ch14_gate_order)
+    warn_branch = [
+        S('pf_choose(:ch14_gate_order, :warn_gravenmoor)'),
+        P('JUNO', 'angry', "I'm telling Mrs. Mara right now before the fog thickens! Come back safe, \\PN!"),
+        MV(JU_H, ['through_on', {'speed': 4}, 'left 2', 'down 3', {'opacity': 0}]),
+        SE('Door exit'),
+        P('CORVIN', 'neutral', "Good call. Folks deserve to pack before Crownhaven drops the bolts."),
+    ]
+    wire_branch = [
+        S('pf_choose(:ch14_gate_order, :broadcast_mila)'),
+        P('TESSA', 'angry', "Smart. Hand it here. I'll wire Mila's relay before Orin's clerks can burn the copies."),
+        P('CORVIN', 'deadpan', "Crownhaven will lock Gate B the minute that airs. Still better than dying quiet."),
+    ]
+    seal_branch = [
+        S('pf_choose(:ch14_gate_order, :seal_quiet)'),
+        P('YSOLDE', 'sad', "A stampede on wet slate breaks necks before cracks do. I'll lock the sheet in my desk."),
+        P('JUNO', 'angry', "Mrs. Mara's fifty yards outside, \\PN! Since when do we hide fires from people inside?!"),
+        P('TESSA', 'deadpan', "Cold math. Hope you're fast enough at the Barrow to earn it."),
+    ]
+
     v8_truths = [
         TURN(YS, 'face_player'), {'wait': 8},
-        P('YSOLDE', 'sad', "You saw my cots fill whenever Orin pulls a Plate, \\PN. Hear the rest of it."),
-        N('Ysolde', "Twelve years ago, when the Bleed began fraying Antumbra, Harlan came through Gate A alone."),
-        P('YSOLDE', 'deadpan', "His Zygarde has fed its cells into the seam ever since, holding the seam shut by will."),
-        P('CORVIN', 'shocked', "Wait. Zygarde isn't just patrolling borders? It's been acting as Antumbra's stitchwork?"),
-        P('YSOLDE', 'sad', "Quietly, without a single thank-you from the Council. And there is a worse clause on file."),
-        N('Ysolde', "If Antumbra's cracks ever reach Elowen, Crownhaven keeps an old standing order."),
-        P('YSOLDE', 'angry', "Their wardens are instructed to blast the Gates shut from outside and bury this kingdom."),
-        P('JUNO', 'shocked', "Blast the Gates?! With Gravenmoor and Lucent full of families, and Mrs. Mara right outside!"),
-        P('CORVIN', 'deadpan', "Tidy Crownhaven triage. Cut off the limb so the capital never feels the chill."),
-        P('TESSA', 'angry', "Damn them. Not a line in the charter, and they've had strike teams slated to seal the Gates."),
+        P('YSOLDE', 'sad', "See this green shard beside my lamp? Harlan's Zygarde fed cells into the seam twelve years."),
+        N('Ysolde', "Every time Orin pulls a Plate, it dims, and another patient limps through my door."),
+        TURN(CO_H, 'face_player'), {'wait': 6},
+        P('CORVIN', 'deadpan', "Worse. This stamped sheet was clipped inside my Mirefen Gate B manifest by mistake."),
+        P('CORVIN', 'angry', "Crownhaven's standing order: if cracks reach Elowen, blast the Gates shut from outside."),
+        P('JUNO', 'shocked', "Bury Gravenmoor?! Mrs. Mara is fifty yards outside! \\PN, what do we do?!"),
+        CH(["Warn Mrs. Mara and the square tonight.",
+            "Wire it to Mila's Gale Post. Make them deny it.",
+            "Seal the paper here. Panic kills faster."],
+           [warn_branch, wire_branch, seal_branch], cancel=0),
         IF('pfm?(:rb_tessa_split)', [
-            N('Tessa', "I'm logging every word of that. Stay out of my way at the Barrow."),
+            N('Tessa', "I've got what I came for. Stay out of my way at the Barrow."),
             MV(TE, ['through_on', 'down', 'right 2', 'down', {'opacity': 0}]),
         ], [
-            N('Tessa', "I'm logging every word of that. Win Ysolde's badge. I'll watch the Barrow lane."),
+            N('Tessa', "Win Ysolde's badge, \\PN. I'll watch the Barrow lane."),
             MV(TE, ['through_on', {'speed': 4}, 'down 3', {'opacity': 0}]),
         ]),
         SE('Door exit'), {'wait': 10},
         TURN(YS, 'face_player', wait=False), TURN('player', 'up'),
-        P('CORVIN', 'neutral', "I'll finish shelving Ysolde's tonics before catching the Gate B barge home. Mind yourself."),
-        P('YSOLDE', 'happy', "The living hurry so loudly through fog. Meet me in the Hollow Cathedral when ready."),
-        N('Ysolde', "Let the quiet test whether you bring anger, \\PN—or care."),
+        P('CORVIN', 'neutral', "I'll shelve these tonics before the Gate B barge leaves. Mind yourself."),
+        P('YSOLDE', 'happy', "Meet me in the Hollow Cathedral when ready. Let the quiet test your nerve, \\PN."),
     ]
 
     scene = [IF('$game_variables[163] == 0', [
@@ -268,12 +281,9 @@ def hospice_expanded():
         MV(YS, ['turn_down', 'wait 4', 'down 3', 'face_player']),
         P('YSOLDE', 'neutral', "Step softly, \\PN. Leave the iron clamor of Cragholm on the threshold."),
         IF('pfm?(:rb_anom_2)', [N('Ysolde', "The kettle is on. I did say it would be.")]),
-        N('Ysolde', "Every tremor from Lake Rime and Darkglass rings through Antumbra like a cracked bell."),
-        P('YSOLDE', 'sad', "Crownhaven speaks of the seventeen Plates like weapons, or fuel, or crowns."),
-        TURN(YS, 'up'),
-        N('Ysolde', "Here, we sit in the dark beside the creatures who feel each seam tear open."),
+        P('YSOLDE', 'sad', "Every tremor from Darkglass rings through Antumbra like a cracked bell."),
         {'wait': 6}, TURN(YS, 'left'),
-        P('YSOLDE', 'neutral', "Another traveller came in from the moor mist earlier: muddy boots, ink-stained sleeves."),
+        P('YSOLDE', 'neutral', "Another traveller came in earlier: muddy boots, ink-stained sleeves."),
         IF('pfm?(:rb_tessa_split)', tessa_cool, tessa_warm),
     ] + biscuit_heist + v8_truths + [SETV(1)])]
 
@@ -291,25 +301,16 @@ def hospice_expanded():
     ]
 
 
-# ---- 806: Reverse Depths — Scene 14.2 Tightened + Scene 14.3 Post-Giratina Exit Debrief (Canon) ----
+# ---- 806: Reverse Depths — Scene 14.2 (Unweighed Echo Choice Cut!) + Scene 14.3 Exit Debrief ----
 YS_EX, JU_EX = 'RB Ysolde (Depths Exit)', 'RB Juno (Depths Exit)'
 
 
 def reverse_depths_tightened_lines():
-    """Drop-in <=95-char replacements for the over-length Echo & Ruin-Juno lines in reverse_depths()."""
+    """Drop-in <=95-char replacements for Echo & Ruin-Juno in reverse_depths() (unweighed Echo CH cut per v3 §2.3!)."""
     echo_intro = [
-        N('Echo of the Rift', "No Directorate drums follow here. Only the mirror between what broke and what lasts."),
+        N('Echo of the Rift', "No Directorate drums reach here. Only the mirror between what broke and what lasts."),
         MV(MIRROR, ['down']), {'wait': 6},
-        N('Echo of the Rift', "Fourteen badges: do you come to mend Velmora, or only to break the man caging it?"),
-        CH(["For Velmora, even if the miracles fade gently.",
-            "For every friend and town caught between the Plates."],
-           [[S('pfm_set(:rb_ch14_rift_velmora)'),
-             MV(MIRROR, [{'opacity': 170}, 'wait 8', {'opacity': 110}]),
-             N('Echo of the Rift', "Then walk without fear of a quieter age. Even cooling embers warm steady hands.")],
-            [S('pfm_set(:rb_ch14_rift_friends)'),
-             MV(MIRROR, ['turn_left', 'wait 8', 'turn_right', 'wait 8', 'turn_down']),
-             N('Echo of the Rift', "Then remember every name you swore to shelter. A mirror keeps what crowns forget.")]],
-           cancel=0),
+        N('Echo of the Rift', "Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it."),
     ]
     echo_after = [
         N('Echo of the Rift', "The Spooky Plate stays below, folded in cold glass where brass drills cannot reach."),
@@ -327,21 +328,22 @@ def reverse_depths_tightened_lines():
 
 
 def reverse_depths_exit_debrief():
-    """Scene 14.3: Post-Giratina debrief right at Map 806 South Landing before returning to 805."""
+    """Scene 14.3: Tight 6-7 line post-Giratina debrief on Map 806 South Landing w/ :ch14_gate_order payoff."""
     debrief = [IF('!' + RUIN + ' && !pfm?(:rb_ch14_depths_debrief)', [
         S('pfm_set(:rb_ch14_depths_debrief)'),
         *WALK(27, 44, 'down', first='x'),
         TURN(YS_EX, 'up', wait=False), TURN(JU_EX, 'up'),
-        P('JUNO', 'shocked', "\\PN! You're freezing. Did Giratina actually let you walk back down that stair?!"),
-        P('YSOLDE', 'happy', "Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago."),
-        N('Ysolde', "Giratina didn't hoard the Spooky Plate, and it didn't strike in spite."),
-        P('YSOLDE', 'neutral', "It judged your nerve, bowed once, and folded the Plate deep beyond Orin's cranes."),
-        P('JUNO', 'sad', "Third proof, \\PN. Saltmere's tide, Wormwood's moss, and now Giratina bowing once."),
-        N('Juno', "None of them want Orin's furnace. They just need people stubborn enough not to flinch."),
-        P('JUNO', 'happy', "I'm riding ahead to alert Verdance and Maren about Crownhaven's Gate order."),
-        N('Juno', "Next stop's east off Noonless, across Slag Mesa to Cogsworth and Magnus's foundry!"),
-        P('YSOLDE', 'neutral', "Mind the ash across Slag Mesa, \\PN. Antumbra remembers who walked its glass cleanly."),
-        N('Ysolde', "When the bells ring for Crownhaven, Gravenmoor will not forget what you spared."),
+        P('JUNO', 'shocked', "\\PN! You're freezing. Giratina actually bowed and let you walk back down that stair?!"),
+        P('YSOLDE', 'happy', "The glass rim stopped ringing a minute ago. It folded the Spooky Plate beyond Orin's cranes."),
+        IF('pf_chose?(:ch14_gate_order, :warn_gravenmoor)', [
+            P('JUNO', 'happy', "Mrs. Mara's whole lane packed warm cots into the crypt! Gravenmoor's ready if they try."),
+        ], [IF('pf_chose?(:ch14_gate_order, :broadcast_mila)', [
+            P('JUNO', 'neutral', "Tessa got the Gate order onto Mila's wire. Crownhaven won't bury this town in the dark."),
+        ], [
+            P('YSOLDE', 'neutral', "The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly."),
+        ])]),
+        P('JUNO', 'happy', "Next stop's east off Noonless, across Slag Mesa to Cogsworth and Magnus's foundry!"),
+        P('YSOLDE', 'neutral', "Mind the ash on Slag Mesa, \\PN. Gravenmoor remembers who walked its glass straight."),
         MV(JU_EX, ['through_on', {'speed': 4}, 'down 3', {'opacity': 0}], wait=False),
         MV(YS_EX, ['through_on', {'speed': 3}, 'down 3', {'opacity': 0}]),
         S('$game_map.need_refresh = true'),
@@ -355,70 +357,76 @@ def reverse_depths_exit_debrief():
 
 ---
 
-## SECTION 2 — ORIN'S FORTY-YEAR SECRET ACROSS CH 6, CH 12, CH 17 & CH 20
+## SECTION 2 — ORIN'S FORTY-YEAR SECRET: 4-STAGE ESCALATION ACROSS CH 6, 12, 17 & 20
 
-> **Exact `design/V8_SPEC.md` §5 Regex Coverage:**
-> - `(?i)forty (years|winters) ago`: **Matched in ALL FOUR target files** (`story_reboot_ch6.py`, `ch12.py`, `ch17.py`, `ch20.py`).
-> - `(?i)hold(s|ing)? the seam|cells? in(to)? the seam`: **Matched in Ch 12 (`story_reboot_ch12.py`) AND Ch 14 (`story_reboot_ch14.py`)**.
-> - `(?i)standing order|blast the gates`: **Matched in Ch 14 (`story_reboot_ch14.py`) AND Ch 17 (`story_reboot_ch17.py`)**.
-> - **Zero Collision Verified:** Every insertion point sits clear of all `Put().at(...)` anchors in `story_zzz_who_you_become.py` and `story_zzz_tipping_point.py`.
+> **Upgraded per Feedback v3 §2.2 (Zero 4× Repetition — Every Step Changes What You Believe!):**
+> - **Ch 6 (`220` Mirefen) — Anomaly Only:** Salt-smeared salvage slip dated **forty years ago**, Saltmere Tide Stone transfer, signatory ink smeared (`'O.'`). Sets `pfm_set(:rb_ch6_manifest_seen)` — nobody names Orin yet!
+> - **Ch 12 (`349` Veiled Throne) — Accusation & Deflection (Branches on Ch 6!):** Harlan accuses Orin (`IF('pfm?(:rb_ch6_manifest_seen)')` ties directly to Mirefen's slip!) and drops Zygarde's twelve-year seam cost; **Orin neither confirms nor denies**.
+> - **Ch 17 (`440` Gloaming) — Forensic Proof:** Celestine's untouched Fairy root-logs settle it beyond doubt, bearing Orin Vey's seal from Zenith's first winter grid (+ reacts to `:ch14_gate_order`!).
+> - **Ch 20 (`491` Crownhaven) — Tragic Ownership:** Orin owns *why* he did it without repeating the paperwork.
+> - **Exact `design/V8_SPEC.md` §5 Regex Coverage:** `(?i)forty (years|winters) ago` matched in ALL FOUR files; `hold(s|ing)? the seam|cells? in(to)? the seam` matched in Ch 12 & Ch 14; `standing order|blast the gates` matched in Ch 14 & Ch 17. Zero anchor collisions!
 
-### 2.1 Chapter 6 — Mirefen Salvage Manifest (`mapgen/layouts/story_reboot_ch6.py`, Map `220`)
+### 2.1 Chapter 6 — Mirefen Salt-Smeared Anomaly (`mapgen/layouts/story_reboot_ch6.py`, Map `220`)
 
-**Insertion Point:** Inside `mirefen()` → `standoff`, right after line 181 (`TURN(COR, 'left')`) and right before line 182 (`N('Corvin', "Annoyingly, Vex's diagnosis is right...")`). Uses **only** `MAREN` and `CORVIN` already on the porch.
+**Insertion Point:** Inside `mirefen()` → `standoff`, right after line 181 (`TURN(COR, 'left')`) and right before line 182 (`N('Corvin', "Annoyingly, Vex's diagnosis is right...")`). Uses **only** `MAREN` and `CORVIN`.
 
 ```python
 # Insert in story_reboot_ch6.py -> mirefen() -> standoff (between line 181 and line 182):
 ch6_manifest_beat = [
+    S('pfm_set(:rb_ch6_manifest_seen)'),
     SE('GUI storage pick up'), MV(MAR, ['right', 'turn_right']),
-    P('MAREN', 'angry', "Wait. Their clerk dropped a salvage folio. Harbor seal's dated forty years ago."),
+    P('MAREN', 'angry', "Wait. Their clerk dropped a salvage slip. Harbor seal's dated forty years ago."),
     TURN(COR, 'left'), {'wait': 8},
-    P('CORVIN', 'surprised', "Let me see that ink. Saltmere Tide Stone siphon transfer... signed 'O.V.'."),
-    P('MAREN', 'deadpan', "Before the Directorate even had a crest. Orin Vey didn't find a dead stone—he tapped it."),
-    P('CORVIN', 'deadpan', "Keep that manifest dry, Maren. Crownhaven would torch this porch to bury that date."),
+    P('CORVIN', 'surprised', "Saltmere Tide Stone siphon transfer... signatory ink's salt-smeared. Just 'O.'."),
+    P('MAREN', 'deadpan', "Someone tapped that stone before the Directorate even had a crest. Keep it dry, doc."),
 ]
 ```
 
-### 2.2 Chapter 12 — Veiled Throne Sealed Ledger & Zygarde's Seam (`mapgen/layouts/story_reboot_ch12.py`, Map `349`)
+### 2.2 Chapter 12 — Veiled Throne Accusation & Deflection (`mapgen/layouts/story_reboot_ch12.py`, Map `349`)
 
-**Insertion Point:** Inside `veiled_throne()` → `climax`, right after line 86 (`"Draining outer towns..."`) and right before line 87 (`P('ORIN', 'neutral', "A cage keeps people breathing...")`) — cleanly upstream of `SE('Anim/HyperBeam')`, `WARNING:`, `story_zzz_tipping_point.py`, and `story_zzz_who_you_become.py`. Uses **only** `HARLAN` and `ORIN`.
+**Insertion Point:** Inside `veiled_throne()` → `climax`, right after line 86 (`"Draining outer towns..."`) and right before line 87 (`P('ORIN', 'neutral', "A cage keeps people breathing...")`) — cleanly upstream of `SE('Anim/HyperBeam')`, `WARNING:`, `story_zzz_tipping_point.py`, and `story_zzz_who_you_become.py`. Branches on `:rb_ch6_manifest_seen`; Orin neither confirms nor denies!
 
 ```python
 # Insert in story_reboot_ch12.py -> veiled_throne() -> climax (between line 86 and line 87):
 ch12_ledger_beat = [
-    P('HARLAN', 'angry', "I pulled the sealed harbor ledger from forty years ago, Orin. Your initials on Saltmere."),
-    N('Champion Harlan', "You bled the Tide Stone to fund Zenith's first grid—and left Zygarde holding the seam!"),
-    P('HARLAN', 'sad', "Twelve years my partner fed its cells into the seam so Antumbra wouldn't tear open."),
-    P('ORIN', 'deadpan', "Zenith's clinics were freezing shut, Harlan. I chose living wards over a coastal relic."),
-    P('ORIN', 'neutral', "You stitched my leak with your partner's hide. I built a vessel to stop the bleeding."),
+    IF('pfm?(:rb_ch6_manifest_seen)', [
+        P('HARLAN', 'angry', "Mirefen's salvage slip matched my ledger from forty years ago, Orin. Your mark on Saltmere!"),
+    ], [
+        P('HARLAN', 'angry', "I pulled the sealed harbor ledger from forty years ago, Orin. Your initials on Saltmere."),
+    ]),
+    N('Champion Harlan', "Twelve years my Zygarde fed cells into the seam holding the seam shut after your leak!"),
+    P('ORIN', 'deadpan', "Harbor gossip under a cracking sky, Harlan? Look up at the glass, not forty-year ink."),
+    P('ORIN', 'neutral', "Believe whatever ledger comforts you. I built a vessel to stop seven kingdoms freezing."),
 ]
 ```
 
-### 2.3 Chapter 17 — Celestine's Root-Logs & Crownhaven's Standing Order (`mapgen/layouts/story_reboot_ch17.py`, Map `440`)
+### 2.3 Chapter 17 — Celestine's Forensic Root-Log Proof (`mapgen/layouts/story_reboot_ch17.py`, Map `440`)
 
-**Insertion Point:** Inside `gloaming()` → `proof`, right after line 146 (`"Director Orin treats Velmora like a frail child..."`) and right before line 147 (`"Return all seventeen Plates freely..."`), immediately prior to Ilana stepping out of the mist. Uses **only** `CELESTINE` (verified on-disk `CELESTINE_sad.png`, `CELESTINE_deadpan.png`). Zero collision with `story_zzz_who_you_become.py` (which anchors on `"Well fought, both of you."` at line 207).
+**Insertion Point:** Inside `gloaming()` → `proof`, right after line 146 (`"Director Orin treats Velmora like a frail child..."`) and right before line 147 (`"Return all seventeen Plates freely..."`). Uses **only** `CELESTINE` (verified on-disk `CELESTINE_sad.png`, `CELESTINE_deadpan.png`). Zero collision with `"Well fought, both of you."` at line 207.
 
 ```python
 # Insert in story_reboot_ch17.py -> gloaming() -> proof (between line 146 and line 147):
 ch17_celestine_logs = [
-    P('CELESTINE', 'sad', "Gloaming's root-logs match Mirefen and Lucent. The Tide Stone didn't fade from age."),
-    N('Celestine', "Forty years ago, Orin drained it himself to finance Zenith's first winter grid."),
-    P('CELESTINE', 'deadpan', "When Antumbra's seam frayed from that pull, Crownhaven wrote a standing order."),
-    N('Celestine', "If cracks reach Elowen, they blast the Gates shut and bury everyone behind the glass."),
+    P('CELESTINE', 'sad', "Gloaming's root-logs settle it. Saltmere's Tide Stone didn't fade forty years ago."),
+    N('Celestine', "The root-imprint holds Orin Vey's own seal, drawn dry to light Zenith's first winter grid."),
+    IF('pf_chose?(:ch14_gate_order, :warn_gravenmoor) || pf_chose?(:ch14_gate_order, :broadcast_mila) || pf_chose?(:ch14_gate_order, :seal_quiet)', [
+        P('CELESTINE', 'deadpan', "And the standing order you found in Gravenmoor is real. Crownhaven will blast the Gates."),
+    ], [
+        P('CELESTINE', 'deadpan', "Worse, when Antumbra's seam frayed, Crownhaven wrote a standing order to blast the Gates."),
+    ]),
 ]
 ```
 
-### 2.4 Chapter 20 — Orin's Forty-Winter Confession (`mapgen/layouts/story_reboot_ch20.py`, Map `491`)
+### 2.4 Chapter 20 — Orin's Tragic Ownership (`mapgen/layouts/story_reboot_ch20.py`, Map `491`)
 
-**Insertion Point:** Inside `canon()` → `offer`, replacing lines 161–165 (between `TURN(ORI, 'left'), {'wait': 6},` at line 160 and the `:ch20_seat` `CH(...)` at line 166). Aligned directly with `SHOWCASE_SCRIPTBOOK.md` Scene 1A, tragic and composed, zero cartoon villainy.
+**Insertion Point:** Inside `canon()` → `offer`, replacing lines 161–165 (between `TURN(ORI, 'left'), {'wait': 6},` at line 160 and the `:ch20_seat` `CH(...)` at line 166). Owns his motive in his own framing without re-reciting the forensic trail!
 
 ```python
 # Replace lines 161-165 of story_reboot_ch20.py -> canon() -> offer:
 ch20_orin_confession = [
-    P('ORIN', 'sad', "Forty winters ago, Zenith froze and ice choked Elowen's ports. I tapped the Tide Stone."),
-    N('Director Orin', "I did it to keep winter clinics warm while the Council argued. That pull cracked the Jewel."),
-    P('ORIN', 'neutral', "Twelve years it's bled because of me. I built the Crucible so nobody else pays my debt."),
-    N('Director Orin', "Ashkaar and Isenmar buried their young over shrinking miracles. I won't let it continue."),
+    P('ORIN', 'sad', "Forty winters ago, Zenith froze while the Council argued. I didn't wait for another vote."),
+    N('Director Orin', "Twelve years the Jewel bled because of my hand. I won't let seven kingdoms pay my debt."),
+    N('Director Orin', "Ashkaar and Isenmar buried their young over shrinking miracles. That ends tonight."),
     MV(ORI, ['turn_down', 'wait 4', 'down']),
     P('ORIN', 'happy', "Take the seat beside me, \\PN. Bind the Jewel: no dead tides, no freezing roofs."),
     N('Director Orin', "Your nerve, my discipline. Seven kingdoms kept warm forever."),
@@ -482,27 +490,27 @@ ch18_camp_pokemon_line = [
 ]
 ```
 
-### 3.4 The Eighteen — Ruin Cold-Floor Line, 3 Belief Dawn Gifts & Pre-Wave Voices (`REVIEW_DRAFT` NN.4)
+### 3.4 The Eighteen — Ruin Cold-Floor Line, Balanced 3-Belief Dawn Gifts & Pre-Wave Voices (`REVIEW_DRAFT` NN.4 + Feedback v3 §2.5)
 
-#### A. `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` — Ruin Cold Floor + 3 Belief Dawn Gifts
+#### A. `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` — Ruin Cold Floor + Equal-Budget 3-Belief Dawn Gifts
 
 - **Ruin Cold Floor (`Prismfall::Tallies.ruin?`):** In `look_down(battle)`, when `Prismfall::Tallies.ruin?` is true, **do not** store `s[:down][type] = plate`. The fallen Plate dims on the stone and refuses your hand — zero `1.5x` bonus and zero stage gift.
   - Exact 1-line battle message (**66 rendered chars** with `{1} = 14`, **0 em-dashes**):
     `"The fallen {1} dims on the stone and refuses your hand."`
-- **Dawn Stage (Stage 3) Gifts by `Prismfall::Beliefs.lead`:**
-  - **`:land`** *(existing behavior)*: Heals the striker (`battler`) by `1/4` max HP.
+- **Dawn Stage (Stage 3) Gifts by `Prismfall::Beliefs.lead` — Strictly Equal `1/4`-HP-Equivalent Budget (Rebalanced per Feedback v3 §2.5!):**
+  - **`:land`** *(existing behavior)*: Heals the active striker (`battler`) by **`1/4` max HP**.
     - Message (**60 rendered chars**, 0 em-dashes): `"Golden warmth rises from the stone and mends {1}!"`
-  - **`:people`**: Heals the **most-injured conscious ally** on your side (`battle.pbParty(0)` lowest `hp.to_f / totalhp` with `hp > 0 && hp < totalhp`, falling back to `battler` if all bench allies are full) by `1/4` max HP.
+  - **`:people`**: Heals the **most-injured conscious ally** on your side (`battle.pbParty(0)` lowest `hp.to_f / totalhp` with `hp > 0 && hp < totalhp`, falling back to `battler` if all bench allies are full) by **`1/4` max HP**.
     - Message (**51 rendered chars**, 0 em-dashes): `"Dawn warmth crosses the ring to mend {1}!"`
-  - **`:sums`**: Foretells the active Arceus's strongest threat move (via Essentials v21.1 `m.power.to_i`) **and** grants a one-hit **Foresight Guard** (`READ_MULT = 0.65` on the next incoming enemy hit on your side, cleared after that hit — mechanical parity with a `1/4` HP heal so Claude's 180-fight sim in `run_altar_floor.rb` does not leave `:sums` softer or weaker than `:land` / `:people`!).
-    - Message (**65 rendered chars** with `{1} = 14`, `{2} = 14`, 0 em-dashes): `"Dawn reads {1}'s {2}, steadying your guard!"`
-    - *(Fallback pure-display message if Claude's sim prefers pure telegraphed foresight without `READ_MULT`, **58 rendered chars**):* `"Dawn reveals {1}'s next strike: {2}!"`
+  - **`:sums`** *(trimmed from double-dipping move-telegraph + `0.65` guard down to a single equal-budget **`READ_MULT = 0.75`** one-hit tactical brace = `25%` damage reduction matching `25%` heal budget, ZERO extra free move-telegraph!)*:
+    - Message (**58 rendered chars**, 0 em-dashes): `"Dawn steadies {1}'s stance against the next strike!"`
+    - *Balance Note for Claude (Feedback v3 §2.5):* Verify **both** 180-fight sim parity in `run_altar_floor.rb` **and** playtest preference so `:sums` (which already attracts optimizers) never becomes the meta-dominant boss tool!
 
 ```ruby
 # Drop-in logic for plugins/Prismfall Field Effects/150_Field_AltarFloor.rb:
 module FieldEffects
   module AltarFloor
-    READ_MULT = 0.65   # Stage 3 :sums one-hit tactical brace (verify parity in 180-fight sim)
+    READ_MULT = 0.75   # Stage 3 :sums single one-hit 25% brace (equal 1/4 budget; no double-dip telegraph!)
 
     def ruin_player?
       return defined?(Prismfall::Tallies) && Prismfall::Tallies.respond_to?(:ruin?) && Prismfall::Tallies.ruin?
@@ -545,14 +553,8 @@ module FieldEffects
           battle.pbDisplay(FieldEffects.format("Dawn warmth crosses the ring to mend {1}!", battler.pbThis(true)))
         end
       when :sums
-        foe = battle.allOtherSideBattlers(battler.index).find { |b| b && !b.fainted? }
-        top_move = foe&.moves&.select { |m| m && m.id && m.damagingMove? }&.max_by { |m| m.power.to_i }
         state(battle)[:foreseen] = true
-        if foe && top_move
-          battle.pbDisplay(FieldEffects.format("Dawn reads {1}'s {2}, steadying your guard!", foe.pbThis(true), top_move.name))
-        else
-          battle.pbDisplay("Dawn reads the next turn, steadying your guard!")
-        end
+        battle.pbDisplay(FieldEffects.format("Dawn steadies {1}'s stance against the next strike!", battler.pbThis(true)))
       else # :land
         return if !battler.canHeal?
         battler.pbRecoverHP((battler.totalhp * HEAL).ceil)

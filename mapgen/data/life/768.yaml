@@ -1,0 +1,25 @@
+# Who lives on map 768.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: YAMPER, at: [33, 17], does: stands, path: [], face: down, shy: 3, why: "at the top of the stair; will not come down it"}
+- {who: ROCKRUFF, at: [30, 14], does: stands, path: [], face: down, shy: 3, why: "saw somebody it knew go down, last week"}
+- {who: MACHOKE, at: [42, 16], does: stands, path: [], face: down, shy: 3, why: "minds the lift for whoever is minding the lift"}
+- {who: LAIRON, at: [54, 15], does: grazes, path: [], face: down, shy: 3, why: "eats what is left of the lift chain"}
+- {who: SANDSHREW, at: [63, 27], does: bolts, path: [], face: left, shy: 3, why: "has a hole by the trail"}
+- {who: CARKOL, at: [14, 15], does: sleeps, path: [], face: down, shy: 3, why: "went to sleep on the last shift, still lit"}
+- {who: HYPNO, at: [18, 14], does: stands, path: [], face: down, shy: 3, why: "has lost something here, and goes round and round the same patch"}
+- {who: GROWLITHE, at: [9, 24], does: sleeps, path: [], face: up, shy: 3, why: "in front of the parlour fire, which has not gone out in ten years"}
+- {who: SLOWKING, at: [21, 24], does: sleeps, path: [], face: left, shy: 3, why: "in the reading room, on the same page"}
+- {who: SKITTY, at: [15, 32], does: sleeps, path: [], face: down, shy: 3, why: "in the nursery"}
+- {who: SNUBBULL, at: [14, 33], does: sleeps, path: [], face: down, shy: 3, why: "in the nursery, on the side it always slept"}
+- {who: MUNCHLAX, at: [50, 25], does: sleeps, path: [], face: left, shy: 3, why: "at the head of the table; nobody came, so it ate"}
+- {who: JIGGLYPUFF, at: [47, 36], does: sleeps, path: [], face: up, shy: 3, why: "sent itself off, finally"}
+- {who: SLAKOTH, at: [8, 25], does: sleeps, path: [], face: up, shy: 3, why: "in the parlour, a bit further from the fire"}
+- {who: BELLOSSOM, at: [38, 35], does: sleeps, path: [], face: down, shy: 3, why: "waiting for the dancing"}
+- {who: MUNNA, at: [10, 26], does: flies, path: [[17, 30], [10, 26]], face: down, shy: 3, why: "between the parlour and the nursery; it does not need to get up"}
+- {who: MUNNA, at: [45, 34], does: flies, path: [[50, 27], [45, 34]], face: down, shy: 3, why: "the same, on the other side"}
+- {who: MUSHARNA, at: [28, 30], does: flies, path: [[37, 36], [28, 30]], face: down, shy: 3, why: "over the wedding, which it has had every night since"}
+- {who: DROWZEE, at: [19, 33], does: stands, path: [], face: right, shy: 3, why: "outside the one house nobody dreams in, puzzled"}
+- {who: ROLYCOLY, at: [50, 40], does: walks, path: [[56, 40], [56, 46], [48, 46], [48, 40]], face: down, shy: 3, why: "dreams it is a train, and is one"}
+- {who: PHANTUMP, at: [25, 43], does: flies, path: [[22, 39], [28, 39], [25, 43]], face: down, shy: 3, why: "looking for the one who sings"}
+- {who: CLEFAIRY, at: [6, 47], does: stands, path: [], face: right, shy: 3, why: "round the pool, in step"}
+- {who: CLEFAIRY, at: [10, 44], does: stands, path: [], face: down, shy: 3, why: "round the pool, in step"}
+- {who: CLEFFA, at: [10, 50], does: stands, path: [], face: up, shy: 3, why: "round the pool, a step behind"}

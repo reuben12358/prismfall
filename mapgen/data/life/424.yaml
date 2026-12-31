@@ -1,0 +1,22 @@
+# Who lives on map 424.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WAILMER, at: [18, 31], does: stands, path: [], face: left, shy: 3, turns: false, why: "was asleep when it went"}
+- {who: SQUIRTLE, at: [16, 32], does: stands, path: [], face: right, shy: 3, why: "keeps it wet"}
+- {who: MARILL, at: [17, 33], does: walks, path: [[17, 32], [17, 31]], face: down, shy: 3, why: "the bucket line"}
+- {who: AZUMARILL, at: [15, 34], does: stands, path: [], face: up, shy: 3, why: "runs the bucket line"}
+- {who: PYUKUMUKU, at: [9, 33], does: stands, path: [], face: down, shy: 3, why: "isn't worried; it comes back, it always comes back"}
+- {who: KRABBY, at: [3, 26], does: grazes, path: [], face: down, shy: 3, why: "has the best hole in the harbour, now that it's a hole"}
+- {who: KRABBY, at: [2, 24], does: grazes, path: [], face: down, shy: 3, why: "thinks it was here first"}
+- {who: KINGLER, at: [6, 24], does: stands, path: [], face: left, shy: 3, why: "was"}
+- {who: DHELMISE, at: [17, 28], does: stands, path: [], face: down, shy: 3, why: "has been somebody's anchor for a hundred years, and is waiting for somebody to notice"}
+- {who: CORSOLA_1, at: [14, 33], does: stands, path: [], face: down, shy: 3, why: "what's left of Aurelia's reef"}
+- {who: GRAPPLOCT, at: [20, 27], does: stands, path: [], face: up, shy: 3, why: "nobody's to touch the crates"}
+- {who: SCRAGGY, at: [10, 24], does: stands, path: [], face: right, shy: 3, why: "says they aren't his either"}
+- {who: MACHOKE, at: [33, 18], does: walks, path: [[27, 17], [24, 18], [24, 21]], face: down, shy: 3, why: "fetches for the barge"}
+- {who: MEOWTH, at: [18, 16], does: stands, path: [], face: up, shy: 3, why: "front of the queue at the fishmonger's"}
+- {who: SKITTY, at: [18, 17], does: stands, path: [], face: up, shy: 3, why: "behind it in the queue"}
+- {who: TATSUGIRI, at: [23, 16], does: stands, path: [], face: down, shy: 3, why: "is on the slab, isn't for sale, and likes to see people's faces"}
+- {who: PELIPPER, at: [26, 27], does: stands, path: [], face: left, shy: 3, why: "Edda's; has the mail"}
+- {who: SLOWPOKE, at: [10, 27], does: stands, path: [], face: down, shy: 3, why: "has fished off this pier for eleven years and hasn't looked down"}
+- {who: SHARPEDO, at: [41, 28], does: swims, path: [[41, 30], [36, 30], [32, 30]], face: down, shy: 3, why: "goes up and down in front of the net loft and looks at what's hanging in it"}
+- {who: JELLICENT, at: [42, 33], does: swims, path: [[45, 34], [42, 34], [41, 30]], face: down, shy: 3, why: "came up with the towers"}
+- {who: FRILLISH, at: [36, 34], does: swims, path: [[35, 34], [36, 31]], face: down, shy: 3, why: "came up with it"}

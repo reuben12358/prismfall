@@ -1,0 +1,26 @@
+# Who lives on map 828.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: FERROSEED, at: [7, 37], does: stands, path: [], face: down, shy: 3, why: "planted"}
+- {who: FERROSEED, at: [9, 37], does: stands, path: [], face: down, shy: 3, why: "planted"}
+- {who: FERROSEED, at: [11, 37], does: stands, path: [], face: down, shy: 3, why: "planted, and coming up"}
+- {who: FERROSEED, at: [8, 39], does: stands, path: [], face: down, shy: 3, why: "planted late"}
+- {who: COPPERAJAH, at: [14, 38], does: stands, path: [], face: left, shy: 3, why: "waters the bed, with oil"}
+- {who: SCIZOR, at: [6, 36], does: stands, path: [], face: left, shy: 3, why: "does the topiary"}
+- {who: KLEFKI, at: [19, 25], does: stands, path: [], face: down, shy: 3, why: "hung up by the gate with the other one"}
+- {who: KLEFKI, at: [21, 25], does: stands, path: [], face: down, shy: 3, why: "hung up by the gate; neither of them opens it"}
+- {who: KLINK, at: [40, 15], does: flies, path: [[46, 12], [49, 18], [46, 24], [42, 19]], face: down, shy: 3, why: "goes from flower to flower, like anything small in a garden"}
+- {who: KLINK, at: [55, 15], does: flies, path: [[60, 14], [56, 20], [50, 25], [52, 18]], face: down, shy: 3, why: "does the next petal"}
+- {who: KLANG, at: [58, 27], does: flies, path: [[62, 25], [54, 29], [48, 27], [55, 25]], face: down, shy: 3, why: "the bumblebee"}
+- {who: BRONZOR, at: [19, 39], does: swims, path: [[20, 39], [20, 40]], face: down, shy: 3, why: "a lily pad"}
+- {who: BRONZOR, at: [18, 41], does: swims, path: [[19, 41]], face: down, shy: 3, why: "another"}
+- {who: ARON, at: [20, 20], does: stands, path: [], face: right, shy: 3, why: "eats the rails, which somebody has to, or they'd be everywhere"}
+- {who: ARON, at: [23, 19], does: stands, path: [], face: left, shy: 3, why: "starts from the other end"}
+- {who: AGGRON, at: [25, 21], does: sleeps, path: [], face: down, shy: 3, why: "their mother, full"}
+- {who: SKARMORY, at: [58, 14], does: stands, path: [], face: left, shy: 3, why: "sits"}
+- {who: SKARMORY, at: [55, 9], does: flies, path: [[62, 8], [64, 16], [56, 18]], face: down, shy: 3, why: "brings back anything shiny for the nest"}
+- {who: STEELIX, at: [43, 40], does: sleeps, path: [], face: down, shy: 3, why: "the worm"}
+- {who: EXCADRILL, at: [59, 39], does: stands, path: [], face: left, shy: 3, why: "turns the soil over; it is iron, and it takes him all day"}
+- {who: MAWILE, at: [56, 35], does: stands, path: [], face: down, shy: 3, why: "stands among the flowers with its back to you, and waits"}
+- {who: BISHARP, at: [34, 36], does: stands, path: [], face: down, shy: 3, why: "the scarecrow"}
+- {who: MURKROW, at: [34, 34], does: grazes, path: [], face: down, shy: 3, why: "isn't scared of it"}
+- {who: METANG, at: [37, 23], does: flies, path: [[34, 24], [32, 20], [36, 16], [39, 20]], face: down, shy: 3, why: "keeps hold of the petal that came off, in case anybody wants to put it back"}
+- {who: MAGNEZONE, at: [30, 12], does: stands, path: [], face: down, shy: 3, why: "likes it here and has never asked itself why"}

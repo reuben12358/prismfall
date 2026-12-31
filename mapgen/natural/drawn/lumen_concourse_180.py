@@ -125,7 +125,7 @@ P(('lm_bench', 88, 34), ('lm_viewer', 92, 38), ('lm_bench', 90, 43), ('lm_topiar
 h.house('lb_l4a', 86, 56); P(('lm_lift', 84, 58)); P(('lm_noodles', 89, 58), ('lm_arclamp_off', 92, 53), ('lm_arclamp_off', 87, 58), ('hb_barrel2', 88, 54), ('hb_barrel2', 88, 53), ('lm_steam0', 91, 51), ('lm_junk0', 92, 57), ('lm_junk3', 92, 58), ('lm_vent', 91, 53)); h.tile('lm_wear3', (89, 56), (90, 60), (87, 61))
 h.tile('lm_bulbs0', (38, 46), (44, 46), (68, 46), (5, 46), (77, 46)); h.tile('lm_bulbs1', (40, 46), (46, 46), (70, 46), (7, 46), (79, 46)); h.tile('lm_bulbs2', (42, 46), (72, 46), (75, 46), (9, 46), (11, 46))
 # ---- where one city turns into the other.  Over the landing the plateau is faced in the brick the Lowlight sees all day; at the south end the chalk stops against a pier of it, and after that it's their rock
-for y, x in np.argwhere((on('-;') | h.box(88, 65, 95, 71)) & (h.ht > 0) & (np.arange(72)[:, None] > 50)): ink(0, 'lm_road%d' % ((x * 3 + y) % 2) if h.c[y, x] == ';' else 'lm_low%d' % ((x * 5 + y * 3) % 3), (int(x), int(y)))
+for y, x in np.argwhere((on('-;') | h.box(86, 62, 95, 71)) & (h.ht > 0) & (np.arange(72)[:, None] > 50)): ink(0, 'lm_road%d' % ((x * 3 + y) % 2) if h.c[y, x] == ';' else 'lm_low%d' % ((x * 5 + y * 3) % 3), (int(x), int(y)))
 def brick(xs, top, foot, rail):
     for x in xs:
         for y in range(top, foot + 1): ink(0, 'lm_low0', (x, y)); ink(1, 'qy_lipm%d' % (x % 2) if y == top else 'qy_f%dm%d' % (2 if y == foot else 1, (x + y) % 2), (x, y)); ink(2, (K.P1('qy_rail_m') if rail else 505) if y == top else 0, (x, y))

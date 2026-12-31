@@ -1,0 +1,22 @@
+# Who lives on map 886.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: STARAPTOR, at: [4, 30], does: flies, path: [[8, 26], [6, 21], [2, 24], [4, 30]], face: right, shy: 3, why: "bottom of the stair"}
+- {who: PIDGEOT, at: [3, 24], does: flies, path: [[7, 20], [5, 16], [1, 19], [3, 24]], face: right, shy: 3, why: "on its way up"}
+- {who: TALONFLAME, at: [7, 18], does: flies, path: [[4, 14], [1, 17], [4, 21], [7, 18]], face: left, shy: 3, why: "passes everybody"}
+- {who: TOGEKISS, at: [1, 14], does: flies, path: [[5, 14], [8, 17], [4, 19], [1, 14]], face: right, shy: 3, why: "nearly at the top.  Isn't trying"}
+- {who: HONCHKROW, at: [33, 15], does: flies, path: [[28, 15], [33, 15]], face: left, shy: 3, why: "doesn't queue"}
+- {who: MURKROW, at: [31, 14], does: flies, path: [[27, 15], [31, 14]], face: left, shy: 3, why: "his"}
+- {who: MURKROW, at: [34, 17], does: flies, path: [[30, 16], [34, 17]], face: left, shy: 3, why: "his"}
+- {who: WATTREL, at: [33, 26], does: flies, path: [[34, 20], [33, 26]], face: up, shy: 3, why: "three in a line, up the east side"}
+- {who: WATTREL, at: [34, 28], does: flies, path: [[33, 22], [34, 28]], face: up, shy: 3, why: "three in a line"}
+- {who: KILOWATTREL, at: [33, 30], does: flies, path: [[34, 24], [33, 30]], face: up, shy: 3, why: "three in a line, and that's the mother, at the back, counting"}
+- {who: RUFFLET, at: [14, 19], does: stands, path: [], face: left, shy: 3, why: "working up to it"}
+- {who: RUFFLET, at: [15, 20], does: stands, path: [], face: left, shy: 3, why: "is behind him if he goes"}
+- {who: BRAVIARY, at: [15, 17], does: stands, path: [], face: left, shy: 3, why: "hasn't said anything.  Won't"}
+- {who: DODRIO, at: [24, 28], does: sleeps, path: [], face: right, shy: 3, why: "on foot.  All three of them, all the way"}
+- {who: FARFETCHD, at: [21, 29], does: stands, path: [], face: down, shy: 3, why: "on foot, with a stick, and it's keeping the stick"}
+- {who: NOIVERN, at: [27, 9], does: sleeps, path: [], face: left, shy: 3, why: "Ama's.  Flew all night"}
+- {who: ALTARIA, at: [24, 8], does: stands, path: [], face: right, shy: 3, why: "Hjal's.  Would like to go again"}
+- {who: CORVIKNIGHT, at: [4, 8], does: stands, path: [], face: down, shy: 3, why: "holds the west end of the wall, in the wind, with its feet"}
+- {who: XATU, at: [12, 10], does: stands, path: [], face: down, shy: 3, why: "one eye on Crownhaven and one on the way you came"}
+- {who: PIDOVE, at: [18, 31], does: stands, path: [], face: up, shy: 3, why: "there's always one at the bench"}
+- {who: PIDOVE, at: [22, 31], does: bolts, path: [], face: left, shy: 3, why: "and one that wants its crumbs"}
