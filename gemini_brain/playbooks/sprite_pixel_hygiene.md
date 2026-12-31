@@ -5,14 +5,14 @@
 1. **Pre-Batch Gate (Law 5 & Law 8):**
    - Before ANY AI image-generation art batch, check if `GEMINI_API_KEY` is set. If not, remind Reuben to set up AI Studio plan credits with a spend cap first.
    - **Check Locked Approvals first:** NEVER touch 28/28 Velmoran Regional Forms, 12 locked Gym Leaders (`KAITO, ROOK, CORVIN, BRANN, ANJA, ILSA, BASTIAN, YSOLDE, MAGNUS, NYX, CELESTINE, ROWAN`), `PLAYER_A/C/F`, `JUNO` portraits/OW, `prismfall_velmora.png`, or 7 locked Forefathers cameos (`Shelly, Amaria, Titania, Lin, Shiv, Nova, Garret`).
-   - **NB3 Boundary:** NEVER overwrite crisp `1px`-outline `80×80` B2W2 trainer sprites with downscaled NB3 illustrations. Reserve NB3 for high-res illustrated layers (Panoramas, Story CGs, Field Battlebacks, Plates).
+   - **ABSOLUTE ZERO CODE-GENERATED PIXEL ART LAW (2026-12-31):** ONLY NanoBanana (`generate_image`) or an equivalent visual image-generation tool may create or edit pixel art! NEVER use Python, PIL (`putpixel`, `ImageDraw`), grid/ASCII stamps, coordinate dicts, or per-character `extract_<name>.py` painting scripts. Unpack sheets ONLY via the single frozen read-only (`chmod 444`) blind mechanical slicer (`slice_nanobanana_sheet.py` / `extract_flipbook_4x4.py`). Fix ANY visual flaw ONLY in NanoBanana.
 2. **Universal Pixel-Art Hygiene Gate (every pixel PNG):**
    - `exact2x == True` (drawn at `1×`, doubled `2×` nearest-neighbour), `semi_alpha == 0` (hard alpha `0` or `255`), `orphans == 0`.
    - **Real PNG magic bytes (`\x89PNG\r\n\x1a\n`)** — NEVER WebP renamed `.png` (crashes `mkxp-z`).
    - Lowercase `.png` extension only.
-3. **B2W2 Battle Front Strips (`2560×160`, `16 × 80×80` native `exact2x`):**
-   - `n_unique_frames >= 7` (target `8–14`), `<= 16` opaque colors (hard ceiling `<= 20`), `foot_y_range == 0px`, `Choppiness Index (step_diff_median / n_unique_frames) <= 4.5`, `lower_lock80_pct >= 65%`, `peak_vs_rest_pct >= 8%`.
-   - Hold → Move → Settle → Hold rhythm; **zero** AI redraw of Frames 1–15; **zero** `0→1→2→1→0` ping-pong teleports; **zero** Python stick-arms; radically distinct posture/rhythm per trainer.
+3. **B2W2 Battle Front Strips (`2560×160` 16f or `3840×160` 24f ON 1s @ `15.0 fps`, `80×80` native `exact2x`):**
+   - Generate coherent multi-frame sheets (`3×3` overlapping pairs or `4×4` flipbooks) in NanoBanana (`generate_image`) and slice strictly with the ONE frozen blind mechanical slicer (ZERO code pixel painting, ZERO synthetic pixel-count assertions, ZERO mid-action `×2` 6fps stutter, ZERO `head_cx = 40` floor skating).
+   - Visual benchmark QA beside `ROOK #1`, `BRANN #1`, `TAMSIN`, Portrait & VS Cut-In; live-motion preview studio sign-off from Reuben BEFORE pushing to `origin/main`.
 4. **Overworlds (`128×192`, `4×4` of `32×48` = `16×24` logical `exact2x`):**
    - `foot_y == 45`, `Left == mirror(Right)` (`0.0%` pixel diff), hue-shifted colored outlines (`0` pure `#000000`), no side-profile beak noses.
    - Protagonist `Walk`/`Run`: inspect full 8-row roster sheet side-by-side (`May/Leaf/Red/PLAYER_A–F`); Run MUST have forward head-tilt parity; all `PLAYER_A–F` MUST visibly carry an adventure bag.
