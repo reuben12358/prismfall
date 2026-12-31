@@ -124,6 +124,7 @@ For a built row the check has to find the words in the file. For a paper row it 
 | A night by the fire after the war | built | `def camp` | `mapgen/layouts/story_reboot_ch18.py` |
 | The Altar Floor | built | `setBattleRule("field", :ALTAR_FLOOR)` | `plugins/Prismfall Bosses/122_Boss_ArceusEighteen.rb` |
 | On Ruin the Altar Floor is cold: no Plate to take up, and no gift | built | `goes cold on the stone` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
+| The Dawn's gift depends on who you've been | built | `crosses the ring to mend` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
 | Somebody speaks as each of the Eighteen's three teams comes down: Harlan, Orin, and before the Dawn whoever fits who you've been. Nobody on Ruin | built | `EighteenVoices.say` | `plugins/Prismfall Cutscenes/026_RebootStaging_Hooks.rb` |
 | The Altar Floor's own picture | paper | `field_altar_floor` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
 | Dr. Solis beside the Ruin player | paper | `P\('SOLIS'` | `mapgen/layouts/story_reboot_ch16.py`, `mapgen/layouts/story_reboot_ch17.py` |

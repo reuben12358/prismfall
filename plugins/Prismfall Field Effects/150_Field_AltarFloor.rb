@@ -14,8 +14,8 @@
 #   stage 3, the Dawn      it depends on who you've been (Core 085; Gemini, PF-78 section 3.4, 2026-12-30). Nobody says so; the Field Notes say what yours is:
 #       kept it wild (or never asked)     the floor's warmth runs into it: a quarter of its HP
 #       went to the nearest hand          the warmth crosses the ring to whoever is hurt worst, on the bench or not: a quarter of theirs
-#       kept the count                    you see the foe's hardest hit coming, and the next two blows on your side do a third less (one, in the script:
-#                                         one kept 9% of an HP bar on average, where the other two give 22%; two keep about 18%)
+#       kept the count                    you see the foe's hardest hit coming, and the next two blows on your side do nearly a third less (the script had
+#                                         one, at x0.65. That kept 9% of an HP bar on average, where the other two gifts are worth 22%)
 # Each Plate is taken up once. Which one, when, and by whom is up to you: a Splash Plate is no use to a team with no Water
 # move, and a Tide of six leaves you five to choose from. Arceus never takes one up: they have theirs.
 #
@@ -36,7 +36,7 @@ module FieldEffects
     MULT  = 1.5             # the move that takes a Plate up
     HEAL  = 1 / 4r          # the Dawn's gift
     SHADE = 0.5             # the Eclipse's
-    READ  = 0.65            # the Dawn's, for somebody who keeps the count: a blow on your side, whoever it lands on
+    READ  = 0.7             # the Dawn's, for somebody who keeps the count: a blow on your side, whoever it lands on
     READS = 2               # and how many of them
 
     module_function
@@ -178,7 +178,7 @@ FieldEffects.register(:ALTAR_FLOOR,
     # who you've been changes what the Dawn gives, and the Field Notes say what yours is
     :by_belief => {
       :people => ["a quarter of its HP to whichever of yours is hurt worst, on the bench or not.", "it gives a quarter of its HP back to whichever of yours is hurt worst, on the bench or not."],
-      :sums   => ["sight of the foe's hardest hit: the next two blows on your side do a third less.", "you see the foe's hardest hit coming, and the next two blows on your side do a third less."]
+      :sums   => ["sight of the foe's hardest hit: the next two blows on your side do nearly a third less.", "you see the foe's hardest hit coming, and the next two blows on your side do nearly a third less."]
     }.transform_values { |stage, note|
       { :notes  => ["When an Arceus falls, its Plate lies on the floor.",
                     "The first of your Pokemon to land a move of that Plate's type takes it up: that move does x1.5. Each Plate is taken up once.",

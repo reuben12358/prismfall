@@ -23,7 +23,7 @@ and both return true on a win (`mapgen/layouts/story_zzz_eighteen.py`).
 - The party is healed before each team. No money. The field is their own, **the Altar Floor** (Field Effects 150, 2026-12-27; Gemini's
   ruling, REVIEW 71.5), on a stage for each team: when an Arceus falls its Plate lies on the floor, and the first of yours to land a move
   of that type takes it up (x1.5), with something from the floor as well: the Tide washes it clean and leaves an Aqua Ring, the
-  Eclipse halves the next blow it takes, the Dawn gives back a quarter of its HP. Arceus is never retyped and never takes one up. (Until
+  Eclipse halves the next blow it takes, the Dawn's gift depends on who you've been (below). Arceus is never retyped and never takes one up. (Until
   then there was no field: the Altar Stage is the Prism Arena, which retypes every Multitype Pokemon to the last Plate knocked out.)
 - Losing a team is a game over, "Found Wanting" (Core 058), with no warning. "Stand again" (not on Hard) goes on from
   the team reached. On Hard there is no standing again, and a reloaded save starts at the first team.
@@ -70,6 +70,20 @@ A prepared team, 180 fights a team on Standard and 90 on Hard (`E18_*`; `E18N_*`
 
 180 fights are worth about 4 points either way, so what the cold floor takes is most likely the Eclipse's shade and not much else. To measure it: `PRISM_RUIN=1 PRISM_PREPARED=1
 PRISM_FIGHTS=E18_TIDE,E18_ECLIPSE,E18_DAWN PRISM_SEEDS=60 PRISM_MODES=STANDARD` (until that day `PRISM_RUIN=1` turned on the route and not the answer at the throne, and the floor stayed warm).
+
+**The Dawn's gift is by who you've been** (Gemini, PF-78 section 3.4; 2026-12-31). Kept it wild, or never asked: a quarter of its HP to the one that took the Plate up, as it
+always was. Went to the nearest hand: that quarter to whichever of yours is hurt worst, on the bench or not. Kept the count: you see the foe's hardest hit coming, and the next two
+blows on your side do ×0.7. Nobody in the fight says why; the Field Notes say what yours is. A prepared team on Standard, the same 180 seeds each:
+
+| | as the AI plays (0.2 gifts a fight) | a team that always has the move for the Plate (2.5 gifts) | a gift keeps you |
+|---|---|---|---|
+| kept it wild (today's) | 1 won, 3.7 Arceus left on a loss | 6 won, 3.2 left | 22% of an HP bar |
+| the nearest hand | 1 won, 3.7 | 6 won, 3.3 | 22% |
+| kept the count, two blows at ×0.7 | 1 won, 3.7 | 5 won, 3.1 | 22% |
+| (as it was written: one blow at ×0.65) | 2 won, 3.7 | | 9% |
+
+One blow was less than half a gift, and two at ×0.65 were a shade more than one (8 won, 2.9 left). To measure it: the same as above with `PRISM_FIGHTS=E18_DAWN PRISM_LEAD=land|people|sums`, and
+`PRISM_PLATES=1` for the team that always has the move.
 
 Two or three of the six fall in a lost fight. HP is x0.5 a bar and their offence x0.8 on Standard, as they were set on 2026-12-19 to
 come out at about 7%, which is where they are again.

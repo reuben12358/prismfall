@@ -162,7 +162,7 @@ begin
   $who = :tamsin
   plain, = read.call
   check("the count: you see its hardest hit coming", tx.include?("Dawn reads the opposing Arceus's Judgment, steadying your guard!"), tx[-900..])
-  check("  and the next two blows do a third less, those two and no more", seen_coming.length == 3 && seen_coming.zip(plain, [0.65, 0.65, 1.0]).all? { |a, b, k| (a.to_f / b - k).abs < 0.03 }, [seen_coming, plain].inspect)
+  check("  and the next two blows do nearly a third less, those two and no more", seen_coming.length == 3 && seen_coming.zip(plain, [0.7, 0.7, 1.0]).all? { |a, b, k| (a.to_f / b - k).abs < 0.03 }, [seen_coming, plain].inspect)
   notes = %i[them proof tamsin].map { |w| $who = w; fight(3, [mine.call], [arceus(:STONEPLATE)], %i[SPLASH], %i[SPLASH]); FieldEffects::FieldNotes.effect_lines(:ALTAR_FLOOR).find { |l| l.include?("The Dawn") } }
   check("  and the Field Notes say what yours is", notes[0].include?("hurt worst") && notes[1].include?("a third less") && notes[2].include?("it gets a quarter") && notes.uniq.length == 3, notes.inspect)
   $who = nil
