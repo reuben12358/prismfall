@@ -203,6 +203,11 @@ SQUARES = {
            [(x, 17) for x in (59, 60, 61)], (58, 21), (60, 1))],
     681: [([(x, 28) for x in range(35, 44)] + [(x, y) for x in range(35, 39) for y in range(23, 28)], [(x, 27) for x in range(35, 39)], (32, 31), (37, 20))],
     806: [([(x, 40) for x in (27, 28)] + [(x, y) for x in (27, 28) for y in range(41, 48)], [(x, 38) for x in range(25, 30)], (27, 30), (27, 47))],       # what they say when you've come down from Giratina
+    # Chapter 19 (story_reboot_ch19.py): the foot of the road, Hollis's stair, and the plaza's two ways in
+    893: [([(51, y) for y in (48, 49, 50)] + [(x, y) for x in (50, 52) for y in range(43, 48) if (x, y) != (52, 44)] + [(54, 47)], [(51, 50), (53, 50), (52, 49), (52, 51)], (52, 50), (51, 20)),
+          ([(51, y) for y in (13, 14, 15, 16)] + [(49, 14), (46, 12), (48, 12), (47, 11)], [(x, 16) for x in range(48, 56)], (51, 20), (51, 8))],
+    495: [([(x, y) for x in (23, 24, 25, 26, 27) for y in (17, 18, 19, 20, 21)] + [(23, y) for y in (14, 15, 16)], [(x, 20) for x in (23, 24, 25, 26, 27)] + [(22, 14)], s, (25, 14)) for s in ((24, 37), (2, 20))] +
+         [([(25, 17)], [(x, 17) for x in (23, 24, 25, 26, 27)] + [(22, 14)], s, (25, 14)) for s in ((24, 37), (2, 20))],
 }
 
 

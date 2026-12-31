@@ -422,7 +422,7 @@ events:
               wait: true
           - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
           - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
-          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - '\pf[ASTRID,neutral]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
           - move:
               who: RB Astrid (Eighteen Gates)
               route: [turn_down]
@@ -431,12 +431,12 @@ events:
               who: RB Hollis (Eighteen Gates)
               route: [turn_down]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[ASTRID,angry]Captain Astrid: You drained seven kingdoms and didn''t blink while refugees burned on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
               route: [down, turn_down]
               wait: true
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
+          - '\pf[JUNO,sad]Juno: Please, \PN. For the kid who stepped off Edda''s ferry, stop right here!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
@@ -462,7 +462,7 @@ events:
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
-          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you, I have to try!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
@@ -514,19 +514,20 @@ events:
             - graphic: [HOLLIS, 0, 2, 0]
             wait: true
         - {wait: 8}
-        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
-        - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No charter, no sirens. Just one soldier keeping an old vow.'
+        - '\pf[HOLLIS,sad]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order.'
+        - '\pf[HOLLIS,neutral]Hollis: You didn''t flinch at Verdance, or under the whale-ribs. That tells me plenty.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [turn_up]
             wait: true
         - {wait: 10}
-        - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - '\pf[HOLLIS,neutral]Hollis: Orin trusts a bound Jewel to keep Velmora standing. You trust Velmora on its own.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [face_player]
             wait: true
-        - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,deadpan]Hollis: No paperwork today. If your conviction has real steel behind it, prove it here.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [down]
@@ -535,11 +536,12 @@ events:
             who: player
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
-        - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,angry]Hollis: Beat me at these gates, then earn the right to speak on the Festival floor!'
         - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
             TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,neutral]Hollis: My men wanted a wall at these stairs. You just proved Velmora needed a door.'
           - {wait: 10}
           - move:
               who: RB Hollis (Eighteen Gates)
@@ -572,7 +574,7 @@ events:
                 then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
                     bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
                 else: []
-          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
+          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival and prove me wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: action
     move: fixed
@@ -587,6 +589,218 @@ events:
   story: reboot_ch19
 - type: event
   name: RB Eighteen Gates approach 1
+  at: [48, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[168] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch19_ruin_tag_done)'
+          then:
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,neutral]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
+          - '\pf[ASTRID,angry]Captain Astrid: You drained seven kingdoms and didn''t blink while refugees burned on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[JUNO,sad]Juno: Please, \PN. For the kid who stepped off Edda''s ferry, stop right here!'
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+            then:
+            - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
+            - {script: $player.heal_party}
+        - if: pfm?(:rb_ch19_ruin_tag_done)
+          then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you, I have to try!'
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+            then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
+            - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+        else:
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
+        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No charter, no sirens. Just one soldier keeping an old vow.'
+        - '\pf[HOLLIS,sad]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order.'
+        - '\pf[HOLLIS,neutral]Hollis: You didn''t flinch at Verdance, or under the whale-ribs. That tells me plenty.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - '\pf[HOLLIS,neutral]Hollis: Orin trusts a bound Jewel to keep Velmora standing. You trust Velmora on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Hollis: No paperwork today. If your conviction has real steel behind it, prove it here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
+        - '\pf[HOLLIS,angry]Hollis: Beat me at these gates, then earn the right to speak on the Festival floor!'
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+          then:
+          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,neutral]Hollis: My men wanted a wall at these stairs. You just proved Velmora needed a door.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
+          - if: pf_chose?(:ch10_standoff, :astrid)
+            then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
+                the file. You were one. I''m glad somebody was.']
+            else:
+            - if: pf_chose?(:ch10_standoff, :mediate)
+              then: ['\pf[HOLLIS,neutral]Hollis: You stood between two lines at the whale-ribs with nothing in your hands. I tell recruits about that.', 'Hollis:
+                  I tell them not to do it.']
+              else:
+              - if: pf_chose?(:ch10_standoff, :hollis)
+                then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
+                    bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
+                else: []
+          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival and prove me wrong.'
+          - var: [RB_CH19_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 19]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  story: reboot_ch19
+- type: event
+  name: RB Eighteen Gates approach 2
   at: [49, 16]
   pages:
   - commands: []
@@ -631,7 +845,7 @@ events:
               wait: true
           - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
           - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
-          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - '\pf[ASTRID,neutral]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
           - move:
               who: RB Astrid (Eighteen Gates)
               route: [turn_down]
@@ -640,12 +854,12 @@ events:
               who: RB Hollis (Eighteen Gates)
               route: [turn_down]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[ASTRID,angry]Captain Astrid: You drained seven kingdoms and didn''t blink while refugees burned on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
               route: [down, turn_down]
               wait: true
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
+          - '\pf[JUNO,sad]Juno: Please, \PN. For the kid who stepped off Edda''s ferry, stop right here!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
@@ -671,7 +885,7 @@ events:
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
-          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you, I have to try!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
@@ -723,19 +937,20 @@ events:
             - graphic: [HOLLIS, 0, 2, 0]
             wait: true
         - {wait: 8}
-        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
-        - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No charter, no sirens. Just one soldier keeping an old vow.'
+        - '\pf[HOLLIS,sad]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order.'
+        - '\pf[HOLLIS,neutral]Hollis: You didn''t flinch at Verdance, or under the whale-ribs. That tells me plenty.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [turn_up]
             wait: true
         - {wait: 10}
-        - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - '\pf[HOLLIS,neutral]Hollis: Orin trusts a bound Jewel to keep Velmora standing. You trust Velmora on its own.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [face_player]
             wait: true
-        - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,deadpan]Hollis: No paperwork today. If your conviction has real steel behind it, prove it here.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [down]
@@ -744,11 +959,12 @@ events:
             who: player
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
-        - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,angry]Hollis: Beat me at these gates, then earn the right to speak on the Festival floor!'
         - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
             TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,neutral]Hollis: My men wanted a wall at these stairs. You just proved Velmora needed a door.'
           - {wait: 10}
           - move:
               who: RB Hollis (Eighteen Gates)
@@ -781,7 +997,7 @@ events:
                 then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
                     bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
                 else: []
-          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
+          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival and prove me wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -796,7 +1012,7 @@ events:
     through: true
   story: reboot_ch19
 - type: event
-  name: RB Eighteen Gates approach 2
+  name: RB Eighteen Gates approach 3
   at: [50, 16]
   pages:
   - commands: []
@@ -841,7 +1057,7 @@ events:
               wait: true
           - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
           - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
-          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - '\pf[ASTRID,neutral]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
           - move:
               who: RB Astrid (Eighteen Gates)
               route: [turn_down]
@@ -850,12 +1066,12 @@ events:
               who: RB Hollis (Eighteen Gates)
               route: [turn_down]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[ASTRID,angry]Captain Astrid: You drained seven kingdoms and didn''t blink while refugees burned on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
               route: [down, turn_down]
               wait: true
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
+          - '\pf[JUNO,sad]Juno: Please, \PN. For the kid who stepped off Edda''s ferry, stop right here!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
@@ -881,7 +1097,7 @@ events:
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
-          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you, I have to try!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
@@ -933,19 +1149,20 @@ events:
             - graphic: [HOLLIS, 0, 2, 0]
             wait: true
         - {wait: 8}
-        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
-        - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No charter, no sirens. Just one soldier keeping an old vow.'
+        - '\pf[HOLLIS,sad]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order.'
+        - '\pf[HOLLIS,neutral]Hollis: You didn''t flinch at Verdance, or under the whale-ribs. That tells me plenty.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [turn_up]
             wait: true
         - {wait: 10}
-        - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - '\pf[HOLLIS,neutral]Hollis: Orin trusts a bound Jewel to keep Velmora standing. You trust Velmora on its own.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [face_player]
             wait: true
-        - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,deadpan]Hollis: No paperwork today. If your conviction has real steel behind it, prove it here.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [down]
@@ -954,11 +1171,12 @@ events:
             who: player
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
-        - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,angry]Hollis: Beat me at these gates, then earn the right to speak on the Festival floor!'
         - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
             TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,neutral]Hollis: My men wanted a wall at these stairs. You just proved Velmora needed a door.'
           - {wait: 10}
           - move:
               who: RB Hollis (Eighteen Gates)
@@ -991,7 +1209,7 @@ events:
                 then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
                     bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
                 else: []
-          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
+          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival and prove me wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -1006,7 +1224,7 @@ events:
     through: true
   story: reboot_ch19
 - type: event
-  name: RB Eighteen Gates approach 3
+  name: RB Eighteen Gates approach 4
   at: [51, 16]
   pages:
   - commands: []
@@ -1051,7 +1269,7 @@ events:
               wait: true
           - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
           - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
-          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - '\pf[ASTRID,neutral]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
           - move:
               who: RB Astrid (Eighteen Gates)
               route: [turn_down]
@@ -1060,12 +1278,12 @@ events:
               who: RB Hollis (Eighteen Gates)
               route: [turn_down]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[ASTRID,angry]Captain Astrid: You drained seven kingdoms and didn''t blink while refugees burned on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
               route: [down, turn_down]
               wait: true
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
+          - '\pf[JUNO,sad]Juno: Please, \PN. For the kid who stepped off Edda''s ferry, stop right here!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
@@ -1091,7 +1309,7 @@ events:
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
-          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you, I have to try!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
@@ -1143,19 +1361,20 @@ events:
             - graphic: [HOLLIS, 0, 2, 0]
             wait: true
         - {wait: 8}
-        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
-        - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No charter, no sirens. Just one soldier keeping an old vow.'
+        - '\pf[HOLLIS,sad]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order.'
+        - '\pf[HOLLIS,neutral]Hollis: You didn''t flinch at Verdance, or under the whale-ribs. That tells me plenty.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [turn_up]
             wait: true
         - {wait: 10}
-        - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - '\pf[HOLLIS,neutral]Hollis: Orin trusts a bound Jewel to keep Velmora standing. You trust Velmora on its own.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [face_player]
             wait: true
-        - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,deadpan]Hollis: No paperwork today. If your conviction has real steel behind it, prove it here.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [down]
@@ -1164,11 +1383,12 @@ events:
             who: player
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
-        - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,angry]Hollis: Beat me at these gates, then earn the right to speak on the Festival floor!'
         - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
             TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,neutral]Hollis: My men wanted a wall at these stairs. You just proved Velmora needed a door.'
           - {wait: 10}
           - move:
               who: RB Hollis (Eighteen Gates)
@@ -1201,7 +1421,7 @@ events:
                 then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
                     bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
                 else: []
-          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
+          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival and prove me wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -1216,7 +1436,7 @@ events:
     through: true
   story: reboot_ch19
 - type: event
-  name: RB Eighteen Gates approach 4
+  name: RB Eighteen Gates approach 5
   at: [52, 16]
   pages:
   - commands: []
@@ -1261,7 +1481,7 @@ events:
               wait: true
           - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
           - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
-          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - '\pf[ASTRID,neutral]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
           - move:
               who: RB Astrid (Eighteen Gates)
               route: [turn_down]
@@ -1270,12 +1490,12 @@ events:
               who: RB Hollis (Eighteen Gates)
               route: [turn_down]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[ASTRID,angry]Captain Astrid: You drained seven kingdoms and didn''t blink while refugees burned on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
               route: [down, turn_down]
               wait: true
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
+          - '\pf[JUNO,sad]Juno: Please, \PN. For the kid who stepped off Edda''s ferry, stop right here!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
@@ -1301,7 +1521,7 @@ events:
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
-          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you, I have to try!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
@@ -1353,19 +1573,20 @@ events:
             - graphic: [HOLLIS, 0, 2, 0]
             wait: true
         - {wait: 8}
-        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
-        - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No charter, no sirens. Just one soldier keeping an old vow.'
+        - '\pf[HOLLIS,sad]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order.'
+        - '\pf[HOLLIS,neutral]Hollis: You didn''t flinch at Verdance, or under the whale-ribs. That tells me plenty.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [turn_up]
             wait: true
         - {wait: 10}
-        - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - '\pf[HOLLIS,neutral]Hollis: Orin trusts a bound Jewel to keep Velmora standing. You trust Velmora on its own.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [face_player]
             wait: true
-        - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,deadpan]Hollis: No paperwork today. If your conviction has real steel behind it, prove it here.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [down]
@@ -1374,11 +1595,12 @@ events:
             who: player
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
-        - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,angry]Hollis: Beat me at these gates, then earn the right to speak on the Festival floor!'
         - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
             TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,neutral]Hollis: My men wanted a wall at these stairs. You just proved Velmora needed a door.'
           - {wait: 10}
           - move:
               who: RB Hollis (Eighteen Gates)
@@ -1411,7 +1633,7 @@ events:
                 then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
                     bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
                 else: []
-          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
+          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival and prove me wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -1426,7 +1648,7 @@ events:
     through: true
   story: reboot_ch19
 - type: event
-  name: RB Eighteen Gates approach 5
+  name: RB Eighteen Gates approach 6
   at: [53, 16]
   pages:
   - commands: []
@@ -1471,7 +1693,7 @@ events:
               wait: true
           - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
           - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
-          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - '\pf[ASTRID,neutral]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
           - move:
               who: RB Astrid (Eighteen Gates)
               route: [turn_down]
@@ -1480,12 +1702,12 @@ events:
               who: RB Hollis (Eighteen Gates)
               route: [turn_down]
               wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
+          - '\pf[ASTRID,angry]Captain Astrid: You drained seven kingdoms and didn''t blink while refugees burned on the dunes!'
           - move:
               who: RB Juno (Eighteen Gates)
               route: [down, turn_down]
               wait: true
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
+          - '\pf[JUNO,sad]Juno: Please, \PN. For the kid who stepped off Edda''s ferry, stop right here!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
             then:
@@ -1511,7 +1733,7 @@ events:
             - {script: $player.heal_party}
         - if: pfm?(:rb_ch19_ruin_tag_done)
           then:
-          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you, I have to try!'
           - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
               :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
             then:
@@ -1563,19 +1785,20 @@ events:
             - graphic: [HOLLIS, 0, 2, 0]
             wait: true
         - {wait: 8}
-        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
-        - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
+        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No charter, no sirens. Just one soldier keeping an old vow.'
+        - '\pf[HOLLIS,sad]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order.'
+        - '\pf[HOLLIS,neutral]Hollis: You didn''t flinch at Verdance, or under the whale-ribs. That tells me plenty.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [turn_up]
             wait: true
         - {wait: 10}
-        - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
+        - '\pf[HOLLIS,neutral]Hollis: Orin trusts a bound Jewel to keep Velmora standing. You trust Velmora on its own.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [face_player]
             wait: true
-        - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
+        - '\pf[HOLLIS,deadpan]Hollis: No paperwork today. If your conviction has real steel behind it, prove it here.'
         - move:
             who: RB Hollis (Eighteen Gates)
             route: [down]
@@ -1584,11 +1807,12 @@ events:
             who: player
             route: [dir_fix_on, down, dir_fix_off]
             wait: true
-        - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
+        - '\pf[HOLLIS,angry]Hollis: Beat me at these gates, then earn the right to speak on the Festival floor!'
         - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
             TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
           then:
-          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,neutral]Hollis: My men wanted a wall at these stairs. You just proved Velmora needed a door.'
           - {wait: 10}
           - move:
               who: RB Hollis (Eighteen Gates)
@@ -1621,217 +1845,7 @@ events:
                 then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
                     bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
                 else: []
-          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
-          - var: [RB_CH19_STEP, 1]
-    trigger: touch
-    move: fixed
-    cond:
-      var: [STORY_CHAPTER, 19]
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [RB_CH19_STEP, 1]
-    through: true
-  story: reboot_ch19
-- type: event
-  name: RB Eighteen Gates approach 6
-  at: [54, 16]
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands:
-    - if: $game_variables[168] == 0
-      then:
-      - if: Prismfall::Tallies.ruin?
-        then:
-        - if: '!pfm?(:rb_ch19_ruin_tag_done)'
-          then:
-          - {script: '# walk 51 17 up x
-
-              px, py, r = $game_player.x, $game_player.y, []
-
-              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
-
-              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
-
-              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
-          - {waitmove: true}
-          - {wait: 10}
-          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
-          - move:
-              who: RB Astrid (Eighteen Gates)
-              route: [down, turn_down]
-              wait: false
-          - move:
-              who: RB Hollis (Eighteen Gates)
-              route: [down, turn_down]
-              wait: true
-          - {wait: 8}
-          - move:
-              who: RB Astrid (Eighteen Gates)
-              route: [turn_right]
-              wait: false
-          - move:
-              who: RB Hollis (Eighteen Gates)
-              route: [turn_left]
-              wait: true
-          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
-          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
-          - '\pf[ASTRID,serious]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
-          - move:
-              who: RB Astrid (Eighteen Gates)
-              route: [turn_down]
-              wait: false
-          - move:
-              who: RB Hollis (Eighteen Gates)
-              route: [turn_down]
-              wait: true
-          - '\pf[ASTRID,angry]Captain Astrid: You stole seven kingdoms'' lifeblood and didn''t even blink at the refugees burning on the dunes!'
-          - move:
-              who: RB Juno (Eighteen Gates)
-              route: [down, turn_down]
-              wait: true
-          - '\pf[JUNO,sad]Juno: ...Please, \PN. For the kid who stepped off Edda''s ferry in Ferrow''s Landing—stop right here!'
-          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
-              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
-            then:
-            - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
-            - {se: Player bump}
-            - move:
-                who: RB Astrid (Eighteen Gates)
-                route: [dir_fix_on, left, dir_fix_off, turn_right]
-                wait: false
-            - move:
-                who: RB Hollis (Eighteen Gates)
-                route: [dir_fix_on, up, dir_fix_off, turn_down]
-                wait: true
-            - move:
-                who: RB Juno (Eighteen Gates)
-                route: [turn_left]
-                wait: true
-            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
-            - move:
-                who: RB Juno (Eighteen Gates)
-                route: [left, turn_down]
-                wait: true
-            - {script: $player.heal_party}
-        - if: pfm?(:rb_ch19_ruin_tag_done)
-          then:
-          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you—then I have to try!'
-          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
-              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
-            then:
-            - move:
-                who: RB Juno (Eighteen Gates)
-                route:
-                - through_on
-                - dir_fix_on
-                - up
-                - right
-                - dir_fix_off
-                - graphic: [kneel_JUNO, 0, 8, 0]
-                wait: true
-            - {wait: 10}
-            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
-            - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
-            - {wait: 20}
-            - move:
-                who: player
-                route:
-                - through_on
-                - up 4
-                - {opacity: 0}
-                wait: true
-            - tone: [-255, -255, -255, 0, 18]
-            - {wait: 18}
-            - var: [RB_CH19_STEP, 1]
-            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
-            - tone: [0, 0, 0, 0, 18]
-            - {wait: 18}
-        else:
-        - {script: '# walk 51 16 up x
-
-            px, py, r = $game_player.x, $game_player.y, []
-
-            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
-
-            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
-
-            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
-        - {waitmove: true}
-        - move:
-            who: RB Hollis (Eighteen Gates)
-            route:
-            - graphic: [pose_HOLLIS, 0, 2, 1]
-            - wait 5
-            - graphic: [pose_HOLLIS, 0, 2, 3]
-            - wait 5
-            - graphic: [HOLLIS, 0, 2, 0]
-            wait: true
-        - {wait: 8}
-        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No emergency charter. No sirens. Just one soldier keeping an old promise to his Director.'
-        - '\pf[HOLLIS,serious]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order so the lamps stayed lit.'
-        - move:
-            who: RB Hollis (Eighteen Gates)
-            route: [turn_up]
-            wait: true
-        - {wait: 10}
-        - '\pf[HOLLIS,serious]Hollis: Orin believes only a bound Jewel can keep Velmora standing. You believe Velmora can stand on its own.'
-        - move:
-            who: RB Hollis (Eighteen Gates)
-            route: [face_player]
-            wait: true
-        - '\pf[HOLLIS,neutral]Hollis: I won''t hide behind paperwork today. If the Open Sky has steel behind its hope—show it to me here.'
-        - move:
-            who: RB Hollis (Eighteen Gates)
-            route: [down]
-            wait: true
-        - move:
-            who: player
-            route: [dir_fix_on, down, dir_fix_off]
-            wait: true
-        - '\pf[HOLLIS,serious]Hollis: Beat me at these gates—then win the Festival so every kingdom sees you earned the right to speak!'
-        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
-            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
-          then:
-          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a single wasted turn, and not one move thrown out of anger.'
-          - {wait: 10}
-          - move:
-              who: RB Hollis (Eighteen Gates)
-              route:
-              - through_on
-              - up
-              - left 2
-              - turn_right
-              - wait 6
-              - graphic: [pose_HOLLIS, 0, 2, 3]
-              wait: true
-          - {wait: 14}
-          - {se: Ferry Foghorn}
-          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
-          - move:
-              who: RB Hollis (Eighteen Gates)
-              route:
-              - graphic: [HOLLIS, 0, 6, 0]
-              - face_player
-              wait: true
-          - if: pf_chose?(:ch10_standoff, :astrid)
-            then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
-                the file. You were one. I''m glad somebody was.']
-            else:
-            - if: pf_chose?(:ch10_standoff, :mediate)
-              then: ['\pf[HOLLIS,neutral]Hollis: You stood between two lines at the whale-ribs with nothing in your hands. I tell recruits about that.', 'Hollis:
-                  I tell them not to do it.']
-              else:
-              - if: pf_chose?(:ch10_standoff, :hollis)
-                then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
-                    bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
-                else: []
-          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival—and prove an old soldier wrong.'
+          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival and prove me wrong.'
           - var: [RB_CH19_STEP, 1]
     trigger: touch
     move: fixed
@@ -2157,7 +2171,7 @@ events:
   story: reboot_ch19
 - type: event
   name: RB Prof. Larch (Coronation steps)
-  at: [45, 15]
+  at: [46, 12]
   pages:
   - commands: []
     trigger: action
@@ -2174,6 +2188,10 @@ events:
       - move:
           who: RB Juno (Coronation steps)
           route: [turn_left]
+          wait: false
+      - move:
+          who: RB Tessa (Coronation steps)
+          route: [turn_down]
           wait: true
       - '\pf[LARCH,sad]Prof. Larch: Twelve flights of marble. Whoever built Crownhaven hated knees.'
       - '\pf[JUNO,happy]Juno: You climbed Ironreach''s shaft in wool boots, Professor. Don''t play fragile.'
@@ -2185,9 +2203,34 @@ events:
       - move:
           who: RB Prof. Larch (Coronation steps)
           route: [face_player]
-          wait: true
+          wait: false
+      - move:
+          who: RB Tessa (Coronation steps)
+          route: [face_player]
+          wait: false
       - {wait: 14}
-      - '\pf[JUNO,happy]Juno: Yeah. Barely even winded. Makes the rest of us look old.'
+      - '\pf[JUNO,happy]Juno: Barely even winded. Makes the rest of us look old.'
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t grin at me, \PN. I''m up here watching Orin''s doors, not cheering.', '\pf[TESSA,neutral]Tessa: Not one Directorate
+            clerk has come above ground since dawn. Too quiet.']
+        else: ['\pf[TESSA,smug]Tessa: Beat Hollis in his dress coat and didn''t even scuff your collar. Show-off.', '\pf[TESSA,neutral]Tessa: Still no sign of Orin
+            above ground since dawn. Whole Directorate''s underground.']
+      - move:
+          who: RB Juno (Coronation steps)
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
+      - move:
+          who: RB Juno (Coronation steps)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[JUNO,surprised]Juno: Did you see the draw glass yet? Not one name on it till sunrise. Wide open, top to bottom.'
+      - '\pf[LARCH,happy]Prof. Larch: No pre-seeded finals this decade. Whoever earns the dais earns it outright.'
+      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+        then: ['\pf[TESSA,deadpan]Tessa: Get into Processional Plaza before Mila''s flour-sack starts chiming in public.']
+      - '\pf[JUNO,happy]Juno: We''ll meet you right by the Plaza steps, \PN!'
       - {script: 'pfm_set(:rb_ch19_steps)'}
     trigger: action
     move: fixed
@@ -2202,13 +2245,13 @@ events:
   story: reboot_ch19
 - type: event
   name: RB Juno (Coronation steps)
-  at: [46, 15]
+  at: [48, 12]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch19_huddle)'}
     - if: pfm?(:rb_ch19_steps)
       then: ['\pf[LARCH,happy]Prof. Larch: Go on, go on. I''ll catch you up. I always catch up.']
       else:
@@ -2219,6 +2262,10 @@ events:
       - move:
           who: RB Juno (Coronation steps)
           route: [turn_left]
+          wait: false
+      - move:
+          who: RB Tessa (Coronation steps)
+          route: [turn_down]
           wait: true
       - '\pf[LARCH,sad]Prof. Larch: Twelve flights of marble. Whoever built Crownhaven hated knees.'
       - '\pf[JUNO,happy]Juno: You climbed Ironreach''s shaft in wool boots, Professor. Don''t play fragile.'
@@ -2230,9 +2277,34 @@ events:
       - move:
           who: RB Prof. Larch (Coronation steps)
           route: [face_player]
-          wait: true
+          wait: false
+      - move:
+          who: RB Tessa (Coronation steps)
+          route: [face_player]
+          wait: false
       - {wait: 14}
-      - '\pf[JUNO,happy]Juno: Yeah. Barely even winded. Makes the rest of us look old.'
+      - '\pf[JUNO,happy]Juno: Barely even winded. Makes the rest of us look old.'
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t grin at me, \PN. I''m up here watching Orin''s doors, not cheering.', '\pf[TESSA,neutral]Tessa: Not one Directorate
+            clerk has come above ground since dawn. Too quiet.']
+        else: ['\pf[TESSA,smug]Tessa: Beat Hollis in his dress coat and didn''t even scuff your collar. Show-off.', '\pf[TESSA,neutral]Tessa: Still no sign of Orin
+            above ground since dawn. Whole Directorate''s underground.']
+      - move:
+          who: RB Juno (Coronation steps)
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
+      - move:
+          who: RB Juno (Coronation steps)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[JUNO,surprised]Juno: Did you see the draw glass yet? Not one name on it till sunrise. Wide open, top to bottom.'
+      - '\pf[LARCH,happy]Prof. Larch: No pre-seeded finals this decade. Whoever earns the dais earns it outright.'
+      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+        then: ['\pf[TESSA,deadpan]Tessa: Get into Processional Plaza before Mila''s flour-sack starts chiming in public.']
+      - '\pf[JUNO,happy]Juno: We''ll meet you right by the Plaza steps, \PN!'
       - {script: 'pfm_set(:rb_ch19_steps)'}
     trigger: action
     move: fixed
@@ -2244,5 +2316,1261 @@ events:
     move: fixed
     cond:
       var: [STORY_CHAPTER, 20]
+  story: reboot_ch19
+- type: event
+  name: RB Tessa (Coronation steps)
+  at: [47, 11]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch19_huddle)'}
+    - if: pfm?(:rb_ch19_steps)
+      then: ['\pf[LARCH,happy]Prof. Larch: Go on, go on. I''ll catch you up. I always catch up.']
+      else:
+      - move:
+          who: RB Prof. Larch (Coronation steps)
+          route: [turn_right]
+          wait: false
+      - move:
+          who: RB Juno (Coronation steps)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Tessa (Coronation steps)
+          route: [turn_down]
+          wait: true
+      - '\pf[LARCH,sad]Prof. Larch: Twelve flights of marble. Whoever built Crownhaven hated knees.'
+      - '\pf[JUNO,happy]Juno: You climbed Ironreach''s shaft in wool boots, Professor. Don''t play fragile.'
+      - '\pf[LARCH,neutral]Prof. Larch: That was science. This is a parade. Look at \PN, though.'
+      - move:
+          who: RB Juno (Coronation steps)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Prof. Larch (Coronation steps)
+          route: [face_player]
+          wait: false
+      - move:
+          who: RB Tessa (Coronation steps)
+          route: [face_player]
+          wait: false
+      - {wait: 14}
+      - '\pf[JUNO,happy]Juno: Barely even winded. Makes the rest of us look old.'
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t grin at me, \PN. I''m up here watching Orin''s doors, not cheering.', '\pf[TESSA,neutral]Tessa: Not one Directorate
+            clerk has come above ground since dawn. Too quiet.']
+        else: ['\pf[TESSA,smug]Tessa: Beat Hollis in his dress coat and didn''t even scuff your collar. Show-off.', '\pf[TESSA,neutral]Tessa: Still no sign of Orin
+            above ground since dawn. Whole Directorate''s underground.']
+      - move:
+          who: RB Juno (Coronation steps)
+          route: [turn_left]
+          wait: true
+      - {wait: 6}
+      - move:
+          who: RB Juno (Coronation steps)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[JUNO,surprised]Juno: Did you see the draw glass yet? Not one name on it till sunrise. Wide open, top to bottom.'
+      - '\pf[LARCH,happy]Prof. Larch: No pre-seeded finals this decade. Whoever earns the dais earns it outright.'
+      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+        then: ['\pf[TESSA,deadpan]Tessa: Get into Processional Plaza before Mila''s flour-sack starts chiming in public.']
+      - '\pf[JUNO,happy]Juno: We''ll meet you right by the Plaza steps, \PN!'
+      - {script: 'pfm_set(:rb_ch19_steps)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: down}
+    cond:
+      var: [RB_CH19_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 20]
+  story: reboot_ch19
+- type: event
+  name: RB Eighteen Gates approach 7
+  at: [54, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[168] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch19_ruin_tag_done)'
+          then:
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,neutral]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
+          - '\pf[ASTRID,angry]Captain Astrid: You drained seven kingdoms and didn''t blink while refugees burned on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[JUNO,sad]Juno: Please, \PN. For the kid who stepped off Edda''s ferry, stop right here!'
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+            then:
+            - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
+            - {script: $player.heal_party}
+        - if: pfm?(:rb_ch19_ruin_tag_done)
+          then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you, I have to try!'
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+            then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
+            - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+        else:
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
+        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No charter, no sirens. Just one soldier keeping an old vow.'
+        - '\pf[HOLLIS,sad]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order.'
+        - '\pf[HOLLIS,neutral]Hollis: You didn''t flinch at Verdance, or under the whale-ribs. That tells me plenty.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - '\pf[HOLLIS,neutral]Hollis: Orin trusts a bound Jewel to keep Velmora standing. You trust Velmora on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Hollis: No paperwork today. If your conviction has real steel behind it, prove it here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
+        - '\pf[HOLLIS,angry]Hollis: Beat me at these gates, then earn the right to speak on the Festival floor!'
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+          then:
+          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,neutral]Hollis: My men wanted a wall at these stairs. You just proved Velmora needed a door.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
+          - if: pf_chose?(:ch10_standoff, :astrid)
+            then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
+                the file. You were one. I''m glad somebody was.']
+            else:
+            - if: pf_chose?(:ch10_standoff, :mediate)
+              then: ['\pf[HOLLIS,neutral]Hollis: You stood between two lines at the whale-ribs with nothing in your hands. I tell recruits about that.', 'Hollis:
+                  I tell them not to do it.']
+              else:
+              - if: pf_chose?(:ch10_standoff, :hollis)
+                then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
+                    bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
+                else: []
+          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival and prove me wrong.'
+          - var: [RB_CH19_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 19]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  story: reboot_ch19
+- type: event
+  name: RB Eighteen Gates approach 8
+  at: [55, 16]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[168] == 0
+      then:
+      - if: Prismfall::Tallies.ruin?
+        then:
+        - if: '!pfm?(:rb_ch19_ruin_tag_done)'
+          then:
+          - {script: '# walk 51 17 up x
+
+              px, py, r = $game_player.x, $game_player.y, []
+
+              (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+              (py - 17).abs.times { r.push((py > 17) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+              pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+          - {waitmove: true}
+          - {wait: 10}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(1, 4, 30) : $game_screen.start_shake(1, 4, 30)'}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [down, turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - {wait: 8}
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_right]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_left]
+              wait: true
+          - '\pf[ASTRID,deadpan]Captain Astrid: Ten years clashing across your barricades, Hollis. Strange place to share cover.'
+          - '\pf[HOLLIS,deadpan]Hollis: Don''t get used to it, Captain. My boots still outrank yours.'
+          - '\pf[ASTRID,neutral]Captain Astrid: Live past \PN first, Commander. Then we''ll argue rank.'
+          - move:
+              who: RB Astrid (Eighteen Gates)
+              route: [turn_down]
+              wait: false
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route: [turn_down]
+              wait: true
+          - '\pf[ASTRID,angry]Captain Astrid: You drained seven kingdoms and didn''t blink while refugees burned on the dunes!'
+          - move:
+              who: RB Juno (Eighteen Gates)
+              route: [down, turn_down]
+              wait: true
+          - '\pf[JUNO,sad]Juno: Please, \PN. For the kid who stepped off Edda''s ferry, stop right here!'
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 4, :CAPTAIN_ASTRID, "Astrid", 2)
+            then:
+            - {script: 'pfm_set(:rb_ch19_ruin_tag_done)'}
+            - {se: Player bump}
+            - move:
+                who: RB Astrid (Eighteen Gates)
+                route: [dir_fix_on, left, dir_fix_off, turn_right]
+                wait: false
+            - move:
+                who: RB Hollis (Eighteen Gates)
+                route: [dir_fix_on, up, dir_fix_off, turn_down]
+                wait: true
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [turn_left]
+                wait: true
+            - '\pf[ASTRID,sad]Captain Astrid: ...Hold the arch, Juno... don''t let them pass...'
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route: [left, turn_down]
+                wait: true
+            - {script: $player.heal_party}
+        - if: pfm?(:rb_ch19_ruin_tag_done)
+          then:
+          - '\pf[JUNO,angry]Juno: You broke every road we walked together. If nobody else can stop you, I have to try!'
+          - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field",
+              :MOUNTAIN); TrainerBattle.start(:RIVAL_JUNO, "Juno", 8)
+            then:
+            - move:
+                who: RB Juno (Eighteen Gates)
+                route:
+                - through_on
+                - dir_fix_on
+                - up
+                - right
+                - dir_fix_off
+                - graphic: [kneel_JUNO, 0, 8, 0]
+                wait: true
+            - {wait: 10}
+            - '\pf[JUNO,sad]Juno: ...I''m sorry, Velmora...'
+            - '\pf[HOLLIS,deadpan]Hollis: ...Gods help Crownhaven.'
+            - {wait: 20}
+            - move:
+                who: player
+                route:
+                - through_on
+                - up 4
+                - {opacity: 0}
+                wait: true
+            - tone: [-255, -255, -255, 0, 18]
+            - {wait: 18}
+            - var: [RB_CH19_STEP, 1]
+            - {script: '$game_player.moveto(51, 13); $game_player.opacity = 255; $game_player.through = false'}
+            - tone: [0, 0, 0, 0, 18]
+            - {wait: 18}
+        else:
+        - {script: '# walk 51 16 up x
+
+            px, py, r = $game_player.x, $game_player.y, []
+
+            (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+            (py - 16).abs.times { r.push((py > 16) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+            pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+        - {waitmove: true}
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route:
+            - graphic: [pose_HOLLIS, 0, 2, 1]
+            - wait 5
+            - graphic: [pose_HOLLIS, 0, 2, 3]
+            - wait 5
+            - graphic: [HOLLIS, 0, 2, 0]
+            wait: true
+        - {wait: 8}
+        - '\pf[HOLLIS,neutral]Hollis: Alone this time, \PN. No charter, no sirens. Just one soldier keeping an old vow.'
+        - '\pf[HOLLIS,sad]Hollis: Ten years I stood between seven kingdoms and winter dark. I signed every ugly order.'
+        - '\pf[HOLLIS,neutral]Hollis: You didn''t flinch at Verdance, or under the whale-ribs. That tells me plenty.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - '\pf[HOLLIS,neutral]Hollis: Orin trusts a bound Jewel to keep Velmora standing. You trust Velmora on its own.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [face_player]
+            wait: true
+        - '\pf[HOLLIS,deadpan]Hollis: No paperwork today. If your conviction has real steel behind it, prove it here.'
+        - move:
+            who: RB Hollis (Eighteen Gates)
+            route: [down]
+            wait: true
+        - move:
+            who: player
+            route: [dir_fix_on, down, dir_fix_off]
+            wait: true
+        - '\pf[HOLLIS,angry]Hollis: Beat me at these gates, then earn the right to speak on the Festival floor!'
+        - if: EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:CITY)) if defined?(PrismfallEBDX) && defined?(EliteBattle); setBattleRule("field", :MOUNTAIN);
+            TrainerBattle.start(:COMMANDER_HOLLIS, "Hollis", 3)
+          then:
+          - '\pf[HOLLIS,deadpan]Hollis: ...Clean victory. Not a wasted turn, and not one move thrown out of anger.'
+          - '\pf[HOLLIS,neutral]Hollis: My men wanted a wall at these stairs. You just proved Velmora needed a door.'
+          - {wait: 10}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - through_on
+              - up
+              - left 2
+              - turn_right
+              - wait 6
+              - graphic: [pose_HOLLIS, 0, 2, 3]
+              wait: true
+          - {wait: 14}
+          - {se: Ferry Foghorn}
+          - {script: 'defined?(pfm_shake) ? pfm_shake(2, 4, 24) : $game_screen.start_shake(2, 4, 24)'}
+          - move:
+              who: RB Hollis (Eighteen Gates)
+              route:
+              - graphic: [HOLLIS, 0, 6, 0]
+              - face_player
+              wait: true
+          - if: pf_chose?(:ch10_standoff, :astrid)
+            then: ['\pf[HOLLIS,neutral]Hollis: You stood with Captain Astrid at the whale-ribs. I wrote you down as an obstruction.', 'Hollis: I''ve been back through
+                the file. You were one. I''m glad somebody was.']
+            else:
+            - if: pf_chose?(:ch10_standoff, :mediate)
+              then: ['\pf[HOLLIS,neutral]Hollis: You stood between two lines at the whale-ribs with nothing in your hands. I tell recruits about that.', 'Hollis:
+                  I tell them not to do it.']
+              else:
+              - if: pf_chose?(:ch10_standoff, :hollis)
+                then: ['\pf[HOLLIS,serious]Hollis: You backed my order at the whale-ribs. I''ve had it on my desk ever since. It was filled in correctly. It was a
+                    bad order.', 'Hollis: I''d rather you had said so. I''d rather I had.']
+                else: []
+          - '\pf[HOLLIS,happy]Hollis: The Eighteen Gates are open, Challenger. Go win the Festival and prove me wrong.'
+          - var: [RB_CH19_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 19]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  story: reboot_ch19
+- type: event
+  name: RB Coronation landing 1
+  at: [51, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[168] == 0 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch19_landing)
+      then:
+      - {script: 'pfm_set(:rb_ch19_landing)'}
+      - {script: '# walk 51 48 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 48).abs.times { r.push((py > 48) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Pilgrim Gate-Warden (Landing)
+          route: [face_player]
+          wait: true
+      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to the Coronation Road, Challenger.'
+      - 'Pilgrim Gate-Warden: Banners from all seven kingdoms have been climbing these steps since first bell.'
+      - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+        then: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball.']
+        else: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates kept their hands off their belts inside the arch.']
+      - move:
+          who: RB Mila (Landing)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Mila (Landing)"))'}
+      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+        then:
+        - '\pf[MILA,happy]Mila: \PN! Thought Sigrun''s Salamence dropped you in the orchard! Help me with this sack!'
+        - move:
+            who: RB Mila (Landing)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - {se: Anim/metal}
+        - {wait: 10}
+        - move:
+            who: RB Pilgrim Gate-Warden (Landing)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: RB Mila (Landing)
+            route: [turn_right]
+            wait: true
+        - 'Pilgrim Gate-Warden: Hold on, miss. That flour-sack just clanged like a bronze foundry bell.'
+        - '\pf[MILA,blush]Mila: Gran''s dense rye loaves! Lots of crust! Don''t shake the sack, sir!'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Landing)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Plus two tins of pine-tar tea for the wait. Half of Frostwick is already up in row three!'
+        else: ['\pf[MILA,happy]Mila: \PN! Thought Sigrun''s Salamence dropped you in the orchard!']
+      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - move:
+            who: RB Roman (Landing)
+            route: [turn_left]
+            wait: true
+        - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Roman (Landing)"))'}
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+          then: ['\pf[ROMAN,deadpan]Roman: Save the customs comedy for the plaza, Mila. We have bigger news up top.']
+        - move:
+            who: RB Roman (Landing)
+            route: [face_player]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: I checked the registration board at dawn. Orin''s box seats are still empty.'
+        - '\pf[ROMAN,smug]Roman: Either the Director slept in, or he''s saving his speech for the final bell.'
+        else:
+        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+          then:
+          - move:
+              who: RB Reid (Landing)
+              route:
+              - jump: [0, 0]
+              - face_player
+              wait: true
+          - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Landing)"))'}
+          - '\pf[REID,happy]Reid: Hah! Made it in one piece, \PN! Mina''s already staked out row three in the stands!'
+          - '\pf[REID,neutral]Reid: Every road from Saltmere to Rimeholt poured straight onto this hill today.'
+          - move:
+              who: RB Reid (Landing)
+              route: [turn_up]
+              wait: true
+          - {wait: 12}
+          - move:
+              who: RB Reid (Landing)
+              route: [face_player]
+              wait: true
+          - '\pf[REID,smug]Reid: Feels wild, huh? Same boots that stepped off Edda''s plank, climbing Crownhaven.'
+      - move:
+          who: RB Pilgrim Gate-Warden (Landing)
+          route: [face_player]
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Pilgrim Gate-Warden (Landing)"))'}
+      - 'Pilgrim Gate-Warden: One warning before you take the upper stairs, Challenger. Commander Hollis is up there.'
+      - 'Pilgrim Gate-Warden: Dismissed every single trooper at sunrise. He''s standing under the arch completely alone.'
+      - move:
+          who: RB Mila (Landing)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Mila (Landing)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - '\pf[MILA,serious]Mila: Alone? No barricades, no sirens? Then he''s waiting specifically for you, \PN.'
+      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - '\pf[ROMAN,neutral]Roman: Go clear the gate, \PN. We''ll meet you and Juno at the Plaza steps.'
+        - move:
+            who: RB Roman (Landing)
+            route:
+            - through_on
+            - {speed: 4}
+            - up 4
+            - {opacity: 0}
+            wait: false
+        else:
+        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+          then:
+          - '\pf[REID,happy]Reid: Show Hollis what eighteen badges look like! We''ll wait up by the Plaza!'
+          - move:
+              who: RB Reid (Landing)
+              route:
+              - through_on
+              - {speed: 4}
+              - up 4
+              - {opacity: 0}
+              wait: false
+      - move:
+          who: RB Mila (Landing)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 19]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  story: reboot_ch19
+- type: event
+  name: RB Coronation landing 2
+  at: [53, 50]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[168] == 0 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch19_landing)
+      then:
+      - {script: 'pfm_set(:rb_ch19_landing)'}
+      - {script: '# walk 51 48 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 48).abs.times { r.push((py > 48) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Pilgrim Gate-Warden (Landing)
+          route: [face_player]
+          wait: true
+      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to the Coronation Road, Challenger.'
+      - 'Pilgrim Gate-Warden: Banners from all seven kingdoms have been climbing these steps since first bell.'
+      - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+        then: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball.']
+        else: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates kept their hands off their belts inside the arch.']
+      - move:
+          who: RB Mila (Landing)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Mila (Landing)"))'}
+      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+        then:
+        - '\pf[MILA,happy]Mila: \PN! Thought Sigrun''s Salamence dropped you in the orchard! Help me with this sack!'
+        - move:
+            who: RB Mila (Landing)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - {se: Anim/metal}
+        - {wait: 10}
+        - move:
+            who: RB Pilgrim Gate-Warden (Landing)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: RB Mila (Landing)
+            route: [turn_right]
+            wait: true
+        - 'Pilgrim Gate-Warden: Hold on, miss. That flour-sack just clanged like a bronze foundry bell.'
+        - '\pf[MILA,blush]Mila: Gran''s dense rye loaves! Lots of crust! Don''t shake the sack, sir!'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Landing)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Plus two tins of pine-tar tea for the wait. Half of Frostwick is already up in row three!'
+        else: ['\pf[MILA,happy]Mila: \PN! Thought Sigrun''s Salamence dropped you in the orchard!']
+      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - move:
+            who: RB Roman (Landing)
+            route: [turn_left]
+            wait: true
+        - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Roman (Landing)"))'}
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+          then: ['\pf[ROMAN,deadpan]Roman: Save the customs comedy for the plaza, Mila. We have bigger news up top.']
+        - move:
+            who: RB Roman (Landing)
+            route: [face_player]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: I checked the registration board at dawn. Orin''s box seats are still empty.'
+        - '\pf[ROMAN,smug]Roman: Either the Director slept in, or he''s saving his speech for the final bell.'
+        else:
+        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+          then:
+          - move:
+              who: RB Reid (Landing)
+              route:
+              - jump: [0, 0]
+              - face_player
+              wait: true
+          - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Landing)"))'}
+          - '\pf[REID,happy]Reid: Hah! Made it in one piece, \PN! Mina''s already staked out row three in the stands!'
+          - '\pf[REID,neutral]Reid: Every road from Saltmere to Rimeholt poured straight onto this hill today.'
+          - move:
+              who: RB Reid (Landing)
+              route: [turn_up]
+              wait: true
+          - {wait: 12}
+          - move:
+              who: RB Reid (Landing)
+              route: [face_player]
+              wait: true
+          - '\pf[REID,smug]Reid: Feels wild, huh? Same boots that stepped off Edda''s plank, climbing Crownhaven.'
+      - move:
+          who: RB Pilgrim Gate-Warden (Landing)
+          route: [face_player]
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Pilgrim Gate-Warden (Landing)"))'}
+      - 'Pilgrim Gate-Warden: One warning before you take the upper stairs, Challenger. Commander Hollis is up there.'
+      - 'Pilgrim Gate-Warden: Dismissed every single trooper at sunrise. He''s standing under the arch completely alone.'
+      - move:
+          who: RB Mila (Landing)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Mila (Landing)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - '\pf[MILA,serious]Mila: Alone? No barricades, no sirens? Then he''s waiting specifically for you, \PN.'
+      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - '\pf[ROMAN,neutral]Roman: Go clear the gate, \PN. We''ll meet you and Juno at the Plaza steps.'
+        - move:
+            who: RB Roman (Landing)
+            route:
+            - through_on
+            - {speed: 4}
+            - up 4
+            - {opacity: 0}
+            wait: false
+        else:
+        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+          then:
+          - '\pf[REID,happy]Reid: Show Hollis what eighteen badges look like! We''ll wait up by the Plaza!'
+          - move:
+              who: RB Reid (Landing)
+              route:
+              - through_on
+              - {speed: 4}
+              - up 4
+              - {opacity: 0}
+              wait: false
+      - move:
+          who: RB Mila (Landing)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 19]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  story: reboot_ch19
+- type: event
+  name: RB Coronation landing 3
+  at: [52, 49]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[168] == 0 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch19_landing)
+      then:
+      - {script: 'pfm_set(:rb_ch19_landing)'}
+      - {script: '# walk 51 48 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 48).abs.times { r.push((py > 48) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Pilgrim Gate-Warden (Landing)
+          route: [face_player]
+          wait: true
+      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to the Coronation Road, Challenger.'
+      - 'Pilgrim Gate-Warden: Banners from all seven kingdoms have been climbing these steps since first bell.'
+      - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+        then: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball.']
+        else: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates kept their hands off their belts inside the arch.']
+      - move:
+          who: RB Mila (Landing)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Mila (Landing)"))'}
+      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+        then:
+        - '\pf[MILA,happy]Mila: \PN! Thought Sigrun''s Salamence dropped you in the orchard! Help me with this sack!'
+        - move:
+            who: RB Mila (Landing)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - {se: Anim/metal}
+        - {wait: 10}
+        - move:
+            who: RB Pilgrim Gate-Warden (Landing)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: RB Mila (Landing)
+            route: [turn_right]
+            wait: true
+        - 'Pilgrim Gate-Warden: Hold on, miss. That flour-sack just clanged like a bronze foundry bell.'
+        - '\pf[MILA,blush]Mila: Gran''s dense rye loaves! Lots of crust! Don''t shake the sack, sir!'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Landing)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Plus two tins of pine-tar tea for the wait. Half of Frostwick is already up in row three!'
+        else: ['\pf[MILA,happy]Mila: \PN! Thought Sigrun''s Salamence dropped you in the orchard!']
+      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - move:
+            who: RB Roman (Landing)
+            route: [turn_left]
+            wait: true
+        - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Roman (Landing)"))'}
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+          then: ['\pf[ROMAN,deadpan]Roman: Save the customs comedy for the plaza, Mila. We have bigger news up top.']
+        - move:
+            who: RB Roman (Landing)
+            route: [face_player]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: I checked the registration board at dawn. Orin''s box seats are still empty.'
+        - '\pf[ROMAN,smug]Roman: Either the Director slept in, or he''s saving his speech for the final bell.'
+        else:
+        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+          then:
+          - move:
+              who: RB Reid (Landing)
+              route:
+              - jump: [0, 0]
+              - face_player
+              wait: true
+          - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Landing)"))'}
+          - '\pf[REID,happy]Reid: Hah! Made it in one piece, \PN! Mina''s already staked out row three in the stands!'
+          - '\pf[REID,neutral]Reid: Every road from Saltmere to Rimeholt poured straight onto this hill today.'
+          - move:
+              who: RB Reid (Landing)
+              route: [turn_up]
+              wait: true
+          - {wait: 12}
+          - move:
+              who: RB Reid (Landing)
+              route: [face_player]
+              wait: true
+          - '\pf[REID,smug]Reid: Feels wild, huh? Same boots that stepped off Edda''s plank, climbing Crownhaven.'
+      - move:
+          who: RB Pilgrim Gate-Warden (Landing)
+          route: [face_player]
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Pilgrim Gate-Warden (Landing)"))'}
+      - 'Pilgrim Gate-Warden: One warning before you take the upper stairs, Challenger. Commander Hollis is up there.'
+      - 'Pilgrim Gate-Warden: Dismissed every single trooper at sunrise. He''s standing under the arch completely alone.'
+      - move:
+          who: RB Mila (Landing)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Mila (Landing)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - '\pf[MILA,serious]Mila: Alone? No barricades, no sirens? Then he''s waiting specifically for you, \PN.'
+      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - '\pf[ROMAN,neutral]Roman: Go clear the gate, \PN. We''ll meet you and Juno at the Plaza steps.'
+        - move:
+            who: RB Roman (Landing)
+            route:
+            - through_on
+            - {speed: 4}
+            - up 4
+            - {opacity: 0}
+            wait: false
+        else:
+        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+          then:
+          - '\pf[REID,happy]Reid: Show Hollis what eighteen badges look like! We''ll wait up by the Plaza!'
+          - move:
+              who: RB Reid (Landing)
+              route:
+              - through_on
+              - {speed: 4}
+              - up 4
+              - {opacity: 0}
+              wait: false
+      - move:
+          who: RB Mila (Landing)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 19]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  story: reboot_ch19
+- type: event
+  name: RB Coronation landing 4
+  at: [52, 51]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[168] == 0 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch19_landing)
+      then:
+      - {script: 'pfm_set(:rb_ch19_landing)'}
+      - {script: '# walk 51 48 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 51).abs.times { r.push((px > 51) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 48).abs.times { r.push((py > 48) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - move:
+          who: RB Pilgrim Gate-Warden (Landing)
+          route: [face_player]
+          wait: true
+      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to the Coronation Road, Challenger.'
+      - 'Pilgrim Gate-Warden: Banners from all seven kingdoms have been climbing these steps since first bell.'
+      - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
+        then: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball.']
+        else: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates kept their hands off their belts inside the arch.']
+      - move:
+          who: RB Mila (Landing)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Mila (Landing)"))'}
+      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+        then:
+        - '\pf[MILA,happy]Mila: \PN! Thought Sigrun''s Salamence dropped you in the orchard! Help me with this sack!'
+        - move:
+            who: RB Mila (Landing)
+            route:
+            - jump: [0, 0]
+            wait: false
+        - {se: Anim/metal}
+        - {wait: 10}
+        - move:
+            who: RB Pilgrim Gate-Warden (Landing)
+            route: [turn_left]
+            wait: true
+        - move:
+            who: RB Mila (Landing)
+            route: [turn_right]
+            wait: true
+        - 'Pilgrim Gate-Warden: Hold on, miss. That flour-sack just clanged like a bronze foundry bell.'
+        - '\pf[MILA,blush]Mila: Gran''s dense rye loaves! Lots of crust! Don''t shake the sack, sir!'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Landing)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,happy]Mila: Plus two tins of pine-tar tea for the wait. Half of Frostwick is already up in row three!'
+        else: ['\pf[MILA,happy]Mila: \PN! Thought Sigrun''s Salamence dropped you in the orchard!']
+      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - move:
+            who: RB Roman (Landing)
+            route: [turn_left]
+            wait: true
+        - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Roman (Landing)"))'}
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+          then: ['\pf[ROMAN,deadpan]Roman: Save the customs comedy for the plaza, Mila. We have bigger news up top.']
+        - move:
+            who: RB Roman (Landing)
+            route: [face_player]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: I checked the registration board at dawn. Orin''s box seats are still empty.'
+        - '\pf[ROMAN,smug]Roman: Either the Director slept in, or he''s saving his speech for the final bell.'
+        else:
+        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+          then:
+          - move:
+              who: RB Reid (Landing)
+              route:
+              - jump: [0, 0]
+              - face_player
+              wait: true
+          - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Landing)"))'}
+          - '\pf[REID,happy]Reid: Hah! Made it in one piece, \PN! Mina''s already staked out row three in the stands!'
+          - '\pf[REID,neutral]Reid: Every road from Saltmere to Rimeholt poured straight onto this hill today.'
+          - move:
+              who: RB Reid (Landing)
+              route: [turn_up]
+              wait: true
+          - {wait: 12}
+          - move:
+              who: RB Reid (Landing)
+              route: [face_player]
+              wait: true
+          - '\pf[REID,smug]Reid: Feels wild, huh? Same boots that stepped off Edda''s plank, climbing Crownhaven.'
+      - move:
+          who: RB Pilgrim Gate-Warden (Landing)
+          route: [face_player]
+          wait: true
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Pilgrim Gate-Warden (Landing)"))'}
+      - 'Pilgrim Gate-Warden: One warning before you take the upper stairs, Challenger. Commander Hollis is up there.'
+      - 'Pilgrim Gate-Warden: Dismissed every single trooper at sunrise. He''s standing under the arch completely alone.'
+      - move:
+          who: RB Mila (Landing)
+          route: [turn_up]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Mila (Landing)
+          route: [face_player]
+          wait: true
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - '\pf[MILA,serious]Mila: Alone? No barricades, no sirens? Then he''s waiting specifically for you, \PN.'
+      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+        then:
+        - '\pf[ROMAN,neutral]Roman: Go clear the gate, \PN. We''ll meet you and Juno at the Plaza steps.'
+        - move:
+            who: RB Roman (Landing)
+            route:
+            - through_on
+            - {speed: 4}
+            - up 4
+            - {opacity: 0}
+            wait: false
+        else:
+        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+          then:
+          - '\pf[REID,happy]Reid: Show Hollis what eighteen badges look like! We''ll wait up by the Plaza!'
+          - move:
+              who: RB Reid (Landing)
+              route:
+              - through_on
+              - {speed: 4}
+              - up 4
+              - {opacity: 0}
+              wait: false
+      - move:
+          who: RB Mila (Landing)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 19]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+    through: true
+  story: reboot_ch19
+- type: event
+  name: RB Pilgrim Gate-Warden (Landing)
+  at: [54, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - move:
+        who: self
+        route: [face_player]
+        wait: true
+    - 'Pilgrim Gate-Warden: Dismissed every single trooper at sunrise. He''s standing under the arch completely alone.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_WARDGUARD, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 19]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+  story: reboot_ch19
+- type: event
+  name: RB Mila (Landing)
+  at: [50, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch19_landing)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: MILA, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 19]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+  story: reboot_ch19
+- type: event
+  name: RB Reid (Landing)
+  at: [52, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch19_landing) && choice(:ch8_reids_bridge) != :turn_in'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: REID, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 19]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
+  story: reboot_ch19
+- type: event
+  name: RB Roman (Landing)
+  at: [52, 47]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch19_landing) && choice(:ch8_reids_bridge) == :turn_in && choice(:ch15_roman_deal) ==
+        :clean'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROMAN, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 19]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH19_STEP, 1]
   story: reboot_ch19
 raw: data/raw/893.npy

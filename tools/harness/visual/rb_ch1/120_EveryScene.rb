@@ -132,8 +132,12 @@ class << DemoRun
     [:sands,    18, 2, 920, nil, { :stand => [20, 21], :pov => 10 }],
     [:front,    18, 3, 920, "RB Glass Dunes front 1"],
     [:camp,     18, 3, 920, "RB Glass Dunes front 1", { :flags => [:sq_bone_carters_banner_done], :set => { :ch10_standoff => :mediate } }],      # the war stops, and Brann's oven is in camp
+    [:landing19, 19, 0, 893, nil, { :stand => [52, 50], :pace => 2 }],                      # the eve: Reid's there, or Roman is, or neither
+    [:landing19r, 19, 0, 893, nil, { :stand => [52, 50], :pace => 2, :set => { :ch8_reids_bridge => :let_cross } }],
     [:gates,    19, 0, 893, "RB Eighteen Gates approach 3"],
     [:steps,    19, 1, 893, "RB Prof. Larch (Coronation steps)"],
+    [:huddle,   19, 1, 495, "RB Plaza stair 3"],
+    [:huddler,  19, 1, 495, "RB Plaza from the Close 1", { :set => { :ch8_reids_bridge => :let_cross } }],
     [:bench,    19, 1, 495, "RB Harlan (Processional Plaza)"],
     [:bells,    19, 1, 495, "RB Harlan (Processional Plaza)", { :flags => [:rb_ch19_eve] }],
     [:round1,   19, 1, 491, "RB Festival ring 1"],
