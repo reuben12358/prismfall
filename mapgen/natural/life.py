@@ -178,7 +178,7 @@ def others(evs):
 
 def reach(L, ts, evs):
     """the ground people walk on: all that hangs together with a way in or out, or with somebody who's waiting to battle"""
-    g = Ground(L, ts); at = [(e.x + i, e.y + j) for e in evs if re.search(r'trainer\(', e.name, re.I) or any(c.code == 201 for p in e.pages for c in p.list) for i, j in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0))]
+    g = Ground(L, ts); evs = list(evs); ways = [e for e in evs if re.search(r'trainer\(', e.name, re.I) or any(c.code == 201 for p in e.pages for c in p.list)]; at = [(e.x + i, e.y + j) for e in ways or evs for i, j in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0))]
     got = {p for p in at if g.land(*p)}; q = list(got)
     while q:
         x, y = q.pop()
