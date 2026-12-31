@@ -137,6 +137,20 @@ swimming, with the gate shut, you must reach exactly the same people, items and 
 door and every edge, with people counted as walls too; copy it and set the folder to yours. Compare with the game as it was (08be95f2), never with somebody's first drawing: that's how a jetty to a Surf secret got through. If the original let you swim
 round a puzzle, shut it: people are meant to meet our puzzles.
 
+## No new art in code (2026-12-31, until Reuben says otherwise)
+
+Reuben has told Gemini that no pixel art is to be made or edited by code, only by image generation. Whether that covers map tiles is his to say, so until he does:
+
+- **Use the kit as it is.** No recolouring a piece, no stretching or cutting one, no putting a new stamp together inside your file. The brushes in `sketch.py` that already exist may be used as they are.
+- **If the piece you need doesn't exist, name it.** Put the nearest thing from the kit there, and list what you wanted under "Art to ask for" in your report: what it is, how big, where it goes. Gemini paints it.
+- Pieces already made this way in maps that are in the game stay where they are for now. Don't add to them.
+- **What isn't covered:** laying kit tiles on the map's own three layers, in any combination, is drawing a map. One tile of a bigger piece, a table top over a wall base, a dye tile over paving are all fine. What's frozen is making new pixels: a picture turned into a different picture before it's placed.
+
+## Edges of the map
+
+- **Stepping over a map edge, the game only asks whether the square is completely solid** (Nettle read it in the engine: `isPassableFromEdge?`). A cliff rim or a one-way tile on an edge row can be crossed from the neighbour. Put tile 505 over any rim on an edge row.
+- Hand in both sides of a join together when you change one.
+
 ## The side caves
 
 There are 165 small caves off the roads (`design/SIDE_CAVES.md`: who draws which, and what's in each). A program carved every one of them on 20 December, three to five round rooms and three item balls,
