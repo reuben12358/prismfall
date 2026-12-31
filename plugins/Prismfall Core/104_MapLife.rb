@@ -767,7 +767,7 @@ module Prismfall
         c = MapLife.curve(@event.name, l[:pts])
         all = c[-1][2]
         return if all <= 0
-        l[:s] = (l[:s] + (l[:pace] * dt)) % all
+        l[:s] = (l[:s] + ([l[:pace], all / 3.5].min * dt)) % all      # (one that only hangs about doesn't whizz)
         k = l[:k] || 1
         k = 1 if k >= c.length || c[k - 1][2] > l[:s]
         k += 1 while c[k][2] < l[:s] && k < c.length - 1

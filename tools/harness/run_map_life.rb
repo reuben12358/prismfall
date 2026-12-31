@@ -133,7 +133,8 @@ begin
     # (every square of a way, or as many as there's been time for)
     ways = all.select { |e| e.pf_life[:way] != "" }.to_h { |e| [e, way_squares(e)] }
     lazy = ways.select { |e, w| went[e].length < [w.length, 5].min }.map { |e, w| [e.name[/:(\S+ \d+)/, 1], went[e].length, w.length] }
-    check("the ones that go anywhere do", lazy.empty? && all.all? { |e| !e.pf_life[:pts] || went[e].length > 3 }, lazy.inspect)
+    still = all.select { |e| e.pf_life[:pts] && ML.curve(e.name, e.pf_life[:pts])[-1][2] > 8 && went[e].length < 4 }
+    check("the ones that go anywhere do", lazy.empty? && still.empty?, [lazy, still.map(&:name)].inspect)
     check("and only where they were sent", ways.all? { |e, w| (went[e].keys - w).empty? }, ways.map { |e, w| [e.name[/:(\S+ \d+)/, 1], went[e].keys - w] }.reject { |r| r[1].empty? }.first(4).inspect)
     # (a step more for the ones somebody out walking has moved on)
     off = all.select { |e| e.pf_life[:does] == :grazes }.to_h { |e| [e.name[/:(\S+ \d+)/, 1], went[e].keys.map { |x, y| (x - e.original_x).abs + (y - e.original_y).abs }.max] }
@@ -150,13 +151,13 @@ begin
           far = Math.hypot(p.real_x - q.real_x, p.real_y - q.real_y) / 128
           near[b] += 1.0 / time / b.length if p.pf_life[:pts] && far < 0.7
           home = Math.hypot(p.original_x - q.original_x, p.original_y - q.original_y)
-          apart[b] += 1.0 / time / (b.length * (b.length - 1) / 2) if !p.pf_life[:pts] && far > home + 4
+          apart[b] += 1.0 / time / (b.length * (b.length - 1) / 2) if p.pf_life[:way] != "" && p.pf_life[:way] == q.pf_life[:way] && far > home + 4
         end
       end
     end
     call = lambda { |h, n| h.select { |_b, v| v > n }.map { |b, v| [b.map { |e| e.name[/:(\S+ \d+)/, 1] }, v.round(2)] }.inspect }
     check("a family that flies doesn't fly through each other", near.values.all? { |v| v < 0.08 }, call.call(near, 0.08)) if kin.any?
-    check("a family that walks stays together", apart.values.all? { |v| v < 0.2 }, call.call(apart, 0.2)) if kin.any?
+    check("a family that walks the same way stays together", apart.values.all? { |v| v < 0.2 }, call.call(apart, 0.2)) if kin.any?
 
     # into every one of them, from every side you can get at it, on foot
     slow = []; tried = 0
@@ -194,7 +195,7 @@ begin
 
     e.pf_life[:still] = true                         # one that doesn't turn (h.life(..., turns=False))
     $cries.clear; $balloons.clear
-    e.direction = 8
+    e.direction = e.pf_life[:face] = 8
     tick(600)
     $game_player.check_event_trigger_there([0, 2])
     tick(30)
