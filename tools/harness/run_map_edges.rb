@@ -171,24 +171,125 @@ begin
   check("and you never leave it", out.empty?, out.uniq.inspect)
 
   puts "== scenes"
-  go(100, 64, 23)
-  x0 = $game_map.display_x
-  check("at the edge of Ferrow's Landing the picture stops at the edge", x0 == (68 * 128) - (512 * 4), x0)
-  runs = true
-  $game_system.map_interpreter.define_singleton_method(:running?) { runs }
-  $game_map.start_scroll(6, 4, 4)
-  tick(200)
-  check("a scene's scroll goes where it's told", $game_map.display_x == x0 + (4 * 128), ($game_map.display_x - x0) / 128.0)
-  tick(60)
-  check("and stays there while the scene runs", $game_map.display_x == x0 + (4 * 128))
-  $game_map.start_scroll(4, 4, 4)
-  tick(200)
-  check("and comes back the same", $game_map.display_x == x0)
-  $game_map.start_scroll(8, 5, 4)
-  tick(200)
+  # A scene's picture and the one shown, in squares from the top left of the map
+  sq = lambda { |v| (v / 128.0).round(2) }
+  shown = lambda { [sq.call($game_map.display_x), sq.call($game_map.display_y)] }
+  cam = lambda { $game_map.pf_cam.map { |v| sq.call(v) } }
+  on = lambda { |x, y| [x - 7.5, y - 5.5] }                      # the picture with that square in the middle of it
+  $worst = 0.0; $gaps = 0
+  # Whatever a scene does, frame by frame: no gap, and what's shown never moves further than the scene's picture did (plus a hair)
+  watch = lambda do
+    v0, d0 = $game_map.pf_cam, [$game_map.display_x, $game_map.display_y]
+    proc do
+      v1, d1 = $game_map.pf_cam, [$game_map.display_x, $game_map.display_y]
+      over = [(d1[0] - d0[0]).abs - (v1[0] - v0[0]).abs, (d1[1] - d0[1]).abs - (v1[1] - v0[1]).abs].max
+      $worst = [$worst, over].max
+      $gaps += 1 if gap
+      v0, d0 = v1, d1
+    end
+  end
   runs = false
-  tick(120)
-  check("one it left somewhere else goes home by itself afterwards", $game_map.display_x == x0 && !gap, [$game_map.display_x - x0, gap].inspect)
+  $game_system.map_interpreter.define_singleton_method(:running?) { runs }
+  Object.send(:define_method, :pbUpdateSceneMap) { $game_temp.in_mini_update = true; tick(1, &$watching); $game_temp.in_mini_update = false }
+  eval(File.read(File.join(ROOT, "mapgen", "ruby", "016_Staging.rb"))[/^def pfm_pan_home.*?^end\n/m])
+  scroll = lambda { |dir, n, speed = 4| $game_map.start_scroll(dir, n, speed); pbWait(0.05) while $game_map.scrolling? }
+  scene = lambda do |x, y, &blk|
+    runs = false
+    go(100, x, y)
+    $watching = watch.call
+    runs = true
+    blk.call
+  end
+
+  # Ferrow's Landing is 68 wide with nothing to the east: at 64,23 the picture leans in four and a half squares
+  scene.call(64, 23) do
+    home = shown.call
+    check("a scene beside an edge begins on the leaned picture, and its own picture is on the player", home == [52.0, 17.5] && cam.call == on.call(64, 23), [home, cam.call].inspect)
+    scroll.call(6, 4)
+    check("a pan out over the edge of the world doesn't move", shown.call == home && cam.call == on.call(68, 23), [shown.call, cam.call].inspect)
+    scroll.call(4, 4)
+    check("and the pan back is where it began", shown.call == home && cam.call == on.call(64, 23), [shown.call, cam.call].inspect)
+    scroll.call(4, 10)
+    check("ten squares the other way ends where its author framed it: ten squares from the player", shown.call == on.call(54, 23), shown.call.inspect)
+    scroll.call(6, 10)
+    check("and back again is the leaned picture", shown.call == home && cam.call == on.call(64, 23), [shown.call, cam.call].inspect)
+    xs = []
+    $game_map.start_scroll(2, 8, 4)
+    (pbWait(0.02); xs << [$game_map.display_x, ($game_map.display_y - $game_map.pf_cam[1]).abs <= 0.5]) while $game_map.scrolling?
+    check("a pan along the edge goes along it: all the way down, and never off it", shown.call == [52.0, 25.5] && xs.uniq == [[52 * 128, true]], [shown.call, xs.uniq.first(3)].inspect)
+    scroll.call(8, 8)
+    # as the Bride Grove's scenes have it
+    dx = 50 - $game_player.x; dy = 30 - $game_player.y
+    $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+    pbWait(0.05) while $game_map.scrolling?
+    $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+    pbWait(0.05) while $game_map.scrolling?
+    check("a scroll worked out from where the player stands lands on its square", shown.call == on.call(50, 30), shown.call.inspect)
+    pfm_pan_home(20)
+    check("pfm_pan_home is the leaned picture, with the scene's own back on the player", shown.call == home && cam.call == on.call(64, 23), [shown.call, cam.call].inspect)
+    scroll.call(4, 6, 5)
+    check("so the next scroll sets out from the player again", shown.call == on.call(58, 23), shown.call.inspect)
+    pbScrollMapTo(40, 30)
+    check("pbScrollMapTo puts its square in the middle", shown.call == on.call(40, 30), shown.call.inspect)
+    pbScrollMapTo(66, 23)
+    check("or as near the middle as the edge lets it", shown.call == [52.0, 17.5] && cam.call == on.call(66, 23), [shown.call, cam.call].inspect)
+    pbScrollMapTo(30, 20, 0)
+    check("at once, when it's told to", shown.call == on.call(30, 20), shown.call.inspect)
+    pbScrollMapToPlayer
+    check("pbScrollMapToPlayer is the leaned picture", shown.call == home && cam.call == on.call(64, 23), [shown.call, cam.call].inspect)
+    # a scene with a camera of its own (Cutscenes 017): it notes the picture it found, drives display_x itself, and puts it back
+    found = [$game_map.display_x, $game_map.display_y]
+    20.times { |i| $game_map.display_x = found[0] - (i * 40); $game_map.display_y = found[1] + (i * 24); tick(1, &$watching) }
+    $game_map.display_x = found[0]
+    $game_map.display_y = found[1]
+    tick(2, &$watching)
+    check("a picture put back as it was found is the player's again", shown.call == home && cam.call == on.call(64, 23), [shown.call, cam.call].inspect)
+    scroll.call(4, 10)
+    check("and a scroll after that is framed from the player", shown.call == on.call(54, 23), shown.call.inspect)
+    pfm_pan_home(10)
+    # the player walks on in the scene
+    3.times { $game_player.move_left; tick(20, &$watching) }
+    check("walking on in a scene, the scene's picture goes too", $game_player.x == 61 && cam.call == on.call(61, 23) && shown.call == home, [$game_player.x, cam.call, shown.call].inspect)
+    3.times { $game_player.move_left; tick(20, &$watching) }
+    check("and what's shown goes when there's room to", $game_player.x == 58 && shown.call == on.call(58, 23), [$game_player.x, shown.call].inspect)
+    scroll.call(8, 5)
+    runs = false
+    tick(10, &$watching)
+    check("a scene that ends with the picture somewhere else: it stays a moment", shown.call == on.call(58, 18), shown.call.inspect)
+    tick(150) { $gaps += 1 if gap }
+    check("and then comes home by itself", shown.call == on.call(58, 23), shown.call.inspect)
+    $dir = 4; tick(60, &$watching); $dir = 0; tick(20, &$watching)
+    check("and is the player's again", $game_player.x < 58 && shown.call == on.call($game_player.x, 23) && !$game_map.pf_cam_held?, [shown.call, $game_player.x].inspect)
+  end
+  check("in all of that there was never a gap in the picture", $gaps == 0, $gaps)
+  check("and it never moved further in a frame than the scene moved it", $worst <= 9, $worst.round(1))
+
+  # In the middle of the map nothing is any different from the engine
+  scene.call(34, 30) do
+    scroll.call(4, 5)
+    a = shown.call
+    scroll.call(8, 3, 5)
+    b = shown.call
+    pbScrollMapTo(40, 26)
+    c = shown.call
+    pfm_pan_home(20)
+    check("away from every edge a scene's pans are the engine's own", [a, b, c, shown.call] == [on.call(29, 30), on.call(29, 27), on.call(40, 26), on.call(34, 30)], [a, b, c, shown.call].inspect)
+  end
+  # A scene that never touches the picture
+  scene.call(60, 23) do
+    4.times { $game_player.move_right; tick(20, &$watching) }
+    check("a scene that never moves the picture: it leans as you're walked along", $game_player.x == 64 && shown.call == [52.0, 17.5] && !$game_map.pf_cam_held?, [$game_player.x, shown.call].inspect)
+  end
+  # A cut
+  scene.call(64, 23) do
+    $game_player.center(20, 40)
+    tick(5, &$watching)
+    check("a cut to somewhere else stays there for the scene", shown.call == on.call(20, 40), shown.call.inspect)
+    $game_player.moveto(10, 5)
+    tick(5, &$watching)
+    check("and putting the player down somewhere brings it with them", shown.call == [2.5, 0.0], shown.call.inspect)
+  end
+  runs = false
   go(146, 45, 8)
   check("Saltmere's harbour (SnapEdges) is as it was", !ME.ours?($game_map))
 rescue StandardError => e
