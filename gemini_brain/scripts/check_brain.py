@@ -297,6 +297,26 @@ def run_check(wt_path: Path) -> int:
             msg = (kproc.stderr or kproc.stdout).strip().splitlines()
             errors.append(f"Kanban board check failed: {' | '.join(msg[:4])}")
 
+    # Hard red-gate on Gemini-owned v8 docs (Bible & Review Packet) against design/V8_SPEC.md
+    for label, root_dir in (("repo", REPO_DIR), ("pf_wt", wt_path)):
+        v8_audit = root_dir / "tools" / "audit" / "v8_spec.py"
+        if not v8_audit.exists():
+            continue
+        vproc = subprocess.run(
+            [sys.executable, "-I", str(v8_audit), "--theirs"],
+            cwd=str(root_dir),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        out = (vproc.stdout or "").strip()
+        m_theirs = re.search(r"(\d+)\s+lines?\s+of\s+Gemini's\s+to\s+bring\s+up\s+to\s+date", out)
+        if vproc.returncode != 0 or not m_theirs or int(m_theirs.group(1)) > 0:
+            first_lines = [ln for ln in out.splitlines() if ln.strip()][:4]
+            errors.append(
+                f"v8_spec.py --theirs drift in {label}: {' | '.join(first_lines) or vproc.stderr.strip()}"
+            )
+
     if errors:
         print("CHECK_BRAIN FAILED:")
         for err in errors:
@@ -308,7 +328,7 @@ def run_check(wt_path: Path) -> int:
     print(
         f"CHECK_BRAIN PASSED: index.jsonl={idx_count} entries OK, 0 pre-reboot leaks, "
         f"{skill_count} brain files byte-identical, CURRENT_HANDOFF.md={line_count}/{MAX_HANDOFF_LINES} lines, "
-        "GEMINI.md OK, kanban_board OK, 0 forbidden staged files."
+        "GEMINI.md OK, kanban_board OK, v8_spec(--theirs)=0 OK, 0 forbidden staged files."
     )
     return 0
 
