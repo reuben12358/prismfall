@@ -35,6 +35,7 @@ module Prismfall
       [:ch12_throne,        12, "The Falling Glass Arch"],
       [:ch12_ruin_ponr,     12, "The Unset Mind Plate"],
       [:ch18_front,         18, "The Glass Dunes Front"],
+      [:ch18_fire,          18, "Around the Rimed Fire"],
       [:ch20_door,          20, "The Eighteenth Door"]
     ].freeze
     # Answers a new save can't give (Core 053: from before 2026-12-27).

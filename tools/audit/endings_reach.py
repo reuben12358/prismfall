@@ -9,6 +9,8 @@ hang endings on three live modules. This reads their tables straight out of the 
     plugins/Prismfall Core/079_TippingPoint.rb    TIP, FAVOUR, STORY, the five offers
 
 and enumerates every history a save can hold (52,488 of the eleven story choices; Vex's offers are counted, not enumerated).
+The twelfth question (:ch18_fire, 2026-12-31) is about the other eleven, so it is counted after them: who you are when you sit down by the
+fire, and who you are when you've answered.
 `:reid_returns` is only on saves from before 2026-12-27, when covering for Reid saved Frostwick and the Plate and the choice was
 never asked; no new save can hold it (`possible`).
 
@@ -28,6 +30,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CORE = os.path.join(ROOT, 'plugins', 'Prismfall Core')
 BELIEFS = ['people', 'sums', 'land']
+FIRE = 'ch18_fire'
 
 
 def ruby_literal(text):
@@ -69,8 +72,9 @@ def load():
     story = {}
     for k, v, w in re.findall(r'\[:(\w+),\s*:(\w+)\]\s*=>\s*(\d+)', block(p, 'STORY', '{', '}')):
         story[(k, v)] = int(w)
+    weights = ruby_literal(block(b, 'WEIGHTS', '{', '}'))
     return {
-        'weights': ruby_literal(block(b, 'WEIGHTS', '{', '}')),
+        'fire': weights.pop(FIRE), 'weights': weights,
         'always': ruby_literal(block(t, 'PLATES_ALWAYS', '[', ']')),
         'on': ruby_literal(block(t, 'PLATES_ON', '{', '}')),
         'unless': ruby_literal(block(t, 'PLATES_UNLESS', '{', '}')),
@@ -111,6 +115,34 @@ def lead(D, c):
         if len(said) == 1:
             return max(said, key=said.get), s
     return level[0], s
+
+
+def after_fire(D, c, said):
+    """who you are once you've answered the fire with `said`: two more on that one, and level goes to who you were when you sat down"""
+    was, s = lead(D, c)
+    s = dict(s)
+    for b, n in D['fire'][said].items(): s[b] += n
+    top = [b for b in BELIEFS if s[b] == max(s.values())]
+    if len(top) == 1: return top[0]
+    if was in top: return was
+    raise SystemExit('endings_reach: level after the fire, and neither is who you were: %s' % c)
+
+
+def fire(D):
+    """{'own': stays, 'back': pushing back towards the next one turns you, 'close': ahead by 0 or 1, 'after': {belief: branches}, 'all': histories}"""
+    keys, out = list(D['weights']), {'own': 0, 'back': 0, 'close': 0, 'all': 0, 'after': collections.Counter()}
+    for vals in itertools.product(*[list(D['weights'][k]) for k in keys]):
+        c = dict(zip(keys, vals))
+        if not possible(c) or (not turned_out(D, c) and plates_lost(D, c) >= D['ignition_at']): continue
+        who, s = lead(D, c)
+        then = {b: after_fire(D, c, b) for b in BELIEFS}
+        second = max((b for b in BELIEFS if b != who), key=s.get)
+        out['all'] += 1
+        out['own'] += then[who] == who
+        out['back'] += then[second] != who
+        out['close'] += s[who] - s[second] < 2
+        out['after'].update(then.values())
+    return out
 
 
 def plates_lost(D, c):
@@ -235,6 +267,10 @@ def main(argv):
     print('    the lead is the belief of your throne answer in %s' % pc(same_as_throne, alive))
     print('    a different throne answer, nothing else changed, changes the lead in %s' % pc(throne_flips, alive))
     print('    the throne alone can make you any of the three in %s' % pc(throne_picks_all, alive))
+    F = fire(D)
+    print('  the fire (%s): owning it leaves you who you were in %s; pushing back towards the next one makes you that in %s, and %s were ahead by 0 or 1' % (
+        FIRE, pc(F['own'], F['all']), pc(F['back'], F['all']), pc(F['close'], F['all'])))
+    print('    who you are after it, each answer as likely as the next: %s' % ', '.join('%s %s' % (b, pc(F['after'][b], 3 * F['all'])) for b in BELIEFS))
     print('  nobody turned out and you still got past Chapter 16: %d (%s); %s' % (
         sum(nobody.values()), pc(sum(nobody.values()), alive), ', '.join('%s %d' % (b, nobody[b]) for b in BELIEFS)))
     print('  two or more turned out: %s' % pc(sum(two_plus.values()), alive))
@@ -247,6 +283,8 @@ def main(argv):
             w, pc(weights[w], total), need, '' if need <= D['offers'] else '  UNREACHABLE'))
     if '--check' in argv:
         bad = []
+        if F['own'] != F['all'] or F['back'] != F['close']:
+            bad.append('the fire turns somebody it should not, or leaves somebody who was close')
         if min(by_lead[b] for b in BELIEFS) == 0:
             bad.append('a belief no history leads to')
         if not sum(nobody.values()):

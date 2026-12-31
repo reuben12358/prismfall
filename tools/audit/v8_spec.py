@@ -59,10 +59,12 @@ def numbers():
     R = V7.run_enumeration(D, max(weight), 'pre_throne_then_latest')
     pc = lambda n, d: '%.1f%%' % (100.0 * n / d)
     a = R['alive']
+    F = ER.fire(D)                          # who leads in the end: after the fire, each answer there as likely as the next
     seven = re.search(r'outer_autonomy >= (\d+)', read('plugins/Prismfall Core/099_EarnedEnding.rb')).group(1)
     return {'throne_weight': '/'.join(str(n) for n in sorted(weight)), 'tip': D['tip'], 'offers': D['offers'], 'offer_weight': D['favour'], 'story_weight_most': R['story_w_max'],
             'ignition_plates': D['ignition_at'], 'plates_always_lost': len(D['always']), 'seven_ways': seven, 'histories': format(a, ','),
-            'land': pc(R['by_lead']['land'], a), 'people': pc(R['by_lead']['people'], a), 'sums': pc(R['by_lead']['sums'], a),
+            'land': pc(F['after']['land'], 3 * a), 'people': pc(F['after']['people'], 3 * a), 'sums': pc(F['after']['sums'], 3 * a),
+            'fire_owned': pc(F['own'], a), 'fire_turns': pc(F['back'], a),
             'nobody_turned_out': pc(R['r1']['1D'], a), 'door_open': pc(R['r1']['1E_elig'], a), 'throne_turns': pc(R['flips'], a), 'throne_any': pc(R['picks_all'], a),
             'route_2_gate': pc(R['r2_elig'], a), '2A': pc(R['r2_2a'], R['r2_elig']), '2B': pc(R['r2_2b'], R['r2_elig']),
             'route_3_gate': pc(R['r3_elig'], a), '3A': pc(R['r3_3a'], R['r3_elig']), '3B': pc(R['r3_3b'], R['r3_elig']), '4B_bond': pc(R['r4_4b'], a), '4A_locked': pc(R['r4_4a_locked'], a)}

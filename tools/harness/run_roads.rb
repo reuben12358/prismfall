@@ -25,10 +25,10 @@ def save(ending, said)
   pfm_set(:sq_bone_carters_banner_done, false)
 end
 PEOPLE = { :ch1_tide_stone => :turned_in, :tessa_ch2 => :ledger, :ch2_moths => :them, :ch4_lumen_split => :hold_square, :ch6_mirefen_strike => :third_road, :ch8_reids_bridge => :turn_in, :ch9_siege => :gates, :ch10_standoff => :mediate,
-           :ch10_mila_split => :save_frostwick, :ch10_kyogre => :sea, :ch11_broadcast => :spare, :ch12_throne => :harlan, :ch12_ruin_ponr => :canon, :ch18_front => :hold_line, :ch20_seat => :refuse }.freeze
-SUMS = PEOPLE.merge(:ch2_moths => :proof, :ch4_lumen_split => :rush_vault, :ch6_mirefen_strike => :convoy, :ch9_siege => :vault, :ch10_standoff => :hollis, :ch10_mila_split => :stop_solis, :ch10_kyogre => :sleep, :ch11_broadcast => :all).freeze
-LAND = PEOPLE.merge(:ch1_tide_stone => :deal, :ch2_moths => :tamsin, :ch6_mirefen_strike => :strike, :ch8_reids_bridge => :let_cross, :ch9_siege => :juno, :ch10_kyogre => :stay, :ch11_broadcast => :mila, :ch12_throne => :zygarde).freeze
-RUIN = SUMS.merge(:ch12_throne => :plate, :ch12_ruin_ponr => :ruin).tap { |h| h.delete(:ch18_front); h.delete(:ch20_seat) }.freeze
+           :ch10_mila_split => :save_frostwick, :ch10_kyogre => :sea, :ch11_broadcast => :spare, :ch12_throne => :harlan, :ch12_ruin_ponr => :canon, :ch18_front => :hold_line, :ch18_fire => :people, :ch20_seat => :refuse }.freeze
+SUMS = PEOPLE.merge(:ch2_moths => :proof, :ch4_lumen_split => :rush_vault, :ch6_mirefen_strike => :convoy, :ch9_siege => :vault, :ch10_standoff => :hollis, :ch10_mila_split => :stop_solis, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch18_fire => :sums).freeze
+LAND = PEOPLE.merge(:ch1_tide_stone => :deal, :ch2_moths => :tamsin, :ch6_mirefen_strike => :strike, :ch8_reids_bridge => :let_cross, :ch9_siege => :juno, :ch10_kyogre => :stay, :ch11_broadcast => :mila, :ch12_throne => :zygarde, :ch18_fire => :land).freeze
+RUIN = SUMS.merge(:ch12_throne => :plate, :ch12_ruin_ponr => :ruin).tap { |h| h.delete(:ch18_front); h.delete(:ch18_fire); h.delete(:ch20_seat) }.freeze
 
 begin
   keys = R::FORKS.map(&:first)
@@ -45,7 +45,7 @@ begin
   save(nil, PEOPLE)
   check("nothing to see before the story is over", !R.finished? && R.show == false)
   save(:END_RB_SEVEN_HEARTHS, PEOPLE)
-  check("fourteen questions; the stands aren't one of them if they were never asked", R.path.length == 14 && R.forks.none? { |f| f[:key] == :ch20_door }, R.path.length.inspect)
+  check("fifteen questions; the stands aren't one of them if they were never asked", R.path.length == 15 && R.forks.none? { |f| f[:key] == :ch20_door }, R.path.length.inspect)
   pfm_set(:sq_bone_carters_banner_done); Prismfall::Narrative.store[:choices][:ch20_door] = :alone
   check("  and they are if they were", R.forks.last[:key] == :ch20_door && R.forks.last[:others] == [:together])
   save(:END_RB_SEVEN_HEARTHS, PEOPLE)
