@@ -39,6 +39,7 @@ G('"', (62, 48), (68, 48), (66, 58), (61, 53)); G('"', (74, 47), (81, 47), (79, 
 # ---- the ride, the yard's track, the knoll's path, the way round by the footbridge
 d.run('=', 4, *RIDE_W, off='~'); d.run('=', 4, *RIDE_E, off='~'); d.run('=', 3, (51, 38), (53, 44), (51, 51), off='~'); d.run('=', 2, (52, 51), (46, 52), off='~'); d.run('=', 3, (67, 22), (67, 27), (69, 34), (69, 42), off='~')
 d.run('=', 2, (17, 36), (18, 29), (22, 25), (28, 24), off='~'); d.run('=', 2, (34, 24), (39, 25), (39, 32), (40, 36), off='~'); d.run('=', 2, (12, 38), (12, 41), (15, 46), off='~'); d.run('=', 2, (84, 36), (86, 29), (87, 22), off='~#')
+d.area('.', (-1, 35), (5, 35), (5, 36), (-1, 36), on='='); d.area('#', (-1, 33), (3, 33), (3, 34), (-1, 34)); d.area('#', (-1, 41), (3, 41), (3, 42), (-1, 42))
 COVER = d.text()
 KEY = dict(v='tg_violet', k='tg_straw', l='tg_lime')
 h = Sketch(110, 72, 60, rock('chalk'), "0-71| 0", COVER, KEY, wood=['tr_oak2'], water=('auto', 'Still water', 'rejuvenation'), sand='Sand shore_2', roads=[('street', 'warm'), ('auto', 'DirtDark', 'rejuvenation')], steps='chalk')
@@ -114,4 +115,7 @@ L('EISCUE', 33, 14, 'swims', path=((36, 10),), face='down', why='came down the E
 L('SENTRET', 22, 38, 'stands', face='right', why='is waiting for the Lapras, not for the ferry')
 L('TREVENANT', 93, 57, 'stands', face='left', why='has kept this piece since before there was a woodward')
 L('PHANTUMP', 82, 57, 'bolts', face='right', why='looks at you from behind a stool'); L('PHANTUMP', 91, 60, 'stands', face='left', why='has not decided about you'); L('PHANTUMP', 87, 62, 'grazes', why='plays round the ring')
+apron = Canvas(110, 72, '.'); apron.area('g', (-2, 36), (3, 36), (3, 37), (5, 37), (5, 39), (-2, 39)); apron = (apron.g == 'g') & (h.c == '='); sg = shapes(apron); BROWN = RC.vauto('rejuvenation', 'DirtDark', 0)
+for y, x in np.argwhere(apron): h.raws += [(0, int(x), int(y), BROWN if x > 1 else int(K.SH_GRASS[y % 2][x % 2])), (1, int(x), int(y), K.P1('S_floorpatch_%02d' % sg[y, x]))]
+for n, x, y in (('fw_drift1', 1, 34), ('fw_drift0', 4, 40), ('fw_drift2', 7, 34), ('fw_drift0', 0, 40)): h.put(n, x, y)          # the last of the snow, blown over from the other side
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

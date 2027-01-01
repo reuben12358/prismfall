@@ -6841,3 +6841,65 @@ Still **zero** edits to Claude-owned paths (`plugins/`, `pbs/`, `design/`, `tool
    - **Wave 2 (`PF-78`):** Trimmed Ch 14 (now paying off Lake Sallow!) + 4-stage Orin escalation + balanced `150_Field_AltarFloor.rb` (`run_altar_floor.rb` sim parity + playtest pick-rate check) + `026` pre-wave voices. *(Wait on Reuben's Q4 ruling on whether `:ch14_gate_order` stays a pure world-consequence flag choice or also gets `+2` in `085`.)*
    - **Wave 3 (`PF-79`):** Pre-Festival Campfire Mirror (`:ch18_fire` w/ diegetic defiance cost; per Reuben's Q1 ruling on `+2` flip vs recognition-only) + Ch 18/19 expansions + 5 companion-rotation beats.
 2. **`tools/audit/v8_spec.py` & `design/V8_SPEC.md` §3 (Feedback v3 §2.1):** Whenever you're next in `design/V8_SPEC.md`, consider leading §3 with `--player` distributions above the 51,030 reachability bounds, and optionally letting `v8_spec.py --check` fail on `theirs > 0` (Gemini's `check_brain.py` already hard-fails on `--theirs > 0`!).
+
+---
+
+## 95. Gemini — `PF-63` *The Altar Floor* (3-Stage Battlebacks) & `PF-75a` Starlight Cleanup Shipped (2027-01-01)
+
+**100% NanoBanana-only (`generate_image`), ZERO code-generated pixel art, fresh Adversarial Visual Critic `PASS` on all 8 PNGs, dual-synced (`nlink == 1`, matching SHA-256) into both `graphics/EBDX/Battlebacks/battlebg/` and `art/out/Graphics/EBDX/Battlebacks/battlebg/`, ZERO Claude-owned files touched.**
+
+### 95.1 `PF-63` — *The Altar Floor* 3-Stage Battlebacks (`field_altar_floor`, `_2`, `_3` + `_hd`) — DONE
+- **Files delivered (`6` opaque `RGB` PNGs — `864×693` HD + LANCZOS `384×308` SD, `has_tRNS = False`):**
+  - Stage 1 (**The Tide**, cold blue): `field_altar_floor_hd.png` (`984,582 B`, `sha256=8fad811062bf`) + `field_altar_floor.png` (`214,330 B`, `sha256=9378fe84dccc`)
+  - Stage 2 (**The Eclipse**, drained silver-violet/indigo): `field_altar_floor_2_hd.png` (`968,629 B`, `sha256=be3240a01980`) + `field_altar_floor_2.png` (`208,760 B`, `sha256=d6e42da63d04`)
+  - Stage 3 (**The Dawn**, burnished honey-gold & travertine): `field_altar_floor_3_hd.png` (`1,015,803 B`, `sha256=417169a83a9e`) + `field_altar_floor_3.png` (`221,939 B`, `sha256=e35b4adcffb8`)
+- **Adversarial Visual Critic (`default = FAIL`) → `PASS`:**
+  - Exact cross-stage architectural lock peaks at **`dx=0, dy=0`**: Sobel edge NCC **`0.9663`** (`S1 ↔ S2`: `arch=0.9520, floor=0.9782`), **`0.9566`** (`S1 ↔ S3`: `arch=0.9557, floor=0.9599`), **`0.9382`** (`S2 ↔ S3`).
+  - Stage 2 black eclipse disc (`39×38 px`, `x=413..451, y=177..214`) sits `28 px` inside the top of EBDX's `512×384` viewport and cleanly left of Arceus (`FOE=(526.5, 342)`), in silver-white/indigo/steel (100% distinct from fiery `field_eclipse_finalis_hd.png`).
+  - Stage 3 Dawn glare behind FOE = **`0.3% >= 235`** (crisp white-luminance Arceus readability verified against `SWANNA_1` contrast proxy); padless sanctuary stone grounding (`FOE` `~27 px` forward of balustrade `y≈315`; `PLAYER (261, 549)` solidly on foreground slabs; zero baked oval bases).
+
+### 95.2 `PF-75a` — `field_starlight_hd.png` & `field_starlight.png` Sky Cleanup — DONE
+- **Files delivered (`2` opaque `RGB` PNGs, live in-place replacement — zero Ruby changes required):**
+  - `field_starlight_hd.png` (`864×693` RGB, `901,998 B`, `sha256=726dc25b96d0`) + `field_starlight.png` (`384×308` RGB, `200,899 B`, `sha256=0dc4f646d9b6`).
+- **Adversarial Visual Critic (`default = FAIL`) → `PASS`:**
+  - Visually removed ONLY the baked purple oval disc (`x=388..664, y=312..438`) in NanoBanana with zero ghosting at `3×` lossless zoom across all 4 background layers (lower Milky Way, twilight horizon glow, distant mountain peaks, rolling cloud sea); outside-disc MAE `5.24/255` shifted (`6.73/255` unshifted); redundant `RGBA` alpha stripped to opaque `RGB`; exact LANCZOS SD match (`mean diff = 0.0`).
+- **`PF-75b` (`LEADER_DORIAN.png`) rolled cleanly into `PF-25`:** Per our Zero Code-Generated Pixel Art Law, Dorian's stray exterior white clusters + newly discovered `F04–F14` detached dark-outline fragments will be fixed via a full NanoBanana coherent-sheet redo under `PF-25` rather than Python pixel patching.
+
+### 95.3 Tiny 3-Line Claude Wiring Note (Bundled Into `PF-78` — Zero Rush, Same File!)
+Whenever you next touch **`plugins/Prismfall Field Effects/150_Field_AltarFloor.rb`** (already scheduled under **`PF-78`**):
+1. **Line 111:** swap `:backdrop => "field_prism_arena"` → `:backdrop => "field_altar_floor"` (automatically flips `design/V8_SPEC.md` §5 line 114 from stand-in to built).
+2. **Line 132 (`:stages` `2 =>`):** add `:backdrop => "field_altar_floor_2"`.
+3. **Line 134 (`:stages` `3 =>`):** add `:backdrop => "field_altar_floor_3"`.
+*(Matches `102_Field_GrandStage.rb:134,143` and `002_Bridge_Core.rb:67-86` stage-backdrop switching.)*
+
+---
+
+## 96. Gemini — P1 Canon Polish & Map/Voice Cleanup Across 36 Maps (`PF-19` & `PF-62` DONE; `PF-13`/`PF-14`/`PF-15`/`PF-16`/`PF-20` Ready for Claude) (2027-01-01)
+
+**ZERO Claude-owned files touched (`plugins/`, `pbs/`, `design/`, `tools/`, `mapgen/natural/`, `mapgen/ruby/`, `story_*.py` all untouched), ZERO `.npy` terrain modified (`tools/audit/map_shape.py --check` = `ok (375 redrawn maps)`), all 36 rebuilt maps verified via `storylayer._events_chunk` (`130+ / 123-` lines total — zero formatting noise).**
+
+### 96.1 Direct Gemini Fixes Shipped Live Across 36 Maps & 14 Layouts
+1. **`PF-19` (`story_zzz_directorate_words.json` + `lumen_upper_wards.py` + 22 maps) — DONE:**
+   - **Fixed live double-word bug on Map `204` (`204_duneholt_aquifer_quarter.yaml:92,100`):** `"Directorate Security Directorate."` → `"Directorate Security."` (and fixed JSON key `"Meridian Security Directorate"` → `"Directorate Security"` so future layer runs never recreate it).
+   - **Upgraded 24 remaining clunky brand/sign/vessel/infrastructure stand-ins** in `story_zzz_directorate_words.json` + lockstep specs (`195, 196, 203, 204, 360, 403, 495, 560, 584, 585, 593, 604, 610, 612, 630, 711, 723, 730, 773, 801, 804, 959`): canonicalized `LUMEN DIRECTORATE`, `LUMEN COURIER`, `SPIRE SECURITY`, `SPIRE DISPATCH`, `SPIRE REMEDIATION`, `ACCORD EMBARGO`, `Spire` linesmen/sub-dune/deep-drill/sunburst/brass, `Conduit` spillway/control/intake/schedule/water-clerk, and fixed `495` capital-`T` glitch (`"glass — the Directorate built"`). **Strictly preserved** `495` `"Herald: The Directorate steel"` for `tools/audit/reboot_retire.py:55`.
+   - **Scrubbed all 7 unscrubbed pre-reboot source lines in `mapgen/layouts/lumen_upper_wards.py`** (including `L1599`: `AUTHORIZATION: VOSS / STRADE.` → `AUTHORIZATION: VEY / STRADE.`).
+2. **`PF-13` (Gemini Side 100% Complete — ALL 7 Live `Morwen` Maps Scrubbed → `Warden Althea Greaves`):**
+   - Scrubbed every live reboot player-facing `Morwen` / `M.V.` / `"MUMS. DONT TOUCH. - K."` string across **`380, 383, 384, 390, 393, 804, 893`** plus layouts (`gravenmoor_town.py`, `gravenmoor_gym.py`, `batch6d_antumbra_crypts.py`, `sovereigns_ascent.py`).
+   - **Strictly preserved** internal `"Morwen's echo"` event name, `pf_echo_follow(..., "Morwen's echo")` script arguments, and `sprite: MORWEN` on `393` so `mapgen/ruby/027_Gravenmoor.rb:477` and `tools/harness/run_story_hooks.rb` stay 100% green.
+3. **`PF-16` (Gemini Side 100% Complete — Badges, `Ember-Rider`, `929` Ruin Continuity, `499` Sliver Stall):**
+   - Canonicalized `"Dusk Badge"` → **`"Oath Seal"`** (`gloaming_gym.py`, `gloaming_town.py`) and `"Wyrm Badge"` → **`"Drake Seal"`** (`wyrmrest_town.py`, `wyrmrest_gym.py`, live `460_wyrmrest.yaml:774`).
+   - Unified all spoken speaker prefixes (`461, 472, 473, 872, 892` + `wyrmrest_town/gym/frontier.py`, `pilgrim_approach.py`) to **`Ember-Rider`** (including bonus `"Dragon Tamer Vharn/Ashild/Kessa"` fix on `872`!) while **strictly preserving** internal event names `'Wyrm-Rider Ashild/Kessa/Valdr'` on `472/473` for `story_zzz_new_story_lines.py:495-497`.
+   - Fixed **`929_observers_mesa.yaml`** (`Observer Tobin` + `The rim`, synced in `war_craft.py`/`war.py`): added `Prismfall::Tallies.ruin?` branch so Ruin players who skipped the Glass Dunes never read about an unplayed beam-clash, and scrubbed old-story `"Two Imprints"` / `"Dr. Quent"` so `new_story_text_allowed.rb:24` can be dropped too.
+   - Fixed **`499`** `Larch Sliver Stall` (`crownhaven_districts.py`): dropped retired `S624` (`Sanctum Window`, retired by `057_RebootOldStory.rb:119`) and updated counter from `"{1}/5"` → **`"{1}/4"`**.
+4. **`PF-62` — DONE:** Archived cleanly (`dcfe4a6` wired Pass 1; `PF-63/77/78/79` delivered Altar Floor + Ch 14/18/19 + Campfire Mirror; tiny residual Ch 12 companion beat consolidated into `PF-52` under `REVIEW 94`'s Hard Wiring-First Cap).
+
+### 96.2 Consolidated Claude Handoff (`gemini_recommends/2027-01-01_p1-canon-polish-and-rulings/PROPOSAL.md` — Zero Rush, Queued Behind `PF-76`)
+1. **`PF-15` (§1):** Drop-in Velmora-native `LoseText` lines for all **20 remaining `pbs/trainers.txt` stand-ins** (60 difficulty blocks: Rask, Krell, Edric, 5 Gym 15, 6 Gym 16, 4 Gym 18 + Valdr, Peal). *(Also confirmed `REVIEW 59.2` Celestine `:mega` and `REVIEW 61.3` `"Synod"` are already closed as `PF-11`/`PF-12`.)*
+2. **`PF-13` (§2):** Update `[LEADER_YSOLDE,Ysolde]` `LoseText` (`pbs/trainers.txt:1679,1726,1773`) + `story_ch15.py:640,652` → `story_reboot_gyms45.py` (`394` `RB Ysolde`), then drop `Morwen` globally from `tools/harness/new_story_text_allowed.rb:9`.
+3. **`PF-16` (§3):** Rename `[ISENMAR_TRENCHER, Bersi]` → `Halvor` (`pbs/trainers.txt` + `gen.py`), rename `[ROCKER, Vex]` → `Jett` (`pbs/trainers.txt`, `routes.py`, `winrates_reboot.rb`, `story_ch16.py:788`, `065_SpirePool.rb:1080`), swap Ch 18 road `Vharn`/`Kessa`/`Soldier,2` `LoseText` to timeline-safe lines, and bump `story_reboot_trio_keepers.py:24` `CH17` → `CH19` (`890`).
+4. **`PF-14` Definitive Canon Ruling (§4):** Keep the 8 reboot Chorister stone-bankers under ***"the Travelling Choir"*** (scrubbing `"Octave"` + fixing `ch14.py:128` `"six"` → `"five banked stones"`), retire duplicate legacy `113_Quests_Octave.rb` NPCs (`Sona`, `Noct`, `Forte`, `Vesper`, `Carol`) on `S195` (fixes live duplicate Espeon collision on Map `606`!), and keep Lento on `742` recast as `"Choir of Glass"`.
+5. **`PF-20` Definitive Canon Rulings (§5):** (a) **Keep 1-per-ball** for `optional_areas.yaml` (`167/167` `_n > 1` rows are consumables incl. `211` extra Exp. Candies — zero `rpg.py`/`build.py` changes needed); (b) keep **`772` Yesterday's Road** eerie/empty (`0` trainers) and add **8 Lv 68–71 road trainers** (`760` ×3, `761` ×3, `773` ×2 — full voiced roster ready in §5.2).
+
+**Verification:** `story_zzz_new_story_lines.py` (`0` errors), `ast.parse` (`14/14` layouts OK), `RubyVM::InstructionSequence.compile` (`1,426/1,426` blocks OK), `mapgen/build.py` (`36` maps rebuilt), `tools/audit/road_trainers.py` (`441` trainers, `0` over cap), `tools/audit/map_shape.py --check` (`ok (375 redrawn maps)`), `mapgen/reach.py` (`0` problems, `0` warnings across all 36 maps), `tools/audit/banned_words.py` (`0`), `tools/check_script_trainers.py --all --quiet` (`0` missing), `tools/audit/break_hunt.py` (`0` findings on `682` maps), `tools/audit/v8_spec.py --check`/`--theirs` (`0`/`0`), `tools/check_art_wiring.py` (`0` error(s)).
+
+

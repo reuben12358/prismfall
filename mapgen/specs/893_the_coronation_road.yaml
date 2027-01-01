@@ -112,7 +112,7 @@ events:
   name: Statue XI. Sovereign Morw
   at: [61, 12]
   post: false
-  text: 'XI. SOVEREIGN MORWEN VANE (AF 284 — REFUSED)
+  text: 'XI. SOVEREIGN ALTHEA GREAVES (AF 284 — REFUSED)
 
     A weathered statue whose face was never finished; beneath the veil, someone laid a fresh white ribbon.'
 - type: sign
@@ -279,7 +279,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Choir Pilgrim: Look closely at Statue XI — Sovereign Morwen Vane. Somebody still brings a fresh white ribbon before every Festival.']
+    commands: ['Choir Pilgrim: Look closely at Statue XI — Sovereign Althea Greaves. Somebody still brings a fresh white ribbon before every Festival.']
 - type: event
   name: Crest Mason
   at: [45, 11]

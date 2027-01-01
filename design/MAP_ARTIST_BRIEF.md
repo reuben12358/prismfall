@@ -137,6 +137,24 @@ swimming, with the gate shut, you must reach exactly the same people, items and 
 door and every edge, with people counted as walls too; copy it and set the folder to yours. Compare with the game as it was (08be95f2), never with somebody's first drawing: that's how a jetty to a Surf secret got through. If the original let you swim
 round a puzzle, shut it: people are meant to meet our puzzles.
 
+## No art made by code (Reuben, 2027-01-01: final)
+
+> "no pixel art to be made by code, thats absolutely correct. if u need any artwork, tell gemini to generate it with image generation tools like nanobanana and whatnot.
+> im tired of shit pixel art generated using code, i need real art which is either created with existing assets or with new assets, no using code to do pixel art, that shit sucks, period"
+
+- **Nobody here makes or changes a picture with code. Ever.** No drawing, no recolouring, no stretching, no cutting a piece up, no putting a new stamp together before it's placed.
+- **Real art comes from two places only:** assets that already exist (the other games' sheets we hold, asset packs), used as they are; and new assets, which Gemini makes with image generation.
+- **If the piece you need doesn't exist, name it.** Put the nearest real piece there, and list what you wanted under "Art to ask for" in your report: what it is, how big in squares, where it goes. That list goes to Gemini.
+- **What is drawing a map and stays yours:** laying kit tiles on the map's own three layers, in any combination. One tile of a bigger piece, a table top over a wall base, a dye tile over paving are all fine.
+- **The kit itself is being replaced.** Most of our own pieces (town houses, cave rock, manor rooms, Lumen, the Glass Dunes) were made by code before this ruling. Each one will be swapped for real art on the same squares of the sheet,
+  so a map drawn with today's kit keeps its shape and gets the new pictures by itself. Keep drawing with the kit; don't add to it. Where a real piece and one of ours would both do, choose the real one
+  (`gl_`, `sh_`, `kf_`, `ak_`, `nt_`, `tr_` and the trees, cliffs, water and ground of the other games' sheets).
+
+## Edges of the map
+
+- **Stepping over a map edge, the game only asks whether the square is completely solid** (Nettle read it in the engine: `isPassableFromEdge?`). A cliff rim or a one-way tile on an edge row can be crossed from the neighbour. Put tile 505 over any rim on an edge row.
+- Hand in both sides of a join together when you change one.
+
 ## The side caves
 
 There are 165 small caves off the roads (`design/SIDE_CAVES.md`: who draws which, and what's in each). A program carved every one of them on 20 December, three to five round rooms and three item balls,

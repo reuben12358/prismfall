@@ -592,7 +592,7 @@ def build_892():
         "Ashkaar Sentry: Look up at those watchtowers! Not even a soaring Braviary crosses this valley without Captain Orrin knowing.",
     ]))
     E.append(CC._make_npc('Ridge Scout', (14, 17), 'trainer_WYRM_RIDER', 'right', [
-        "Wyrm-Rider Scout: Just west of this ridge begins the Pilgrim Pass — eighteen wayside shrines, one for every Plate.",
+        "Ember-Rider Scout: Just west of this ridge begins the Pilgrim Pass — eighteen wayside shrines, one for every Plate.",
     ]))
 
     # 4 PBS-Verified Route Trainers (Lv 82-84!)

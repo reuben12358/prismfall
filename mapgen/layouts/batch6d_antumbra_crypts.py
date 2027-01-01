@@ -1209,7 +1209,7 @@ def build_804():
         'PIXIE PLATE REPLICA (AF 218) — "Warden Aurelie of Gloaming. Sang the complete Hymn of Return without missing a dusk-note."',
         'DRACO PLATE REPLICA (AF 244) — "Warden Halvar of Wyrmrest. Swore his oath over white fire and kept it even when the Dominar wept."',
         'BLANK PLATE REPLICA (AF 261) — "Warden Pell of Saltmere. Played his own funeral march on a salt-warped fiddle in three-quarter time."',
-        'SPOOKY PLATE REPLICA (AF 289) — "Beside the empty eighteenth niche, fresh wax drips: Morwen Vane\'s stone lies under the Hospice instead."',
+        'SPOOKY PLATE REPLICA (AF 289) — "Beside the empty eighteenth niche, fresh wax drips: Warden Althea Greaves\'s stone lies under the Hospice instead."',
     ]
     for wy, txt in zip(west_alcoves_y, west_inscriptions):
         E.append(P6A._sign(f'Warden Alcove W{wy}', [5, wy], txt))

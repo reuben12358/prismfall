@@ -24,7 +24,7 @@ R((12, 30), (24, 29), (33, 30), (35, 33), (35, 40), (28, 40), (26, 38), (20, 38)
 # ---- the clearing where he's scouting
 R((34, 36), (38, 35), (46, 36), (47, 40), (46, 47), (38, 48), (36, 43), (34, 40))
 # ---- the low wood
-R((10, 45), (16, 45), (21, 45), (28, 47), (31, 51), (31, 58), (25, 58), (24, 52), (17, 50), (11, 48))
+R((10, 45), (16, 45), (21, 45), (28, 47), (32, 51), (32, 58), (25, 58), (24, 52), (17, 50), (11, 48))
 # ---- the river in its cut
 d.area('~', (-2, 14), (5, 14), (12, 15), (19, 14), (22, 13), (28, 13), (34, 14), (40, 14), (43, 15), (46, 16), (46, 18), (43, 19), (38, 19), (31, 18), (26, 20), (20, 20), (14, 21), (7, 20), (-2, 21), off='')
 # ---- the pond, and what's on the island
@@ -36,6 +36,8 @@ d.g[23, 47] = d.g[25, 47] = '#'
 G = lambda *p: d.area('"', *p, on='.')
 G((8, 23), (15, 21), (20, 21), (18, 24), (11, 25)); G((38, 25), (43, 27), (48, 27), (48, 28), (42, 28), (36, 26)); G((40, 20), (47, 20), (47, 23), (43, 23)); G((36, 36), (40, 36), (38, 41), (36, 42), (34, 39)); G((44, 42), (47, 42), (46, 47), (42, 47)); G((19, 3), (24, 7), (24, 8), (19, 6)); G((17, 9), (20, 11), (20, 12), (17, 12))
 G((26, 38), (31, 39), (31, 40), (26, 40)); G((17, 45), (21, 45), (28, 47), (28, 49), (20, 46)); G((11, 47), (13, 49), (18, 50), (17, 51), (11, 49)); G((1, 27), (6, 27), (6, 30), (1, 30))
+# ---- the river that goes down to the Long Ice: it comes in under the trees at the corner
+d.run('%', 4, (-4, 46), (-1, 49), (1, 52), (1, 58), off='')
 COVER = d.text()
 h = Sketch(48, 56, 52, rock('ice'), "0-55| 0", COVER, {}, wood=['sp:kspA', 'sp:kspB'], water=('auto', 'Still water snow', 'reborn'), roads=[('auto', 'Packed Snow', 'pf')], steps='ice', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'Frozen Pond', 'pf'))
 h.ridges = True
@@ -72,4 +74,12 @@ L('PACHIRISU', 41, 43, 'walks', [(41, 43), (44, 43), (45, 40), (44, 38)], face='
 L('HOOTHOOT', 40, 36, 'sleeps', face='right', why='in the roots of the big tree'); L('HOOTHOOT', 41, 36, 'sleeps', face='down', why='in the roots of the big tree'); L('NOCTOWL', 42, 36, 'sleeps', face='left', why='in the roots of the big tree, with the young ones')
 L('CRYOGONAL', 9, 17, 'flies', [(9, 17), (19, 17), (35, 16)], why='down the cut with the cold air')
 L('DEERLING_3', 19, 46, 'bolts', face='left', why='scraping for moss in the low wood'); L('DEERLING_3', 21, 47, 'grazes', face='right', why='scraping for moss in the low wood')
+# ---- along the edge the trees are the next map's: its kinds, in its rows, so that it's one wood
+def edge_wood(*strips):
+    """(squares, trees, pitch, lean, at) for each edge; everything else keeps this map's own wood"""
+    names, pitch, lean, at = h.woods; free = ~np.any([m for m, *_ in strips], axis=0); h.deepwood(names, pitch, lean, at, where=h.wild & free)
+    for m, v in h.others: h.deepwood(v, pitch, lean, at, m & ~h.cleared & free); h.wild |= m & ~h.cleared
+    for m, *w in strips: h.deepwood(*w, where=h.wild & m)
+    h.woods = None
+Y = np.arange(56)[:, None] * np.ones((1, 48), int); edge_wood((Y > 52, ['x_tree_snow'], (3, 2), (0, 1), (2, 0)), (Y < 2, ['x_pine_snow'], (3, 2), (0, 1), (2, 1)))
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

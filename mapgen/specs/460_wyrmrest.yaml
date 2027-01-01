@@ -695,7 +695,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if defined?(pf_trial_talk)\n  pf_trial_talk(:TRIAL_AS_DRAGONSWORN)\nelse\n  pbMessage(_INTL(\"Legate Varra Kosk: This is the Wyrmrest Proving Ground — home of Ashkaar's Dragonsworn Trial.\"))\nend"}
+    - {script: "if defined?(pf_trial_talk)\n  pf_trial_talk(:TRIAL_AS_DRAGONSWORN)\nelse\n  pbMessage(_INTL(\"Legate Varra Kosk: This is the Wyrmrest Proving Ground\
+        \ — home of Ashkaar's Dragonsworn Trial.\"))\nend"}
 - type: event
   name: Ashkaar Trial Board
   at: [56, 15]
@@ -771,7 +772,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Pass Sentinel: Through this northern arch lies the Rainbow Scar and the Pilgrim Road to Crownhaven.', 'Pass Sentinel: Only bearers of Lady Sigrun''s
-        Wyrm Badge — the eighteenth and final Seal — may cross.']
+        Drake Seal — the eighteenth and final Seal — may cross.']
 - type: event
   name: Mead-Hall Hearthkeeper
   at: [42, 34]

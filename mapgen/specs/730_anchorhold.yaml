@@ -129,17 +129,17 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[866]\n  pbMessage(_INTL(\"Wren's Folly Berth: Only a snapped iron ice-anchor chain sways over the glacier shelf — the ship slipped\
-        \ clean into the clouds.\"))\nelsif !$game_switches[865]\n  pbMessage(_INTL(\"Directorate Embargo Inspector: Step back from the Wren's Folly berth! All cargo\
-        \ off the Mast Glacier is subject to Accord embargo inspection.\"))\nelse\n  pbMessage(_INTL(\"Directorate Embargo Inspector: Halt! By Accord Embargo Warrant,\
-        \ declare every piece of sky-freight in your pack — wait. What's that jingling sound?\"))\n  c = pbMessage(_INTL(\"The sealed key-ring trembles inside your\
-        \ coat! What do you show the inspectors?\"), [_INTL(\"Hide the key-ring in your bag (Cut Loose!)\"), _INTL(\"Hand the key-ring to the Directorate\")], 0)\n\
-        \  $game_switches[866] = true\n  if c == 0\n    pbSEPlay(\"Cries/KLEFKI\", 90, 100) rescue nil\n    pbMessage(_INTL(\"You clamp your hand over the coat pocket\
-        \ and flash an empty supply manifest! While the inspectors argue, the Wren's Folly hacks its mooring rope and rises into the gale!\"))\n    pbMessage(_INTL(\"\
-        Out of your pocket pops the 'key-ring' — a bright-eyed KLEFKI! With the Wren's Folly gone, it happily hooks its ring onto your bag instead!\"))\n    pkmn\
-        \ = Pokemon.new(:KLEFKI, 50)\n    pkmn.ability = :PRANKSTER\n    pkmn.calc_stats\n    pbAddPokemon(pkmn)\n    pbMessage(_INTL(\"QUEST COMPLETE — CUT LOOSE\
-        \ (ZE_COURIER)! Prankster Klefki (Lv 50) joined your team!\"))\n  else\n    pbMessage(_INTL(\"You turn over the sealed key-ring. The embargo inspectors impound\
-        \ the ignition keys and log a formal Directorate commendation in your name.\"))\n    pbReceiveItem(:NUGGET)\n    pbReceiveItem(:FULLRESTORE)\n    pbMessage(_INTL(\"\
-        QUEST COMPLETE — CUT LOOSE (ZE_COURIER, Directorate Embargo Branch)!\"))\n  end\n  $game_map.need_refresh = true\nend"}
+        \ clean into the clouds.\"))\nelsif !$game_switches[865]\n  pbMessage(_INTL(\"Accord Embargo Inspector: Step back from the Wren's Folly berth! All cargo off\
+        \ the Mast Glacier is subject to Accord embargo inspection.\"))\nelse\n  pbMessage(_INTL(\"Accord Embargo Inspector: Halt! By Accord Embargo Warrant, declare\
+        \ every piece of sky-freight in your pack — wait. What's that jingling sound?\"))\n  c = pbMessage(_INTL(\"The sealed key-ring trembles inside your coat!\
+        \ What do you show the inspectors?\"), [_INTL(\"Hide the key-ring in your bag (Cut Loose!)\"), _INTL(\"Hand the key-ring to the Directorate\")], 0)\n  $game_switches[866]\
+        \ = true\n  if c == 0\n    pbSEPlay(\"Cries/KLEFKI\", 90, 100) rescue nil\n    pbMessage(_INTL(\"You clamp your hand over the coat pocket and flash an empty\
+        \ supply manifest! While the inspectors argue, the Wren's Folly hacks its mooring rope and rises into the gale!\"))\n    pbMessage(_INTL(\"Out of your pocket\
+        \ pops the 'key-ring' — a bright-eyed KLEFKI! With the Wren's Folly gone, it happily hooks its ring onto your bag instead!\"))\n    pkmn = Pokemon.new(:KLEFKI,\
+        \ 50)\n    pkmn.ability = :PRANKSTER\n    pkmn.calc_stats\n    pbAddPokemon(pkmn)\n    pbMessage(_INTL(\"QUEST COMPLETE — CUT LOOSE (ZE_COURIER)! Prankster\
+        \ Klefki (Lv 50) joined your team!\"))\n  else\n    pbMessage(_INTL(\"You turn over the sealed key-ring. The embargo inspectors impound the ignition keys\
+        \ and log a formal Directorate commendation in your name.\"))\n    pbReceiveItem(:NUGGET)\n    pbReceiveItem(:FULLRESTORE)\n    pbMessage(_INTL(\"QUEST COMPLETE\
+        \ — CUT LOOSE (ZE_COURIER, Accord Embargo Branch)!\"))\n  end\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Jingling Klefki (ZE_COURIER Preview)
   at: [53, 12]

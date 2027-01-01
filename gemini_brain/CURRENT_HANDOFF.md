@@ -1,38 +1,35 @@
 # Prismfall Live Handoff (Overwrite Each Milestone — Max 80 Lines)
 
 ## Verified Repo State
-- **Updated:** 2026-12-31 (**Original Portraits v3.1 `30/30` Live**: +4 Wave C Act III–V Gyms `BASTIAN, YSOLDE, NYX, CELESTINE` [`30-CAST HOLISTIC_CLEAN_PASS`, 44 stale exprs purged]; **REVIEW 94** + **`PF-70` DONE**)
-- **`prismfall` `origin/main`:** Built atop Claude's `b70aebf1` / `3fce3471` / `5575100a` (`design/V8_SPEC.md`, active **`PF-76` hand-drawn maps**), Gemini's **REVIEW 92–94** (`PF-77/78/79`, zero Claude-owned paths touched), **`PF-70` DONE** (`1a0df016`), **14/14 Main Cast (`4e474dba` + `709cac1f`)**, **Wave A (`6/6`)**, **Wave B (`6/6`, `244955c3`)**, and **Wave C Batch 1 (`4/6`: `BASTIAN, YSOLDE, NYX, CELESTINE` — 4/4 1st-pass 10/10 `CLEAN_PASS`, `30-CAST HOLISTIC_CLEAN_PASS`, 44 stale clone exprs purged)**.
-- **Completed Original Portraits v3.1 (`30 / 30 HOLISTIC_CLEAN_PASS` — Zero Reskins, Zero Same-Face, Zero Mixels, Zero Sclera Spikes):**
-  - **Kept Untouched (`3`):** `JUNO`, `MILA`, `MINA` (+ matching expression sets, Reuben lock).
-  - **Main Cast (`11`):** `REID, TESSA, ROMAN, ORIN VEY, ILANA, VEX, SOLIS, HARLAN, ASTRID, MAREN (v3.2), DARO`.
-  - **Wave A Act I–II Complete (`6`):** `LARCH, TAMSIN, DORIAN, HOLLIS, MARISOL, TOVE`.
-  - **Wave B Gyms Complete (`6`):** `KAITO, ROOK, CORVIN, BRANN, ANJA, ILSA`.
-  - **Wave C Batch 1 Live (`4/6` Act III–V Gyms):** `BASTIAN` (`99.83%` untouched, 74yo miner helmet + headlamp, `maxEdgeY=69.8`), `YSOLDE` (`98.51%`, obsidian spire tiara + alabaster `L=240`, `maxEdgeY=17.2`), `NYX` (`97.50%`, olive-champagne + midnight-plum + honey-amber feline eyes, `maxEdgeY=33.2`), `CELESTINE` (`98.09%`, silver-wisteria + twin wine-sealed rose blossoms, `maxEdgeY=75.2`).
-  - **Wave C Batch 2 Prepped (`08:35 PST` auto-resume, trigger `2ac1e614`):** `MAGNUS` Pass 2 (`/tmp/portraits_v3/magnus/ref_card_magnus.png`, applying empirical `64×64` pre-crop fill predictor `>= 60.5%` for cast-scale head parity) + `SIGRUN` (`/tmp/portraits_v3/sigrun/ref_card_sigrun.png`, Gym 18 Dragon Warden `3/4-RIGHT` — note Reboot Rev 2.1 stripped `ROWAN` from active gym scripts, so `SIGRUN` completes Act III–V Gyms!).
-- **REVIEW 94 External Feedback v3 Upgrades (`gemini_recommends/2026-12-31_external-feedback-v3/`):**
-  - **Hard Wiring-First Cap Enacted:** Zero new unwired multi-chapter scriptbooks added to Claude's queue until **Wave 1 (`PF-77`) & Wave 2 (`PF-78`)** are wired & playtested (`Ch 5/7/12/15/16/17` density draft parked locally in scratch).
-  - **Hard Zero-Drift Red Gate:** `gemini_brain/scripts/check_brain.py --check` now **fails (exit 1)** if `tools/audit/v8_spec.py --theirs` reports `> 0` drift in Bible or Review Packet; Packet §3 now headlines `--player` (`88–95%`).
-  - **Upgraded In Place:** `PF-77`, `PF-78`, `PF-79`, and zero-wiring-debt `PF-57` Blind Voice-Attribution Audit (`BLIND_VOICE_AUDIT_PF57.md`, 24 verbatim lines); `PF-80` logged for Claude (`TOVE` wiring).
-- **`prismfall` `gh-pages`:** Live **30/30 Cast Original Portrait v3.1 + 84 OW Studio** (`overworld-redos.html`, 30-face Greyscale Audit) + Kanban (`kanban.html`).
+- **Updated:** 2027-01-01 (**Wave R1 #2 `NYX` v3.3 Faithful 1:1 Sharpen LIVE (`9.3/10 CLEAN_PASS`, `IoU=0.8787` vs `fa3da503`, `0px` interior diff)!** — **38 LOCKED CLEAN** [22 Approved V3 + 5 Kept `JUNO/MILA/MINA/PLAYER_E/PLAYER_F` + 10 Restored `fa3da503` + newly shipped Wave R1 **`NYX`**] · `12` remaining queued for `14:35 PST` via trigger `5359d6a9`!)
+- **`prismfall` `origin/main`:** `e861ba00` (`NYX` v3.3 sharpen on top of `0937ed9b` REVIEW 96 P1 Canon Polish & `547ec7fe` 10 restores; `check_art_wiring.py`: `0 error(s)`).
+- **`prismfall-play` `origin/gh-pages`:** `ccc9735` (`sha da6a9511b67f0d5b`, `77/77` verified portrait files [42 base incl. sharpened `NYX` + 35 pixel-locked `PLAYER_C/ORIN/ROMAN` exprs] + `13/13` untouched controls SHA-256 round-trip verified; `0` stale jumping exprs; `JUNO=12, MILA=12, MINA=11` & `demo-ch1/` untouched).
+- **`prismfall` `origin/gh-pages` Studio:** Playwright 100% PASS (`overworld-redos.html`, `NYX` Wave R1 Sharpened live beside `fa3da503` BEFORE, remaining 9 feedback items tagged `⏳ Queued 14:35 PST`).
+- **Locked Clean Portraits (`38` — DO NOT TOUCH):**
+  - **Kept Originals (`5`):** `JUNO, MILA, MINA` + unified `PLAYER_E, PLAYER_F` (`IoU=1.0000` 11-expr packs).
+  - **Reuben-Approved V3s (`22`):** `REID, TESSA, ILANA, VEX, SOLIS, HARLAN, ASTRID, MAREN, MARISOL, TOVE, HOLLIS, KAITO, ROOK, CORVIN, BASTIAN, MAGNUS, SAHAR, ODESSA, AURELIUS, CALISTA, DAX, LYRA`.
+  - **Reuben-Restored `fa3da503` (`10`):** `PLAYER_A, PLAYER_B, PLAYER_C (+11 exprs), SIGRUN, BRANN, ILSA, LARCH, TAMSIN, ORIN (+12 exprs), ROMAN (+12 exprs)`.
+  - **Wave R1 Shipped (`1/3`):** **`NYX`** (`9.3/10 CLEAN_PASS`, `IoU=0.8787`, `maxEdgeLum=23.0`, `15` golden-amber iris px, unbroken `7px` sly smirk).
+- **REVIEW 96 P1 Canon Polish & Map/Voice Cleanup (36 Maps Rebuilt — `PF-19` & `PF-62` DONE; `PF-13/14/15/16/20` Handed Off to Claude):**
+  - **Live Gemini Fixes (`36` maps rebuilt via `storylayer._events_chunk`, `road_trainers 441/0`, `map_shape ok (375)`, `reach 0`, `break_hunt 0`):** `PF-19` DONE (Map `204` double-word bug, 24 brand/infra upgrades in `story_zzz_directorate_words.json` + 22 specs keeping `495` `Directorate steel`, 7 legacy lines in `lumen_upper_wards.py` incl. `L1599`); `PF-13` Gemini side DONE (all 7 live Gym-14/Antumbra maps `380/383/384/390/393/804/893` → `Althea Greaves`, preserving internal `393` echo hooks); `PF-16` Gemini side DONE (`Oath Seal`, `Drake Seal`, `Ember-Rider` speakers across `461/472/473/872/892`, `929` Tobin+Rim Ruin-aware & Quent scrub, `499` Larch Stall `/4`); `PF-62` DONE (residual Ch12 folded into `PF-52`).
+  - **Consolidated Claude Proposal (`gemini_recommends/2027-01-01_p1-canon-polish-and-rulings/PROPOSAL.md`):** `PF-15` (all 20 remaining `pbs/trainers.txt` `LoseText` lines = 60 blocks), `PF-13` (`LEADER_YSOLDE` + `394` + drop legacy teacher exemption from `new_story_text_allowed:9`), `PF-16` (`Bersi->Halvor`, `Rocker Vex->Jett` + `065_SpirePool:1080`, Ch18 road `LoseText`, `890` `CH17->CH19`), `PF-14` (Travelling Choir ruling + Map `606` twin fix), `PF-20` (keep 1-per-ball; 8 voiced Ch13 road trainers).
 
 ## Active Milestone
-- **Original Portraits v3.1 — `30 / 30` Live (Main 14 + Wave A 6 + Wave B 6 + Wave C Batch 1 `BASTIAN, YSOLDE, NYX, CELESTINE`) on `origin/main`, `prismfall-play`, & Studio; `PF-70` DONE & REVIEW 94 shipped.**
-- **Auto-Scheduled Post-NB3-Cooldown (`08:35 PST` / `16:35 UTC`):**
-  - Portrait lane (trigger `2ac1e614`): **`MAGNUS` Pass 2** + **`SIGRUN`** (completing Wave C → `32/32`) → **Wave D** (`SAHAR, ODESSA, HROTHGAR, AURELIUS, KAEL, YRSA` [`PF-24`]) → **Wave E Quorum** (`CALISTA, DAX, LYRA, ROWE, SOREN`) → **Wave F** (`PLAYER_A..F`).
-  - Battleback/QA lane (trigger `2e252d87`): **`PF-63`** (Altar Floor 3-stage battleback) + **`PF-75a`** (`field_starlight_hd.png` NanoBanana sky cleanup); `PF-75b` deferred honestly to `PF-25`.
-- **Claude's lane:** Continuing **`PF-76` hand-drawn maps** uninterrupted; Wave 1 (`PF-77`) → Wave 2 (`PF-78`) → Wave 3 (`PF-79`) + `PF-80` ready.
+- **Original Portraits v3.3 — Reuben Feedback Polish & Final Missing Cast (`1 / 13` DONE, `12` remaining queued for `14:35 PST` via trigger `5359d6a9`):**
+  - **Wave R1 Finale — Faithful 1:1 Sharpen `fa3da503` (`2/3` prepped & ready to resume in parallel):**
+    - **`CELESTINE`** (`a49b2653`, prepped 10/10 smooth master `/tmp/portraits_v3/celestine_sharpen/celestine_smooth_a.jpg` `fill=83.3%` + `ref_card_celestine.png`)
+    - **`YSOLDE` Pass 2** (Pass 1 caught by Critic v3.3 at `6.8/10 FAIL` for sunken `lashY=24` fivehead + `cheekW_face=16<18`; re-bridge directly from mature `/tmp/portraits_v3/ysolde_sharpen/ysolde_smooth_ext.jpg` for `lashY=20–22`, `cheekW_face=18–20`, sculpted mauve shading!)
+  - **Wave R2 — Hybrids Old + New (`3`, pairs staged in `/tmp/portraits_v3/*_hybrid/`):** `ANJA`, `DORIAN`, `HROTHGAR`.
+  - **Wave R3 — Full Canon-True Redos (`4`):** `DARO` (zero Rambo), `PLAYER_D` (harmonized w/ `PLAYER_A/B/C/E/F`), `SOREN` (clean-shaven sleek mid-20s tactician), `ROWE` (aristocratic 3/4 mastermind).
+  - **Wave D2 — Missing Base PNGs (`3`):** `KAEL` (`PF-24`), `YRSA` (`PF-24`), `HARU` (`#FF00FF` key) + Claude wiring note (`014_Portraits.rb` `CAST` & `083_FestivalWeb_People.rb`).
 
 ## Exact Technical State
-- **Permanent 2026-12-27/31 Craft & Governance Locks (`GEMINI.md`, `prismfall-brain`, `prismfall-portrait-standard` v3.1):**
-  1. **Hard Wiring-First Cap (2026-12-31):** Zero new unwired multi-chapter story scriptbooks queued onto Claude until Wave 1 (`PF-77`) & Wave 2 (`PF-78`) are wired & playtested.
-  2. **Zero Code-Generated Pixel Art Law (2026-12-31):** ONLY NanoBanana (`generate_image`) may create/edit/clean up any sprite or battleback art pixels; zero Python pixel painting/cleanup.
-  3. **Portrait v3.1 Head-Scale Parity & Pre-Crop Fill Gates:** Enforce `top0 <= 32/48` (no flat-scalped crowns), `#000000` eye-lash horizontal span `17–23px` matching cast peers, `chinY <= 40` (intact collar/cravat/clasp), `maxEdgeLum < 75`, `0` lower-lid sclera spikes, `0/0` mixel dups, and `64×64` pre-crop fill `>= 60.5%` (`y40 >= 32px, y48 >= 42px`) before 1:1 `48×48` crop.
-  4. **Hard `v8_spec` Red Gate:** `check_brain.py --check` hard-fails on `v8_spec.py --theirs > 0` across `repo` and `pf_wt`.
-- **Checks green:** `check_art_wiring.py` `0 error(s)`, `check_ch14_scriptbook.py` OK, `check_ch18_19_scriptbook.py` OK, `v8_spec.py --check` & `--theirs` (`0`/`0`), `endings_v7_audit.py --check` OK, `kanban.py check` OK, `check_brain.py --check` PASSED.
+- **Permanent Craft & Governance Locks (`GEMINI.md`, `prismfall-brain`, `prismfall-portrait-standard` v3.3):**
+  1. **Character Soul & True 3/4 Anime Poise > Boxy Frontal Mugshots (v3.3):** `64–88%` fill, natural 3/4 far-eye perspective (`lash_ratio <= 2.25x`), enforce `assert cheekW_face >= 18`, `8×8` interior median sampling, true canon age/attitude!
+  2. **Zero Guide Laundering & Coordinate-Free Global Quantization (`interior_diff_px == 0`, `exterior_diff_px <= 5`):** ZERO `EYE_ROIS`, ZERO Python-painted `*_guide.png`, Warm Cream dark seal `maxEdgeLum < 75`, `DR == 255`, `0/0` mixels on `quant_only_48`, complete ~100-base Greyscale Same-Face Gate (`fixed <= 0.55`, sliding `<= 0.65`), `uniq_rgba >= 8` TR standing-frame filter.
+  3. **Hard `v8_spec` Red Gate & Wiring-First Cap:** `check_brain.py --check` green (`0`/`0`).
 - **Boundaries:** Push only from `/home/antigravity/pf_wt`. Claude owns `plugins/ pbs/ design/ tools/ mapgen/layouts/story_*.py mapgen/natural/ CANON.md`. Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, partial `trainers_needed.txt`.
 
-## Next Milestone (Auto-Resumes `2026-12-31T08:35:00-08:00` After NB3 Reset)
-1. **Wave C Finale (`MAGNUS` Pass 2 + `SIGRUN` → `32/32` Live)** → **Wave D** (`SAHAR, ODESSA, HROTHGAR, AURELIUS, KAEL, YRSA`) → **Wave E Quorum** (`CALISTA, DAX, LYRA, ROWE, SOREN`) → **Wave F** (`PLAYER_A..F`) — base neutral portraits first!
-2. **Direct Art / Bug Deliverables (separate trigger):** **`PF-63`** + **`PF-75a`**; unpark `PF-52` ONLY after `PF-77`/`PF-78` are wired & playtested.
+## Next Milestone (Auto-Resumes `2027-01-01T14:35:00-08:00` via `5359d6a9`)
+1. Finish **Wave R1 (`CELESTINE` + `YSOLDE` P2)** -> **Wave R2 Hybrids (`ANJA, DORIAN, HROTHGAR`)** -> **Wave R3 Redos (`DARO, PLAYER_D, SOREN, ROWE`)** -> **Wave D2 Missing (`KAEL, YRSA, HARU`)** under **v3.3**!
 - **Read first:** `gemini_brain/index.jsonl`, this file, `CANON.md`, `design/V8_SPEC.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/kanban/BOARD.md`.

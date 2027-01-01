@@ -586,8 +586,8 @@ def build_195():
 
     # ---- 2. Meridian Spire Base & Corporate Annex Facades ----
     SPIRE_PLAQUES = [
-        'A brushed-brass plate: MERIDIAN DIRECTORATE — GRID OPERATIONS.',
-        'A brass plate: MERIDIAN CONCORD — LEGAL & CHARTER ARCHIVE.',
+        'A brushed-brass plate: LUMEN DIRECTORATE — GRID OPERATIONS.',
+        'A brass plate: LUMEN DIRECTORATE — LEGAL & CHARTER ARCHIVE.',
         'Locked. Security glass reflects the golden Spire overhead.',
         'A brass plate: LATTICE TRANSMISSION BUREAU — AUTHORIZED STAFF ONLY.',
     ]
@@ -930,7 +930,7 @@ def build_196():
             'at': [32, 10],
             'sprite': 'trainer_ENGINEER',
             'dir': 'down',
-            'text': 'Quartermaster: Meridian Courier\'s loaded with Tenth Year lamp glass and champagne crates. Mind the mooring lines!',
+            'text': 'Quartermaster: Lumen Courier\'s loaded with Tenth Year lamp glass and champagne crates. Mind the mooring lines!',
         },
         {
             'type': 'npc',
@@ -953,7 +953,7 @@ def build_196():
             'name': 'Departure Schedule',
             'at': [23, 8],
             'post': False,
-            'text': 'LUMEN SKYPORT TERRACE — BERTH W1: SALLOW LINE "DAUNTLESS" (MOORED). BERTH E1: MERIDIAN COURIER. SKYREACH SHUTTLE: DIPLOMATIC CHARTER STANDBY.',
+            'text': 'LUMEN SKYPORT TERRACE — BERTH W1: SALLOW LINE "DAUNTLESS" (MOORED). BERTH E1: LUMEN COURIER. SKYREACH SHUTTLE: DIPLOMATIC CHARTER STANDBY.',
         },
         {
             'type': 'sign',
@@ -1596,7 +1596,7 @@ def build_199():
             'name': 'East Conduit Console',
             'at': [20, 12],
             'post': False,
-            'text': 'CONDUIT ARRAY EAST: ROUTING TELEMETRY TO COGSWORTH FOUNDRY TEST-BED. AUTHORIZATION: VOSS / STRADE.',
+            'text': 'CONDUIT ARRAY EAST: ROUTING TELEMETRY TO COGSWORTH FOUNDRY TEST-BED. AUTHORIZATION: VEY / STRADE.',
         },
         {
             'type': 'npc',
@@ -1827,14 +1827,14 @@ def build_959():
             'at': [12, 6],
             'sprite': 'trainer_GENTLEMAN',
             'dir': 'right',
-            'text': 'Passenger: My cabin on the Dauntless was bumped for a Meridian envoy. Ten years of light and still a two-hour boarding queue.',
+            'text': 'Passenger: My cabin on the Dauntless was bumped for a Directorate envoy. Ten years of light and still a two-hour boarding queue.',
         },
         {
             'type': 'sign',
             'name': 'Stamped Manifest Board',
             'at': [3, 2],
             'post': False,
-            'text': 'SKYPORT MANIFEST — BERTH W1: SALLOW LINE "DAUNTLESS" (CLEARED). BERTH E1: MERIDIAN COURIER (CARGO INSPECTION). SKYREACH SHUTTLE: DIPLOMATIC STANDBY.',
+            'text': 'SKYPORT MANIFEST — BERTH W1: SALLOW LINE "DAUNTLESS" (CLEARED). BERTH E1: LUMEN COURIER (CARGO INSPECTION). SKYREACH SHUTTLE: DIPLOMATIC STANDBY.',
         },
         {
             'type': 'sign',

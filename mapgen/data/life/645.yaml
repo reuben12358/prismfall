@@ -1,0 +1,20 @@
+# Who lives on map 645.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TOXEL, at: [25, 18], does: stands, path: [], face: right, shy: 3, why: "front row"}
+- {who: TOXEL, at: [29, 18], does: stands, path: [], face: left, shy: 3, why: "front row, and has learned the first four notes"}
+- {who: SALANDIT, at: [24, 20], does: stands, path: [], face: up, shy: 3, why: "has come down for this from two floors up"}
+- {who: GLOOM, at: [31, 18], does: sleeps, path: [], face: down, shy: 3, why: "it is a slow one"}
+- {who: WEEZING, at: [20, 28], does: flies, path: [[35, 31], [28, 24], [22, 36]], face: down, shy: 3, why: "does the lap of the lake"}
+- {who: MUK, at: [35, 28], does: swims, path: [[34, 32], [32, 35]], face: down, shy: 3, why: "does it the other way"}
+- {who: GRIMER, at: [20, 36], does: swims, path: [[20, 31], [22, 29]], face: down, shy: 3, why: "wants to be out there with it"}
+- {who: GARBODOR, at: [11, 25], does: stands, path: [], face: down, shy: 3, why: "it was its heap first"}
+- {who: TRUBBISH, at: [13, 28], does: stands, path: [], face: left, shy: 3, why: "with it"}
+- {who: SHIINOTIC, at: [9, 36], does: stands, path: [], face: right, shy: 3, turns: false, why: "lit; it is the nearest thing to a lamp on this side"}
+- {who: MORELULL, at: [11, 37], does: grazes, path: [], face: down, shy: 3, why: "not lit yet"}
+- {who: CROBAT, at: [12, 14], does: flies, path: [[27, 9], [43, 13], [24, 20]], face: down, shy: 3, why: "can hear exactly how big it is"}
+- {who: SABLEYE, at: [47, 20], does: stands, path: [], face: right, shy: 3, why: "eating the one on the end"}
+- {who: ARIADOS, at: [42, 21], does: stands, path: [], face: up, shy: 3, why: "does well here; everybody is a bit slow"}
+- {who: SCOLIPEDE, at: [45, 23], does: sleeps, path: [], face: down, shy: 3, why: "in the light, like a cat"}
+- {who: SKORUPI, at: [39, 15], does: walks, path: [[47, 14]], face: right, shy: 3, why: "looks at itself in each bell"}
+- {who: GLIMMORA, at: [45, 44], does: stands, path: [], face: down, shy: 3, turns: false, why: "the others were all this once, or are going to be"}
+- {who: GLIMMET, at: [44, 44], does: stands, path: [], face: right, shy: 3, turns: false, why: "practising"}
+- {who: GASTLY, at: [30, 42], does: flies, path: [[23, 44], [27, 35]], face: down, shy: 3, why: "is a bit of what you came down through"}

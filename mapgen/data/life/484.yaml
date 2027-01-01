@@ -1,0 +1,23 @@
+# Who lives on map 484.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TORKOAL, at: [4, 34], does: sleeps, path: [], face: right, shy: 3, why: "fire, in the red"}
+- {who: HIPPOPOTAS, at: [7, 30], does: sleeps, path: [], face: right, shy: 3, why: "ground, in the orange"}
+- {who: ELECTRIKE, at: [9, 27], does: sleeps, path: [], face: left, shy: 3, why: "electric, in the yellow"}
+- {who: BELLOSSOM, at: [9, 33], does: stands, path: [], face: up, shy: 3, why: "grass, in the green, and facing it"}
+- {who: WOOPER, at: [11, 34], does: stands, path: [], face: up, shy: 3, why: "water, in the blue, with its mouth open"}
+- {who: DUSKULL, at: [13, 31], does: stands, path: [], face: down, shy: 3, why: "ghost, in the violet; you can see the floor through it"}
+- {who: RIOLU, at: [14, 29], does: stands, path: [], face: up, shy: 3, why: "fighting, in the red, doing its breathing"}
+- {who: ROGGENROLA, at: [16, 34], does: sleeps, path: [], face: down, shy: 3, why: "rock, in the orange"}
+- {who: BIDOOF, at: [19, 31], does: sleeps, path: [], face: left, shy: 3, why: "normal. The yellow stripe on its left is its own and it's never been seen in it. It sleeps in the clear one, and nobody likes to move it"}
+- {who: KRICKETOT, at: [21, 29], does: stands, path: [], face: up, shy: 3, why: "bug, in the green"}
+- {who: SWABLU, at: [21, 13], does: stands, path: [], face: down, shy: 3, why: "flying, in the blue, on the steps because the steps are higher"}
+- {who: CHINGLING, at: [24, 33], does: stands, path: [], face: up, shy: 3, why: "psychic, in the violet; it hums when the light gets to noon"}
+- {who: BAGON, at: [25, 27], does: stands, path: [], face: up, shy: 3, why: "dragon, in the red, looking at how high the window is"}
+- {who: ARON, at: [26, 25], does: sleeps, path: [], face: left, shy: 3, why: "steel, in the orange; it gets hot, and likes to"}
+- {who: TOGEPI, at: [29, 33], does: stands, path: [], face: down, shy: 3, why: "fairy, in the yellow"}
+- {who: CROAGUNK, at: [29, 26], does: stands, path: [], face: left, shy: 3, why: "poison, in the green, minding its own business"}
+- {who: SNORUNT, at: [31, 28], does: stands, path: [], face: up, shy: 3, why: "ice, in the blue, because the blue is the coolest one"}
+- {who: PURRLOIN, at: [34, 34], does: sleeps, path: [], face: left, shy: 3, why: "dark, in the violet, as near the edge as it can get and still be in it"}
+- {who: LEDIAN, at: [15, 3], does: flies, path: [[15, 2], [16, 3]], face: down, shy: 3, why: "cleans the window, a pane a day. It's on the violet, and that's its shadow on the floor half way down"}
+- {who: LITWICK, at: [34, 21], does: stands, path: [], face: down, shy: 3, why: "has got itself on to the end of the row of candles, and been lit twice by mistake"}
+- {who: RATTATA, at: [6, 22], does: bolts, path: [], face: left, shy: 3, why: "the church mouse"}
+- {who: JIGGLYPUFF, at: [24, 11], does: stands, path: [], face: left, shy: 3, why: "in the choir, at the end, and they don't give it the solos"}
