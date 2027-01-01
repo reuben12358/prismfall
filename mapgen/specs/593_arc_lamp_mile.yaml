@@ -195,7 +195,7 @@ events:
   name: 'Hoarding: Ten Years'
   at: [28, 35]
   post: false
-  text: 'HOARDING: "LUMEN — TEN YEARS OF LIGHT — AF 290–300 — DIRECTORATE CONCORD."'
+  text: 'HOARDING: "LUMEN — TEN YEARS OF LIGHT — AF 290–300 — LUMEN DIRECTORATE."'
 - type: sign
   name: 'Hoarding: Festival'
   at: [64, 35]

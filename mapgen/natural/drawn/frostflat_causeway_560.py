@@ -11,23 +11,23 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from natural.sketch import *
 
 d = Canvas(64, 30, '~'); R = lambda *p: d.area('.', *p)
-R((-2, -2), (20, -2), (22, 2), (25, 6), (25, 8), (66, 8), (66, 18), (39, 18), (39, 19), (33, 20), (33, 31), (-2, 31)); R((26, 5), (37, 5), (37, 9), (26, 9))
+R((0, -2), (8, -2), (8, 2), (10, 3), (15, 2.4), (18, 3.4), (21, 4), (25, 6), (25, 8), (66, 8), (66, 18), (39, 18), (39, 19), (33, 20), (33, 31), (-2, 31), (-2, 2), (0, 1.6)); R((26, 5), (37, 5), (37, 9), (26, 9))
 # ---- the salt side: a tidal flat, and the creek that keeps it from the ice
 R((39, 17), (66, 17), (66, 24), (59, 25), (55, 27), (47, 28), (42, 26), (39, 24))
 d.area('+', (42, 19), (45, 18), (50, 18), (54, 18), (56, 20), (61, 22), (66, 21), (66, 24), (59, 24), (55, 26), (47, 27), (43, 26), (41, 24), (39, 21), (40, 18), on='.')
 d.area('%', (33, 20), (37, 20), (37, 18), (39, 18), (39, 22), (41, 25), (47, 28), (55, 27), (59, 25), (66, 24), (66, 31), (33, 31)); d.run('%', 2, (50, 29), (49, 26), (51, 23), (54, 22), (54, 20))
 # ---- floes, thick at the frozen end and none at the other
-R((25, -2), (33, -2), (32, 2), (30, 2), (30, 3), (27, 3), (27, 1), (25, 1)); R((36, 0), (40, 0), (40, 1), (41, 1), (41, 3), (39, 3), (39, 4), (37, 4), (37, 3), (35, 3), (35, 1), (36, 1)); R((43, -2), (49, -2), (48, 2), (46, 2), (46, 1), (43, 1)); R((42, 4), (44, 3), (46, 4), (46, 6), (42, 6)); R((51, 3), (52, 2), (54, 2), (54, 4), (53, 5), (51, 5))
+R((26, 1), (32, 1), (32, 3), (26, 3)); R((35, 1), (40, 1), (41, 2), (41, 5), (38, 5), (38, 3), (35, 3)); R((44, 1), (48, 1), (48, 3), (47, 3), (47, 5), (43, 5), (43, 2), (44, 2)); R((51, 3), (52, 2), (54, 2), (54, 4), (53, 5), (51, 5))
 # ---- the ice, and the water they have sawn in it
 d.area('=', (-2, 24), (5, 23), (9, 23), (14, 22), (14, 19), (17, 18), (26, 18), (27, 20), (28, 20), (28, 31), (-2, 31)); d.run('~', 4, (15, 32), (15, 27), (16, 24))
-d.area('#', (-2, -2), (1, -2), (1, 6), (0, 16), (-2, 18)); d.area('#', (6, -2), (16, -2), (17, 1), (15, 4), (11, 5), (6, 4))
+d.area('#', (-2, 3), (1, 3), (1, 6), (0, 16), (-2, 18), on='.')
 d.run('_', 3, (3.5, -2), (3.5, 7), (6, 11), (10, 12.5), (34, 12.5)); d.run('+', 3, (35, 12.5), (52, 12.5), (57, 13.5), (66, 13.5)); d.run('_', 3, (30.5, 13), (30.5, 31)); d.run('_', 3, (12.5, 13), (12.5, 20))
 G = lambda k, *p: d.area(k, *p, on='.+')
 G('"', (4, 8), (9, 8), (16, 8), (19, 10), (10, 11), (7, 10)); G('"', (0, 9), (3, 11), (6, 14), (4, 16), (0, 17)); G('b', (57, 18), (66, 18), (66, 23), (63, 23), (62, 20), (60, 18)); G('b', (51, 25), (56, 23), (59, 24), (55, 26), (51, 27))
 COVER = d.text()
 KEY = dict(b='tg_straw')
 h = Sketch(64, 30, 52, rock('grey'), "0-29| 0", COVER, KEY, wood=['x_pine_snow', 'x_tree_snow'], water=('auto', 'KristilineWatersFrozen', 'rejuvenation'), roads=[('auto', 'Packed Snow', 'pf'), ('auto', 'Frozen Pond', 'pf'), ('patch', 'cs_wet_')], steps='grey', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'Still water snow', 'reborn'))
-mass(h, 0, 2, (-4, -4), (20, -4), (22, 2), (25, 6), (25, 8), (26, 8), (26, 5), (37, 5), (37, 8), (68, 8), (68, 18), (37, 18), (37, 20), (27, 20), (27, 18), (16, 18), (14, 17), (9, 17), (6, 19), (2, 21), (-4, 21))
+mass(h, 0, 2, (-4, 2), (0, 1.6), (0, -4), (8, -4), (8, 2), (10, 3), (15, 2.4), (18, 3.4), (21, 4), (25, 6), (25, 8), (26, 8), (26, 5), (37, 5), (37, 8), (68, 8), (68, 18), (37, 18), (37, 20), (27, 20), (27, 18), (16, 18), (14, 17), (9, 17), (6, 19), (2, 21), (-4, 21))
 h.settle(); h.wet &= h.ht == 0
 h.flight(11, 15, 3, 2, 'grey'); h.flight(29, 18, 3, 2, 'grey'); h.flight(40, 16, 3, 2, 'grey')
 # ---- the wall: dressed stone from the end of the hill to the edge of the map, standing out where the border is
@@ -62,11 +62,21 @@ for who, x, y, does, path, face, why in (
     ('MACHOKE', 12, 23, 'walks', ((8, 23),), 'left', 'dragging the sawn blocks clear of the channel'),
     ('CUBCHOO', 6, 26, 'stands', (), 'left', 'fishing. It has not caught anything'), ('SEEL', 22, 23, 'stands', (), 'down', 'come up through its hole to see what the noise is'), ('SPHEAL', 23, 22, 'sleeps', (), 'left', 'asleep against the hull, out of the wind'),
     ('SPINDA', 10, 28, 'walks', ((12, 26), (9, 26), (8, 29)), 'right', 'it cannot walk straight on a road, never mind on ice'),
-    ('AVALUGG', 38, 2, 'sleeps', (), 'right', 'one of the floes, nearly'), ('WINGULL', 39, 1, 'sleeps', (), 'left', 'riding on it'), ('SEALEO', 28, 1, 'sleeps', (), 'right', 'hauled out on the pack'), ('SPHEAL', 30, 1, 'stands', (), 'left', 'hers'), ('SEEL', 45, 0, 'stands', (), 'down', 'on a floe that is going the wrong way'),
+    ('AVALUGG', 38, 2, 'sleeps', (), 'right', 'one of the floes, nearly'), ('WINGULL', 39, 1, 'sleeps', (), 'left', 'riding on it'), ('SEALEO', 28, 1, 'sleeps', (), 'right', 'hauled out on the pack'), ('SPHEAL', 30, 1, 'stands', (), 'left', 'hers'), ('SEEL', 45, 1, 'stands', (), 'down', 'on a floe that is going the wrong way'),
     ('TAUROS', 46, 11, 'stands', (), 'up', 'it pulled the wagon this far and has found out what is in it: licking the salt'), ('SKITTY', 8, 22, 'stands', (), 'up', 'after the picnic'),
     ('SPHEAL', 59, 21, 'stands', (), 'left', 'the fur-trader\'s. It came down the whole causeway on the sled and stopped when the salt did'),
     ('WIGLETT', 43, 24, 'bolts', (), 'left', 'in the wet sand, down it goes'), ('WIGLETT', 45, 25, 'bolts', (), 'up', 'the same'), ('WIGLETT', 46, 23, 'bolts', (), 'down', 'the same'), ('WIGLETT', 61, 22, 'bolts', (), 'right', 'over the creek, by itself'),
     ('DEWGONG', 36, 24, 'swims', ((36, 21), (38, 21), (37, 26), (43, 28)), 'up', 'up the creek with the tide and down again'),
     ('WINGULL', 53, 1, 'flies', ((60, 3), (62, 9), (56, 6), (48, 4)), 'right', 'round the end of the jetty'), ('WINGULL', 22, 26, 'flies', ((26, 22), (21, 18), (14, 22), (16, 28)), 'up', 'over the fleet, in case anybody has left a fish')):
     h.life(who, x, y, does, path, face, why)
+for x, y in ((8, 4), (13, 4)): h.tree('x_tree_snow', x, y)
+for x, y in ((11, 4), (17, 4)): h.tree('x_pine_snow', x, y)
+h.raws += [(1, 0, y, rock('grey')['grass']['w']) for y in (0, 1)]
+# ---- the snow gives out under the town wall, where the sun gets at it
+bare = Canvas(64, 30, '.'); bare.area('g', (59, 10), (62, 9.6), (66, 10), (66, 12), (57, 12), (57, 11)); bare = h.two(bare.g == 'g') & (h.c != '+') & ~h.wet; near = ND.binary_dilation(bare, np.ones((3, 3))) & ~bare & ~h.wet; edge_ = shapes(~bare); R_ = h.roles()
+for y, x in np.argwhere(bare | near):
+    x, y = int(x), int(y)
+    if bare[y, x]: h.raws.append((0, x, y, int(K.SH_GRASS[y % 2][x % 2])))
+    elif (x, y) not in R_ and h.c[y, x] in '.b"' and edge_[y, x]: h.raws += [(0, x, y, int(K.SH_GRASS[y % 2][x % 2])), (1, x, y, K.P1('wf_s%02d' % edge_[y, x]))]
+for n, x, y in (('nt_shrub1', 62, 10), ('gr_tuft0', 59, 11), ('fw_drift1', 58, 9)): h.put(n, x, y)
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

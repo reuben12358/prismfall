@@ -94,4 +94,6 @@ L('FROSMOTH', 66, 33, 'flies', [(66, 33), (69, 32), (70, 35), (65, 36), (63, 33)
 L('NOCTOWL', 47, 19, 'stands', face='right', why='watches who takes the wrong turn'); L('PHANTUMP', 45, 12, 'bolts', face='left', why='took the wrong turn once')
 L('DUNSPARCE', 25, 27, 'sleeps', face='left', why='against the fallen birch; has been there longer than the birch')
 L('STANTLER', 61, 5, 'sleeps', face='right', why='the herd, asleep on its feet'); L('STANTLER', 59, 4, 'sleeps', face='left', why='the herd, asleep on its feet'); L('STANTLER', 62, 3, 'sleeps', face='down', why='the herd, asleep on its feet')
+# ---- the feet of one of the Rimewood's giants come over the line
+P(('pf_g_tree4_ice', 28, -6),)
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

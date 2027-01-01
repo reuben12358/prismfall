@@ -1,0 +1,22 @@
+# Who lives on map 783.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WHISCASH, at: [13, 48], does: swims, path: [[8, 47]], face: left, shy: 3, why: "the whole town says it's this one that does the shaking.  Not this time, and nobody's going to believe it"}
+- {who: BARBOACH, at: [6, 46], does: swims, path: [[6, 43]], face: up, shy: 3, why: "goes up to the end and back.  It used to take all day"}
+- {who: CORPHISH, at: [11, 44], does: stands, path: [], face: down, shy: 3, why: "has brought its whole house up on to the bank, in case"}
+- {who: QUAGSIRE, at: [9, 42], does: stands, path: [], face: down, shy: 3, why: "counting them.  It counts them every hour"}
+- {who: WOOPER, at: [15, 45], does: swims, path: [[15, 47]], face: down, shy: 3, why: "has been told that everybody has to share, and is sharing"}
+- {who: STUNFISK, at: [42, 40], does: sleeps, path: [], face: down, shy: 3, why: "lying in the bottom of the channel, for when it's a channel"}
+- {who: GOLETT, at: [42, 42], does: stands, path: [], face: up, shy: 3, why: "doesn't know what the big one's waiting for.  Is waiting too"}
+- {who: MAGCARGO, at: [15, 23], does: flies, path: [[20, 24], [24, 27], [18, 23]], face: right, shy: 3, why: "swimming.  Has always wanted to"}
+- {who: TORKOAL, at: [28, 28], does: sleeps, path: [], face: down, shy: 3, why: "it's got an island"}
+- {who: SLUGMA, at: [32, 42], does: flies, path: [[32, 38], [33, 44]], face: up, shy: 3, why: "up and down under the bridge, looking at the bottoms of people"}
+- {who: SALANDIT, at: [37, 32], does: stands, path: [], face: left, shy: 3, why: "toasting its front"}
+- {who: PALOSSAND, at: [21, 31], does: stands, path: [], face: right, shy: 3, why: "it's a beach.  Somebody was always going to"}
+- {who: HIPPOPOTAS, at: [44, 44], does: sleeps, path: [], face: left, shy: 3, why: "in the sand up to the nose"}
+- {who: ORTHWORM, at: [39, 36], does: stands, path: [], face: left, shy: 3, why: "has eaten the handrails"}
+- {who: EXCADRILL, at: [22, 48], does: stands, path: [], face: up, shy: 3, why: "sits with the drill, the way you'd sit with somebody who's ill"}
+- {who: DUGTRIO, at: [24, 43], does: stands, path: [], face: down, shy: 3, why: "have come to look at the hole.  Square, they notice"}
+- {who: GIMMIGHOUL, at: [28, 47], does: stands, path: [], face: left, shy: 3, why: "six hundred years of wishes.  Has counted them twice"}
+- {who: NUMEL, at: [26, 43], does: stands, path: [], face: down, shy: 3, why: "carries for the crew.  Can't see what everybody's fanning themselves for"}
+- {who: SANDACONDA, at: [46, 23], does: sleeps, path: [], face: down, shy: 3, why: "coiled up on the old bank, on top of the shells"}
+- {who: NOIBAT, at: [42, 26], does: flies, path: [[36, 24], [46, 26]], face: left, shy: 3, why: "there's a draught from the tunnel, and that means there's an outside"}
+- {who: SIGILYPH, at: [9, 32], does: flies, path: [[12, 34], [14, 31], [11, 29]], face: right, shy: 3, why: "goes round the old stone.  There was a city round it once, and it's keeping the turnings"}

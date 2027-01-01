@@ -1,0 +1,22 @@
+# Who lives on map 485.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NOIBAT, at: [14, 7], does: stands, path: [], face: up, shy: 3, why: "can hear the Choir through the ceiling"}
+- {who: KLEFKI, at: [15, 16], does: stands, path: [], face: right, shy: 3, why: "is the Keeper's keys"}
+- {who: SNOM, at: [14, 21], does: sleeps, path: [], face: left, shy: 3, why: "under the stone of the one who wrote about winter"}
+- {who: COFAGRIGUS, at: [11, 23], does: stands, path: [], face: right, shy: 3, why: "has got in line. There's one more tomb in here than there are Sovereigns, and nobody's counted"}
+- {who: MISDREAVUS, at: [26, 15], does: stands, path: [], face: up, shy: 3, why: "knows the third verse, and does it at night over the one who banned it"}
+- {who: MIMIKYU, at: [25, 18], does: stands, path: [], face: left, shy: 3, why: "saw a sheet with something under it, and thought it had found another one"}
+- {who: HOUNDSTONE, at: [23, 23], does: sleeps, path: [], face: right, shy: 3, why: "guards a grave. Nobody's had the heart to tell it there's no one in this one"}
+- {who: GOLETT, at: [8, 19], does: stands, path: [], face: left, shy: 3, why: "was told to stand by the Wardens until they came back"}
+- {who: YAMASK, at: [5, 18], does: stands, path: [], face: up, shy: 3, why: "has a face with it, and is trying to work out if it was one of these"}
+- {who: SPINARAK, at: [30, 16], does: stands, path: [], face: up, shy: 3, why: "has been across the front of the books since the last time anybody wanted one"}
+- {who: GIMMIGHOUL, at: [33, 18], does: stands, path: [], face: down, shy: 3, why: "is the other box. It saw what they did to the first one"}
+- {who: SABLEYE, at: [29, 21], does: stands, path: [], face: right, shy: 3, why: "can tell there's a stone in there, and can't get the lid off"}
+- {who: NOSEPASS, at: [24, 27], does: stands, path: [], face: up, shy: 3, why: "points north. It's the only thing down here with its back to her on purpose"}
+- {who: QUAGSIRE, at: [7, 30], does: stands, path: [], face: right, shy: 3, why: "is waiting for a ripple"}
+- {who: SURSKIT, at: [11, 34], does: swims, path: [[9, 36]], face: right, shy: 3, why: "gets right across and doesn't make one"}
+- {who: RELICANTH, at: [28, 37], does: swims, path: [[25, 35], [31, 39]], face: left, shy: 3, why: "was here before the spring had anybody's name on it"}
+- {who: CHINCHOU, at: [13, 38], does: swims, path: [[12, 37]], face: right, shy: 3, why: "the two lights under the causeway; this is the one on the left"}
+- {who: CHINCHOU, at: [21, 35], does: swims, path: [[22, 36]], face: left, shy: 3, why: "and this is the one on the right"}
+- {who: CARBINK, at: [33, 32], does: stands, path: [], face: left, shy: 3, why: "in with the clear ones, and passing for one"}
+- {who: WOOBAT, at: [24, 32], does: flies, path: [[27, 35], [22, 38]], face: down, shy: 3, why: "the only thing that ever goes over"}
+- {who: VENOMOTH, at: [19, 44], does: flies, path: [[17, 44], [18, 43]], face: left, shy: 3, why: "round the taper. The taper's always a new one, and it has never seen who does it"}

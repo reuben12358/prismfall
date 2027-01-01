@@ -555,11 +555,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_self_switches[[473, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Wyrm-Rider Valdr: Clean fight! Scale A needs 9 tons — leave the 8-ton chest for\
-        \ the eastern causeway.\"))\nelse\n  pbMessage(_INTL(\"Wyrm-Rider Valdr: Crossing the west magma crust to Scale A? Prove you can handle Ashkaar's fire first!\"\
-        ))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Valdr\")\n    $game_self_switches[[473, @event_id, \"A\"]]\
-        \ = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Wyrm-Rider Valdr: Clean fight! Scale A needs 9 tons — leave the 8-ton chest for the eastern\
-        \ causeway.\"))\n  end\nend"}
+    - {script: "if $game_self_switches[[473, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Ember-Rider Valdr: Clean fight! Scale A needs 9 tons — leave the 8-ton chest\
+        \ for the eastern causeway.\"))\nelse\n  pbMessage(_INTL(\"Ember-Rider Valdr: Crossing the west magma crust to Scale A? Prove you can handle Ashkaar's fire\
+        \ first!\"))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Valdr\")\n    $game_self_switches[[473, @event_id,\
+        \ \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Ember-Rider Valdr: Clean fight! Scale A needs 9 tons — leave the 8-ton chest for\
+        \ the eastern causeway.\"))\n  end\nend"}
 - type: event
   name: Dragon-Tamers Hjal & Ama
   at: [23, 19]

@@ -14,7 +14,7 @@
 - {who: BRAVIARY, at: [15, 17], does: stands, path: [], face: left, shy: 3, why: "hasn't said anything.  Won't"}
 - {who: DODRIO, at: [24, 28], does: sleeps, path: [], face: right, shy: 3, why: "on foot.  All three of them, all the way"}
 - {who: FARFETCHD, at: [21, 29], does: stands, path: [], face: down, shy: 3, why: "on foot, with a stick, and it's keeping the stick"}
-- {who: NOIVERN, at: [27, 9], does: sleeps, path: [], face: left, shy: 3, why: "Ama's.  Flew all night"}
+- {who: SALAMENCE, at: [27, 9], does: sleeps, path: [], face: left, shy: 3, why: "Ama's.  Flew all night"}
 - {who: ALTARIA, at: [24, 8], does: stands, path: [], face: right, shy: 3, why: "Hjal's.  Would like to go again"}
 - {who: CORVIKNIGHT, at: [4, 8], does: stands, path: [], face: down, shy: 3, why: "holds the west end of the wall, in the wind, with its feet"}
 - {who: XATU, at: [12, 10], does: stands, path: [], face: down, shy: 3, why: "one eye on Crownhaven and one on the way you came"}

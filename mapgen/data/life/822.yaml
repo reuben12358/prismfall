@@ -1,0 +1,26 @@
+# Who lives on map 822.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: RELICANTH, at: [38, 29], does: walks, path: [[52, 29]], face: right, shy: 3, why: "in at one door and out at the next, all the way down the street. It lived here before there was a street"}
+- {who: RELICANTH, at: [40, 27], does: stands, path: [], face: up, shy: 3, why: "waiting to be let in. It's been a good while"}
+- {who: CHINCHOU, at: [50, 25], does: stands, path: [], face: up, shy: 3, why: "has this lamp. There's one to every lamp in the street, and they come on at dusk"}
+- {who: CHINCHOU, at: [28, 21], does: stands, path: [], face: up, shy: 3, why: "has this one"}
+- {who: DHELMISE, at: [10, 16], does: stands, path: [], face: right, shy: 3, why: "is the barge's anchor. It's still holding on, though there's nowhere the barge could go"}
+- {who: OCTILLERY, at: [34, 21], does: stands, path: [], face: down, shy: 3, why: "has the fishmonger's. Eight arms, and it knows where everything is"}
+- {who: PYUKUMUKU, at: [33, 24], does: stands, path: [], face: up, shy: 3, why: "first in the queue"}
+- {who: PYUKUMUKU, at: [33, 25], does: stands, path: [], face: up, shy: 3, why: "second in the queue. Nobody's been served yet"}
+- {who: ALOMOMOLA, at: [29, 28], does: walks, path: [[35, 28]], face: right, shy: 3, why: "waits where the divers come down, and sees them back up"}
+- {who: MANTINE, at: [24, 22], does: flies, path: [[44, 36], [60, 34], [46, 16], [30, 8]], face: right, shy: 3, why: "goes round over the roofs, and its shadow goes round the street"}
+- {who: CORSOLA, at: [28, 36], does: stands, path: [], face: down, shy: 3, why: "tidies the mole. She does it every day and it's never been tidier"}
+- {who: MAREANIE, at: [31, 36], does: stands, path: [], face: left, shy: 3, why: "has been watching the Corsola since Tuesday and thinks nobody's noticed"}
+- {who: CURSOLA, at: [55, 12], does: stands, path: [], face: left, shy: 3, why: "was the coral on the shrine's step, before the water went cold. It still keeps the step"}
+- {who: HORSEA, at: [45, 22], does: stands, path: [], face: right, shy: 3, why: "has been told to stay by the wall while the big one sees who it is"}
+- {who: JELLICENT, at: [31, 9], does: stands, path: [], face: down, shy: 3, why: "on the door of the Customs House. It has the moustache for it"}
+- {who: STARYU, at: [32, 12], does: stands, path: [], face: up, shy: 3, why: "in the middle of the sun on the pavement. It fits"}
+- {who: LUMINEON, at: [31, 27], does: walks, path: [[31, 20]], face: up, shy: 3, why: "up the avenue and down again, as people did of an evening"}
+- {who: BRUXISH, at: [47, 43], does: stands, path: [], face: up, shy: 3, why: "showing its teeth to the one in the shop window, who does it back"}
+- {who: HUNTAIL, at: [51, 40], does: stands, path: [], face: right, shy: 3, why: "grew up in the same shell as the other one, and they've met by accident"}
+- {who: GOREBYSS, at: [53, 42], does: stands, path: [], face: left, shy: 3, why: "is being polite about it"}
+- {who: CLAMPERL, at: [54, 43], does: stands, path: [], face: up, shy: 3, why: "has its eye on that pearl. It isn't the one it lost, but it would do"}
+- {who: SKRELP, at: [46, 33], does: stands, path: [], face: down, shy: 3, why: "third row, fourth from the end, and hopes you'll take it for a bean"}
+- {who: CRAWDAUNT, at: [32, 38], does: stands, path: [], face: right, shy: 3, why: "has the crane, and there'll be no discussion"}
+- {who: PINCURCHIN, at: [22, 33], does: stands, path: [], face: down, shy: 3, why: "in the row of bollards, being one"}
+- {who: STUNFISK, at: [13, 42], does: bolts, path: [], face: down, shy: 3, why: "under the harbour mud, where the boats used to find it"}

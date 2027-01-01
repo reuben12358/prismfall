@@ -73,7 +73,12 @@ shot((8, 29), (13, 32)); cr('grey', ('t', 7, 29), ('c', 8, 32), ('e', 14, 33), (
 P(('hb_boxes2', 11, 32), ('cv_tools', 9, 31))
 # ================================ east: the lever, and its cable, by way of the cutting floor
 [h.put('lm_cable_h', x, 21) for x in range(29, 43)]; [h.put('lm_cable_v', 43, y) for y in (22, 23, 24)]; P(('lm_gearbox', 43, 21), ('lm_gearbox', 43, 25), ('lm_cable_h', 44, 25))
-P(('hb_crane', 38, 23), ('hb_crates4', 38, 20), ('hb_tables', 44, 27), ('gd_shard0', 46, 28), ('gd_shard1', 47, 28), ('gd_shard0', 48, 28), ('gd_shard2', 48, 30), ('gd_shard1', 43, 29), ('gd_shard0', 42, 27), ('cv_tools', 47, 24), ('cv_frame', 36, 29))
+P(('hb_crane', 38, 23), ('hb_crates4', 38, 20), ('hb_tables', 44, 27), ('wr_glasssled', 40, 26), ('cv_tools', 47, 24), ('cv_frame', 36, 29))
+def slab(x, y):
+    """three squares of the vein, cut out of it: the load off the sled, without the sled"""
+    h.raws += [(z, x + i, y, l[1][i]) for z, l in enumerate(K.STAMPS['wr_glasssled']['layers']) for i in range(3) if l[1][i]]
+slab(46, 28); slab(46, 29)                                                                                    # two on top of each other, and one on the sled under the crane
+h.put('L_stal', 47, 25)                                                                     # and what splits off the ends
 shot((41, 23), (45, 31), (38, 35), (43, 36)); cr('grey', ('t', 48, 25), ('t', 48, 32), ('e', 47, 34), ('t', 46, 37), ('e', 41, 38), ('c', 38, 29), ('c', 45, 33), ('c', 40, 35), ('e', 32, 20), ('c', 24, 21), ('t', 36, 20), ('c', 44, 23), ('t', 40, 39))
 P(('hb_boxes', 42, 30), ('lm_arclamp', 41, 28)); h.tile('L_rubble0', (44, 35), (40, 27), (37, 32), (12, 30), (23, 45)); h.tile('L_rubble1', (45, 29), (42, 33), (30, 22), (9, 29), (20, 35), (46, 27))
 # ================================ north: the mouth, and the one light they've left on, which is theirs

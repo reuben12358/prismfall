@@ -26,21 +26,22 @@ d.run('_', 3, (28, 34), (28, 24), off='~'); d.run('_', 3, (28, 19), (27, 16), (2
 # ---- grass, in under the hills
 G((25, 28), (27, 25), (27, 34), (24, 34)); G((30, 27), (34, 30), (36, 34), (31, 34)); G((17, 14), (20, 12), (26, 12), (24, 15), (19, 18)); G((60, 34), (62, 30), (64, 27), (64, 34)); G((72, 27), (76, 30), (78, 34), (72, 34))
 G((14, 44), (19, 44), (16, 48), (15, 52), (14, 51)); G((26, 54), (32, 50), (34, 47), (33, 53), (28, 57), (23, 56)); G((57, 51), (64, 51), (64, 55), (61, 57), (57, 55)); G((72, 45), (78, 45), (80, 49), (76, 51), (72, 49)); G((76, 52), (87, 49), (88, 53), (79, 55), (74, 56)); G((57, 44), (64, 44), (64, 47), (60, 46)); G((91, 15), (94, 14), (95, 17), (93, 21), (92, 19))
-COVER = d.text(); KEY = {}
+d.area('r', (-1, 38.6), (3, 38.6), (3, 40), (6, 40), (5, 42), (-1, 42), on='.')
+COVER = d.text(); KEY = dict(r='tg_gold')
 h = Sketch(110, 70, 52, rock('ice'), "0-69| 3", COVER, KEY, wood=['x_pine_snow', 'x_tree_snow', 'x_pine_snow'], water=('auto', 'Frozen Pond', 'pf'), roads=[('auto', 'Packed Snow', 'pf')], steps='ice', tall=8331, shade='s', hedge='snow', ground=10395)
 h.ridges = True
 def up(n, *p): h.raise_(n, Canvas(110, 70, '.').area('#', *p))
 def low(*p): h.ht[Canvas(110, 70, '.').area('#', *p)] = 0
 # ---- the folds.  They all lie the same way, from the north-east to the south-west, and the road goes across them.  The one you come in through:
-up(6, (-1, -1), (53, -1), (51, 9), (48, 16), (46, 22), (47, 28), (36, 28), (34, 25), (32, 23), (25, 23), (23, 28), (20, 32), (12, 32), (11, 33), (-1, 33)); up(6, (-1, 42), (12, 42), (11, 48), (7, 57), (2, 71), (-1, 71)); up(9, (-1, -1), (24, -1), (15, 5), (9, 13), (3, 21), (-1, 24))
+up(6, (4, -1), (53, -1), (51, 9), (48, 16), (46, 22), (47, 28), (36, 28), (34, 25), (32, 23), (25, 23), (23, 28), (20, 32), (12, 32), (11, 33), (7, 33), (5, 30.4), (5.6, 25), (4, 18), (4.8, 10), (3.4, 4)); up(6, (3.4, 43.6), (5, 42), (12, 42), (11, 48), (8.6, 55), (5.4, 55.6), (4, 50)); up(9, (9, -1), (24, -1), (15, 5), (12, 11.4), (9.4, 14), (8.6, 8), (9.6, 3))
 # the one the picket is camped under, that comes out again on the other side of the road between the pond and the gorge
 up(6, (36, 42), (46, 42), (45, 46), (41, 54), (36, 62), (32, 71), (24, 71), (31, 60), (35, 52)); up(7, (38, 45), (43, 45), (40, 53), (34, 63), (30, 71), (27, 71), (32, 61), (36, 52))
 # the one with the Cross in the saddle of it
-up(6, (50, -1), (111, -1), (111, 32), (80, 32), (78, 29), (74, 24), (62, 24), (61, 27), (60, 20), (59, 16), (49, 16))
+up(6, (50, -1), (111, -1), (111, 31), (104, 31), (102, 32), (80, 32), (78, 29), (74, 24), (62, 24), (61, 27), (60, 20), (59, 16), (49, 16))
 # and the big one: another three on top, drawing back from the edge as it goes east
-up(9, (82, -1), (111, -1), (111, 26), (105, 26), (103, 24), (97, 24), (95, 29), (81, 29), (79, 24), (77, 18), (79, 9)); up(6, (90, 42), (111, 42), (111, 71), (84, 71), (87, 62), (90, 54)); up(9, (97, 49), (111, 47), (111, 71), (91, 71), (94, 60)); up(5, (78, 42), (91, 42), (91, 48), (80, 48))
+up(11, (101, -1), (111, -1), (111, 22), (104, 22), (102.4, 17), (103, 9)); up(7, (104, -1), (111, -1), (111, 27), (106, 27), (104, 25)); up(9, (82, -1), (111, -1), (111, 24), (97, 24), (95, 29), (81, 29), (79, 24), (77, 18), (79, 9)); up(6, (90, 42), (103.6, 42), (106, 45), (105.4, 52), (106.6, 59), (105.6, 65), (106.4, 71), (84, 71), (87, 62), (90, 54)); up(9, (97, 49), (100.6, 48), (101.4, 55), (100.6, 62), (101.6, 71), (91, 71), (94, 60)); up(5, (78, 42), (91, 42), (91, 48), (80, 48))
 # ---- and what's lower than the road
-low((13, 44), (35, 44), (34, 50), (30, 58), (24, 71), (3, 71), (8, 58), (12, 50)); low((48, 44), (77, 44), (79, 49), (89, 49), (89, 55), (86, 63), (83, 71), (34, 71), (38, 62), (43, 54), (45, 48)); low((52, 19), (57, 19), (57, 23), (56, 28), (56, 46), (51, 46), (51, 28), (51, 23))
+low((13, 44), (35, 44), (34, 50), (30, 58), (24, 71), (7, 71), (10.6, 60), (12.6, 50)); low((48, 44), (77, 44), (79, 49), (89, 49), (89, 55), (86, 63), (83, 71), (34, 71), (38, 62), (43, 54), (45, 48)); low((52, 19), (57, 19), (57, 23), (56, 28), (56, 46), (51, 46), (51, 28), (51, 23))
 h.settle()
 for x, y in h.roles(): h.wet[y, x] = False                                                             # no ice lying on a face
 h.flight(25, 41, 4, 3, 'ice'); h.flight(65, 41, 4, 3, 'ice'); h.flight(27, 20, 3, 3, 'ice'); h.flight(65, 21, 4, 3, 'ice'); h.flight(88, 26, 3, 6, 'ice')
@@ -96,4 +97,12 @@ L('CRABOMINABLE', 22, 17, 'stands', face='up', why="there's something in that bl
 # the deep cut
 L('EXCADRILL', 95, 33, 'stands', face='right', why='would like it known that he could have done the whole cutting in a fortnight'); L('DRILBUR', 102, 34, 'grazes', face='left', why='his, clearing up what comes down')
 L('ABOMASNOW', 92, 17, 'sleeps', face='down', why='at the top of the stair, with its back to the view'); L('SNOVER', 90, 15, 'stands', face='right', why='pretending to be a small tree'); L('SNOVER', 93, 19, 'stands', face='left', why='pretending to be a different small tree')
+# ---- along the edge the trees are the next map's: its kinds, in its rows, so that it's one wood
+def edge_wood(*strips):
+    """(squares, trees, pitch, lean, at) for each edge; everything else keeps this map's own wood"""
+    names, pitch, lean, at = h.woods; free = ~np.any([m for m, *_ in strips], axis=0); h.deepwood(names, pitch, lean, at, where=h.wild & free)
+    for m, v in h.others: h.deepwood(v, pitch, lean, at, m & ~h.cleared & free); h.wild |= m & ~h.cleared
+    for m, *w in strips: h.deepwood(*w, where=h.wild & m)
+    h.woods = None
+X = np.ones((70, 1), int) * np.arange(110); edge_wood((X < 4, ['x_tree_snow', 'x_tree_snow', 'x_pine_snow'], (3, 2), (1, 0), (1, 0)))
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

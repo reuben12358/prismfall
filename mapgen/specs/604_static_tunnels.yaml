@@ -72,7 +72,7 @@ events:
   name: Tram Car No. 9
   at: [20, 18]
   post: false
-  text: 'TRAM CAR No. 9 — An abandoned Directorate subterranean tram car half-choked with drifted sand. Destination board: DUNEHOLT. Underneath, someone has scratched:
+  text: 'TRAM CAR No. 9 — An abandoned Spire subterranean tram car half-choked with drifted sand. Destination board: DUNEHOLT. Underneath, someone has scratched:
     ''EVENTUALLY.'''
 - type: sign
   name: Static Tunnels Conduit Plaque

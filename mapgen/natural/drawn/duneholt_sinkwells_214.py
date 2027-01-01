@@ -12,7 +12,7 @@ from natural.sketch import *
 # ---- how high.  settle() lets each drop down a line at a time
 U = Canvas(40, 30, '4')
 e = lambda k, *p: U.area(k, *p)
-e('5', (-2, -2), (17, -2), (17, 1), (14, 1), (12, 2), (5, 2), (4, 4), (2, 6), (2, 15), (3, 18), (3, 20), (2, 21), (2, 32), (-2, 32)); e('6', (-2, -2), (16, -2), (16, 0), (11, 0), (10, 1), (4, 1), (3, 3), (1, 5), (1, 32), (-2, 32))
+e('5', (-2, -2), (17, -2), (17, 2), (5, 2), (4, 4), (2, 6), (2, 15), (3, 18), (3, 20), (2, 21), (2, 32), (-2, 32)); e('6', (-2, 1), (3, 1), (3, 3), (1, 5), (1, 32), (-2, 32))
 e('5', (42, 2), (39, 2), (39, 9), (38, 11), (38, 27), (36, 29), (22, 29), (22, 32), (42, 32)); e('6', (42, 8), (39.4, 10), (39, 12), (39, 32), (42, 32)); e('5', (12, 32), (12, 29), (18, 29), (18, 32))
 e('2', (36, 14), (34, 15), (30, 15), (28, 14), (24, 14), (24, 15), (14, 15), (12, 17), (10, 17), (10, 20), (9, 22), (5, 22), (4, 24), (4, 28), (12, 28), (14, 27), (17, 26), (22, 26), (24, 25), (30, 25), (32, 23), (36, 22))      # the tear
 e('1', (30, 16), (34, 16), (35, 18), (34, 20), (30, 20), (28.6, 18)); e('1', (7, 23), (10, 23), (11, 25), (10, 27), (6, 27), (6, 25)); e('1', (18, 20), (22, 20), (22, 21), (24, 21), (25, 23), (24, 25), (17, 25), (16, 23), (17, 21))
@@ -56,4 +56,5 @@ L('WHISCASH', 19, 23, 'swims', path=[(22, 23), (19, 22)], face='right', why='has
 L('GEODUDE', 29, 23, 'stands', face='left', why='used to be part of the ceiling'); L('EKANS', 4, 17, 'bolts', face='right', why='in the dry grass behind the well')
 L('ZUBAT', 9, 23, 'flies', path=[(20, 20), (32, 17), (20, 24)], face='right', why='up and down the tear, looking for the dark')
 L('VULLABY', 28, 5, 'flies', path=[(20, 3), (12, 1), (24, 9)], face='left', why='has noticed that people are leaving')
+h.raws += [(1, x, 0, 27489) for x in range(0, 16)] + [(1, 16, 0, 27490)] + [(2, x, 0, 505) for x in range(0, 17)]                         # the low ground behind it is the Quarter's; and solid (505), because across an edge the game doesn't mind which way a rim faces
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

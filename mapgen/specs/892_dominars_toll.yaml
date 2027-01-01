@@ -220,7 +220,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Wyrm-Rider Scout: Just west of this ridge begins the Pilgrim Pass — eighteen wayside shrines, one for every Plate.']
+    commands: ['Ember-Rider Scout: Just west of this ridge begins the Pilgrim Pass — eighteen wayside shrines, one for every Plate.']
 - type: trainer
   name: Trainer(3)
   at: [64, 49]

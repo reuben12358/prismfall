@@ -1,0 +1,18 @@
+# Who lives on map 624.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: YAMASK, at: [9, 23], does: stands, path: [], face: left, shy: 3, why: "at the head of its own slab.  Holds its face up to it every so often, to compare"}
+- {who: YAMASK, at: [10, 29], does: stands, path: [], face: down, shy: 3, why: "at the foot of its own"}
+- {who: YAMASK, at: [14, 27], does: stands, path: [], face: left, shy: 3, why: "hasn't got one.  Has been round all of them twice"}
+- {who: HONEDGE, at: [13, 28], does: sleeps, path: [], face: left, shy: 3, why: "was laid on somebody's chest, and has been very patient about it"}
+- {who: SINISTEA, at: [19, 24], does: stands, path: [], face: right, shy: 3, why: "was left by the water for somebody, with tea in it.  The tea got tired of waiting"}
+- {who: BRONZOR, at: [15, 17], does: stands, path: [], face: right, shy: 3, why: "the masons hung it there for a mirror.  It still turns to the light"}
+- {who: BRONZOR, at: [26, 17], does: stands, path: [], face: left, shy: 3, why: "the other mirror"}
+- {who: CLAYDOL, at: [25, 19], does: stands, path: [], face: left, shy: 3, why: "stands in the light and turns with it, once a day, and that is what time it is"}
+- {who: LUNATONE, at: [21, 24], does: flies, path: [[23, 24], [22, 25]], face: down, shy: 3, why: "comes down at night to look at itself in the water, and has been late going back"}
+- {who: ROLYCOLY, at: [25, 18], does: stands, path: [], face: left, shy: 3, why: "sits by the big one, because the big one used to be warm"}
+- {who: CUBONE, at: [21, 30], does: stands, path: [], face: right, shy: 3, why: "standing by a bone the size of a house, working out how you would even wear it"}
+- {who: WOOBAT, at: [13, 21], does: flies, path: [[12, 24], [13, 27], [15, 21]], face: down, shy: 3, why: "lives in the hollow of a rib.  Goes out by the hole the light comes in"}
+- {who: SANDYGAST, at: [31, 24], does: stands, path: [], face: left, shy: 3, why: "came in with the sand.  Was the sand"}
+- {who: DIGLETT, at: [34, 26], does: stands, path: [], face: down, shy: 3, why: "was digging in a straight line and came out in somebody's chest"}
+- {who: TRAPINCH, at: [28, 24], does: stands, path: [], face: up, shy: 3, why: "at the bottom of the only slope in here, waiting for whatever else comes down it"}
+- {who: SANDILE, at: [35, 25], does: sleeps, path: [], face: left, shy: 3, why: "asleep flat on the floor, because it's warm.  It didn't use to be"}
+- {who: CARBINK, at: [25, 8], does: stands, path: [], face: left, shy: 3, why: "has been in the wall as long as the wall has.  Thinks that everybody else is visiting"}

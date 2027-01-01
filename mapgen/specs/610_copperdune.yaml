@@ -335,8 +335,8 @@ events:
   - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands: ['Freight Clerk: Directorate deep-drill crews come through here every week, north, with drill-heads the size of houses.', 'Freight Clerk: They go out
-        shiny and come back scraped.']
+    commands: ['Freight Clerk: Spire deep-drill crews come through here every week, north, with drill-heads the size of houses.', 'Freight Clerk: They go out shiny
+        and come back scraped.']
   fixed: true
 - type: event
   name: Freight Foreman
