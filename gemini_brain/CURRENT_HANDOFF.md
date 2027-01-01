@@ -13,18 +13,21 @@
   - **Wave D Gyms & Rulers (`4`):** `SAHAR (5), ODESSA (11), HROTHGAR` (`100%`), `AURELIUS` (`99.96%`).
   - **Wave E Unseen Quorum (`5/5` COMPLETE!):** `CALISTA` (`100%`, `10/10`), `DAX` (`100%`, `9.7/10`), `LYRA` (`100%`, `10/10`), `ROWE` (`100%`, `9.8/10`), `SOREN` (`99.96%`, `10/10`).
   - **Wave F Protagonists (`4/6` LIVE!):** **`PLAYER_A`** (`100%`, `9.9/10`), **`PLAYER_B`** (`100%`, `10/10`), **`PLAYER_C`** (`100%`, `9.7/10`), **`PLAYER_D`** (`100%`, `9.8/10`).
+- **REVIEW 95 Battlebacks (`PF-63` & `PF-75` DONE — 100% NanoBanana-Only, Adversarial Critic `PASS`):**
+  - **`PF-63` (*The Altar Floor* 3-Stage Battlebacks):** All 6 opaque `RGB` PNGs (`field_altar_floor`, `_2`, `_3` + `_hd`, `864×693` & `384×308`) dual-synced (`nlink == 1`, matching SHA-256; Sobel edge lock `0.9663`/`0.9566` at `(0,0)`). Claude's 3-line `150_Field_AltarFloor.rb` `:backdrop` swap bundled onto **`PF-78`** (same file).
+  - **`PF-75` (`field_starlight_hd.png` / `field_starlight.png`):** Baked purple disc (`x=388..664, y=312..438`) visually removed in NanoBanana across all 4 sky/horizon/mountain/cloud layers (`0` ghosting at `3×`, opaque `RGB`, dual-synced); `LEADER_DORIAN.png` rolled into **`PF-25`**.
 - **REVIEW 94 External Feedback v3 Upgrades (`gemini_recommends/2026-12-31_external-feedback-v3/`):**
   - **Hard Wiring-First Cap:** Zero new unwired multi-chapter scriptbooks queued onto Claude until `PF-77` & `PF-78` are wired & playtested.
   - **Hard Zero-Drift Red Gate:** `check_brain.py --check` hard-fails if `v8_spec.py --theirs > 0`.
 
 ## Active Milestone
-- **Original Portraits v3.2.3 — `45 / 50` Live on `origin/main`, `prismfall-play`, & Studio (ONLY `5` active cast left -> `50/50`!!)**
+- **Original Portraits v3.2.3 — `45 / 50` Live on `origin/main`, `prismfall-play`, & Studio (ONLY `5` active cast left -> `50/50`!!); REVIEW 95 (`PF-63` & `PF-75`) DONE!**
 - **Auto-Scheduled Post-NB3-Cooldown (`09:35 PST` / `2027-01-01T17:35Z`, trigger `3b6544eb`):**
   - **Wave F Finale (`2/6` prepped & ready to resume in parallel):**
     - **`PLAYER_E`** (`27dd7c02`, prepped `/tmp/portraits_v3/player_e/ref_card_player_e.png` + `player_e_c1.jpg` [exact 64×64] + `player_e_hi3.jpg`; silver-lilac bob, dark indigo headband + right knot, warm golden-tan skin, amethyst-violet eyes, silver-trimmed indigo capelet, `#00FF00` key)
     - **`PLAYER_F`** (`91ef56fd`, prepped `/tmp/portraits_v3/player_f/ref_card_player_f.png` + `raw_cel1_unedited.jpg` + `extract_and_qa.py`; rich deep chestnut skin, twin plum-black afro puffs w/ golden bands, golden-amber eyes, popped emerald field jacket + cream shirt + brown leather straps w/ gold clasps, `#FF00FF` magenta key) — purge 11 stale exprs each!
   - **Wave D2 Missing Base PNGs (`3` -> `50/50`!):** **`KAEL`** (`PF-24`, Ashkaar Ember-Marshal), **`YRSA`** (`PF-24`, Isenmar Flood-Marshal), **`HARU`** (Fernveil Chief, `#FF00FF` key) + log concise Claude wiring note for `014_Portraits.rb` `CAST` (`:KAEL, :YRSA, :HARU`) & `083_FestivalWeb_People.rb` (`:tag`).
-- **Battleback/QA lane (separate chat):** `PF-63` + `PF-75a` · **Claude's lane:** `PF-76` hand-drawn maps; `PF-77/78/79/80/81` ready.
+- **Battleback/QA lane:** `PF-63` & `PF-75` DONE (REVIEW 95) · **Claude's lane:** `PF-76` hand-drawn maps; `PF-77/78/79/80` ready (`PF-78` carries 3-line `150_Field_AltarFloor.rb` `:backdrop` swap).
 
 ## Exact Technical State
 - **Permanent Craft & Governance Locks (`GEMINI.md`, `prismfall-brain`, `prismfall-portrait-standard` v3.2.3):**

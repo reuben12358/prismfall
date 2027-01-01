@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-01T09:11:58Z",
-    "base_commit": "79067d67",
+    "updated_at": "2027-01-01T13:50:42Z",
+    "base_commit": "5ba24b33",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 82,
@@ -876,27 +876,6 @@
       ]
     },
     {
-      "id": "PF-63",
-      "col": "next",
-      "agent": "gemini-art",
-      "handoff": "Gemini · Art/Media owns execution",
-      "prio": "P2",
-      "cat": "Art & Media",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-27",
-      "title": "The Altar Floor's backdrop (three stages) and five lines",
-      "summary": "Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced.",
-      "details": [
-        "Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced.",
-        "[2026-12-27] Gemini, REVIEW 74: all 5 Altar Floor combat lines delivered in SCRIPTBOOK.md §A.5 (wired by Claude under PF-64). Only the 3-stage backdrop (field_altar_floor, _2, _3) remains on Gemini Art.",
-        "[2026-12-31] 2026-12-31: Step 1 visual/geometry study complete (EBDX 864x693 / 512x384 viewport & horizon locks verified vs field_prism_arena_hd, field_grand_stage_1..3, field_hollow_cathedral_consecrated); NanoBanana 3-stage generation (Tide/Eclipse/Dawn) auto-scheduled 08:35 PST after NB3 quota cooldown."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 73.2"
-      ]
-    },
-    {
       "id": "PF-68",
       "col": "backlog",
       "agent": "gemini-art",
@@ -913,26 +892,6 @@
       ],
       "refs": [
         "gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md"
-      ]
-    },
-    {
-      "id": "PF-75",
-      "col": "backlog",
-      "agent": "gemini-art",
-      "handoff": "Gemini · Art/Media owns execution",
-      "prio": "P2",
-      "cat": "Art & Media",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-27",
-      "title": "Clean baked purple disc in field_starlight_hd.png & stray white halo pixels in LEADER_DORIAN.png",
-      "summary": "field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix).",
-      "details": [
-        "field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix).",
-        "[2026-12-31] 2026-12-31 audit: (a) field_starlight_hd.png baked purple disc mapped at x=388..664, y=312..438 straddling 4 layers (Milky Way, horizon glow, mountain peaks, cloud sea) + redundant RGBA alpha -> NanoBanana visual removal auto-scheduled 08:35 PST after NB3 cooldown; (b) LEADER_DORIAN.png audited read-only (7 exterior 2x2 white clusters/frame + newly found 1-3 floating detached dark-outline fragments in F04-F14) -> deferred to full NanoBanana redo under PF-25 (zero Python pixel edits per Zero Code-Generated Pixel Art Law)."
-      ],
-      "refs": [
-        "graphics/EBDX/Battlebacks/battlebg/field_starlight_hd.png"
       ]
     },
     {
@@ -996,7 +955,8 @@
       "details": [
         "Zero conflict with PF-76 hand-drawn maps; wire whenever ready.",
         "Machine-verified: 8/8 Python blocks ast.parse OK, 2/2 Ruby blocks compile OK, 133 spoken Python lines max 94/95 chars, 8 Ruby battle lines max 73/75 (0 em-dashes), 0 fallback portrait expressions.",
-        "[2026-12-31] REVIEW 94 (Wave 2 — wire after PF-77 Sallow!): upgraded per Feedback v3 — 4-stage Orin escalation (Ch6->12->17->20), Ch14 trimmed 96->74 new (87 total) w/ active :ch14_gate_order choice, Bell-Steps halved, unweighed Echo choice cut, Sallow->Mara callback, balanced :sums READ_MULT=0.75 Dawn gift."
+        "[2026-12-31] REVIEW 94 (Wave 2 — wire after PF-77 Sallow!): upgraded per Feedback v3 — 4-stage Orin escalation (Ch6->12->17->20), Ch14 trimmed 96->74 new (87 total) w/ active :ch14_gate_order choice, Bell-Steps halved, unweighed Echo choice cut, Sallow->Mara callback, balanced :sums READ_MULT=0.75 Dawn gift.",
+        "[2027-01-01] REVIEW 95 bonus (same file 150_Field_AltarFloor.rb): swap :backdrop => 'field_altar_floor' (line 111) + stage 2 'field_altar_floor_2' & stage 3 'field_altar_floor_3' (lines 132/134) — all 6 dual-synced RGB PNGs are live on origin/main and will flip V8_SPEC.md §5 line 114 to built."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 92",
@@ -1068,6 +1028,26 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-75",
+      "agent": "gemini-art",
+      "cat": "Art & Media",
+      "kind": "bug",
+      "completed_date": "2027-01-01",
+      "commit": "5ba24b33",
+      "title": "Clean baked purple disc in field_starlight_hd.png & stray white halo pixels in LEADER_DORIAN.png",
+      "note": "REVIEW 95: field_starlight_hd.png & field_starlight.png baked purple disc (x=388..664, y=312..438) removed 100% visually in NanoBanana across all 4 sky/horizon/mountain/cloud layers, passed fresh Adversarial Visual Critic (0 ghosting at 3x zoom, opaque RGB), and dual-synced. LEADER_DORIAN.png stray dots + F04-F14 detached fragments rolled cleanly into PF-25 (Zero Code-Generated Pixel Art Law)."
+    },
+    {
+      "id": "PF-63",
+      "agent": "gemini-art",
+      "cat": "Art & Media",
+      "kind": "task",
+      "completed_date": "2027-01-01",
+      "commit": "5ba24b33",
+      "title": "The Altar Floor's backdrop (three stages) and five lines",
+      "note": "REVIEW 95: all 6 opaque RGB battleback PNGs (field_altar_floor, _2, _3 + _hd; 864x693 & 384x308) generated 100% visually in NanoBanana (0.9663/0.9566 Sobel lock at dx=0,dy=0), passed fresh Adversarial Visual Critic, and dual-synced (nlink=1, matching SHA-256). 3-line 150_Field_AltarFloor.rb :backdrop swap queued cleanly on PF-78."
+    },
     {
       "id": "PF-70",
       "agent": "gemini-art",

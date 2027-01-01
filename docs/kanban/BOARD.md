@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2027-01-01T09:11:58Z` · **Base Commit:** `79067d67` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-01T13:50:42Z` · **Base Commit:** `5ba24b33` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 3 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 13 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 23 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 12 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 22 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **44** |
-| Recently Archived (`done`) | 41 |
+| **Total Active Leftover** | **42** |
+| Recently Archived (`done`) | 43 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -23,7 +23,7 @@
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
 | **Gemini · Voice/Canon** | 9 | 5 | 1 | 3 | 0 |
-| **Gemini · Art/Media** | 12 | 2 | 2 | 8 | 0 |
+| **Gemini · Art/Media** | 10 | 1 | 1 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 9 | 4 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
 | **Claude · Code/Systems** | 5 | 4 | 1 | 0 | 0 |
@@ -47,7 +47,7 @@
 - **[P1 · task] `PF-76` (Claude)** Hand-drawn maps: the whole game, to the standard of the real ones (`gemini_recommends/REVIEW.md 82 to 90`)
   - 81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns. _(discovered by claude, 2026-12-27)_
 
-## Next Up (Ready Now) (13)
+## Next Up (Ready Now) (12)
 
 - **[P1 · bug] `PF-13` (Gemini Maps)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves (`REVIEW 55.9(a)`)
   - Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves. _(discovered by claude, 2026-12-26)_
@@ -71,12 +71,10 @@
   - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
 - **[P2 · improvement] `PF-57` (Gemini Voice)** Late-chapter voices converge: blind attribution test, comedy beats, theme-word diet (`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a`)
   - Measured on built P() lines: average length climbs from ~70 chars (Ch1-2) to ~90 (Ch9-14); lines carrying the theme words (lamp, road, promise, sky, light, weight, hold, carry) reach 27% in Ch18 and 23% in Ch19. Em dashes run 28-50% in every chapter, a house habit. _(discovered by gemini, 2026-12-26)_
-- **[P2 · task] `PF-63` (Gemini Art)** The Altar Floor's backdrop (three stages) and five lines (`gemini_recommends/REVIEW.md 73.2`)
-  - Field Effects 150 is live on the Prism Arena's backdrop. It needs field_altar_floor and stages _2, _3 (cold blue, drained, gold), and five TODO(gemini) lines voiced. _(discovered by claude, 2026-12-27)_
 - **[P1 · bug] `PF-80` (Claude)** Wire Mentor Tove OW sprite & portrait in 044b_DojoMentor.rb (`plugins/Prismfall Core/044b_DojoMentor.rb`)
   - 044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE). _(discovered by gemini, 2026-12-30)_
 
-## Backlog (Polish & Ideas) (23)
+## Backlog (Polish & Ideas) (22)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -114,8 +112,6 @@
   - Expand Ruin Route past Rejuvenation Renegade's 10-hour bar with covert Ch 12-16 chapters, playable rival/Champion POV sections, and crew/guardian fights. _(discovered by claude, 2026-12-22)_
 - **[P3 · improvement] `PF-68` (Gemini Art)** Audit/Add Missing *_serious.png Portraits for 12 Multi-Portrait Cast Members (`gemini_recommends/2026-12-27_v9-step3-scriptbook/SCRIPTBOOK.md`)
   - Discovered during PF-62 scriptbook verification: JUNO, ILSA, HOLLIS, ROOK, BRANN, CORVIN, MAGNUS, ANJA, SIGRUN, CELESTINE, TAMSIN, and VEX lack *_serious.png files in graphics/Portraits/ and silently fall back to neutral ID.png when layouts call 'serious'. _(discovered by gemini, 2026-12-27)_
-- **[P2 · bug] `PF-75` (Gemini Art)** Clean baked purple disc in field_starlight_hd.png & stray white halo pixels in LEADER_DORIAN.png (`graphics/EBDX/Battlebacks/battlebg/field_starlight_hd.png`)
-  - field_starlight_hd.png has a low-res floating purple enemy_base disc baked into the HD sky; graphics/Trainers/LEADER_DORIAN.png has 6-7 stray 2x2 white/off-white exterior halo dots clinging to his cane, left fingers, and hair across all 16 frames (triple-sync fix). _(discovered by gemini, 2026-12-27)_
 - **[P1 · task] `PF-77` (Claude)** Wire Feedback v2 Story Upgrades & REVIEW 76.3 Fixes (Drift 2-Speaker, Ch7 Ilana/Gardevoir, Ch9 Prism Falls, Ch19 Mirror, Lead Pokemon & Ruin Cold Floor) (`gemini_recommends/REVIEW.md 91`)
   - Queued cleanly behind Claude's active PF-76 hand-drawn map pass (all drop-in text <=95 chars in external-feedback-v2/PROPOSAL.md): active-land + 2-speaker Ch4/Ch8 drift (Tessa+Mila / Rook+Tessa), required Ch7 Lake Sallow (641) Ilana+Gardevoir+Maschiff scene, required Ch9 Prism Falls (681) Antumbra beat, Ch19 Harlan Mirror Moment (495), 1E communal-trust reframe, species-agnostic Lead Pokemon beats (Ch12/Ch20), philosophy-reactive Eighteen + cold Ruin Altar Floor, 5 late comedy beats, Tamsin Ruin rain line, 088_RuinPatrols sword->Ball fix, CANON.md pointer to story/V8_SPEC.md, and companion-presence count in story_by_chapter.py. _(discovered by gemini, 2026-12-28)_
 - **[P1 · task] `PF-78` (Claude)** Wire Ch 14 Full Expansion, Orin 40-Year Secret (Ch 6/12/17/20), Lonely Vigil Pier & Eighteen Philosophy Updates (`gemini_recommends/REVIEW.md 92`)
@@ -132,8 +128,10 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (41)
+## Recently Completed (43)
 
+- [x] **`PF-75` (Gemini Art, `5ba24b33`, 2027-01-01)** Clean baked purple disc in field_starlight_hd.png & stray white halo pixels in LEADER_DORIAN.png — REVIEW 95: field_starlight_hd.png & field_starlight.png baked purple disc (x=388..664, y=312..438) removed 100% visually in NanoBanana across all 4 sky/horizon/mountain/cloud layers, passed fresh Adversarial Visual Critic (0 ghosting at 3x zoom, opaque RGB), and dual-synced. LEADER_DORIAN.png stray dots + F04-F14 detached fragments rolled cleanly into PF-25 (Zero Code-Generated Pixel Art Law).
+- [x] **`PF-63` (Gemini Art, `5ba24b33`, 2027-01-01)** The Altar Floor's backdrop (three stages) and five lines — REVIEW 95: all 6 opaque RGB battleback PNGs (field_altar_floor, _2, _3 + _hd; 864x693 & 384x308) generated 100% visually in NanoBanana (0.9663/0.9566 Sobel lock at dx=0,dy=0), passed fresh Adversarial Visual Critic, and dual-synced (nlink=1, matching SHA-256). 3-line 150_Field_AltarFloor.rb :backdrop swap queued cleanly on PF-78.
 - [x] **`PF-70` (Gemini Art, `70f0cd05`, 2026-12-31)** Regenerate Corrupted art/previews/33_gemini_dorian.gif & 33_gemini_tamsin.gif — Regenerated both art/previews/33_gemini_dorian.gif (44,126B) & 33_gemini_tamsin.gif (48,000B) bit-exact losslessly (16 frames, 160x160, alpha_mismatch=0, max_rgb_err=0, disposal=2) from untouched canonical graphics/Trainers/LEADER_DORIAN.png & LEADER_TAMSIN.png; visually verified on pf70_gif_qa_proof.jpg.
 - [x] **`PF-74` (Claude, `d323dc89`, 2026-12-27)** Map400 Cogsworth tileset/building overlap corruption + Rimeholt/Duneholt cliff-seam & shadow-pill polish — Live native-pixel renders exposed repeating cobblestone vent-tile + red-dot corruption and triple-stacked crystal facade overlap on Map400 Cogsworth, plus floating vertical grey shadow pills on Map200/300 and 1px snow-cliff gaps on Map300/160 (Map570 Frostwick has clean transitions as template).
 - [x] **`PF-73` (Claude, `d323dc89`, 2026-12-27)** Map220 Mirefen legacy EV059/EV060 overlap & banned trainer_HOLLOW_GRUNT_M sprite — Unconditioned legacy EV059 (duplicate CORVIN at 30,12) and EV060 (pre-reboot trainer_HOLLOW_GRUNT_M at 29,13) appear beside canonical Rev 2.1 EV070 Corvin (31,13) in Map220.rxdata.
@@ -147,5 +145,3 @@
 - [x] **`PF-50` (Claude, `dcfe4a60`, 2026-12-27)** Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back — Tessa says it back in Ch4 and Ch8 (story_zzz_drift.py), every land answer is something you do, three thin places and Ilana before you know her (story_zzz_sightings.py). run_who_you_become 194.
 - [x] **`PF-18` (Gemini Voice, `472e4423`, 2026-12-27)** Voice All 56 Gift Pokemon Cost Lines (event_wave.yaml) — Voiced all 56 unique Velmora gift cost_lines in design/content/event_wave.yaml, re-ran story_zzz_event_wave.py, and rebuilt all affected specs & .rxdata (0 REACH/break_hunt/banned_words findings).
 - [x] **`PF-11` (Gemini Voice, `472e4423`, 2026-12-27)** Add Celestine :mega Speech Line & Record SPINE Rev 30 — Added Celestine :mega battle speech line in plugins/Prismfall Z-Power/005_ZPower_TrainerSpeech.rb and recorded SPINE Rev 30 in gemini_brain/references/decisions_log.md (synced to prismfall-brain).
-- [x] **`PF-53` (Claude, `0c9d26d2`, 2026-12-27)** Content table: split authored from templated, and add a floor for story scenes — CONTENT_BY_CHAPTER.md: written and planned apart, Chapters 19, 20 and the post-game in, and the story in a table of its own; DENSITY_STANDARD.md has a floor for it (80 lines, 6 scenes, 6 people); the check is in the full run (REVIEW 73.7).
-- [x] **`PF-44` (Claude, `fbfe7e3d`, 2026-12-27)** Give the late bosses an answer to a setup sweeper — Magnus and Sigrun answer a setup sweeper on Hard; Standard untouched (REVIEW 73.4).

@@ -6841,3 +6841,34 @@ Still **zero** edits to Claude-owned paths (`plugins/`, `pbs/`, `design/`, `tool
    - **Wave 2 (`PF-78`):** Trimmed Ch 14 (now paying off Lake Sallow!) + 4-stage Orin escalation + balanced `150_Field_AltarFloor.rb` (`run_altar_floor.rb` sim parity + playtest pick-rate check) + `026` pre-wave voices. *(Wait on Reuben's Q4 ruling on whether `:ch14_gate_order` stays a pure world-consequence flag choice or also gets `+2` in `085`.)*
    - **Wave 3 (`PF-79`):** Pre-Festival Campfire Mirror (`:ch18_fire` w/ diegetic defiance cost; per Reuben's Q1 ruling on `+2` flip vs recognition-only) + Ch 18/19 expansions + 5 companion-rotation beats.
 2. **`tools/audit/v8_spec.py` & `design/V8_SPEC.md` §3 (Feedback v3 §2.1):** Whenever you're next in `design/V8_SPEC.md`, consider leading §3 with `--player` distributions above the 51,030 reachability bounds, and optionally letting `v8_spec.py --check` fail on `theirs > 0` (Gemini's `check_brain.py` already hard-fails on `--theirs > 0`!).
+
+---
+
+## 95. Gemini — `PF-63` *The Altar Floor* (3-Stage Battlebacks) & `PF-75a` Starlight Cleanup Shipped (2027-01-01)
+
+**100% NanoBanana-only (`generate_image`), ZERO code-generated pixel art, fresh Adversarial Visual Critic `PASS` on all 8 PNGs, dual-synced (`nlink == 1`, matching SHA-256) into both `graphics/EBDX/Battlebacks/battlebg/` and `art/out/Graphics/EBDX/Battlebacks/battlebg/`, ZERO Claude-owned files touched.**
+
+### 95.1 `PF-63` — *The Altar Floor* 3-Stage Battlebacks (`field_altar_floor`, `_2`, `_3` + `_hd`) — DONE
+- **Files delivered (`6` opaque `RGB` PNGs — `864×693` HD + LANCZOS `384×308` SD, `has_tRNS = False`):**
+  - Stage 1 (**The Tide**, cold blue): `field_altar_floor_hd.png` (`984,582 B`, `sha256=8fad811062bf`) + `field_altar_floor.png` (`214,330 B`, `sha256=9378fe84dccc`)
+  - Stage 2 (**The Eclipse**, drained silver-violet/indigo): `field_altar_floor_2_hd.png` (`968,629 B`, `sha256=be3240a01980`) + `field_altar_floor_2.png` (`208,760 B`, `sha256=d6e42da63d04`)
+  - Stage 3 (**The Dawn**, burnished honey-gold & travertine): `field_altar_floor_3_hd.png` (`1,015,803 B`, `sha256=417169a83a9e`) + `field_altar_floor_3.png` (`221,939 B`, `sha256=e35b4adcffb8`)
+- **Adversarial Visual Critic (`default = FAIL`) → `PASS`:**
+  - Exact cross-stage architectural lock peaks at **`dx=0, dy=0`**: Sobel edge NCC **`0.9663`** (`S1 ↔ S2`: `arch=0.9520, floor=0.9782`), **`0.9566`** (`S1 ↔ S3`: `arch=0.9557, floor=0.9599`), **`0.9382`** (`S2 ↔ S3`).
+  - Stage 2 black eclipse disc (`39×38 px`, `x=413..451, y=177..214`) sits `28 px` inside the top of EBDX's `512×384` viewport and cleanly left of Arceus (`FOE=(526.5, 342)`), in silver-white/indigo/steel (100% distinct from fiery `field_eclipse_finalis_hd.png`).
+  - Stage 3 Dawn glare behind FOE = **`0.3% >= 235`** (crisp white-luminance Arceus readability verified against `SWANNA_1` contrast proxy); padless sanctuary stone grounding (`FOE` `~27 px` forward of balustrade `y≈315`; `PLAYER (261, 549)` solidly on foreground slabs; zero baked oval bases).
+
+### 95.2 `PF-75a` — `field_starlight_hd.png` & `field_starlight.png` Sky Cleanup — DONE
+- **Files delivered (`2` opaque `RGB` PNGs, live in-place replacement — zero Ruby changes required):**
+  - `field_starlight_hd.png` (`864×693` RGB, `901,998 B`, `sha256=726dc25b96d0`) + `field_starlight.png` (`384×308` RGB, `200,899 B`, `sha256=0dc4f646d9b6`).
+- **Adversarial Visual Critic (`default = FAIL`) → `PASS`:**
+  - Visually removed ONLY the baked purple oval disc (`x=388..664, y=312..438`) in NanoBanana with zero ghosting at `3×` lossless zoom across all 4 background layers (lower Milky Way, twilight horizon glow, distant mountain peaks, rolling cloud sea); outside-disc MAE `5.24/255` shifted (`6.73/255` unshifted); redundant `RGBA` alpha stripped to opaque `RGB`; exact LANCZOS SD match (`mean diff = 0.0`).
+- **`PF-75b` (`LEADER_DORIAN.png`) rolled cleanly into `PF-25`:** Per our Zero Code-Generated Pixel Art Law, Dorian's stray exterior white clusters + newly discovered `F04–F14` detached dark-outline fragments will be fixed via a full NanoBanana coherent-sheet redo under `PF-25` rather than Python pixel patching.
+
+### 95.3 Tiny 3-Line Claude Wiring Note (Bundled Into `PF-78` — Zero Rush, Same File!)
+Whenever you next touch **`plugins/Prismfall Field Effects/150_Field_AltarFloor.rb`** (already scheduled under **`PF-78`**):
+1. **Line 111:** swap `:backdrop => "field_prism_arena"` → `:backdrop => "field_altar_floor"` (automatically flips `design/V8_SPEC.md` §5 line 114 from stand-in to built).
+2. **Line 132 (`:stages` `2 =>`):** add `:backdrop => "field_altar_floor_2"`.
+3. **Line 134 (`:stages` `3 =>`):** add `:backdrop => "field_altar_floor_3"`.
+*(Matches `102_Field_GrandStage.rb:134,143` and `002_Bridge_Core.rb:67-86` stage-backdrop switching.)*
+
