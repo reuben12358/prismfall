@@ -1,22 +1,23 @@
 # Prismfall Live Handoff (Overwrite Each Milestone — Max 80 Lines)
 
 ## Verified Repo State
-- **Updated:** 2027-01-01 (**Original Portraits v3.2.2 `41/41` COMPLETE — ALL 18/18 GYM LEADERS + BOTH RULERS `HROTHGAR`/`AURELIUS` + ALL 5/5 UNSEEN QUORUM `CALISTA`/`DAX`/`LYRA`/`ROWE`/`SOREN`!**: +`ROWE` `100%` pure native `9.8/10` + `SOREN` `99.96%` pure native `10/10` [`41-CAST HOLISTIC_CLEAN_PASS`]; **REVIEW 94** + **`PF-70` DONE** + **`VS_JUNO.png` locked**)
-- **`prismfall` `origin/main`:** Built atop Claude's `b70aebf1` / `3fce3471` / `5575100a` (`design/V8_SPEC.md`, active **`PF-76` hand-drawn maps**), **REVIEW 92–94**, `PF-70`, `VS_JUNO.png`, **14/14 Main Cast**, **Wave A (`6/6`)**, **Wave B (`6/6`)**, **Wave C (`6/6`)**, **Wave D (`4/6`: `SAHAR`, `ODESSA`, `HROTHGAR`, `AURELIUS`)**, and **ALL 5/5 Wave E Unseen Quorum (`CALISTA`, `DAX`, `LYRA` [Mireya], `ROWE` [Falk], `SOREN` [Kellen])**.
-- **Completed Original Portraits v3.2.2 (`41 / 41 HOLISTIC_CLEAN_PASS` — Zero Reskins · Zero Same-Face · Zero Mixels · Zero Code-Painted Interior Art):**
+- **Updated:** 2027-01-01 (**Original Portraits v3.2.2 `42/42` COMPLETE — ALL 18/18 GYM LEADERS + BOTH RULERS + ALL 5/5 UNSEEN QUORUM + WAVE F #1 `PLAYER_A` (`9.9/10`!)**: +`ROWE` `100%` `9.8/10` + `SOREN` `99.96%` `10/10` + `PLAYER_A` `100%` `9.9/10` [`42-CAST HOLISTIC_CLEAN_PASS`, 11 stale `PLAYER_A_*.png` exprs purged]; **REVIEW 94** + **`PF-70` DONE** + **`VS_JUNO.png` locked**)
+- **`prismfall` `origin/main`:** Built atop Claude's `b70aebf1` / `3fce3471` / `5575100a` (`design/V8_SPEC.md`, active **`PF-76` hand-drawn maps**), **REVIEW 92–94**, `PF-70`, `VS_JUNO.png`, **14/14 Main Cast**, **Wave A (`6/6`)**, **Wave B (`6/6`)**, **Wave C (`6/6`)**, **Wave D (`4/6`: `SAHAR`, `ODESSA`, `HROTHGAR`, `AURELIUS`)**, **ALL 5/5 Wave E Unseen Quorum (`CALISTA`, `DAX`, `LYRA`, `ROWE`, `SOREN`)**, and **Wave F #1 (`PLAYER_A`)**.
+- **Completed Original Portraits v3.2.2 (`42 / 42 HOLISTIC_CLEAN_PASS` — Zero Reskins · Zero Same-Face · Zero Mixels · Zero Code-Painted Interior Art):**
   - **Kept Untouched (`3`):** `JUNO` (Gym 9), `MILA`, `MINA` (+ matching expression sets, Reuben lock).
   - **Main Cast (`11`):** `REID, TESSA, ROMAN, ORIN VEY, ILANA, VEX, SOLIS, HARLAN, ASTRID, MAREN (v3.2), DARO`.
   - **Wave A (`6`):** `LARCH, TAMSIN (2), DORIAN (1), HOLLIS, MARISOL (3), TOVE` · **Wave B (`6`):** `KAITO (8), ROOK (4), CORVIN (6), BRANN (7), ANJA (10), ILSA (12)`.
   - **Wave C (`6/6`):** `BASTIAN (13), YSOLDE (14), MAGNUS (15), NYX (16), CELESTINE (17), SIGRUN (18)`.
   - **Wave D Gyms & Rulers (`4/6`):** `SAHAR (5), ODESSA (11), HROTHGAR` (`100%`), `AURELIUS` (`99.96%`).
-  - **Wave E Unseen Quorum (`5/5` 100% COMPLETE!):** `CALISTA` (`100%`, `10/10`), `DAX` (`100%`, `9.7/10`), `LYRA` (Mireya · `100%`, `10/10`), **`ROWE`** (Arch-Auditor Falk · `100%` pure native, `raw64=68.97%`, `top0=24`, `chinY=37`, `maxStd=1.93`, antique-brass spectacles, `9.8/10 CLEAN_PASS`), **`SOREN`** (Envoy Kellen · `99.96%` pure native, `raw64=66.72%`, `chinY=40`, `maxStd=1.87`, ocean-teal hair + weathered bronze stubble + cyan naval piping, `10/10 CLEAN_PASS`).
+  - **Wave E Unseen Quorum (`5/5` COMPLETE!):** `CALISTA` (`100%`, `10/10`), `DAX` (`100%`, `9.7/10`), `LYRA` (Mireya · `100%`, `10/10`), `ROWE` (Falk · `100%`, `9.8/10`), `SOREN` (Kellen · `99.96%`, `10/10`).
+  - **Wave F Playable Protagonists (`1/6`):** **`PLAYER_A`** (Cobalt Jacket · `100.0%` pure untouched native `0px` diff, `ZERO EYE_ROIS`, `raw64=68.77%`, `chinY=38`, `lash_ratio=1.00x`, `maxStd=1.89`, burnt-orange zip + teal bag strap, `maxEdgeLum=25.0`, **`9.9/10 CLEAN_PASS`**; 11 stale `PLAYER_A_*.png` exprs purged).
 - **REVIEW 94 External Feedback v3 Upgrades (`gemini_recommends/2026-12-31_external-feedback-v3/`):**
   - **Hard Wiring-First Cap:** Zero new unwired multi-chapter scriptbooks added to Claude's queue until **Wave 1 (`PF-77`) & Wave 2 (`PF-78`)** are wired & playtested.
   - **Hard Zero-Drift Red Gate:** `check_brain.py --check` hard-fails if `v8_spec.py --theirs > 0`. Upgraded `PF-77/78/79`, `PF-57`, and `PF-80` (`TOVE` wiring) logged for Claude.
 
 ## Active Milestone
-- **Original Portraits v3.2.2 — `41 / 41` Verified (ALL 18/18 Gyms + Both Rulers + ALL 5/5 Unseen Quorum COMPLETE!)**
-- **In Active Solo Crafting (`<= 2` concurrent):** **Wave F Playable Protagonists (`6`: `PLAYER_A` [cobalt jacket] + `PLAYER_B` [coral sailor collar] active now; next `PLAYER_C, PLAYER_D, PLAYER_E, PLAYER_F`, purging 11 stale legacy exprs each!)**.
+- **Original Portraits v3.2.2 — `42 / 42` Verified (ALL 18/18 Gyms + Both Rulers + ALL 5/5 Unseen Quorum + `PLAYER_A`!)**
+- **In Active Solo Crafting (`<= 2` concurrent):** **Wave F Protagonists (`PLAYER_B` [coral sailor collar] + `PLAYER_C` [deep-teal coat & beret] active now; next `PLAYER_D, PLAYER_E, PLAYER_F`, purging 11 stale exprs each!)**.
 - **Final Queue After Wave F:** **Wave D2 Missing Base PNGs (`3`: `KAEL`, `YRSA` per `PF-24`, + `HARU` Fernveil Chief)**.
 - **Battleback/QA lane (separate chat):** `PF-63` + `PF-75a` · **Claude's lane:** `PF-76` hand-drawn maps; `PF-77/78/79/80` ready.
 
@@ -30,5 +31,5 @@
 - **Boundaries:** Push only from `/home/antigravity/pf_wt`. Claude owns `plugins/ pbs/ design/ tools/ mapgen/layouts/story_*.py mapgen/natural/ CANON.md`. Never stage `MapInfos.rxdata`, `021_QuietWard.rb`, `prismfall_velmora.png`, `proof_cache.json`, partial `trainers_needed.txt`.
 
 ## Next Milestone
-1. Complete **Wave F (`PLAYER_A..F`)** → **Wave D2 (`KAEL, YRSA, HARU`)**, syncing all verified portraits live to `prismfall`, `prismfall-play`, and Studio (auto-scheduling on any NB3 cooldown)!
+1. Complete **Wave F (`PLAYER_B..F`)** → **Wave D2 (`KAEL, YRSA, HARU`)**, syncing all verified portraits live to `prismfall`, `prismfall-play`, and Studio (auto-scheduling on any NB3 cooldown)!
 - **Read first:** `gemini_brain/index.jsonl`, this file, `CANON.md`, `design/V8_SPEC.md`, `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/kanban/BOARD.md`.
