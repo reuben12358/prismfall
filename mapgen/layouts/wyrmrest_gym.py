@@ -1533,14 +1533,14 @@ def build_472():
     E.append(_gym_trainer(
         472, 'Wyrm-Rider Ashild', (6, 13), 'trainer_WYRM_RIDER', 'right',
         'ASHKAAR_EMBER_RIDER', 'Ashild', 0,
-        "Wyrm-Rider Ashild: Watching the chains cross your eyes? Clear your head in battle first!",
-        "Wyrm-Rider Ashild: Sharp mind and sharper team! Remember — S4 is linked to S3 across the altar and S5 to the south.",
+        "Ember-Rider Ashild: Watching the chains cross your eyes? Clear your head in battle first!",
+        "Ember-Rider Ashild: Sharp mind and sharper team! Remember — S4 is linked to S3 across the altar and S5 to the south.",
     ))
     E.append(_gym_trainer(
         472, 'Wyrm-Rider Kessa', (22, 13), 'trainer_COOLTRAINER_F', 'left',
         'ASHKAAR_EMBER_RIDER', 'Kessa', 0,
-        "Wyrm-Rider Kessa: Every statue in this court has watched a hundred challengers fail. Show me you're different!",
-        "Wyrm-Rider Kessa: Impressive! Ingrid told me S2 doesn't even need a turn of its own from the start.",
+        "Ember-Rider Kessa: Every statue in this court has watched a hundred challengers fail. Show me you're different!",
+        "Ember-Rider Kessa: Impressive! Ingrid told me S2 doesn't even need a turn of its own from the start.",
     ))
 
     m.paint()
@@ -1832,8 +1832,8 @@ def build_473():
     E.append(_gym_trainer(
         473, 'Wyrm-Rider Valdr', (5, 19), 'trainer_COOLTRAINER_M', 'up',
         'ASHKAAR_SOLDIER_M', 'Soldier', 2,
-        "Wyrm-Rider Valdr: Crossing the west magma crust to Scale A? Prove you can handle Ashkaar's fire first!",
-        "Wyrm-Rider Valdr: Clean fight! Scale A needs 9 tons — leave the 8-ton chest for the eastern causeway.",
+        "Ember-Rider Valdr: Crossing the west magma crust to Scale A? Prove you can handle Ashkaar's fire first!",
+        "Ember-Rider Valdr: Clean fight! Scale A needs 9 tons — leave the 8-ton chest for the eastern causeway.",
     ))
     E.append(_gym_trainer(
         473, 'Dragon-Tamers Hjal & Ama', (23, 19), 'trainer_WYRM_RIDER', 'up',
@@ -1968,7 +1968,7 @@ def build_474():
         '    end\n'
         '    pfm_gym_win(:LEADER_SIGRUN) if defined?(pfm_gym_win)\n'
         '    pbMEPlay("Badge get") rescue nil\n'
-        '    pbMessage(_INTL("You received the WYRM BADGE (Badge 18 — The Final Warden Seal) from Warden Sigrun Ashfall!"))\n'
+        '    pbMessage(_INTL("You received the DRAKE SEAL (Badge 18 — The Final Warden Seal) from Warden Sigrun Ashfall!"))\n'
         '    pbReceiveItem(:TM59)\n'
         '    # THE BADGE CASE SINGS — ALL EIGHTEEN TONES TOGETHER (Canon 38_SCRIPT_CH19.md + :ch14_telemetry branches!)\n'
         '    pbSEPlay("Mining reveal full", 95, 115) rescue nil\n'

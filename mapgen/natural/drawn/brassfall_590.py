@@ -16,7 +16,7 @@ R((4, 5), (20, 5), (20, 13), (4, 13), (3, 9)); R((28, 5), (38, 5), (39, 8), (38,
 # ---- the middle one: the road through, and the foot of the fall
 R((-1, 15), (4, 15), (6, 14), (34, 14), (38, 15), (41, 16), (41, 22), (20, 24), (19, 26), (2, 26), (-1, 23)); R((21, 7), (28, 7), (28, 16), (21, 16))
 # ---- the bottom one
-R((1, 27), (19, 26), (27, 24), (38, 22), (39, 27), (37, 31), (30, 32), (25, 33), (16, 34), (2, 34))
+R((2, 27), (19, 26), (27, 24), (38, 22), (39, 27), (37, 31), (30, 32), (25, 33), (16, 34), (2, 34))
 # ---- the beck
 I((22, 8), (27, 8), (27, 15), (28, 16), (28, 19), (26, 23), (21, 23), (20, 18), (22, 15)); I((21, 25), (26, 25), (26, 29), (24, 32), (23, 37), (18, 37), (19, 32), (20, 29)); d.g[21:23, 26:28] = '.'
 # ---- the road, that has to go round the front of the Center; the street; and the two ways down
@@ -33,7 +33,7 @@ edge(h, 7, (0, 8), (3, 6), (5, 3), (38, 5)); edge(h, 6, (0, 10), (3, 8), (4, 7),
 # ---- the notch the fall stands in
 edge(h, 5, (0, 12), (20, 5), (29, 12)); edge(h, 4, (0, 13), (21, 6), (28, 13)); edge(h, 3, (0, 14), (22, 7), (27, 14))
 # ---- and the step down to the cottages
-edge(h, 2, (0, 25), (19, 23), (27, 21)); edge(h, 1, (0, 26), (20, 24), (28, 22))
+edge(h, 2, (0, 40), (1, 25), (19, 23), (27, 21), (39, 40)); edge(h, 1, (0, 40), (2, 26), (20, 24), (28, 22), (38, 40))
 h.settle(); h.wet[:8] = False; h.wet[23:25] = False
 h.flight(16, 12, 3, 3, 'ice'); h.flight(31, 12, 3, 3, 'ice'); h.flight(16, 25, 3, 2, 'ice'); h.flight(36, 21, 2, 2, 'ice')
 def put(z, x, y, t): h.raws.append((z, x, y, K.P1(t) if isinstance(t, str) else t))
@@ -68,7 +68,7 @@ h.tile('gr_tuft0', (8, 14), (13, 15), (20, 14), (30, 16), (35, 17), (37, 16), (3
 # ---- things, and why
 P(('pf_signpost', 16, 9), ('fw_ban_i', 5, 9), ('fw_ban_i', 15, 9), ('pf_signpost', 4, 21), ('pf_pcsign', 6, 20), ('pf_signpost', 28, 27), ('hb_barrel2', 28, 24), ('hb_boxes', 28, 22),
   ('pf_wlamp', 20, 15), ('fw_brazier', 10, 28),
-  ('fw_wood', 1, 30), ('fw_wood', 1, 31), ('fw_wood', 1, 29), ('fw_smoke_w', 6, 25), ('fw_smoke_w', 14, 26), ('hb_washline', 0, 27), ('fw_wood', 16, 32), ('fw_wood', 16, 31))
+  ('fw_wood', 2, 30), ('fw_wood', 2, 31), ('fw_wood', 2, 29), ('fw_smoke_w', 6, 25), ('fw_smoke_w', 14, 26), ('hb_washline', 2, 27), ('fw_wood', 16, 32), ('fw_wood', 16, 31))
 # ---- who lives here
 L = h.life
 L('BEARTIC', 25, 13, 'stands', face='up', why="does the cutting, with its hands. Nobody has managed to explain to it about the strike"); L('CUBCHOO', 22, 16, 'stands', face='up', why='has been told it can carry the next one, and is looking at the size of them')
@@ -76,4 +76,12 @@ L('ROLYCOLY', 18, 11, 'stands', face='up', why='stands in front of the Union boi
 L('MEOWTH', 10, 15, 'sleeps', face='left', why='on the pipe'); L('TORKOAL', 35, 16, 'sleeps', face='down', why='under the valve, which drips, and every drip is warm')
 L('GUMSHOOS', 33, 28, 'stands', face='down', why="the company's: counts people into the store and counts them out again"); L('RATTATA_1', 27, 25, 'bolts', face='right', why="has found the one side of the store that isn't watched")
 L('SLUGMA', 8, 30, 'sleeps', face='left', why="against the cottage wall. They don't get the pipe, so they got him"); L('SNORUNT', 12, 33, 'stands', face='down', why='one side of the door: a house that Snorunt come to does well, so nobody has sent them off'); L('SNORUNT', 14, 33, 'stands', face='down', why='the other side of it')
+# ---- along the edge the trees are the next map's: its kinds, in its rows, so that it's one wood
+def edge_wood(*strips):
+    """(squares, trees, pitch, lean, at) for each edge; everything else keeps this map's own wood"""
+    names, pitch, lean, at = h.woods; free = ~np.any([m for m, *_ in strips], axis=0); h.deepwood(names, pitch, lean, at, where=h.wild & free)
+    for m, v in h.others: h.deepwood(v, pitch, lean, at, m & ~h.cleared & free); h.wild |= m & ~h.cleared
+    for m, *w in strips: h.deepwood(*w, where=h.wild & m)
+    h.woods = None
+X = np.ones((36, 1), int) * np.arange(40); edge_wood((X < 4, ['x_pine_snow', 'x_pine_snow', 'x_tree_snow'], (3, 2), (0, 1), (1, 0)))        # the Haul's trees along the edge
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

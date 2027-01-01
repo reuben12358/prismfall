@@ -11,7 +11,7 @@ Builds all 5 Gravenmoor town & story interior maps to Map v2 Grand Standard:
       * West Civic Plaza: Gravenmoor Pokémon Center (cv_pc -> door (16, 36) -> GRAV_PC -> 381; HealingSpot
         [380, 16, 37]) & Gravenmoor Mart (cv_mart -> door (14, 46) -> GRAV_MART -> 382) + Reflecting Tarn.
       * East Terrace: Lantern Hospice (lb_t7a -> door (65, 36) -> GRAV_HOSPICE -> 384) & Lower Barrows (`ht=1`)
-        below with Morwen's Grave (M.V. headstone + kneeling Edda at V136 == 7 -> 8 awarding MORWEN'S RING).
+        below with Morwen's Grave (A.G. headstone + kneeling Edda at V136 == 7 -> 8 awarding MORWEN'S RING).
       * South-East Cliff Pier: Odessa's Gale Post Skiff Mooring (lm_airship over abyss; War 3 :war_prisoner
         dispatch at V136 == 8 -> 9 + Mail Call hangout).
       * South Gate -> guarded transfer to 790 Downflame Road; NE Gate -> guarded transfer to 800 Noonless Road.
@@ -922,14 +922,14 @@ def build_380():
     _place_arch(m, 'pf_bellpost', 37, 35)       # Town Bell-Post on Echo Square
     _place_arch(m, 'pf_bellpost', 65, 55)       # Skiff Mooring Bell-Post
 
-    # The Lower Barrows below Lantern Hospice: rows of weathered graves & Morwen's plain M.V. headstone!
+    # The Lower Barrows below Lantern Hospice: rows of weathered graves & Morwen's plain A.G. headstone!
     for gx, gy in (
         (55, 47), (58, 47), (61, 47), (70, 47), (73, 47),
         (55, 52), (58, 52), (61, 52), (70, 52), (73, 52),
     ):
         _place_arch(m, 'mn_grave_l', gx, gy)
         _place_arch(m, 'mn_grave_r', gx + 1, gy)
-    _place_arch(m, 'pf_roadstone', 65, 48)      # Morwen's Grave solid headstone base at (65, 49) ("M.V.")!
+    _place_arch(m, 'pf_roadstone', 65, 48)      # Morwen's Grave solid headstone base at (65, 49) ("A.G.")!
     _place_arch(m, 'pf_roadstone', 76, 49)      # East Barrow Marker
     _place_arch(m, 'pf_roadstone', 54, 49)      # West Barrow Marker
     _place_arch(m, 'pf_roadstone', 22, 53)      # SW Moor Barrow Stone
@@ -1246,7 +1246,7 @@ def build_380():
     edda_ruby = (
         f'step = $game_variables[{V_CH15_STEP}].to_i\n'
         'if step == 7\n'
-        '  pbMessage(_INTL("(A squat old woman in a salt-stained sea-coat kneels at the plain M.V. stone, laying wet green kelp-flowers across the granite.)"))\n'
+        '  pbMessage(_INTL("(A squat old woman in a salt-stained sea-coat kneels at the plain A.G. stone, laying wet green kelp-flowers across the granite.)"))\n'
         '  pbMessage(_INTL("\\\\pf[EDDA,neutral]Edda: Sprog."))\n'
         '  pbMessage(_INTL("\\\\pf[EDDA,neutral]Edda: I took you out on the night ferry. Brought you back on the last one. Tide\'s got a sense of humour."))\n'
         '  pbMessage(_INTL("\\\\pf[EDDA,neutral]Edda: She paid me in her Warden\'s ring. Hers. Off her own hand. I never sold it. Twenty different times I nearly did. Couldn\'t."))\n'
@@ -1355,7 +1355,7 @@ def build_380():
         "Lantern-Priest: I told her. She said 'thank you'. In two hundred years she's never said thank you.",
     ]))
     E.append(_make_npc('Graveyard Sexton', (62, 50), 'NPC 22', 'right', [
-        "Sexton: Every stone in these barrows belongs to Antumbra's quiet dead. Keep your lantern low when you pass the M.V. stone.",
+        "Sexton: Every stone in these barrows belongs to Antumbra's quiet dead. Keep your lantern low when you pass the A.G. stone.",
         "Sexton: Warden Ysolde trims the wicks in the Hospice up the steps every evening before ringing Vespers.",
     ]))
     E.append(_make_npc('Moor Pilgrim', (20, 38), 'NPC 10', 'left', [
@@ -1367,18 +1367,18 @@ def build_380():
     ]))
     E.append(_make_npc('Cathedral Bell-Ringer', (52, 26), 'NPC 20', 'left', [
         "Bell-Ringer: Listen up toward the Cathedral belfries — the high bronze bell only rings twice a night, once for the living and once for the dead.",
-        "Bell-Ringer: They say Morwen Vane had those twin bell-towers raised the autumn before AF 290.",
+        "Bell-Ringer: They say Althea Greaves had those twin bell-towers raised the autumn before AF 290.",
     ]))
 
     # Solid Signs & Architectural Plaques (ALL strictly on solid bases -> 0 over_trigger!)
     E.append(_sign('Hollow Cathedral Sign', (40, 25),
                    "THE HOLLOW CATHEDRAL — GRAVENMOOR GYM. Warden: YSOLDE ASHGRAVE (Ghost · Hollow Cathedral Field · Double Battle). 'Whatever you move among the living, the dead must walk around.'"))
     E.append(_sign('Vane Hall Hill Sign', (17, 25),
-                   "↑ VANE HALL — Estate of the late Warden Morwen Vane. Uninhabited since AF 290."))
+                   "↑ VANE HALL — Estate of the late Warden Althea Greaves. Uninhabited since AF 290."))
     E.append(_sign('Lantern Hospice Sign', (60, 37),
                    "LANTERN HOSPICE & THE BARROWS — Quiet hours observed at all bells. Hospice Archive open to visiting Wardens; descend the south steps to the Barrows."))
     E.append(_sign('Morwens Grave Stone', (65, 49),
-                   "A plain, small granite headstone cut with two letters: M.V. — Fresh salt-water drips from a bunch of green kelp-flowers laid across its foot."))
+                   "A plain, small granite headstone cut with two letters: A.G. — Fresh salt-water drips from a bunch of green kelp-flowers laid across its foot."))
     E.append(_sign('Downflame Road Sign', (40, 62),
                    "↓ DOWNFLAME ROAD — Inverse Moorway toward Hindmoor & Vigil. Mind the downward-burning lamps."))
     E.append(_sign('Noonless Road Sign', (77, 22),
@@ -2041,9 +2041,9 @@ def build_383():
     scizorite_ruby = (
         'if $player && $player.badge_count >= 13\n'
         '  got = if defined?(pf_mega_stone)\n'
-        '    pf_mega_stone(:SCIZORITE, "A red stone on a velvet stand. The card under it is in big childish capitals: MUMS. DONT TOUCH. - K.")\n'
+        '    pf_mega_stone(:SCIZORITE, "A red stone on a velvet stand. The card under it is in steady charcoal: FOR YSOLDE, WHEN THE CANDLES HOLD. - A.G.")\n'
         '  else\n'
-        '    pbMessage(_INTL("A red stone on a velvet stand. The card under it is in big childish capitals: MUMS. DONT TOUCH. - K."))\n'
+        '    pbMessage(_INTL("A red stone on a velvet stand. The card under it is in steady charcoal: FOR YSOLDE, WHEN THE CANDLES HOLD. - A.G."))\n'
         '    pbReceiveItem(:SCIZORITE)\n'
         '  end\n'
         '  if got\n'
@@ -2051,7 +2051,7 @@ def build_383():
         '    $game_map.need_refresh = true\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("Morwen Vane\'s velvet trophy stand holds a gleaming crimson Mega Stone. The card underneath reads: \'MUMS. DONT TOUCH. - K.\' (Requires 13 Badges.)"))\n'
+        '  pbMessage(_INTL("Althea Greaves\'s velvet trophy stand holds a gleaming crimson Mega Stone. The card reads: \'FOR YSOLDE, WHEN THE CANDLES HOLD. - A.G.\' (Requires 13 Badges.)"))\n'
         'end'
     )
     E.append({
@@ -2081,7 +2081,7 @@ def build_383():
     E.append(_sign('Servants Gallery Clock (11:35)', (24, 16),
                    "SERVANTS' GALLERY CLOCK — Stopped at 11:35."))
     E.append(_sign('Morwen Vane Trophy Case', (26, 17),
-                   "MORWEN VANE'S TROPHY CASE — Ribboned medals from the Crownhaven Festival and a velvet stand labelled in thick crayon: 'MUMS. DONT TOUCH. - K.'"))
+                   "ALTHEA GREAVES'S TROPHY CASE — Ribboned medals from the Crownhaven Festival and a velvet stand etched with Ysolde's first candle-mark."))
 
     m.paint()
     Lr = RC.resolve(m.L, TID_MANOR).astype(np.int32)
@@ -2263,7 +2263,7 @@ def build_384():
     # Hospice Caregivers & Patient Lore (referencing Morwen's Grave in the Barrows below!)
     E.append(_make_npc('Hospice Lantern-Sister', (8, 8), 'trainer_CHANNELER', 'down', [
         "Lantern-Sister: Antumbra sends its dying here so they can be close to the Glass when the final bell rings.",
-        "Lantern-Sister: Just below our south wall lie the Hospice barrows — Warden Morwen's plain stone rests down there among the kelp-flowers.",
+        "Lantern-Sister: Just below our south wall lie the Hospice barrows — Warden Althea Greaves's plain stone rests down there among the kelp-flowers.",
     ]))
     E.append(_make_npc('Hospice Archivist', (21, 11), 'NPC 18', 'left', [
         "Archivist: We keep parish rolls back to AF 102 on this desk, including the AF 211 Gravenmoor town plan.",

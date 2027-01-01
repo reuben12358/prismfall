@@ -149,12 +149,12 @@ events:
         $game_map.need_refresh = true\n  if pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12)\n    pbSEPlay(\"Anim/HealBell\", 85, 118) rescue nil\n    $game_screen.start_flash(Color.new(210,\
         \ 225, 255, 145), 14) if $game_screen\n  else\n    pbSEPlay(\"Player bump\", 75, 88) rescue nil\n    pbMessage(_INTL(\"Hand-Bell Chime: Echo stopped after\
         \ \" + n.to_s + \" steps — reach Plate C in 12 steps or fewer.\"))\n  end\nelsif defined?(pf_echo_follow) && pf_echo_follow(:length) > 0\n  if pbConfirmMessage(_INTL(\"\
-        Clear Morwen's current echo and record a new path (up to 12 steps)?\"))\n    pf_echo_follow(:clear, \"Morwen's echo\", self_switch: \"A\")\n    pf_echo_follow(:record,\
+        Clear Althea's current echo and record a new path (up to 12 steps)?\"))\n    pf_echo_follow(:clear, \"Morwen's echo\", self_switch: \"A\")\n    pf_echo_follow(:record,\
         \ max: 12, var: 370)\n    pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n    $game_screen.start_flash(Color.new(220, 236, 255, 130), 14) rescue nil\n  \
-        \  pbMessage(_INTL(\"Silver Hand-Bell Chime: Walk east into the coffin alcove and step onto Plate C in 12 steps or fewer — Morwen's echo will follow your\
+        \  pbMessage(_INTL(\"Silver Hand-Bell Chime: Walk east into the coffin alcove and step onto Plate C in 12 steps or fewer — Althea's echo will follow your\
         \ footsteps!\"))\n    $game_map.need_refresh = true\n  end\nelse\n  if defined?(pf_echo_follow)\n    pf_echo_follow(:record, max: 12, var: 370)\n    pbSEPlay(\"\
         Anim/HealBell\", 80, 125) rescue nil\n    $game_screen.start_flash(Color.new(220, 236, 255, 130), 14) rescue nil\n    pbMessage(_INTL(\"Silver Hand-Bell Chime:\
-        \ Step east into the coffin alcove onto Plate C in 12 steps or fewer. When you reach Plate C, Morwen's echo will replay your steps and hold it!\"))\n    $game_map.need_refresh\
+        \ Step east into the coffin alcove onto Plate C in 12 steps or fewer. When you reach Plate C, Althea's echo will replay your steps and hold it!\"))\n    $game_map.need_refresh\
         \ = true\n  end\nend"}
 - type: event
   name: Morwen's echo
@@ -177,7 +177,7 @@ events:
     through: true
     dir_fix: true
     commands:
-    - {script: "if defined?(pf_echo_follow) && pf_echo_follow(:recording?)\n  if pbConfirmMessage(_INTL(\"Stop recording here so Morwen's echo walks your path onto\
+    - {script: "if defined?(pf_echo_follow) && pf_echo_follow(:recording?)\n  if pbConfirmMessage(_INTL(\"Stop recording here so Althea's echo walks your path onto\
         \ Plate C?\"))\n    n = pf_echo_follow(:replay, \"Morwen's echo\", self_switch: \"A\")\np1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok = (p1\
         \ && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\"\
         , 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393,\
@@ -223,7 +223,7 @@ events:
         $game_map.need_refresh = true\n  p1 = pfp_ev(\"CryptPew1\")\n  pb_ok = (p1 && p1.x == 6 && p1.y == 12)\n  pc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?,\
         \ \"Morwen's echo\", 23, 12))\n  if $game_switches[374] && pb_ok && pc_ok\n    $game_switches[371] = true\n    pbSEPlay(\"Anim/HealBell\", 95, 115) rescue\
         \ nil\n    $game_screen.start_flash(Color.new(210, 225, 255, 180), 18) if $game_screen\n    $game_map.need_refresh = true\n    $game_screen.start_shake(3,\
-        \ 5, 12) if $game_screen\n  else\n    miss = []\n    miss << \"Plate B (push West Pew onto (6,12))\" if !pb_ok\n    miss << \"Plate C (guide Morwen's echo\
+        \ 5, 12) if $game_screen\n  else\n    miss = []\n    miss << \"Plate B (push West Pew onto (6,12))\" if !pb_ok\n    miss << \"Plate C (guide Althea's echo\
         \ onto East Plate)\" if !pc_ok\n    miss << \"Dead Phase (ring the central Sanctum Bell)\" if !$game_switches[374]\n    pbSEPlay(\"Player bump\", 75, 84)\
         \ rescue nil\n    pbMessage(_INTL(\"Plate A Seal — Remaining: \" + miss.join(\", \") + \".\"))\n  end\nend"}
   - cond: {switch: 371}
@@ -550,7 +550,7 @@ events:
         ); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n\
         $game_map.need_refresh = true\n  pbMessage(_INTL(\"Crypt Acolyte: Pews restored, echo cleared, and Living Phase resumed.\"))\nelsif ch == 1\n  pbMessage(_INTL(\"\
         Crypt Acolyte: In the Living Phase: (1) Push West Pew onto Plate B, (2) Push Center Pew onto the north crack at the center aisle, (3) Ring the east Hand-Bell\
-        \ and walk onto Plate C in <= 12 steps so Morwen's echo stays there. Then ring the Sanctum Bell into Dead Phase and cross to Plate A!\"))\nelsif $game_switches[301]\
+        \ and walk onto Plate C in <= 12 steps so Althea's echo stays there. Then ring the Sanctum Bell into Dead Phase and cross to Plate A!\"))\nelsif $game_switches[301]\
         \ && ch == 2\n  $game_switches[371] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Crypt Acolyte: The High Chancel Gate stands open for you.\"\
         ))\nend"}
 - type: trainer
@@ -560,7 +560,7 @@ events:
   sight: 2
   sprite: trainer_LADY
   trainer: [LADY, Ermengarde]
-  intro: 'Lady Ermengarde: The Choir of Bells remembers every footstep Morwen ever took. Let''s hear yours!'
+  intro: 'Lady Ermengarde: The Choir of Bells remembers every footstep Althea ever took. Let''s hear yours!'
   after: 'Lady Ermengarde: Clear as silver! Step past the High Chancel gate and rest before facing Ysolde.'
   story_trainer: ch15
 - type: event

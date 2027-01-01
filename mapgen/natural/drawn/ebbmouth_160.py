@@ -40,11 +40,13 @@ d.area('+', (13, 31), (17, 31), (17, 33), (13, 33))
 COVER = d.text()
 KEY = {}
 h = Sketch(60, 54, 52, rock('basalt'), "0-53| 0", COVER, KEY, wood=['x_pine_snow', 'x_tree_snow'], water=('auto', 'Still water snow', 'reborn'), roads=[('street', 'slate'), ('auto', 'Packed Snow', 'pf'), ('auto', 'Frozen Pond', 'pf')], steps='basalt', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'Sea deep', 'rejuvenation'))
-mass(h, 0, 2, (-4, -4), (20, -4), (21, 3), (20, 8), (20, 14), (-4, 14))                       # the bank
+mass(h, 0, 2, (-4, 4), (3, 4), (3, 3), (5, 3), (5, 1), (9, 1), (9, 2), (15, 2), (15, 1), (20, 1), (21, 3), (20, 8), (20, 14), (-4, 14))                       # the bank
 mass(h, 0, 5, (49, -4), (64, -4), (64, 14), (57, 14), (55, 11), (53, 9), (53, 5), (50, 2))     # the hill the holms start behind
 mass(h, 0, 4, (25, 58), (25, 52), (29, 51), (32, 52), (35, 50), (38, 50), (40, 51.5), (44, 52), (46, 50), (51, 50), (53, 52), (56, 52), (58, 51), (64, 51), (64, 58)); # the back of the tor
 mass(h, 0, 4, (-4, 58), (-4, 50), (4, 50), (6, 52), (10, 51), (13, 53), (17, 52), (19, 53), (19, 58))
 h.settle(); h.ht = sum(ND.binary_opening(np.pad(h.ht >= n, 2, mode='edge'), np.ones((2, 2)))[2:-2, 2:-2].astype(int) for n in range(1, 8)); h.settle()       # no spur of rock one tile thin
+h.ht[0, 4:9] = 1; h.ht[1:3, 4] = 1; h.ht[1, 8] = 1; h.ht[1:4, 5:8] = 2                                 # round the back of the Reyes house, where you can stand, it goes right up to the edge
+h.raws += [(1, x, 0, 27464 + (x > 4) + (x > 7)) for x in range(4, 9)] + [(2, x, 0, 505) for x in (4, 5, 8)]          # its rim there, and solid (a pine stands on two squares of it), because across an edge the game doesn't mind which way a rim faces
 h.wet &= h.ht == 0; h.rocky |= h.ht > 2; h.rocky[50:] |= h.ht[50:] > 0; h.wild &= ~h.rocky
 h.flight(15, 12, 3, 2, 'basalt')
 h.planks(31, 16, 39, 17, 'pier'); h.planks(33, 28, 38, 30, 'pier'); h.planks(23, 15, 27, 17, 'pier'); h.planks(28, 11, 30, 13, 'pier'); h.planks(22, 27, 24, 32, 'pier'); h.planks(18, 36, 23, 37, 'pier'); h.planks(21, 46, 23, 50, 'pier')

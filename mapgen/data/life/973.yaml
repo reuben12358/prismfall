@@ -1,0 +1,29 @@
+# Who lives on map 973.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TREVENANT, at: [4, 31], does: stands, path: [], face: down, shy: 3, why: "does not approve"}
+- {who: PHANTUMP, at: [1, 28], does: flies, path: [[8, 32], [3, 35]], face: down, shy: 3, why: "in and out of the roots"}
+- {who: TORTERRA, at: [26, 39], does: sleeps, path: [], face: down, shy: 3, why: "thinks it has found a relative"}
+- {who: PIKIPEK, at: [53, 26], does: stands, path: [], face: up, shy: 3, why: "trying the bark"}
+- {who: PIKIPEK, at: [56, 26], does: stands, path: [], face: up, shy: 3, why: "trying it further along"}
+- {who: SHROOMISH, at: [12, 19], does: grazes, path: [], face: down, shy: 3, why: "came up after the rain"}
+- {who: SHROOMISH, at: [10, 20], does: grazes, path: [], face: down, shy: 3, why: "and so did this"}
+- {who: PARASECT, at: [13, 22], does: grazes, path: [], face: down, shy: 3, why: "tends the shelf fungus"}
+- {who: PINSIR, at: [58, 19], does: stands, path: [], face: left, shy: 3, why: "has found where the sap still runs"}
+- {who: KRICKETUNE, at: [45, 15], does: stands, path: [], face: down, shy: 3, why: "plays at the matches"}
+- {who: SUDOWOODO, at: [32, 17], does: stands, path: [], face: down, shy: 3, why: "stands with the saplings and hopes"}
+- {who: ORANGURU, at: [48, 16], does: stands, path: [], face: down, shy: 3, why: "keeps the score"}
+- {who: GOGOAT, at: [18, 35], does: walks, path: [[26, 35]], face: down, shy: 3, why: "hauls for the wood yard"}
+- {who: GOLDUCK, at: [33, 52], does: swims, path: [[34, 54]], face: down, shy: 3, why: "log-rolling, and winning"}
+- {who: POLITOED, at: [33, 50], does: swims, path: [[31, 49]], face: down, shy: 3, why: "log-rolling, and fell off"}
+- {who: LUDICOLO, at: [33, 39], does: grazes, path: [], face: down, shy: 3, why: "there was music once"}
+- {who: PURRLOIN, at: [43, 35], does: stands, path: [], face: left, shy: 3, why: "waits for the stallkeeper to look round"}
+- {who: SNORLAX, at: [40, 40], does: sleeps, path: [], face: down, shy: 3, why: "was here before the square"}
+- {who: LILLIPUP, at: [30, 35], does: stands, path: [], face: down, shy: 3, why: "waits outside the inn"}
+- {who: INDEEDEE, at: [16, 43], does: stands, path: [], face: left, shy: 3, why: "holds the door for people"}
+- {who: KECLEON, at: [53, 36], does: stands, path: [], face: down, shy: 3, why: "runs the other shop"}
+- {who: AIPOM, at: [33, 7], does: stands, path: [], face: right, shy: 3, why: "up and down the limb all day"}
+- {who: AIPOM, at: [38, 9], does: stands, path: [], face: left, shy: 3, why: "and so is this"}
+- {who: LEAVANNY, at: [56, 15], does: stands, path: [], face: down, shy: 3, why: "mends the leaves that get torn"}
+- {who: HOOTHOOT, at: [57, 14], does: sleeps, path: [], face: down, shy: 3, why: "sleeps under the one shoot"}
+- {who: GREEDENT, at: [53, 16], does: grazes, path: [], face: down, shy: 3, why: "gathers what falls"}
+- {who: PACHIRISU, at: [40, 28], does: stands, path: [], face: down, shy: 3, why: "has the window over the chandler"}
+- {who: TANGELA, at: [58, 45], does: grazes, path: [], face: down, shy: 3, why: "in the kitchen gardens"}

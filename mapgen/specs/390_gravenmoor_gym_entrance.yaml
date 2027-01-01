@@ -149,9 +149,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("MORWEN''S LECTERN — Inscribed in a steady Warden''s hand:"))
+    - {script: 'pbMessage(_INTL("ALTHEA GREAVES''S LECTERN — Inscribed in a steady Warden''s hand:"))
 
-        pbMessage(_INTL("\"I. Keep him. (West)  II. Keep the other one. (North)  III. Keep the ferryman''s lamp lit. (East)  IV. I will carry the name. — M. (South)\""))'}
+        pbMessage(_INTL("\"I. Keep him. (West)  II. Keep the other one. (North)  III. Keep the ferryman''s lamp lit. (East)  IV. I will carry the name. — A. (South)\""))'}
 - type: event
   name: Chapel Candle West
   at: [17, 15]
@@ -169,7 +169,7 @@ events:
         \ 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0) if defined?(pfm_set)\n    $game_map.events.each_value\
         \ do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\")\n    end\n    $game_map.need_refresh = true\n\
         \    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16) rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"\
-        A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North, East, South.\"))\n  end\nend"}
+        A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North, East, South.\"))\n  end\nend"}
   - cond: {self: A}
     graphic: {sprite: pf_g14_candle, dir: right}
     trigger: action
@@ -184,7 +184,7 @@ events:
         \ 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0) if defined?(pfm_set)\n    $game_map.events.each_value\
         \ do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\")\n    end\n    $game_map.need_refresh = true\n\
         \    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16) rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"\
-        A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North, East, South.\"))\n  end\nend"}
+        A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North, East, South.\"))\n  end\nend"}
   - cond: {switch: 372}
     graphic: {sprite: pf_g14_candle, dir: right}
     trigger: action
@@ -199,7 +199,7 @@ events:
         \ 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0) if defined?(pfm_set)\n    $game_map.events.each_value\
         \ do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\")\n    end\n    $game_map.need_refresh = true\n\
         \    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16) rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"\
-        A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North, East, South.\"))\n  end\nend"}
+        A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North, East, South.\"))\n  end\nend"}
 - type: event
   name: Chapel Candle North
   at: [19, 13]
@@ -217,7 +217,7 @@ events:
         \ pbReceiveItem(:MAGICALSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0)\
         \ if defined?(pfm_set)\n    $game_map.events.each_value do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\"\
         )\n    end\n    $game_map.need_refresh = true\n    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16)\
-        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North,\
+        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North,\
         \ East, South.\"))\n  end\nend"}
   - cond: {self: A}
     graphic: {sprite: pf_g14_candle, dir: right}
@@ -233,7 +233,7 @@ events:
         \ pbReceiveItem(:MAGICALSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0)\
         \ if defined?(pfm_set)\n    $game_map.events.each_value do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\"\
         )\n    end\n    $game_map.need_refresh = true\n    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16)\
-        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North,\
+        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North,\
         \ East, South.\"))\n  end\nend"}
   - cond: {switch: 372}
     graphic: {sprite: pf_g14_candle, dir: right}
@@ -249,7 +249,7 @@ events:
         \ pbReceiveItem(:MAGICALSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0)\
         \ if defined?(pfm_set)\n    $game_map.events.each_value do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\"\
         )\n    end\n    $game_map.need_refresh = true\n    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16)\
-        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North,\
+        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North,\
         \ East, South.\"))\n  end\nend"}
 - type: event
   name: Chapel Candle East
@@ -268,7 +268,7 @@ events:
         \ pbReceiveItem(:MAGICALSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0)\
         \ if defined?(pfm_set)\n    $game_map.events.each_value do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\"\
         )\n    end\n    $game_map.need_refresh = true\n    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16)\
-        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North,\
+        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North,\
         \ East, South.\"))\n  end\nend"}
   - cond: {self: A}
     graphic: {sprite: pf_g14_candle, dir: right}
@@ -284,7 +284,7 @@ events:
         \ pbReceiveItem(:MAGICALSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0)\
         \ if defined?(pfm_set)\n    $game_map.events.each_value do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\"\
         )\n    end\n    $game_map.need_refresh = true\n    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16)\
-        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North,\
+        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North,\
         \ East, South.\"))\n  end\nend"}
   - cond: {switch: 372}
     graphic: {sprite: pf_g14_candle, dir: right}
@@ -300,7 +300,7 @@ events:
         \ pbReceiveItem(:MAGICALSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0)\
         \ if defined?(pfm_set)\n    $game_map.events.each_value do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\"\
         )\n    end\n    $game_map.need_refresh = true\n    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16)\
-        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North,\
+        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North,\
         \ East, South.\"))\n  end\nend"}
 - type: event
   name: Chapel Candle South
@@ -314,12 +314,12 @@ events:
     - {script: "if $game_switches[372]\n  pbSEPlay(\"Anim/HealBell\", 60, 118) rescue nil\n  $game_screen.start_flash(Color.new(255, 224, 150, 70), 8) if $game_screen\n\
         else\n  st = (defined?(pfm_get) ? pfm_get(:g14_chapel_seq).to_i : 0)\n  if st == 3\n    pbSEPlay(\"Anim/HealBell\", 75, 95 + st * 8) rescue nil\n    $game_screen.start_flash(Color.new(255,\
         \ 224, 150, 100), 10) if $game_screen\n    pfm_set(:g14_chapel_seq, 4) if defined?(pfm_set)\n    $game_self_switches[[390, @event_id, \"A\"]] = true\n   \
-        \ $game_map.need_refresh = true\n    pbMessage(_INTL(\"Carved on the candlestick: \\\"IV. I will carry the name. — M.\\\"\"))\n    if 3 == 3\n      $game_switches[372]\
+        \ $game_map.need_refresh = true\n    pbMessage(_INTL(\"Carved on the candlestick: \\\"IV. I will carry the name. — A.\\\"\"))\n    if 3 == 3\n      $game_switches[372]\
         \ = true\n      pbSEPlay(\"Anim/HealBell\", 90, 125) rescue nil\n      $game_screen.start_flash(Color.new(255, 232, 170, 170), 18) if $game_screen\n     \
         \ pbReceiveItem(:MAGICALSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0)\
         \ if defined?(pfm_set)\n    $game_map.events.each_value do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\"\
         )\n    end\n    $game_map.need_refresh = true\n    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16)\
-        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North,\
+        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North,\
         \ East, South.\"))\n  end\nend"}
   - cond: {self: A}
     graphic: {sprite: pf_g14_candle, dir: right}
@@ -330,12 +330,12 @@ events:
     - {script: "if $game_switches[372]\n  pbSEPlay(\"Anim/HealBell\", 60, 118) rescue nil\n  $game_screen.start_flash(Color.new(255, 224, 150, 70), 8) if $game_screen\n\
         else\n  st = (defined?(pfm_get) ? pfm_get(:g14_chapel_seq).to_i : 0)\n  if st == 3\n    pbSEPlay(\"Anim/HealBell\", 75, 95 + st * 8) rescue nil\n    $game_screen.start_flash(Color.new(255,\
         \ 224, 150, 100), 10) if $game_screen\n    pfm_set(:g14_chapel_seq, 4) if defined?(pfm_set)\n    $game_self_switches[[390, @event_id, \"A\"]] = true\n   \
-        \ $game_map.need_refresh = true\n    pbMessage(_INTL(\"Carved on the candlestick: \\\"IV. I will carry the name. — M.\\\"\"))\n    if 3 == 3\n      $game_switches[372]\
+        \ $game_map.need_refresh = true\n    pbMessage(_INTL(\"Carved on the candlestick: \\\"IV. I will carry the name. — A.\\\"\"))\n    if 3 == 3\n      $game_switches[372]\
         \ = true\n      pbSEPlay(\"Anim/HealBell\", 90, 125) rescue nil\n      $game_screen.start_flash(Color.new(255, 232, 170, 170), 18) if $game_screen\n     \
         \ pbReceiveItem(:MAGICALSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0)\
         \ if defined?(pfm_set)\n    $game_map.events.each_value do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\"\
         )\n    end\n    $game_map.need_refresh = true\n    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16)\
-        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North,\
+        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North,\
         \ East, South.\"))\n  end\nend"}
   - cond: {switch: 372}
     graphic: {sprite: pf_g14_candle, dir: right}
@@ -346,12 +346,12 @@ events:
     - {script: "if $game_switches[372]\n  pbSEPlay(\"Anim/HealBell\", 60, 118) rescue nil\n  $game_screen.start_flash(Color.new(255, 224, 150, 70), 8) if $game_screen\n\
         else\n  st = (defined?(pfm_get) ? pfm_get(:g14_chapel_seq).to_i : 0)\n  if st == 3\n    pbSEPlay(\"Anim/HealBell\", 75, 95 + st * 8) rescue nil\n    $game_screen.start_flash(Color.new(255,\
         \ 224, 150, 100), 10) if $game_screen\n    pfm_set(:g14_chapel_seq, 4) if defined?(pfm_set)\n    $game_self_switches[[390, @event_id, \"A\"]] = true\n   \
-        \ $game_map.need_refresh = true\n    pbMessage(_INTL(\"Carved on the candlestick: \\\"IV. I will carry the name. — M.\\\"\"))\n    if 3 == 3\n      $game_switches[372]\
+        \ $game_map.need_refresh = true\n    pbMessage(_INTL(\"Carved on the candlestick: \\\"IV. I will carry the name. — A.\\\"\"))\n    if 3 == 3\n      $game_switches[372]\
         \ = true\n      pbSEPlay(\"Anim/HealBell\", 90, 125) rescue nil\n      $game_screen.start_flash(Color.new(255, 232, 170, 170), 18) if $game_screen\n     \
         \ pbReceiveItem(:MAGICALSEED, 2)\n      pbReceiveItem(:SPELLTAG, 1)\n      $game_map.need_refresh = true\n    end\n  else\n    pfm_set(:g14_chapel_seq, 0)\
         \ if defined?(pfm_set)\n    $game_map.events.each_value do |ev|\n      $game_self_switches[[390, ev.id, \"A\"]] = false if ev.name.start_with?(\"Chapel Candle\"\
         )\n    end\n    $game_map.need_refresh = true\n    pbSEPlay(\"Wind\", 75, 110) rescue nil\n    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16)\
-        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Morwen's lectern to light them in prayer order: West, North,\
+        \ rescue nil\n    pbWait(0.35)\n    pbMessage(_INTL(\"A cold draft snuffs the chapel flames — read Althea's lectern to light them in prayer order: West, North,\
         \ East, South.\"))\n  end\nend"}
 - type: event
   name: Gym Statue West

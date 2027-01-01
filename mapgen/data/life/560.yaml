@@ -9,7 +9,7 @@
 - {who: WINGULL, at: [39, 1], does: sleeps, path: [], face: left, shy: 3, why: "riding on it"}
 - {who: SEALEO, at: [28, 1], does: sleeps, path: [], face: right, shy: 3, why: "hauled out on the pack"}
 - {who: SPHEAL, at: [30, 1], does: stands, path: [], face: left, shy: 3, why: "hers"}
-- {who: SEEL, at: [45, 0], does: stands, path: [], face: down, shy: 3, why: "on a floe that is going the wrong way"}
+- {who: SEEL, at: [45, 1], does: stands, path: [], face: down, shy: 3, why: "on a floe that is going the wrong way"}
 - {who: TAUROS, at: [46, 11], does: stands, path: [], face: up, shy: 3, why: "it pulled the wagon this far and has found out what is in it: licking the salt"}
 - {who: SKITTY, at: [8, 22], does: stands, path: [], face: up, shy: 3, why: "after the picnic"}
 - {who: SPHEAL, at: [59, 21], does: stands, path: [], face: left, shy: 3, why: "the fur-trader's. It came down the whole causeway on the sled and stopped when the salt did"}

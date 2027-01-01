@@ -11,8 +11,8 @@ from natural.sketch import *
 # ---- how high.  The dune, line by line, each with its own corners: a long back to the west where the wind comes from, and a wall to the east where it lets go of the sand
 U = Canvas(110, 80, '0')
 up = lambda k, *p: U.area(k, (-2, -2), *p)
-up('1', (-2, 60), (5, 60), (12, 57), (19, 55), (28, 54), (33, 55), (39, 55), (46, 55), (54, 56), (62, 58), (70, 57), (78, 54), (86, 53), (94, 52), (100, 49), (106, 46), (112, 46), (112, -2))
-up('2', (-2, 57), (5, 57), (11, 54), (18, 51), (26, 51), (32, 52), (39, 52), (46, 54), (54, 55), (62, 56), (70, 55), (78, 53), (86, 51), (94, 50), (100, 47), (105, 45), (112, 45), (112, -2))
+up('1', (-2, 53), (3, 53), (5, 55), (8, 57.6), (12, 57), (19, 55), (28, 54), (33, 55), (39, 55), (46, 55), (54, 56), (62, 58), (70, 57), (78, 54), (86, 53), (94, 52), (100, 49), (106, 46), (112, 46), (112, -2))
+up('2', (-2, 52), (3, 52), (6, 53.6), (11, 54), (18, 51), (26, 51), (32, 52), (39, 52), (46, 54), (54, 55), (62, 56), (70, 55), (78, 53), (86, 51), (94, 50), (100, 47), (105, 45), (112, 45), (112, -2))
 up('3', (-2, 50), (4, 50), (10, 47), (17, 46), (24, 47), (30, 50), (39, 50), (45, 52), (54, 54), (60, 54), (68, 53), (76, 52), (84, 50), (94, 48), (99, 45), (103, 42), (108, 41), (112, 41), (112, -2))
 up('4', (-2, 47), (5, 47), (10, 45), (17, 43), (25, 45), (31, 44), (39, 44), (43, 47), (48, 49), (56, 49), (62, 51), (74, 51), (83, 49), (94, 47), (98, 44), (102, 41), (107, 40), (112, 40), (112, -2))
 up('5', (-2, 33), (6, 34), (13, 32), (21, 31), (24, 34), (32, 34), (38, 32), (46, 30), (52, 29), (55, 29), (57, 31), (63, 31), (66, 29), (72, 27), (76, 22), (77, 14), (79, 6), (77, -2))
@@ -23,7 +23,7 @@ up('9', (27, -2), (28, 5), (32, 9), (33, 14), (40, 14), (43, 18), (49, 21), (58,
 up('A', (37, -2), (39, 5), (41, 10), (47, 10), (49, 16), (51, 20), (58, 20), (63, 18), (67, 14), (70, 8), (70, -2))
 U.area('5', (81, -2), (87, 5), (98, 8), (103, 12), (103, 21), (101, 24), (103, 28), (107, 29), (112, 29), (112, -2)); U.area('6', (86, -2), (91, 3), (100, 6), (105, 10), (106, 20), (103, 23), (105, 26), (109, 28), (112, 28), (112, -2))                                  # the chalk, coming in from Lacecliff
 U.area('B', (49, -2), (57, -2), (58, 5), (55, 8), (51, 8), (49, 4)); U.area('C', (50, -2), (56, -2), (57, 4), (55, 7), (52, 7), (50, 3)); U.area('5', (54, 40), (58, 38), (63, 40), (63, 45), (56, 45), (54, 43))                                     # the beacon's own mound; a hump by the players' camp
-U.area('1', (-2, 66), (5, 66), (10, 69), (9, 73), (4, 75), (-2, 75)); U.area('2', (-2, 68), (3, 68), (6, 70), (4, 73), (-2, 73)); U.area('1', (25, 67), (31, 65), (37, 66), (39, 68), (34, 71), (27, 71)); U.area('1', (39, 58), (43, 57), (48, 58), (46, 60), (40, 61)); U.area('1', (57, 63), (62, 60), (69, 60), (67, 63), (60, 65))      # young dunes on the shore
+U.area('1', (3, 68), (7, 67.6), (11, 69), (10, 73), (5, 75), (2, 72)); U.area('2', (4, 69), (7, 69), (9, 70.6), (6, 73), (4, 72)); U.area('1', (25, 67), (31, 65), (37, 66), (39, 68), (34, 71), (27, 71)); U.area('1', (39, 58), (43, 57), (48, 58), (46, 60), (40, 61)); U.area('1', (57, 63), (62, 60), (69, 60), (67, 63), (60, 65))      # young dunes on the shore
 hts = np.vectorize(lambda c: int(c, 16))(U.g)
 # ---- what lies on it
 d = Canvas(110, 80, '.')
@@ -84,4 +84,10 @@ L('MAREEP', 28, 68, 'grazes', why='the marram shepherd\'s, fat on salt grass'); 
 L('GOSSIFLEUR', 60, 34, 'flies', path=[(50, 32), (40, 30), (30, 26), (45, 33)], face='left', why='bowling along on the wind'); L('GOSSIFLEUR', 63, 33, 'flies', path=[(53, 31), (43, 29), (33, 25), (48, 32)], face='left', why='after its sister')
 L('MEOWTH', 84, 41, 'stands', face='left', why='looking into the players\' hampers'); L('MIMEJR', 74, 46, 'stands', face='up', why='knows every line of the play')
 L('MUDSDALE', 102, 37, 'stands', face='left', why='in the shafts, waiting for the gate like everybody else'); L('NACLI', 105, 38, 'grazes', why='follows the salt carts'); L('NACLI', 108, 38, 'stands', face='left', why='follows the salt carts')
+# ---- the town's salt has got out on to the sand: the last pan is half here, and it has bleached the sand round it
+for y in range(62, 68):
+    for x in (0, 1): h.tile('brine_' + ({62: 'n', 67: 's'}.get(y, '') + 'e' * x or 'c'), (x, y))
+wet = Canvas(110, 80, '.'); wet.area('w', (-2, 53), (3, 53.6), (5, 57), (4, 60), (5.6, 63), (4, 66), (5, 69), (2, 71), (-2, 71)); wet = (wet.g == 'w') & (h.ht == 0); ws = shapes(wet); h.raws += [(1, int(x), int(y), K.P1('cs_wet_%02d' % ws[y, x])) for y, x in np.argwhere(wet) if (int(x), int(y)) not in h.roles()]
+for n, x, y in (('hb_salt0', 2, 61), ('cs_wrack1', 4, 58), ('cs_shell0', 1, 57)): h.put(n, x, y)
+h.noplant[25:28, 108:110] = True                                                                 # a pine here would have half of itself in Lacecliff's rock
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

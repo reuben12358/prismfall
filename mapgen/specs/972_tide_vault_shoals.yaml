@@ -10,7 +10,7 @@ metadata:
   Outdoor: true
   MapPosition: [0, 33, 18]
 biome: city
-tileset: 55
+tileset: 66
 events:
 - type: warp
   name: West Pier to Breakwater Reach 1

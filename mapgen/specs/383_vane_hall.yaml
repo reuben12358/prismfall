@@ -149,10 +149,10 @@ events:
     move: fixed
     commands:
     - {script: "if $player && $player.badge_count >= 17\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:SCIZORITE, \"A red stone on a velvet stand. The card\
-        \ under it is in big childish capitals: MUMS. DONT TOUCH. - K.\")\n  else\n    pbMessage(_INTL(\"A red stone on a velvet stand. The card under it is in big\
-        \ childish capitals: MUMS. DONT TOUCH. - K.\"))\n    pbReceiveItem(:SCIZORITE)\n  end\n  if got\n    $game_self_switches[[383, @event_id, \"A\"]] = true\n\
-        \    $game_map.need_refresh = true\n  end\nelse\n  pbMessage(_INTL(\"Morwen Vane's velvet trophy stand holds a gleaming crimson Mega Stone. The card underneath\
-        \ reads: 'MUMS. DONT TOUCH. - K.' (Requires 17 Badges.)\"))\nend"}
+        \ under it is in steady charcoal: FOR YSOLDE, WHEN THE CANDLES HOLD. - A.G.\")\n  else\n    pbMessage(_INTL(\"A red stone on a velvet stand. The card under\
+        \ it is in steady charcoal: FOR YSOLDE, WHEN THE CANDLES HOLD. - A.G.\"))\n    pbReceiveItem(:SCIZORITE)\n  end\n  if got\n    $game_self_switches[[383, @event_id,\
+        \ \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelse\n  pbMessage(_INTL(\"Althea Greaves's velvet trophy stand holds a gleaming crimson Mega Stone.\
+        \ The card reads: 'FOR YSOLDE, WHEN THE CANDLES HOLD. - A.G.' (Requires 17 Badges.)\"))\nend"}
   - cond: {self: A}
     trigger: touch
     commands: []
@@ -185,7 +185,7 @@ events:
   name: Morwen Vane Trophy Case
   at: [26, 17]
   post: false
-  text: 'MORWEN VANE''S TROPHY CASE — Ribboned medals from the Crownhaven Festival and a velvet stand labelled in thick crayon: ''MUMS. DONT TOUCH. - K.'''
+  text: ALTHEA GREAVES'S TROPHY CASE — Ribboned medals from the Crownhaven Festival and a velvet stand etched with Ysolde's first candle-mark.
 - type: event
   name: Vane Hall (entrance)
   pages:

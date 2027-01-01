@@ -73,8 +73,12 @@ events:
   - graphic: {sprite: NPC 12, dir: left}
     trigger: action
     move: fixed
-    commands: ['Observer Tobin: Two Imprints at full draw and a Bleed dome at the meeting point. I''ve never seen the needle do that.', 'Observer Tobin: Dr. Quent
-        says we were never here. I''ve written that down too.']
+    commands:
+    - if: Prismfall::Tallies.ruin?
+      then: ['Observer Tobin: The basin never lit. The needles went flat when the Rift tore open, and nothing down there came back up.', 'Observer Tobin: The Directorate
+          still says we were never up here. Nobody''s left to argue.']
+      else: ['Observer Tobin: Two legendary flares at full draw, and the dune-glass fused clean across the basin. I''ve never seen the needle pin like that.', 'Observer
+          Tobin: The Directorate says we were never up here. I''ve logged that in the ledger too.']
 - type: event
   name: Telegraphist
   at: [27, 9]
@@ -83,12 +87,16 @@ events:
     trigger: action
     move: fixed
     commands: ['Telegraphist: Tap tap tap. Lumen Spire wants it in words of one syllable. ''IT WORKED.'' That''s three.']
-- type: sign
+- type: event
   name: The rim
   at: [17, 3]
-  post: false
-  text: 'From the north rim the whole battlefield is spread out below: the white trench-lines, the red camp, the Steamline''s steam, and the glass where the beams
-    met, still smoking.'
+  pages:
+  - trigger: action
+    commands:
+    - if: Prismfall::Tallies.ruin?
+      then: ['From the north rim the empty basin spreads out below: cold trenches, struck tents, and unbroken ash-dunes where a clash never came.']
+      else: ['From the north rim the whole battlefield is spread out below: the white trench-lines, the red camp, the Steamline''s steam, and the glass where the
+          beams met, still smoking.']
 - type: sign
   name: Dial-box
   at: [9, 13]

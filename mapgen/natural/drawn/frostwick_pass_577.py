@@ -30,6 +30,7 @@ G = lambda *p: d.area('"', *p, on='.')
 G((14, 32), (25, 31), (28, 28), (32, 28), (32, 35), (24, 37), (14, 36)); G((36, 25), (42, 23), (47, 25), (44, 30), (40, 34), (36, 35)); G((63, 26), (66, 30), (67, 38), (64, 42), (61, 40), (63, 34)); G((6, 54), (15, 51), (22, 53), (22, 56), (13, 60), (6, 60))
 G((25, 13), (33, 15), (36, 17), (35, 20), (30, 18), (26, 14)); G((39, 12), (42, 15), (42, 23), (39, 22)); G((58, 56), (65, 55), (65, 57), (61, 62), (60, 66), (57, 67), (58, 61)); G((27, 86), (31, 88), (31, 92), (27, 93)); G((41, 82), (47, 83), (46, 87), (43, 87), (39, 91), (37, 90))
 G((22, 65), (25, 65), (25, 71), (22, 71)); G((36, 44), (39, 46), (39, 48), (35, 48))
+inlet = Canvas(72, 96, '.'); inlet.area('w', (-2, 54.6), (2, 55), (4, 56.6), (4.6, 59), (3, 60.4), (2, 62), (-2, 62)); inlet = inlet.g == 'w'; d.g[inlet] = '.'
 COVER = d.text()
 h = Sketch(72, 96, 52, rock('slate'), "0-95| 0", COVER, {}, wood=['x_pine_snow'], pitch=(2, 2), water=('auto', 'Frozen Pond', 'pf'), roads=[('auto', 'Packed Snow', 'pf')], steps='slate', tall=8331, shade='s', hedge='snow', ground=10395)
 h.ridges = True
@@ -55,7 +56,7 @@ ring(8, (52, -2), (53, 2), (57, 7), (62, 10), (68, 11), (72, 15), (74, 22), (74,
 ring(4, (-2, -2), (16, -2), (16, 3), (13, 3), (12, 9), (16, 13), (15, 18), (9, 22), (4, 24), (-2, 25)); ring(5, (-2, -2), (15, -2), (15, 2), (11, 2), (10, 10), (13, 14), (12, 17), (7, 20), (-2, 22)); ring(6, (-2, -2), (14, -2), (14, 1), (10, 1), (8, 11), (10, 14), (8, 17), (3, 18), (-2, 19))
 ring(4, (20, -2), (28, -2), (26, 2), (23, 3), (20, 3)); ring(5, (21, -2), (27, -2), (25, 1), (23, 2), (21, 2)); ring(6, (22, -2), (25, -2), (24, 1), (22, 1))
 # ---- a shoulder of rock in the trees across from the bothy
-ring(1, (62, 88), (67, 84), (74, 83), (74, 98), (60, 98)); ring(2, (63, 89), (68, 85), (74, 84), (74, 98), (62, 98)); ring(3, (66, 90), (70, 87), (74, 86), (74, 98), (65, 98))
+ring(1, (61, 88.5), (66, 84), (74, 82), (74, 94), (69, 93.6), (63, 92.5)); ring(2, (63, 89), (68, 85), (74, 83.4), (74, 92.6), (69, 92), (65, 91)); ring(3, (67, 89), (70, 86.4), (74, 85), (74, 91), (69, 90.4))
 h.settle(); h.wet &= h.ht <= 3
 # ---- the ridge and the mountain are bare rock, but for the snow the peak keeps
 bare = (h.ht >= 4) & h.box(0, 45, 71, 75); bare |= h.ht >= 6; bare &= ~h.box(0, 0, 30, 30); h.rocky |= bare & (h.ht < 10); h.wild &= ~bare
@@ -109,4 +110,10 @@ L('SAWSBUCK_3', 30, 24, 'stands', face='right', why='stands to windward of the y
 L('DELIBIRD', 28, 39, 'walks', [(28, 39), (14, 38)], face='left', why='carrying something to Frostwick; it is always carrying something to Frostwick')
 L('SNOM', 13, 34, 'sleeps', why='on the border, where nobody can say whose it is')
 L('CORVIKNIGHT', 30, 55, 'flies', [(30, 55), (45, 52), (56, 50), (45, 60)], face='right', why='rides the wind that comes up the ridge')
+# ---- the end of Frostwick's harbour comes in under the trees
+si = shapes(inlet); h.raws += [(1, int(x), int(y), RC.vauto('rejuvenation', 'KristilineWatersFrozen', 0) + int(si[y, x])) for y, x in np.argwhere(inlet)]
+# ---- the last of the packed snow: from here down feet have gone through to the road, and it's the same sand it is on the Rise
+thin = Canvas(72, 96, '.'); thin.area('r', (30, 90), (31, 89), (32.4, 89), (32.4, 91), (34, 91), (34, 98), (30, 98)); thin = (thin.g == 'r') & (h.c == '_'); ts_ = shapes(thin); PACKED = RC.vauto('pf', 'Packed Snow', 0)
+for y, x in np.argwhere(thin): h.raws += [(0, int(x), int(y), PACKED if y < 93 else 10395), (1, int(x), int(y), K.P1('cs_wet_%02d' % ts_[y, x]))]
+for n, x, y in (('fw_drift0', 29, 93), ('fw_drift2', 37, 92), ('fw_drift0', 34, 95), ('gr_tuft1', 35, 90), ('gr_tuft2', 29, 90), ('gr_tuft0', 38, 94)): h.put(n, x, y)
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

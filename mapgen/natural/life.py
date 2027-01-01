@@ -23,6 +23,7 @@ DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'l
 DOES = ('stands', 'walks', 'grazes', 'sleeps', 'bolts', 'swims', 'flies')
 FACE = {'down': 2, 'left': 4, 'right': 6, 'up': 8}
 WATER = (5, 6, 7, 8, 9)
+SHADE = frozenset(__import__('json').load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'data', 'house_tiles.json')))['shade'])   # the tiles that are a building's shadow (tools/art/hand_houses.py)
 WAY = {'D': (0, 1, 2), 'L': (-1, 0, 4), 'R': (1, 0, 6), 'U': (0, -1, 8)}
 SPRITES = '/home/claude/ref/ebdx/Graphics/Characters/Followers'
 
@@ -72,11 +73,11 @@ class Ground:
         return True
 
     def water(self, x, y, bit=0):
-        """open water: nothing built over it, no rock in it"""
+        """open water: nothing built over it, no rock in it.  A building's shadow lying on it builds nothing (the Quagsire under the Barbican's wall, 284)"""
         if not self.on(x, y): return False
         for z in (2, 1, 0):
             t = int(self.L[z, y, x])
-            if t == 0: continue
+            if t == 0 or t in SHADE: continue
             if self.tag[t] in WATER: return True
             if self.pas[t] & 15 or self.pri[t] == 0: return False
         return False

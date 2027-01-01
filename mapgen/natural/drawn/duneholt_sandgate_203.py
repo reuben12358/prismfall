@@ -16,7 +16,7 @@ W = lambda k, *p: U.area(k, *p)
 W('1', (-2, -2), (18, -2), (18, 3), (17, 5), (17, 11), (12, 11), (12, 8), (11, 5), (4, 5), (3, 7), (3, 10), (1, 13), (-2, 13)); W('1', (22, -2), (22, 4), (23, 6), (23, 11), (27, 11), (27, 7), (28, 5), (34, 5), (36, 6), (42, 6), (42, -2))
 W('2', (-2, -2), (17, -2), (17, 3), (16, 5), (16, 10), (13, 10), (13, 7), (12, 4), (3, 4), (2, 6), (2, 9), (0, 11), (-2, 11)); W('2', (23, -2), (23, 4), (24, 6), (24, 10), (26, 10), (26, 6), (27, 4), (35, 4), (37, 5), (42, 5), (42, -2))
 W('3', (-2, -2), (16, -2), (16, 3), (15, 5), (15, 9), (14, 9), (14, 6), (13, 3), (2, 3), (1, 5), (-1, 8), (-2, 8)); W('3', (24, -2), (24, 5), (26, 6), (26, 3), (42, 3), (42, -2))
-W('4', (-2, -2), (15, -2), (14, 2), (10, 2), (5, 1), (1, 2), (-2, 4)); W('4', (26, -2), (27, 2), (31, 1), (35, 2), (42, 2), (42, -2))
+W('4', (-2, -2), (15, -2), (15, 2), (1, 2), (-2, 4)); W('4', (26, -2), (26, 2), (42, 2), (42, -2))
 # ---- then the sand: what came over the arch in the last storm, and the old drift in the corner
 D = Canvas(40, 24, '0')
 D.area('1', (34, 6), (33, 10), (34, 14), (33, 18), (30, 19), (28, 21), (25, 21), (23, 23), (23, 26), (42, 26), (42, 6)); D.area('2', (36, 7), (35, 11), (36, 15), (34, 20), (31, 21), (28, 23), (26, 24), (25, 26), (42, 26), (42, 7)); D.area('3', (38, 9), (37, 13), (38, 17), (36, 21), (33, 22), (30, 26), (42, 26), (42, 9))
@@ -55,4 +55,5 @@ L('HIPPOPOTAS', 17, 20, 'sleeps', face='right', why='likes the sand where it is'
 L('MEOWTH', 28, 11, 'stands', face='up', why='waiting for a date to fall off the oven tray'); L('GROWLITHE', 25, 14, 'stands', face='left', why='the gate guard brings her to work')
 L('MANDIBUZZ', 12, 9, 'flies', path=[(16, 13), (11, 17), (7, 12)], face='right', why='going round and round over the queue, because you never know')
 L('HELIOPTILE', 7, 13, 'stands', face='down', why='charging up on the hot stone in front of the guardhouse')
+h.raws += [(1, x, 0, 27489) for x in (*range(0, 14), *range(27, 40))] + [(1, 14, 0, 27490), (1, 26, 0, 27488)] + [(2, x, 0, 505) for x in (*range(1, 15), *range(26, 40))]         # the back of it: there's lower ground behind, but it's on the other map
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

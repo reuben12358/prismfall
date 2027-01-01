@@ -1,0 +1,19 @@
+# Who lives on map 208.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HOUNDSTONE, at: [25, 13], does: sleeps, path: [], face: left, shy: 3, why: "somebody's dog.  Still is"}
+- {who: POLTEAGEIST, at: [17, 13], does: stands, path: [], face: left, shy: 3, why: "keeps it warm, in case the meeting stops for tea"}
+- {who: CHATOT, at: [24, 10], does: stands, path: [], face: left, shy: 3, why: "reading back the minutes"}
+- {who: MIMIKYU, at: [30, 13], does: stands, path: [], face: down, shy: 3, why: "sits at the end of the bench.  If you count quickly, it counts"}
+- {who: PAWNIARD, at: [18, 16], does: stands, path: [], face: down, shy: 3, why: "changes the guard every hour.  There's only one of it, so that takes a while"}
+- {who: COMFEY, at: [15, 16], does: flies, path: [[16, 17]], face: right, shy: 3, why: "brings flowers for the one that asked for nothing.  Nobody has told it"}
+- {who: SABLEYE, at: [27, 17], does: stands, path: [], face: up, shy: 3, why: "it was like that when it got here"}
+- {who: KLEFKI, at: [18, 34], does: stands, path: [], face: right, shy: 3, why: "has all eighteen keys, and nobody has ever asked for one"}
+- {who: XATU, at: [30, 19], does: stands, path: [], face: right, shy: 3, why: "looks down the gallery with the rest of them.  Already knows who's coming"}
+- {who: BRONZONG, at: [35, 18], does: stands, path: [], face: down, shy: 3, why: "the bell.  It came with the job"}
+- {who: SUDOWOODO, at: [33, 17], does: stands, path: [], face: down, shy: 3, why: "the only one of the gardener's that never wanted watering"}
+- {who: LITWICK, at: [39, 18], does: stands, path: [], face: down, shy: 3, why: "not one of the candles.  Hasn't said"}
+- {who: FRILLISH, at: [21, 20], does: swims, path: [[23, 22]], face: down, shy: 3, why: "there's always been one in the spring.  Whether it's always been this one, nobody likes to ask"}
+- {who: GLAMEOW, at: [8, 9], does: sleeps, path: [], face: down, shy: 3, why: "on the last bit of carpet before the stone starts"}
+- {who: DUSKULL, at: [12, 22], does: stands, path: [], face: left, shy: 3, why: "likes hearing her do the voices.  She nearly has the ninth"}
+- {who: BALTOY, at: [7, 19], does: stands, path: [], face: down, shy: 3, why: "going round, the way they do, in the one place with nothing on the floor"}
+- {who: GURDURR, at: [34, 25], does: stands, path: [], face: up, shy: 3, why: "does the straight bits.  Doesn't ask who it's for"}
+- {who: DWEBBLE, at: [36, 29], does: stands, path: [], face: left, shy: 3, why: "trying on the offcuts"}

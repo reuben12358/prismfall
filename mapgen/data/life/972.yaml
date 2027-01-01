@@ -1,0 +1,27 @@
+# Who lives on map 972.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: EXEGGUTOR, at: [5, 24], does: stands, path: [], face: down, shy: 3, why: "came ashore as a coconut, three summers ago"}
+- {who: EXEGGUTOR, at: [43, 14], does: stands, path: [], face: left, shy: 3, why: "so did this"}
+- {who: EXEGGCUTE, at: [9, 5], does: stands, path: [], face: down, shy: 3, why: "has just landed"}
+- {who: EXEGGCUTE, at: [27, 28], does: stands, path: [], face: right, shy: 3, why: "looking for somewhere to come up"}
+- {who: TROPIUS, at: [40, 7], does: grazes, path: [], face: down, shy: 3, why: "what is left of the leaves is its"}
+- {who: MANTINE, at: [6, 16], does: swims, path: [[24, 10]], face: down, shy: 3, why: "goes round and round where it is warm"}
+- {who: REMORAID, at: [5, 18], does: swims, path: [[23, 12]], face: down, shy: 3, why: "wherever the Mantine goes"}
+- {who: DONDOZO, at: [24, 17], does: swims, path: [[18, 19]], face: down, shy: 3, why: "too big to come any closer in"}
+- {who: TATSUGIRI, at: [22, 18], does: swims, path: [[17, 21]], face: down, shy: 3, why: "does the talking for the Dondozo"}
+- {who: TATSUGIRI, at: [33, 35], does: stands, path: [], face: down, shy: 3, why: "has nobody to talk for"}
+- {who: WALREIN, at: [36, 44], does: sleeps, path: [], face: down, shy: 3, why: "the rock is his"}
+- {who: SEALEO, at: [34, 46], does: stands, path: [], face: right, shy: 3, why: "would like it to be hers"}
+- {who: SPHEAL, at: [40, 46], does: grazes, path: [], face: down, shy: 3, why: "rolls about on it"}
+- {who: SPHEAL, at: [31, 46], does: grazes, path: [], face: down, shy: 3, why: "rolls about on it too"}
+- {who: EISCUE, at: [63, 27], does: stands, path: [], face: down, shy: 3, why: "got off the ice here and is regretting it"}
+- {who: CETODDLE, at: [60, 21], does: grazes, path: [], face: down, shy: 3, why: "came down on the ice"}
+- {who: ARROKUDA, at: [12, 34], does: swims, path: [[30, 41]], face: down, shy: 3, why: "along the cold side of the line and never over it"}
+- {who: ARROKUDA, at: [14, 36], does: swims, path: [[32, 40]], face: down, shy: 3, why: "with the first"}
+- {who: CHINCHOU, at: [33, 29], does: swims, path: [[35, 29]], face: down, shy: 3, why: "came up the vault"}
+- {who: JELLICENT, at: [34, 30], does: swims, path: [[32, 30]], face: down, shy: 3, why: "comes up after it"}
+- {who: CASTFORM, at: [42, 25], does: stands, path: [], face: down, shy: 3, why: "stands on the line and cannot decide"}
+- {who: QUAGSIRE, at: [26, 30], does: stands, path: [], face: left, shy: 3, why: "has not noticed which side it is on"}
+- {who: TAILLOW, at: [22, 14], does: flies, path: [[36, 22], [52, 32]], face: down, shy: 3, why: "crosses here twice a year"}
+- {who: TAILLOW, at: [20, 15], does: flies, path: [[34, 23], [50, 33]], face: down, shy: 3, why: "and so did its mother"}
+- {who: TAILLOW, at: [18, 17], does: flies, path: [[32, 25], [48, 35]], face: down, shy: 3, why: "its first time over"}
+- {who: SWELLOW, at: [25, 13], does: flies, path: [[39, 21], [55, 31]], face: down, shy: 3, why: "knows the way"}

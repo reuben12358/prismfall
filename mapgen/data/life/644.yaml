@@ -1,0 +1,23 @@
+# Who lives on map 644.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NIDORINA, at: [21, 46], does: sleeps, path: [], face: down, shy: 3, why: "as near the brazier as you can get"}
+- {who: NIDORINO, at: [29, 44], does: stands, path: [], face: down, shy: 3, why: "is waiting for her, outside, where the air is; this is as far outside as she will go"}
+- {who: MURKROW, at: [10, 39], does: stands, path: [], face: right, shy: 3, why: "the big one's; it brings him things that came through the roof"}
+- {who: MURKROW, at: [13, 42], does: stands, path: [], face: up, shy: 3, why: "the big one's; it did not bring anything, and hopes that has not been noticed"}
+- {who: SKRELP, at: [7, 48], does: swims, path: [[12, 48]], face: down, shy: 3, why: "being a bit of weed"}
+- {who: MAREANIE, at: [16, 46], does: swims, path: [[15, 47]], face: down, shy: 3, why: "following a bit of weed"}
+- {who: POLIWAG, at: [11, 45], does: swims, path: [[12, 46], [9, 46]], face: down, shy: 3, why: "came in from the mere by the wrong door and is not sorry"}
+- {who: ZUBAT, at: [9, 38], does: flies, path: [[20, 41], [33, 44], [26, 47]], face: down, shy: 3, why: "this is its front door as well"}
+- {who: PORYGON, at: [29, 39], does: stands, path: [], face: left, shy: 3, turns: false, why: "Vane's; does the numbers, and does not have to breathe"}
+- {who: BOLDORE, at: [6, 29], does: stands, path: [], face: right, shy: 3, why: "Grubb's; it does not breathe either, and cannot see what he is complaining about"}
+- {who: FOONGUS, at: [7, 25], does: stands, path: [], face: down, shy: 3, why: "is a ball somebody dropped; is right next to one, for comparison"}
+- {who: PARAS, at: [11, 19], does: grazes, path: [], face: down, shy: 3, why: "on the ones that glow"}
+- {who: PARAS, at: [9, 32], does: grazes, path: [], face: down, shy: 3, why: "on the ones that glow"}
+- {who: CROAGUNK, at: [20, 32], does: stands, path: [], face: left, shy: 3, why: "spits in it, and watches it go over"}
+- {who: GOLBAT, at: [24, 26], does: flies, path: [[38, 24], [44, 18], [30, 21]], face: down, shy: 3, why: "works the wheels, when somebody is stuck at one"}
+- {who: WHIRLIPEDE, at: [41, 31], does: walks, path: [[44, 29], [42, 24]], face: down, shy: 3, why: "goes round the pump like it was told to"}
+- {who: TRUBBISH, at: [47, 27], does: stands, path: [], face: left, shy: 3, why: "has moved into the bed that cracked"}
+- {who: TRUBBISH, at: [44, 27], does: stands, path: [], face: right, shy: 3, why: "wants to"}
+- {who: KOFFING, at: [30, 19], does: flies, path: [[23, 21], [34, 18]], face: down, shy: 3, why: "filling up"}
+- {who: KOFFING, at: [24, 18], does: flies, path: [[31, 21], [22, 15]], face: down, shy: 3, why: "full"}
+- {who: HAUNTER, at: [30, 11], does: flies, path: [[25, 14], [29, 8]], face: down, shy: 3, why: "the lamps are out because it blew them out"}
+- {who: GLIMMET, at: [43, 7], does: stands, path: [], face: down, shy: 3, turns: false, why: "got in when it was a pebble; nobody else ever has"}

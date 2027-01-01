@@ -57,3 +57,25 @@
 684 | GONE | Relic Sumo Belt | | over Haul B
 684 | GONE | Item 684 | | over Haul A and then Seam C: the TM and the Hard Stone
 684 | NEW | Bridge North Derrick | 26,48 or 28,48 | you can stand on the rim beside the bottom of it. It opens nothing until it's up
+644 | LOST | * | swimming or climbing | the channels are Lock Water now: the sump can't be swum round, and what's across a dam is reached by turning the wheels (Reuben: people are meant to meet our puzzles)
+644 | GONE | Bridge | | the far squares of the three dams. They're crossed when a dam is dry, which is a switch the walk doesn't turn; before, the walk only got to them by swimming
+644 | GONE | Sluice Wheel W2 | | in the west gallery, over Dam A: the same
+644 | GONE | Hiker Grubb | | in the west gallery, over Dam A: the same
+644 | GONE | Item 644 DuskBall | | in the west gallery, over Dam A: the same
+644 | GONE | Sluice Wheel W3 | | on the east terrace, over Dam B: the same
+644 | GONE | Item (Black Sludge) | | on the east terrace, over Dam B: the same
+644 | GONE | Item 644 TM36 SludgeBomb | | in the vault, over Dams B and C: the same
+644 | GONE | Item 644 PoisonGem | | in the vault, over Dams B and C: the same
+644 | NEW | Bridge North Gas | | there's rock under the gas now, so the walk can stand on its squares. The gas itself is these eighteen events, solid until it's purged with Dam C dry; the walk doesn't count them as a gate
+644 | NEW | Descend to Miasma Caverns B1F | | across the gas: the same. Before, you could only swim there, and on foot the puzzle couldn't be finished
+644 | NEW | OA way in Miasma Caverns Soot Cellar | | across the gas: the same
+644 | NEW | Hidden 644 BlackSludge | | across the gas: the same
+644 | NEW | * | 26,6 or 28,6 | the same crossing walked the other way, up from B1F: the hall and both ways out
+765 | LOST | * | swimming gates shut or climbing falls gates shut | the three locks can't be swum round: the pit's banks are sheer and the north bridge lies along a rib (Reuben: people are meant to meet our puzzles). On foot nothing changes
+784 | LOST | * | swimming gates shut or climbing falls gates shut or swimming people in the way or climbing falls people in the way | Blast Door A can't be swum round: the grate crosses the sump on a wall they left standing. The door is an event with a picture, so "people in the way" counts it as a wall too, till Breaker A (switch 897) is thrown
+784 | GONE | * | people in the way | the same thing from nowhere at all: Blast Door A stands in the only way east until its breaker is thrown. With the door left out of the people, all four are reached on foot
+785 | LOST | * | swimming gates shut or climbing falls gates shut or swimming people in the way or climbing falls people in the way | Bulkhead A can't be swum round: the lake has one shore. The bulkhead is an event with a picture, so "people in the way" counts it as a wall too, till Relay A (switch 899) is cut
+785 | GONE | * | people in the way | the same thing from nowhere at all: Bulkhead A stands in the only way east until its relay is cut. With it left out of the people, all nine are reached on foot
+885 | NEW | * | gates shut | the south-west bridge is back: from the first floor you reach the west gallery, its lever and the Scar's door. Before, the room at the top of the stairs had no way on and nobody could climb the Ascent
+885 | LOST | * | gates shut | the crack parts the west gallery from the rest: from the summit you throw the east lever, from the Scar the west one, and then the gates are the only way across (the lead, 2026-12-31: a lever on each side, no way round)
+548 | both | * | gates shut | the Veil runs wall to wall now: you could step round the end of its five squares and miss Juno and Tamsin's goodbye (Aster, 2026-12-31; Reuben: people are meant to meet what we built)
