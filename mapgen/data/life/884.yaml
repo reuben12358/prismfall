@@ -1,0 +1,19 @@
+# Who lives on map 884.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AGGRON, at: [14, 7], does: stands, path: [], face: up, shy: 3, why: "this is its mountain and it's going to put it back.  Its grandfather started"}
+- {who: ARON, at: [15, 8], does: walks, path: [[13, 8]], face: left, shy: 3, why: "fetches a stone"}
+- {who: ARON, at: [15, 9], does: walks, path: [[13, 9]], face: left, shy: 3, why: "fetches a smaller one"}
+- {who: CONKELDURR, at: [8, 31], does: stands, path: [], face: right, shy: 3, why: "counts the columns every morning.  Six"}
+- {who: TIMBURR, at: [15, 32], does: stands, path: [], face: left, shy: 3, why: "has hold of the other end, and is waiting for somebody to say lift"}
+- {who: TIMBURR, at: [15, 30], does: stands, path: [], face: left, shy: 3, why: "is waiting for him"}
+- {who: GURDURR, at: [7, 15], does: walks, path: [[5, 16]], face: left, shy: 3, why: "carries the same beam down to the bench"}
+- {who: EXCADRILL, at: [4, 17], does: sleeps, path: [], face: down, shy: 3, why: "on its break"}
+- {who: STONJOURNER, at: [16, 33], does: stands, path: [], face: down, shy: 3, turns: false, why: "has stood itself at the end of the row and hopes nobody counts"}
+- {who: CRUSTLE, at: [37, 30], does: stands, path: [], face: down, shy: 3, why: "the fourth block along"}
+- {who: DWEBBLE, at: [36, 30], does: stands, path: [], face: right, shy: 3, why: "has found one it likes and can't get it on"}
+- {who: MACHAMP, at: [33, 20], does: stands, path: [], face: left, shy: 3, why: "stands by the loose one and gives people a hand, one each, and has two over"}
+- {who: CLAYDOL, at: [13, 5], does: stands, path: [], face: left, shy: 3, turns: false, why: "was asked to hold the light for the carvers"}
+- {who: QUAGSIRE, at: [20, 26], does: swims, path: [[20, 28], [17, 28], [17, 26]], face: down, shy: 3, why: "there are stairs down there, and it's been to the bottom of them"}
+- {who: WOOPER, at: [21, 25], does: swims, path: [[25, 25], [25, 23], [21, 23]], face: right, shy: 3, why: "isn't allowed past the block"}
+- {who: NOIBAT, at: [41, 13], does: sleeps, path: [], face: left, shy: 3, why: "hers"}
+- {who: NOIBAT, at: [38, 15], does: stands, path: [], face: down, shy: 3, why: "hers, and wants to show you"}
+- {who: CROBAT, at: [18, 5], does: flies, path: [[18, 19], [28, 25], [18, 27], [10, 22]], face: down, shy: 3, why: "came in with the river, and goes down the fall and round and back up it all day"}

@@ -22,7 +22,7 @@ d.run('_', 2, (14, 11), (22, 11), (32, 9), (42, 11), (47, 13), (51, 14), (51, 18
 d.run('_', 3, (18.5, 72), (18.5, 76), (13, 81), (13, 86), (15, 94), (18, 100), (17, 108), (14, 116), (12, 122), (12, 132)); d.run('_', 3, (13, 81), (10, 78), (5, 78))
 d.run('_', 2, (17, 97), (24, 95), (32, 95), (39, 96), (39, 98)); d.area('_', (17, 61), (20, 61), (20, 65), (17, 65)); d.run('_', 2, (37, 95), (37, 90), (36, 85), (38, 80), (37, 76))
 # ---- wood: what comes up out of the Rimewood, and stops
-d.area('#', (-2, 105), (5, 106), (9, 110), (9, 116), (7, 119), (8, 124), (9, 131), (-2, 131)); d.area('#', (21, 110), (26, 110), (28, 114), (33, 124), (33, 131), (16, 131), (17, 124), (20, 117))
+d.area('#', (-2, 105), (5, 106), (9, 110), (9, 116), (7, 119), (8, 124), (10, 127), (10, 132), (-2, 132)); d.area('#', (21, 110), (26, 110), (28, 114), (33, 122), (52, 124), (52, 132), (17, 132), (17, 124), (20, 117), (26, 110))
 d.area('.', (4, 118), (10, 117), (10, 123), (6, 123), (4, 122))
 # ---- long grass: blue in the lee, straw where the wind has it
 G = lambda k, *p: d.area(k, *p, on='.')
@@ -39,17 +39,17 @@ KEY = dict(b='tg_straw')
 h = Sketch(64, 130, 52, rock('basalt'), "0-129| 0", COVER, KEY, wood=['x_pine_snow'], water=('auto', 'Still water snow', 'reborn'), roads=[('auto', 'Packed Snow', 'pf'), ('patch', 'L_floorpatch_'), ('patch', 'S_floorpatch_')], steps='basalt', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'Sea deep', 'rejuvenation'))
 
 # ---- the rock.  0 the sea and the fishers' shingle, 2 the rookery ledge, 3 the nesting shelf, 5 the road, 6 and up the hill the road runs under
-mass(h, 0, 5, (-6, -6), (54, -6), (54, 2), (55, 5), (55, 9), (59, 12), (60, 15), (60, 20), (57, 23), (41, 23), (41, 31), (55, 31), (59, 34), (60, 38), (59, 42), (55, 48), (46, 48), (44, 50), (37, 50), (36, 54), (30, 55), (30, 58), (13, 58), (13, 68), (30, 68), (36, 69), (44, 72), (50, 76), (55, 82), (57, 90), (55, 98), (52, 103), (31, 103), (31, 114), (34, 119), (37, 125), (38, 136), (-6, 136))
+mass(h, 0, 5, (-6, -6), (54, -6), (54, 2), (55, 5), (55, 9), (59, 12), (60, 15), (60, 20), (57, 23), (41, 23), (41, 31), (55, 31), (59, 34), (60, 38), (59, 42), (55, 48), (46, 48), (44, 50), (37, 50), (36, 54), (30, 55), (30, 58), (13, 58), (13, 68), (30, 68), (36, 69), (44, 72), (50, 76), (55, 82), (57, 90), (55, 98), (52, 103), (31, 103), (31, 114), (33, 118), (35.5, 121.6), (41, 122.6), (46, 122), (50, 124), (51.5, 127), (52, 136), (-6, 136))
 mass(h, 0, 2, (48, 0), (57, 0), (58, 4), (58, 9), (54, 12), (48, 11))
 mass(h, 0, 2, (36, 16), (55, 16), (54, 24), (51, 27), (53, 31), (56, 37), (36, 37))
 mass(h, 0, 3, (24, 40), (56, 40), (59, 46), (58, 51), (60, 55), (59, 59), (52, 61), (44, 59), (36, 61), (27, 60), (24, 56))
 mass(h, 0, 1, (30, 56), (45, 57), (48, 62), (42, 64), (31, 63))
 mass(h, 0, 2, (48, 82), (59, 83), (61, 89), (59, 97), (54, 99), (48, 98))
 mass(h, 0, 2, (15, 60), (22, 60), (22, 66), (15, 66))                                         # what is left of the road
-mass(h, 0, 1, (46, 122), (51, 121), (55, 124), (53, 127), (47, 128), (44, 125)); mass(h, 0, 1, (55, 114), (57, 112), (61, 111), (63, 113), (62, 116), (59, 118), (56, 117))
+mass(h, 0, 1, (48, 122), (52, 121), (56, 124), (55, 128), (54, 134), (48, 134)); mass(h, 0, 1, (55, 114), (57, 112), (61, 111), (63, 113), (62, 116), (59, 118), (56, 117))
 # ---- the hill
 mass(h, 5, 6, (-6, -6), (10, -6), (10, 2), (7, 6), (6, 12), (9, 17), (11, 23), (9, 28), (10, 34), (13, 39), (12, 46), (9, 50), (-6, 50))
-mass(h, 5, 4, (14, -6), (35, -6), (34, 1), (30, 6), (23, 8), (18, 6), (16, 3), (15, 1), (14, 1))
+mass(h, 5, 4, (14, -6), (35, -6), (34, 1), (30, 6), (23, 8), (18, 6), (16, 3), (15, 1), (14, 1)); mass(h, 5, 4, (32, -6), (56, -6), (52, 1), (49, 1.6), (45, 3.2), (39, 2.6), (36, 4), (32, 4))
 mass(h, 5, 4, (29, 14), (33, 14), (33, 30), (31, 34), (24, 35), (23, 29), (26, 22), (27, 17))
 mass(h, 5, 5, (-6, 53), (9, 53), (8, 60), (10, 68), (10, 76), (-6, 76))
 mass(h, 5, 5, (-6, 83), (4, 83), (9, 88), (11, 94), (9, 102), (4, 108), (-6, 111))
@@ -78,7 +78,7 @@ for n, x, y in (('fw_stone', 14, 3), ('pf_stonebench', 45, 9), ('fw_peg', 52, 16
                 ('pf_whalebone', 9, 6), ('pf_whalebone', 13, 20), ('pf_whalebone', 23, 36), ('pf_whalebone', 15, 45), ('pf_whalebone', 11, 85), ('pf_whalebone', 20, 97), ('pf_whalebone', 19, 60),
                 ('x_boulder_basalt', 13, 73), ('x_boulder_basalt', 24, 73), ('x_boulder_basalt', 26, 74), ('x_boulder_basalt', 30, 73), ('x_boulder_basalt', 36, 50), ('x_boulder_basalt', 31, 51), ('x_boulder_basalt', 33, 23), ('x_boulder_basalt', 34, 32), ('x_boulder_basalt', 21, 27), ('x_boulder_basalt', 10, 98), ('x_boulder_basalt', 8, 9), ('x_boulder_basalt', 47, 31),
                 # out there
-                ('bs_stack', 58, 0), ('bs_stack2', 61, 3), ('bs_stack', 57, 25), ('bs_stack2', 60, 28), ('bs_stack', 61, 23), ('bs_arch', 53, 64), ('bs_stack2', 48, 66), ('bs_stack', 60, 70), ('bs_stack2', 57, 122), ('bs_stack', 60, 124), ('bs_stack', 38, 122)): h.put(n, x, y)
+                ('bs_stack', 58, 0), ('bs_stack2', 61, 3), ('bs_stack', 57, 25), ('bs_stack2', 60, 28), ('bs_stack', 61, 23), ('bs_arch', 53, 64), ('bs_stack2', 48, 66), ('bs_stack', 60, 70), ('bs_stack2', 57, 122), ('bs_stack', 60, 124), ('bs_stack', 41, 119)): h.put(n, x, y)
 # the tide's own things, and the birds'
 for n, *at in (('cv_nest', (43, 21), (46, 21), (48, 21), (43, 25), (45, 28), (42, 30), (47, 30), (53, 4), (53, 6), (53, 8), (55, 86), (56, 89), (54, 91), (56, 93), (45, 15), (32, 56), (35, 56), (38, 56), (17, 63), (34, 26), (34, 30), (54, 4), (55, 5), (54, 9), (55, 3), (54, 87), (57, 87), (58, 89), (55, 89), (57, 91), (54, 93), (57, 94), (55, 94), (58, 86), (44, 60), (33, 61)), ('cv_guano', (53, 3), (55, 7), (56, 87), (55, 90), (57, 92), (32, 61), (43, 61)), ('cs_wrack1', (36, 114), (43, 110), (50, 106)), ('cs_wrack3', (34, 117), (49, 114)), ('cs_kelp0', (37, 60), (48, 123)),
                ('fw_icy0', (33, 50), (35, 50)), ('fw_icy1', (34, 50)), ('fw_drift1', (8, 77), (12, 75), (4, 51)), ('fw_drift0', (30, 93), (22, 47)), ('fw_drift2', (15, 74), (24, 75))):
@@ -120,4 +120,14 @@ for who, x, y, does, path, face, why in (
     ('DEWGONG', 59, 114, 'sleeps', (), 'left', 'a skerry to itself'),
     ('WALREIN', 48, 123, 'stands', (), 'right', 'this is his rock'), ('SPHEAL', 51, 122, 'stands', (), 'left', 'keeping very still')):
     h.life(who, x, y, does, path, face, why)
+# ---- the crown of the Rimewood's great tree stands up over the edge
+h.put('pf_g_elder_ice', 25, 127)
+# ---- along the edge the trees are the next map's: its kinds, in its rows, so that it's one wood
+def edge_wood(*strips):
+    """(squares, trees, pitch, lean, at) for each edge; everything else keeps this map's own wood"""
+    names, pitch, lean, at = h.woods; free = ~np.any([m for m, *_ in strips], axis=0); h.deepwood(names, pitch, lean, at, where=h.wild & free)
+    for m, v in h.others: h.deepwood(v, pitch, lean, at, m & ~h.cleared & free); h.wild |= m & ~h.cleared
+    for m, *w in strips: h.deepwood(*w, where=h.wild & m)
+    h.woods = None
+Y = np.arange(130)[:, None] * np.ones((1, 64), int); edge_wood((Y >= 127, ['x_pine_snow'], (3, 2), (0, 1), (0, 0)))
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

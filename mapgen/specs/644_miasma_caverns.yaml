@@ -28,7 +28,7 @@ gates:
   - [27, 6]
   - [27, 10]
   - [44, 9]
-tileset: 57
+tileset: 58
 events:
 - type: warp
   name: South Exit to Lake Sallow 1

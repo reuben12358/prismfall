@@ -133,4 +133,6 @@ L('ROCKRUFF', 48, 54, face='right', why='Hound Number Three.  It means it'); L('
 L('BUIZEL', 21, 46, 'swims', [(21, 41)], why='round the salt boats'); L('LUVDISC', 20, 45, 'swims', [(21, 43)], why='in the basin'); L('MACHOP', 12, 51, 'walks', [(20, 50)], why='carries for the basin')
 L('NACLSTACK', 27, 67, face='down', why='takes a bit off each heap'); L('NACLI', 24, 70, face='up', why='follows the raker boy'); L('GARGANACL', 34, 65, 'walks', [(40, 65)], why='pulls the barrow along the planks'); L('FLAMIGO', 67, 64, face='right', why='on one leg, by the oldest pan'); L('FLAMIGO', 66, 65, face='left', why='on the other')
 L('WINGULL', 84, 67, 'bolts', why='after what the rakers turn up'); L('WINGULL', 80, 67, 'bolts', face='left', why='after what the rakers turn up'); L('FINNEON', 65, 70, 'swims', [(64, 65)], why='under the harbour causeway')
+# ---- past the last pan the salt goes thin and the sand comes through
+thin = Canvas(88, 72, '.'); thin.area('w', (84, 58), (90, 58), (90, 74), (84.6, 74), (85, 68), (83, 66), (82, 64.6), (83, 60)); thin = (thin.g == 'w') & h.sand; ts_ = shapes(thin); h.raws += [(1, int(x), int(y), K.P1('cs_wet_%02d' % ts_[y, x])) for y, x in np.argwhere(thin)]
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

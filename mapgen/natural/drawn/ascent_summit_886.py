@@ -81,7 +81,7 @@ L('HONCHKROW', 33, 15, 'flies', [(28, 15), (33, 15)], face='left', why="doesn't 
 L('WATTREL', 33, 26, 'flies', [(34, 20), (33, 26)], face='up', why="three in a line, up the east side"); L('WATTREL', 34, 28, 'flies', [(33, 22), (34, 28)], face='up', why="three in a line"); L('KILOWATTREL', 33, 30, 'flies', [(34, 24), (33, 30)], face='up', why="three in a line, and that's the mother, at the back, counting")
 L('RUFFLET', 14, 19, face='left', why="working up to it"); L('RUFFLET', 15, 20, face='left', why="is behind him if he goes"); L('BRAVIARY', 15, 17, face='left', why="hasn't said anything.  Won't")
 L('DODRIO', 24, 28, 'sleeps', face='right', why="on foot.  All three of them, all the way"); L('FARFETCHD', 21, 29, face='down', why="on foot, with a stick, and it's keeping the stick")
-L('NOIVERN', 27, 9, 'sleeps', face='left', why="Ama's.  Flew all night"); L('ALTARIA', 24, 8, face='right', why="Hjal's.  Would like to go again")
+L('SALAMENCE', 27, 9, 'sleeps', face='left', why="Ama's.  Flew all night"); L('ALTARIA', 24, 8, face='right', why="Hjal's.  Would like to go again")
 L('CORVIKNIGHT', 4, 8, face='down', why="holds the west end of the wall, in the wind, with its feet"); L('XATU', 12, 10, face='down', why="one eye on Crownhaven and one on the way you came")
 L('PIDOVE', 18, 31, face='up', why="there's always one at the bench"); L('PIDOVE', 22, 31, 'bolts', face='left', why="and one that wants its crumbs")
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

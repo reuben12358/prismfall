@@ -15,7 +15,7 @@ metadata:
   BattleBack: cave1
 biome: cave
 rubric: false
-tileset: 57
+tileset: 58
 events:
 - type: warp
   name: Ascend to Miasma Caverns 1F 1

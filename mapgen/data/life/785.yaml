@@ -1,0 +1,20 @@
+# Who lives on map 785.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DIGLETT, at: [33, 22], does: stands, path: [], face: right, shy: 3, why: "on the way to the lift"}
+- {who: DIGLETT, at: [35, 22], does: stands, path: [], face: right, shy: 3, why: "on the way to the lift, behind the first"}
+- {who: DIGLETT, at: [37, 22], does: stands, path: [], face: right, shy: 3, why: "the same; it is not a thing they talk about"}
+- {who: SANDILE, at: [42, 29], does: stands, path: [], face: down, shy: 3, why: "on the way to the lift"}
+- {who: SANDILE, at: [42, 26], does: stands, path: [], face: down, shy: 3, why: "on the way to the lift, a bit slower"}
+- {who: BOLDORE, at: [44, 40], does: stands, path: [], face: left, shy: 3, why: "on the way to the lift since Tuesday"}
+- {who: ONIX, at: [28, 42], does: stands, path: [], face: down, shy: 3, why: "first here, and does not fit in the lift"}
+- {who: GOLBAT, at: [23, 44], does: flies, path: [[29, 44], [29, 40], [23, 44]], face: down, shy: 3, why: "up and down in front of the shaft, asking"}
+- {who: WHISCASH, at: [22, 35], does: swims, path: [[31, 35], [31, 30], [22, 30], [22, 35]], face: down, shy: 3, why: "felt it first; goes round and round"}
+- {who: EELEKTRIK, at: [18, 35], does: swims, path: [[18, 28], [18, 35]], face: down, shy: 3, why: "up the drowned drift and back, and you can see the props go by"}
+- {who: RELICANTH, at: [29, 27], does: swims, path: [[33, 27], [29, 27]], face: down, shy: 3, why: "has seen this happen before"}
+- {who: TORKOAL, at: [40, 14], does: sleeps, path: [], face: down, shy: 3, why: "has never been so comfortable"}
+- {who: SLUGMA, at: [36, 11], does: stands, path: [], face: down, shy: 3, why: "came up through the floor"}
+- {who: SLUGMA, at: [20, 11], does: stands, path: [], face: right, shy: 3, why: "came up through the floor, by the lift"}
+- {who: PAWNIARD, at: [9, 36], does: stands, path: [], face: right, shy: 3, why: "the Bisharp's, waiting for the word"}
+- {who: PAWNIARD, at: [13, 38], does: stands, path: [], face: left, shy: 3, why: "the Bisharp's other one"}
+- {who: MIGHTYENA, at: [44, 32], does: stands, path: [], face: down, shy: 3, why: "the officer's; keeps looking at the lift"}
+- {who: JOLTIK, at: [44, 24], does: stands, path: [], face: right, shy: 3, why: "on the fuse box, for the current"}
+- {who: JOLTIK, at: [46, 27], does: stands, path: [], face: right, shy: 3, why: "on the generator, for the same"}

@@ -12,7 +12,7 @@ from natural.sketch import *
 d = Canvas(60, 48, '#')
 R = lambda *p: d.area('.', *p); W = lambda *p: d.area('#', *p)
 # ---- the road down from the Rimewood
-R((26, -2), (32, -2), (32, 12), (26, 12), (25, 7), (27, 3))
+R((27, -2), (34, -2), (33, 2), (32, 12), (26, 12), (25, 7), (27, 3))
 # ---- the weavers' terrace
 R((2, 9), (10, 8), (21, 8), (24, 10), (24, 12), (13, 12), (3, 12))
 # ---- the west bank
@@ -20,7 +20,7 @@ R((8, 14), (12, 14), (13, 18), (24, 16), (26, 11), (33, 10), (31, 18), (30, 24),
 # ---- the east bank
 R((35, 10), (45, 9), (47, 13), (44, 17), (52, 18), (57, 19), (62, 20), (62, 28), (57, 29), (58, 36), (58, 42), (53, 44), (48, 45), (36, 44), (31, 45), (33, 39), (36, 34), (34, 29), (33, 24), (35, 17))
 # ---- the brook
-d.run('~', 4, (34, -2), (34, 11), (32, 18), (31, 24), (33, 30), (34, 35), (31, 40), (29, 44), off='')
+d.area('~', (33, 1.4), (35, 1.4), (37, 3), (36, 6), (32, 6), (32, 3)); d.run('~', 4, (34, 4), (34, 11), (32, 18), (31, 24), (33, 30), (34, 35), (31, 40), (29, 44), off='')
 # ---- the sea
 d.area('%', (-2, 42), (2, 43), (3, 45), (3, 50), (-2, 50)); d.area('%', (8, 45), (13, 45), (19, 43), (26, 43), (33, 44), (39, 45), (47, 46), (52, 44), (53, 41), (57, 40), (62, 41), (62, 50), (8, 50))
 # ---- the street, the square, and what comes off them
@@ -30,7 +30,7 @@ d.run('_', 2, (41, 22), (41, 25), off='~%'); d.run('_', 2, (49, 22), (49, 25), o
 # ---- wood left standing inside the village, at people's backs
 W((13, 14), (24, 14), (24, 16), (13, 16)); W((46, 10), (54, 10), (57, 14), (57, 18), (52, 17), (46, 16)); W((51, 27), (57, 27), (57, 29), (51, 29)); W((11, 40), (17, 40), (16, 44), (9, 44)); W((1, 26), (6, 26), (6, 28), (1, 29))
 COVER = d.text()
-h = Sketch(60, 48, 52, rock('ice'), "0-47| 0", COVER, {}, wood=['x_tree_snow', 'x_pine_snow', 'x_tree_snow'], water=('auto', 'Frozen Pond', 'pf'), roads=[('auto', 'Packed Snow', 'pf')], steps='ice', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'Sea deep', 'rejuvenation'))
+h = Sketch(60, 48, 52, rock('ice'), "0-47| 0", COVER, {}, wood=['x_tree_snow', 'x_pine_snow', 'x_tree_snow'], water=('auto', 'Frozen Pond', 'pf'), roads=[('auto', 'Packed Snow', 'pf')], steps='ice', tall=8331, shade='s', hedge='snow', ground=10395, pond=('auto', 'KristilineWatersFrozen', 'rejuvenation'))                                                 # the same sea as the Causeway's
 h.ridges = True
 edge(h, 4, (0, 4), (8, 5), (20, 6), (38, 4), (46, 3), (54, 4)); edge(h, 3, (0, 5), (9, 6), (20, 7), (39, 6), (46, 5), (54, 6)); edge(h, 2, (0, 12), (25, 8), (40, 7), (52, 8)); edge(h, 1, (0, 13), (26, 9), (41, 8), (51, 9))
 h.settle(); h.wet[5:10, 30:38] = False
@@ -74,4 +74,16 @@ L('SEALEO', 54, 40, 'stands', face='up', why='under the racks, hoping')
 L('SPHEAL', 33, 40, 'grazes', face='left', why='rolling about at the mouth of the brook'); L('SPHEAL', 33, 42, 'sleeps', face='right', why='has stopped rolling'); L('SPHEAL', 34, 42, 'sleeps', face='left', why='has stopped rolling, against the other one')
 L('MACHOKE', 39, 40, 'stands', face='left', why='splitting wood for the lodge')
 L('WINGULL', 40, 45, 'flies', [(40, 45), (30, 44), (18, 46), (33, 47)], why='works the harbour')
+# ---- the road out is the top of the Causeway already: its grey stone starts here
+GREY = rock('grey')['grass']; SEA = RC.vauto('rejuvenation', 'KristilineWatersFrozen', 0)
+for y in (45, 46, 47): h.raws += [(0, 2, y, SEA), (1, 2, y, GREY['w']), (0, 1, y, SEA), (1, 1, y, GREY['w']), (1, 8, y, GREY['e']), (0, 9, y, SEA), (1, 9, y, GREY['e'])]
+P(('x_boulder_ice', 35, 0), ('fw_drift1', 32, 1))                                                    # where the brook gets up
+# ---- along the edge the trees are the next map's: its kinds, in its rows, so that it's one wood
+def edge_wood(*strips):
+    """(squares, trees, pitch, lean, at) for each edge; everything else keeps this map's own wood"""
+    names, pitch, lean, at = h.woods; free = ~np.any([m for m, *_ in strips], axis=0); h.deepwood(names, pitch, lean, at, where=h.wild & free)
+    for m, v in h.others: h.deepwood(v, pitch, lean, at, m & ~h.cleared & free); h.wild |= m & ~h.cleared
+    for m, *w in strips: h.deepwood(*w, where=h.wild & m)
+    h.woods = None
+Y = np.arange(48)[:, None] * np.ones((1, 60), int); edge_wood((Y < 3, ['x_tree_snow'], (3, 2), (0, 1), (2, 0)))
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

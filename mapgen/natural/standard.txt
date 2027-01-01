@@ -201,7 +201,7 @@
 588 Ebb Hollow
 699 Directorate Black Site
 723 Ebbmouth Sea Grotto
-724 Cloudstair - Lower
+724 Cloudstair - Lower  box=90 the gardens are beds: every one was carried up the stair a sack at a time
 725 Cloudstair - Inner
 726 Cloudstair - Summit
 728 Stillwater
@@ -213,7 +213,7 @@
 825 Aurelia - Air Halls
 970 Breakwater Reach
 976 The Unfiled Vault
-483 Upper Crownhaven - Basilica Close
+483 Upper Crownhaven - Basilica Close  open=27 the square under the Basilica's window is paving, and the nineteen stripes of light are what's on it
 486 Accord Palace - Court of Wardens
 489 Glassfall Memorial Garden
 498 Concordance Spire - Exterior
@@ -224,3 +224,16 @@
 684 Grudgestone Quarry
 685 Grudgestone Quarry B1F
 971 Shatterglass Causeway
+484 Basilica of First Light
+485 Basilica Crypts
+644 Miasma Caverns
+645 Miasma Caverns B1F
+785 Darkglass Mine B1F
+822 Under the Drownings
+972 Tide-Vault Shoals
+973 Driftwood Bastion  box=90 the only long grass in the city is one planted bed, three rows by the harbour
+208 Necropolis of the Electors
+624 Ossuary of Dunes
+783 Duneholt Undersands
+884 Sovereign's Ascent 1F
+885 Sovereign's Ascent 2F
