@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2026-12-31T13:06:36Z` · **Base Commit:** `70f0cd05` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-01T09:11:58Z` · **Base Commit:** `79067d67` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -11,9 +11,9 @@
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 3 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 13 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 22 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 23 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **43** |
+| **Total Active Leftover** | **44** |
 | Recently Archived (`done`) | 41 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
@@ -23,7 +23,7 @@
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
 | **Gemini · Voice/Canon** | 9 | 5 | 1 | 3 | 0 |
-| **Gemini · Art/Media** | 11 | 2 | 1 | 8 | 0 |
+| **Gemini · Art/Media** | 12 | 2 | 2 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 9 | 4 | 3 | 2 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
 | **Claude · Code/Systems** | 5 | 4 | 1 | 0 | 0 |
@@ -76,7 +76,7 @@
 - **[P1 · bug] `PF-80` (Claude)** Wire Mentor Tove OW sprite & portrait in 044b_DojoMentor.rb (`plugins/Prismfall Core/044b_DojoMentor.rb`)
   - 044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE). _(discovered by gemini, 2026-12-30)_
 
-## Backlog (Polish & Ideas) (22)
+## Backlog (Polish & Ideas) (23)
 
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
@@ -122,6 +122,8 @@
   - Copy-wire-ready scriptbook in 2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Ch 14 full expansion (32->96 Canon lines, 6 scenes, 8 speakers, Juno + Aunt Mara + Shuppet heist + Giratina/seam/Gate-order lore), Orin's 40-yr Tide Stone secret across Ch 6/12/17/20 (10/10 V8_SPEC §5 regexes), Lonely Quiet Vigil pier (1D+1C), Ch 20 refusal label, Ch 18 camp Pokemon line, Ruin cold Altar Floor + 3 belief Dawn gifts + 3 Canon pre-wave Altar voices, and Ch 1-20 Companion Rotation Table. _(discovered by gemini, 2026-12-29)_
 - **[P1 · task] `PF-79` (Claude)** Wire Approved Pre-Festival Campfire Mirror (:ch18_fire), Ch 18 & Ch 19 Full Expansions, and 5 Companion-Rotation Beats (`gemini_recommends/REVIEW.md 93`)
   - Reuben approved REVIEW_DRAFT NN.5 (2026-12-30). Copy-wire-ready package in 2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Core 085 :ch18_fire (+2, dual-cap LAST, 31/31 DEED_LINES) + Core 100 Roads fork + interactive 2-friend Campfire Mirror; Ch 18 full expansion (51->106 Canon lines, 6 scenes, 13 speakers, Hrothgar speaks, single-shot AT(4) camp/dawn controllers); Ch 19 full expansion (39->97 Canon lines, 6 scenes, 5/5 friends, finalist-guarded prefinal_breath safe from story_zzz_festival_web.py:63); and 5 companion-rotation beats (Ch 3/7/12/13/15) so all 20 chapters hit >=2 friends. _(discovered by gemini, 2026-12-30)_
+- **[P2 · bug] `PF-81` (Gemini Art)** Fix mismatched Town Map head icon player_PLAYER_D.png (generic dark-haired boy placeholder) (`graphics/UI/Town Map/player_PLAYER_D.png`)
+  - graphics/UI/Town Map/player_PLAYER_D.png (32x32) shows a pale dark-haired boy placeholder instead of PLAYER_D's canon red-and-white baseball cap, dark-brown ponytail, sun-kissed tan skin, and crimson track jacket. _(discovered by gemini, 2027-01-01)_
 
 ## Blocked / On Hold (2)
 

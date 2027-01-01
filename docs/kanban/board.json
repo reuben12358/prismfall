@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2026-12-31T13:06:36Z",
-    "base_commit": "70f0cd05",
+    "updated_at": "2027-01-01T09:11:58Z",
+    "base_commit": "79067d67",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 81,
+    "next_id": 82,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -1045,6 +1045,25 @@
       ],
       "refs": [
         "plugins/Prismfall Core/044b_DojoMentor.rb"
+      ]
+    },
+    {
+      "id": "PF-81",
+      "col": "backlog",
+      "agent": "gemini-art",
+      "handoff": "Gemini · Art/Media owns execution",
+      "prio": "P2",
+      "cat": "Art & Media",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2027-01-01",
+      "title": "Fix mismatched Town Map head icon player_PLAYER_D.png (generic dark-haired boy placeholder)",
+      "summary": "graphics/UI/Town Map/player_PLAYER_D.png (32x32) shows a pale dark-haired boy placeholder instead of PLAYER_D's canon red-and-white baseball cap, dark-brown ponytail, sun-kissed tan skin, and crimson track jacket.",
+      "details": [
+        "graphics/UI/Town Map/player_PLAYER_D.png (32x32) shows a pale dark-haired boy placeholder instead of PLAYER_D's canon red-and-white baseball cap, dark-brown ponytail, sun-kissed tan skin, and crimson track jacket."
+      ],
+      "refs": [
+        "graphics/UI/Town Map/player_PLAYER_D.png"
       ]
     }
   ],
