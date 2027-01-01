@@ -170,11 +170,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_self_switches[[472, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Wyrm-Rider Ashild: Sharp mind and sharper team! Remember — S4 is linked to S3\
-        \ across the altar and S5 to the south.\"))\nelse\n  pbMessage(_INTL(\"Wyrm-Rider Ashild: Watching the chains cross your eyes? Clear your head in battle first!\"\
-        ))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Ashild\", 83)\n    $game_self_switches[[472, @event_id, \"\
-        A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Wyrm-Rider Ashild: Sharp mind and sharper team! Remember — S4 is linked to S3 across\
-        \ the altar and S5 to the south.\"))\n  end\nend"}
+    - {script: "if $game_self_switches[[472, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Ember-Rider Ashild: Sharp mind and sharper team! Remember — S4 is linked to S3\
+        \ across the altar and S5 to the south.\"))\nelse\n  pbMessage(_INTL(\"Ember-Rider Ashild: Watching the chains cross your eyes? Clear your head in battle\
+        \ first!\"))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Ashild\", 83)\n    $game_self_switches[[472, @event_id,\
+        \ \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Ember-Rider Ashild: Sharp mind and sharper team! Remember — S4 is linked to S3\
+        \ across the altar and S5 to the south.\"))\n  end\nend"}
 - type: event
   name: Wyrm-Rider Kessa
   at: [22, 13]
@@ -183,10 +183,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_self_switches[[472, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Wyrm-Rider Kessa: Impressive! Ingrid told me S2 doesn't even need a turn of its\
-        \ own from the start.\"))\nelse\n  pbMessage(_INTL(\"Wyrm-Rider Kessa: Every statue in this court has watched a hundred challengers fail. Show me you're different!\"\
-        ))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Kessa\", 83)\n    $game_self_switches[[472, @event_id, \"A\"\
-        ]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Wyrm-Rider Kessa: Impressive! Ingrid told me S2 doesn't even need a turn of its own from\
-        \ the start.\"))\n  end\nend"}
+    - {script: "if $game_self_switches[[472, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Ember-Rider Kessa: Impressive! Ingrid told me S2 doesn't even need a turn of\
+        \ its own from the start.\"))\nelse\n  pbMessage(_INTL(\"Ember-Rider Kessa: Every statue in this court has watched a hundred challengers fail. Show me you're\
+        \ different!\"))\n  setBattleRule(\"field\", :DRAGONS_DEN)\n  if TrainerBattle.start(:ASHKAAR_EMBER_RIDER, \"Kessa\", 83)\n    $game_self_switches[[472, @event_id,\
+        \ \"A\"]] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Ember-Rider Kessa: Impressive! Ingrid told me S2 doesn't even need a turn of its\
+        \ own from the start.\"))\n  end\nend"}
 raw: data/raw/472.npy
 fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}

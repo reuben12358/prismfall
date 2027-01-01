@@ -370,20 +370,20 @@ def build_872():
     # 4 Verified Act V Dragon/Ace Gauntlet Trainers (Lv 82-84 on :DRAGONS_DEN!)
     E.append(PA._trainer_event(
         (26, 47), 'ASHKAAR_EMBER_RIDER', 'Vharn', 'left',
-        "Dragon Tamer Vharn: Stepping onto The Wyrmspine? Ashkaar's vertebral ridge wakes the Dragon's Den itself — let's test your mettle!",
-        "Dragon Tamer Vharn: Blazing form! Climb the ridge stairs to the roost-poles.",
+        "Ember-Rider Vharn: Stepping onto The Wyrmspine? Ashkaar's vertebral ridge wakes the Dragon's Den itself — let's test your mettle!",
+        "Ember-Rider Vharn: Blazing form! Climb the ridge stairs to the roost-poles.",
         sight=3, field='DRAGONS_DEN', sprite='trainer_ASHKAAR_EMBER_RIDER',
     ))
     E.append(PA._trainer_event(
         (44, 29), 'ASHKAAR_EMBER_RIDER', 'Ashild', 'down',
-        "Dragon Tamer Ashild: Every roost-pole along this spine has launched a hundred sky-riders! Show me you can weather Wyrmfire!",
-        "Dragon Tamer Ashild: Unshaken! Rest by the roost-fire ahead before tackling the upper crest.",
+        "Ember-Rider Ashild: Every roost-pole along this spine has launched a hundred sky-riders! Show me you can weather Wyrmfire!",
+        "Ember-Rider Ashild: Unshaken! Rest by the roost-fire ahead before tackling the upper crest.",
         sight=3, field='DRAGONS_DEN', sprite='trainer_ASHKAAR_EMBER_RIDER',
     ))
     E.append(PA._trainer_event(
         (68, 29), 'ASHKAAR_EMBER_RIDER', 'Kessa', 'left',
-        "Dragon Tamer Kessa: The air gets thin and the dragons get fierce near Wyrmrest! Ready for a high-altitude duel?",
-        "Dragon Tamer Kessa: Clean sweep! The Last Gate stair is just east.",
+        "Ember-Rider Kessa: The air gets thin and the dragons get fierce near Wyrmrest! Ready for a high-altitude duel?",
+        "Ember-Rider Kessa: Clean sweep! The Last Gate stair is just east.",
         sight=3, field='DRAGONS_DEN', sprite='trainer_ASHKAAR_EMBER_RIDER',
     ))
     E.append(PA._trainer_event(

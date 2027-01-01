@@ -927,11 +927,17 @@ def build_929():
             {'se': 'Door exit'}, {'transfer': {'map': 926, 'x': 30, 'y': 45, 'dir': 'down'}}]}]},
          talk('Dr. Quent', (14, 9), 'trainer_SCIENTIST', ["Dr. Quent: Don't touch the dials. They are still reading. Everything down there is still reading.",
                                                           "Dr. Quent: A battle? To you. To the Engine it was a calibration. A very good one. Pack the lenses, Tobin."], d='down'),
-         talk('Observer Tobin', (21, 12), 'NPC 12', ["Observer Tobin: Two Imprints at full draw and a Bleed dome at the meeting point. I've never seen the needle do that.",
-                                                     "Observer Tobin: Dr. Quent says we were never here. I've written that down too."], d='left'),
+         talk('Observer Tobin', (21, 12), 'NPC 12', [{
+             'if': 'Prismfall::Tallies.ruin?',
+             'then': ["Observer Tobin: The basin never lit. The needles went flat when the Rift tore open, and nothing down there came back up.",
+                      "Observer Tobin: The Directorate still says we were never up here. Nobody's left to argue."],
+             'else': ["Observer Tobin: Two legendary flares at full draw, and the dune-glass fused clean across the basin. I've never seen the needle pin like that.",
+                      "Observer Tobin: The Directorate says we were never up here. I've logged that in the ledger too."]}], d='left'),
          talk('Telegraphist', (27, 9), 'NPC 18', ["Telegraphist: Tap tap tap. Meridian Spire wants it in words of one syllable. 'IT WORKED.' That's three."], d='down'),
-         {'type': 'sign', 'name': 'The rim', 'at': [17, 3], 'post': False,
-          'text': "From the north rim the whole battlefield is spread out below: the white trench-lines, the red camp, the Steamline's steam, and the glass where the beams met, still smoking."},
+         {'type': 'event', 'name': 'The rim', 'at': [17, 3], 'pages': [{'trigger': 'action', 'commands': [{
+             'if': 'Prismfall::Tallies.ruin?',
+             'then': ["From the north rim the empty basin spreads out below: cold trenches, struck tents, and unbroken ash-dunes where a clash never came."],
+             'else': ["From the north rim the whole battlefield is spread out below: the white trench-lines, the red camp, the Steamline's steam, and the glass where the beams met, still smoking."]}]}]},
          {'type': 'sign', 'name': 'Dial-box', 'at': [9, 13], 'post': False, 'text': "A brass dial-box. Its needle is pinned hard right, past a mark labelled 'THEORETICAL'."},
          item((30, 20), 'RARECANDY'), hidden((5, 20), 'STARDUST', 'HiddenItem (mesa)')]
     r.add(*E)

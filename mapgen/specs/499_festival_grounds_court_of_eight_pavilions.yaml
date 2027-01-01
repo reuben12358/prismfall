@@ -418,11 +418,11 @@ events:
     trigger: action
     commands:
     - {script: "if $game_switches[632]\n  pbMessage(_INTL(\"Larch's Assistant: Every Glassfall Sliver logged and catalogued! Professor Larch says your fieldwork saved\
-        \ Velmora a decade of guesswork.\"))\nelse\n  slivers = [622, 623, 624, 630, 631].count { |sw| $game_switches[sw] }\n  pbMessage(_INTL(\"Larch's Research\
-        \ Stall: Final Glassfall Sliver Exchange! Crownhaven Slivers logged here: {1}/5 (Basilica Bell, Memorial Garden, Sanctum Window, Arena Stands, Spire Scaffold).\"\
-        , slivers))\n  if slivers >= 3 || $game_switches[160]\n    pbMessage(_INTL(\"Larch's Assistant: Remarkable resonance data! Professor Larch left this Master-tier\
-        \ prize kit for the challenger who gathered Crownhaven's Slivers!\"))\n    if pbReceiveItem(:ABILITYPATCH)\n      pbReceiveItem(:PPMAX)\n      $game_switches[632]\
-        \ = true\n    end\n  else\n    pbMessage(_INTL(\"Larch's Assistant: Gather at least 3 of Crownhaven's hidden Glassfall Slivers (or return after the Finale)\
+        \ Velmora a decade of guesswork.\"))\nelse\n  slivers = [622, 623, 630, 631].count { |sw| $game_switches[sw] }\n  pbMessage(_INTL(\"Larch's Research Stall:\
+        \ Final Glassfall Sliver Exchange! Crownhaven Slivers logged here: {1}/4 (Basilica Bell, Memorial Garden, Arena Stands, Spire Scaffold).\", slivers))\n  if\
+        \ slivers >= 3 || $game_switches[160]\n    pbMessage(_INTL(\"Larch's Assistant: Remarkable resonance data! Professor Larch left this Master-tier prize kit\
+        \ for the challenger who gathered Crownhaven's Slivers!\"))\n    if pbReceiveItem(:ABILITYPATCH)\n      pbReceiveItem(:PPMAX)\n      $game_switches[632] =\
+        \ true\n    end\n  else\n    pbMessage(_INTL(\"Larch's Assistant: Gather at least 3 of Crownhaven's hidden Glassfall Slivers (or return after the Finale)\
         \ to claim Larch's final-tier research kit!\"))\n  end\nend"}
 - type: event
   name: Lost Property Clerk

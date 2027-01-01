@@ -43,7 +43,7 @@ events:
   name: House plaque 3_1
   at: [6, 28]
   post: false
-  text: 'A brushed-brass plate: DIRECTORATE — GRID OPERATIONS.'
+  text: 'A brushed-brass plate: LUMEN DIRECTORATE — GRID OPERATIONS.'
 - type: warp
   name: To Concourse (33)
   at: [0, 33]

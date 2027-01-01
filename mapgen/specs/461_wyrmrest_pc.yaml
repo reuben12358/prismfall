@@ -2225,8 +2225,8 @@ events:
   - graphic: {sprite: trainer_WYRM_RIDER, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands: ['Wyrm-Rider Scout: Don''t rely on Ice moves alone inside Warden Sigrun''s Weighing Hall! When the Dragon''s Den wakes its Wyrmfire, Ice attacks are
-        cut in half.', 'Wyrm-Rider Scout: Fairy coverage, Haban Berries, and an Elemental Seed from our Mart next door will keep your team standing against her Mega
+    commands: ['Ember-Rider Scout: Don''t rely on Ice moves alone inside Warden Sigrun''s Weighing Hall! When the Dragon''s Den wakes its Wyrmfire, Ice attacks are
+        cut in half.', 'Ember-Rider Scout: Fairy coverage, Haban Berries, and an Elemental Seed from our Mart next door will keep your team standing against her Mega
         Salamence!']
 - type: event
   name: Hearth-Tender Elder

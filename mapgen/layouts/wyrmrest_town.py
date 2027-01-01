@@ -1000,7 +1000,7 @@ def build_460():
     ]))
     E.append(_make_npc('Pilgrim Pass Sentinel', (12, 6), 'trainer_ASHKAAR_SOLDIER_F', 'right', [
         "Pass Sentinel: Through this northern arch lies the Rainbow Scar and the Pilgrim Road to Crownhaven.",
-        "Pass Sentinel: Only bearers of Lady Sigrun's Wyrm Badge — the eighteenth and final Seal — may cross.",
+        "Pass Sentinel: Only bearers of Lady Sigrun's Drake Seal — the eighteenth and final Seal — may cross.",
     ]))
     E.append(_make_npc('Mead-Hall Hearthkeeper', (42, 34), 'NPC 11', 'down', [
         "Hearthkeeper: Wyrm-Rest Great Hall keeps the fires roaring day and night! Even Lady Sigrun slips in for mutton stew when she thinks the riders aren't looking.",
@@ -1319,8 +1319,8 @@ def build_461():
         {'type': 'event', 'name': 'Hearth Divan E', 'at': list(rb1),
          'pages': [{'trigger': 'action', 'commands': [{'script': rest_rb}]}]},
         _make_npc('Dragon-Rider Scout', anc['npc_spots'][0], 'trainer_WYRM_RIDER', 'right', [
-            "Wyrm-Rider Scout: Don't rely on Ice moves alone inside Warden Sigrun's Weighing Hall! When the Dragon's Den wakes its Wyrmfire, Ice attacks are cut in half.",
-            "Wyrm-Rider Scout: Fairy coverage, Haban Berries, and an Elemental Seed from our Mart next door will keep your team standing against her Mega Salamence!",
+            "Ember-Rider Scout: Don't rely on Ice moves alone inside Warden Sigrun's Weighing Hall! When the Dragon's Den wakes its Wyrmfire, Ice attacks are cut in half.",
+            "Ember-Rider Scout: Fairy coverage, Haban Berries, and an Elemental Seed from our Mart next door will keep your team standing against her Mega Salamence!",
         ]),
         _make_npc('Hearth-Tender Elder', anc['npc_spots'][1], 'NPC 14', 'left', [
             "Hearth Elder: Ashkaar's oldest law is carved into every stone of the Wyrmscar Rift: 'Say true or say nothing.'",
