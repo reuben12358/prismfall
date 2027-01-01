@@ -47,6 +47,13 @@ module Prismfall
     }.freeze
     ALL = [:people, :sums, :land].freeze
     FIRE = :ch18_fire
+    # THE SWITCH. An outside review called the fire "a menu in a trench coat" (FEEDBACK_V3 2.4), and the ruling of 2026-12-31 is: it stays, it costs something in
+    # the world, and it can be turned off here in one word.
+    #   true    pushing back can make you somebody else, if you were level with it or a point away (31.8% of histories). Nobody else.
+    #   false   recognition only. You're still asked, a friend still walks out of the firelight, what you did about it still happens (story_reboot_ch18.py,
+    #           and Chapter 19 after it), and nothing you say there is weighed: turned? is never true, and the road doesn't bend.
+    # Everything that reads the fire goes through pull(), so there is no second place to change. tools/audit/endings_reach.py reads this line too.
+    FIRE_TURNS = true
     LATE = [:ch12_throne, FIRE].freeze            # the last thing asked doesn't get to settle a tie: the throne, and the fire after it
 
     # What a friend says you did, by the fire: one box each, and only what the scene showed. The words are Gemini's (PF-79); what was
@@ -101,9 +108,15 @@ module Prismfall
 
     module_function
 
+    # What an answer is worth: { belief => weight }. The fire's is nothing when the switch is off.
+    def pull(key, value)
+      return {} if key == FIRE && !FIRE_TURNS
+      return (WEIGHTS[key] || {})[value] || {}
+    end
+
     def score(keys = WEIGHTS.keys)
       s = { :people => 0, :sums => 0, :land => 0 }
-      keys.each { |key| (WEIGHTS[key][Prismfall::Choices.get(key)] || {}).each { |b, n| s[b] += n } }
+      keys.each { |key| pull(key, Prismfall::Choices.get(key)).each { |b, n| s[b] += n } }
       return s
     end
 
@@ -125,7 +138,7 @@ module Prismfall
         return level[0] if level.length == 1
       end
       before.reverse_each do |key|
-        said = (WEIGHTS[key][Prismfall::Choices.get(key)] || {}).select { |b, _n| level.include?(b) }
+        said = pull(key, Prismfall::Choices.get(key)).select { |b, _n| level.include?(b) }
         return said.max_by { |_b, n| n }[0] if said.length == 1
       end
       return level[0]
@@ -141,7 +154,7 @@ module Prismfall
       me = before_fire
       return [] if me.nil? || limit < 1
       mine = (WEIGHTS.keys - [FIRE]).map { |key| [key, Prismfall::Choices.get(key)] }
-      mine = mine.select { |key, val| ((WEIGHTS[key][val] || {})[me] || 0) > 0 && DEED_LINES[[key, val]] }
+      mine = mine.select { |key, val| (pull(key, val)[me] || 0) > 0 && DEED_LINES[[key, val]] }
       if mine.length > limit
         last = mine.length - 1
         mine = (limit == 1) ? [mine[last]] : (0...limit).map { |i| mine[(i * last) / (limit - 1)] }

@@ -665,42 +665,72 @@ begin
   peace = camp.call(carer, true); war = camp.call(count, nil)
   check("Brann's oven is in camp if the war stopped, and he isn't if it didn't", peace.include?("glaring at me like I owe it coal") && peace.include?("the oven from the canteen") && !war.include?("Brann lent us") && [peace, war].all? { |t| t.include?("Official verdict") }, [peace[-200..], war[-200..]].inspect)
 
-  puts "== PF-79: by the fire (REVIEW 93), on 240 histories"
+  puts "== PF-79: by the fire (REVIEW 93 and 94), on 400 histories"
   bad = Hash.new { |h, k| h[k] = [] }
   met = Hash.new(0)
   dice = Random.new(1818)
   asked = B::WEIGHTS.keys - [:ch18_fire]
   names = lambda { |t| t.scan(/(?:\\pf\[\w+,\w+\])?(Roman|Reid|Tessa|Mila|Sigrun): /).flatten }
-  240.times do |i|
+  400.times do |i|
     held = asked.to_h { |k| [k, (Prismfall::Narrative::CHOICES[k][:values] - [:reid_returns]).sample(:random => dice)] }
+    held[:ch15_roman_deal] = (held[:ch8_reids_bridge] == :turn_in && i % 5 < 3) ? :clean : :backs_orin      # he only turns Orin down if you gave Reid up and then beat him
     fresh(held)
     me, sc = B.lead, B.score
     said = (i % 3 == 0) ? me : (B::ALL - [me])[i % 3 - 1]
     r = night.call(held, i.even?, said == me ? OWN : BACK_TO[said])
     t = words(r)
     fire = t[/Official verdict.*?(?=Morning, )/m].to_s
-    roman, tessa = held[:ch8_reids_bridge] == :turn_in, !T.tessa_splits?
+    roman, reid, tessa = held[:ch15_roman_deal] == :clean, held[:ch8_reids_bridge] != :turn_in, !T.tessa_splits?
     talk = names.call(fire)
     after = names.call(fire.split(/on the scales|Set extra bowls/)[0].to_s)
-    met[[roman ? :roman : :mila, me, said == me ? :own : (B.turned? ? :turned : :not_turned)]] += 1
+    met[[roman ? :roman : (reid ? :mila : :alone), me, said == me ? :own : (B.turned? ? :turned : :not_turned)]] += 1
     bad[:recorded] << held if C[:ch18_fire] != said || pfm?(:rb_ch18_fire_defied) != (said != me)
     bad[:who_you_are] << held if B.lead != (((sc[me] - sc[said]) < 2) ? said : me)
-    bad[:nobody_absent_speaks] << [held, talk] if talk.include?(roman ? "Reid" : "Roman") || talk.include?("Tessa") != tessa
+    bad[:nobody_absent_speaks] << [held, talk] if talk.include?("Roman") != roman || talk.include?("Reid") != reid || talk.include?("Tessa") != tessa || fire.include?("Roman awake") != roman
     bad[:three_deeds] << fire if B.campfire_deeds(3, roman ? :ROMAN : :MILA).length != 3 || B.campfire_deeds(3, roman ? :ROMAN : :MILA).any? { |x| !fire.include?("#{roman ? "Roman" : "Mila"}: #{x}") }
     plates = [held[:ch9_siege] == :gates, held[:ch10_mila_split] == :save_frostwick, held[:ch12_throne] == :harlan].count(true)
     said_n = { 0 => "some night it'll cost us", 1 => "and once it cost us", 2 => "and twice it cost us", 3 => "three times it cost us" }.select { |_n, x| fire.include?(x) }.keys
-    bad[:plates] << [plates, said_n] if said_n != ((!roman && me == :people) ? [plates] : [])
+    bad[:plates] << [plates, said_n] if said_n != ((reid && me == :people) ? [plates] : [])
     bad[:roof] << held if fire.include?("whose roof dropped") && held[:ch10_mila_split] != :stop_solis
     bad[:believed] << [B.turned?, fire] if said != me && (fire =~ /closer than it sounds|You do mean it/ ? true : false) != B.turned?
-    bad[:both_answer] << fire if said != me && !(after.last(4) & [roman ? "Roman" : "Reid"]).any?
+    reader, stays = roman ? %w[Roman Mila] : ["Mila", reid ? "Reid" : nil]
+    gone = fire =~ /taking my bedroll off this ridge|walking the sled line till dawn/ ? true : false
+    bad[:walks_out] << fire if gone != (said != me) || (gone && fire[/(taking my bedroll|walking the sled line).*?(?=Set extra bowls|Still set extra bowls)/m].to_s.include?("#{reader}: "))
+    bad[:both_answer] << fire if said != me && stays && !fire[/(taking my bedroll|walking the sled line).*/m].to_s.include?("#{stays}: ")
+    did = { :land => "ribbon", :sums => "watch clipboard", :people => "vanguard seat" }.select { |_b, x| fire.include?(x) }.keys
+    bad[:act] << [said, did] if did != (said == me ? [] : [said])
+    bad[:bowls] << fire if fire.include?("Reid: Still set extra bowls") != (said != me && reid) || fire.include?("Mila: Set extra bowls") == (said != me && !roman)
+    seat = t[/Morning, .*/m].to_s.include?("Your seat went out with the sleds")
+    bad[:seat] << t if seat != (said != me && said == :people)
     bad[:morning] << t if !t.include?("Morning, ") || t[/Morning, .*/m].include?("Still standing by") != (said != me) || (t[/Morning, .*/m] =~ /Tessa: /).nil? == tessa
     bad[:chapter] << held if $game_variables[102] != 19 || $game_variables[167] != 4
   end
-  { :recorded => "what you said is written down, and whether you pushed back", :who_you_are => "it makes you somebody else only if you were within a point of it", :nobody_absent_speaks => "nobody speaks who isn't there",
+  { :recorded => "what you said is written down, and whether you pushed back", :who_you_are => "it makes you somebody else only if you were within a point of it", :nobody_absent_speaks => "nobody speaks who isn't there: not Roman from Orin's chair, and nobody mentions his brackets",
     :three_deeds => "three deeds, in the words of whoever is telling it", :plates => "Reid can count the Plates that went for somebody", :roof => "the roof only comes up if it came down",
-    :believed => "the friend believes you when it's true, and not when it isn't", :both_answer => "push back and both of them have something to say", :morning => "the morning remembers it, with Tessa or with Mila",
+    :believed => "the friend believes you when it's true, and not when it isn't", :walks_out => "push back and whoever told you walks out, and says nothing more that night",
+    :both_answer => "  and the one who stays answers them", :act => "you do one thing about it, and it's the one for what you said", :bowls => "Reid sets the bowls out if Mila has gone",
+    :seat => "Sigrun flies you last if you gave the seat away, and only then", :morning => "the morning remembers it, with Tessa or with Mila",
     :chapter => "and then it's Chapter 19" }.each { |k, say| check("  #{say}", bad[k].empty?, bad[k].first.inspect.to_s[0, 2600]) }
-  check("  and every way through it came up", [:roman, :mila].product(B::ALL, [:own, :turned, :not_turned]).all? { |w| met[w] > 0 }, ([:roman, :mila].product(B::ALL, [:own, :turned, :not_turned]).reject { |w| met[w] > 0 }).inspect)
+  # the switch (Core 085, FIRE_TURNS): off, and nothing said at the fire is weighed, on any history; the scene is the same
+  B.send(:remove_const, :FIRE_TURNS); B.const_set(:FIRE_TURNS, false)
+  off = { :lead => 0, :n => 0, :turned => 0 }
+  Prismfall::Choices.singleton_class.send(:alias_method, :__fire_get, :get)
+  Prismfall::Choices.singleton_class.send(:define_method, :get) { |k| held[k] }
+  600.times do
+    held = asked.to_h { |k| [k, (Prismfall::Narrative::CHOICES[k][:values] - [:reid_returns]).sample(:random => dice)] }
+    was_me = B.lead
+    B::ALL.each { |b| held[:ch18_fire] = b; off[:n] += 1; off[:lead] += 1 if B.lead == was_me && B.score == B.score(asked); off[:turned] += 1 if B.turned? }
+  end
+  Prismfall::Choices.singleton_class.send(:alias_method, :get, :__fire_get)
+  held = {}
+  check("  the switch: off, and nothing you say there is weighed", off[:lead] == off[:n] && off[:turned] == 0, off.inspect)
+  romans = carer.merge(:ch15_roman_deal => :clean)
+  fresh(romans); r = night.call(romans, true, BACK_TO[:sums]); t = words(r)
+  check("    and the scene is the same: you're asked, somebody walks out, you do something about it, and you are who you were",
+        C[:ch18_fire] == :sums && pfm?(:rb_ch18_fire_defied) && t.include?("taking my bedroll off this ridge") && t.include?("watch clipboard") && t.include?("Eighteen badges don't flip") && B.lead == :people && !B.turned?, t[-600..].to_s)
+  B.send(:remove_const, :FIRE_TURNS); B.const_set(:FIRE_TURNS, true)
+  ways = [:roman, :mila, :alone].product(B::ALL, [:own, :turned, :not_turned])
+  check("  and every way through it came up: Roman's fire, Reid's, and the one with neither", ways.all? { |w| met[w] > 0 }, ways.reject { |w| met[w] > 0 }.inspect)
   fresh(carer.merge(:ch12_ruin_ponr => :canon), 102 => 19, 167 => 4)
   on = MAPS[920].values.map { |e| iv(e, :@name) }.grep(/\ARB /).reject { |n| n =~ /Flight|Glass \(|Kingambit/ }
   check("a save that was in Chapter 19 before this was written is never asked", on.all? { |n| Play.new(920, find(920, n), []).run.said.empty? } && C[:ch18_fire].nil?)

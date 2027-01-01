@@ -128,7 +128,12 @@ class << DemoRun
     [:front,    18, 3, 920, nil, { :stand => [12, 15] }],                                  # it starts when you're back on the sands
     # the fire: Roman tells you, and Mila does; you push back, and you don't
     [:fireroman, 18, 3, 920, nil, { :stand => [12, 15], :pick => "No\\. Tomorrow I put", :set => { :ch2_moths => :proof, :ch4_lumen_split => :hold_square, :ch6_mirefen_strike => :convoy, :ch8_reids_bridge => :turn_in, :ch9_siege => :vault,
-                                     :ch10_standoff => :hollis, :ch10_mila_split => :stop_solis, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch12_throne => :plate } }],
+                                     :ch10_standoff => :hollis, :ch10_mila_split => :stop_solis, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch12_throne => :plate, :ch15_roman_deal => :clean } }],
+    # you gave Reid up and then lost to Roman: neither of them is here. With Tessa; and with nobody but Mila
+    [:firetessa, 18, 3, 920, nil, { :stand => [12, 15], :pick => "No\\. Tomorrow nobody gets", :set => { :ch1_tide_stone => :deal, :ch2_moths => :them, :ch4_lumen_split => :hold_square, :ch6_mirefen_strike => :third_road, :ch8_reids_bridge => :turn_in,
+                                     :ch9_siege => :gates, :ch10_standoff => :mediate, :ch10_mila_split => :save_frostwick, :ch15_roman_deal => :backs_orin } }],
+    [:firealone, 18, 3, 920, nil, { :stand => [12, 15], :pick => "No\\. Tomorrow I put", :set => { :ch1_tide_stone => :turned_in, :ch2_moths => :proof, :ch6_mirefen_strike => :convoy, :ch8_reids_bridge => :turn_in,
+                                     :ch9_siege => :vault, :ch10_standoff => :hollis, :ch10_mila_split => :stop_solis, :ch15_roman_deal => :backs_orin } }],
     [:firemila, 18, 3, 920, nil, { :stand => [12, 15], :pick => "No\\. Tomorrow somebody", :flags => [:sq_bone_carters_banner_done], :set => { :ch2_moths => :proof, :ch4_lumen_split => :hold_square, :ch6_mirefen_strike => :convoy, :ch8_reids_bridge => :cover, :ch9_siege => :gates,
                                      :ch10_standoff => :mediate, :ch10_mila_split => :save_frostwick, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch12_throne => :harlan } }],
     [:fireland, 18, 3, 920, nil, { :stand => [12, 15], :set => { :ch2_moths => :tamsin, :ch6_mirefen_strike => :strike, :ch8_reids_bridge => :let_cross, :ch9_siege => :juno, :ch10_standoff => :mediate, :ch10_kyogre => :stay, :ch11_broadcast => :mila, :ch12_throne => :zygarde } }],

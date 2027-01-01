@@ -95,14 +95,20 @@ Until now nothing in the game ever told you which of the three you were, and by 
 Sands, a friend tells you, from three things you really did, and a friend who doesn't agree answers them. Then it's yours: *that's who I've been*, or *no*, and which of the other two
 you mean to be from tomorrow. It's the twelfth question (`:ch18_fire`) and it weighs 2, like the rest.
 
-- **Who tells you.** Roman, if you gave Reid up on the bridge (he's read Tessa's notes), and Mila won't have it. Otherwise Mila, and it's Reid across the fire. Tessa puts a word in if she's still with you.
+- **Who tells you.** Roman, if he turned Orin down (you gave Reid up on the bridge, and beat Roman in Cogsworth; he's read Tessa's notes), and Mila won't have it. Mila, if Reid is with you
+  (you covered for him or let him cross), and it's Reid across the fire. And Mila with neither of them, if you gave Reid up and then lost to Roman: he's in Orin's chair. Tessa puts a word in
+  if she's still with you, and in that third camp hers is the only other voice; if she's gone too, it's Mila and you.
 - **What they say you did** (`Beliefs::DEED_LINES`, Core 085): an early one, one from the middle and the latest, out of those that made you who you are. One line for each of the 31 answers, and
   another for seven of them when the teller was there (`IN_IT`: Mila says "my gran", Roman says "against me"). There are always at least four to choose from.
 - **Owning it changes nothing**, on any history. The friend who doesn't agree says what it's going to cost.
 - **Pushing back** makes you what you said if you were level with it or a point behind (31.8% of histories). If you were two or more away it doesn't: you've said it, and you haven't done it. The friend can tell
   which it was (`Beliefs.turned?`): "you were halfway there already", or "eighteen badges don't flip on one sentence". So it isn't a menu for the ending, and it isn't a trick either.
-- **What it costs.** Whoever liked you that way is hurt, says so, and turns away from the fire. The other one is glad. They don't agree by the end, and in the morning somebody asks if you still
-  mean it. Chapter 19 brings it up again (`:rb_ch18_fire_defied`).
+- **What it costs** (REVIEW 94, after the third outside review called a points-only flip "a menu in a trench coat"). You do something about it there and then: a League ribbon into
+  the ash (land), Harlan's watch clipboard picked up (sums), your seat on the dawn flight given to the sleds (people). Whoever told you says what they think of that, walks out of the
+  firelight, and isn't there for the rest of the night; if that was Mila, it's Reid who sets the bowls out. The one who stays calls after them, and doesn't agree. In the morning somebody asks
+  if you still mean it, and if you gave the seat away Sigrun has flown the sleds first and you fly last. Chapter 19 picks each of the three up (`:rb_ch18_fire_defied` with `:ch18_fire`).
+- **The switch.** `Beliefs::FIRE_TURNS` in Core 085, one word. `true` (today): as above. `false`: recognition only. You're still asked, the friend still walks out, the acts still happen,
+  and nothing said there is weighed: nobody turns, the road doesn't bend, and `endings_reach.py` reads the same line.
 - **A save that was never asked is who it always was.** `lead` without an answer at the fire is the rule of 2026-12-27, checked against a copy of it on all 52,488 histories and 4,000 half-finished
   ones. A save already in Chapter 19 isn't asked.
 - After it: people 37.8%, sums 35.8%, land 26.4% (before it 38.0, 35.9 and 26.1).

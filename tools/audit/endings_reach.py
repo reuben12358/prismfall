@@ -73,8 +73,11 @@ def load():
     for k, v, w in re.findall(r'\[:(\w+),\s*:(\w+)\]\s*=>\s*(\d+)', block(p, 'STORY', '{', '}')):
         story[(k, v)] = int(w)
     weights = ruby_literal(block(b, 'WEIGHTS', '{', '}'))
+    switch = re.search(r'^\s*FIRE_TURNS\s*=\s*(true|false)\b', b, flags=re.M)
+    if not switch:
+        raise SystemExit('endings_reach: FIRE_TURNS not found')
     return {
-        'fire': weights.pop(FIRE), 'weights': weights,
+        'fire': weights.pop(FIRE), 'fire_turns': switch.group(1) == 'true', 'weights': weights,
         'always': ruby_literal(block(t, 'PLATES_ALWAYS', '[', ']')),
         'on': ruby_literal(block(t, 'PLATES_ON', '{', '}')),
         'unless': ruby_literal(block(t, 'PLATES_UNLESS', '{', '}')),
@@ -120,6 +123,7 @@ def lead(D, c):
 def after_fire(D, c, said):
     """who you are once you've answered the fire with `said`: two more on that one, and level goes to who you were when you sat down"""
     was, s = lead(D, c)
+    if not D['fire_turns']: return was                    # recognition only (Core 085, FIRE_TURNS)
     s = dict(s)
     for b, n in D['fire'][said].items(): s[b] += n
     top = [b for b in BELIEFS if s[b] == max(s.values())]
@@ -283,7 +287,7 @@ def main(argv):
             w, pc(weights[w], total), need, '' if need <= D['offers'] else '  UNREACHABLE'))
     if '--check' in argv:
         bad = []
-        if F['own'] != F['all'] or F['back'] != F['close']:
+        if F['own'] != F['all'] or F['back'] != (F['close'] if D['fire_turns'] else 0):
             bad.append('the fire turns somebody it should not, or leaves somebody who was close')
         if min(by_lead[b] for b in BELIEFS) == 0:
             bad.append('a belief no history leads to')

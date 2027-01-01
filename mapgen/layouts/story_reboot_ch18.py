@@ -249,6 +249,9 @@ FLAMELIGHT = S('n = PBDayNight.isNight? ? 62 : 6\n$game_screen.start_tone_change
 # Gemini wrote it for all four of them, and no save has all four. Reid and Roman are never in one camp (Roman only turns Orin down if you
 # gave Reid up on the bridge, and then Reid is walking on his own), and Tessa went her own way if you covered for him. So the same
 # argument goes round whoever is there, and Mila has cooked one too many.
+# Who is there is who Core 053 says is beside you (finale_partner): Reid if you covered for him or let him cross; Roman if he turned Orin down, which
+# takes giving Reid up AND beating Roman in Cogsworth; and neither of them if you gave Reid up and then lost that fight, because Roman took Orin's chair
+# (story_reboot_ch15.py) and isn't seen again. Until 2026-12-31 Roman sat at this fire in that story too: the Chapter 19 engineer caught it.
 # It's the skald's fire, on the edge of the field: a ring of stones with a log to sit on (29,17). Until 2026-12-30 there was a brazier at (22,18).
 # The ring on the map has an ember in it and the warm glow every fire has (Core 038), and that is all the fire there is: a flame to stand in it is art, and art
 # is drawn, not made by a script (Reuben, 2026-12-31). When Gemini has drawn one, it's an actor on FIRE_AT, shown and hidden with the rest of CAMP.
@@ -256,39 +259,57 @@ FIRE_AT = (29, 17)
 CAMP = {'MILA': ('RB Mila (Camp)', (30, 17), 'left'), 'ROMAN': ('RB Roman (Camp)', (28, 17), 'right'), 'REID': ('RB Reid (Camp)', (28, 17), 'right'), 'TESSA': ('RB Tessa (Camp)', (29, 19), 'up'),
         'BRANN': ('RB Brann (Camp)', (28, 19), 'up'), 'Followers/ROTOM_1': ('RB Rotom (Camp)', (28, 16), 'right')}       # these two only if the war stopped
 CEASEFIRE = 'Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))'
-WITH_ROMAN, NO_TESSA = 'pf_chose?(:ch8_reids_bridge, :turn_in)', 'Prismfall::Tallies.tessa_splits?'
+WITH_ROMAN, WITH_REID, NO_TESSA = 'pf_chose?(:ch15_roman_deal, :clean)', '!pf_chose?(:ch8_reids_bridge, :turn_in)', 'Prismfall::Tallies.tessa_splits?'
 MIL, ROM, REI, TESS, BRN, OVEN = (CAMP[k][0] for k in ('MILA', 'ROMAN', 'REID', 'TESSA', 'BRANN', 'Followers/ROTOM_1'))
 
 
-# Who you've been, said out loud, once, before the Festival (PF-79; Gemini's REVIEW 93, and Reuben said yes to it on 2026-12-30). Three things you
-# really did (Prismfall::Beliefs.say_campfire_deeds, Core 085), what a friend makes of them, a friend who doesn't agree, and it's yours to own
-# or not. The words are Gemini's. The ones marked + are stand-ins, for Gemini: somebody at the fire liked who you were, so when you
-# push back it's them you see it land on, and the other one isn't sorry. What the reader says next depends on whether it was true: if you were close to
-# it already they own up to that (Beliefs.turned?), and if you weren't they don't believe you, and nor does the ending.
+# Who you've been, said out loud, once, before the Festival (PF-79; Gemini's REVIEW 93 and 94, and Reuben said yes to it on 2026-12-30). Three things you
+# really did (Prismfall::Beliefs.say_campfire_deeds, Core 085), what a friend makes of them, a friend who doesn't agree, and it's yours to own or not.
+# Owning it costs you a word from the one who doesn't agree. Pushing back costs more, and in the world (REVIEW 94, after FEEDBACK_V3 2.4): you do something
+# about it there and then, whoever told you walks out of the firelight and isn't there for the rest of the night, and the one who stays doesn't agree with them.
+# Chapter 19 picks each of the three up (story_reboot_ch19.py reads :rb_ch18_fire_defied with :ch18_fire).
+# The words are Gemini's. The ones marked + are stand-ins, for Gemini. What the reader says depends on whether it was true: if you were close to it
+# already they own up to that (Beliefs.turned?), and if you weren't they don't believe you, and nor does the ending.
 PAID = '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true)'      # Plates that went because you went to somebody
 NO = {'people': "No. Tomorrow I put the people in front of me first.", 'sums': "No. Tomorrow somebody has to make the hard call.",
       'land': "No. Tomorrow nobody gets to own Velmora's answer."}
+OUT = {MIL: ['through_on', {'speed': 4}, 'right', 'down 3', {'opacity': 0}], ROM: ['through_on', {'speed': 4}, 'left', 'down 3', {'opacity': 0}]}       # out of the light, round the fire
 
 
 def mirror():
     def cuts_in(expr, text): return IF(NO_TESSA, [], [P('TESSA', expr, text)])
-    def away(who): return MV(who, ['turn_right' if who == MIL else 'turn_left'])               # they look at the dark instead
 
-    def ask(me, own, hurt, back, then_):
-        """`me`: who you've been. Own it: `own`. Push back: whoever liked you that way (`hurt`), the reader (`back`: turned or not), and the other one (`then_`)"""
+    # What you do about it, there and then, in the reader's mouth (REVIEW 94). `:sums`, from Roman, ends on a promise about Chapter 19,
+    # which that chapter keeps.
+    SKIPS_HUDDLE = ' You skip the Plaza huddle then.'              # kept: on 495 that player gets two lines and everybody walks off (story_reboot_ch19.py)
+    act = {
+        MIL: {'land': [SE('Anim/Fire1'), {'wait': 10}, P('MILA', 'shocked', "Did you just drop your League Challenger ribbon straight into the ash?!")],
+              'sums': [SE('GUI storage pick up'), {'wait': 8}, P('MILA', 'sad', "Already grabbing Harlan's advance watch clipboard... fine. Go walk the perimeter.")],
+              'people': [P('MILA', 'surprised', "Giving Sigrun's vanguard seat to the evacuee sleds? You'll hit the gate soaked and late.")]},
+        ROM: {'land': [SE('Anim/Fire1'), {'wait': 10}, P('ROMAN', 'shocked', "Dropping your League ribbon into the ash? Bold. Now enter Crownhaven without it.")],
+              'sums': [SE('GUI storage pick up'), {'wait': 8}, P('ROMAN', 'deadpan', "Picking up Harlan's watch clipboard before sunrise?" + SKIPS_HUDDLE)],
+              'people': [P('ROMAN', 'deadpan', "Yielding the dawn vanguard seat to the evacuee sleds? You'll reach the gate half-frozen.")]},
+    }
+    # the reader: [you were close, and they know it] / [you weren't], and then what they say as they go
+    doubts = {
+        ROM: ([P('ROMAN', 'deadpan', "That's closer than it sounds, \\PN. You were halfway there already. It's in the notes.")],                    # +
+              [P('ROMAN', 'deadpan', "Easy to say over a tin of stew, \\PN. Eighteen badges don't flip on one sentence.")],
+              P('ROMAN', 'smug', "Prove me wrong on Crownhaven's marble tomorrow. I'm taking my bedroll off this ridge.")),
+        MIL: ([P('MILA', 'neutral', "...You do mean it. I've seen you do it, too. I just didn't bring those ones up.")],                           # +
+              [P('MILA', 'serious', "Easy to say over a warm bowl, \\PN. Folks judge by your boots, not midnight oaths.")],
+              P('MILA', 'sad', "Mean it upstairs tomorrow. I'm walking the sled line till dawn. Keep the fire.")),
+    }
+
+    def ask(reader, me, own, stays):
+        """`me`: who you've been. Own it: `own`. Push back: what you do, what the reader makes of it, the reader goes, and whoever stays (`stays`) calls after them"""
+        if reader == MIL: own, stays = [IF(WITH_REID, own)], [IF(WITH_REID, stays)]                  # it's Reid who answers her, if he's here
         rest = [b for b in ('people', 'sums', 'land') if b != me]
-        so = P('ROMAN', 'neutral', "So that's you, is it?") if back is roman else P('MILA', 'neutral', "Is that who you are, \\PN?")                          # +
-        no = [[S('pf_choose(:ch18_fire, :%s)' % b), S('pfm_set(:rb_ch18_fire_defied)'), {'wait': 14}] + hurt + [{'wait': 10}, IF('Prismfall::Beliefs.turned?', back[0], back[1])] + then_ for b in rest]
+        close, far, going = doubts[reader]
+        so = P('ROMAN', 'neutral', "So that's you, is it?") if reader == ROM else P('MILA', 'neutral', "Is that who you are, \\PN?")                # +
+        no = [[S('pf_choose(:ch18_fire, :%s)' % b), S('pfm_set(:rb_ch18_fire_defied)'), {'wait': 14}] + act[reader][b]
+              + [{'wait': 10}, IF('Prismfall::Beliefs.turned?', close, far), going, MV(reader, OUT[reader], False), {'wait': 22}] + stays + [{'waitmove': True}, {'wait': 16}]
+              for b in rest]
         return [so, CH(["That's who I've been. I'm not changing now."] + [NO[b] for b in rest], [[S('pf_choose(:ch18_fire, :%s)' % me)] + own] + no, cancel=0)]
-
-    roman = ([P('ROMAN', 'deadpan', "That's closer than it sounds, \\PN. You were halfway there already. It's in the notes."),                        # +
-              P('ROMAN', 'smug', "So do it on Crownhaven's marble. I'll be watching the tally.")],                                               # +
-             [P('ROMAN', 'deadpan', "Easy to say over a tin of stew, \\PN. Eighteen badges don't flip on one sentence."),
-              P('ROMAN', 'smug', "Prove me wrong on Crownhaven's marble. I'll be watching the tally.")])
-    mila = ([P('MILA', 'neutral', "...You do mean it. I've seen you do it, too. I just didn't bring those ones up."),                           # +
-             P('MILA', 'neutral', "So show us at the Festival. I'll hold you to every turn.")],                                                  # +
-            [P('MILA', 'serious', "Easy to say over a warm bowl, \\PN. Folks judge by your boots, not midnight oaths."),
-             P('MILA', 'neutral', "If you mean it, show us at the Festival. I'll hold you to every turn.")])
 
     # -- you gave Reid up, so it's Roman, and it's Mila who won't have it
     roman_reads = {
@@ -296,52 +317,49 @@ def mirror():
             P('ROMAN', 'deadpan', "See the pattern? Somebody's bleeding on the floor, and you throw your whole plan out."),
             TURN(MIL, 'up'), P('MILA', 'happy', "Good! If Crownhaven had more folks like that, half these towns wouldn't be in tents."),
             cuts_in('neutral', "Until Orin drops two fires at once and makes you pick which friend gets left."),
-            *ask('people', [P('MILA', 'sad', "Careful, \\PN. Sprint in front of every blow and you'll miss who falls behind you.")],
-                [P('MILA', 'sad', "But that's what I tell people, \\PN. When they ask me what you're like."), away(MIL)], roman,                      # +
-                [P('MILA', 'sad', "I don't want it proved, Roman. I liked it the way it was.")])],                                               # +
+            *ask(ROM, 'people', [P('MILA', 'sad', "Careful, \\PN. Sprint in front of every blow and you'll miss who falls behind you.")],
+                 [P('MILA', 'sad', "I don't want it proved, Roman. I liked it the way it was.")])],                                              # +
         'sums': [
             P('ROMAN', 'smug', "Clean pattern, \\PN. You swallow the ugly bill today so tomorrow doesn't collapse."),
             TURN(MIL, 'left'), MV(MIL, [{'jump': [0, 0]}]),
             IF('pf_chose?(:ch10_mila_split, :stop_solis)', [P('MILA', 'angry', "You call that clean?! Ask the folks whose roof dropped while you worked the math!")],
                [P('MILA', 'angry', "You call that clean?! Ask whoever got handed the bill while you worked the math!")]),
             cuts_in('deadpan', "Sounds a little too tidy for my taste. Just make sure you don't sound like Orin."),
-            *ask('sums', [P('MILA', 'angry', "Keep tallying people like firewood, \\PN, and watch who answers your knock.")],
-                [P('ROMAN', 'neutral', "...Right. I'd just stuck up for you, \\PN. I don't do that a lot."), away(ROM)], roman,                       # +
-                [P('MILA', 'happy', "Don't you talk \\PN out of it, Roman! I've been waiting all year to hear that.")])],                          # +
+            *ask(ROM, 'sums', [P('MILA', 'angry', "Keep tallying people like firewood, \\PN, and watch who answers your knock.")],
+                 [P('MILA', 'happy', "Don't you talk \\PN out of it, Roman! I've been waiting all year to hear that.")])],                         # +
         'land': [
             P('ROMAN', 'deadpan', "Notice what you keep doing? You break the cage and refuse to take the keys yourself."),
             TURN(MIL, 'up'), P('MILA', 'neutral', "Maybe nobody should sit on that chair. Maybe towns were meant to run their own stoves."),
             cuts_in('smug', "Gutsy call in a storm. Let's see if the wind plays nice once the bell rings."),
-            *ask('land', [P('ROMAN', 'neutral', "Walking away from the helm sounds noble till winter hits and no one pulls the rope.")],
-                [P('MILA', 'sad', "But you leave people to their own stoves, \\PN. I thought that was the good bit."), away(MIL)], roman,               # +
-                [P('MILA', 'angry', "Don't go proving things to Roman, \\PN. Somebody has to leave people alone.")])],                              # +
+            *ask(ROM, 'land', [P('ROMAN', 'neutral', "Walking away from the helm sounds noble till winter hits and no one pulls the rope.")],
+                 [P('MILA', 'angry', "Don't go proving things to Roman, \\PN. Somebody has to leave people alone.")])],                             # +
     }
-    # -- everybody else has Mila tell them, with Reid across the fire
+    # -- everybody else has Mila tell them, with Reid across the fire if he's with you. If he isn't, the other voice is Tessa's (the lines Gemini gave her to cut in
+    # with), and if she went her own way too, it's only Mila: she says it, and if you push back she goes, and you have the fire to yourself
     mila_reads = {
         'people': [
-            P('MILA', 'serious', "When a door slams, \\PN, you run straight for the folks stuck inside."), TURN(REI, 'up'),
-            IF(PAID + ' == 0', [P('REID', 'deadpan', "Yeah, and some night it'll cost us a Plate. I get why, I just worry when the bill lands.")],
-               [IF(PAID + ' == 1', [P('REID', 'deadpan', "Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.")],
-                   [IF(PAID + ' == 2', [P('REID', 'deadpan', "Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.")],
-                       [P('REID', 'deadpan', "Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.")])])]),
+            P('MILA', 'serious', "When a door slams, \\PN, you run straight for the folks stuck inside."),
+            IF(WITH_REID, [TURN(REI, 'up'),
+                IF(PAID + ' == 0', [P('REID', 'deadpan', "Yeah, and some night it'll cost us a Plate. I get why, I just worry when the bill lands.")],
+                   [IF(PAID + ' == 1', [P('REID', 'deadpan', "Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.")],
+                       [IF(PAID + ' == 2', [P('REID', 'deadpan', "Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.")],
+                           [P('REID', 'deadpan', "Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.")])])])]),
             cuts_in('neutral', "At least people know whose side you're on. Just don't burn yourself to ash for them."),
-            *ask('people', [P('REID', 'sad', "Easy to say till two roofs drop at once. You can't catch everyone by yourself.")],
-                [P('MILA', 'sad', "Oh. ...I didn't say it to talk you out of it, \\PN. I said it because I like it."), away(MIL)], mila,                 # +
-                [P('REID', 'neutral', "Let it go, Mila. I'd sleep better if somebody stopped running at every fire.")])],                          # +
+            *ask(MIL, 'people', [P('REID', 'sad', "Easy to say till two roofs drop at once. You can't catch everyone by yourself.")],
+                 [P('REID', 'neutral', "Let it go, Mila. I'd sleep better if somebody stopped running at every fire.")])],                          # +
         'sums': [
-            P('MILA', 'sad', "You keep taking the cold cut, \\PN. The larger count over the nearest face."), TURN(REI, 'up'),
-            P('REID', 'neutral', "Hey, somebody had to keep their head while the rest of us swung wild. I can't fault it."),
+            P('MILA', 'sad', "You keep taking the cold cut, \\PN. The larger count over the nearest face."),
+            IF(WITH_REID, [TURN(REI, 'up'), P('REID', 'neutral', "Hey, somebody had to keep their head while the rest of us swung wild. I can't fault it.")]),
             cuts_in('deadpan', "Cold nerve wins brackets. Just remember who lives under the roofs you trade away."),
-            *ask('sums', [P('REID', 'sad', "Numbers look clean on paper until it's your own block sitting in the dark.")],
-                [P('REID', 'sad', "I just stuck up for you, \\PN. I thought one of us had a head for this."), away(REI)], mila,                          # +
-                [P('REID', 'angry', "Don't hold \\PN to it, Mila. Somebody here has to be able to count.")])],                                      # +
+            *ask(MIL, 'sums', [P('REID', 'sad', "Numbers look clean on paper until it's your own block sitting in the dark.")],
+                 [P('REID', 'angry', "Don't hold \\PN to it, Mila. Somebody here has to be able to count.")])],                                     # +
         'land': [
-            P('MILA', 'serious', "You won't let anyone own the call, \\PN. Not Orin, and not even yourself."), TURN(REI, 'up'), MV(REI, [{'jump': [0, 0]}]),
-            P('REID', 'angry', "Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!"),
+            P('MILA', 'serious', "You won't let anyone own the call, \\PN. Not Orin, and not even yourself."),
+            IF(WITH_REID, [TURN(REI, 'up'), MV(REI, [{'jump': [0, 0]}]),
+                           P('REID', 'angry', "Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!")]),
             cuts_in('smug', "I actually respect the nerve. Nobody in Velmora turns down a crown by accident."),
-            *ask('land', [P('REID', 'deadpan', "Kicking every lock off is half the job. Somebody still has to patch the hinge.")],
-                [P('MILA', 'sad', "But you let people make up their own minds, \\PN. I'd got used to that. I'd got to like it."), away(MIL)], mila,       # +
-                [P('REID', 'happy', "Well, I'm with \\PN. Better a wrong turn than nobody at the wheel.")])],                                       # +
+            *ask(MIL, 'land', [P('REID', 'deadpan', "Kicking every lock off is half the job. Somebody still has to patch the hinge.")],
+                 [P('REID', 'happy', "Well, I'm with \\PN. Better a wrong turn than nobody at the wheel.")])],                                      # +
     }
     def by_lead(said): return IF('Prismfall::Beliefs.before_fire == :people', said['people'], [IF('Prismfall::Beliefs.before_fire == :sums', said['sums'], said['land'])])
     return [IF('Prismfall::Beliefs.before_fire', [
@@ -374,9 +392,11 @@ def camp():
         eat('Reid'), MV(REI, [{'jump': [0, 0]}]), {'wait': 16},
         P('REID', 'neutral', salt), {'wait': 24},
         IF(NO_TESSA, [P('MILA', 'sad', "There's one over. I keep doing one for Tessa.")])]
+    # Roman is in Orin's chair and Reid hasn't been seen since the bridge. Tessa's line is cut at its first word (the rest is about Roman and the brackets)
+    on_their_own = [IF(NO_TESSA, [], [P('TESSA', 'deadpan', "Spite."), {'wait': 10}]), {'wait': 24}, P('MILA', 'sad', "There's one over. I keep doing one for Reid.")]
     bowls = "Set extra bowls by your pack too, \\PN. Let your team eat warm before tomorrow."
     return [
-        S('$game_player.moveto(29, 16)'), MV('player', ['turn_down']), S('pbScrollMapToPlayer(0)'), here(MIL), IF(WITH_ROMAN, [here(ROM)], [here(REI)]), IF(NO_TESSA, [], [here(TESS)]),
+        S('$game_player.moveto(29, 16)'), MV('player', ['turn_down']), S('pbScrollMapToPlayer(0)'), here(MIL), IF(WITH_ROMAN, [here(ROM)], [IF(WITH_REID, [here(REI)])]), IF(NO_TESSA, [], [here(TESS)]),
         IF(CEASEFIRE, [here(BRN), here(OVEN)]), SE('Anim/Fire1'), FIRELIGHT, {'wait': 40},
         # Brann walked over with his army when both sides stopped, and he brought the canteen's oven (PF-77 section 8; Gemini's words)
         IF(CEASEFIRE, [
@@ -385,10 +405,12 @@ def camp():
             P('BRANN', 'happy', "It's the oven from the canteen! Compliment its simmer or it'll burn your carrots."), {'wait': 20},
         ]),
         P('MILA', 'neutral', "Official verdict: Ashkaar sand gets inside sealed canteens. How?"),
-        IF(WITH_ROMAN, with_roman, with_reid),
+        IF(WITH_ROMAN, with_roman, [IF(WITH_REID, with_reid, on_their_own)]),
     ] + mirror() + [
-        {'wait': 14}, TURN(MIL, 'up'),                                       # and she has thought of yours as well (PF-78, 3.3; Gemini's words)
-        IF('pfm?(:rb_ch18_fire_defied)', [P('MILA', 'neutral', bowls)], [P('MILA', 'happy', bowls)]),
+        {'wait': 14},                                                        # and somebody has thought of yours as well (PF-78, 3.3; Gemini's words)
+        IF('pfm?(:rb_ch18_fire_defied)', [IF(WITH_ROMAN, [TURN(MIL, 'up'), P('MILA', 'neutral', bowls)],    # she's still here: it was Roman who went
+                                             [IF(WITH_REID, [TURN(REI, 'up'), P('REID', 'neutral', "Still set extra bowls by your pack, \\PN. Your team didn't pick that fight.")])])],
+           [TURN(MIL, 'up'), P('MILA', 'happy', bowls)]),                    # nobody says it if Mila went and Reid isn't here. They eat all the same
         {'wait': 30}, S('$player.heal_party'),
     ] + BLACK + [S('Prismfall::WarmLights.put_out')] + [MV(n, [{'opacity': 0}], False) for n in (MIL, ROM, REI, TESS, BRN, OVEN)]
 
@@ -397,6 +419,7 @@ def dawn():
     """the morning after (18.5, PF-79): Sigrun, and whoever stayed to say goodbye. It's still black when it starts, and you're at the glass"""
     there = [{'script': 'moveto(22, 20)'}, 'turn_down', {'opacity': 255}]
     def says(mila, tessa): return IF(NO_TESSA, [P('MILA', *mila)], [P('TESSA', *tessa)])
+    ahead = "We're going on ahead, \\PN! Don't make me wave these cowbells alone!"
     return [
         IF(NO_TESSA, [MV(MIL, there, False)], [MV(TESS, there, False)]), MV('RB Sigrun (Flight)', ['turn_right']),
         S('Prismfall::WarmLights.light_up'), MORNING, {'wait': 24},
@@ -412,11 +435,14 @@ def dawn():
                  ('deadpan', "Bruised flanks, zero dead civilians. Not pretty, \\PN, just enough to reach Crownhaven.")),
         ]),
         IF('pfm?(:rb_ch18_fire_defied)', [
-            says(('neutral', "Still standing by what you swore over the pot, \\PN? ...All right. Crownhaven's waiting."),
+            says(('neutral', "Still standing by what you swore over the pot, \\PN? Good. Crownhaven's waiting."),
                  ('neutral', "Still standing by that midnight pivot, \\PN? Save the nerve for the marble floor."))]),
+        # you gave the first flight to the sleds (the fire, :people): she's been and come back, so the flight below is still hers to offer, and you are late
+        IF('pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)', [
+            P('SIGRUN', 'neutral', "Your seat went out with the sleds at first light, \\PN. We fly last, into the sleet.")]),                     # +
         P('SIGRUN', 'neutral', "Hollis closed the Eighteen Gates for inspections. Crownhaven's Festival opens tomorrow."),
-        says(('happy', "We're going on ahead, \\PN! Don't make me wave these cowbells alone!"),
-             ('happy', "I'm heading up Pilgrim Pass ahead of you. Try not to get lost in the clouds, \\PN.")),
+        IF(NO_TESSA, [IF('pfm?(:rb_ch18_fire_defied) && !' + WITH_ROMAN, [P('MILA', 'neutral', ahead)], [P('MILA', 'happy', ahead)])],       # she walked out on you last night
+           [P('TESSA', 'happy', "I'm heading up Pilgrim Pass ahead of you. Try not to get lost in the clouds, \\PN.")]),
         IF(NO_TESSA, [MV(MIL, ['through_on', {'speed': 4}, 'up 8', {'opacity': 0}])], [MV(TESS, ['through_on', {'speed': 4}, 'up 8', {'opacity': 0}])]), {'wait': 8},
     ]
 

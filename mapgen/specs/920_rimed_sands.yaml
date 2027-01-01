@@ -2159,7 +2159,7 @@ events:
               route:
               - {opacity: 255}
               wait: false
-          - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          - if: pf_chose?(:ch15_roman_deal, :clean)
             then:
             - move:
                 who: RB Roman (Camp)
@@ -2167,11 +2167,13 @@ events:
                 - {opacity: 255}
                 wait: false
             else:
-            - move:
-                who: RB Reid (Camp)
-                route:
-                - {opacity: 255}
-                wait: false
+            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+              then:
+              - move:
+                  who: RB Reid (Camp)
+                  route:
+                  - {opacity: 255}
+                  wait: false
           - if: Prismfall::Tallies.tessa_splits?
             then: []
             else:
@@ -2208,7 +2210,7 @@ events:
             - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
             - {wait: 20}
           - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
-          - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          - if: pf_chose?(:ch15_roman_deal, :clean)
             then:
             - if: Prismfall::Tallies.tessa_splits?
               then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
@@ -2227,24 +2229,34 @@ events:
             - {wait: 24}
             - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
             else:
-            - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
-            - if: Prismfall::Tallies.tessa_splits?
-              then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
-              else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
-            - move:
-                who: RB Reid (Camp)
-                route:
-                - jump: [0, 0]
-                wait: true
-            - {wait: 16}
-            - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
-            - {wait: 24}
-            - if: Prismfall::Tallies.tessa_splits?
-              then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+              then:
+              - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+              - if: Prismfall::Tallies.tessa_splits?
+                then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+              - move:
+                  who: RB Reid (Camp)
+                  route:
+                  - jump: [0, 0]
+                  wait: true
+              - {wait: 16}
+              - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+              - {wait: 24}
+              - if: Prismfall::Tallies.tessa_splits?
+                then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+              else:
+              - if: Prismfall::Tallies.tessa_splits?
+                then: []
+                else:
+                - '\pf[TESSA,deadpan]Tessa: Spite.'
+                - {wait: 10}
+              - {wait: 24}
+              - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
           - if: Prismfall::Beliefs.before_fire
             then:
             - {wait: 18}
-            - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+            - if: pf_chose?(:ch15_roman_deal, :clean)
               then:
               - move:
                   who: RB Roman (Camp)
@@ -2273,33 +2285,51 @@ events:
                   - - {script: 'pf_choose(:ch18_fire, :sums)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[MILA,sad]Mila: But that''s what I tell people, \PN. When they ask me what you''re like.'
-                    - move:
-                        who: RB Mila (Camp)
-                        route: [turn_right]
-                        wait: true
+                    - {se: GUI storage pick up}
+                    - {wait: 8}
+                    - '\pf[ROMAN,deadpan]Roman: Picking up Harlan''s watch clipboard before sunrise? You skip the Plaza huddle then.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                          So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                          Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                    - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                    - move:
+                        who: RB Roman (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - left
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
                     - '\pf[MILA,sad]Mila: I don''t want it proved, Roman. I liked it the way it was.'
+                    - {waitmove: true}
+                    - {wait: 16}
                   - - {script: 'pf_choose(:ch18_fire, :land)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[MILA,sad]Mila: But that''s what I tell people, \PN. When they ask me what you''re like.'
-                    - move:
-                        who: RB Mila (Camp)
-                        route: [turn_right]
-                        wait: true
+                    - {se: Anim/Fire1}
+                    - {wait: 10}
+                    - '\pf[ROMAN,shocked]Roman: Dropping your League ribbon into the ash? Bold. Now enter Crownhaven without it.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                          So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                          Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                    - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                    - move:
+                        who: RB Roman (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - left
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
                     - '\pf[MILA,sad]Mila: I don''t want it proved, Roman. I liked it the way it was.'
+                    - {waitmove: true}
+                    - {wait: 16}
                   cancel: 0
                 else:
                 - if: Prismfall::Beliefs.before_fire == :sums
@@ -2329,33 +2359,49 @@ events:
                     - - {script: 'pf_choose(:ch18_fire, :people)'}
                       - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                       - {wait: 14}
-                      - '\pf[ROMAN,neutral]Roman: ...Right. I''d just stuck up for you, \PN. I don''t do that a lot.'
-                      - move:
-                          who: RB Roman (Camp)
-                          route: [turn_left]
-                          wait: true
+                      - '\pf[ROMAN,deadpan]Roman: Yielding the dawn vanguard seat to the evacuee sleds? You''ll reach the gate half-frozen.'
                       - {wait: 10}
                       - if: Prismfall::Beliefs.turned?
-                        then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                            So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                        else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                            Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                        then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                        else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                      - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                      - move:
+                          who: RB Roman (Camp)
+                          route:
+                          - through_on
+                          - {speed: 4}
+                          - left
+                          - down 3
+                          - {opacity: 0}
+                          wait: false
+                      - {wait: 22}
                       - '\pf[MILA,happy]Mila: Don''t you talk \PN out of it, Roman! I''ve been waiting all year to hear that.'
+                      - {waitmove: true}
+                      - {wait: 16}
                     - - {script: 'pf_choose(:ch18_fire, :land)'}
                       - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                       - {wait: 14}
-                      - '\pf[ROMAN,neutral]Roman: ...Right. I''d just stuck up for you, \PN. I don''t do that a lot.'
-                      - move:
-                          who: RB Roman (Camp)
-                          route: [turn_left]
-                          wait: true
+                      - {se: Anim/Fire1}
+                      - {wait: 10}
+                      - '\pf[ROMAN,shocked]Roman: Dropping your League ribbon into the ash? Bold. Now enter Crownhaven without it.'
                       - {wait: 10}
                       - if: Prismfall::Beliefs.turned?
-                        then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                            So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                        else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                            Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                        then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                        else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                      - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                      - move:
+                          who: RB Roman (Camp)
+                          route:
+                          - through_on
+                          - {speed: 4}
+                          - left
+                          - down 3
+                          - {opacity: 0}
+                          wait: false
+                      - {wait: 22}
                       - '\pf[MILA,happy]Mila: Don''t you talk \PN out of it, Roman! I''ve been waiting all year to hear that.'
+                      - {waitmove: true}
+                      - {wait: 16}
                     cancel: 0
                   else:
                   - '\pf[ROMAN,deadpan]Roman: Notice what you keep doing? You break the cage and refuse to take the keys yourself.'
@@ -2376,33 +2422,49 @@ events:
                     - - {script: 'pf_choose(:ch18_fire, :people)'}
                       - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                       - {wait: 14}
-                      - '\pf[MILA,sad]Mila: But you leave people to their own stoves, \PN. I thought that was the good bit.'
-                      - move:
-                          who: RB Mila (Camp)
-                          route: [turn_right]
-                          wait: true
+                      - '\pf[ROMAN,deadpan]Roman: Yielding the dawn vanguard seat to the evacuee sleds? You''ll reach the gate half-frozen.'
                       - {wait: 10}
                       - if: Prismfall::Beliefs.turned?
-                        then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                            So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                        else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                            Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                        then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                        else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                      - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                      - move:
+                          who: RB Roman (Camp)
+                          route:
+                          - through_on
+                          - {speed: 4}
+                          - left
+                          - down 3
+                          - {opacity: 0}
+                          wait: false
+                      - {wait: 22}
                       - '\pf[MILA,angry]Mila: Don''t go proving things to Roman, \PN. Somebody has to leave people alone.'
+                      - {waitmove: true}
+                      - {wait: 16}
                     - - {script: 'pf_choose(:ch18_fire, :sums)'}
                       - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                       - {wait: 14}
-                      - '\pf[MILA,sad]Mila: But you leave people to their own stoves, \PN. I thought that was the good bit.'
-                      - move:
-                          who: RB Mila (Camp)
-                          route: [turn_right]
-                          wait: true
+                      - {se: GUI storage pick up}
+                      - {wait: 8}
+                      - '\pf[ROMAN,deadpan]Roman: Picking up Harlan''s watch clipboard before sunrise? You skip the Plaza huddle then.'
                       - {wait: 10}
                       - if: Prismfall::Beliefs.turned?
-                        then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                            So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                        else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                            Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                        then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                        else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                      - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                      - move:
+                          who: RB Roman (Camp)
+                          route:
+                          - through_on
+                          - {speed: 4}
+                          - left
+                          - down 3
+                          - {opacity: 0}
+                          wait: false
+                      - {wait: 22}
                       - '\pf[MILA,angry]Mila: Don''t go proving things to Roman, \PN. Somebody has to leave people alone.'
+                      - {waitmove: true}
+                      - {wait: 16}
                     cancel: 0
               else:
               - move:
@@ -2415,19 +2477,21 @@ events:
               - if: Prismfall::Beliefs.before_fire == :people
                 then:
                 - '\pf[MILA,serious]Mila: When a door slams, \PN, you run straight for the folks stuck inside.'
-                - move:
-                    who: RB Reid (Camp)
-                    route: [turn_up]
-                    wait: true
-                - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 0'
-                  then: ['\pf[REID,deadpan]Reid: Yeah, and some night it''ll cost us a Plate. I get why, I just worry when the bill lands.']
-                  else:
-                  - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 1'
-                    then: ['\pf[REID,deadpan]Reid: Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.']
+                - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                  then:
+                  - move:
+                      who: RB Reid (Camp)
+                      route: [turn_up]
+                      wait: true
+                  - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 0'
+                    then: ['\pf[REID,deadpan]Reid: Yeah, and some night it''ll cost us a Plate. I get why, I just worry when the bill lands.']
                     else:
-                    - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 2'
-                      then: ['\pf[REID,deadpan]Reid: Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.']
-                      else: ['\pf[REID,deadpan]Reid: Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.']
+                    - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 1'
+                      then: ['\pf[REID,deadpan]Reid: Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.']
+                      else:
+                      - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 2'
+                        then: ['\pf[REID,deadpan]Reid: Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.']
+                        else: ['\pf[REID,deadpan]Reid: Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.']
                 - if: Prismfall::Tallies.tessa_splits?
                   then: []
                   else: ['\pf[TESSA,neutral]Tessa: At least people know whose side you''re on. Just don''t burn yourself to ash for them.']
@@ -2436,47 +2500,70 @@ events:
                       answer.]
                   branches:
                   - - {script: 'pf_choose(:ch18_fire, :people)'}
-                    - '\pf[REID,sad]Reid: Easy to say till two roofs drop at once. You can''t catch everyone by yourself.'
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then: ['\pf[REID,sad]Reid: Easy to say till two roofs drop at once. You can''t catch everyone by yourself.']
                   - - {script: 'pf_choose(:ch18_fire, :sums)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[MILA,sad]Mila: Oh. ...I didn''t say it to talk you out of it, \PN. I said it because I like it.'
-                    - move:
-                        who: RB Mila (Camp)
-                        route: [turn_right]
-                        wait: true
+                    - {se: GUI storage pick up}
+                    - {wait: 8}
+                    - '\pf[MILA,sad]Mila: Already grabbing Harlan''s advance watch clipboard... fine. Go walk the perimeter.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila: So
-                          show us at the Festival. I''ll hold you to every turn.']
-                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila: If
-                          you mean it, show us at the Festival. I''ll hold you to every turn.']
-                    - '\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.'
+                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                    - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                    - move:
+                        who: RB Mila (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - right
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then: ['\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.']
+                    - {waitmove: true}
+                    - {wait: 16}
                   - - {script: 'pf_choose(:ch18_fire, :land)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[MILA,sad]Mila: Oh. ...I didn''t say it to talk you out of it, \PN. I said it because I like it.'
-                    - move:
-                        who: RB Mila (Camp)
-                        route: [turn_right]
-                        wait: true
+                    - {se: Anim/Fire1}
+                    - {wait: 10}
+                    - '\pf[MILA,shocked]Mila: Did you just drop your League Challenger ribbon straight into the ash?!'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila: So
-                          show us at the Festival. I''ll hold you to every turn.']
-                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila: If
-                          you mean it, show us at the Festival. I''ll hold you to every turn.']
-                    - '\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.'
+                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                    - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                    - move:
+                        who: RB Mila (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - right
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then: ['\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.']
+                    - {waitmove: true}
+                    - {wait: 16}
                   cancel: 0
                 else:
                 - if: Prismfall::Beliefs.before_fire == :sums
                   then:
                   - '\pf[MILA,sad]Mila: You keep taking the cold cut, \PN. The larger count over the nearest face.'
-                  - move:
-                      who: RB Reid (Camp)
-                      route: [turn_up]
-                      wait: true
-                  - '\pf[REID,neutral]Reid: Hey, somebody had to keep their head while the rest of us swung wild. I can''t fault it.'
+                  - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                    then:
+                    - move:
+                        who: RB Reid (Camp)
+                        route: [turn_up]
+                        wait: true
+                    - '\pf[REID,neutral]Reid: Hey, somebody had to keep their head while the rest of us swung wild. I can''t fault it.'
                   - if: Prismfall::Tallies.tessa_splits?
                     then: []
                     else: ['\pf[TESSA,deadpan]Tessa: Cold nerve wins brackets. Just remember who lives under the roofs you trade away.']
@@ -2485,50 +2572,71 @@ events:
                         answer.]
                     branches:
                     - - {script: 'pf_choose(:ch18_fire, :sums)'}
-                      - '\pf[REID,sad]Reid: Numbers look clean on paper until it''s your own block sitting in the dark.'
+                      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                        then: ['\pf[REID,sad]Reid: Numbers look clean on paper until it''s your own block sitting in the dark.']
                     - - {script: 'pf_choose(:ch18_fire, :people)'}
                       - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                       - {wait: 14}
-                      - '\pf[REID,sad]Reid: I just stuck up for you, \PN. I thought one of us had a head for this.'
-                      - move:
-                          who: RB Reid (Camp)
-                          route: [turn_left]
-                          wait: true
+                      - '\pf[MILA,surprised]Mila: Giving Sigrun''s vanguard seat to the evacuee sleds? You''ll hit the gate soaked and late.'
                       - {wait: 10}
                       - if: Prismfall::Beliefs.turned?
-                        then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                            So show us at the Festival. I''ll hold you to every turn.']
-                        else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                            If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                      - '\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.'
+                        then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                        else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                      - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                      - move:
+                          who: RB Mila (Camp)
+                          route:
+                          - through_on
+                          - {speed: 4}
+                          - right
+                          - down 3
+                          - {opacity: 0}
+                          wait: false
+                      - {wait: 22}
+                      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                        then: ['\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.']
+                      - {waitmove: true}
+                      - {wait: 16}
                     - - {script: 'pf_choose(:ch18_fire, :land)'}
                       - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                       - {wait: 14}
-                      - '\pf[REID,sad]Reid: I just stuck up for you, \PN. I thought one of us had a head for this.'
-                      - move:
-                          who: RB Reid (Camp)
-                          route: [turn_left]
-                          wait: true
+                      - {se: Anim/Fire1}
+                      - {wait: 10}
+                      - '\pf[MILA,shocked]Mila: Did you just drop your League Challenger ribbon straight into the ash?!'
                       - {wait: 10}
                       - if: Prismfall::Beliefs.turned?
-                        then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                            So show us at the Festival. I''ll hold you to every turn.']
-                        else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                            If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                      - '\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.'
+                        then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                        else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                      - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                      - move:
+                          who: RB Mila (Camp)
+                          route:
+                          - through_on
+                          - {speed: 4}
+                          - right
+                          - down 3
+                          - {opacity: 0}
+                          wait: false
+                      - {wait: 22}
+                      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                        then: ['\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.']
+                      - {waitmove: true}
+                      - {wait: 16}
                     cancel: 0
                   else:
                   - '\pf[MILA,serious]Mila: You won''t let anyone own the call, \PN. Not Orin, and not even yourself.'
-                  - move:
-                      who: RB Reid (Camp)
-                      route: [turn_up]
-                      wait: true
-                  - move:
-                      who: RB Reid (Camp)
-                      route:
-                      - jump: [0, 0]
-                      wait: true
-                  - '\pf[REID,angry]Reid: Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!'
+                  - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                    then:
+                    - move:
+                        who: RB Reid (Camp)
+                        route: [turn_up]
+                        wait: true
+                    - move:
+                        who: RB Reid (Camp)
+                        route:
+                        - jump: [0, 0]
+                        wait: true
+                    - '\pf[REID,angry]Reid: Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!'
                   - if: Prismfall::Tallies.tessa_splits?
                     then: []
                     else: ['\pf[TESSA,smug]Tessa: I actually respect the nerve. Nobody in Velmora turns down a crown by accident.']
@@ -2537,49 +2645,84 @@ events:
                         the hard call.]
                     branches:
                     - - {script: 'pf_choose(:ch18_fire, :land)'}
-                      - '\pf[REID,deadpan]Reid: Kicking every lock off is half the job. Somebody still has to patch the hinge.'
+                      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                        then: ['\pf[REID,deadpan]Reid: Kicking every lock off is half the job. Somebody still has to patch the hinge.']
                     - - {script: 'pf_choose(:ch18_fire, :people)'}
                       - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                       - {wait: 14}
-                      - '\pf[MILA,sad]Mila: But you let people make up their own minds, \PN. I''d got used to that. I''d got to like it.'
-                      - move:
-                          who: RB Mila (Camp)
-                          route: [turn_right]
-                          wait: true
+                      - '\pf[MILA,surprised]Mila: Giving Sigrun''s vanguard seat to the evacuee sleds? You''ll hit the gate soaked and late.'
                       - {wait: 10}
                       - if: Prismfall::Beliefs.turned?
-                        then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                            So show us at the Festival. I''ll hold you to every turn.']
-                        else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                            If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                      - '\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.'
+                        then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                        else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                      - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                      - move:
+                          who: RB Mila (Camp)
+                          route:
+                          - through_on
+                          - {speed: 4}
+                          - right
+                          - down 3
+                          - {opacity: 0}
+                          wait: false
+                      - {wait: 22}
+                      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                        then: ['\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.']
+                      - {waitmove: true}
+                      - {wait: 16}
                     - - {script: 'pf_choose(:ch18_fire, :sums)'}
                       - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                       - {wait: 14}
-                      - '\pf[MILA,sad]Mila: But you let people make up their own minds, \PN. I''d got used to that. I''d got to like it.'
-                      - move:
-                          who: RB Mila (Camp)
-                          route: [turn_right]
-                          wait: true
+                      - {se: GUI storage pick up}
+                      - {wait: 8}
+                      - '\pf[MILA,sad]Mila: Already grabbing Harlan''s advance watch clipboard... fine. Go walk the perimeter.'
                       - {wait: 10}
                       - if: Prismfall::Beliefs.turned?
-                        then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                            So show us at the Festival. I''ll hold you to every turn.']
-                        else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                            If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                      - '\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.'
+                        then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                        else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                      - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                      - move:
+                          who: RB Mila (Camp)
+                          route:
+                          - through_on
+                          - {speed: 4}
+                          - right
+                          - down 3
+                          - {opacity: 0}
+                          wait: false
+                      - {wait: 22}
+                      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                        then: ['\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.']
+                      - {waitmove: true}
+                      - {wait: 16}
                     cancel: 0
             - if: Prismfall::Tallies.tessa_splits?
               then: []
               else: ['\pf[TESSA,deadpan]Tessa: Talk''s cheap by a fire. Get some sleep before Crownhaven puts you on the scales.']
           - {wait: 14}
-          - move:
-              who: RB Mila (Camp)
-              route: [turn_up]
-              wait: true
           - if: pfm?(:rb_ch18_fire_defied)
-            then: ['\pf[MILA,neutral]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.']
-            else: ['\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.']
+            then:
+            - if: pf_chose?(:ch15_roman_deal, :clean)
+              then:
+              - move:
+                  who: RB Mila (Camp)
+                  route: [turn_up]
+                  wait: true
+              - '\pf[MILA,neutral]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
+              else:
+              - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                then:
+                - move:
+                    who: RB Reid (Camp)
+                    route: [turn_up]
+                    wait: true
+                - '\pf[REID,neutral]Reid: Still set extra bowls by your pack, \PN. Your team didn''t pick that fight.'
+            else:
+            - move:
+                who: RB Mila (Camp)
+                route: [turn_up]
+                wait: true
+            - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
           - {wait: 30}
           - {script: $player.heal_party}
           - tone: [-255, -255, -255, 0, 18]
@@ -2677,11 +2820,16 @@ events:
           - if: pfm?(:rb_ch18_fire_defied)
             then:
             - if: Prismfall::Tallies.tessa_splits?
-              then: ['\pf[MILA,neutral]Mila: Still standing by what you swore over the pot, \PN? ...All right. Crownhaven''s waiting.']
+              then: ['\pf[MILA,neutral]Mila: Still standing by what you swore over the pot, \PN? Good. Crownhaven''s waiting.']
               else: ['\pf[TESSA,neutral]Tessa: Still standing by that midnight pivot, \PN? Save the nerve for the marble floor.']
+          - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)
+            then: ['\pf[SIGRUN,neutral]Sigrun: Your seat went out with the sleds at first light, \PN. We fly last, into the sleet.']
           - '\pf[SIGRUN,neutral]Sigrun: Hollis closed the Eighteen Gates for inspections. Crownhaven''s Festival opens tomorrow.'
           - if: Prismfall::Tallies.tessa_splits?
-            then: ['\pf[MILA,happy]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
+            then:
+            - if: pfm?(:rb_ch18_fire_defied) && !pf_chose?(:ch15_roman_deal, :clean)
+              then: ['\pf[MILA,neutral]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
+              else: ['\pf[MILA,happy]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
             else: ['\pf[TESSA,happy]Tessa: I''m heading up Pilgrim Pass ahead of you. Try not to get lost in the clouds, \PN.']
           - if: Prismfall::Tallies.tessa_splits?
             then:
@@ -3583,7 +3731,7 @@ events:
                       route:
                       - {opacity: 255}
                       wait: false
-                  - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  - if: pf_chose?(:ch15_roman_deal, :clean)
                     then:
                     - move:
                         who: RB Roman (Camp)
@@ -3591,11 +3739,13 @@ events:
                         - {opacity: 255}
                         wait: false
                     else:
-                    - move:
-                        who: RB Reid (Camp)
-                        route:
-                        - {opacity: 255}
-                        wait: false
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then:
+                      - move:
+                          who: RB Reid (Camp)
+                          route:
+                          - {opacity: 255}
+                          wait: false
                   - if: Prismfall::Tallies.tessa_splits?
                     then: []
                     else:
@@ -3632,7 +3782,7 @@ events:
                     - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
                     - {wait: 20}
                   - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
-                  - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  - if: pf_chose?(:ch15_roman_deal, :clean)
                     then:
                     - if: Prismfall::Tallies.tessa_splits?
                       then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
@@ -3651,24 +3801,34 @@ events:
                     - {wait: 24}
                     - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
                     else:
-                    - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
-                    - if: Prismfall::Tallies.tessa_splits?
-                      then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
-                      else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
-                    - move:
-                        who: RB Reid (Camp)
-                        route:
-                        - jump: [0, 0]
-                        wait: true
-                    - {wait: 16}
-                    - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
-                    - {wait: 24}
-                    - if: Prismfall::Tallies.tessa_splits?
-                      then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then:
+                      - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+                      - if: Prismfall::Tallies.tessa_splits?
+                        then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                        else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                      - move:
+                          who: RB Reid (Camp)
+                          route:
+                          - jump: [0, 0]
+                          wait: true
+                      - {wait: 16}
+                      - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+                      - {wait: 24}
+                      - if: Prismfall::Tallies.tessa_splits?
+                        then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                      else:
+                      - if: Prismfall::Tallies.tessa_splits?
+                        then: []
+                        else:
+                        - '\pf[TESSA,deadpan]Tessa: Spite.'
+                        - {wait: 10}
+                      - {wait: 24}
+                      - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
                   - if: Prismfall::Beliefs.before_fire
                     then:
                     - {wait: 18}
-                    - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                    - if: pf_chose?(:ch15_roman_deal, :clean)
                       then:
                       - move:
                           who: RB Roman (Camp)
@@ -3697,33 +3857,51 @@ events:
                           - - {script: 'pf_choose(:ch18_fire, :sums)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[MILA,sad]Mila: But that''s what I tell people, \PN. When they ask me what you''re like.'
-                            - move:
-                                who: RB Mila (Camp)
-                                route: [turn_right]
-                                wait: true
+                            - {se: GUI storage pick up}
+                            - {wait: 8}
+                            - '\pf[ROMAN,deadpan]Roman: Picking up Harlan''s watch clipboard before sunrise? You skip the Plaza huddle then.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                  So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                  Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                            - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                            - move:
+                                who: RB Roman (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - left
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
                             - '\pf[MILA,sad]Mila: I don''t want it proved, Roman. I liked it the way it was.'
+                            - {waitmove: true}
+                            - {wait: 16}
                           - - {script: 'pf_choose(:ch18_fire, :land)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[MILA,sad]Mila: But that''s what I tell people, \PN. When they ask me what you''re like.'
-                            - move:
-                                who: RB Mila (Camp)
-                                route: [turn_right]
-                                wait: true
+                            - {se: Anim/Fire1}
+                            - {wait: 10}
+                            - '\pf[ROMAN,shocked]Roman: Dropping your League ribbon into the ash? Bold. Now enter Crownhaven without it.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                  So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                  Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                            - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                            - move:
+                                who: RB Roman (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - left
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
                             - '\pf[MILA,sad]Mila: I don''t want it proved, Roman. I liked it the way it was.'
+                            - {waitmove: true}
+                            - {wait: 16}
                           cancel: 0
                         else:
                         - if: Prismfall::Beliefs.before_fire == :sums
@@ -3753,33 +3931,49 @@ events:
                             - - {script: 'pf_choose(:ch18_fire, :people)'}
                               - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                               - {wait: 14}
-                              - '\pf[ROMAN,neutral]Roman: ...Right. I''d just stuck up for you, \PN. I don''t do that a lot.'
-                              - move:
-                                  who: RB Roman (Camp)
-                                  route: [turn_left]
-                                  wait: true
+                              - '\pf[ROMAN,deadpan]Roman: Yielding the dawn vanguard seat to the evacuee sleds? You''ll reach the gate half-frozen.'
                               - {wait: 10}
                               - if: Prismfall::Beliefs.turned?
-                                then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                    So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                                else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                    Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                                then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                                else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                              - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                              - move:
+                                  who: RB Roman (Camp)
+                                  route:
+                                  - through_on
+                                  - {speed: 4}
+                                  - left
+                                  - down 3
+                                  - {opacity: 0}
+                                  wait: false
+                              - {wait: 22}
                               - '\pf[MILA,happy]Mila: Don''t you talk \PN out of it, Roman! I''ve been waiting all year to hear that.'
+                              - {waitmove: true}
+                              - {wait: 16}
                             - - {script: 'pf_choose(:ch18_fire, :land)'}
                               - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                               - {wait: 14}
-                              - '\pf[ROMAN,neutral]Roman: ...Right. I''d just stuck up for you, \PN. I don''t do that a lot.'
-                              - move:
-                                  who: RB Roman (Camp)
-                                  route: [turn_left]
-                                  wait: true
+                              - {se: Anim/Fire1}
+                              - {wait: 10}
+                              - '\pf[ROMAN,shocked]Roman: Dropping your League ribbon into the ash? Bold. Now enter Crownhaven without it.'
                               - {wait: 10}
                               - if: Prismfall::Beliefs.turned?
-                                then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                    So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                                else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                    Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                                then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                                else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                              - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                              - move:
+                                  who: RB Roman (Camp)
+                                  route:
+                                  - through_on
+                                  - {speed: 4}
+                                  - left
+                                  - down 3
+                                  - {opacity: 0}
+                                  wait: false
+                              - {wait: 22}
                               - '\pf[MILA,happy]Mila: Don''t you talk \PN out of it, Roman! I''ve been waiting all year to hear that.'
+                              - {waitmove: true}
+                              - {wait: 16}
                             cancel: 0
                           else:
                           - '\pf[ROMAN,deadpan]Roman: Notice what you keep doing? You break the cage and refuse to take the keys yourself.'
@@ -3800,33 +3994,49 @@ events:
                             - - {script: 'pf_choose(:ch18_fire, :people)'}
                               - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                               - {wait: 14}
-                              - '\pf[MILA,sad]Mila: But you leave people to their own stoves, \PN. I thought that was the good bit.'
-                              - move:
-                                  who: RB Mila (Camp)
-                                  route: [turn_right]
-                                  wait: true
+                              - '\pf[ROMAN,deadpan]Roman: Yielding the dawn vanguard seat to the evacuee sleds? You''ll reach the gate half-frozen.'
                               - {wait: 10}
                               - if: Prismfall::Beliefs.turned?
-                                then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                    So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                                else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                    Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                                then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                                else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                              - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                              - move:
+                                  who: RB Roman (Camp)
+                                  route:
+                                  - through_on
+                                  - {speed: 4}
+                                  - left
+                                  - down 3
+                                  - {opacity: 0}
+                                  wait: false
+                              - {wait: 22}
                               - '\pf[MILA,angry]Mila: Don''t go proving things to Roman, \PN. Somebody has to leave people alone.'
+                              - {waitmove: true}
+                              - {wait: 16}
                             - - {script: 'pf_choose(:ch18_fire, :sums)'}
                               - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                               - {wait: 14}
-                              - '\pf[MILA,sad]Mila: But you leave people to their own stoves, \PN. I thought that was the good bit.'
-                              - move:
-                                  who: RB Mila (Camp)
-                                  route: [turn_right]
-                                  wait: true
+                              - {se: GUI storage pick up}
+                              - {wait: 8}
+                              - '\pf[ROMAN,deadpan]Roman: Picking up Harlan''s watch clipboard before sunrise? You skip the Plaza huddle then.'
                               - {wait: 10}
                               - if: Prismfall::Beliefs.turned?
-                                then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                    So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                                else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                    Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                                then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                                else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                              - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                              - move:
+                                  who: RB Roman (Camp)
+                                  route:
+                                  - through_on
+                                  - {speed: 4}
+                                  - left
+                                  - down 3
+                                  - {opacity: 0}
+                                  wait: false
+                              - {wait: 22}
                               - '\pf[MILA,angry]Mila: Don''t go proving things to Roman, \PN. Somebody has to leave people alone.'
+                              - {waitmove: true}
+                              - {wait: 16}
                             cancel: 0
                       else:
                       - move:
@@ -3839,20 +4049,23 @@ events:
                       - if: Prismfall::Beliefs.before_fire == :people
                         then:
                         - '\pf[MILA,serious]Mila: When a door slams, \PN, you run straight for the folks stuck inside.'
-                        - move:
-                            who: RB Reid (Camp)
-                            route: [turn_up]
-                            wait: true
-                        - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 0'
-                          then: ['\pf[REID,deadpan]Reid: Yeah, and some night it''ll cost us a Plate. I get why, I just worry when the bill lands.']
-                          else:
-                          - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 1'
-                            then: ['\pf[REID,deadpan]Reid: Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.']
+                        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                          then:
+                          - move:
+                              who: RB Reid (Camp)
+                              route: [turn_up]
+                              wait: true
+                          - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 0'
+                            then: ['\pf[REID,deadpan]Reid: Yeah, and some night it''ll cost us a Plate. I get why, I just worry when the bill lands.']
                             else:
                             - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) ==
-                                2'
-                              then: ['\pf[REID,deadpan]Reid: Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.']
-                              else: ['\pf[REID,deadpan]Reid: Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.']
+                                1'
+                              then: ['\pf[REID,deadpan]Reid: Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.']
+                              else:
+                              - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) ==
+                                  2'
+                                then: ['\pf[REID,deadpan]Reid: Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.']
+                                else: ['\pf[REID,deadpan]Reid: Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.']
                         - if: Prismfall::Tallies.tessa_splits?
                           then: []
                           else: ['\pf[TESSA,neutral]Tessa: At least people know whose side you''re on. Just don''t burn yourself to ash for them.']
@@ -3861,47 +4074,70 @@ events:
                               Velmora's answer.]
                           branches:
                           - - {script: 'pf_choose(:ch18_fire, :people)'}
-                            - '\pf[REID,sad]Reid: Easy to say till two roofs drop at once. You can''t catch everyone by yourself.'
+                            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                              then: ['\pf[REID,sad]Reid: Easy to say till two roofs drop at once. You can''t catch everyone by yourself.']
                           - - {script: 'pf_choose(:ch18_fire, :sums)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[MILA,sad]Mila: Oh. ...I didn''t say it to talk you out of it, \PN. I said it because I like it.'
-                            - move:
-                                who: RB Mila (Camp)
-                                route: [turn_right]
-                                wait: true
+                            - {se: GUI storage pick up}
+                            - {wait: 8}
+                            - '\pf[MILA,sad]Mila: Already grabbing Harlan''s advance watch clipboard... fine. Go walk the perimeter.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                  So show us at the Festival. I''ll hold you to every turn.']
-                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                  If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                            - '\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.'
+                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                            - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                            - move:
+                                who: RB Mila (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - right
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
+                            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                              then: ['\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.']
+                            - {waitmove: true}
+                            - {wait: 16}
                           - - {script: 'pf_choose(:ch18_fire, :land)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[MILA,sad]Mila: Oh. ...I didn''t say it to talk you out of it, \PN. I said it because I like it.'
-                            - move:
-                                who: RB Mila (Camp)
-                                route: [turn_right]
-                                wait: true
+                            - {se: Anim/Fire1}
+                            - {wait: 10}
+                            - '\pf[MILA,shocked]Mila: Did you just drop your League Challenger ribbon straight into the ash?!'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                  So show us at the Festival. I''ll hold you to every turn.']
-                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                  If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                            - '\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.'
+                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                            - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                            - move:
+                                who: RB Mila (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - right
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
+                            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                              then: ['\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.']
+                            - {waitmove: true}
+                            - {wait: 16}
                           cancel: 0
                         else:
                         - if: Prismfall::Beliefs.before_fire == :sums
                           then:
                           - '\pf[MILA,sad]Mila: You keep taking the cold cut, \PN. The larger count over the nearest face.'
-                          - move:
-                              who: RB Reid (Camp)
-                              route: [turn_up]
-                              wait: true
-                          - '\pf[REID,neutral]Reid: Hey, somebody had to keep their head while the rest of us swung wild. I can''t fault it.'
+                          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                            then:
+                            - move:
+                                who: RB Reid (Camp)
+                                route: [turn_up]
+                                wait: true
+                            - '\pf[REID,neutral]Reid: Hey, somebody had to keep their head while the rest of us swung wild. I can''t fault it.'
                           - if: Prismfall::Tallies.tessa_splits?
                             then: []
                             else: ['\pf[TESSA,deadpan]Tessa: Cold nerve wins brackets. Just remember who lives under the roofs you trade away.']
@@ -3910,50 +4146,71 @@ events:
                                 own Velmora's answer.]
                             branches:
                             - - {script: 'pf_choose(:ch18_fire, :sums)'}
-                              - '\pf[REID,sad]Reid: Numbers look clean on paper until it''s your own block sitting in the dark.'
+                              - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                                then: ['\pf[REID,sad]Reid: Numbers look clean on paper until it''s your own block sitting in the dark.']
                             - - {script: 'pf_choose(:ch18_fire, :people)'}
                               - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                               - {wait: 14}
-                              - '\pf[REID,sad]Reid: I just stuck up for you, \PN. I thought one of us had a head for this.'
-                              - move:
-                                  who: RB Reid (Camp)
-                                  route: [turn_left]
-                                  wait: true
+                              - '\pf[MILA,surprised]Mila: Giving Sigrun''s vanguard seat to the evacuee sleds? You''ll hit the gate soaked and late.'
                               - {wait: 10}
                               - if: Prismfall::Beliefs.turned?
-                                then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                    So show us at the Festival. I''ll hold you to every turn.']
-                                else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                    If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                              - '\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.'
+                                then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                                else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                              - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                              - move:
+                                  who: RB Mila (Camp)
+                                  route:
+                                  - through_on
+                                  - {speed: 4}
+                                  - right
+                                  - down 3
+                                  - {opacity: 0}
+                                  wait: false
+                              - {wait: 22}
+                              - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                                then: ['\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.']
+                              - {waitmove: true}
+                              - {wait: 16}
                             - - {script: 'pf_choose(:ch18_fire, :land)'}
                               - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                               - {wait: 14}
-                              - '\pf[REID,sad]Reid: I just stuck up for you, \PN. I thought one of us had a head for this.'
-                              - move:
-                                  who: RB Reid (Camp)
-                                  route: [turn_left]
-                                  wait: true
+                              - {se: Anim/Fire1}
+                              - {wait: 10}
+                              - '\pf[MILA,shocked]Mila: Did you just drop your League Challenger ribbon straight into the ash?!'
                               - {wait: 10}
                               - if: Prismfall::Beliefs.turned?
-                                then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                    So show us at the Festival. I''ll hold you to every turn.']
-                                else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                    If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                              - '\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.'
+                                then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                                else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                              - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                              - move:
+                                  who: RB Mila (Camp)
+                                  route:
+                                  - through_on
+                                  - {speed: 4}
+                                  - right
+                                  - down 3
+                                  - {opacity: 0}
+                                  wait: false
+                              - {wait: 22}
+                              - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                                then: ['\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.']
+                              - {waitmove: true}
+                              - {wait: 16}
                             cancel: 0
                           else:
                           - '\pf[MILA,serious]Mila: You won''t let anyone own the call, \PN. Not Orin, and not even yourself.'
-                          - move:
-                              who: RB Reid (Camp)
-                              route: [turn_up]
-                              wait: true
-                          - move:
-                              who: RB Reid (Camp)
-                              route:
-                              - jump: [0, 0]
-                              wait: true
-                          - '\pf[REID,angry]Reid: Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!'
+                          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                            then:
+                            - move:
+                                who: RB Reid (Camp)
+                                route: [turn_up]
+                                wait: true
+                            - move:
+                                who: RB Reid (Camp)
+                                route:
+                                - jump: [0, 0]
+                                wait: true
+                            - '\pf[REID,angry]Reid: Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!'
                           - if: Prismfall::Tallies.tessa_splits?
                             then: []
                             else: ['\pf[TESSA,smug]Tessa: I actually respect the nerve. Nobody in Velmora turns down a crown by accident.']
@@ -3962,49 +4219,84 @@ events:
                                 to make the hard call.]
                             branches:
                             - - {script: 'pf_choose(:ch18_fire, :land)'}
-                              - '\pf[REID,deadpan]Reid: Kicking every lock off is half the job. Somebody still has to patch the hinge.'
+                              - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                                then: ['\pf[REID,deadpan]Reid: Kicking every lock off is half the job. Somebody still has to patch the hinge.']
                             - - {script: 'pf_choose(:ch18_fire, :people)'}
                               - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                               - {wait: 14}
-                              - '\pf[MILA,sad]Mila: But you let people make up their own minds, \PN. I''d got used to that. I''d got to like it.'
-                              - move:
-                                  who: RB Mila (Camp)
-                                  route: [turn_right]
-                                  wait: true
+                              - '\pf[MILA,surprised]Mila: Giving Sigrun''s vanguard seat to the evacuee sleds? You''ll hit the gate soaked and late.'
                               - {wait: 10}
                               - if: Prismfall::Beliefs.turned?
-                                then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                    So show us at the Festival. I''ll hold you to every turn.']
-                                else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                    If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                              - '\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.'
+                                then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                                else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                              - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                              - move:
+                                  who: RB Mila (Camp)
+                                  route:
+                                  - through_on
+                                  - {speed: 4}
+                                  - right
+                                  - down 3
+                                  - {opacity: 0}
+                                  wait: false
+                              - {wait: 22}
+                              - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                                then: ['\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.']
+                              - {waitmove: true}
+                              - {wait: 16}
                             - - {script: 'pf_choose(:ch18_fire, :sums)'}
                               - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                               - {wait: 14}
-                              - '\pf[MILA,sad]Mila: But you let people make up their own minds, \PN. I''d got used to that. I''d got to like it.'
-                              - move:
-                                  who: RB Mila (Camp)
-                                  route: [turn_right]
-                                  wait: true
+                              - {se: GUI storage pick up}
+                              - {wait: 8}
+                              - '\pf[MILA,sad]Mila: Already grabbing Harlan''s advance watch clipboard... fine. Go walk the perimeter.'
                               - {wait: 10}
                               - if: Prismfall::Beliefs.turned?
-                                then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                    So show us at the Festival. I''ll hold you to every turn.']
-                                else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                    If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                              - '\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.'
+                                then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                                else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                              - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                              - move:
+                                  who: RB Mila (Camp)
+                                  route:
+                                  - through_on
+                                  - {speed: 4}
+                                  - right
+                                  - down 3
+                                  - {opacity: 0}
+                                  wait: false
+                              - {wait: 22}
+                              - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                                then: ['\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.']
+                              - {waitmove: true}
+                              - {wait: 16}
                             cancel: 0
                     - if: Prismfall::Tallies.tessa_splits?
                       then: []
                       else: ['\pf[TESSA,deadpan]Tessa: Talk''s cheap by a fire. Get some sleep before Crownhaven puts you on the scales.']
                   - {wait: 14}
-                  - move:
-                      who: RB Mila (Camp)
-                      route: [turn_up]
-                      wait: true
                   - if: pfm?(:rb_ch18_fire_defied)
-                    then: ['\pf[MILA,neutral]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.']
-                    else: ['\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.']
+                    then:
+                    - if: pf_chose?(:ch15_roman_deal, :clean)
+                      then:
+                      - move:
+                          who: RB Mila (Camp)
+                          route: [turn_up]
+                          wait: true
+                      - '\pf[MILA,neutral]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
+                      else:
+                      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                        then:
+                        - move:
+                            who: RB Reid (Camp)
+                            route: [turn_up]
+                            wait: true
+                        - '\pf[REID,neutral]Reid: Still set extra bowls by your pack, \PN. Your team didn''t pick that fight.'
+                    else:
+                    - move:
+                        who: RB Mila (Camp)
+                        route: [turn_up]
+                        wait: true
+                    - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                   - {wait: 30}
                   - {script: $player.heal_party}
                   - tone: [-255, -255, -255, 0, 18]
@@ -4102,11 +4394,16 @@ events:
                   - if: pfm?(:rb_ch18_fire_defied)
                     then:
                     - if: Prismfall::Tallies.tessa_splits?
-                      then: ['\pf[MILA,neutral]Mila: Still standing by what you swore over the pot, \PN? ...All right. Crownhaven''s waiting.']
+                      then: ['\pf[MILA,neutral]Mila: Still standing by what you swore over the pot, \PN? Good. Crownhaven''s waiting.']
                       else: ['\pf[TESSA,neutral]Tessa: Still standing by that midnight pivot, \PN? Save the nerve for the marble floor.']
+                  - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)
+                    then: ['\pf[SIGRUN,neutral]Sigrun: Your seat went out with the sleds at first light, \PN. We fly last, into the sleet.']
                   - '\pf[SIGRUN,neutral]Sigrun: Hollis closed the Eighteen Gates for inspections. Crownhaven''s Festival opens tomorrow.'
                   - if: Prismfall::Tallies.tessa_splits?
-                    then: ['\pf[MILA,happy]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
+                    then:
+                    - if: pfm?(:rb_ch18_fire_defied) && !pf_chose?(:ch15_roman_deal, :clean)
+                      then: ['\pf[MILA,neutral]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
+                      else: ['\pf[MILA,happy]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
                     else: ['\pf[TESSA,happy]Tessa: I''m heading up Pilgrim Pass ahead of you. Try not to get lost in the clouds, \PN.']
                   - if: Prismfall::Tallies.tessa_splits?
                     then:
@@ -5863,7 +6160,7 @@ events:
             route:
             - {opacity: 255}
             wait: false
-        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+        - if: pf_chose?(:ch15_roman_deal, :clean)
           then:
           - move:
               who: RB Roman (Camp)
@@ -5871,11 +6168,13 @@ events:
               - {opacity: 255}
               wait: false
           else:
-          - move:
-              who: RB Reid (Camp)
-              route:
-              - {opacity: 255}
-              wait: false
+          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+            then:
+            - move:
+                who: RB Reid (Camp)
+                route:
+                - {opacity: 255}
+                wait: false
         - if: Prismfall::Tallies.tessa_splits?
           then: []
           else:
@@ -5912,7 +6211,7 @@ events:
           - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
           - {wait: 20}
         - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
-        - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+        - if: pf_chose?(:ch15_roman_deal, :clean)
           then:
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
@@ -5931,24 +6230,34 @@ events:
           - {wait: 24}
           - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
           else:
-          - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
-          - if: Prismfall::Tallies.tessa_splits?
-            then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
-            else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
-          - move:
-              who: RB Reid (Camp)
-              route:
-              - jump: [0, 0]
-              wait: true
-          - {wait: 16}
-          - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
-          - {wait: 24}
-          - if: Prismfall::Tallies.tessa_splits?
-            then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+            then:
+            - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+            - if: Prismfall::Tallies.tessa_splits?
+              then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+              else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+            - move:
+                who: RB Reid (Camp)
+                route:
+                - jump: [0, 0]
+                wait: true
+            - {wait: 16}
+            - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+            - {wait: 24}
+            - if: Prismfall::Tallies.tessa_splits?
+              then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+            else:
+            - if: Prismfall::Tallies.tessa_splits?
+              then: []
+              else:
+              - '\pf[TESSA,deadpan]Tessa: Spite.'
+              - {wait: 10}
+            - {wait: 24}
+            - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
         - if: Prismfall::Beliefs.before_fire
           then:
           - {wait: 18}
-          - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+          - if: pf_chose?(:ch15_roman_deal, :clean)
             then:
             - move:
                 who: RB Roman (Camp)
@@ -5977,33 +6286,51 @@ events:
                 - - {script: 'pf_choose(:ch18_fire, :sums)'}
                   - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                   - {wait: 14}
-                  - '\pf[MILA,sad]Mila: But that''s what I tell people, \PN. When they ask me what you''re like.'
-                  - move:
-                      who: RB Mila (Camp)
-                      route: [turn_right]
-                      wait: true
+                  - {se: GUI storage pick up}
+                  - {wait: 8}
+                  - '\pf[ROMAN,deadpan]Roman: Picking up Harlan''s watch clipboard before sunrise? You skip the Plaza huddle then.'
                   - {wait: 10}
                   - if: Prismfall::Beliefs.turned?
-                    then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                        So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                    else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman: Prove
-                        me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                    then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                    else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                  - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - through_on
+                      - {speed: 4}
+                      - left
+                      - down 3
+                      - {opacity: 0}
+                      wait: false
+                  - {wait: 22}
                   - '\pf[MILA,sad]Mila: I don''t want it proved, Roman. I liked it the way it was.'
+                  - {waitmove: true}
+                  - {wait: 16}
                 - - {script: 'pf_choose(:ch18_fire, :land)'}
                   - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                   - {wait: 14}
-                  - '\pf[MILA,sad]Mila: But that''s what I tell people, \PN. When they ask me what you''re like.'
-                  - move:
-                      who: RB Mila (Camp)
-                      route: [turn_right]
-                      wait: true
+                  - {se: Anim/Fire1}
+                  - {wait: 10}
+                  - '\pf[ROMAN,shocked]Roman: Dropping your League ribbon into the ash? Bold. Now enter Crownhaven without it.'
                   - {wait: 10}
                   - if: Prismfall::Beliefs.turned?
-                    then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                        So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                    else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman: Prove
-                        me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                    then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                    else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                  - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                  - move:
+                      who: RB Roman (Camp)
+                      route:
+                      - through_on
+                      - {speed: 4}
+                      - left
+                      - down 3
+                      - {opacity: 0}
+                      wait: false
+                  - {wait: 22}
                   - '\pf[MILA,sad]Mila: I don''t want it proved, Roman. I liked it the way it was.'
+                  - {waitmove: true}
+                  - {wait: 16}
                 cancel: 0
               else:
               - if: Prismfall::Beliefs.before_fire == :sums
@@ -6033,33 +6360,49 @@ events:
                   - - {script: 'pf_choose(:ch18_fire, :people)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[ROMAN,neutral]Roman: ...Right. I''d just stuck up for you, \PN. I don''t do that a lot.'
-                    - move:
-                        who: RB Roman (Camp)
-                        route: [turn_left]
-                        wait: true
+                    - '\pf[ROMAN,deadpan]Roman: Yielding the dawn vanguard seat to the evacuee sleds? You''ll reach the gate half-frozen.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                          So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                          Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                    - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                    - move:
+                        who: RB Roman (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - left
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
                     - '\pf[MILA,happy]Mila: Don''t you talk \PN out of it, Roman! I''ve been waiting all year to hear that.'
+                    - {waitmove: true}
+                    - {wait: 16}
                   - - {script: 'pf_choose(:ch18_fire, :land)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[ROMAN,neutral]Roman: ...Right. I''d just stuck up for you, \PN. I don''t do that a lot.'
-                    - move:
-                        who: RB Roman (Camp)
-                        route: [turn_left]
-                        wait: true
+                    - {se: Anim/Fire1}
+                    - {wait: 10}
+                    - '\pf[ROMAN,shocked]Roman: Dropping your League ribbon into the ash? Bold. Now enter Crownhaven without it.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                          So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                          Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                    - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                    - move:
+                        who: RB Roman (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - left
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
                     - '\pf[MILA,happy]Mila: Don''t you talk \PN out of it, Roman! I''ve been waiting all year to hear that.'
+                    - {waitmove: true}
+                    - {wait: 16}
                   cancel: 0
                 else:
                 - '\pf[ROMAN,deadpan]Roman: Notice what you keep doing? You break the cage and refuse to take the keys yourself.'
@@ -6080,33 +6423,49 @@ events:
                   - - {script: 'pf_choose(:ch18_fire, :people)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[MILA,sad]Mila: But you leave people to their own stoves, \PN. I thought that was the good bit.'
-                    - move:
-                        who: RB Mila (Camp)
-                        route: [turn_right]
-                        wait: true
+                    - '\pf[ROMAN,deadpan]Roman: Yielding the dawn vanguard seat to the evacuee sleds? You''ll reach the gate half-frozen.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                          So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                          Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                    - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                    - move:
+                        who: RB Roman (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - left
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
                     - '\pf[MILA,angry]Mila: Don''t go proving things to Roman, \PN. Somebody has to leave people alone.'
+                    - {waitmove: true}
+                    - {wait: 16}
                   - - {script: 'pf_choose(:ch18_fire, :sums)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[MILA,sad]Mila: But you leave people to their own stoves, \PN. I thought that was the good bit.'
-                    - move:
-                        who: RB Mila (Camp)
-                        route: [turn_right]
-                        wait: true
+                    - {se: GUI storage pick up}
+                    - {wait: 8}
+                    - '\pf[ROMAN,deadpan]Roman: Picking up Harlan''s watch clipboard before sunrise? You skip the Plaza huddle then.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                          So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                          Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                      then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                      else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                    - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                    - move:
+                        who: RB Roman (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - left
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
                     - '\pf[MILA,angry]Mila: Don''t go proving things to Roman, \PN. Somebody has to leave people alone.'
+                    - {waitmove: true}
+                    - {wait: 16}
                   cancel: 0
             else:
             - move:
@@ -6119,19 +6478,21 @@ events:
             - if: Prismfall::Beliefs.before_fire == :people
               then:
               - '\pf[MILA,serious]Mila: When a door slams, \PN, you run straight for the folks stuck inside.'
-              - move:
-                  who: RB Reid (Camp)
-                  route: [turn_up]
-                  wait: true
-              - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 0'
-                then: ['\pf[REID,deadpan]Reid: Yeah, and some night it''ll cost us a Plate. I get why, I just worry when the bill lands.']
-                else:
-                - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 1'
-                  then: ['\pf[REID,deadpan]Reid: Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.']
+              - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                then:
+                - move:
+                    who: RB Reid (Camp)
+                    route: [turn_up]
+                    wait: true
+                - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 0'
+                  then: ['\pf[REID,deadpan]Reid: Yeah, and some night it''ll cost us a Plate. I get why, I just worry when the bill lands.']
                   else:
-                  - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 2'
-                    then: ['\pf[REID,deadpan]Reid: Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.']
-                    else: ['\pf[REID,deadpan]Reid: Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.']
+                  - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 1'
+                    then: ['\pf[REID,deadpan]Reid: Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.']
+                    else:
+                    - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 2'
+                      then: ['\pf[REID,deadpan]Reid: Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.']
+                      else: ['\pf[REID,deadpan]Reid: Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.']
               - if: Prismfall::Tallies.tessa_splits?
                 then: []
                 else: ['\pf[TESSA,neutral]Tessa: At least people know whose side you''re on. Just don''t burn yourself to ash for them.']
@@ -6140,47 +6501,70 @@ events:
                     answer.]
                 branches:
                 - - {script: 'pf_choose(:ch18_fire, :people)'}
-                  - '\pf[REID,sad]Reid: Easy to say till two roofs drop at once. You can''t catch everyone by yourself.'
+                  - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                    then: ['\pf[REID,sad]Reid: Easy to say till two roofs drop at once. You can''t catch everyone by yourself.']
                 - - {script: 'pf_choose(:ch18_fire, :sums)'}
                   - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                   - {wait: 14}
-                  - '\pf[MILA,sad]Mila: Oh. ...I didn''t say it to talk you out of it, \PN. I said it because I like it.'
-                  - move:
-                      who: RB Mila (Camp)
-                      route: [turn_right]
-                      wait: true
+                  - {se: GUI storage pick up}
+                  - {wait: 8}
+                  - '\pf[MILA,sad]Mila: Already grabbing Harlan''s advance watch clipboard... fine. Go walk the perimeter.'
                   - {wait: 10}
                   - if: Prismfall::Beliefs.turned?
-                    then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila: So
-                        show us at the Festival. I''ll hold you to every turn.']
-                    else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila: If
-                        you mean it, show us at the Festival. I''ll hold you to every turn.']
-                  - '\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.'
+                    then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                    else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                  - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                  - move:
+                      who: RB Mila (Camp)
+                      route:
+                      - through_on
+                      - {speed: 4}
+                      - right
+                      - down 3
+                      - {opacity: 0}
+                      wait: false
+                  - {wait: 22}
+                  - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                    then: ['\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.']
+                  - {waitmove: true}
+                  - {wait: 16}
                 - - {script: 'pf_choose(:ch18_fire, :land)'}
                   - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                   - {wait: 14}
-                  - '\pf[MILA,sad]Mila: Oh. ...I didn''t say it to talk you out of it, \PN. I said it because I like it.'
-                  - move:
-                      who: RB Mila (Camp)
-                      route: [turn_right]
-                      wait: true
+                  - {se: Anim/Fire1}
+                  - {wait: 10}
+                  - '\pf[MILA,shocked]Mila: Did you just drop your League Challenger ribbon straight into the ash?!'
                   - {wait: 10}
                   - if: Prismfall::Beliefs.turned?
-                    then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila: So
-                        show us at the Festival. I''ll hold you to every turn.']
-                    else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila: If
-                        you mean it, show us at the Festival. I''ll hold you to every turn.']
-                  - '\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.'
+                    then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                    else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                  - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                  - move:
+                      who: RB Mila (Camp)
+                      route:
+                      - through_on
+                      - {speed: 4}
+                      - right
+                      - down 3
+                      - {opacity: 0}
+                      wait: false
+                  - {wait: 22}
+                  - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                    then: ['\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.']
+                  - {waitmove: true}
+                  - {wait: 16}
                 cancel: 0
               else:
               - if: Prismfall::Beliefs.before_fire == :sums
                 then:
                 - '\pf[MILA,sad]Mila: You keep taking the cold cut, \PN. The larger count over the nearest face.'
-                - move:
-                    who: RB Reid (Camp)
-                    route: [turn_up]
-                    wait: true
-                - '\pf[REID,neutral]Reid: Hey, somebody had to keep their head while the rest of us swung wild. I can''t fault it.'
+                - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                  then:
+                  - move:
+                      who: RB Reid (Camp)
+                      route: [turn_up]
+                      wait: true
+                  - '\pf[REID,neutral]Reid: Hey, somebody had to keep their head while the rest of us swung wild. I can''t fault it.'
                 - if: Prismfall::Tallies.tessa_splits?
                   then: []
                   else: ['\pf[TESSA,deadpan]Tessa: Cold nerve wins brackets. Just remember who lives under the roofs you trade away.']
@@ -6189,50 +6573,71 @@ events:
                       answer.]
                   branches:
                   - - {script: 'pf_choose(:ch18_fire, :sums)'}
-                    - '\pf[REID,sad]Reid: Numbers look clean on paper until it''s your own block sitting in the dark.'
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then: ['\pf[REID,sad]Reid: Numbers look clean on paper until it''s your own block sitting in the dark.']
                   - - {script: 'pf_choose(:ch18_fire, :people)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[REID,sad]Reid: I just stuck up for you, \PN. I thought one of us had a head for this.'
-                    - move:
-                        who: RB Reid (Camp)
-                        route: [turn_left]
-                        wait: true
+                    - '\pf[MILA,surprised]Mila: Giving Sigrun''s vanguard seat to the evacuee sleds? You''ll hit the gate soaked and late.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila: So
-                          show us at the Festival. I''ll hold you to every turn.']
-                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila: If
-                          you mean it, show us at the Festival. I''ll hold you to every turn.']
-                    - '\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.'
+                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                    - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                    - move:
+                        who: RB Mila (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - right
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then: ['\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.']
+                    - {waitmove: true}
+                    - {wait: 16}
                   - - {script: 'pf_choose(:ch18_fire, :land)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[REID,sad]Reid: I just stuck up for you, \PN. I thought one of us had a head for this.'
-                    - move:
-                        who: RB Reid (Camp)
-                        route: [turn_left]
-                        wait: true
+                    - {se: Anim/Fire1}
+                    - {wait: 10}
+                    - '\pf[MILA,shocked]Mila: Did you just drop your League Challenger ribbon straight into the ash?!'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila: So
-                          show us at the Festival. I''ll hold you to every turn.']
-                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila: If
-                          you mean it, show us at the Festival. I''ll hold you to every turn.']
-                    - '\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.'
+                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                    - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                    - move:
+                        who: RB Mila (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - right
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then: ['\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.']
+                    - {waitmove: true}
+                    - {wait: 16}
                   cancel: 0
                 else:
                 - '\pf[MILA,serious]Mila: You won''t let anyone own the call, \PN. Not Orin, and not even yourself.'
-                - move:
-                    who: RB Reid (Camp)
-                    route: [turn_up]
-                    wait: true
-                - move:
-                    who: RB Reid (Camp)
-                    route:
-                    - jump: [0, 0]
-                    wait: true
-                - '\pf[REID,angry]Reid: Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!'
+                - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                  then:
+                  - move:
+                      who: RB Reid (Camp)
+                      route: [turn_up]
+                      wait: true
+                  - move:
+                      who: RB Reid (Camp)
+                      route:
+                      - jump: [0, 0]
+                      wait: true
+                  - '\pf[REID,angry]Reid: Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!'
                 - if: Prismfall::Tallies.tessa_splits?
                   then: []
                   else: ['\pf[TESSA,smug]Tessa: I actually respect the nerve. Nobody in Velmora turns down a crown by accident.']
@@ -6241,49 +6646,84 @@ events:
                       hard call.]
                   branches:
                   - - {script: 'pf_choose(:ch18_fire, :land)'}
-                    - '\pf[REID,deadpan]Reid: Kicking every lock off is half the job. Somebody still has to patch the hinge.'
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then: ['\pf[REID,deadpan]Reid: Kicking every lock off is half the job. Somebody still has to patch the hinge.']
                   - - {script: 'pf_choose(:ch18_fire, :people)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[MILA,sad]Mila: But you let people make up their own minds, \PN. I''d got used to that. I''d got to like it.'
-                    - move:
-                        who: RB Mila (Camp)
-                        route: [turn_right]
-                        wait: true
+                    - '\pf[MILA,surprised]Mila: Giving Sigrun''s vanguard seat to the evacuee sleds? You''ll hit the gate soaked and late.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila: So
-                          show us at the Festival. I''ll hold you to every turn.']
-                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila: If
-                          you mean it, show us at the Festival. I''ll hold you to every turn.']
-                    - '\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.'
+                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                    - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                    - move:
+                        who: RB Mila (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - right
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then: ['\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.']
+                    - {waitmove: true}
+                    - {wait: 16}
                   - - {script: 'pf_choose(:ch18_fire, :sums)'}
                     - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                     - {wait: 14}
-                    - '\pf[MILA,sad]Mila: But you let people make up their own minds, \PN. I''d got used to that. I''d got to like it.'
-                    - move:
-                        who: RB Mila (Camp)
-                        route: [turn_right]
-                        wait: true
+                    - {se: GUI storage pick up}
+                    - {wait: 8}
+                    - '\pf[MILA,sad]Mila: Already grabbing Harlan''s advance watch clipboard... fine. Go walk the perimeter.'
                     - {wait: 10}
                     - if: Prismfall::Beliefs.turned?
-                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila: So
-                          show us at the Festival. I''ll hold you to every turn.']
-                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila: If
-                          you mean it, show us at the Festival. I''ll hold you to every turn.']
-                    - '\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.'
+                      then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                      else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                    - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                    - move:
+                        who: RB Mila (Camp)
+                        route:
+                        - through_on
+                        - {speed: 4}
+                        - right
+                        - down 3
+                        - {opacity: 0}
+                        wait: false
+                    - {wait: 22}
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then: ['\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.']
+                    - {waitmove: true}
+                    - {wait: 16}
                   cancel: 0
           - if: Prismfall::Tallies.tessa_splits?
             then: []
             else: ['\pf[TESSA,deadpan]Tessa: Talk''s cheap by a fire. Get some sleep before Crownhaven puts you on the scales.']
         - {wait: 14}
-        - move:
-            who: RB Mila (Camp)
-            route: [turn_up]
-            wait: true
         - if: pfm?(:rb_ch18_fire_defied)
-          then: ['\pf[MILA,neutral]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.']
-          else: ['\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.']
+          then:
+          - if: pf_chose?(:ch15_roman_deal, :clean)
+            then:
+            - move:
+                who: RB Mila (Camp)
+                route: [turn_up]
+                wait: true
+            - '\pf[MILA,neutral]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
+            else:
+            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+              then:
+              - move:
+                  who: RB Reid (Camp)
+                  route: [turn_up]
+                  wait: true
+              - '\pf[REID,neutral]Reid: Still set extra bowls by your pack, \PN. Your team didn''t pick that fight.'
+          else:
+          - move:
+              who: RB Mila (Camp)
+              route: [turn_up]
+              wait: true
+          - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
         - {wait: 30}
         - {script: $player.heal_party}
         - tone: [-255, -255, -255, 0, 18]
@@ -6381,11 +6821,16 @@ events:
         - if: pfm?(:rb_ch18_fire_defied)
           then:
           - if: Prismfall::Tallies.tessa_splits?
-            then: ['\pf[MILA,neutral]Mila: Still standing by what you swore over the pot, \PN? ...All right. Crownhaven''s waiting.']
+            then: ['\pf[MILA,neutral]Mila: Still standing by what you swore over the pot, \PN? Good. Crownhaven''s waiting.']
             else: ['\pf[TESSA,neutral]Tessa: Still standing by that midnight pivot, \PN? Save the nerve for the marble floor.']
+        - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)
+          then: ['\pf[SIGRUN,neutral]Sigrun: Your seat went out with the sleds at first light, \PN. We fly last, into the sleet.']
         - '\pf[SIGRUN,neutral]Sigrun: Hollis closed the Eighteen Gates for inspections. Crownhaven''s Festival opens tomorrow.'
         - if: Prismfall::Tallies.tessa_splits?
-          then: ['\pf[MILA,happy]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
+          then:
+          - if: pfm?(:rb_ch18_fire_defied) && !pf_chose?(:ch15_roman_deal, :clean)
+            then: ['\pf[MILA,neutral]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
+            else: ['\pf[MILA,happy]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
           else: ['\pf[TESSA,happy]Tessa: I''m heading up Pilgrim Pass ahead of you. Try not to get lost in the clouds, \PN.']
         - if: Prismfall::Tallies.tessa_splits?
           then:
@@ -7287,7 +7732,7 @@ events:
                     route:
                     - {opacity: 255}
                     wait: false
-                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                - if: pf_chose?(:ch15_roman_deal, :clean)
                   then:
                   - move:
                       who: RB Roman (Camp)
@@ -7295,11 +7740,13 @@ events:
                       - {opacity: 255}
                       wait: false
                   else:
-                  - move:
-                      who: RB Reid (Camp)
-                      route:
-                      - {opacity: 255}
-                      wait: false
+                  - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                    then:
+                    - move:
+                        who: RB Reid (Camp)
+                        route:
+                        - {opacity: 255}
+                        wait: false
                 - if: Prismfall::Tallies.tessa_splits?
                   then: []
                   else:
@@ -7336,7 +7783,7 @@ events:
                   - '\pf[BRANN,happy]Brann: It''s the oven from the canteen! Compliment its simmer or it''ll burn your carrots.'
                   - {wait: 20}
                 - '\pf[MILA,neutral]Mila: Official verdict: Ashkaar sand gets inside sealed canteens. How?'
-                - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                - if: pf_chose?(:ch15_roman_deal, :clean)
                   then:
                   - if: Prismfall::Tallies.tessa_splits?
                     then: ['\pf[MILA,smug]Mila: Spite. Same thing keeping Roman awake over those match brackets.']
@@ -7355,24 +7802,34 @@ events:
                   - {wait: 24}
                   - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
                   else:
-                  - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
-                  - if: Prismfall::Tallies.tessa_splits?
-                    then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
-                    else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
-                  - move:
-                      who: RB Reid (Camp)
-                      route:
-                      - jump: [0, 0]
-                      wait: true
-                  - {wait: 16}
-                  - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
-                  - {wait: 24}
-                  - if: Prismfall::Tallies.tessa_splits?
-                    then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                  - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                    then:
+                    - '\pf[REID,happy]Reid: Spite. It''s got to be spite. It''s in my socks and I haven''t taken my boots off.'
+                    - if: Prismfall::Tallies.tessa_splits?
+                      then: ['\pf[MILA,happy]Mila: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                      else: ['\pf[TESSA,neutral]Tessa: Sit down, Reid. Eat one before tomorrow ruins everyone''s appetite.']
+                    - move:
+                        who: RB Reid (Camp)
+                        route:
+                        - jump: [0, 0]
+                        wait: true
+                    - {wait: 16}
+                    - '\pf[REID,neutral]Reid: ...Pass the salt. Don''t look at me like that, \PN.'
+                    - {wait: 24}
+                    - if: Prismfall::Tallies.tessa_splits?
+                      then: ['\pf[MILA,sad]Mila: There''s one over. I keep doing one for Tessa.']
+                    else:
+                    - if: Prismfall::Tallies.tessa_splits?
+                      then: []
+                      else:
+                      - '\pf[TESSA,deadpan]Tessa: Spite.'
+                      - {wait: 10}
+                    - {wait: 24}
+                    - '\pf[MILA,sad]Mila: There''s one over. I keep doing one for Reid.'
                 - if: Prismfall::Beliefs.before_fire
                   then:
                   - {wait: 18}
-                  - if: pf_chose?(:ch8_reids_bridge, :turn_in)
+                  - if: pf_chose?(:ch15_roman_deal, :clean)
                     then:
                     - move:
                         who: RB Roman (Camp)
@@ -7401,33 +7858,51 @@ events:
                         - - {script: 'pf_choose(:ch18_fire, :sums)'}
                           - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                           - {wait: 14}
-                          - '\pf[MILA,sad]Mila: But that''s what I tell people, \PN. When they ask me what you''re like.'
-                          - move:
-                              who: RB Mila (Camp)
-                              route: [turn_right]
-                              wait: true
+                          - {se: GUI storage pick up}
+                          - {wait: 8}
+                          - '\pf[ROMAN,deadpan]Roman: Picking up Harlan''s watch clipboard before sunrise? You skip the Plaza huddle then.'
                           - {wait: 10}
                           - if: Prismfall::Beliefs.turned?
-                            then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                            else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                            then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                            else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                          - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                          - move:
+                              who: RB Roman (Camp)
+                              route:
+                              - through_on
+                              - {speed: 4}
+                              - left
+                              - down 3
+                              - {opacity: 0}
+                              wait: false
+                          - {wait: 22}
                           - '\pf[MILA,sad]Mila: I don''t want it proved, Roman. I liked it the way it was.'
+                          - {waitmove: true}
+                          - {wait: 16}
                         - - {script: 'pf_choose(:ch18_fire, :land)'}
                           - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                           - {wait: 14}
-                          - '\pf[MILA,sad]Mila: But that''s what I tell people, \PN. When they ask me what you''re like.'
-                          - move:
-                              who: RB Mila (Camp)
-                              route: [turn_right]
-                              wait: true
+                          - {se: Anim/Fire1}
+                          - {wait: 10}
+                          - '\pf[ROMAN,shocked]Roman: Dropping your League ribbon into the ash? Bold. Now enter Crownhaven without it.'
                           - {wait: 10}
                           - if: Prismfall::Beliefs.turned?
-                            then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                            else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                            then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                            else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                          - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                          - move:
+                              who: RB Roman (Camp)
+                              route:
+                              - through_on
+                              - {speed: 4}
+                              - left
+                              - down 3
+                              - {opacity: 0}
+                              wait: false
+                          - {wait: 22}
                           - '\pf[MILA,sad]Mila: I don''t want it proved, Roman. I liked it the way it was.'
+                          - {waitmove: true}
+                          - {wait: 16}
                         cancel: 0
                       else:
                       - if: Prismfall::Beliefs.before_fire == :sums
@@ -7457,33 +7932,49 @@ events:
                           - - {script: 'pf_choose(:ch18_fire, :people)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[ROMAN,neutral]Roman: ...Right. I''d just stuck up for you, \PN. I don''t do that a lot.'
-                            - move:
-                                who: RB Roman (Camp)
-                                route: [turn_left]
-                                wait: true
+                            - '\pf[ROMAN,deadpan]Roman: Yielding the dawn vanguard seat to the evacuee sleds? You''ll reach the gate half-frozen.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                  So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                  Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                            - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                            - move:
+                                who: RB Roman (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - left
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
                             - '\pf[MILA,happy]Mila: Don''t you talk \PN out of it, Roman! I''ve been waiting all year to hear that.'
+                            - {waitmove: true}
+                            - {wait: 16}
                           - - {script: 'pf_choose(:ch18_fire, :land)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[ROMAN,neutral]Roman: ...Right. I''d just stuck up for you, \PN. I don''t do that a lot.'
-                            - move:
-                                who: RB Roman (Camp)
-                                route: [turn_left]
-                                wait: true
+                            - {se: Anim/Fire1}
+                            - {wait: 10}
+                            - '\pf[ROMAN,shocked]Roman: Dropping your League ribbon into the ash? Bold. Now enter Crownhaven without it.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                  So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                  Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                            - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                            - move:
+                                who: RB Roman (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - left
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
                             - '\pf[MILA,happy]Mila: Don''t you talk \PN out of it, Roman! I''ve been waiting all year to hear that.'
+                            - {waitmove: true}
+                            - {wait: 16}
                           cancel: 0
                         else:
                         - '\pf[ROMAN,deadpan]Roman: Notice what you keep doing? You break the cage and refuse to take the keys yourself.'
@@ -7504,33 +7995,49 @@ events:
                           - - {script: 'pf_choose(:ch18_fire, :people)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[MILA,sad]Mila: But you leave people to their own stoves, \PN. I thought that was the good bit.'
-                            - move:
-                                who: RB Mila (Camp)
-                                route: [turn_right]
-                                wait: true
+                            - '\pf[ROMAN,deadpan]Roman: Yielding the dawn vanguard seat to the evacuee sleds? You''ll reach the gate half-frozen.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                  So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                  Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                            - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                            - move:
+                                who: RB Roman (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - left
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
                             - '\pf[MILA,angry]Mila: Don''t go proving things to Roman, \PN. Somebody has to leave people alone.'
+                            - {waitmove: true}
+                            - {wait: 16}
                           - - {script: 'pf_choose(:ch18_fire, :sums)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[MILA,sad]Mila: But you leave people to their own stoves, \PN. I thought that was the good bit.'
-                            - move:
-                                who: RB Mila (Camp)
-                                route: [turn_right]
-                                wait: true
+                            - {se: GUI storage pick up}
+                            - {wait: 8}
+                            - '\pf[ROMAN,deadpan]Roman: Picking up Harlan''s watch clipboard before sunrise? You skip the Plaza huddle then.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.', '\pf[ROMAN,smug]Roman:
-                                  So do it on Crownhaven''s marble. I''ll be watching the tally.']
-                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.', '\pf[ROMAN,smug]Roman:
-                                  Prove me wrong on Crownhaven''s marble. I''ll be watching the tally.']
+                              then: ['\pf[ROMAN,deadpan]Roman: That''s closer than it sounds, \PN. You were halfway there already. It''s in the notes.']
+                              else: ['\pf[ROMAN,deadpan]Roman: Easy to say over a tin of stew, \PN. Eighteen badges don''t flip on one sentence.']
+                            - '\pf[ROMAN,smug]Roman: Prove me wrong on Crownhaven''s marble tomorrow. I''m taking my bedroll off this ridge.'
+                            - move:
+                                who: RB Roman (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - left
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
                             - '\pf[MILA,angry]Mila: Don''t go proving things to Roman, \PN. Somebody has to leave people alone.'
+                            - {waitmove: true}
+                            - {wait: 16}
                           cancel: 0
                     else:
                     - move:
@@ -7543,19 +8050,22 @@ events:
                     - if: Prismfall::Beliefs.before_fire == :people
                       then:
                       - '\pf[MILA,serious]Mila: When a door slams, \PN, you run straight for the folks stuck inside.'
-                      - move:
-                          who: RB Reid (Camp)
-                          route: [turn_up]
-                          wait: true
-                      - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 0'
-                        then: ['\pf[REID,deadpan]Reid: Yeah, and some night it''ll cost us a Plate. I get why, I just worry when the bill lands.']
-                        else:
-                        - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 1'
-                          then: ['\pf[REID,deadpan]Reid: Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.']
+                      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                        then:
+                        - move:
+                            who: RB Reid (Camp)
+                            route: [turn_up]
+                            wait: true
+                        - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 0'
+                          then: ['\pf[REID,deadpan]Reid: Yeah, and some night it''ll cost us a Plate. I get why, I just worry when the bill lands.']
                           else:
-                          - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 2'
-                            then: ['\pf[REID,deadpan]Reid: Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.']
-                            else: ['\pf[REID,deadpan]Reid: Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.']
+                          - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) == 1'
+                            then: ['\pf[REID,deadpan]Reid: Yeah, and once it cost us a Plate. I get why, I just worry when the bill lands.']
+                            else:
+                            - if: '[pf_chose?(:ch9_siege, :gates), pf_chose?(:ch10_mila_split, :save_frostwick), pf_chose?(:ch12_throne, :harlan)].count(true) ==
+                                2'
+                              then: ['\pf[REID,deadpan]Reid: Yeah, and twice it cost us a Plate. I get why, I just worry when the bill lands.']
+                              else: ['\pf[REID,deadpan]Reid: Yeah, and three times it cost us a Plate. I get why, I just worry when the bill lands.']
                       - if: Prismfall::Tallies.tessa_splits?
                         then: []
                         else: ['\pf[TESSA,neutral]Tessa: At least people know whose side you''re on. Just don''t burn yourself to ash for them.']
@@ -7564,47 +8074,70 @@ events:
                             answer.]
                         branches:
                         - - {script: 'pf_choose(:ch18_fire, :people)'}
-                          - '\pf[REID,sad]Reid: Easy to say till two roofs drop at once. You can''t catch everyone by yourself.'
+                          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                            then: ['\pf[REID,sad]Reid: Easy to say till two roofs drop at once. You can''t catch everyone by yourself.']
                         - - {script: 'pf_choose(:ch18_fire, :sums)'}
                           - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                           - {wait: 14}
-                          - '\pf[MILA,sad]Mila: Oh. ...I didn''t say it to talk you out of it, \PN. I said it because I like it.'
-                          - move:
-                              who: RB Mila (Camp)
-                              route: [turn_right]
-                              wait: true
+                          - {se: GUI storage pick up}
+                          - {wait: 8}
+                          - '\pf[MILA,sad]Mila: Already grabbing Harlan''s advance watch clipboard... fine. Go walk the perimeter.'
                           - {wait: 10}
                           - if: Prismfall::Beliefs.turned?
-                            then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                So show us at the Festival. I''ll hold you to every turn.']
-                            else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                          - '\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.'
+                            then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                            else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                          - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                          - move:
+                              who: RB Mila (Camp)
+                              route:
+                              - through_on
+                              - {speed: 4}
+                              - right
+                              - down 3
+                              - {opacity: 0}
+                              wait: false
+                          - {wait: 22}
+                          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                            then: ['\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.']
+                          - {waitmove: true}
+                          - {wait: 16}
                         - - {script: 'pf_choose(:ch18_fire, :land)'}
                           - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                           - {wait: 14}
-                          - '\pf[MILA,sad]Mila: Oh. ...I didn''t say it to talk you out of it, \PN. I said it because I like it.'
-                          - move:
-                              who: RB Mila (Camp)
-                              route: [turn_right]
-                              wait: true
+                          - {se: Anim/Fire1}
+                          - {wait: 10}
+                          - '\pf[MILA,shocked]Mila: Did you just drop your League Challenger ribbon straight into the ash?!'
                           - {wait: 10}
                           - if: Prismfall::Beliefs.turned?
-                            then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                So show us at the Festival. I''ll hold you to every turn.']
-                            else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                          - '\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.'
+                            then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                            else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                          - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                          - move:
+                              who: RB Mila (Camp)
+                              route:
+                              - through_on
+                              - {speed: 4}
+                              - right
+                              - down 3
+                              - {opacity: 0}
+                              wait: false
+                          - {wait: 22}
+                          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                            then: ['\pf[REID,neutral]Reid: Let it go, Mila. I''d sleep better if somebody stopped running at every fire.']
+                          - {waitmove: true}
+                          - {wait: 16}
                         cancel: 0
                       else:
                       - if: Prismfall::Beliefs.before_fire == :sums
                         then:
                         - '\pf[MILA,sad]Mila: You keep taking the cold cut, \PN. The larger count over the nearest face.'
-                        - move:
-                            who: RB Reid (Camp)
-                            route: [turn_up]
-                            wait: true
-                        - '\pf[REID,neutral]Reid: Hey, somebody had to keep their head while the rest of us swung wild. I can''t fault it.'
+                        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                          then:
+                          - move:
+                              who: RB Reid (Camp)
+                              route: [turn_up]
+                              wait: true
+                          - '\pf[REID,neutral]Reid: Hey, somebody had to keep their head while the rest of us swung wild. I can''t fault it.'
                         - if: Prismfall::Tallies.tessa_splits?
                           then: []
                           else: ['\pf[TESSA,deadpan]Tessa: Cold nerve wins brackets. Just remember who lives under the roofs you trade away.']
@@ -7613,50 +8146,71 @@ events:
                               own Velmora's answer.]
                           branches:
                           - - {script: 'pf_choose(:ch18_fire, :sums)'}
-                            - '\pf[REID,sad]Reid: Numbers look clean on paper until it''s your own block sitting in the dark.'
+                            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                              then: ['\pf[REID,sad]Reid: Numbers look clean on paper until it''s your own block sitting in the dark.']
                           - - {script: 'pf_choose(:ch18_fire, :people)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[REID,sad]Reid: I just stuck up for you, \PN. I thought one of us had a head for this.'
-                            - move:
-                                who: RB Reid (Camp)
-                                route: [turn_left]
-                                wait: true
+                            - '\pf[MILA,surprised]Mila: Giving Sigrun''s vanguard seat to the evacuee sleds? You''ll hit the gate soaked and late.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                  So show us at the Festival. I''ll hold you to every turn.']
-                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                  If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                            - '\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.'
+                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                            - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                            - move:
+                                who: RB Mila (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - right
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
+                            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                              then: ['\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.']
+                            - {waitmove: true}
+                            - {wait: 16}
                           - - {script: 'pf_choose(:ch18_fire, :land)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[REID,sad]Reid: I just stuck up for you, \PN. I thought one of us had a head for this.'
-                            - move:
-                                who: RB Reid (Camp)
-                                route: [turn_left]
-                                wait: true
+                            - {se: Anim/Fire1}
+                            - {wait: 10}
+                            - '\pf[MILA,shocked]Mila: Did you just drop your League Challenger ribbon straight into the ash?!'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                  So show us at the Festival. I''ll hold you to every turn.']
-                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                  If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                            - '\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.'
+                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                            - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                            - move:
+                                who: RB Mila (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - right
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
+                            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                              then: ['\pf[REID,angry]Reid: Don''t hold \PN to it, Mila. Somebody here has to be able to count.']
+                            - {waitmove: true}
+                            - {wait: 16}
                           cancel: 0
                         else:
                         - '\pf[MILA,serious]Mila: You won''t let anyone own the call, \PN. Not Orin, and not even yourself.'
-                        - move:
-                            who: RB Reid (Camp)
-                            route: [turn_up]
-                            wait: true
-                        - move:
-                            who: RB Reid (Camp)
-                            route:
-                            - jump: [0, 0]
-                            wait: true
-                        - '\pf[REID,angry]Reid: Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!'
+                        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                          then:
+                          - move:
+                              who: RB Reid (Camp)
+                              route: [turn_up]
+                              wait: true
+                          - move:
+                              who: RB Reid (Camp)
+                              route:
+                              - jump: [0, 0]
+                              wait: true
+                          - '\pf[REID,angry]Reid: Sounds great till the floor cracks! Sometimes a room needs somebody willing to grab the wheel!'
                         - if: Prismfall::Tallies.tessa_splits?
                           then: []
                           else: ['\pf[TESSA,smug]Tessa: I actually respect the nerve. Nobody in Velmora turns down a crown by accident.']
@@ -7665,49 +8219,84 @@ events:
                               make the hard call.]
                           branches:
                           - - {script: 'pf_choose(:ch18_fire, :land)'}
-                            - '\pf[REID,deadpan]Reid: Kicking every lock off is half the job. Somebody still has to patch the hinge.'
+                            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                              then: ['\pf[REID,deadpan]Reid: Kicking every lock off is half the job. Somebody still has to patch the hinge.']
                           - - {script: 'pf_choose(:ch18_fire, :people)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[MILA,sad]Mila: But you let people make up their own minds, \PN. I''d got used to that. I''d got to like it.'
-                            - move:
-                                who: RB Mila (Camp)
-                                route: [turn_right]
-                                wait: true
+                            - '\pf[MILA,surprised]Mila: Giving Sigrun''s vanguard seat to the evacuee sleds? You''ll hit the gate soaked and late.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                  So show us at the Festival. I''ll hold you to every turn.']
-                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                  If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                            - '\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.'
+                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                            - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                            - move:
+                                who: RB Mila (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - right
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
+                            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                              then: ['\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.']
+                            - {waitmove: true}
+                            - {wait: 16}
                           - - {script: 'pf_choose(:ch18_fire, :sums)'}
                             - {script: 'pfm_set(:rb_ch18_fire_defied)'}
                             - {wait: 14}
-                            - '\pf[MILA,sad]Mila: But you let people make up their own minds, \PN. I''d got used to that. I''d got to like it.'
-                            - move:
-                                who: RB Mila (Camp)
-                                route: [turn_right]
-                                wait: true
+                            - {se: GUI storage pick up}
+                            - {wait: 8}
+                            - '\pf[MILA,sad]Mila: Already grabbing Harlan''s advance watch clipboard... fine. Go walk the perimeter.'
                             - {wait: 10}
                             - if: Prismfall::Beliefs.turned?
-                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.', '\pf[MILA,neutral]Mila:
-                                  So show us at the Festival. I''ll hold you to every turn.']
-                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.', '\pf[MILA,neutral]Mila:
-                                  If you mean it, show us at the Festival. I''ll hold you to every turn.']
-                            - '\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.'
+                              then: ['\pf[MILA,neutral]Mila: ...You do mean it. I''ve seen you do it, too. I just didn''t bring those ones up.']
+                              else: ['\pf[MILA,serious]Mila: Easy to say over a warm bowl, \PN. Folks judge by your boots, not midnight oaths.']
+                            - '\pf[MILA,sad]Mila: Mean it upstairs tomorrow. I''m walking the sled line till dawn. Keep the fire.'
+                            - move:
+                                who: RB Mila (Camp)
+                                route:
+                                - through_on
+                                - {speed: 4}
+                                - right
+                                - down 3
+                                - {opacity: 0}
+                                wait: false
+                            - {wait: 22}
+                            - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                              then: ['\pf[REID,happy]Reid: Well, I''m with \PN. Better a wrong turn than nobody at the wheel.']
+                            - {waitmove: true}
+                            - {wait: 16}
                           cancel: 0
                   - if: Prismfall::Tallies.tessa_splits?
                     then: []
                     else: ['\pf[TESSA,deadpan]Tessa: Talk''s cheap by a fire. Get some sleep before Crownhaven puts you on the scales.']
                 - {wait: 14}
-                - move:
-                    who: RB Mila (Camp)
-                    route: [turn_up]
-                    wait: true
                 - if: pfm?(:rb_ch18_fire_defied)
-                  then: ['\pf[MILA,neutral]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.']
-                  else: ['\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.']
+                  then:
+                  - if: pf_chose?(:ch15_roman_deal, :clean)
+                    then:
+                    - move:
+                        who: RB Mila (Camp)
+                        route: [turn_up]
+                        wait: true
+                    - '\pf[MILA,neutral]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
+                    else:
+                    - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+                      then:
+                      - move:
+                          who: RB Reid (Camp)
+                          route: [turn_up]
+                          wait: true
+                      - '\pf[REID,neutral]Reid: Still set extra bowls by your pack, \PN. Your team didn''t pick that fight.'
+                  else:
+                  - move:
+                      who: RB Mila (Camp)
+                      route: [turn_up]
+                      wait: true
+                  - '\pf[MILA,happy]Mila: Set extra bowls by your pack too, \PN. Let your team eat warm before tomorrow.'
                 - {wait: 30}
                 - {script: $player.heal_party}
                 - tone: [-255, -255, -255, 0, 18]
@@ -7805,11 +8394,16 @@ events:
                 - if: pfm?(:rb_ch18_fire_defied)
                   then:
                   - if: Prismfall::Tallies.tessa_splits?
-                    then: ['\pf[MILA,neutral]Mila: Still standing by what you swore over the pot, \PN? ...All right. Crownhaven''s waiting.']
+                    then: ['\pf[MILA,neutral]Mila: Still standing by what you swore over the pot, \PN? Good. Crownhaven''s waiting.']
                     else: ['\pf[TESSA,neutral]Tessa: Still standing by that midnight pivot, \PN? Save the nerve for the marble floor.']
+                - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)
+                  then: ['\pf[SIGRUN,neutral]Sigrun: Your seat went out with the sleds at first light, \PN. We fly last, into the sleet.']
                 - '\pf[SIGRUN,neutral]Sigrun: Hollis closed the Eighteen Gates for inspections. Crownhaven''s Festival opens tomorrow.'
                 - if: Prismfall::Tallies.tessa_splits?
-                  then: ['\pf[MILA,happy]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
+                  then:
+                  - if: pfm?(:rb_ch18_fire_defied) && !pf_chose?(:ch15_roman_deal, :clean)
+                    then: ['\pf[MILA,neutral]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
+                    else: ['\pf[MILA,happy]Mila: We''re going on ahead, \PN! Don''t make me wave these cowbells alone!']
                   else: ['\pf[TESSA,happy]Tessa: I''m heading up Pilgrim Pass ahead of you. Try not to get lost in the clouds, \PN.']
                 - if: Prismfall::Tallies.tessa_splits?
                   then:
