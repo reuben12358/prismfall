@@ -195,7 +195,7 @@ def reid_on_the_quay():
         S('pfm_set(:rb_ch3_reid_quay)'), SE('Anim/Knock'),
         MV(REI_Q, [{'opacity': 255}, {'speed': 5}, 'down 4', {'jump': [0, 0]}, {'speed': 3}], wait=False), MV(MIL_Q, ['wait 6', {'opacity': 255}, {'speed': 4}, 'down 3', {'speed': 3}, 'face_player'], wait=False),
         {'wait': 8}, S('pbTurnTowardEvent($game_player, pfm_event("%s"))' % REI_Q), {'wait': 6}, SE('Player bump'), {'waitmove': True}, TURN(REI_Q, 'face_player'),
-        P('REID', 'happy', "Ha! Took the barge and beat you here, \\PN! Already logged my pass for Badge Three!"),
+        P('REID', 'happy', "Ha! Beat you here, \\PN! Already logged my pass for Badge Three!"),
         P('MILA', 'smug', "Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets."),
         TURN(REI_Q, 'left', wait=False), TURN(MIL_Q, 'right'), BUBBLE(REI_Q), {'wait': 6},
         P('REID', 'blush', "Those pilings were slick! Wait, you're the girl who cleared Rimewood's drift with \\PN?"),
@@ -203,7 +203,7 @@ def reid_on_the_quay():
         MV(REI_Q, [{'jump': [0, 0]}, 'face_player']),
         P('REID', 'happy', "Good, more real competition! Race you both past Marisol and straight to Lumen's grid!"),
         MV(REI_Q, ['through_on', {'speed': 5}, 'up 5', {'opacity': 0}], wait=False), {'wait': 6}, TURN(MIL_Q, 'up'), {'wait': 8}, TURN(MIL_Q, 'face_player'),
-        P('MILA', 'deadpan', "Try tying both boots first, Ferrow. See you at Tidelock Pool, \\PN!"),
+        P('MILA', 'deadpan', "Try tying both boots first, orange jacket. See you at Tidelock Pool, \\PN!"),
         MV(MIL_Q, ['through_on', {'speed': 4}, 'up 5', {'opacity': 0}]),
         S('$game_map.need_refresh = true'),
     ])]

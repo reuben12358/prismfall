@@ -174,7 +174,7 @@ def lift_galleries():
     def manifests(came_down): return [IF('$game_variables[162] >= 1 && !%s && !pfm?(:rb_ch13_tessa)' % RUIN, [
         S('pfm_set(:rb_ch13_tessa)'), *(WALK(24, 20, 'down', first='x') if came_down else []), TURN(TES, 'face_player'), {'wait': 6},
         IF('Prismfall::Tallies.tessa_splits?', [
-            P('TESSA', 'deadpan', "Don't get excited, \\PN. I followed Orin's drill crates up Spinefall, not you."),
+            P('TESSA', 'deadpan', "Don't get excited, \\PN. I followed Orin's drill crates down Spinefall, not you."),
         ], [
             P('TESSA', 'happy', "Good, you made it out of Lucent in one piece. Bastian's lifts are packed solid."),
         ]),

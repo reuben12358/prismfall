@@ -25,6 +25,11 @@ written. Three of its scenes can't be walked round (story_zzz_sightings.py --squ
   Reid      unless you turned him in on the bridge. Then he came to Crownhaven alone, and he isn't talking to anybody
   Roman     if you did, and he said no to Orin (Ch15). If he took Orin's chair he isn't at the Festival at all (Core 082)
   the bells and the rye loaf    unless you left Frostwick to the storm: Gran's stove is under her roof
+What you did at the fire the night before (Chapter 18, :ch18_fire) follows you here if you pushed back (:rb_ch18_fire_defied):
+  :land     the Gate-Warden sees you've no League ribbon on
+  :people   you flew last, in the sleet, and he sees that too
+  :sums     you've Harlan's clipboard, and the five on the plaza's steps leave you to it: you miss that scene
+and Harlan has heard you argued. Nothing here says you CHANGED: that's only true behind Prismfall::Beliefs.turned?
 
     python3 -I layouts/story_reboot_ch19.py && python3 -I build.py 893 495 491 --no-preview
 """
@@ -47,6 +52,7 @@ BELLS = '!pf_chose?(:ch10_mila_split, :stop_solis)'
 REID_HERE, ROMAN_HERE = '!pf_chose?(:ch8_reids_bridge, :turn_in)', 'pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)'
 IF_REID, IF_ROMAN = 'choice(:ch8_reids_bridge) != :turn_in', 'choice(:ch8_reids_bridge) == :turn_in && choice(:ch15_roman_deal) == :clean'      # the same, for a page
 FINALIST = 'Prismfall::FestivalWeb.draw[:foes][3] == :%s'
+DEFIED = 'pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :%s)'
 
 
 def SETV(n): return {'var': [STEP, n]}
@@ -71,10 +77,14 @@ def landing():
     """The foot of the road. You're set down on (52, 50) whether you flew or walked, and it starts on your first step"""
     WDN = 'Pilgrim Gate-Warden'
     alone = N(WDN, "Dismissed every single trooper at sunrise. He's standing under the arch completely alone.")
-    up = lambda who, wait=True: MV(who, ['through_on', {'speed': 4}, 'up 4', {'opacity': 0}], wait)
+    # They go round by the low road, east, where the plaza is. The way up is the challenger's: nine lanterns and a shut gate (R7)
+    off = lambda who, route, wait=True: MV(who, ['through_on', {'speed': 4}] + route + [{'opacity': 170}, 'right', {'opacity': 80}, 'right', {'opacity': 0}], wait)
+    boys, girl = ['down 3', 'right 5'], ['down 2', 'right 6']
     scene = [IF('$game_variables[168] == 0 && !' + RUIN + ' && !pfm?(:rb_ch19_landing)', [
         S('pfm_set(:rb_ch19_landing)'), *WALK(51, 48, 'up', first='x'), MV(WDN_L, ['face_player']),
-        N(WDN, "Eighteen Warden seals, stamped clean! Welcome to the Coronation Road, Challenger."),
+        N(WDN, "Eighteen Warden seals, stamped clean! Welcome to Coronation Road, Challenger."),
+        IF(DEFIED % 'land', [N(WDN, "No League ribbon on your coat? Bold.")]),                                   # "unbadged", in the script: he has just counted eighteen
+        IF(DEFIED % 'people', [N(WDN, "Soaked to the knees! Gave your vanguard seat to the evacuee sleds, didn't you?")]),      # "Mud": you flew, last, in the sleet
         N(WDN, "Banners from all seven kingdoms have been climbing these steps since first bell."),
         IF('Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))',
            [N(WDN, "Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball.")],
@@ -106,9 +116,9 @@ def landing():
         alone,
         TURN(MIL_L, 'up'), {'wait': 14}, MV(MIL_L, ['face_player']), TURN('player', 'up'),
         P('MILA', 'serious', "Alone? No barricades, no sirens? Then he's waiting specifically for you, \\PN."),
-        IF(ROMAN_HERE, [P('ROMAN', 'neutral', "Go clear the gate, \\PN. We'll meet you and Juno at the Plaza steps."), up(ROM_L, False)],
-           [IF(REID_HERE, [P('REID', 'happy', "Show Hollis what eighteen badges look like! We'll wait up by the Plaza!"), up(REI_L, False)])]),
-        up(MIL_L), {'waitmove': True}, S('$game_map.need_refresh = true'),
+        IF(ROMAN_HERE, [P('ROMAN', 'neutral', "Go clear the gate, \\PN. We'll meet you and Juno at the Plaza steps."), off(ROM_L, boys, False)],
+           [IF(REID_HERE, [P('REID', 'happy', "Show Hollis what eighteen badges look like! We'll wait up by the Plaza!"), off(REI_L, boys, False)])]),
+        MV('player', ['wait 10', 'turn_right'], wait=False), off(MIL_L, girl), {'waitmove': True}, TURN('player', 'up'), S('$game_map.need_refresh = true'),
     ])]
     t = strips('RB Coronation landing', [(51, 50), (53, 50), (52, 49), (52, 51)], CH19, scene)
     for e in t: e['pages'].append(page([], cond=AT(1), through=True))
@@ -172,11 +182,11 @@ def coronation_road():
         ]),
     ]
     scene = [IF('$game_variables[168] == 0', [IF(RUIN, ruin, canon)])]
-    # The top of the steps, once the gates are open (Gemini's EX-18, and PF-79): three people who've come to watch. They stood on the stair's
-    # shoulder until it was drawn again; there's a banner post there now
+    # The top of the steps, once the gates are open (Gemini's EX-18, and PF-79): three people who've come to watch, on the stair's
+    # shoulder. (47, 15), where the script has Tessa, is a banner post since the road was drawn again: she's on Larch's other side
     LAR, JUN, TES = ('RB %s (Coronation steps)' % n for n in ('Prof. Larch', 'Juno', 'Tessa'))
     puffed = [IF('pfm?(:rb_ch19_steps)', [P('LARCH', 'happy', "Go on, go on. I'll catch you up. I always catch up.")], [
-        TURN(LAR, 'right', wait=False), TURN(JUN, 'left', wait=False), TURN(TES, 'down'),
+        TURN(LAR, 'right', wait=False), TURN(JUN, 'left', wait=False), TURN(TES, 'right'),
         P('LARCH', 'sad', "Twelve flights of marble. Whoever built Crownhaven hated knees."),
         P('JUNO', 'happy', "You climbed Ironreach's shaft in wool boots, Professor. Don't play fragile."),
         P('LARCH', 'neutral', "That was science. This is a parade. Look at \\PN, though."),
@@ -190,7 +200,7 @@ def coronation_road():
             P('TESSA', 'neutral', "Still no sign of Orin above ground since dawn. Whole Directorate's underground."),
         ]),
         TURN(JUN, 'left'), {'wait': 6}, MV(JUN, [{'jump': [0, 0]}, 'face_player']),
-        P('JUNO', 'surprised', "Did you see the draw glass yet? Not one name on it till sunrise. Wide open, top to bottom."),
+        P('JUNO', 'surprised', "Did you see the draw glass yet? Sixteen names, zero byes, wide open top to bottom."),
         P('LARCH', 'happy', "No pre-seeded finals this decade. Whoever earns the dais earns it outright."),
         IF(BELLS, [P('TESSA', 'deadpan', "Get into Processional Plaza before Mila's flour-sack starts chiming in public.")]),
         P('JUNO', 'happy', "We'll meet you right by the Plaza steps, \\PN!"),
@@ -203,7 +213,7 @@ def coronation_road():
     return [
         ev(HOL, (51, 14), page([]), page(scene, 'HOLLIS', 'down', cond=CH19), page(HIDE, cond=AT(1))),
         extra(AST_G[3:], (50, 14), 'ASTRID', 'down', CH19, AT(1), cond=IS_RUIN, hidden=False), extra(JUN_G[3:], (52, 14), 'JUNO', 'down', CH19, AT(1), cond=IS_RUIN, hidden=False),
-        watching(LAR, (46, 12), 'trainer_PROFESSOR', 'right'), watching(JUN, (48, 12), 'JUNO', 'left', down_there), watching(TES, (47, 11), 'TESSA', 'down', down_there),
+        watching(LAR, (45, 15), 'trainer_PROFESSOR', 'right'), watching(JUN, (46, 15), 'JUNO', 'left', down_there), watching(TES, (44, 15), 'TESSA', 'right', down_there),
         # where he stepped to, and he's still there on the way back
         ev('RB Hollis stood aside', (49, 14), page([]),
            page([{'comment': 'Condition: ' + NOT_RUIN}, P('HOLLIS', 'neutral', "Go on. I'm off duty."), N('Hollis', "I've been standing here trying to think what one does.")], 'HOLLIS', 'right', cond=AT(1)),
@@ -223,8 +233,17 @@ FROM_THE_CLOSE = lambda d: [MV('player', ['right', 'down 3', 'right 2', 'turn_' 
 def huddle(lead):
     """Everybody who's coming, on the plaza's steps, the night before"""
     down = lambda who, n=0: MV(who, ['through_on', 'wait %d' % (4 * n + 1), {'speed': 4}, 'down 3', {'opacity': 0}], wait=False)
-    return IF('$game_variables[168] == 1 && !' + RUIN + ' && !pfm?(:rb_ch19_huddle)', [
-        S('pfm_set(:rb_ch19_huddle)'), *lead,
+    everybody = (JU_H, MI_H, TE_H, RE_H, RO_H)
+    go = [*[down(n, i) for i, n in enumerate(everybody)], {'waitmove': True}, TURN('player', 'up'), S('$game_map.need_refresh = true')]
+    # You told them at the fire you'd do the sums, and you've Harlan's clipboard under your arm: two lines, and they leave you to your rounds.
+    # The rest of this scene is what that costs (PF-79 as changed on 2026-12-31; Chapter 18's Roman says so at the fire)
+    patrol = [
+        *[TURN(n, 'face_player', wait=False) for n in everybody], {'waitmove': True}, {'wait': 10},
+        P('JUNO', 'sad', "Harlan's watch clipboard already... guess you're skipping the pastries for patrol."),
+        TURN(MI_H, 'left'), {'wait': 8}, MV(MI_H, ['face_player']),
+        P('MILA', 'deadpan', "Fine. Go check your perimeter, Champion. We'll see you when the bell rings."),
+    ]
+    return IF('$game_variables[168] == 1 && !' + RUIN + ' && !pfm?(:rb_ch19_huddle)', [S('pfm_set(:rb_ch19_huddle)'), *lead, IF(DEFIED % 'sums', patrol, [
         TURN(JU_H, 'right', wait=False), TURN(MI_H, 'left'),
         IF(BELLS, [
             SE('Anim/metal'), MV(MI_H, [{'jump': [0, 0]}]), {'wait': 6},
@@ -234,7 +253,7 @@ def huddle(lead):
             P('MILA', 'smug', "Dense rye dampens the clapper till you break the crust! Gran tested three batches!"),
             P('JUNO', 'happy', "Try not to slice one on camera, Mila. The Choir ushers already look nervous."),
         ]),
-        *[TURN(n, 'face_player', wait=False) for n in (JU_H, MI_H, TE_H, RE_H, RO_H)], {'waitmove': True}, {'wait': 6},
+        *[TURN(n, 'face_player', wait=False) for n in everybody], {'waitmove': True}, {'wait': 6},
         P('JUNO', 'neutral', "Verdance's cider cart beat the Choir parade up the hill. My town brought banners too."),
         IF(ROMAN_HERE, [
             IF(BELLS, [P('ROMAN', 'smug', "Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.")],
@@ -267,14 +286,11 @@ def huddle(lead):
             P('TESSA', 'happy', "Win the bracket cleanly, \\PN. Give all seven kingdoms a match they can't ignore."),
         ]),
         TURN(JU_H, 'down'), {'wait': 16}, MV(JU_H, ['face_player']),
-        IF('%s || (%s)' % (REID_HERE, ROMAN_HERE), [P('JUNO', 'happy', "Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.")],
-           [P('JUNO', 'happy', "Look at the eve lanterns, all strung across the plaza.")]),                      # neither of the boys did
+        P('JUNO', 'happy', "Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here."),      # "along the Basilica wall": that's another building
         TURN(MI_H, 'up'), {'wait': 10}, MV(MI_H, ['face_player']),
         P('MILA', 'neutral', "One quiet breath before the bell, \\PN. Harlan's standing right up there by the doors."),
         P('JUNO', 'happy', "Go say hello to him before Opening Day. See you in the bracket!"),
-        *[down(n, i) for i, n in enumerate((JU_H, MI_H, TE_H, RE_H, RO_H))], {'waitmove': True}, TURN('player', 'up'),
-        S('$game_map.need_refresh = true'),
-    ])
+    ]), *go])
 
 
 def processional_plaza():
@@ -301,13 +317,13 @@ def processional_plaza():
         S('pfm_set(:rb_ch19_eve)'),
         SE('Cries/ZYGARDE'), MV(ZY_P, [{'jump': [0, 0]}, 'face_player']), {'wait': 8}, TURN(HAR_P, 'face_player'),
         P('HARLAN', 'happy', "Opening Day tomorrow. Twelve years wearing this coat, and one Opening Day in all of it."),
-        N('Harlan', "I still can't sleep the night before."),
+        N('Champion Harlan', "I still can't sleep the night before."),
         P('HARLAN', 'neutral', "Remember backstage in Lumen, \\PN? Three badges on your clip, ground humming under us."),
         SE('Cries/ZYGARDE'), MV(ZY_P, [{'jump': [0, 0]}, 'face_player']), {'wait': 8}, TURN(HAR_P, 'right'),
         P('HARLAN', 'happy', "Still perks up his ears whenever you walk close. Better judge of character than me."),
         P('HARLAN', 'neutral', "Every winter Orin drew harder on the Plates, this old partner bled cells to keep us whole."),
         {'wait': 10}, TURN(HAR_P, 'face_player'),
-        P('HARLAN', 'happy', "I hoped you'd make it. Didn't expect you to bring half the continent's noise up these steps."),
+        P('HARLAN', 'happy', "I didn't expect you to bring half the continent's noise up these steps."),
         IF('!Prismfall::FestivalWeb.playing?', [P('HARLAN', 'sad', "Truth is, my knees are glad a new crew is stepping onto that floor tomorrow.")]),
         IF('pfm?(:rb_ch18_fire_defied)', [P('HARLAN', 'neutral', "Heard you argued with your own trail by the fire, \\PN. Folks who never doubt scare me.")]),      # story_reboot_ch18.py sets it
         P('HARLAN', 'neutral', "Whatever happens when that bell rings tomorrow, you walked this road straight."),
@@ -330,7 +346,10 @@ def processional_plaza():
 
 # ---- 491: Altar Stage — the Festival of Champions (Scene 19.2) --------------------------------------------------------
 JU_A, MI_A, TE_A, LA_A = ('RB %s (ringside)' % n for n in ('Juno', 'Mila', 'Tessa', 'Prof. Larch'))
-RINGSIDE = {JU_A: ((16, 14), 'JUNO', 2), LA_A: ((16, 14), 'trainer_PROFESSOR', 2), MI_A: ((17, 14), 'MILA', 2), TE_A: ((17, 13), 'TESSA', 1)}      # from here, this many steps to the ropes
+# in the walk between the ring and the east seats, three squares clear of where your opponent stands. Larch has Juno's place when Juno can't
+RINGSIDE = {JU_A: ((15, 14), 'JUNO'), LA_A: ((15, 14), 'trainer_PROFESSOR'), MI_A: ((16, 14), 'MILA'), TE_A: ((17, 14), 'TESSA')}
+FOE = 'RB Festival opponent'                                # the web's (story_zzz_festival_web.py): whoever you just beat, back in the tunnel's mouth
+ANGRY = 'Prismfall::FestivalWeb.angry?(:%s)'                # they met you earlier today, over something you did to them
 
 
 def opening_bell():
@@ -346,20 +365,23 @@ def opening_bell():
 
 
 def before_the_final():
-    """Whoever isn't your last opponent comes down to the ropes. Tessa only if she's still with you"""
-    def comes(who): return MV(who, ['through_on', {'opacity': 90}, 'left', {'opacity': 255}] + (['left'] if RINGSIDE[who][2] > 1 else []) + ['face_player'], wait=False)
-    def back(who): return MV(who, ['right', 'turn_left'], wait=False)
-    out = lambda who, then, els=None: IF(FINALIST % who, then, els)
-    return IF('$game_variables[168] == 4 && !pfm?(:rb_ch19_final_breath)', [
-        S('pfm_set(:rb_ch19_final_breath)'),
-        out('JUNO', [comes(LA_A)], [comes(JU_A)]), out('MILA', [], [comes(MI_A)]), IF(SPLIT + ' || ' + FINALIST % 'TESSA', [], [comes(TE_A)]), {'waitmove': True}, TURN('player', 'right'),
-        out('JUNO', [P('LARCH', 'happy', "One last match, \\PN! Even my knees forgot they hurt watching this draw!")],
-            [P('JUNO', 'happy', "One last match, \\PN! The whole glass dome is shaking from the stands!")]),
-        IF(BELLS + ' && !(%s)' % (FINALIST % 'MILA'), [P('MILA', 'happy', "Frostwick's section nearly lost its roof! Leave nothing in the bag up there!")]),
-        out('JUNO', [], [P('JUNO', 'neutral', "Your team got you through three straight rounds, \\PN. Breathe once and step up.")]),
-        IF(SPLIT + ' || ' + FINALIST % 'TESSA', [], [P('TESSA', 'smug', "Eighteen badges ago you couldn't keep dry boots. Go finish the bracket, \\PN.")]),
-        *[back(n) for n in RINGSIDE], {'waitmove': True}, TURN('player', 'up'),
-    ])
+    """Once, as you step up for the last match: whoever of yours isn't standing across from you is at the ropes.
+    Not your opponent (nobody cheers for the one they're about to fight), not Tessa if she left you, not Mila if she came at you angry an hour
+    ago ("I'm done for today"), and nobody makes jokes about Frostwick's roof if you left it to the storm. Juno comes anyway: she said she would."""
+    fin = lambda who: FINALIST % who
+    juno, larch = '!(%s)' % fin('JUNO'), '%s && !%s' % (fin('JUNO'), ANGRY % 'LARCH')
+    mila = '%s && !(%s) && !%s' % (BELLS, fin('MILA'), ANGRY % 'MILA')
+    tessa = '!%s && !(%s)' % (SPLIT, fin('TESSA'))
+    comes = lambda who: MV(who, ['through_on', {'opacity': 90}, 'wait 2', {'opacity': 180}, 'wait 2', {'opacity': 255}, 'face_player'], wait=False)
+    return IF('$game_variables[168] == 4 && !pfm?(:rb_ch19_final_breath)', [S('pfm_set(:rb_ch19_final_breath)'), IF('(%s) || (%s) || (%s) || (%s)' % (juno, larch, mila, tessa), [
+        IF(juno, [comes(JU_A)], [IF(larch, [comes(LA_A)])]), IF(mila, [comes(MI_A)]), IF(tessa, [comes(TE_A)]), {'waitmove': True}, TURN('player', 'right'), {'wait': 6},
+        IF(juno, [P('JUNO', 'happy', "One last match, \\PN! The whole glass dome is shaking from the stands!")],
+           [IF(larch, [P('LARCH', 'happy', "One last match, \\PN! Even my knees forgot they hurt watching this draw!")])]),
+        IF(mila, [MV(MI_A, [{'jump': [0, 0]}]), P('MILA', 'happy', "Frostwick's section nearly lost its roof! Leave nothing in the bag up there!")]),
+        IF(juno, [P('JUNO', 'neutral', "Your team got you through three straight rounds, \\PN. Breathe once and step up.")]),
+        IF(tessa, [P('TESSA', 'smug', "Fourteen badges ago you couldn't keep dry boots. Go finish the bracket, \\PN.")]),
+        *[TURN(n, 'left', wait=False) for n in RINGSIDE], {'waitmove': True}, TURN('player', 'up'),
+    ])])
 
 
 def festival():
@@ -371,18 +393,22 @@ def festival():
     # what follows a win. (Until 2026-12-23 the four rounds were written out here, with nine narration boxes nobody could hear since.)
     web = lambda n, won: [IF('Prismfall::FestivalWeb.round(%d)' % n, won)]
     r16, qf, semi = web(1, next_round(2)), web(2, next_round(3)), web(3, next_round(4))
+    here = [{'opacity': 255}, {'jump': [0, 0]}, 'face_player']
+    shouts = lambda who, ropes: [IF(FINALIST % who, [MV(FOE, here), TURN('player', 'left')], [MV(ropes, here), TURN('player', 'right')])]
     final = web(4, [
         P('HARLAN', 'happy', "...Magnificent! Every single turn earned cleanly!"),
         P('HARLAN', 'happy', "Crownhaven, rise to your feet! Velmora has a new Champion!"),
         SE('Earth4'), SHAKE(8, 11, 30), {'wait': 10}, SE('Crash'), FLASH(255, 255, 255, 220, 10), MV('player', ['dir_fix_on', 'down', 'dir_fix_off']), SHAKE(8, 12, 40),
         *[x for _ in range(3) for x in (SE('Battle buzzer'), FLASH(220, 30, 40, 130, 14), {'wait': 14})],              # and that's the alarm, from underneath
-        MV(MI_A, [{'opacity': 255}, {'speed': 4}, 'left', {'jump': [0, 0]}, 'face_player']), TURN('player', 'right'),
+        # Mila shouts it from the ropes; or, if it was Mila you just beat, from the tunnel's mouth, where she went off. Tessa the same
+        *shouts('MILA', MI_A),
         P('MILA', 'shocked', "The marble! The whole center ring just split open right under the dais!"),
         IF(SPLIT, [P('MILA', 'angry', "Those crimson klaxons are coming from beneath the floor! That's Orin's vault!")],
-           [MV(TE_A, [{'opacity': 255}, 'left', 'face_player']), P('TESSA', 'angry', "Red klaxons right under the marble! Orin didn't even wait for the trophy!")]),
+           [*shouts('TESSA', TE_A), P('TESSA', 'angry', "Red klaxons right under the marble! Orin didn't even wait for the trophy!")]),
         SHAKE(4, 9, 20), TURN('player', 'up'),
         P('HARLAN', 'angry', "Clear the lower stands! \\PN, brace yourself, the Crucible is coming up!"),
-        S('Prismfall::FestivalStands.run'), *[MV(n, ['through_on', {'speed': 5}, 'wait 2', 'right 4', {'opacity': 0}], wait=False) for n in (MI_A, TE_A, JU_A, LA_A)], {'wait': 20},
+        S('Prismfall::FestivalStands.run'), MV(FOE, ['through_on', {'speed': 5}, 'left 3', {'opacity': 0}], wait=False),
+        *[MV(n, ['through_on', {'speed': 5}, 'wait 2', 'right 4', {'opacity': 0}], wait=False) for n in (MI_A, TE_A, JU_A, LA_A)], {'wait': 20},
         S('$player.heal_party'),
     ] + TO_CHAPTER_20)
     scene = [IF('!' + RUIN, [
@@ -399,7 +425,7 @@ def festival():
         ev('RB Harlan (Festival dais)', (12, 13), page([]),
            page([P('HARLAN', 'happy', "I'll be waiting by the dais, \\PN. Give Crownhaven a show.")], 'HARLAN', 'down', cond=AT(1)),
            page(HIDE, cond=AT(5))),
-        *[extra(n[3:], at, look, 'left', AT(4), AT(5), cond=NOT_RUIN) for n, (at, look, _steps) in RINGSIDE.items()],
+        *[extra(n[3:], at, look, 'left', AT(4), AT(5), cond=NOT_RUIN) for n, (at, look) in RINGSIDE.items()],
     ] + t
 
 
