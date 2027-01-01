@@ -920,8 +920,8 @@ def build_390():
 
     # East Cloister: Morwen's Memorial Chapel (Lectern Prayer + 4-Candle Verse Mastery Reward!)
     lectern_ruby = (
-        'pbMessage(_INTL("MORWEN\'S LECTERN — Inscribed in a steady Warden\'s hand:"))\n'
-        'pbMessage(_INTL("\\"I. Keep him. (West)  II. Keep the other one. (North)  III. Keep the ferryman\'s lamp lit. (East)  IV. I will carry the name. — M. (South)\\""))'
+        'pbMessage(_INTL("ALTHEA GREAVES\'S LECTERN — Inscribed in a steady Warden\'s hand:"))\n'
+        'pbMessage(_INTL("\\"I. Keep him. (West)  II. Keep the other one. (North)  III. Keep the ferryman\'s lamp lit. (East)  IV. I will carry the name. — A. (South)\\""))'
     )
     E.append({'type': 'event', 'name': 'Morwens Prayer Lectern', 'at': [19, 15],
               'pages': [{'trigger': 'action', 'commands': [{'script': lectern_ruby}]}]})
@@ -930,7 +930,7 @@ def build_390():
         (0, 'Chapel Candle West', (17, 15), 'I. Keep him.'),
         (1, 'Chapel Candle North', (19, 13), 'II. Keep the other one.'),
         (2, 'Chapel Candle East', (21, 15), 'III. Keep the ferryman\'s lamp lit.'),
-        (3, 'Chapel Candle South', (19, 17), 'IV. I will carry the name. — M.'),
+        (3, 'Chapel Candle South', (19, 17), 'IV. I will carry the name. — A.'),
     ]
     for idx, cname, cpos, cline in candle_defs:
         c_ruby = (
@@ -963,7 +963,7 @@ def build_390():
             '    pbSEPlay("Wind", 75, 110) rescue nil\n'
             '    $game_screen.start_flash(Color.new(110, 120, 170, 140), 16) rescue nil\n'
             '    pbWait(0.35)\n'
-            '    pbMessage(_INTL("A cold draft snuffs the chapel flames — read Morwen\'s lectern to light them in prayer order: West, North, East, South."))\n'
+            '    pbMessage(_INTL("A cold draft snuffs the chapel flames — read Althea\'s lectern to light them in prayer order: West, North, East, South."))\n'
             '  end\n'
             'end'
         )
@@ -1737,12 +1737,12 @@ def build_393():
         '    pbMessage(_INTL("Hand-Bell Chime: Echo stopped after " + n.to_s + " steps — reach Plate C in 12 steps or fewer."))\n'
         '  end\n'
         'elsif defined?(pf_echo_follow) && pf_echo_follow(:length) > 0\n'
-        '  if pbConfirmMessage(_INTL("Clear Morwen\'s current echo and record a new path (up to 12 steps)?"))\n'
+        '  if pbConfirmMessage(_INTL("Clear Althea\'s current echo and record a new path (up to 12 steps)?"))\n'
         '    pf_echo_follow(:clear, "Morwen\'s echo", self_switch: "A")\n'
         f'    pf_echo_follow(:record, max: 12, var: {V_ECHO_LEN})\n'
         '    pbSEPlay("Anim/HealBell", 80, 125) rescue nil\n'
         '    $game_screen.start_flash(Color.new(220, 236, 255, 130), 14) rescue nil\n'
-        '    pbMessage(_INTL("Silver Hand-Bell Chime: Walk east into the coffin alcove and step onto Plate C in 12 steps or fewer — Morwen\'s echo will follow your footsteps!"))\n'
+        '    pbMessage(_INTL("Silver Hand-Bell Chime: Walk east into the coffin alcove and step onto Plate C in 12 steps or fewer — Althea\'s echo will follow your footsteps!"))\n'
         '    $game_map.need_refresh = true\n'
         '  end\n'
         'else\n'
@@ -1750,7 +1750,7 @@ def build_393():
         f'    pf_echo_follow(:record, max: 12, var: {V_ECHO_LEN})\n'
         '    pbSEPlay("Anim/HealBell", 80, 125) rescue nil\n'
         '    $game_screen.start_flash(Color.new(220, 236, 255, 130), 14) rescue nil\n'
-        '    pbMessage(_INTL("Silver Hand-Bell Chime: Step east into the coffin alcove onto Plate C in 12 steps or fewer. When you reach Plate C, Morwen\'s echo will replay your steps and hold it!"))\n'
+        '    pbMessage(_INTL("Silver Hand-Bell Chime: Step east into the coffin alcove onto Plate C in 12 steps or fewer. When you reach Plate C, Althea\'s echo will replay your steps and hold it!"))\n'
         '    $game_map.need_refresh = true\n'
         '  end\n'
         'end'
@@ -1777,7 +1777,7 @@ def build_393():
     # Plate C at (23, 12) — Stepping onto Plate C while recording cleanly triggers replay & locks Morwen's Echo!
     plate_c_touch_rb = (
         'if defined?(pf_echo_follow) && pf_echo_follow(:recording?)\n'
-        '  if pbConfirmMessage(_INTL("Stop recording here so Morwen\'s echo walks your path onto Plate C?"))\n'
+        '  if pbConfirmMessage(_INTL("Stop recording here so Althea\'s echo walks your path onto Plate C?"))\n'
         '    n = pf_echo_follow(:replay, "Morwen\'s echo", self_switch: "A")\n'
         + crypt_refresh_rb +
         '    if pf_echo_follow(:echo_at?, "Morwen\'s echo", 23, 12)\n'
@@ -1825,7 +1825,7 @@ def build_393():
         '  else\n'
         '    miss = []\n'
         '    miss << "Plate B (push West Pew onto (6,12))" if !pb_ok\n'
-        '    miss << "Plate C (guide Morwen\'s echo onto East Plate)" if !pc_ok\n'
+        '    miss << "Plate C (guide Althea\'s echo onto East Plate)" if !pc_ok\n'
         f'    miss << "Dead Phase (ring the central Sanctum Bell)" if !$game_switches[{S_CRYPT_DEAD}]\n'
         '    pbSEPlay("Player bump", 75, 84) rescue nil\n    pbMessage(_INTL("Plate A Seal — Remaining: " + miss.join(", ") + "."))\n'
         '  end\n'
@@ -1899,7 +1899,7 @@ def build_393():
         + crypt_refresh_rb +
         '  pbMessage(_INTL("Crypt Acolyte: Pews restored, echo cleared, and Living Phase resumed."))\n'
         'elsif ch == 1\n'
-        '  pbMessage(_INTL("Crypt Acolyte: In the Living Phase: (1) Push West Pew onto Plate B, (2) Push Center Pew onto the north crack at the center aisle, (3) Ring the east Hand-Bell and walk onto Plate C in <= 12 steps so Morwen\'s echo stays there. Then ring the Sanctum Bell into Dead Phase and cross to Plate A!"))\n'
+        '  pbMessage(_INTL("Crypt Acolyte: In the Living Phase: (1) Push West Pew onto Plate B, (2) Push Center Pew onto the north crack at the center aisle, (3) Ring the east Hand-Bell and walk onto Plate C in <= 12 steps so Althea\'s echo stays there. Then ring the Sanctum Bell into Dead Phase and cross to Plate A!"))\n'
         f'elsif $game_switches[{S_PUZZLE_SKIP}] && ch == 2\n'
         f'  $game_switches[{S_CRYPT_DONE}] = true\n'
         '  $game_map.need_refresh = true\n'
@@ -1916,7 +1916,7 @@ def build_393():
     E.append({
         'type': 'trainer', 'name': 'Trainer(2)', 'at': [7, 19], 'dir': 'right', 'sight': 2,
         'sprite': 'trainer_CHANNELER', 'trainer': ['CHANNELER', 'Runa'],
-        'intro': "Channeler Runa: The Choir of Bells remembers every footstep Morwen ever took. Let's hear yours!",
+        'intro': "Channeler Runa: The Choir of Bells remembers every footstep Althea ever took. Let's hear yours!",
         'after': "Channeler Runa: Clear as silver! Step past the High Chancel gate and rest before facing Ysolde.",
     })
 
@@ -2073,10 +2073,10 @@ def build_394():
         f'  if $game_variables[{V_CH15_STEP}].to_i == 5\n'
         '    pbMessage(_INTL("\\\\pf[YSOLDE,panic]Ysolde: Hurry back to the Living Nave — Kestrel has already started the echo at the altar!"))\n'
         '  else\n'
-        '    pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: The candles are still lit, ferry child. Morwen\'s room has your name in it now."))\n'
+        '    pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: The candles are still lit, ferry child. Althea\'s room has your name in it now."))\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: Morwen taught me in this room. She\'d stand there, where you are."))\n'
+        '  pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: Althea taught me in this room. She\'d stand there, where you are."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: She said the dead fight beside the living here, so you\'d better be worth fighting beside."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde: I\'m going to fight you, and then he\'s going to do something I can\'t stop."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde: I want you to know I tried. Win, please. It\'ll be easier for you after."))\n'
@@ -2087,7 +2087,7 @@ def build_394():
         '          TrainerBattle.start(:LEADER_YSOLDE, "Ysolde")\n'
         '        end\n'
         '  if win\n'
-        '    pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: There. Morwen\'s room has a new name in it."))\n'
+        '    pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: There. Althea\'s room has a new name in it."))\n'
         '    if defined?(Prismfall) && Prismfall.respond_to?(:award_badge)\n'
         '      Prismfall.award_badge(14)\n'
         '    elsif $player && $player.badges\n'

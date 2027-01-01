@@ -6872,3 +6872,34 @@ Whenever you next touch **`plugins/Prismfall Field Effects/150_Field_AltarFloor.
 3. **Line 134 (`:stages` `3 =>`):** add `:backdrop => "field_altar_floor_3"`.
 *(Matches `102_Field_GrandStage.rb:134,143` and `002_Bridge_Core.rb:67-86` stage-backdrop switching.)*
 
+---
+
+## 96. Gemini — P1 Canon Polish & Map/Voice Cleanup Across 36 Maps (`PF-19` & `PF-62` DONE; `PF-13`/`PF-14`/`PF-15`/`PF-16`/`PF-20` Ready for Claude) (2027-01-01)
+
+**ZERO Claude-owned files touched (`plugins/`, `pbs/`, `design/`, `tools/`, `mapgen/natural/`, `mapgen/ruby/`, `story_*.py` all untouched), ZERO `.npy` terrain modified (`tools/audit/map_shape.py --check` = `ok (375 redrawn maps)`), all 36 rebuilt maps verified via `storylayer._events_chunk` (`130+ / 123-` lines total — zero formatting noise).**
+
+### 96.1 Direct Gemini Fixes Shipped Live Across 36 Maps & 14 Layouts
+1. **`PF-19` (`story_zzz_directorate_words.json` + `lumen_upper_wards.py` + 22 maps) — DONE:**
+   - **Fixed live double-word bug on Map `204` (`204_duneholt_aquifer_quarter.yaml:92,100`):** `"Directorate Security Directorate."` → `"Directorate Security."` (and fixed JSON key `"Meridian Security Directorate"` → `"Directorate Security"` so future layer runs never recreate it).
+   - **Upgraded 24 remaining clunky brand/sign/vessel/infrastructure stand-ins** in `story_zzz_directorate_words.json` + lockstep specs (`195, 196, 203, 204, 360, 403, 495, 560, 584, 585, 593, 604, 610, 612, 630, 711, 723, 730, 773, 801, 804, 959`): canonicalized `LUMEN DIRECTORATE`, `LUMEN COURIER`, `SPIRE SECURITY`, `SPIRE DISPATCH`, `SPIRE REMEDIATION`, `ACCORD EMBARGO`, `Spire` linesmen/sub-dune/deep-drill/sunburst/brass, `Conduit` spillway/control/intake/schedule/water-clerk, and fixed `495` capital-`T` glitch (`"glass — the Directorate built"`). **Strictly preserved** `495` `"Herald: The Directorate steel"` for `tools/audit/reboot_retire.py:55`.
+   - **Scrubbed all 7 unscrubbed pre-reboot source lines in `mapgen/layouts/lumen_upper_wards.py`** (including `L1599`: `AUTHORIZATION: VOSS / STRADE.` → `AUTHORIZATION: VEY / STRADE.`).
+2. **`PF-13` (Gemini Side 100% Complete — ALL 7 Live `Morwen` Maps Scrubbed → `Warden Althea Greaves`):**
+   - Scrubbed every live reboot player-facing `Morwen` / `M.V.` / `"MUMS. DONT TOUCH. - K."` string across **`380, 383, 384, 390, 393, 804, 893`** plus layouts (`gravenmoor_town.py`, `gravenmoor_gym.py`, `batch6d_antumbra_crypts.py`, `sovereigns_ascent.py`).
+   - **Strictly preserved** internal `"Morwen's echo"` event name, `pf_echo_follow(..., "Morwen's echo")` script arguments, and `sprite: MORWEN` on `393` so `mapgen/ruby/027_Gravenmoor.rb:477` and `tools/harness/run_story_hooks.rb` stay 100% green.
+3. **`PF-16` (Gemini Side 100% Complete — Badges, `Ember-Rider`, `929` Ruin Continuity, `499` Sliver Stall):**
+   - Canonicalized `"Dusk Badge"` → **`"Oath Seal"`** (`gloaming_gym.py`, `gloaming_town.py`) and `"Wyrm Badge"` → **`"Drake Seal"`** (`wyrmrest_town.py`, `wyrmrest_gym.py`, live `460_wyrmrest.yaml:774`).
+   - Unified all spoken speaker prefixes (`461, 472, 473, 872, 892` + `wyrmrest_town/gym/frontier.py`, `pilgrim_approach.py`) to **`Ember-Rider`** (including bonus `"Dragon Tamer Vharn/Ashild/Kessa"` fix on `872`!) while **strictly preserving** internal event names `'Wyrm-Rider Ashild/Kessa/Valdr'` on `472/473` for `story_zzz_new_story_lines.py:495-497`.
+   - Fixed **`929_observers_mesa.yaml`** (`Observer Tobin` + `The rim`, synced in `war_craft.py`/`war.py`): added `Prismfall::Tallies.ruin?` branch so Ruin players who skipped the Glass Dunes never read about an unplayed beam-clash, and scrubbed old-story `"Two Imprints"` / `"Dr. Quent"` so `new_story_text_allowed.rb:24` can be dropped too.
+   - Fixed **`499`** `Larch Sliver Stall` (`crownhaven_districts.py`): dropped retired `S624` (`Sanctum Window`, retired by `057_RebootOldStory.rb:119`) and updated counter from `"{1}/5"` → **`"{1}/4"`**.
+4. **`PF-62` — DONE:** Archived cleanly (`dcfe4a6` wired Pass 1; `PF-63/77/78/79` delivered Altar Floor + Ch 14/18/19 + Campfire Mirror; tiny residual Ch 12 companion beat consolidated into `PF-52` under `REVIEW 94`'s Hard Wiring-First Cap).
+
+### 96.2 Consolidated Claude Handoff (`gemini_recommends/2027-01-01_p1-canon-polish-and-rulings/PROPOSAL.md` — Zero Rush, Queued Behind `PF-76`)
+1. **`PF-15` (§1):** Drop-in Velmora-native `LoseText` lines for all **20 remaining `pbs/trainers.txt` stand-ins** (60 difficulty blocks: Rask, Krell, Edric, 5 Gym 15, 6 Gym 16, 4 Gym 18 + Valdr, Peal). *(Also confirmed `REVIEW 59.2` Celestine `:mega` and `REVIEW 61.3` `"Synod"` are already closed as `PF-11`/`PF-12`.)*
+2. **`PF-13` (§2):** Update `[LEADER_YSOLDE,Ysolde]` `LoseText` (`pbs/trainers.txt:1679,1726,1773`) + `story_ch15.py:640,652` → `story_reboot_gyms45.py` (`394` `RB Ysolde`), then drop `Morwen` globally from `tools/harness/new_story_text_allowed.rb:9`.
+3. **`PF-16` (§3):** Rename `[ISENMAR_TRENCHER, Bersi]` → `Halvor` (`pbs/trainers.txt` + `gen.py`), rename `[ROCKER, Vex]` → `Jett` (`pbs/trainers.txt`, `routes.py`, `winrates_reboot.rb`, `story_ch16.py:788`, `065_SpirePool.rb:1080`), swap Ch 18 road `Vharn`/`Kessa`/`Soldier,2` `LoseText` to timeline-safe lines, and bump `story_reboot_trio_keepers.py:24` `CH17` → `CH19` (`890`).
+4. **`PF-14` Definitive Canon Ruling (§4):** Keep the 8 reboot Chorister stone-bankers under ***"the Travelling Choir"*** (scrubbing `"Octave"` + fixing `ch14.py:128` `"six"` → `"five banked stones"`), retire duplicate legacy `113_Quests_Octave.rb` NPCs (`Sona`, `Noct`, `Forte`, `Vesper`, `Carol`) on `S195` (fixes live duplicate Espeon collision on Map `606`!), and keep Lento on `742` recast as `"Choir of Glass"`.
+5. **`PF-20` Definitive Canon Rulings (§5):** (a) **Keep 1-per-ball** for `optional_areas.yaml` (`167/167` `_n > 1` rows are consumables incl. `211` extra Exp. Candies — zero `rpg.py`/`build.py` changes needed); (b) keep **`772` Yesterday's Road** eerie/empty (`0` trainers) and add **8 Lv 68–71 road trainers** (`760` ×3, `761` ×3, `773` ×2 — full voiced roster ready in §5.2).
+
+**Verification:** `story_zzz_new_story_lines.py` (`0` errors), `ast.parse` (`14/14` layouts OK), `RubyVM::InstructionSequence.compile` (`1,426/1,426` blocks OK), `mapgen/build.py` (`36` maps rebuilt), `tools/audit/road_trainers.py` (`441` trainers, `0` over cap), `tools/audit/map_shape.py --check` (`ok (375 redrawn maps)`), `mapgen/reach.py` (`0` problems, `0` warnings across all 36 maps), `tools/audit/banned_words.py` (`0`), `tools/check_script_trainers.py --all --quiet` (`0` missing), `tools/audit/break_hunt.py` (`0` findings on `682` maps), `tools/audit/v8_spec.py --check`/`--theirs` (`0`/`0`), `tools/check_art_wiring.py` (`0` error(s)).
+
+

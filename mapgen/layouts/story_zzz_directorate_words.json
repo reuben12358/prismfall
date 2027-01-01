@@ -2,11 +2,11 @@
 "196": [
 [
 "Quartermaster: Meridian Courier",
-"Quartermaster: Directorate Courier"
+"Quartermaster: Lumen Courier"
 ],
 [
 "BERTH E1: MERIDIAN COURIER",
-"BERTH E1: DIRECTORATE COURIER"
+"BERTH E1: LUMEN COURIER"
 ]
 ],
 "204": [
@@ -19,7 +19,7 @@
 "Directorate Foreman"
 ],
 [
-"Meridian Security",
+"Meridian Security Directorate",
 "Directorate Security"
 ],
 [
@@ -196,7 +196,7 @@
 ],
 [
 "Meridian Linesman",
-"Directorate Linesman"
+"Spire Linesman"
 ],
 [
 "MERIDIAN DEEP",
@@ -244,7 +244,7 @@
 ],
 [
 "MERIDIAN DISPATCH",
-"DIRECTORATE DISPATCH"
+"SPIRE DISPATCH"
 ]
 ],
 "412": [
@@ -296,7 +296,7 @@
 ],
 [
 "glass — Meridian built",
-"glass — The Directorate built"
+"glass — the Directorate built"
 ],
 [
 "— THE MERIDIAN PRISM",
@@ -312,7 +312,7 @@
 "560": [
 [
 "A brass Meridian sunburst",
-"A brass Directorate sunburst"
+"A brass Spire sunburst"
 ],
 [
 "it? The Meridian",
@@ -326,23 +326,23 @@
 "584": [
 [
 "A locked Meridian spillway",
-"A locked Directorate spillway"
+"A locked Conduit spillway"
 ],
 [
 "A cracked Meridian telemetry",
-"A cracked Directorate telemetry"
+"A cracked Spire telemetry"
 ]
 ],
 "585": [
 [
 "The old Meridian control",
-"The old Directorate control"
+"The old Conduit control"
 ]
 ],
 "604": [
 [
 "An abandoned Meridian subterranean",
-"An abandoned Directorate subterranean"
+"An abandoned Spire subterranean"
 ],
 [
 "Linesman: Meridian dug",
@@ -360,7 +360,7 @@
 "610": [
 [
 "Freight Clerk: Meridian deep-drill",
-"Freight Clerk: Directorate deep-drill"
+"Freight Clerk: Spire deep-drill"
 ],
 [
 "Freight Foreman: Meridian swears",
@@ -382,11 +382,11 @@
 "630": [
 [
 "families the Meridian schedule",
-"families the Directorate schedule"
+"families the Conduit schedule"
 ],
 [
 "tell the Meridian water-clerk",
-"tell the Directorate water-clerk"
+"tell the Conduit water-clerk"
 ]
 ],
 "650": [
@@ -404,13 +404,13 @@
 "711": [
 [
 "Hearth-Minder: No Meridian Lattice",
-"Hearth-Minder: No Directorate"
+"Hearth-Minder: No Conduit"
 ]
 ],
 "723": [
 [
 "cut the Meridian intake",
-"cut the Directorate intake"
+"cut the Conduit intake"
 ]
 ],
 "730": [
@@ -428,7 +428,7 @@
 ],
 [
 "Meridian Embargo",
-"Directorate Embargo"
+"Accord Embargo"
 ],
 [
 "key-ring to Meridian",
@@ -442,7 +442,7 @@
 "773": [
 [
 "Meridian Lineman",
-"Directorate Lineman"
+"Spire Lineman"
 ],
 [
 "s Meridian",
@@ -472,13 +472,13 @@
 "801": [
 [
 "Meridian Remediation",
-"Directorate Remediation"
+"Spire Remediation"
 ]
 ],
 "804": [
 [
 "to stamp Meridian brass",
-"to stamp Directorate brass"
+"to stamp Spire brass"
 ]
 ],
 "830": [
@@ -542,7 +542,7 @@
 ],
 [
 "BERTH E1: MERIDIAN COURIER",
-"BERTH E1: DIRECTORATE COURIER"
+"BERTH E1: LUMEN COURIER"
 ]
 ],
 "109": [
@@ -570,13 +570,13 @@
 ],
 [
 "brushed-brass plate: MERIDIAN DIRECTORATE",
-"brushed-brass plate: DIRECTORATE"
+"brushed-brass plate: LUMEN DIRECTORATE"
 ]
 ],
 "203": [
 [
 "THE ACCORD: MERIDIAN SECURITY DIRECTORATE",
-"THE ACCORD: DIRECTORATE SECURITY"
+"THE ACCORD: SPIRE SECURITY"
 ]
 ],
 "255": [
@@ -606,7 +606,7 @@
 "593": [
 [
 "290–300 — MERIDIAN CONCORD",
-"290–300 — DIRECTORATE CONCORD"
+"290–300 — LUMEN DIRECTORATE"
 ],
 [
 "THE NEW MERIDIAN PRISM",
@@ -638,7 +638,7 @@
 "612": [
 [
 "MERIDIAN SECURITY DIRECTORATE",
-"DIRECTORATE SECURITY"
+"SPIRE SECURITY"
 ],
 [
 "MERIDIAN TRACK",

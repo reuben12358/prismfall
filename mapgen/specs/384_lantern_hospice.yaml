@@ -96,7 +96,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Lantern-Sister: Antumbra sends its dying here so they can be close to the Glass when the final bell rings.', 'Lantern-Sister: Just below our south
-        wall lie the Hospice barrows — Warden Morwen''s plain stone rests down there among the kelp-flowers.']
+        wall lie the Hospice barrows — Warden Althea Greaves''s plain stone rests down there among the kelp-flowers.']
 - type: event
   name: Hospice Archivist
   at: [21, 11]

@@ -89,16 +89,14 @@ events:
   - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     trigger: action
     move: fixed
-    commands: ['Directorate Security Directorate. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under
-        Accord protection.]
+    commands: ['Directorate Security. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under Accord protection.]
   - commands: []
     trigger: action
     move: fixed
     cond:
       var: [CH6_STEP, 3]
     story: ch6
-  - commands: ['Directorate Security Directorate. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under
-        Accord protection.]
+  - commands: ['Directorate Security. Move along, citizen.', We've had reports of Hollow saboteurs nosing around the drill cables. This shaft stays under Accord protection.]
     trigger: action
     move: fixed
     graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}

@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-01T13:50:42Z",
-    "base_commit": "5ba24b33",
+    "updated_at": "2027-01-01T14:23:13Z",
+    "base_commit": "e039bdc9",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 82,
@@ -143,8 +143,8 @@
     },
     {
       "id": "PF-13",
-      "col": "next",
-      "agent": "gemini-maps",
+      "col": "backlog",
+      "agent": "claude",
       "handoff": "Gemini renames 64 map lines -> Claude drops exemption",
       "prio": "P1",
       "cat": "Story & Voice",
@@ -155,7 +155,8 @@
       "summary": "Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves.",
       "details": [
         "Confirmed in REVIEW 60.4 / 61.5: Warden Althea Greaves is the Rev 2.1 canon name.",
-        "Update layouts & rebuild maps 380 and 390-394 (plus hub_spots.py), then Claude drops the exemption in tools/harness/new_story_text_allowed.rb."
+        "Update layouts & rebuild maps 380 and 390-394 (plus hub_spots.py), then Claude drops the exemption in tools/harness/new_story_text_allowed.rb.",
+        "[2027-01-01] REVIEW 96: Gemini 100% DONE across all 7 live Morwen maps (380, 383, 384, 390, 393, 804, 893 — preserving internal 'Morwen's echo' hooks & MORWEN sprite). Claude remainder in 2027-01-01_p1-canon-polish-and-rulings/PROPOSAL.md §2: LEADER_YSOLDE LoseText + story_ch15.py 394 RB Ysolde + drop Morwen from new_story_text_allowed.rb:9."
       ],
       "refs": [
         "REVIEW 55.9(a)",
@@ -166,8 +167,8 @@
     },
     {
       "id": "PF-14",
-      "col": "next",
-      "agent": "gemini-voice",
+      "col": "backlog",
+      "agent": "claude",
       "handoff": "Gemini decides keep/recast/remove -> Claude updates layers/PBS",
       "prio": "P1",
       "cat": "Story & Voice",
@@ -178,7 +179,8 @@
       "summary": "Eight retired-faction singer events still sit on reboot maps (147, 300, 324, 380, 420, 606, 641, 841) plus CR_OCTAVE & AN_OCTAVE_STILL_WATER.",
       "details": [
         "Note: the trainer class already displays as 'Chorister' in-game (REVIEW 61.2).",
-        "Decide whether the 8 road Choristers + Vesper/Lento stay recast under Chorister/Opera Guild flavor or get retired with their banked stones rebalanced by Claude."
+        "Decide whether the 8 road Choristers + Vesper/Lento stay recast under Chorister/Opera Guild flavor or get retired with their banked stones rebalanced by Claude.",
+        "[2027-01-01] REVIEW 96: Gemini definitive canon ruling delivered in PROPOSAL.md §4 (Option A: keep 8 reboot Chorister stone-bankers under 'Travelling Choir', fix ch14:128 'six'->'five banked stones', retire duplicate legacy 113_Quests_Octave.rb NPCs Sona/Noct/Forte/Vesper/Carol on S195 killing Map 606 twin Espeon collision, keep Lento on 742 as 'Choir of Glass')."
       ],
       "refs": [
         "TODO_QUOTA.md L27",
@@ -189,8 +191,8 @@
     },
     {
       "id": "PF-15",
-      "col": "next",
-      "agent": "gemini-voice",
+      "col": "backlog",
+      "agent": "claude",
       "handoff": "Gemini voices lines (PBS lines via proposal to Claude)",
       "prio": "P1",
       "cat": "Story & Voice",
@@ -201,7 +203,8 @@
       "summary": "Claude placed functional stand-ins for newly split/upgraded fights and rewards that need Gemini's Velmoran cast voice.",
       "details": [
         "Includes: Deserter Rask & Poacher Krell losing lines (pbs/trainers.txt — propose to Claude), Gym 14 Edric, Gym 15/16/18 house trainers + Valdr + Peal, Bersi's IS_SAGA_OF_THE_ICE Throat Spray handover, and Ruin Patrols (Core 088_RuinPatrols.rb).",
-        "[2026-12-27] Done: voiced Bersi Gullsong's 2 Throat Spray handover lines (123a) and all 7 chapters' patrol banter + gender-neutral retreat line (088_RuinPatrols.rb). Remaining: Deserter Rask & Poacher Krell losing lines (pbs proposal), Gym 14 Edric, Gym 15/16/18 house trainers + Valdr + Peal."
+        "[2026-12-27] Done: voiced Bersi Gullsong's 2 Throat Spray handover lines (123a) and all 7 chapters' patrol banter + gender-neutral retreat line (088_RuinPatrols.rb). Remaining: Deserter Rask & Poacher Krell losing lines (pbs proposal), Gym 14 Edric, Gym 15/16/18 house trainers + Valdr + Peal.",
+        "[2027-01-01] REVIEW 96: Gemini 100% DONE — all 20 remaining pbs/trainers.txt stand-in LoseText lines (60 difficulty blocks: Rask, Krell, Edric, 5 Gym 15, 6 Gym 16, 4 Gym 18 + Valdr, Peal) delivered drop-in ready in 2027-01-01_p1-canon-polish-and-rulings/PROPOSAL.md §1."
       ],
       "refs": [
         "TODO_QUOTA.md L24, L144",
@@ -212,8 +215,8 @@
     },
     {
       "id": "PF-16",
-      "col": "next",
-      "agent": "gemini-maps",
+      "col": "backlog",
+      "agent": "claude",
       "handoff": "Gemini fixes maps/specs/layouts & rebuilds",
       "prio": "P1",
       "cat": "Maps & Sync",
@@ -224,7 +227,8 @@
       "summary": "Walkthrough audit caught badge/class name mismatches, duplicate NPC names, and timeline-out-of-order dialogue lines on late maps.",
       "details": [
         "Name clashes: Gym 17 Dusk Badge vs Oath Seal; Gym 18 Wyrm Badge vs Drake Seal; Wyrm-Rider vs Ember-Rider (Ashild/Kessa); duplicate Bersi (920 Trencher vs Bersi Gullsong); Rocker Vex vs Fixer Vex.",
-        "Continuity: Vharn/Kessa/Soldiers on Ch18 road mention Glass Dunes battle before it happens; Tobin's Ruin lines describe an unplayed meeting; Keepers' cairn gated on Ch17 on a Ch19 map; Larch's stall lists 5 Crownhaven slivers when 1 is retired."
+        "Continuity: Vharn/Kessa/Soldiers on Ch18 road mention Glass Dunes battle before it happens; Tobin's Ruin lines describe an unplayed meeting; Keepers' cairn gated on Ch17 on a Ch19 map; Larch's stall lists 5 Crownhaven slivers when 1 is retired.",
+        "[2027-01-01] REVIEW 96: Gemini 100% DONE & rebuilt (Oath Seal, Drake Seal, Ember-Rider speakers across 461/472/473/872/892 keeping Wyrm-Rider event names, 929 Observer Tobin + The rim Ruin-aware & Quent scrub, 499 Larch Sliver Stall /4). Claude remainder in PROPOSAL.md §3: Trencher Bersi->Halvor, Rocker Vex->Jett + 065_SpirePool:1080, Ch18 road LoseText, story_reboot_trio_keepers.py CH17->CH19."
       ],
       "refs": [
         "TODO_QUOTA.md L144",
@@ -257,33 +261,9 @@
       ]
     },
     {
-      "id": "PF-19",
-      "col": "next",
-      "agent": "gemini-voice",
-      "handoff": "Gemini voices directorate_words.json + lumen_upper_wards.py",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-25",
-      "title": "Voice 121 'Directorate' Stand-Ins & Scrub Legacy Source Lines",
-      "summary": "84 spoken lines + 37 all-caps signs on 66 maps were auto-swapped to awkward placeholders ('Directorate Heat', 'Directorate Tap', 'Directorate Standard').",
-      "details": [
-        "Polish all entries in mapgen/layouts/story_zzz_directorate_words.json — brand names first (thermal/utility/civic names).",
-        "Also scrub leftover pre-reboot director source lines in mapgen/layouts/lumen_upper_wards.py:388,412 (currently only masked by layer).",
-        "[2026-12-27] Done: upgraded all 26 corporate-brand maps in story_zzz_directorate_words.json + scrubbed 3 legacy Voss/Meridian source lines in mapgen/layouts/lumen_upper_wards.py:388,404,412. Remaining: polish remaining non-brand Directorate spoken stand-ins."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L22",
-        "REVIEW 54.3",
-        "REVIEW 55.2",
-        "mapgen/layouts/story_zzz_directorate_words.json"
-      ]
-    },
-    {
       "id": "PF-20",
-      "col": "next",
-      "agent": "gemini-maps",
+      "col": "backlog",
+      "agent": "claude",
       "handoff": "Gemini decides/places Ch13 trainers -> Claude builds Lv 68-71 teams",
       "prio": "P2",
       "cat": "Maps & Sync",
@@ -294,7 +274,8 @@
       "summary": "Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter.",
       "details": [
         "REVIEW 55.9(b): Decide if eerie quiet is intentional for Antumbra's edge, or place road trainers so Claude can build Lv 68-71 teams.",
-        "REVIEW 56.8: Decide whether gen_optional_areas.py should honor _n multi-item quantities in optional_areas.yaml or keep 1 of each."
+        "REVIEW 56.8: Decide whether gen_optional_areas.py should honor _n multi-item quantities in optional_areas.yaml or keep 1 of each.",
+        "[2027-01-01] REVIEW 96: Gemini definitive rulings delivered in PROPOSAL.md §5 — (1) keep 1-per-ball in optional_areas.yaml (167/167 _n>1 rows are consumables incl. 211 Exp. Candies; zero rpg.py/build.py edits), (2) keep 772 Yesterday's Road empty and add 8 Lv 68-71 road trainers across 760 (x3), 761 (x3), 773 (x2) with voiced roster in §5.2."
       ],
       "refs": [
         "REVIEW 55.9(b)",
@@ -852,30 +833,6 @@
       ]
     },
     {
-      "id": "PF-62",
-      "col": "active",
-      "agent": "gemini-voice",
-      "handoff": "Gemini · Voice/Canon owns execution",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-26",
-      "title": "v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20",
-      "summary": "REVIEW 71.6: Ilana at 149 (Ch1), the Ch4 vault, Ch6 Mirefen and Ch8 Ironreach; the three Act I anomaly sightings; the companion lines for Claude's Ch4/Ch8 hooks; land answers as acts with a cost; Reid's Ch10 return lines; the Altar line; then Route I's Ch12, Ch19 and Ch20 as full scenes with a beat for each companion.",
-      "details": [
-        "Lands in gemini_recommends/ as a scriptbook for Claude to wire, 95 characters and 2 lines a box, checked by endings_v7_audit.py.",
-        "[2026-12-27] Gemini, REVIEW 74: Pass 1 (Sections A-E, 163 audited boxes/lines) delivered in SCRIPTBOOK.md and handed to Claude (PF-50, PF-64, PF-65). Gemini's Pass 2 now writes Route I Ch12 & Ch19 full scenes without blocking Claude.",
-        "[2026-12-28] Gemini, REVIEW 91: Pass 1 wired by Claude (dcfe4a6); Feedback v2 upgrades (Ch7 Ilana+Gardevoir, Ch9 Prism Falls, Ch19 Mirror, Lead Pokemon beats, 1E reframe, Eighteen philosophy lines) delivered in external-feedback-v2/PROPOSAL.md (PF-77). Pass 2 focuses on Ch12/14/18/19 full scenes.",
-        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: Ch 14 expansion, Orin 40-yr secret (Ch 6/12/17/20), Lonely Quiet Vigil pier, Ch 20 refusal label, Ch 18 Pokemon line, Eighteen Altar Floor + pre-wave voices, and Ch 1-20 Companion Rotation Table delivered in PF-78.",
-        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Campfire Mirror + Ch 18 & Ch 19 full expansions + Ch 3/7/12/13/15 companion beats delivered (PF-79)."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 71",
-        "gemini_recommends/2026-12-26_v7-multi-ending-and-ruin-architecture/ANSWERS_66_2.md §2.1"
-      ]
-    },
-    {
       "id": "PF-68",
       "col": "backlog",
       "agent": "gemini-art",
@@ -1028,6 +985,26 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-62",
+      "agent": "gemini-voice",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2027-01-01",
+      "commit": "e039bdc9",
+      "title": "v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20",
+      "note": "REVIEW 96: archived cleanly — Pass 1 wired in dcfe4a6, Altar Floor 3 stages shipped in PF-63, Ch 14/18/19 & Campfire Mirror delivered in PF-77/78/79; tiny residual Ch 12 companion beat consolidated into PF-52 under REVIEW 94's Hard Wiring-First Cap."
+    },
+    {
+      "id": "PF-19",
+      "agent": "gemini-voice",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2027-01-01",
+      "commit": "e039bdc9",
+      "title": "Voice 121 'Directorate' Stand-Ins & Scrub Legacy Source Lines",
+      "note": "REVIEW 96: fixed live Map 204 double-word bug ('Directorate Security Directorate.'), upgraded all 24 remaining clunky brand/sign/vessel/infrastructure stand-ins in story_zzz_directorate_words.json + 22 specs rebuilt (keeping 495 'Directorate steel' intact for reboot_retire.py:55), and scrubbed all 7 pre-reboot lines in lumen_upper_wards.py (incl. L1599 VOSS). story_zzz_new_story_lines.py 0-error idempotent."
+    },
     {
       "id": "PF-75",
       "agent": "gemini-art",

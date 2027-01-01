@@ -520,8 +520,8 @@ events:
   - graphic: {sprite: trainer_MERIDIAN_AGENT_M, dir: down}
     trigger: action
     move: fixed
-    commands: ['Directorate Linesman: Kassan sold them the mountain. Not the miners. They come with it. Like a chair.', 'Directorate Linesman: Don''t tell the officers
-        I said that. My shift''s long enough without digging paperwork.']
+    commands: ['Spire Linesman: Kassan sold them the mountain. Not the miners. They come with it. Like a chair.', 'Spire Linesman: Don''t tell the officers I said
+        that. My shift''s long enough without digging paperwork.']
 - type: event
   name: Cragholm Lamp-Runner
   at: [55, 18]

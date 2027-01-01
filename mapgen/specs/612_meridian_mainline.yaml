@@ -52,7 +52,7 @@ events:
   pages:
   - graphic: {tile: 25935}
     trigger: action
-    commands: [DIRECTORATE SECURITY — MAINLINE CHECKPOINT POST. Brass manifest ledgers and passenger logs are stacked behind the bolted steel shutter.]
+    commands: [SPIRE SECURITY — MAINLINE CHECKPOINT POST. Brass manifest ledgers and passenger logs are stacked behind the bolted steel shutter.]
   fixed: true
 - type: warp
   name: To Static Tunnels (604)

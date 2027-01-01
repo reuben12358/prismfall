@@ -1862,7 +1862,7 @@ def build_443():
     hymn_rb = (
         f'if $game_variables[{V_CH18_STEP}].to_i < 6\n'
         '  pbMessage(_INTL("\\\\pf[CELESTINE,neutral]Celestine: The choir is tuned and the lantern-moths are listening, little walker."))\n'
-        '  pbMessage(_INTL("\\\\pf[CELESTINE,happy]Celestine: A song has its proper order, though. Meet me first inside the Storybook Cloister above — earn the Dusk Badge, and then come down to the roots for the whole Hymn."))\n'
+        '  pbMessage(_INTL("\\\\pf[CELESTINE,happy]Celestine: A song has its proper order, though. Meet me first inside the Storybook Cloister above — earn the Oath Seal, and then come down to the roots for the whole Hymn."))\n'
         f'elsif $game_variables[{V_CH18_STEP}].to_i == 6\n'
         '  $game_screen.start_flash(Color.new(255, 224, 155, 95), 22) rescue nil\n'
         '  pbMessage(_INTL("\\\\pf[CELESTINE,neutral]Celestine: I\'ve been waiting for you for forty years, little colourless thing."))\n'

@@ -711,7 +711,7 @@ events:
   - graphic: {sprite: NPC 22, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands: [Every stone in these barrows belongs to Antumbra's quiet dead. Keep your lantern low when you pass the M.V. stone., Warden Ysolde trims the wicks in
+    commands: [Every stone in these barrows belongs to Antumbra's quiet dead. Keep your lantern low when you pass the A.G. stone., Warden Ysolde trims the wicks in
         the Hospice up the steps every evening before ringing Vespers.]
 - type: event
   name: Moor Pilgrim
@@ -738,7 +738,7 @@ events:
     trigger: action
     move: fixed
     commands: ['Bell-Ringer: Listen up toward the Cathedral belfries — the high bronze bell only rings twice a night, once for the living and once for the dead.',
-      'Bell-Ringer: They say Morwen Vane had those twin bell-towers raised the autumn before AF 290.']
+      'Bell-Ringer: They say Althea Greaves had those twin bell-towers raised the autumn before AF 290.']
 - type: sign
   name: Hollow Cathedral Sign
   at: [40, 25]
@@ -749,7 +749,7 @@ events:
   name: Vane Hall Hill Sign
   at: [17, 25]
   post: false
-  text: ↑ VANE HALL — Estate of the late Warden Morwen Vane. Uninhabited since AF 290.
+  text: ↑ VANE HALL — Estate of the late Warden Althea Greaves. Uninhabited since AF 290.
 - type: sign
   name: Lantern Hospice Sign
   at: [60, 37]
@@ -759,7 +759,7 @@ events:
   name: Morwens Grave Stone
   at: [65, 49]
   post: false
-  text: 'A plain, small granite headstone cut with two letters: M.V. — Fresh salt-water drips from a bunch of green kelp-flowers laid across its foot.'
+  text: 'A plain, small granite headstone cut with two letters: A.G. — Fresh salt-water drips from a bunch of green kelp-flowers laid across its foot.'
 - type: sign
   name: Downflame Road Sign
   at: [40, 62]
