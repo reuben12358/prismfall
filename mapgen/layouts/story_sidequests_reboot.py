@@ -117,6 +117,9 @@ SKIP_ALREADY_IN_MAPS = {
     # 156 Rimeholt), so 158 registers no :TRIAL_<id> for them and a second giver calling it raised
     # "ArgumentError: No TALK entry" when spoken to. tools/check_map_events.py now reports any such event.
     'AS_ADEQUATE_SWORDS', 'AS_SEVEN_BOUTS', 'AS_TRIAL_OF_TRUTH', 'AS_AFRAID_OF_HEIGHTS', 'IS_ELEVEN_YEARS', 'IS_HARPOON_RITE',
+    # 2027-01-02 (PF-17): mapgen/trial_overlay.py:291 already places Quest: The Rainproof Awning on Map 181 (@Mr Imrie)
+    # alongside Quest: Ten Years of Light (@Old Jory), so adding it in 181_lumen_lowlight.yaml would duplicate the NPC.
+    'SQ_DEX_AWNING',
 }
 
 

@@ -52,17 +52,17 @@ module Prismfall
     RIVAL_MEMORY_LINES = {
       :RIVAL_REID => {
         now_resumes: [
-          "\\pf[REID,happy]Reid: Still remember that first throw on Ferrow's pier, \\PN? Let's finish what we started!"
+          "\\pf[REID,happy]Reid: Still remember that first bout on Ferrow's pier, \\PN? Let's finish it!"
         ]
       },
       :RIVAL_ROMAN => {
         now_resumes: [
-          "\\pf[ROMAN,smug]Roman: Good memory, \\PN. Now watch what that wager paid for."
+          "\\pf[ROMAN,serious]Roman: Sharp memory, \\PN. Let's see what both of us kept from that day."
         ]
       },
       :RIVAL_JUNO => {
         now_resumes: [
-          "\\pf[JUNO,happy]Juno: Funny how much taller our shadows got since that day. Ready for the second half, \\PN?"
+          "\\pf[JUNO,happy]Juno: Funny how much taller our shadows got since then. Ready for round two, \\PN?"
         ]
       },
       :RIVAL_TESSA => {
@@ -72,7 +72,7 @@ module Prismfall
       },
       :RIVAL_MILA => {
         now_resumes: [
-          "\\pf[MILA,happy]Mila: That morning in Rimewood feels a lifetime ago, \\PN... Now let's see who we became!"
+          "\\pf[MILA,happy]Mila: That morning in Rimewood feels years ago, \\PN. Let's see who we became!"
         ]
       }
     }.freeze
@@ -102,15 +102,15 @@ module Prismfall
     # 3. The Three Keepers of the Triune Cairn (Knowledge / Emotion / Willpower)
     # --------------------------------------------------------------------------
     TRIO_CANON = [
-      "Keeper Vael (Knowledge): Three winds, three beasts, three blades—every pillar of the old world travels in threes. Show me what you know.",
-      "Keeper Mira (Emotion): Knowledge is stone without the heart that carried it up this pass. Stand again—no rest between the cairns.",
-      "Keeper Orson (Willpower): Two stones behind you, one summit left. Bring every ounce of will that carried you through eighteen Gyms!"
+      "Keeper Vael: Three winds, three beasts, three blades. Show Knowledge what you carry.",
+      "Keeper Mira: Knowledge is cold stone without heart. Stand again, no rest between cairns.",
+      "Keeper Orson: Two stones behind you, one summit left. Bring the will that cleared 18 Gyms."
     ].freeze
 
     TRIO_RUIN = [
-      "Keeper Vael (Knowledge): You tore the crown from the sky and dragged paradoxes into the cairn. Let Knowledge weigh what you broke.",
-      "Keeper Mira (Emotion): Everyone who marched beside you has turned away. Does anything still move you, or only the weight in your pack?",
-      "Keeper Orson (Willpower): Ambition without mercy is only hunger. Prove your will can outlast all six trios without a single breather!"
+      "Keeper Vael: You tore the sky open and dragged paradoxes here. Let Knowledge weigh that.",
+      "Keeper Mira: Everyone who walked beside you turned away. Does anything still move you?",
+      "Keeper Orson: Ambition without mercy is just hunger. Outlast all six trios without rest."
     ].freeze
 
     def self.play_trio_keeper(i, _name)

@@ -715,7 +715,7 @@ def build_430():
                 'trigger': 'action', 'move': 'fixed',
                 'commands': [
                     "Shadow Guard: Eyes straight ahead on the central arch! Nobody passes unless something draws my gaze...",
-                    "(Tip: Slide open the Shuttered Lantern just south-east of here!)",
+                    "Tip: Slide open the Shuttered Lantern just south-east of here!",
                 ],
             },
             {

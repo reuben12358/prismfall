@@ -1260,11 +1260,11 @@ def build_208():
         {'type': 'warp', 'name': 'Up to Hall of Audience ', 'at': [8, 5], 'to': {'map': 206, 'x': 24, 'y': 14, 'dir': 'left'}, 'se': 'Door exit'},
         # Guarded East Marrow Road Carved Tunnel Exit -> 620 The Marrow Road (in-world, 0 warnings!)
         {'type': 'event', 'name': 'East to Marrow Road', 'at': [42, 18], 'pages': [{'trigger': 'touch', 'through': True,
-            'commands': _guarded_unbuilt_transfer(620, 2, 35, 'right', "(Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer canyon mouth.)")}]},
+            'commands': _guarded_unbuilt_transfer(620, 2, 35, 'right', "Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer canyon mouth.")}]},
         {'type': 'event', 'name': 'East to Marrow Road ', 'at': [42, 19], 'pages': [{'trigger': 'touch', 'through': True,
-            'commands': _guarded_unbuilt_transfer(620, 2, 35, 'right', "(Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer canyon mouth.)")}]},
+            'commands': _guarded_unbuilt_transfer(620, 2, 35, 'right', "Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer canyon mouth.")}]},
         {'type': 'event', 'name': 'East to Marrow Road  ', 'at': [42, 20], 'pages': [{'trigger': 'touch', 'through': True,
-            'commands': _guarded_unbuilt_transfer(620, 2, 35, 'right', "(Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer canyon mouth.)")}]},
+            'commands': _guarded_unbuilt_transfer(620, 2, 35, 'right', "Beyond the eastern tomb-tunnel lies the Marrow Road and the Ossuary of Dunes. Tomb-wardens are still clearing a fresh dune-collapse across the outer canyon mouth.")}]},
         # Canonical Tomb-keeper (older robed desert keeper sprite NPC 21 — story/25_SCRIPT_CH6.md:315)
         _make_npc('Tomb-keeper', (20, 35), 'NPC 21', 'right', [
             "Tomb-keeper: The Electors are buried facing the dunes. So they can see who's coming.",

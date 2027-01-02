@@ -77,11 +77,11 @@ Installed in `plugins/Prismfall Cutscenes/018_ExpressiveDialogue.rb` (hooks `Por
 
 ## 5. Iconic Dialogue Craft & Humanity Standard (`ACTIVE-REV2.1`, GEMINI-OWNED)
 - **Ownership & Zero-Collision Rollout (Reuben, 2026-12-07):** Gemini owns elevating spoken dialogue & character voice across `story/*.md` and map NPCs. **Hard safety contract:** Never alter plot outcomes, switch/variable IDs, choice keys, trainer IDs, battle triggers, item grants, or stage coordinates.
-- **North Star — Iconic, Memorable, Human:** Craft 100% Velmora-native lines that spark a genuine laugh, force a moral rethink, or earn a *"wow"* — never paste famous quotes or force a thesis onto the wrong character.
-- **The 8 Core Engines:** (1) Refusal of Permission / Cost of Agency, (2) Villain's Uncomfortably True Thesis, (3) Earned Moral Inversion, (4) Devastating Quiet Understatement, (5) Comedic Deflation Before the Knife, (6) Callback Whose Meaning Flips, (7) Ordinary Human Detail Inside Grand Tragedy, (8) 1-Breath Mic-Drop.
+- **North Star — Natural, Human, Personality-True (Reuben, 2027-01-01 — LOCKED):** Dialogue must flow naturally like real people talking inside their own temperament and stakes — **NEVER** characters taking turns throwing jabs, sitcom comebacks, or hero-shooter setup-and-punchline quips. Craft 100% Velmora-native lines grounded in who the speaker actually is; never paste famous quotes, never force a snappy closer onto a grounded character, and never sacrifice natural conversational flow to manufacture a zinger.
+- **The 8 Core Engines:** (1) Refusal of Permission / Cost of Agency, (2) Villain's Uncomfortably True Thesis, (3) Earned Moral Inversion, (4) Devastating Quiet Understatement, (5) Comedic Deflation Before the Knife, (6) Callback Whose Meaning Flips, (7) Ordinary Human Detail Inside Grand Tragedy, (8) Earned Quiet Closer (when it fits the speaker — NEVER forced quip tennis).
 - **RPG-Box Craft Discipline:**
-  - `1–2` crisp lines per message box (`<= ~105` chars); stop talking the moment the mic-drop lands.
-  - **Voice Fingerprint Test:** If you swap speaker tags and the line still fits, rewrite it — Director Orin Vey's cold institutional precision, Aurelius's imperial amusement, Reid/Tessa/Mila/Roman's distinct rival voices, Corvin's sleepless medical gallows wit, and Mother Gutter's Nadir pragmatism must NEVER collapse into one generic philosopher voice.
+  - `1–2` crisp lines per message box (`<= 95` rendered chars); let quiet lines sit without forcing a punchline.
+  - **Voice Fingerprint Test:** If you swap speaker tags and the line still fits, rewrite it — every line must fit the speaker's actual personality (Director Orin Vey's cold institutional precision, Aurelius's imperial amusement, Reid/Tessa/Mila/Roman/Juno's distinct rival voices, Corvin's sleepless medical gallows wit, Brann's blunt economy, Ysolde's stillness, Tamsin's flustered warmth) and NEVER collapse into either one generic philosopher voice OR one generic sarcastic quipper voice.
   - **Comedy & Breathing Room:** Obey `story/15_COMEDY.md` — place character-rooted giggles *before* a blow or a full scene *after*, NEVER inside No-Jokes Zones.
 
 ---

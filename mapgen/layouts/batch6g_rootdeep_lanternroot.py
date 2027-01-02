@@ -92,10 +92,7 @@ S_BLACK_SITE_OPEN = 172
 S_BLEEDING_ROOT_680 = 813   # 680 The Rootdeep: Secret "The Root That Bleeds" cut root inspected
 S_BLEEDING_DONE_690 = 822   # 690 Lanternroot: Miner's Wife "The Root That Bleeds" sidequest completed
 
-PROOF_241_PATH = (
-    '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/'
-    '35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0/previews/241_batch6g_nadir_quarry_lanternroot_proof.png'
-)
+PROOF_241_PATH = os.path.join(os.environ.get('PF_PROOF_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'previews')), '241_batch6g_nadir_quarry_lanternroot_proof.png')
 
 
 # =================================================================================================

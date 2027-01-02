@@ -1003,31 +1003,46 @@ events:
   name: Briarwick East Shed Door
   at: [66, 26]
   pages:
-  - trigger: action
+  - trigger: touch
+    through: true
     move: fixed
     commands:
     - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - Locked. Through the slats you spot skeins of indigo-dyed silk drying on cedar racks.
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
   story: act1_overhaul
 - type: event
   name: Briarwick Mid Shed Door
   at: [51, 40]
   pages:
-  - trigger: action
+  - trigger: touch
+    through: true
     move: fixed
     commands:
     - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - Bolted from inside. You hear the rhythmic clack of a weaving loom behind the timber.
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
   story: act1_overhaul
 - type: event
   name: Briarwick SW Cottage Door
   at: [27, 55]
   pages:
-  - trigger: action
+  - trigger: touch
+    through: true
     move: fixed
     commands:
     - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - The cottage door is latched. A bundle of dried lavender hangs from the iron handle.
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
   story: act1_overhaul
 - type: event
   name: RB Loomhouse latch

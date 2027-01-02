@@ -107,10 +107,7 @@ S_GAS_VENT_644 = 804   # 644 Miasma Caverns 1F: North Toxic Gas Curtain permanen
 S_TOXTRICITY_645 = 805 # 645 Miasma Caverns B1F: Static Luminescent Toxtricity Lv 42 settled
 S_SPORE_ALT_645 = 806  # 645 Miasma Caverns B1F: Spore-Crystal Relic Shrine claimed (TM06 + TOXICORB)
 
-PROOF_237_PATH = (
-    '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/'
-    '35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0/previews/237_batch6f_ossaria_nadir_miasma_proof.png'
-)
+PROOF_237_PATH = os.path.join(os.environ.get('PF_PROOF_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'previews')), '237_batch6f_ossaria_nadir_miasma_proof.png')
 
 # Register 4-row mossy-toxic (`cvG4_f6`) & luminescent-purple (`cvP4_f6`) cave cliff kits on TS 57!
 DK.extend_cliff_rows('cvG', total_rows=4, register_as='cvG4_f6')

@@ -182,20 +182,32 @@ module Prismfall
     # (the other 5 givers speak their guild line directly inside their map events).
     STORY_GIVER_CALLOUTS = {
       :HM01  => {
-        :move => :CUT,
-        :line => "Cutter: Keep HM01 in your pack with Tamsin's badge and the Timber-Cutters' Scyther answers your call at any dead sapling. No move slot needed."
+        :move  => :CUT,
+        :lines => [
+          "Cutter: Keep HM01 with Tamsin's badge and our Scyther answers at any dead sapling.",
+          "Cutter: No move slot needed. Just walk up and give the sign."
+        ]
       },
       :TM70  => {
-        :move => :FLASH,
-        :line => "Rook: Bonus perk on TM70: hold it with my Arclight Badge and the Lumen Lamplighters' Chandelure lights dark caves the second you walk in. Zero move slots burned!"
+        :move  => :FLASH,
+        :lines => [
+          "Rook: Keep TM70 with my Arclight Badge and Lumen's Chandelure lights dark caves on entry.",
+          "Rook: Zero move slots burned. Saves your eyes too."
+        ]
       },
       :HM02  => {
-        :move => :FLY,
-        :line => "Odessa: That HM02 is a Gale Post licence too. With eight badges on your coat, the Sky-Couriers' Corviknight picks you up straight from your Town Map, free of charge."
+        :move  => :FLY,
+        :lines => [
+          "Odessa: That HM02 doubles as a Gale Post licence. Once you hold eight badges,",
+          "Odessa: our Corviknight picks you up straight from your Town Map, free of charge."
+        ]
       },
       :TM100 => {
-        :move => :ROCKCLIMB,
-        :line => "Ice-Climber Halvor: Keep TM100 on your hip with Anja's badge and the Ice-Climbers' Mamoswine will haul you up any sheer face on Velmora. No move slot required."
+        :move  => :ROCKCLIMB,
+        :lines => [
+          "Ice-Climber Halvor: Carry TM100 with Anja's badge and our Mamoswine hauls you up cliffs.",
+          "Ice-Climber Halvor: No move slot required. Just keep your footing."
+        ]
       }
     }.freeze
 
@@ -226,8 +238,9 @@ module Prismfall
 
       def show_licence_ledger
         active_count = PARTNERS.keys.count { |m| can_call?(m) }
-        pbMessage(_INTL("Velmora Field Guild Ledger ({1} of {2} licences active). Held licences summon each guild's working Pokémon automatically with no move slot needed.",
+        pbMessage(_INTL("Velmora Field Guild Ledger ({1} of {2} licences active).",
                         active_count, PARTNERS.size))
+        pbMessage(_INTL("Active licences summon each guild's working Pokémon with no move slot needed."))
         lines = PARTNERS.keys.map { |m| licence_status_line(m) }.compact
         lines.each_slice(3) do |chunk|
           pbMessage(chunk.join("\n"))
@@ -239,11 +252,13 @@ module Prismfall
         hub = FERRY_PORTS[hub_id]
         return false if !hub
         if can_call?(:SURF)
-          pbMessage(_INTL("Guild Ferryman: {1} Slip! You carry the Bog-Ferrymen's Surf licence now, so our Lapras answers your call on any coast, or you can still charter a fast crossing here.",
+          pbMessage(_INTL("Guild Ferryman: {1} Slip! You've got our Surf licence, so Lapras answers on any coast.",
                           hub[:name]))
+          pbMessage(_INTL("Guild Ferryman: You're still welcome to charter a fast crossing here."))
         else
-          pbMessage(_INTL("Guild Ferryman: Mirefen Bog-Ferrymen charter slip at {1}. No Surf licence yet? Our Lapras will ferry you to any port you've cleared.",
+          pbMessage(_INTL("Guild Ferryman: Bog-Ferrymen charter slip at {1}. No Surf licence yet?",
                           hub[:name]))
+          pbMessage(_INTL("Guild Ferryman: Our Lapras can ferry you to any port you've reached on foot."))
         end
         choices = []
         actions = []
@@ -260,7 +275,7 @@ module Prismfall
         choices << _INTL("Never mind")
         actions << [:cancel]
         if actions.none? { |a| a[0] == :ride }
-          pbMessage(_INTL("Guild Ferryman: Once you've reached Saltmere or Ebbmouth along the road, our Lapras ferry opens direct coastal crossings from this pier."))
+          pbMessage(_INTL("Guild Ferryman: Reach Saltmere or Ebbmouth by road first, then our ferry opens direct runs."))
         end
         pick = pbMessage(_INTL("Guild Ferryman: Where are we bound?"), choices, choices.length)
         act = actions[pick]
@@ -276,16 +291,16 @@ module Prismfall
 
       def roost_station(town_name, price)
         if can_call?(:FLY)
-          pbMessage(_INTL("Gale Post Courier: {1} Roost! You hold Odessa's eight-badge Sky-Courier licence, so our Corviknight answers straight from your Town Map for free.",
+          pbMessage(_INTL("Gale Post Courier: {1} Roost! You hold Odessa's Fly licence, so Corviknight answers free.",
                           town_name))
           cmd = pbMessage(_INTL("Gale Post Courier: Want to check your Guild Licence Ledger while you're here?"),
                           [_INTL("Check Guild Licences"), _INTL("All set")], 2)
           show_licence_ledger if cmd == 0
           return false
         end
-        pbMessage(_INTL("Gale Post Courier: Gale Post {1} Roost! No Fly licence yet? For ${2}, our Corviknight will carry you to any town you've already visited.",
+        pbMessage(_INTL("Gale Post Courier: {1} Roost! No Fly licence yet? Corviknight flies for ${2}.",
                         town_name, price.to_s_formatted))
-        cmd = pbMessage(_INTL("Gale Post Courier: Ready to charter a Corviknight flight?"),
+        cmd = pbMessage(_INTL("Gale Post Courier: Ready to charter a Corviknight to any visited town?"),
                         [_INTL("Charter Flight (${1})", price.to_s_formatted),
                          _INTL("Check Guild Licences"),
                          _INTL("Maybe later")], 3)
@@ -307,7 +322,7 @@ module Prismfall
                  $PokemonGlobal.instance_variable_set(:@pf_guild_licence_noted, {}))
         return if noted[entry[:move]]
         noted[entry[:move]] = true
-        pbMessage(_INTL(entry[:line]))
+        Array(entry[:lines] || entry[:line]).each { |ln| pbMessage(_INTL(ln)) }
       rescue StandardError
         nil
       end

@@ -86,10 +86,7 @@ S_GEODEB1_HEART = 884      # 765 Geode Hollow B1F: Central Amethyst Heart-Crysta
 S_EARLIER_YOU_772 = 885    # 772 Yesterday's Road: Secret "Earlier You" traveller encounter
 S_SYNOD_TOLL_772 = 886     # 772 Yesterday's Road: Twin Synod Double-End Toll receipt
 
-PROOF_251_PATH = (
-    '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/'
-    '35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0/previews/251_batch6j_zenith_verdigris_geode_proof.png'
-)
+PROOF_251_PATH = os.path.join(os.environ.get('PF_PROOF_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'previews')), '251_batch6j_zenith_verdigris_geode_proof.png')
 
 # Register Prismfall v2 4-, 5-, and 6-row tall cliff kits for Batch 6J Part C
 if 'cvS4_j6' not in K.KITS and 'cvS' in K.KITS:

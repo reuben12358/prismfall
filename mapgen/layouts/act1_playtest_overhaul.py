@@ -492,7 +492,8 @@ def fix_map_527():
         doc,
         arr,
         [
-            ("Lacecliff Shed Door", 111, 45, "The weathered door is latched with a rusty hook. Sea-charts and dried kelp hang inside."),
+            # (112, 44) is the shed door (solid 3094/505); (112, 45) is the doormat directly below it.
+            # (111, 45) is only the left porch corner (3240) and caused spec drift on redrawn 527.npy.
             ("Lacecliff Shed Door B", 112, 45, "The weathered door is latched with a rusty hook. Sea-charts and dried kelp hang inside."),
         ],
     )

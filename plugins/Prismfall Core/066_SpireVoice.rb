@@ -41,7 +41,7 @@ return unless defined?(Prismfall::Spire) && Prismfall::Spire.respond_to?(:voice)
   :swap_offer =>
     "Claim one of {1}'s Pokémon in exchange for one of your current rentals?",
   :fields =>
-    "Shifting Fields: {1}. When active, each bout draws a live Velmora field (+{2} BP per cleared circuit)."
+    "Shifting Fields: {1}. Each bout draws a live Velmora field (+{2} BP per cleared circuit)."
 }.each do |key, text|
   Prismfall::Spire.voice(key, text)
 end

@@ -104,10 +104,7 @@ S_CUT_LOOSE_DONE_730 = 866    # 730 Anchorhold: ZE_COURIER resolved (EventMon Kl
 S_LARCH_BOARDED_730 = 867     # 730 Anchorhold: Ch11 Close "LARCH SPEAKS TONIGHT" boarding triggered
 S_UNUSED_MAST_732 = 868       # 732 The Tetherline: Secret Unused-Mast Maintenance Cradle cache
 
-PROOF_247_PATH = (
-    '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/'
-    '35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0/previews/247_batch6i_isenmar_cloudstair_anchorhold_proof.png'
-)
+PROOF_247_PATH = os.path.join(os.environ.get('PF_PROOF_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'previews')), '247_batch6i_isenmar_cloudstair_anchorhold_proof.png')
 
 if 'shs4_i6' not in K.KITS:
     DK.extend_cliff_rows('shs', total_rows=4, register_as='shs4_i6')
