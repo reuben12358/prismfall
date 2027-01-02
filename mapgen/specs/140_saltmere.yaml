@@ -152,7 +152,7 @@ events:
 - type: sign
   name: Bell tower
   text: THE SALT BELL. Rung for the tax-barge, for fire, and for curtain-up. Mostly for curtain-up.
-  at: [42, 25]
+  at: [41, 54]
   post: false
 - type: event
   name: Juno J1
@@ -859,7 +859,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (4,6)
-  at: [4, 6]
+  at: [5, 6]
   pages:
   - trigger: touch
     through: true
@@ -874,7 +874,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (8,6)
-  at: [8, 6]
+  at: [10, 6]
   pages:
   - trigger: touch
     through: true
@@ -889,7 +889,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (24,6)
-  at: [24, 6]
+  at: [28, 6]
   pages:
   - trigger: touch
     through: true
@@ -919,7 +919,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (53,6)
-  at: [53, 6]
+  at: [56, 6]
   pages:
   - trigger: touch
     through: true
@@ -933,23 +933,8 @@ events:
         wait: true
   story: act1_overhaul
 - type: event
-  name: Saltmere Door (81,6)
-  at: [81, 6]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - 'A Harbour Guild seal hangs over the keyhole: ''WEIGHHOUSE ANNEX — STAFF ON QUAY DUTY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
   name: Saltmere Door (86,6)
-  at: [86, 6]
+  at: [80, 6]
   pages:
   - trigger: touch
     through: true
@@ -964,7 +949,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (17,7)
-  at: [17, 7]
+  at: [15, 6]
   pages:
   - trigger: touch
     through: true
@@ -979,7 +964,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (39,7)
-  at: [39, 7]
+  at: [36, 6]
   pages:
   - trigger: touch
     through: true
@@ -993,23 +978,8 @@ events:
         wait: true
   story: act1_overhaul
 - type: event
-  name: Saltmere Door (58,7)
-  at: [58, 7]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - Locked tight. The brass knocker is shaped like a tiny Wingull.
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
   name: Saltmere Door (60,7)
-  at: [60, 7]
+  at: [62, 7]
   pages:
   - trigger: touch
     through: true
@@ -1024,7 +994,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (69,7)
-  at: [69, 7]
+  at: [75, 6]
   pages:
   - trigger: touch
     through: true
@@ -1039,7 +1009,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (72,7)
-  at: [72, 7]
+  at: [70, 6]
   pages:
   - trigger: touch
     through: true
@@ -1053,7 +1023,7 @@ events:
         wait: true
   story: act1_overhaul
 - type: event
-  name: Saltmere Door (6,19)
+  name: Saltmere Door (8,19)
   at: [6, 19]
   pages:
   - trigger: touch
@@ -1061,37 +1031,7 @@ events:
     move: fixed
     commands:
     - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - 'A Harbour Guild seal hangs over the keyhole: ''WEIGHHOUSE ANNEX — STAFF ON QUAY DUTY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
-  name: Saltmere Door (8,19)
-  at: [8, 19]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - The painted door is latched. Painted bunting sways gently over the lintel.
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
-  name: Saltmere Door (12,19)
-  at: [12, 19]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - 'Locked. A tiny placard reads: ''TAILOR & COSTUMIER — FITTINGS BY APPOINTMENT.'''
     - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
@@ -1114,7 +1054,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (78,19)
-  at: [78, 19]
+  at: [80, 19]
   pages:
   - trigger: touch
     through: true
@@ -1128,23 +1068,8 @@ events:
         wait: true
   story: act1_overhaul
 - type: event
-  name: Saltmere Door (82,19)
-  at: [82, 19]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - 'A neatly chalked slate hangs on the latch: ''CLOSED FOR PAGEANT WEEK.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
   name: Saltmere Door (74,21)
-  at: [74, 21]
+  at: [74, 19]
   pages:
   - trigger: touch
     through: true
@@ -1174,7 +1099,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (6,30)
-  at: [6, 30]
+  at: [5, 30]
   pages:
   - trigger: touch
     through: true
@@ -1189,7 +1114,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (12,30)
-  at: [12, 30]
+  at: [13, 30]
   pages:
   - trigger: touch
     through: true
@@ -1197,21 +1122,6 @@ events:
     commands:
     - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - The painted door is latched. Painted bunting sways gently over the lintel.
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
-  name: Saltmere Door (16,30)
-  at: [16, 30]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - 'Locked. A tiny placard reads: ''TAILOR & COSTUMIER — FITTINGS BY APPOINTMENT.'''
     - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
@@ -1234,7 +1144,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (70,34)
-  at: [70, 34]
+  at: [73, 34]
   pages:
   - trigger: touch
     through: true
@@ -1279,7 +1189,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (66,43)
-  at: [66, 43]
+  at: [67, 43]
   pages:
   - trigger: touch
     through: true
@@ -1293,23 +1203,8 @@ events:
         wait: true
   story: act1_overhaul
 - type: event
-  name: Saltmere Door (70,43)
-  at: [70, 43]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - 'A Harbour Guild seal hangs over the keyhole: ''WEIGHHOUSE ANNEX — STAFF ON QUAY DUTY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
   name: Saltmere Door (73,43)
-  at: [73, 43]
+  at: [71, 43]
   pages:
   - trigger: touch
     through: true
@@ -1323,23 +1218,8 @@ events:
         wait: true
   story: act1_overhaul
 - type: event
-  name: Saltmere Door (76,43)
-  at: [76, 43]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - 'Locked. A tiny placard reads: ''TAILOR & COSTUMIER — FITTINGS BY APPOINTMENT.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
   name: Saltmere Door (10,44)
-  at: [10, 44]
+  at: [11, 44]
   pages:
   - trigger: touch
     through: true
@@ -1354,7 +1234,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Saltmere Door (6,47)
-  at: [6, 47]
+  at: [4, 47]
   pages:
   - trigger: touch
     through: true
@@ -1398,23 +1278,8 @@ events:
         wait: true
   story: act1_overhaul
 - type: event
-  name: Saltmere Door (31,49)
-  at: [31, 49]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - Locked from within. You hear someone practicing dramatic monologue lines behind the oak door.
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
   name: Saltmere Door (35,49)
-  at: [35, 49]
+  at: [36, 49]
   pages:
   - trigger: touch
     through: true

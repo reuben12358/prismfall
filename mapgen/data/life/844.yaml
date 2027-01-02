@@ -1,0 +1,13 @@
+# Who lives on map 844.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: FIDOUGH, at: [12, 26], does: stands, path: [], face: left, shy: 3, why: "the baker's. At her heel, with flour still on it. It won't eat anything that grows down here"}
+- {who: TIMBURR, at: [17, 26], does: stands, path: [], face: left, shy: 3, why: "the porter's. He told it to hold that three weeks ago, and it's holding it"}
+- {who: LITWICK, at: [20, 29], does: stands, path: [], face: left, shy: 3, why: "the chandler's. It has kept its flame as low as it will go, so as not to take anything from him"}
+- {who: RATTATA, at: [21, 26], does: stands, path: [], face: right, shy: 3, why: "the runner's. Pulls at his sleeve, waits, and pulls again"}
+- {who: SEWADDLE, at: [30, 24], does: stands, path: [], face: right, shy: 3, why: "the mender's. It has mended the hem of her coat four times while she's stood there"}
+- {who: MORPEKO, at: [16, 31], does: stands, path: [], face: down, shy: 3, why: "is always hungry, and is sitting in front of a row of the sweetest thing in Velmora. It hasn't touched one"}
+- {who: CROBAT, at: [20, 35], does: flies, path: [[24, 35], [24, 37], [20, 37]], face: right, shy: 3, why: "came in after somebody, and goes round and round inside the door. It won't pass the lamps"}
+- {who: DUSCLOPS, at: [13, 34], does: walks, path: [[17, 34]], face: right, shy: 3, why: "goes down the line of lamps and looks into each one"}
+- {who: ZWEILOUS, at: [30, 21], does: stands, path: [], face: right, shy: 3, why: "one head wants what's on the vine and the other has it by the neck. They have never agreed about anything, and this time one of them is right"}
+- {who: MALAMAR, at: [38, 27], does: stands, path: [], face: left, shy: 3, why: "makes others do as it likes, by the lights on its body. It's come to see how it's done without any"}
+- {who: SABLEYE, at: [25, 6], does: stands, path: [], face: up, shy: 3, why: "eats the old wall where the crystal's gone grey. It leaves the pink alone"}
+- {who: NOIVERN, at: [26, 8], does: stands, path: [], face: left, shy: 3, why: "by the way down with its ears turned to it. It can hear what's at the bottom, and it doesn't sleep"}

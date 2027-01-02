@@ -1,0 +1,5 @@
+# Who lives on map 782.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOURGEIST, at: [14, 17], does: stands, path: [], face: up, shy: 3, turns: false, why: "hums with it.  The one up in the long grass has the same tune"}
+- {who: DRIFBLIM, at: [26, 7], does: flies, path: [[22, 10], [24, 11], [28, 7]], face: down, shy: 3, why: "came in out of the wind.  If they're in, it's blowing up there"}
+- {who: DRIFBLIM, at: [23, 9], does: flies, path: [[27, 6], [29, 7], [25, 10]], face: down, shy: 3, why: "came in with the other"}
+- {who: HONCHKROW, at: [7, 18], does: stands, path: [], face: right, shy: 3, turns: false, why: "comes down before every storm, to hear it start"}

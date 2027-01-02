@@ -1,0 +1,6 @@
+# Who lives on map 838.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PYUKUMUKU, at: [15, 13], does: stands, path: [], face: down, shy: 3, why: "was left on the top step when the tide went, and is waiting for it"}
+- {who: CORSOLA, at: [7, 19], does: swims, path: [[7, 20], [8, 20]], face: down, shy: 3, why: "grew up in the west corner, and thinks the shelves are a reef"}
+- {who: BINACLE, at: [9, 12], does: stands, path: [], face: down, shy: 3, why: "has been on that shelf longer than most of the books"}
+- {who: DWEBBLE, at: [24, 17], does: stands, path: [], face: left, shy: 3, why: "has moved out of its rock and into a deed box"}
+- {who: STARYU, at: [22, 24], does: swims, path: [[23, 24], [23, 23]], face: down, shy: 3, why: "is in what is left of the sea"}

@@ -1,0 +1,15 @@
+# Who lives on map 363.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KLINK, at: [28, 6], does: stands, path: [], face: left, shy: 3, why: "has moved into the east cage's winding gear, and is why it creaks"}
+- {who: GURDURR, at: [17, 7], does: stands, path: [], face: right, shy: 3, why: "has a prop ready for every cot they ask for, and is waiting to be told where"}
+- {who: WOOPER, at: [34, 17], does: swims, path: [[35, 17], [34, 18]], face: down, shy: 3, why: "likes the drip.  It gets filled into a bucket about once a day"}
+- {who: SANDSHREW, at: [18, 29], does: sleeps, path: [], face: down, shy: 3, why: "came down the Dune road"}
+- {who: SANDSHREW_1, at: [19, 29], does: sleeps, path: [], face: down, shy: 3, why: "came down off the ice.  Back to back with the other one, like the two at the pot"}
+- {who: SKWOVET, at: [27, 31], does: stands, path: [], face: up, shy: 3, why: "knows which end of the table the bread comes out at"}
+- {who: WHISMUR, at: [27, 34], does: stands, path: [], face: left, shy: 3, why: "has the squeezebox tune by heart, wrong notes and all"}
+- {who: SPINARAK, at: [40, 29], does: stands, path: [], face: left, shy: 3, why: "holds the other end of Thistle's rope, and doesn't pull"}
+- {who: GARGANACL, at: [40, 34], does: stands, path: [], face: right, shy: 3, why: "salts the scraped knees.  Nobody's asked it to and nobody's stopped it"}
+- {who: ROLYCOLY, at: [10, 47], does: sleeps, path: [], face: down, shy: 3, why: "is the stove"}
+- {who: EXCADRILL, at: [29, 48], does: sleeps, path: [], face: down, shy: 3, why: "went to sleep against the face the day they stopped cutting, with its claws still in"}
+- {who: CARBINK, at: [32, 48], does: stands, path: [], face: up, shy: 3, why: "came out of the glass when it got quiet"}
+- {who: CARBINK, at: [33, 47], does: stands, path: [], face: left, shy: 3, why: "came out after the first one"}
+- {who: SABLEYE, at: [35, 44], does: bolts, path: [], face: down, shy: 3, why: "was at the lamp oil"}

@@ -1,13 +1,13 @@
 # 727: Vertebrae Sunken Cellar - bespoke Prismfall v2 Ossarian vault off map 773
 # (mapgen/layouts/side_caves_v2.py; arrival (15,25), way out (15,26)).
 id: 727
-name: Vertebrae Sunken Cellar
+name: The Hollow Bone
 parent: 773
 bgm: Dungeon - Ruins
 map_audio: {bgm: Dungeon - Ruins, bgs: ''}
 field: DESERT
 tone: [10, 0, -12, 4]
-metadata: {Name: Vertebrae Sunken Cellar, Outdoor: false, ShowArea: true, BattleBack: rocky, SnapEdges: true}
+metadata: {Name: "The Hollow Bone", Outdoor: false, ShowArea: true, BattleBack: rocky, SnapEdges: true}
 biome: cave
 encounter_step: 25
 raw: data/raw/727.npy
@@ -24,14 +24,14 @@ events:
     - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 773\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
         \ = 99\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: item
-  at: [7, 7]
+  at: [9, 10]
   item: EXPCANDYL
   name: OA item 1
 - type: item
-  at: [24, 18]
+  at: [21, 18]
   item: MAXELIXIR
   name: OA item 2
 - type: item
-  at: [5, 16]
+  at: [27, 9]
   item: LEAFSTONE
   name: OA item 3

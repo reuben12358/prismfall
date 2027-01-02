@@ -1,13 +1,13 @@
 # 729: Yesterday's Road Gloam Cut - bespoke Prismfall v2 twilight fault-canyon off map 772
 # (mapgen/layouts/side_caves_v2.py; arrival (19,29), way out (19,30)).
 id: 729
-name: Yesterday's Road Gloam Cut
+name: The Crease
 parent: 772
 bgm: Mood - Mystery
 map_audio: {bgm: Mood - Mystery, bgs: Glassfall Bleed}
 field: CRYSTAL_CAVERN
 tone: [-18, -14, 18, 10]
-metadata: {Name: Yesterday's Road Gloam Cut, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
+metadata: {Name: "The Crease", Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
 fog: {name: prismfall_glass, opacity: 18, blend: 1, zoom: 150, sx: 1, sy: 0}
@@ -25,14 +25,14 @@ events:
     - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
         \ = 31\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: item
-  at: [31, 6]
+  at: [33, 15]
   item: EXPCANDYL
   name: OA item 1
 - type: item
-  at: [6, 6]
+  at: [5, 11]
   item: MAXELIXIR
   name: OA item 2
 - type: item
-  at: [32, 19]
+  at: [22, 14]
   item: DAWNSTONE
   name: OA item 3

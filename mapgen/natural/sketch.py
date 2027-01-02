@@ -125,7 +125,19 @@ class Sketch(Land):
         for n in range(top, 0, -1): self.level(n, *[(max(0, a - (top - n)), min(self.W - 1, b + top - n), y + top - n) for a, b, y in runs])
 
     def house(self, name, x, y):
-        a, b = K.STAMPS[name]['door']; self.put(name, x - a, y - b)
+        a, b = K.STAMPS[name]['door']; self.put(name, x - a, y - b); self.__dict__.setdefault('doorways', []).append((x, y))
+    def bit(self, name, c, r, *at):
+        """one square of a piece, column c, row r, set down at each of `at`: how you run a real wall as long as you need it"""
+        S = K.STAMPS[name]; t = max(S['layers'][z][r][c] for z in range(3)); assert t, (name, c, r); self.tile(t, *at)
+    def wall(self, x0, x1, y, tone='w', ends=(False, False)):
+        """a stone wall across, three rows from its coping at y to its foot, in white ('w') or tan ('t').  ends: a proper end on the left, on the right"""
+        for x in range(x0, x1 + 1):
+            n = 'wall_w' if x == x0 and ends[0] else 'wall_e' if x == x1 and ends[1] else 'wall_m'
+            for r in range(3): self.bit('st%s_%s' % (tone, n), 0, r, (x, y + r))
+    def wall_away(self, x, y0, y1, tone='w', side='w'):
+        """the same wall running away from you: you see its coping, and its face only at the near end.  side: which half of the square it stands in, 'w' or 'e'"""
+        n = 'st%s_%s' % (tone, 'wall_v2' if side == 'w' else 'wall_v')
+        for y in range(y0, y1 + 1): self.bit(n, 0, 0 if y < y1 - 1 else 1 if y == y1 - 1 else 2, (x, y))
 
     def planks(self, x0, y0, x1, y1, open_=()):
         """a timber quay or pier: planks on the ground itself, so things and people stand on it; the last row has the edge of the boards but for the columns in open_"""

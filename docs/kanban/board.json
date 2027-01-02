@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-01T14:23:13Z",
-    "base_commit": "e039bdc9",
+    "updated_at": "2027-01-02T07:11:19Z",
+    "base_commit": "8aecf933",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 82,
+    "next_id": 87,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -325,31 +325,6 @@
         "REVIEW 36, 38, 45, 51",
         "story_zzz_who_you_become.py",
         "135_Boss_NewStoryLines.rb"
-      ]
-    },
-    {
-      "id": "PF-23",
-      "col": "backlog",
-      "agent": "gemini-voice",
-      "handoff": "Gemini voice pass on Ruin combat/road tables",
-      "prio": "P2",
-      "cat": "Story & Voice",
-      "kind": "improvement",
-      "discovered_by": "claude",
-      "added_date": "2026-12-23",
-      "title": "Voice Ruin Boss Rules (Bosses 134) & Returning Trainers (Core 089)",
-      "summary": "Ruin Route combat mechanics and 63 returning-trainer lines across robbed kingdoms are live with Claude stand-ins.",
-      "details": [
-        "Bosses 134_Boss_RuinRoute.rb: short cryptic one-liners per character's Ruin rule (must NOT explain the mechanic) + Magnus/Nyx Ruin opening.",
-        "Core 089_RuinReturns.rb: 63 lines in AGAIN/FIRST/HOME/TOOK/JUNK/LOSE/HOMEWARD (especially HOME per-kingdom changes & children's HOMEWARD).",
-        "[2026-12-27] Done: voiced all Ruin Route boss mechanic speech lines in plugins/Prismfall Bosses/134_Boss_RuinRoute.rb. Remaining: 63 returning-trainer lines in plugins/Prismfall Core/089_RuinReturns.rb."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L58-60",
-        "REVIEW 29.1, 29.3",
-        "REVIEW 41",
-        "134_Boss_RuinRoute.rb",
-        "089_RuinReturns.rb"
       ]
     },
     {
@@ -715,32 +690,6 @@
       ]
     },
     {
-      "id": "PF-40",
-      "col": "next",
-      "agent": "gemini-voice",
-      "handoff": "Gemini voices ~400 deed lines + 19 crowd stands",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-23",
-      "title": "Voice Festival Web (~400 Lines) & Arena Crowd Stands",
-      "summary": "084_FestivalWeb_Words.rb (~400 deed-reactive lines across 29 entrants) and story_zzz_festival_stands.py (19 spectators) are explicitly held since REVIEW 32.",
-      "details": [
-        "Every line is currently a functional Claude stand-in; keep all deed keys intact when voicing.",
-        "Held so the Festival's framing aligns 100% with whichever endings architecture Reuben approves.",
-        "[2026-12-26] Gemini, outside review 1.6c: say the web's rule in game (fondness comes to test you, anger comes to beat you); Tessa 71%, Reid 69%, Mila 52% arrive angry. Voice it when the web is voiced.",
-        "[2026-12-26] Gemini, REVIEW 71: unblocked; the architecture is ruled and the web keeps no forced finalist. Voice it after PF-62's first pass.",
-        "[2026-12-27] Gemini, REVIEW 74: ready for parallel voice overhaul using CHARACTER_INTERACTION_CRAFT_STUDY.md 2-speaker Announcer/tunnel/stands banter (EX-07..EX-12), trimming >95-char stand-ins (PF-56), stating the web's fondness/anger rule aloud, and cleaning the :octave_four/:octave_all sidequest flag lexical collision."
-      ],
-      "blocker": "PF-01 — Explicit hold from REVIEW 32/33 until endings structure locks.",
-      "refs": [
-        "REVIEW 32, 33, 39",
-        "plugins/Prismfall Core/084_FestivalWeb_Words.rb",
-        "story_zzz_festival_stands.py"
-      ]
-    },
-    {
       "id": "PF-41",
       "col": "blocked",
       "agent": "gemini-audio",
@@ -982,9 +931,117 @@
       "refs": [
         "graphics/UI/Town Map/player_PLAYER_D.png"
       ]
+    },
+    {
+      "id": "PF-82",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude tiny harness check tightening (zero rush)",
+      "prio": "P3",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2027-01-02",
+      "title": "Include HOMEWARD_KID & tighten 95-char ceiling in run_ruin_returns.rb",
+      "summary": "tools/harness/run_ruin_returns.rb:156 omits RR::HOMEWARD_KID from the text-check bank and line 157 still asserts > 125 instead of PF-71's 95-char ceiling.",
+      "details": [
+        "Add RR::HOMEWARD_KID to bank in tools/harness/run_ruin_returns.rb:156 so all 84 lines (including the 4 child homeward lines) are checked, and optionally tighten line 157 from > 125 to > 95 (all 84 voiced lines in 089_RuinReturns.rb now sit at <= 89 chars)."
+      ],
+      "refs": [
+        "tools/harness/run_ruin_returns.rb:156-157",
+        "REVIEW 98.3"
+      ]
+    },
+    {
+      "id": "PF-83",
+      "col": "next",
+      "agent": "gemini-art",
+      "handoff": "gemini_recommends/2027-01-01_real-art-list/REQUEST.md",
+      "prio": "P1",
+      "cat": "Art & Media",
+      "kind": "task",
+      "discovered_by": "claude",
+      "added_date": "2027-01-02",
+      "title": "Generate the 14 pictures no pack has (salt pans, North Gate, four theatre shops, stage, throne, wheel, chain, tombs...)",
+      "summary": "Reuben: no pixel art by code. Image generation only, exact sizes in the request.",
+      "details": [
+        "Reuben: no pixel art by code. Image generation only, exact sizes in the request."
+      ],
+      "refs": []
+    },
+    {
+      "id": "PF-84",
+      "col": "next",
+      "agent": "gemini-voice",
+      "handoff": "Gemini · Voice/Canon owns execution",
+      "prio": "P2",
+      "cat": "Story & Voice",
+      "kind": "improvement",
+      "discovered_by": "claude",
+      "added_date": "2027-01-02",
+      "title": "Saltmere: one line for each of the 29 doors you can knock on",
+      "summary": "They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is.",
+      "details": [
+        "They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is."
+      ],
+      "refs": []
+    },
+    {
+      "id": "PF-85",
+      "col": "active",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P0",
+      "cat": "Maps & Sync",
+      "kind": "task",
+      "discovered_by": "reuben",
+      "added_date": "2027-01-02",
+      "title": "Re-house every town with real buildings (Saltmere done), then replace code-made rock and rooms",
+      "summary": "tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py",
+      "details": [
+        "tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py"
+      ],
+      "refs": []
+    },
+    {
+      "id": "PF-86",
+      "col": "backlog",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P3",
+      "cat": "Code & Harness",
+      "kind": "improvement",
+      "discovered_by": "gemini",
+      "added_date": "2027-01-02",
+      "title": "REVIEW 97.3: festival harness to 95 characters, self-pronoun in opening(), two gendered lines in ch13/ch15",
+      "summary": "See REVIEW 97.3",
+      "details": [
+        "See REVIEW 97.3"
+      ],
+      "refs": []
     }
   ],
   "done": [
+    {
+      "id": "PF-23",
+      "agent": "gemini-voice",
+      "cat": "Story & Voice",
+      "kind": "improvement",
+      "completed_date": "2027-01-02",
+      "commit": "9e62a7fd",
+      "title": "Voice Ruin Boss Rules (Bosses 134) & Returning Trainers (Core 089)",
+      "note": "REVIEW 98: Voiced all 84 returning-trainer lines across all 9 banks in 089_RuinReturns.rb (max 89c <= 95c, all 7 robbed Plates grounded in Velmora, haunting HOMEWARD_KID, UK spelling harmonized, 0 em-dashes, 0 anachronisms/banned words); compile_file + harness parity + banned_words + v8_spec PASS."
+    },
+    {
+      "id": "PF-40",
+      "agent": "gemini-voice",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2027-01-02",
+      "commit": "60d817c9",
+      "title": "Voice Festival Web (~400 Lines) & Arena Crowd Stands",
+      "note": "REVIEW 97: Voiced all 29 entrants in 084_FestivalWeb_Words.rb (176->0 over-95 spoken lines, max 95; reachable hearsay 173->126; Web rule voiced in ROUND[1]/HARLAN_AT; Travelling Choir scrub; 7 sparing profanity drops) + all 19 crowd stands in 087_FestivalStands.rb (max 84 chars, Chorister); 26/26 Ruby harness parity checks + compile_file + banned_words + v8_spec PASS."
+    },
     {
       "id": "PF-62",
       "agent": "gemini-voice",

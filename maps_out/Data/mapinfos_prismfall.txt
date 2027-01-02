@@ -471,7 +471,7 @@
 712	303	The Whalebone Road
 713	704	Frostfang Pass Rime Grotto
 714	705	Frostfang Pass Frost Den
-719	772	Yesterday's Road Dusk Hole
+719	772	Back Shortly
 720	304	The Thane's Sled-Road
 721	720	The Mast Glacier
 722	724	Cloudstair Cable Cut
@@ -479,9 +479,9 @@
 724	732	Cloudstair - Lower
 725	724	Cloudstair - Inner
 726	320	Cloudstair - Summit
-727	773	Vertebrae Sunken Cellar
+727	773	The Hollow Bone
 728	720	Stillwater
-729	772	Yesterday's Road Gloam Cut
+729	772	The Crease
 730	721	Anchorhold
 731	730	Anchorhold Pokémon Center
 732	323	The Tetherline
@@ -526,15 +526,15 @@
 771	770	Vigil Pokémon Center
 772	770	Yesterday's Road
 773	360	The Vertebrae
-774	781	Hindmoor Shade Grotto
+774	781	The Stone's Foot
 775	783	Duneholt Undersands Tomb Cut
 776	780	Jawbone Ridge Tomb Cut
 777	784	Darkglass Mine Tomb Cut
-778	781	Hindmoor Mirror Den
+778	781	The Skylight
 779	780	Jawbone Ridge Sand Den
 780	360	The Jawbone Ridge
 781	770	Hindmoor
-782	781	Hindmoor Veil Hollow
+782	781	Veil Hollow
 783	204	Duneholt Undersands
 784	360	Darkglass Mine
 785	784	Darkglass Mine B1F
@@ -625,9 +625,9 @@
 870	0	Thornwatch
 871	870	Thornwatch Pokémon Center
 872	0	The Wyrmspine
-873	861	Thornwar Marches Hollow
+873	861	Halfway
 874	864	Wyrmscar Rift Brand Den
-875	860	Gloamwood Burrow
+875	860	The Dancing Floor
 876	864	Wyrmscar Rift Ember Den
 880	0	The Pilgrim Pass
 884	0	Sovereign's Ascent 1F

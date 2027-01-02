@@ -1,0 +1,4 @@
+# Who lives on map 774.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LIEPARD, at: [20, 20], does: walks, path: [[24, 12], [20, 7], [13, 9], [13, 18]], face: down, shy: 3, why: "goes round it, and rubs along it every time, as it would a table leg"}
+- {who: THIEVUL, at: [24, 15], does: stands, path: [], face: left, shy: 3, why: "can't get the magnet off the stone.  It has tried"}
+- {who: ZOROARK, at: [12, 8], does: bolts, path: [], face: down, shy: 3, why: "was the stone's shadow until you came round the corner"}

@@ -1,0 +1,22 @@
+# Who lives on map 826.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLURK, at: [19, 10], does: stands, path: [], face: down, shy: 3, turns: false, why: "guards the left of the throne.  The one from the right was sent up to the gate, and it's still there too"}
+- {who: SIGILYPH, at: [30, 10], does: flies, path: [[32, 15], [28, 20], [16, 20], [12, 15], [14, 10], [22, 7]], face: down, shy: 3, why: "flies the round it was given, along the lamps"}
+- {who: CLAYDOL, at: [31, 14], does: stands, path: [], face: left, shy: 3, turns: false, why: "has an eye on every lamp, for when one comes on"}
+- {who: BRONZONG, at: [13, 14], does: stands, path: [], face: right, shy: 3, turns: false, why: "was to ring when it was over; nobody has told it"}
+- {who: PAWNIARD, at: [20, 41], does: stands, path: [], face: right, shy: 3, turns: false, why: "guard of honour for the King's guests; never stood down"}
+- {who: PAWNIARD, at: [20, 44], does: stands, path: [], face: right, shy: 3, turns: false, why: "guard of honour for the King's guests; never stood down"}
+- {who: PAWNIARD, at: [24, 41], does: stands, path: [], face: left, shy: 3, turns: false, why: "guard of honour for the King's guests; never stood down"}
+- {who: PAWNIARD, at: [24, 44], does: stands, path: [], face: left, shy: 3, turns: false, why: "guard of honour for the King's guests; never stood down"}
+- {who: BISHARP, at: [24, 38], does: stands, path: [], face: left, shy: 3, turns: false, why: "commands them"}
+- {who: YAMASK, at: [16, 20], does: stands, path: [], face: up, shy: 3, turns: false, why: "looking for its own face in the crowd in the picture"}
+- {who: YAMASK, at: [31, 43], does: stands, path: [], face: right, shy: 3, turns: false, why: "at its place at the table"}
+- {who: YAMASK, at: [19, 46], does: stands, path: [], face: down, shy: 3, turns: false, why: "waits by the door, for it to open"}
+- {who: COFAGRIGUS, at: [33, 45], does: stands, path: [], face: up, shy: 3, turns: false, why: "at the foot of the table.  Somebody shut themselves in sooner than drown, and it's never opened since"}
+- {who: RUNERIGUS, at: [28, 20], does: stands, path: [], face: down, shy: 3, turns: false, why: "was a piece of that wall, and stands where the piece came out"}
+- {who: CARBINK, at: [17, 10], does: stands, path: [], face: down, shy: 3, why: "grew where a scar ends"}
+- {who: CARBINK, at: [26, 12], does: stands, path: [], face: left, shy: 3, why: "grew in one"}
+- {who: CARBINK, at: [12, 17], does: stands, path: [], face: right, shy: 3, why: "grew in one"}
+- {who: GIGALITH, at: [5, 30], does: stands, path: [], face: up, shy: 3, turns: false, why: "lives on daylight, and sits where the daylight used to come down"}
+- {who: BOLDORE, at: [8, 32], does: stands, path: [], face: up, shy: 3, why: "waits with it"}
+- {who: STONJOURNER, at: [26, 32], does: stands, path: [], face: down, shy: 3, turns: false, why: "stands where a column stood; the roof is resting on it"}
+- {who: LANTURN, at: [39, 7], does: flies, path: [[37, 13], [40, 19], [43, 12]], face: down, shy: 3, why: "goes past outside with its lamp, and doesn't stop"}

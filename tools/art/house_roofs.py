@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Goldenleaf's log houses with new roofs (Claude 2026-12-27): the real drawings, whole again where a tree used to hide a corner of the roof, and
+"""Retired 2027-01-02.  Reuben: "no pixel art to be made by code... no using code to do pixel art, period."  Nothing here may be run again: real drawings come in through tools/art/real_kit.py, new ones from Gemini.
+
+Goldenleaf's log houses with new roofs (Claude 2026-12-27): the real drawings, whole again where a tree used to hide a corner of the roof, and
 the roof boards recoloured: copper gone green for Verdigris, red for a Pokemon Center, blue for a shop.  Walls, doors and windows are untouched.
 Safe to run twice.
 
@@ -7,6 +9,9 @@ Safe to run twice.
 
 Takes blank cells of the PF Rejuv sheet from 26077, writes both copies of the sheet, the walk/solid flags of every PF Rejuv tileset, and
 mapgen/data/house_roofs.json (name -> stamp)."""
+import sys
+if __name__ == '__main__': sys.exit('retired: no pixel art by code (see the top of this file)')
+
 import json
 import os
 import sys

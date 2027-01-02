@@ -100,6 +100,7 @@ class Hand:
         a, b = L[1, y, x], L[2, y, x]; auto = a and (a < 384 or a >= RC.VBASE)
         if not a: L[1, y, x] = t
         elif not b: L[2, y, x] = t
+        elif auto and not self.full(a) and self.shadow(b): L[2, y, x] = t                                  # a thing in a house's shadow at the edge of a road: the shadow goes, not the road
         elif auto: L[0, y, x] = a if self.full(a) else L[0, y, x]; L[1, y, x], L[2, y, x] = b, t
         else: L[1, y, x], L[2, y, x] = b, t
     def full(self, v): return (v - RC.VBASE) % 48 == 0 if v >= RC.VBASE else v % 48 == 0
@@ -244,10 +245,11 @@ class Hand:
         return m
 
     def ink_stamp(self, L, name, x, y):
-        S = K.STAMPS[name]
+        S = K.STAMPS[name]; soft = {tuple(q) for q in S.get('soft', ())}                                  # a real building's own shadow (real_kit.py): it lies on the ground, never on a neighbour's wall, and never twice
         for j in range(S['h']):
             for i in range(S['w']):
                 if not (0 <= x + i < self.W and 0 <= y + j < self.H): continue
+                if (i, j) in soft and self.stands(L, x + i, y + j): continue
                 v = [S['layers'][z][j][i] for z in range(3)]
                 if v[0]: L[0, y + j, x + i] = v[0]
                 if v[1] and v[2]:
@@ -255,6 +257,15 @@ class Hand:
                     L[1, y + j, x + i], L[2, y + j, x + i] = v[1], v[2]
                 else:
                     for t in v[1:]: self.stack(L, x + i, y + j, t)
+
+    def shadow(self, t):
+        import render as RD
+        T = RD.tilesets()[self.tid]['terrain_tags']; return 384 <= t < len(T) and T[t] == 13
+
+    def stands(self, L, x, y):
+        import render as RD
+        ts = RD.tilesets()[self.tid]; P, Q, T = ts['passages'], ts['priorities'], ts['terrain_tags']
+        return any(t == 505 or t >= 384 and t < len(P) and (P[t] & 15 == 15 or Q[t] > 0 or T[t] == 13) for t in (int(L[1, y, x]), int(L[2, y, x])))
 
     def ink_tree(self, L, name, x, y):
         if name.startswith('sp:'):
