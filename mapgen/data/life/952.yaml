@@ -1,0 +1,5 @@
+# Who lives on map 952.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: YAMPER, at: [6, 14], does: sleeps, path: [], face: right, shy: 3, why: "is supposed to be guarding it.  The floor's warm there"}
+- {who: HELIOPTILE, at: [18, 9], does: stands, path: [], face: down, shy: 3, turns: false, why: "thinks the cable's the sun"}
+- {who: JOLTIK, at: [17, 10], does: stands, path: [], face: down, shy: 3, why: "having its dinner"}
+- {who: JOLTIK, at: [19, 10], does: stands, path: [], face: down, shy: 3, why: "having its dinner too"}

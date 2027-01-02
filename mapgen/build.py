@@ -112,6 +112,7 @@ def prepare(spec, ctx):
         for ed in spec.get('tile_edits', []):   # [layer, x, y, tile] or [layer, x, y, w, h, tile]
             if len(ed) == 4: layers[ed[0], ed[2], ed[1]] = ed[3]
             else: layers[ed[0], ed[2]:ed[2] + ed[4], ed[1]:ed[1] + ed[3]] = ed[5]
+        if 'raw' in spec: layers = np.load(os.path.join(HERE, spec['raw'])).astype(np.int32)      # the people and the way out from the template, the room drawn by hand
         spec['_layers'] = layers
         spec['_tevents'] = evs
         spec['_tileset'] = t['tileset']

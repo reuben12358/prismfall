@@ -1,0 +1,5 @@
+# Who lives on map 186.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LILLIPUP, at: [10, 14], does: stands, path: [], face: down, shy: 3, why: "it used to meet somebody off this tram, when it was a tram.  It's come up forty floors to go on doing it"}
+- {who: TRUBBISH, at: [23, 14], does: flies, path: [[23, 14]], face: left, shy: 3, why: "came up in the lorry with the cobbles.  They washed everything else"}
+- {who: INDEEDEE, at: [8, 7], does: stands, path: [], face: down, shy: 3, why: "does the glasses.  Nobody's told it the party's tomorrow"}
+- {who: FLABEBE, at: [18, 12], does: flies, path: [[20, 12], [19, 11]], face: down, shy: 3, why: "thought it was a flower shop"}

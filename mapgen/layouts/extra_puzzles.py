@@ -116,7 +116,7 @@ def build_940():
                   "Each floor's Relay Bulb sends two lifts to their opposite stops.",
                   "Reach Floor 3 with Lift C waiting at Floor 3 to unlock the Vault!",
               ]),
-        _ev('Shaft Reset Terminal', (4, 22), 'Object boulder', 'down',
+        _ev('Shaft Reset Terminal', (4, 22), 'pf_server_rack', 'down',
             'st = ($PokemonGlobal.pf_puzzle ||= {}); st[:x6] = [true, false, true, true]\n'
             'pbSEPlay("PC close", 80, 100) rescue nil\n'
             'pbMessage(_INTL("All four lifts reset to start: A=F1, B=F1, C=F3, D=F3."))'),
@@ -132,7 +132,7 @@ def build_940():
             + status_rb +
             f'pbMessage(_INTL("Floor {f} Bulb pulsed: Lifts {b1.upper()} & {b2.upper()} moved!\\n{{1}}", lbl))'
         )
-        events.append(_ev(f'Relay Bulb F{f} ({b1.upper()}+{b2.upper()})', (17, ev_y[f] + 1), 'Object ball', 'down', bulb_rb))
+        events.append(_ev(f'Relay Bulb F{f} ({b1.upper()}+{b2.upper()})', (17, ev_y[f] + 1), 'pf_relay_bulb', 'down', bulb_rb))
 
         for name, (lo, hi) in lift_stops.items():
             if f not in (lo, hi):
@@ -156,7 +156,7 @@ def build_940():
                 f'  pbMessage(_INTL("Lift {name.upper()} waits on Floor {other}. Pulse a Bulb to call it.\\n{{1}}", lbl))\n'
                 'end'
             )
-            events.append(_ev(f'Lift {name.upper()} (F{f} to F{other})', (lift_x[name], ev_y[f]), 'Object rock', 'down', ride_rb))
+            events.append(_ev(f'Lift {name.upper()} (F{f} to F{other})', (lift_x[name], ev_y[f]), None, 'down', ride_rb))
 
     # Floor 3 Reward Chest behind Lift C's top door (requires Lift C at Floor 3 -> up[2] == true)
     reward_rb = (
@@ -172,7 +172,7 @@ def build_940():
         '  pbMessage(_INTL("The Floor 3 vault interlock is red! Lift C must be waiting at Floor 3 to open it."))\n'
         'end'
     )
-    events.append(_ev('X6 Vault Lockbox (Scope Lens)', (12, 3), 'Object ball', 'down', reward_rb))
+    events.append(_ev('X6 Vault Lockbox (Scope Lens)', (12, 3), 'pf_travel_case', 'down', reward_rb))
 
     head = {
         '_file': '940_x6_lift_shafts.yaml',

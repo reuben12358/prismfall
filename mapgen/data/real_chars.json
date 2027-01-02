@@ -689,5 +689,70 @@
     ]
    ]
   ]
+ },
+ "pf_relay_bulb": {
+  "what": "a fuse box with a bulb lit over it",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "eu",
+     130,
+     2498,
+     28,
+     26,
+     0
+    ],
+    [
+     "ec",
+     8,
+     784,
+     16,
+     28,
+     26
+    ]
+   ]
+  ]
+ },
+ "pf_server_rack": {
+  "what": "a server rack",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "tm",
+     240,
+     35,
+     16,
+     29,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_travel_case": {
+  "what": "a leather case",
+  "frame": [
+   32,
+   32
+  ],
+  "rows": [
+   [
+    [
+     "eh",
+     192,
+     2770,
+     32,
+     28,
+     0
+    ]
+   ]
+  ]
  }
 }

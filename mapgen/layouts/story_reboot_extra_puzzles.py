@@ -44,8 +44,8 @@ def _portal(name, at, sprite, prompt, to_map, to_x, to_y, to_dir=8):
 def main():
     doors = [
         ('185_meridian_spire.yaml', 185,
-         _portal('RB Service Shaft Door (X6)', (20, 8), 'Object rock',
-                 "A heavy maintenance hatch marked 'SERVICE SHAFTS X6 — LENS VAULT'. Step inside?", 940, 10, 22, 8)),
+         _portal('RB Service Shaft Door (X6)', (20, 8), 'pf_floor_hatch',
+                 "A heavy hatch in the floor, marked 'SERVICE SHAFTS X6: LENS VAULT'. Climb down?", 940, 10, 22, 8)),
         ('207_electors_palace_mural_gallery.yaml', 207,
          _portal('RB Archive Door (X3)', (12, 8), 'pf_floor_hatch',
                  "A brass-bound hatch in the floor, marked 'THE SHELF LEDGER: ABILITY CAPSULE'. Climb down?", 941, 11, 16, 8)),

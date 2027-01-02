@@ -1,0 +1,2 @@
+# Who lives on map 187.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CYCLIZAR, at: [13, 9], does: walks, path: [[16, 9], [16, 4], [9, 4]], face: right, shy: 3, why: "isn't for sale.  It does the lap when he can't"}

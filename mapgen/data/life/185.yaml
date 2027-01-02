@@ -1,0 +1,4 @@
+# Who lives on map 185.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PIDOVE, at: [8, 9], does: flies, path: [[8, 9]], face: down, shy: 3, why: "came in with the turf.  There's a form for having it taken out, and it's with Approvals"}
+- {who: MINCCINO, at: [9, 15], does: walks, path: [[15, 15]], face: right, shy: 3, why: "cleans the mud off the marble, as far as it can get before the next person comes in"}
+- {who: LECHONK, at: [11, 9], does: stands, path: [], face: down, shy: 3, why: "has found something in the path, and it isn't moving until it's got it up"}

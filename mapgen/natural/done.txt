@@ -475,3 +475,17 @@
 165 7.8 hand
 166 7.4 hand
 168 21.6 hand
+183 13.9 hand
+184 0.0 hand
+185 17.3 hand
+186 4.5 hand
+187 28.7 hand
+188 15.1 hand
+189 20.4 hand
+197 25.5 hand
+198 14.1 hand
+199 11.8 hand
+940 17.2 hand
+951 14.3 hand
+952 19.5 hand
+983 6.9 hand

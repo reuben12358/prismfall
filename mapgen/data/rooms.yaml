@@ -10,17 +10,8 @@ places:
   # the Free Coast
   133: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: taupe, H: parquet, N: plank}}                     # the Spindle
   # Lumen
-  185: {trim: regency, walls: {Y: regency}, floors: {Z: lattice}}
-  186: {trim: laurel, walls: {Y: laurel}, floors: {Z: lattice}}
-  187: {trim: check, walls: {Y: check}, floors: {Y: seatile, Q: tread, H: oak}}                                   # Glide Cycles
   190-192: {trim: engine, walls: {Z: engine}, floors: {Z: tread}}                                                 # Circuit Gym
   193: {trim: engine, walls: {Z: engine}, floors: {Z: lattice}}
-  197: {trim: regency, walls: {Y: regency}}
-  198: {trim: mahogany, walls: {Z: mahogany}, floors: {Z: navy}}
-  199: {trim: engine, walls: {Z: engine, Q: engine}, floors: {Z: lattice}}
-  951: {trim: steel, walls: {Z: steel, Q: steel}, floors: {Z: tread}}
-  952: {trim: slate, walls: {Z: slate}, floors: {Z: tread}}
-  983: {trim: mahogany, walls: {Z: mahogany}, floors: {H: navy, Z: lattice}}                                      # the Director's office
   582: {trim: parchment, walls: {Y: parchment}, floors: {Z: lattice}}
   # Ossaria
   211-213: {trim: tan, walls: {E: tan}, floors: {G: sunset, E: cream}}

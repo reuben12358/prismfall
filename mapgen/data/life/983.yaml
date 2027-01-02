@@ -1,0 +1,5 @@
+# Who lives on map 983.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CORSOLA, at: [3, 5], does: flies, path: [[3, 6]], face: down, shy: 3, why: "came off the stones at Saltmere with a bit missing.  He changes the water himself"}
+- {who: SHELLDER, at: [2, 7], does: flies, path: [[2, 7]], face: right, shy: 3, why: "the same swell.  It's going home on Thursday, and it's been told"}
+- {who: CORPHISH, at: [3, 9], does: stands, path: [], face: up, shy: 3, why: "got better in March.  It gets out every night and he puts it back"}
+- {who: WINGULL, at: [11, 3], does: sleeps, path: [], face: down, shy: 3, why: "came in to see what was in the tubs"}

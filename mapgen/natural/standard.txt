@@ -471,3 +471,17 @@
 165 Ebbmouth Pokémon Center
 166 Reyes Cellar (Hollow cell)
 168 Saltmere Lantern House
+183 Lumen Pokémon Center
+184 Lumen Arcade Dept. Store 2F
+185 Lumen Spire - Lobby
+186 Lumen Spire - Exhibition Hall
+187 Glide Cycles
+188 Lumen Fossil Lab
+189 Lumen Apartment
+197 Zenith Council Hall - Council Chamber
+198 Lumen Spire - Executive Gallery
+199 Lumen Spire - Dark Stone Core
+940 Lumen Spire - Service Shafts
+951 Lumen Spire - Service Lifts
+952 Lumen Spire - Plate Vault
+983 Lumen Spire - Director's Office

@@ -1,0 +1,3 @@
+# Who lives on map 188.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ROCKRUFF, at: [14, 6], does: stands, path: [], face: up, shy: 3, why: "lives next door.  Has been told no"}
+- {who: CUBONE, at: [7, 8], does: stands, path: [], face: up, shy: 3, turns: false, why: "followed the boxes in from the Bone Sands.  It won't go any nearer"}

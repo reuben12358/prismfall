@@ -1,0 +1,5 @@
+# Who lives on map 951.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GURDURR, at: [15, 11], does: stands, path: [], face: up, shy: 3, why: "came with the gear.  It knows how it ought to sound"}
+- {who: KLINK, at: [14, 2], does: flies, path: [[14, 2]], face: down, shy: 3, why: "isn't part of it.  It's only trying it on"}
+- {who: RATTATA, at: [8, 10], does: stands, path: [], face: down, shy: 3, why: "meets the trolley on its way down.  There's always half a cake"}
+- {who: NOIBAT, at: [3, 8], does: flies, path: [[4, 9], [2, 9]], face: down, shy: 3, why: "lives down the shaft.  The hum's about right for it"}

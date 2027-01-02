@@ -1,0 +1,5 @@
+# Who lives on map 199.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NOSEPASS, at: [7, 11], does: stands, path: [], face: right, shy: 3, turns: false, why: "points north.  That's what they've got it for.  It's pointed at the Stone since the day it was carried in, and that's east"}
+- {who: MAGNEMITE, at: [11, 8], does: flies, path: [[11, 8]], face: down, shy: 3, why: "hangs there nose first, all day.  It doesn't seem to mind"}
+- {who: MAGNEMITE, at: [17, 12], does: flies, path: [[17, 12]], face: left, shy: 3, why: "the same, from the other side"}
+- {who: BRONZOR, at: [12, 9], does: flies, path: [[12, 9]], face: down, shy: 3, why: "was in a cupboard.  It came through the door of the cupboard"}
