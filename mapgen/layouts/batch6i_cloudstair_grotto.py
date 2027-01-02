@@ -577,14 +577,14 @@ def build_723():
     # Grotto Tide-Ferryman, Ambient Pokemon & Collectibles
     E.append(P6A._npc('Ebbmouth Tide-Guide', (26, 42), 'NPC 18', 'left', [
         'Tide-Guide: Since Marisol\'s Guild cut the Meridian intake, the Ebb runs true again and uncovers this grotto at low tide.',
-        'Tide-Guide: Step south out the cave mouth whenever you want to head right back up to Ebbmouth Harbour (160).',
+        'Tide-Guide: Step south out the cave mouth whenever you want to head right back up to Ebbmouth Harbour.',
     ]))
     E.append(P6A._follower('Tide-Pool Slowbro', (21, 10), 'SLOWBRO', 'right',
                            'A serene Slowbro sits half-submerged in the luminous tide-pool, staring at a faint shimmer in the water!'))
     E.append(P6A._follower('Grotto Lapras', (33, 14), 'LAPRAS', 'left',
                            'A gentle Lapras hums a deep reverberating note that echoes off the glacial cave vaults!'))
     E.append(P6A._sign('Sea Grotto Plaque', (21, 42),
-                       'EBBMOUTH SEA GROTTO — Tidal Cavern.\n↓ Ebbmouth Harbour (160) · Crank the West & East brass sluice valves to drain the upper tide-pool shelf.'))
+                       'EBBMOUTH SEA GROTTO — Tidal Cavern.\n↓ Ebbmouth Harbour · Crank the West & East brass sluice valves to drain the upper tide-pool shelf.'))
     E.append(P6A._item_ball((8, 29), 'WATERSTONE'))
     E.append(P6A._item_ball((40, 29), 'MYSTICWATER'))
     E.append(P6A._hidden_item((30, 10), 'HEART_SCALE' if False else 'BIGPEARL'))

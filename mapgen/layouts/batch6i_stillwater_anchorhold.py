@@ -293,10 +293,10 @@ def build_728():
 
     # Motionless Frozen-Moment Bleed Villagers (`opacity=175` — town frozen mid-moment!)
     E.append(P6A._npc('Stillwater Fisher (Suspended)', (17, 35), 'NPC 18', 'up', [
-        '(A lakeside fisherman stands mid-step with one hand reaching toward a moored skiff. Neither his breath nor his scarf moves in the Stillwater hush.)',
+        'A lakeside fisherman stands mid-step with one hand reaching toward a moored skiff. Neither his breath nor his scarf moves in the Stillwater hush.',
     ], opacity=175))
     E.append(P6A._npc('Stillwater Weaver (Suspended)', (10, 34), 'NPC 08', 'right', [
-        '(Her fingers hold a wooden shuttle halfway through a net-knot. A bead of meltwater hangs unfalling from the eaves overhead.)',
+        'Her fingers hold a wooden shuttle halfway through a net-knot. A bead of meltwater hangs unfalling from the eaves overhead.',
     ], opacity=175))
     E.append(P6A._follower('Suspended Cryogonal', (24, 26), 'CRYOGONAL', 'down',
                            'A luminous Cryogonal hovers unblinking above the reflection islet, refracting the stopped waterfall into pale blue rings.'))
@@ -577,7 +577,7 @@ def build_730():
         'else\n'
         '  pbMessage(_INTL("Gale Post Loader: Ready for another run across the clouds to Skyreach\'s Tetherline?"))\n'
         'end\n'
-        'if pbConfirmMessage(_INTL("Board the Gale Post mail-ship bound for The Tetherline (732)?"))\n'
+        'if pbConfirmMessage(_INTL("Board the Gale Post mail-ship bound for The Tetherline?"))\n'
         f'  if !$game_switches[{S_LARCH_BOARDED_730}]\n'
         f'    $game_switches[{S_LARCH_BOARDED_730}] = true\n'
         f'    $game_variables[{V_CH11_STEP}] = 10 if $game_variables[{V_CH11_STEP}] < 10\n'
@@ -1107,7 +1107,7 @@ def build_732():
     loader_rb = (
         'pbMessage(_INTL("Gale Post Loader (handing your pack down onto the iron grating): Up the Cloudstair, straight east along the cables. It\'s the porters\' way."))\n'
         'pbMessage(_INTL("Gale Post Loader: Nobody official\'s climbed it in years — the Directorate\'s busy searching the upper lifts."))\n'
-        'if pbConfirmMessage(_INTL("Catch a return mail-run back across the clouds to Anchorhold (730)?"))\n'
+        'if pbConfirmMessage(_INTL("Catch a return mail-run back across the clouds to Anchorhold?"))\n'
         '  pbSEPlay("Door exit", 85, 100) rescue nil\n'
         '  pbFadeOutIn do\n'
         '    $game_temp.player_new_map_id = 730\n'
@@ -1124,9 +1124,9 @@ def build_732():
                    'commands': [{'script': loader_rb}]}],
     })
 
-    # CANONICAL MEGA STONE: `ALTARIANITE` (`design/TRIAL_EVENTS.yaml`, `design/MEGA_EVOLUTION.md` — Object ball, badges >= 10!)
+    # CANONICAL MEGA STONE: `ALTARIANITE` (`design/TRIAL_EVENTS.yaml`, `design/MEGA_EVOLUTION.md` — Object ball, badges >= 16!)
     alt_rb = (
-        'if $player && $player.badge_count >= 10\n'
+        'if $player && $player.badge_count >= 16\n'
         '  if defined?(pf_mega_stone)\n'
         '    pf_mega_stone(:ALTARIANITE, "A nest like a small cloud. Something blue is tucked inside.")\n'
         '  else\n'
@@ -1136,7 +1136,7 @@ def build_732():
         '  $game_self_switches[[$game_map.map_id, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         'else\n'
-        '  pbMessage(_INTL("A cloud-soft nest of white feathers rests atop the tether pylon. Something blue glints inside... (Requires 10 Warden Seals.)"))\n'
+        '  pbMessage(_INTL("A cloud-soft nest of white feathers rests atop the tether pylon. Something blue glints inside... (Requires 16 Warden Seals.)"))\n'
         'end'
     )
     E.append({
@@ -1193,11 +1193,11 @@ def build_732():
 
     # Road Signs & Collectibles
     E.append(P6A._sign('Tetherline Road Sign', (14, 36),
-                       'THE TETHERLINE. Cable crews only. Do not lean.\n→ Cloudstair Foot (724) · ↑ Skyreach Lower Gantries Lift (323)'))
+                       'THE TETHERLINE. Cable crews only. Do not lean.\n→ Cloudstair Foot · ↑ Skyreach Lower Gantries Lift'))
     E.append(P6A._sign('Lower Gantries Lift Sign', (57, 7),
-                       'SKYREACH CABLE LIFT — ↑ Lower Gantries (323).\n"Wind-dampeners locked. Keep hands inside the lift rail."'))
+                       'SKYREACH CABLE LIFT — ↑ Lower Gantries.\n"Wind-dampeners locked. Keep hands inside the lift rail."'))
     E.append(P6A._sign('Cloudstair Foot Sign', (123, 36),
-                       'THE CLOUDSTAIR — East Ahead (724).\n"Porters\' climb up the rock core to Skyreach\'s Mast Ward."'))
+                       'THE CLOUDSTAIR — East Ahead.\n"Porters\' climb up the rock core to Skyreach\'s Mast Ward."'))
     E.append(P6A._item_ball((51, 37), 'MAGNET'))
     E.append(P6A._item_ball((117, 38), 'HYPERPOTION'))
     E.append(P6A._hidden_item((72, 37), 'NUGGET'))

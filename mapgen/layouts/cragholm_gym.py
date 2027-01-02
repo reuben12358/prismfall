@@ -1831,7 +1831,7 @@ def build_373():
         }],
     })
     E.append(_sign('Return Lift Sign', (21, 15),
-                   "FAST-RETURN CRYSTAL LIFT — Step onto the prism pad to return directly to Cragholm Gym Entrance (370)."))
+                   "FAST-RETURN CRYSTAL LIFT — Step onto the prism pad to return directly to Cragholm Gym Entrance."))
 
     # WARDEN BASTIAN ORE (story/33_SCRIPT_CH14.md L210-226 — Single Battle on :CRYSTAL_CAVERN -> Geode Badge + TM76 + V135=7!)
     bastian_battle_ruby = (

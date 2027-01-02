@@ -591,7 +591,7 @@ def build():
                 {'choices': ["No. Stay there.", "Take her hand."], 'cancel': 1, 'branches': [
                     [say('JUNO', 'sad', "...Right. Yes. The Professor did say never. Sorry. Go on, I'll shout directions.")],
                     [{'script': 'Prismfall.checkpoint(false)'}, say('JUNO', 'happy', "On three. One, two—"),
-                     {'se': 'Anim/Ice1'}, "(Glass rings. Juno goes clear from the fingertips up.)", {'wait': 60},
+                     {'se': 'Anim/Ice1'}, "Glass rings. Juno goes clear from the fingertips up.", {'wait': 60},
                      say('JUNO', 'shocked', "\\PN, I can't feel my—"), {'script': 'Prismfall.game_over(:GO_ORCHARD)'}]]}],
              'else': [say('JUNO', 'sad', "Biscuit's in there somewhere. Past the farmhand. Please be careful.")]}]},
         {'cond': {'switch': 'CH1_ORCHARD_DONE'}, 'graphic': {'sprite': 'trainer_RIVAL2', 'dir': 'right'},

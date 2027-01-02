@@ -813,8 +813,8 @@ def build_832():
         'Cordon Engineer: That violet veil east of here seals off Ironbloom — an old Gilder foundry where Cogsworth\'s Steel Imprint went wild.',
         'Cordon Engineer: Our suits blister within ten paces. Only an Unimprinted trainer can walk straight through.',
     ]))
-    E.append(_sign('Brink Promenade Sign', [62, 13], 'THE BRINK — Zenith South-East Rim. West: The Hanging Stair (820) & Midstair (830). East: Ironbloom Bleed Cordon (828).'))
-    E.append(_sign('Stairhead Warning Sign', [8, 22], 'THE HANGING STAIR (820) — Steep scaffolding descent to Midstair and the Drownings. Directorate curfew in effect below.'))
+    E.append(_sign('Brink Promenade Sign', [62, 13], 'THE BRINK — Zenith South-East Rim. West: The Hanging Stair & Midstair. East: Ironbloom Bleed Cordon.'))
+    E.append(_sign('Stairhead Warning Sign', [8, 22], 'THE HANGING STAIR — Steep scaffolding descent to Midstair and the Drownings. Directorate curfew in effect below.'))
     E.append(_item_ball([17, 10], 'MAGNET', 'Item 832 Magnet'))
     E.append(_item_ball([59, 45], 'MAXREVIVE', 'Item 832 MaxRevive'))
 
@@ -1040,7 +1040,7 @@ def build_820():
         'pages': [{'trigger': 'action', 'through': True, 'commands': [
             {'script': (
                 'pbMessage(_INTL("An unnumbered iron lift cage hangs paused between floors on purpose — a brass plate inside reads: \'UNDERVEILED EXPRESS — DIRECT TO LANTERN TIERS.\'"))\n'
-                'if pbConfirmMessage(_INTL("Ride the hidden lift cage straight down to Underveil - Lantern Tiers (420)?"))\n'
+                'if pbConfirmMessage(_INTL("Ride the hidden lift cage straight down to Underveil - Lantern Tiers?"))\n'
                 + _transfer_rb(420, 74, 2, 'down', se='Door enter') + '\n'
                 'end'
             )},
@@ -1090,7 +1090,7 @@ def build_820():
     E.append(_npc('Lift Striker', [66, 37], 'NPC 16', 'left', [
         'Lift Striker: Midstair\'s just east along this catwalk. The Pokémon Center\'s keeping its doors open for anyone caught between Zenith and Nadir.',
     ]))
-    E.append(_sign('Hanging Stair Notice', [39, 9], 'THE HANGING STAIR (Route 31) — East Mid-Catwalk: Midstair (830) & Pokémon Center. South Descent: The Drownings (821) & Underveil (420).'))
+    E.append(_sign('Hanging Stair Notice', [39, 9], 'THE HANGING STAIR (Route 31) — East Mid-Catwalk: Midstair & Pokémon Center. South Descent: The Drownings & Underveil.'))
     E.append(_sign('Scrap-Tower Sign', [15, 25], 'AUXILIARY WINCH TOWER — Authorized riggers only. Loose footing above!'))
     E.append(_item_ball([59, 24], 'METALCOAT', 'Item 820 MetalCoat'))
     E.append(_item_ball([13, 59], 'FULLRESTORE', 'Item 820 FullRestore'))
@@ -1281,7 +1281,7 @@ def build_830():
         'pages': [{'trigger': 'action', 'through': True, 'commands': [
             {'script': (
                 'pbMessage(_INTL("COGSWORTH SUPPLY-LIFT HEAD — Cables groan upward toward Zenith\'s foundry rim."))\n'
-                'if pbConfirmMessage(_INTL("Ride the cable cage back up to Cogsworth (400)?"))\n'
+                'if pbConfirmMessage(_INTL("Ride the cable cage back up to Cogsworth?"))\n'
                 + _transfer_rb(400, 58, 62, 'down', se='Door enter') + '\n'
                 'end'
             )},
@@ -1294,7 +1294,7 @@ def build_830():
         'pages': [{'trigger': 'action', 'through': True, 'commands': [
             {'script': (
                 'pbMessage(_INTL("UNDERVEILED LOWER LIFT — Lantern glow and coal smoke drift up from the Lantern Tiers below."))\n'
-                'if pbConfirmMessage(_INTL("Descend the lift shaft to Underveil - Lantern Tiers (420)?"))\n'
+                'if pbConfirmMessage(_INTL("Descend the lift shaft to Underveil - Lantern Tiers?"))\n'
                 + _transfer_rb(420, 11, 2, 'down', se='Door enter') + '\n'
                 'end'
             )},
@@ -1356,7 +1356,7 @@ def build_830():
             'From Midstair\'s hanging promontory, you can look UP at Cogsworth\'s brass smokestacks and DOWN into Underveil\'s lantern-lit spires simultaneously.',
         ]}],
     })
-    E.append(_sign('Midstair Town Sign', [29, 24], 'MIDSTAIR — Borderland Waystation (Zenith / Nadir). Upper Lift: Cogsworth (400). West Catwalk: Hanging Stair (820). Lower Lift: Underveil (420).'))
+    E.append(_sign('Midstair Town Sign', [29, 24], 'MIDSTAIR — Borderland Waystation (Zenith / Nadir). Upper Lift: Cogsworth. West Catwalk: Hanging Stair. Lower Lift: Underveil.'))
     E.append(_sign('Strike Notice Board', [44, 24], 'LIFT-WORKERS\' UNION HALL — "Tolls on every crate, fair cable-pay for every rigger."'))
     E.append(_item_ball([39, 7], 'DUSKBALL', 'Item 830 DuskBall'))
     E.append(_hidden_item([39, 42], 'MAXPOTION', 'Hidden 830 MaxPotion'))
@@ -1504,13 +1504,13 @@ def build_831():
     # Events & Standard Poké Center Services
     board_rb = (
         'pbMessage(_INTL("MIDSTAIR CLIFFSIDE WAYSTATION BOARD — Act IV Notices:"))\n'
-        'pbMessage(_INTL("1. HANGING STAIR (820): West catwalk rejoins the switchback descent to The Drownings (821)."))\n'
-        'pbMessage(_INTL("2. LOWER LIFT DOCK: South terrace cage descends directly into Underveil - Lantern Tiers (420)."))\n'
+        'pbMessage(_INTL("1. HANGING STAIR: West catwalk rejoins the switchback descent to The Drownings."))\n'
+        'pbMessage(_INTL("2. LOWER LIFT DOCK: South terrace cage descends directly into Underveil - Lantern Tiers."))\n'
         'pbMessage(_INTL("3. DIVE ADVISORY: Bring HM06 Dive (from Cogsworth Bathysphere Works) before exploring The Drownings and sunken Aurelia!"))\n'
     )
     screen_rb = (
-        'pbMessage(_INTL("MIDSTAIR TELEMETRY — Stormfront winds howling across The Brink (832); Sump water levels fallen 100 yards at The Drownings (821)."))\n'
-        'pbMessage(_INTL("FIELD ADVISORY: Hanging Stair & Midstair fight on :SCRAPYARD, The Brink on :STORMFRONT, Drownings on :WATER_SURFACE, and Sunken Aurelia on :UNDERWATER / :CAVE."))\n'
+        'pbMessage(_INTL("MIDSTAIR TELEMETRY — Stormfront winds howling across The Brink; Sump water levels fallen 100 yards at The Drownings."))\n'
+        'pbMessage(_INTL("FIELD ADVISORY: Hanging Stair & Midstair fight on Scrapyard, The Brink on Stormfront, Drownings on Water Surface, and Sunken Aurelia on Underwater / Cave."))\n'
     )
     rest_rb = (
         'pbMessage(_INTL("The iron stove radiates steady warmth against the cliffside chill. Rest on the bench?"))\n'
@@ -2019,9 +2019,9 @@ def build_821():
 
     # 3. Bathysphere Dive Guide at Central Dive-Bell Pier (also lets players dive straight into 822!)
     dive_821_rb = (
-        'pbMessage(_INTL("Coastwatch Diver: Three deep-blue trenches drop straight down into Under the Drownings (822) — old Aurelian streets with fish swimming through the arches."))\n'
+        'pbMessage(_INTL("Coastwatch Diver: Three deep-blue trenches drop straight down into Under the Drownings — old Aurelian streets with fish swimming through the arches."))\n'
         'pbMessage(_INTL("Coastwatch Diver: Surf out and use HM06 Dive anywhere over the dark indigo trenches, or take my winch bell straight down."))\n'
-        'if pbConfirmMessage(_INTL("Descend in the diving bell to Under the Drownings (822)?"))\n'
+        'if pbConfirmMessage(_INTL("Descend in the diving bell to Under the Drownings?"))\n'
         '  pbSEPlay("Door enter", 80, 100)\n'
         '  pbFadeOutIn do\n'
         '    $PokemonGlobal.surfing = false if $PokemonGlobal\n'
@@ -2120,7 +2120,7 @@ def build_821():
             ),
         }]}],
     })
-    E.append(_sign('Drownings Sign', [45, 16], 'THE DROWNINGS (Route 32) — West Pier: Underveil Lantern Tiers (420). Deep Trenches: Dive to Under the Drownings (822) & Aurelia (824).'))
+    E.append(_sign('Drownings Sign', [45, 16], 'THE DROWNINGS (Route 32) — West Pier: Underveil Lantern Tiers. Deep Trenches: Dive to Under the Drownings & Aurelia.'))
     E.append(_sign('Coastwatch Cliff Plaque', [65, 21], 'COASTWATCH ARCHIVE VAULT — Sealed AF 0 by the Accord. High Standing required.'))
     E.append(_item_ball([68, 52], 'DIVEBALL', 'Item 821 DiveBall'))
     E.append(_item_ball([12, 49], 'BIGPEARL', 'Item 821 BigPearl'))

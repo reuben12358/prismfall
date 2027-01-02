@@ -685,7 +685,7 @@ def build_200():
                 'through': True,
                 'commands': _guarded_unbuilt_transfer(
                     810, 40, 15, 'left',
-                    "(Duneholt's West Gate out onto the Dry Tide is barred while dust-devils sweep the western flats.)"
+                    "Duneholt's West Gate out onto the Dry Tide is barred while dust-devils sweep the western flats."
                 ),
             }],
         }))
@@ -964,7 +964,7 @@ def build_203():
                 'cond': {'var': [126, 2]},
                 'trigger': 'autorun',
                 'commands': [
-                    '(A canyon mouth walled across in sandstone, with gate-towers carved straight out of the cliff.)',
+                    'A canyon mouth walled across in sandstone, with gate-towers carved straight out of the cliff.',
                     'Beyond the Sandgate: terraces of sandstone houses climbing the canyon sides round an enormous round well.',
                     {'script': '$game_variables[126] = 3 if $game_variables[126] == 2'},
                     {'script': 'pfm_quest(:ch6_eighteen_roads, "Eighteen Roads", "Earn the fifth badge at the Dig, Duneholt\'s gym.") rescue nil'},
@@ -1529,7 +1529,7 @@ def build_214():
                     'cond': {'var': [109, 1]},
                     'trigger': 'action',
                     'commands': [
-                        '(Bone-dry down to the cracked limestone bed. Only a month ago this shaft still drew clear water.)',
+                        'Bone-dry down to the cracked limestone bed. Only a month ago this shaft still drew clear water.',
                     ],
                 },
             ],
@@ -1544,7 +1544,7 @@ def build_214():
                     'cond': {'var': [109, 1]},
                     'trigger': 'action',
                     'commands': [
-                        '(Another sinkwell gone completely dry since Chapter 6 — a chalk tally on the lip marks the last wet day.)',
+                        'Another sinkwell gone completely dry since Chapter 6 — a chalk tally on the lip marks the last wet day.',
                     ],
                 },
             ],

@@ -980,7 +980,7 @@ def build_470():
     # Gym Guide (Canon :DRAGONS_DEN Wyrmfire + 3-Rule Briefing!)
     E.append(_npc('Gym Guide', (10, 18), 'NPC 14', 'right', [
         "Gym Guide: Yo, Champ-in-the-making! This is it — Gym 18, Wyrmrest's Weighing Hall, the final gate before Crownhaven!",
-        "Gym Guide: Warden Sigrun Ashfall commands Dragon-types on the Dragon's Den Field (:DRAGONS_DEN). As the den heats up into Awakened Wyrmfire, Dragon moves deal 2x damage, Fire deals 1.5x, Ice is cut in HALF, and Dragons heal every turn!",
+        "Gym Guide: Warden Sigrun Ashfall commands Dragon-types on the Dragon's Den Field (Dragon's Den). As the den heats up into Awakened Wyrmfire, Dragon moves deal 2x damage, Fire deals 1.5x, Ice is cut in HALF, and Dragons heal every turn!",
         "Gym Guide: Bring Fairy coverage, Haban Berries, or an Elemental Seed (+1 Atk, +1 Speed & Flash Fire on Dragon's Den!).",
         "Gym Guide: Inside this Hall, nothing passes unweighed: balance Hoard Scales to drop magma bridges, follow the crossed chains in the Statue Court, and time the 10-step Magma Tide!",
     ]))
@@ -1923,7 +1923,7 @@ def build_474():
 
     # Fast-Return Wyrm-Beacon Shortcut (on solid lamp base (10, 18) -> 0 over_trigger!)
     fast_ret_rb = (
-        'if pbConfirmMessage(_INTL("A wyrmfire signal beacon burns beside the steps — return directly to the Weighing Hall Entrance (470)?"))\n'
+        'if pbConfirmMessage(_INTL("A wyrmfire signal beacon burns beside the steps — return directly to the Weighing Hall Entrance?"))\n'
         '  pbSEPlay("Anim/Teleport", 75, 110) rescue nil\n'
         '  pbFadeOutIn do\n'
         '    $game_temp.player_new_map_id = 470\n'

@@ -810,8 +810,7 @@ def build_308():
 
     # Full 3-wide South Sleeping-Whale Depths Arch (15..17, 30) -> PBMoveRoute::BACKWARD-guarded 318 Ice Vault Depths!
     depths_msg = (
-        "(An ancient door of blue glacier-ice blocks the descent into the Vault Depths. Four carved whale-song channels "
-        "run dry across its threshold — only when the lake thaws will the song carry down into the dark below.)"
+        "An ancient door of blue glacier-ice blocks the descent into the Vault Depths. Four carved whale-song channels run dry across its threshold — only when the lake thaws will the song carry down into the dark below."
     )
     for dx in (15, 16, 17):
         E.append({'type': 'event', 'name': f'South to Ice Vault Depths {dx}', 'at': [dx, 30],

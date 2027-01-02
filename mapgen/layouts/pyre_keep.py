@@ -336,7 +336,7 @@ def build_245():
         _sign('Dominar Edict Plaque', (16, 13),
               "THE RAMPART OATH-BRAZIER — 'HERE STANDS PYRE KEEP, SEAT OF ASHKAAR ON THE CALDERA RIM. SAY TRUE, OR SAY NOTHING.'"),
         _sign('Skybridge Sign', (28, 14),
-              "EAST SKYBRIDGE — → PYRE KEEP DRAGON ROOSTS (248). Keep your harness clipped and your head low."),
+              "EAST SKYBRIDGE — → PYRE KEEP DRAGON ROOSTS. Keep your harness clipped and your head low."),
         {'type': 'item', 'at': [4, 11], 'item': 'DRAGONFANG', 'name': 'Rampart Dragon Fang'},
     ]
 
@@ -591,7 +591,7 @@ def build_247():
         _sign('Great Oath-Brazier', (16, 13),
               "THE GREAT OATH-BRAZIER — Set in bronze hand-marks worn glossy by centuries of sworn palms. 'SAY TRUE, OR SAY NOTHING.'"),
         _sign('West Crypt Sign', (4, 11),
-              "WEST CRYPT STAIR — ↓ ANCESTOR CRYPTS OF HOUSE ASHFALL (254). Tread softly and keep plain speech beneath the vault."),
+              "WEST CRYPT STAIR — ↓ ANCESTOR CRYPTS OF HOUSE ASHFALL. Tread softly and keep plain speech beneath the vault."),
         _sign('Oath Plinth I — The Flame', (6, 11),
               "FIRST OATH OF ASHKAAR: 'The Flame Plate belongs to the mountain, and the mountain answers only to truth.'"),
         _sign('Oath Plinth II — Plain Speech', (8, 16),
@@ -970,7 +970,7 @@ def build_248():
         _sign('High Roost Cairn', (27, 5),
               "THE HIGH ROOST — Resting perch of Old Cinder, war-mount of the Ashkaar Legion. Leave the empty saddle untouched."),
         _sign('Roosts Signpost', (10, 19),
-              "PYRE KEEP DRAGON ROOSTS — ← West Skybridge to Rampart (245) · ↑ Hatchery & High Roost · ↓ Forge Terraces (240)."),
+              "PYRE KEEP DRAGON ROOSTS — ← West Skybridge to Rampart · ↑ Hatchery & High Roost · ↓ Forge Terraces."),
         _sign('Harness Pavilion', (6, 18),
               "ASHKAAR WING-HARNESS PAVILION — Spare flight-goggles, flameproof riding gloves, and oiled leather dragon-saddles hang cleanly in rows."),
         {'type': 'item', 'at': [6, 5], 'item': 'DRAGONGEM', 'name': 'Roosts Dragon Gem'},

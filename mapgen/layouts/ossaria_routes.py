@@ -808,7 +808,7 @@ def build_612():
     for wy in (34, 35, 36, 37):
         E.append(_guarded_exit_ev(
             'West to Candle Down' + (' ' * (wy - 34)), (0, wy), 602, 108, 55, 'left',
-            "(West along the Crown Road cutting lies Candle Down and the pilgrimage cairns. Directorate rail-crews are inspecting a signal switch on the western trestle.)"
+            "West along the Crown Road cutting lies Candle Down and the pilgrimage cairns. Directorate rail-crews are inspecting a signal switch on the western trestle."
         ))
 
     for ey in (34, 35, 36, 37):
@@ -820,9 +820,9 @@ def build_612():
         'pbMessage(_INTL("Drover (in queue): Two weeks ago this was a road."))\n'
         'pbMessage(_INTL("Directorate Officer: It\'s still a road, sir. It\'s a road with a checkpoint on it."))\n'
         'pbSEPlay("Mining reveal", 75, 120)\n'
-        'pbMessage(_INTL("(Your turn. You lay your palm on the brass scanner plate... chime — nothing. NULL.)"))\n'
+        'pbMessage(_INTL("Your turn. You lay your palm on the brass scanner plate... chime — nothing. NULL."))\n'
         'pbMessage(_INTL("Directorate Officer: ...Hold on."))\n'
-        'pbMessage(_INTL("(She turns to a ledger chained to the tent pole and runs a gloved finger down the page. She stops.)"))\n'
+        'pbMessage(_INTL("She turns to a ledger chained to the tent pole and runs a gloved finger down the page. She stops."))\n'
         'if (pf_choice(:ch5_lowlight_testimony) == :someone_else rescue false)\n'
         '  pbMessage(_INTL("Directorate Officer: You\'re flagged. By the Director herself."))\n'
         '  pbMessage(_INTL("Directorate Officer: \'Do not obstruct. Report movements.\' That\'s all it says."))\n'
@@ -834,7 +834,7 @@ def build_612():
         '  pbMessage(_INTL("Directorate Officer: My sister\'s on the Spire feeds. She was off that night. She\'s not been off since."))\n'
         'end\n'
         'pbSEPlay("Strength push", 85, 100)\n'
-        'pbMessage(_INTL("(The brass barrier swings up across the service road.)"))\n'
+        'pbMessage(_INTL("The brass barrier swings up across the service road."))\n'
         'pbMessage(_INTL("Drover (behind you): Oh, very nice. Very fair. Some of us have been here since six."))\n'
         f'$game_switches[{S_MAINLINE_GATE}] = true\n'
         '$game_variables[126] = 2 if $game_variables[126].to_i < 2\n'
@@ -2032,7 +2032,7 @@ def build_620():
         'else\n'
         '  pbMessage(_INTL("Sahar: Don\'t do the silence at me. I\'m an archaeologist. I\'ve been stared at by better skulls than you."))\n'
         'end\n'
-        'pbMessage(_INTL("(A familiar voice calls down from the brow of the colossal fossil skull above you!)"))\n'
+        'pbMessage(_INTL("A familiar voice calls down from the brow of the colossal fossil skull above you!"))\n'
         'pbMessage(_INTL("Kestrel: Told you. Things give up around them. Rivers. Plates. Me. Twice."))\n'
         'pbMessage(_INTL("Sahar: ...Twice?"))\n'
         'pbMessage(_INTL("Kestrel: Don\'t. (He drops down onto the sand, thinner, his black coat dusty to the knee.)"))\n'
@@ -2042,7 +2042,7 @@ def build_620():
         'won = (Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 3) rescue false)\n'
         'if won\n'
         '  pbMessage(_INTL("Kestrel: ...No. Not closer."))\n'
-        '  pbMessage(_INTL("(He sits on a fossil rib and draws black lace stitched with a silver ghost-lantern from under his coat — his mother Morwen\'s Warden veil.)"))\n'
+        '  pbMessage(_INTL("He sits on a fossil rib and draws black lace stitched with a silver ghost-lantern from under his coat — his mother Morwen\'s Warden veil."))\n'
         '  pbMessage(_INTL("Kestrel: Everyone keeps telling me to let it go. Nobody saw a body. And now every inn from here to Ebbmouth says the Mourner\'s Morwen Vane — made to disappear, and come back."))\n'
         '  c_rumor = pbMessage(_INTL("What do you tell Kestrel?"), [_INTL("Then go and find out."), _INTL("It might not be her, Kestrel."), _INTL("...")], 3)\n'
         '  if c_rumor == 0\n'
@@ -2136,7 +2136,7 @@ def build_620():
 
     courier_ruby = (
         'pbMessage(_INTL("Gale Post Courier (out of breath, sand to the eyebrows): Thought so! You\'re the only trainer in Ossaria nobody can describe. Letter from Mirefen — chasing you since Lumen!"))\n'
-        'pbMessage(_INTL("(Green ink, a little smudged:) \'I found a way down! Now I\'m in Mirefen and the whole marsh glows BLUE at night, and Dr Mott says the noodles will kill me.\'"))\n'
+        'pbMessage(_INTL("Green ink, a little smudged: \'I found a way down! Now I\'m in Mirefen and the whole marsh glows BLUE at night, and Dr Mott says the noodles will kill me.\'"))\n'
         'pbMessage(_INTL("\'Uncle Rowan wrote — he burned his right palm on the kettle the same night as the Lowlight. He\'s been away on Warden business every single time something happens. I counted. Come to Mirefen? Bring snacks. — Juno\'"))\n'
         'pfm_quest(:ch6_eighteen_roads, "Eighteen Roads", "Earn the sixth badge in Mirefen, down the Leach Road into Nadir.") rescue nil\n'
         '$game_variables[126] = 9 if $game_variables[126].to_i < 9\n'
@@ -2420,8 +2420,8 @@ def build_628():
         'pages': [{
             'trigger': 'action',
             'commands': [
-                "(Just beside the bleached fossil rib-stones, a caravan boy's weathered leather sandal and strap rest on the shimmering liquefied sand.)",
-                "(As you watch, it tilts and sinks, very slowly, the way a leaf goes under in a dark pond — until the glassy surface closes smooth over it.)",
+                "Just beside the bleached fossil rib-stones, a caravan boy's weathered leather sandal and strap rest on the shimmering liquefied sand.",
+                "As you watch, it tilts and sinks, very slowly, the way a leaf goes under in a dark pond — until the glassy surface closes smooth over it.",
             ],
         }],
     }))

@@ -186,20 +186,21 @@ events:
   - graphic: {sprite: AMARIA, dir: left}
     trigger: action
     commands:
-    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded Gilder gallery is hushed and rippling softly. Amaria and Titania have already gone home through\
-        \ the Glass.\"))\nelsif !$player || $player.badge_count < 16\n  pbMessage(_INTL(\"A faint, clear song echoes across the flooded lower gallery beside a gentle\
-        \ Lapras. (Edda's divers say this sanctuary awakens after Gym 16.)\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania.\
-        \ This city isn't dead. It's *waiting*.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Don't romanticise a drowned tyrant's vault, Amy. ...Wait.\
-        \ Another challenger? Let's see if you deserve to walk deeper.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"\
-        ))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
-        \ \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: The water says\
-        \ you won. Take Deliverer's calf with you — and this Assault Vest. Keep listening for what waits behind the Glass.\"))\n      pbReceiveItem(:ASSAULTVEST)\n\
-        \      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\
-        \\\\pf[TITANIA,neutral]Titania: Sharp effort. Catch your breath and try us again whenever you're ready.\"))\n    end\n  end\nend"}
+    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded gallery lies still. Amaria and Titania have already gone home.\"))\nelsif !$player || $player.badge_count\
+        \ < 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
+        \ Leave her be. Come back once Underveil's sixteenth badge is behind you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania.\
+        \ This drowned city isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned stone, Amy. You know what still\
+        \ water does to you.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole, prove it against us first.\"))\n\
+        \  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"\
+        canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh\
+        \ = true\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Good. You didn't buckle when the footing gave. Take this spare vest.\"))\n      pbMessage(_INTL(\"\
+        \\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:MYSTICWATER)\n\
+        \      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
+        \ You stood your ground longer than most. Catch your breath and come back.\"))\n    end\n  end\nend"}
   - if: {switch: 186}
     trigger: action
     through: true
-    commands: [Only ripples remain in the flooded Gilder hall where Amaria sang.]
+    commands: [Only slow ripples remain in the flooded hall where Amaria sang.]
 - type: event
   name: Deliverer Lapras
   at: [61, 49]
@@ -207,16 +208,17 @@ events:
   - graphic: {sprite: Followers/LAPRAS, dir: left}
     trigger: action
     commands:
-    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded Gilder gallery is hushed and rippling softly. Amaria and Titania have already gone home through\
-        \ the Glass.\"))\nelsif !$player || $player.badge_count < 16\n  pbMessage(_INTL(\"A faint, clear song echoes across the flooded lower gallery beside a gentle\
-        \ Lapras. (Edda's divers say this sanctuary awakens after Gym 16.)\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania.\
-        \ This city isn't dead. It's *waiting*.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Don't romanticise a drowned tyrant's vault, Amy. ...Wait.\
-        \ Another challenger? Let's see if you deserve to walk deeper.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"\
-        ))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
-        \ \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: The water says\
-        \ you won. Take Deliverer's calf with you — and this Assault Vest. Keep listening for what waits behind the Glass.\"))\n      pbReceiveItem(:ASSAULTVEST)\n\
-        \      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\
-        \\\\pf[TITANIA,neutral]Titania: Sharp effort. Catch your breath and try us again whenever you're ready.\"))\n    end\n  end\nend"}
+    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded gallery lies still. Amaria and Titania have already gone home.\"))\nelsif !$player || $player.badge_count\
+        \ < 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
+        \ Leave her be. Come back once Underveil's sixteenth badge is behind you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania.\
+        \ This drowned city isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned stone, Amy. You know what still\
+        \ water does to you.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole, prove it against us first.\"))\n\
+        \  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"\
+        canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh\
+        \ = true\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Good. You didn't buckle when the footing gave. Take this spare vest.\"))\n      pbMessage(_INTL(\"\
+        \\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:MYSTICWATER)\n\
+        \      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
+        \ You stood your ground longer than most. Catch your breath and come back.\"))\n    end\n  end\nend"}
   - if: {switch: 186}
     trigger: action
     through: true
@@ -228,16 +230,17 @@ events:
   - graphic: {sprite: TITANIA, dir: right}
     trigger: action
     commands:
-    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded Gilder gallery is hushed and rippling softly. Amaria and Titania have already gone home through\
-        \ the Glass.\"))\nelsif !$player || $player.badge_count < 16\n  pbMessage(_INTL(\"A faint, clear song echoes across the flooded lower gallery beside a gentle\
-        \ Lapras. (Edda's divers say this sanctuary awakens after Gym 16.)\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania.\
-        \ This city isn't dead. It's *waiting*.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Don't romanticise a drowned tyrant's vault, Amy. ...Wait.\
-        \ Another challenger? Let's see if you deserve to walk deeper.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"\
-        ))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
-        \ \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: The water says\
-        \ you won. Take Deliverer's calf with you — and this Assault Vest. Keep listening for what waits behind the Glass.\"))\n      pbReceiveItem(:ASSAULTVEST)\n\
-        \      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\
-        \\\\pf[TITANIA,neutral]Titania: Sharp effort. Catch your breath and try us again whenever you're ready.\"))\n    end\n  end\nend"}
+    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded gallery lies still. Amaria and Titania have already gone home.\"))\nelsif !$player || $player.badge_count\
+        \ < 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
+        \ Leave her be. Come back once Underveil's sixteenth badge is behind you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania.\
+        \ This drowned city isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned stone, Amy. You know what still\
+        \ water does to you.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole, prove it against us first.\"))\n\
+        \  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"\
+        canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh\
+        \ = true\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Good. You didn't buckle when the footing gave. Take this spare vest.\"))\n      pbMessage(_INTL(\"\
+        \\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:MYSTICWATER)\n\
+        \      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania:\
+        \ You stood your ground longer than most. Catch your breath and come back.\"))\n    end\n  end\nend"}
   - if: {switch: 186}
     trigger: action
     through: true

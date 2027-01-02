@@ -200,7 +200,7 @@ def build_252():
         E.append(at(ev('Bell-pull (%s)' % where,
                        page(["A bell-pull on a chain. A chalked note: RING FOR SOOTY IF YOU'RE STUCK.",
                              IF('pbConfirmMessage(_INTL("Ring for Sooty?"))', [
-                                 S('pbSEPlay("Anim/HealBell", 80, 80)'), N('Sooty', "(from somewhere above) Coming! Don't touch anything hot!"),
+                                 S('pbSEPlay("Anim/HealBell", 80, 80)'), N('Sooty', "Coming! Don't touch anything hot!"),
                                  S('pfp_reset(:g7_foundry, false)'),
                                  {'transfer': {'map': 251, 'x': F.START_251[0], 'y': F.START_251[1], 'dir': 'up'}}])], tile=POST_T)), bx, by))
     cx, cy = F.CHEST

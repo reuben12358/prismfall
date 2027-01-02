@@ -407,9 +407,9 @@ def build_630():
 
     # Signs & Collectibles
     E.append(P6A._sign('Charwell North Sign', [33, 5],
-                       'CHARWELL — The Bone-Char Filter Town. ↑ The Leach Canyons (621) · ↓ Lantern Square & Wormwood Lea (634).'))
+                       'CHARWELL — The Bone-Char Filter Town. ↑ The Leach Canyons · ↓ Lantern Square & Wormwood Lea.'))
     E.append(P6A._sign('Charwell South Sign', [33, 52],
-                       'SOUTH TO WORMWOOD LEA (634) — Elowen\'s bitter water-meadows & the road to the Gutterfall.'))
+                       'SOUTH TO WORMWOOD LEA — Elowen\'s bitter water-meadows & the road to the Gutterfall.'))
     E.append(P6A._sign('Charwell PC Sign', [26, 16],
                        'CHARWELL POKÉMON CENTER — Heal your team & warm up by the Frontier Kiln Hearth!'))
     E.append(P6A._sign('The Char-Well Plaque', [36, 40],
@@ -906,7 +906,7 @@ def build_633():
         '  pbMessage(_INTL("Lift-Keeper: Step right onto the iron grate cage whenever you\'re heading down to Mirefen. Mind the drips!"))\n'
         'else\n'
         '  pbMessage(_INTL("Lift-Keeper: Down\'s a copper. Up\'s a silver. Don\'t ask why. Everybody asks why."))\n'
-        '  pbMessage(_INTL("(Far overhead, Zenith\'s outfall steams into the blue waterfall — down here, the sky gives way to iron girders and dripping slag.)"))\n'
+        '  pbMessage(_INTL("Far overhead, Zenith\'s outfall steams into the blue waterfall — down here, the sky gives way to iron girders and dripping slag."))\n'
         '  pbMessage(_INTL("Lift-Keeper: Welcome to Nadir. Mind the drips. Rebreathers at the bottom, two bones. Don\'t buy the cheap ones — the cheap ones are just masks."))\n'
         f'  $game_variables[{V_CH7_STEP}] = 1\n'
         'end'
@@ -967,9 +967,9 @@ def build_633():
 
     # Signs & Collectibles
     E.append(P6A._sign('Gutterfall North Rim Sign', [41, 4],
-                       'THE GUTTERFALL — Crownland Escarpment Drop into NADIR. ↑ Wormwood Lea (634) · ↓ Ladder-Town & Mirefen Lift (220).'))
+                       'THE GUTTERFALL — Crownland Escarpment Drop into NADIR. ↑ Wormwood Lea · ↓ Ladder-Town & Mirefen Lift.'))
     E.append(P6A._sign('Gutterfall Lift Notice', [36, 87],
-                       'GUTTERFALL LIFT CAGE → MIREFEN (220). "Down\'s a copper. Up\'s a silver. Stand clear of the counterweight!"'))
+                       'GUTTERFALL LIFT CAGE → MIREFEN. "Down\'s a copper. Up\'s a silver. Stand clear of the counterweight!"'))
     E.append(P6A._item_ball([59, 10], 'POISONBARB', 'Item 633 PoisonBarb'))
     E.append(P6A._item_ball([55, 62], 'DUSKBALL', 'Item 633 DuskBall'))
     E.append(P6A._item_ball([11, 77], 'HYPERPOTION', 'Item 633 HyperPotion'))
@@ -1271,15 +1271,15 @@ def build_634():
 
     # Signs & Collectibles
     E.append(P6A._sign('Wormwood Lea North Sign', [34, 5],
-                       'WORMWOOD LEA — ↑ Charwell (630) · ↓ The Gutterfall (633, NADIR) · → The Ironway Ford (661). "Bitters, tonics, and Mirefen\'s medicine."'))
+                       'WORMWOOD LEA — ↑ Charwell · ↓ The Gutterfall (633, NADIR) · → The Ironway Ford. "Bitters, tonics, and Mirefen\'s medicine."'))
     E.append(P6A._sign('Wormwood Lea South Sign', [34, 50],
-                       'SOUTH TO THE GUTTERFALL (633) — Steep escarpment drop into Nadir & Mirefen.'))
+                       'SOUTH TO THE GUTTERFALL — Steep escarpment drop into Nadir & Mirefen.'))
     E.append(P6A._sign('Ironway Ford Sign', [61, 18],
                        'THE IRONWAY FORD — → East across the Leach to 661 The Ironway (Ashkaar ore-rail pass).'))
     E.append(P6A._sign('Pilgrim Bridge Shrine', [7, 40],
                        'THE SOUTH BRIDGE SHRINE — First wayside shrine of the Pilgrim Pass. "Clean water before the mountain climb."'))
     E.append(P6A._sign('Pilgrim Bridge Sign', [9, 45],
-                       'WEST TO THE PILGRIM PASS (880) — Crownland Sovereign Bridge.'))
+                       'WEST TO THE PILGRIM PASS — Crownland Sovereign Bridge.'))
     E.append(P6A._item_ball([60, 38], 'LEAFSTONE', 'Item 634 LeafStone'))
     E.append(P6A._item_ball([61, 8], 'NETBALL', 'Item 634 NetBall'))
     E.append(P6A._item_ball([11, 27], 'ANTIDOTE', 'Item 634 Antidote'))

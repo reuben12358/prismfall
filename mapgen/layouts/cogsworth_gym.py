@@ -703,7 +703,7 @@ def build_410():
     # Klink Foreman (canonical GYM_PUZZLES.md L1681!)
     E.append(_make_npc('Klink Foreman', (13, 14), 'Followers/KLINK', 'left', [
         "Klink Foreman: Krr-clack! \"The line moves when you move. Mr. Strade likes it that way.\"",
-        "Klink Foreman: Ahead lie the Gear-Bridge Assembly (411) and the Crane & Press Bay (412). Pull the brass steam-valves in sequence, synchronize the four-beat tolerance clock, and feed iron crates to the steam presses!",
+        "Klink Foreman: Ahead lie the Gear-Bridge Assembly and the Crane & Press Bay. Pull the brass steam-valves in sequence, synchronize the four-beat tolerance clock, and feed iron crates to the steam presses!",
     ], step_anime=True))
 
     # Foundry Rest Bench (West Turbine Alcove: (4, 15) & (5, 15) — solid bench prop!)
@@ -724,7 +724,7 @@ def build_410():
     # Twin Brass Warden Statues plaques (on solid statue bases (7, 15) & (15, 15)!)
     statue_txt = (
         "COGSWORTH GYM — FOUNDRY WORKS.\n"
-        "WARDEN: MAGNUS STRADE (Artificer · Steel · :FACTORY Field).\n"
+        "WARDEN: MAGNUS STRADE (Artificer · Steel · Factory Field).\n"
         "CERTIFIED CHALLENGERS: Rook Calder · Renata Sallow."
     )
     E.append(_sign('Brass Statue West', (7, 15), statue_txt))
@@ -1550,7 +1550,7 @@ def build_413():
         }],
     })
     E.append(_sign('Return Lift Plaque', (18, 14),
-                   "FAST-RETURN TURBINE LIFT — Step onto the east pad to descend directly to Cogsworth Gym Entrance (410)."))
+                   "FAST-RETURN TURBINE LIFT — Step onto the east pad to descend directly to Cogsworth Gym Entrance."))
 
     # WARDEN MAGNUS STRADE (`MAGNUS` sprite, canonical story/35_SCRIPT_CH16.md L133-150!)
     magnus_ruby = (

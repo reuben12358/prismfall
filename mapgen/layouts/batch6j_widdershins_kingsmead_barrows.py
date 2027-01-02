@@ -338,11 +338,11 @@ def build_755():
     E.append(P6A._follower('Sundial Malamar', (18, 22), 'MALAMAR', 'right',
                            'A floating Malamar watches the reversed gnomon with calm amusement.'))
     E.append(P6A._sign('Widdershins South Sign', (38, 51),
-                       "WIDDERSHINS WALK (Antumbra, :INVERSE).\n↓ Antumbra Threshold (743) · → Lucent Athenaeum Quarter (340) · ↖ Sundial Court"))
+                       "WIDDERSHINS WALK (Antumbra, Inverse Field).\n↓ Antumbra Threshold · → Lucent Athenaeum Quarter · ↖ Sundial Court"))
     E.append(P6A._sign('Sundial Court Plaque', (24, 22),
                        "THE REVERSED COLONNADE — 'Every shadow falls toward the lamp that casts it. Do not trust the direction you came from.'"))
     E.append(P6A._sign('Lucent East Gate Sign', (92, 38),
-                       "EAST → LUCENT, ATHENAEUM QUARTER (340).\n'Welcome to the City Behind the Glass. Keep your reflection in sight.'"))
+                       "EAST → LUCENT, ATHENAEUM QUARTER.\n'Welcome to the City Behind the Glass. Keep your reflection in sight.'"))
     E.append(P6A._item_ball((72, 15), 'SHADOWMAIL' if False else 'CLEANSETAG'))
     E.append(P6A._item_ball((14, 24), 'MAXREVIVE'))
     E.append(P6A._hidden_item((62, 34), 'TWISTEDSPOON'))
@@ -683,11 +683,11 @@ def build_756():
     E.append(P6A._follower('Paddock Ponyta', (45, 20), 'PONYTA', 'left',
                            'A lively Ponyta kicks up clover tufts beside the old hayricks!'))
     E.append(P6A._sign('Wallshadow South Sign', (51, 84),
-                       "KINGSMEAD (Elowen, :MEADOW).\n↓ Wallshadow Row (594) · ↑ Horse-Fair & Royal Stud · → The Highwold (603) · ← Looking-Glass Wood (752)"))
+                       "KINGSMEAD (Elowen, Meadow).\n↓ Wallshadow Row · ↑ Horse-Fair & Royal Stud · → The Highwold · ← Looking-Glass Wood"))
     E.append(P6A._sign('Highwold East Sign', (66, 26),
-                       "EAST CROWN ROAD → THE HIGHWOLD (603) & VERDIGRIS (750)."))
+                       "EAST CROWN ROAD → THE HIGHWOLD & VERDIGRIS."))
     E.append(P6A._sign('Looking-Glass West Sign', (6, 43),
-                       "WEST → THE LOOKING-GLASS WOOD (752) & GLASSMERE (753).\nBorderland H ahead — do not chase reflections that walk uphill."))
+                       "WEST → THE LOOKING-GLASS WOOD & GLASSMERE.\nBorderland H ahead — do not chase reflections that walk uphill."))
     E.append(P6A._sign('Horse-Fair Sign', (39, 40),
                        "KINGSMEAD HORSE-FAIR GROUND — Speak with the Steward beside the pavilion to run the Exhibition Lap!"))
     E.append(P6A._item_ball((63, 76), 'SUNSTONE'))
@@ -962,11 +962,11 @@ def build_760():
 
     # Signs & Collectibles
     E.append(P6A._sign('Obsidian Barrows South Sign', (38, 52),
-                       "THE OBSIDIAN BARROWS (Borderland I, Antumbra/Ossaria, :INVERSE).\n↓ Vigil & The Grave Glass (770) · → Spinefall Gorge (761) · ↑ Sky-Desert Rim"))
+                       "THE OBSIDIAN BARROWS (Borderland I, Antumbra/Ossaria, Inverse Field).\n↓ Vigil & The Grave Glass · → Spinefall Gorge · ↑ Sky-Desert Rim"))
     E.append(P6A._sign('Barrow Necropolis Plaque', (43, 29),
                        "NECROPOLIS OF TOMB-MIRRORS — 'Here Ossaria buried its elders facing glass, and Antumbra answered back.'"))
     E.append(P6A._sign('Spinefall East Sign', (80, 27),
-                       "EAST DESCENT → SPINEFALL GORGE (761) & CRAGHOLM.\n'Where the river comes down over the backbone of something a mile long.'"))
+                       "EAST DESCENT → SPINEFALL GORGE & CRAGHOLM.\n'Where the river comes down over the backbone of something a mile long.'"))
     E.append(P6A._item_ball((23, 46), 'SPELLTAG'))
     E.append(P6A._item_ball((63, 23), 'FULLRESTORE'))
     E.append(P6A._hidden_item((37, 11), 'RAREBONE'))
@@ -1277,11 +1277,11 @@ def build_761():
 
     # Signs & Collectibles
     E.append(P6A._sign('Obsidian Barrows West Sign', (6, 74),
-                       "SPINEFALL GORGE (Ossaria, :DESERT).\n← The Obsidian Barrows (760) · ↑ Suspension Bridges & Vertebrae Rim · ↗ Geode Hollow (764)"))
+                       "SPINEFALL GORGE (Ossaria, Desert).\n← The Obsidian Barrows · ↑ Suspension Bridges & Vertebrae Rim · ↗ Geode Hollow"))
     E.append(P6A._sign('Geode Hollow Portal Sign', (56, 45),
-                       "GEODE HOLLOW 1F (764, :CRYSTAL_CAVERN).\n'Tune the quartz & tourmaline resonance prisms to descend to the Amethyst Core.'"))
+                       "GEODE HOLLOW 1F (764, Crystal Cavern).\n'Tune the quartz & tourmaline resonance prisms to descend to the Amethyst Core.'"))
     E.append(P6A._sign('Vertebrae North Sign', (32, 6),
-                       "NORTH RIM → THE VERTEBRAE (773) & CRAGHOLM (360).\n'Every drum of the stair was once a bone.'"))
+                       "NORTH RIM → THE VERTEBRAE & CRAGHOLM.\n'Every drum of the stair was once a bone.'"))
     E.append(P6A._item_ball((7, 45), 'SOFTSAND'))
     E.append(P6A._item_ball((64, 51), 'ULTRABALL'))
     E.append(P6A._hidden_item((24, 3), 'RAREBONE'))

@@ -880,7 +880,7 @@ def build_390():
     # Gym Guide (HOLLOW_CATHEDRAL Field Hint + Double Battle Briefing!)
     E.append(_npc('Gym Guide', (9, 17), 'NPC 01', 'right', [
         "Gym Guide: Yo, champ in the making! Welcome to Gravenmoor's Hollow Cathedral — Warden Ysolde Ashgrave's Ghost-type sanctum!",
-        "Gym Guide: Watch the :HOLLOW_CATHEDRAL field here! Ghost moves hit 1.5x harder, Will-O-Wisp never misses, and Magical Seeds grant +1 Sp. Def plus Ghost typing.",
+        "Gym Guide: Watch the Hollow Cathedral field here! Ghost moves hit 1.5x harder, Will-O-Wisp never misses, and Magical Seeds grant +1 Sp. Def plus Ghost typing.",
         "Gym Guide: Better still — Ysolde fights a DOUBLE BATTLE! Bring a partner who can cover Shadow Ball and Ghost priority, and use the candlelit Rest Pew in the west cloister whenever you need a heal!",
     ]))
 
@@ -2025,7 +2025,7 @@ def build_394():
     shortcut_394_rb = (
         f'if $game_variables[{V_CH15_STEP}].to_i == 5\n'
         '  ch = pbMessage(_INTL("Sanctuary Bell Shortcut: Where do you want to step?"), '
-        '[_INTL("Rush to Living Nave (391 — Kestrel!)"), _INTL("Return to Gym Entrance (390)"), _INTL("Stay")], 3)\n'
+        '[_INTL("Rush to Living Nave (391 — Kestrel!)"), _INTL("Return to Gym Entrance"), _INTL("Stay")], 3)\n'
         '  if ch == 0\n'
         '    pbSEPlay("Anim/HealBell", 85, 115) rescue nil\n'
         '    pbFadeOutIn do\n'
@@ -2046,7 +2046,7 @@ def build_394():
         '    end\n'
         '  end\n'
         'else\n'
-        '  if pbConfirmMessage(_INTL("Ring the Sanctuary Bell to return directly to Gravenmoor Gym Entrance (390)?"))\n'
+        '  if pbConfirmMessage(_INTL("Ring the Sanctuary Bell to return directly to Gravenmoor Gym Entrance?"))\n'
         '    pbSEPlay("Anim/HealBell", 85, 100) rescue nil\n'
         '    pbFadeOutIn do\n'
         '      $game_temp.player_new_map_id = 390\n'
@@ -2102,7 +2102,7 @@ def build_394():
         f'    $game_variables[{V_CH15_STEP}] = 5 if $game_variables[{V_CH15_STEP}].to_i < 5\n'
         '    $game_self_switches[[394, @event_id, "A"]] = true\n'
         '    $game_map.need_refresh = true\n'
-        '    if pbConfirmMessage(_INTL("Follow Ysolde straight back to the Living Nave (391)?"))\n'
+        '    if pbConfirmMessage(_INTL("Follow Ysolde straight back to the Living Nave?"))\n'
         '      pbFadeOutIn do\n'
         '        $game_temp.player_new_map_id = 391\n'
         '        $game_temp.player_new_x = 14\n'

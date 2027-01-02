@@ -391,7 +391,7 @@ if defined?(CommandWindowEBDX)
       list = page[:lines]
       col_w = (iw - 36) / 2
       if list.empty?
-        text(_INTL("Clear skies — no active weather, terrain, or room effects."), ix + 12, TOP + 40, MUTED)
+        text(_INTL("Clear skies. No active weather, terrain, or room effects."), ix + 12, TOP + 40, MUTED)
       else
         list.first(6).each_with_index do |(name, value), i|
           cx = ix + 12 + (i % 2) * (col_w + 14)

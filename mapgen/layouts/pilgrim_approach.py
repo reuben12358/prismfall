@@ -459,7 +459,7 @@ def build_892():
     CC._place_signpost(
         r, E, sign_bases, 'Dominars Toll Sign', 43, 46,
         "DOMINAR'S TOLL — Ashkaar Border Fortress (Road 19: The Pilgrim Road).\n"
-        "West Ridge: The Pilgrim Pass (880)  |  East Canyon: The Rainbow Scar (868).",
+        "West Ridge: The Pilgrim Pass  |  East Canyon: The Rainbow Scar.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Toll-Keepers Ledger Plaque', 23, 30,
@@ -468,7 +468,7 @@ def build_892():
     )
     CC._place_signpost(
         r, E, sign_bases, 'West Pass Marker', 8, 15,
-        "WEST: THE PILGRIM PASS (880) — Eighteen Wayside Shrines ahead. Keep your fire dry across the Leach.",
+        "WEST: THE PILGRIM PASS — Eighteen Wayside Shrines ahead. Keep your fire dry across the Leach.",
     )
 
     # Seal outer ht=4 canyon rims with dense pines & rock crags
@@ -543,7 +543,7 @@ def build_892():
         'else\n'
         '  pbMessage(_INTL("Captain Orrin: Halt, wayfarer. Dominar\'s Toll spans this whole canyon for a reason."))\n'
         '  pbMessage(_INTL("Captain Orrin: The Dominar\'s toll. A battle. It\'s always a battle. It\'s a very old toll."))\n'
-        '  if pbConfirmMessage(_INTL("Answer Captain Orrin\'s toll-challenge on :MOUNTAIN?"))\n'
+        '  if pbConfirmMessage(_INTL("Answer Captain Orrin\'s toll-challenge on Mountain?"))\n'
         '    setBattleRule("field", :MOUNTAIN)\n'
         '    if TrainerBattle.start(:ASHKAAR_OFFICER, "Orrin")\n'
         f'      $game_switches[{S_ORRIN_DEFEATED}] = true\n'
@@ -709,7 +709,7 @@ def _shrine_event(num, pname, ptype, verse, has_toll, at):
         f'{recount_rb}'
         f'pbMessage(_INTL("You kindle Shrine #{num} ({pname} / {ptype}).\\n\\"{{1}}\\"", {verse!r}))\n'
         'if cnt >= 18\n'
-        '  pbMessage(_INTL("All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim\'s Rest (890)!"))\n'
+        '  pbMessage(_INTL("All eighteen wayside shrines along the Pilgrim Pass are alight! Report to the Shrine-Keeper in Pilgrim\'s Rest!"))\n'
         'else\n'
         '  pbMessage(_INTL("Wayside Shrines lit: {1} / 18.", cnt))\n'
         'end\n'
@@ -911,7 +911,7 @@ def build_880():
     CC._place_signpost(
         r, E, sign_bases, 'Pilgrim Pass East Sign', 104, 51,
         "THE PILGRIM PASS — Eighteen Wayside Shrines, One for Every Plate.\n"
-        "West: South Bridge over the Leach & Pilgrim's Rest (890)  |  East: Dominar's Toll (892).",
+        "West: South Bridge over the Leach & Pilgrim's Rest  |  East: Dominar's Toll.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Leach Bridge Plaque', 76, 54,
@@ -919,7 +919,7 @@ def build_880():
     )
     CC._place_signpost(
         r, E, sign_bases, 'Pilgrim Pass West Sign', 5, 13,
-        "WEST: PILGRIM'S REST (890) — Last hearth before Sovereign's Ascent and the Crownwall Gate.",
+        "WEST: PILGRIM'S REST — Last hearth before Sovereign's Ascent and the Crownwall Gate.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'High Overlook Cairn', 13, 4,
@@ -1191,11 +1191,11 @@ def build_890():
     CC._place_signpost(
         r, E, sign_bases, 'Pilgrims Rest Welcome Sign', 41, 21,
         "PILGRIM'S REST — 'Last Hearth Below the Crownwall.'\n"
-        "North Gate: Sovereign's Ascent (884)  |  West Chalet: Pokémon Center  |  Lower Terrace: Festival Bazaar.",
+        "North Gate: Sovereign's Ascent  |  West Chalet: Pokémon Center  |  Lower Terrace: Festival Bazaar.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Sovereigns Ascent Gate Sign', 20, 9,
-        "SOVEREIGN'S ASCENT (884) — The Crownwall's One Gap. Only bearers of eighteen Warden Seals ascend to the Coronation Road.",
+        "SOVEREIGN'S ASCENT — The Crownwall's One Gap. Only bearers of eighteen Warden Seals ascend to the Coronation Road.",
     )
     # Crownhaven Pilgrims' Rest Trial Board (`pf_signpost` at (17, 22) -> base (17, 23), clear of y=24..25!)
     CC._place_prop(r, 'pf_signpost', 17, 22, solid=True)
@@ -1496,13 +1496,13 @@ def build_891():
     # Events & Standard Poké Center Services
     board_rb = (
         'pbMessage(_INTL("PILGRIM\'S REST WAYFARER BOARD — Final Ascent Notices:"))\n'
-        'pbMessage(_INTL("1. EIGHTEEN SHRINES: Light all eighteen roadside shrines on The Pilgrim Pass (880) and report to the Shrine-Keeper at the north gate."))\n'
+        'pbMessage(_INTL("1. EIGHTEEN SHRINES: Light all eighteen roadside shrines on The Pilgrim Pass and report to the Shrine-Keeper at the north gate."))\n'
         'pbMessage(_INTL("2. SOVEREIGN\'S ASCENT (884–886): Heavy Rock, Ground, Steel, and Dragon wild Pokémon ahead — keep Ice, Water, and Fighting moves ready!"))\n'
-        'pbMessage(_INTL("3. CAUTION ON 2F: A violet Bleed shimmer has opened on the west crystal gallery leading into the AF 290 Glassfall Scar (888)."))\n'
+        'pbMessage(_INTL("3. CAUTION ON 2F: A violet Bleed shimmer has opened on the west crystal gallery leading into the AF 290 Glassfall Scar."))\n'
     )
     screen_rb = (
         'pbMessage(_INTL("CROWN-GATE DISPATCH — Festival of Champions approaches! All eighteen kingdom delegations have arrived atop Crownhaven."))\n'
-        'pbMessage(_INTL("FIELD ADVISORY: Sovereign\'s Ascent 1F & 2F fight on :CAVE, the Summit on :MOUNTAIN, the Glassfall Scar on :BLEED, and the Coronation Road on :GRAND_STAGE."))\n'
+        'pbMessage(_INTL("FIELD ADVISORY: Sovereign\'s Ascent 1F & 2F fight on Cave, the Summit on Mountain, the Glassfall Scar on The Bleed, and the Coronation Road on Grand Stage."))\n'
     )
     rest_rb = (
         'if pbConfirmMessage(_INTL("A warm wool-blanketed cedar divan beside the roaring wayfarer hearth. Rest with your Pokémon?"))\n'

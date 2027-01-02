@@ -828,7 +828,7 @@ def glade(prev=None):
          item((30, 2), 'REVIVE', True),
          sign((28, 21), 'Snowveil Shrine', "THE SNOWVEIL SHRINE\nA pot of honey and a smoked eel sit side by side on the altar.\nNeither has been touched by the other."),
          sign((14, 9), 'Silk-fall', "THE SILK-FALL\nA waterfall of Gossamer silk, frozen as it fell. It rings faintly when the wind moves."),
-         npc((9, 17), 'Ice note', 'Object ball', ["(A trapper's note, pinned under a stone: \"Ice doesn't stop you. Blocks do. Pick your blocks.\")"]),
+         npc((9, 17), 'Ice note', 'Object ball', ["A trapper's note, pinned under a stone: \"Ice doesn't stop you. Blocks do. Pick your blocks.\""]),
          {'type': 'warp', 'name': 'To the Rimewood', 'at': [0, 15], 'link': 'RIME_GLADE', 'arrive': [1, 15, 'right'], 'se': 'Door exit'}]
     m.cls[15, 0] = 'd'
     E = seat(m, E[:-1], on='.dt') + E[-1:] + [item((19, 13), 'NEVERMELTICE')]

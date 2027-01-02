@@ -1117,7 +1117,7 @@ def build_420():
             'type': 'event', 'name': f'Gate to Midstair (830) {gx}', 'at': [gx, 0],
             'pages': [{'trigger': 'touch', 'through': True, 'commands': _guarded_transfer(
                 830, 20, 34, 'up',
-                "MIDSTAIR CLIFF-LIFT (830) — The supply lift cages hang stalled halfway up Zenith's cliff face under Directorate curfew.",
+                "MIDSTAIR CLIFF-LIFT — The supply lift cages hang stalled halfway up Zenith's cliff face under Directorate curfew.",
             )}],
         })
     for gx in (73, 74, 75, 76):
@@ -1125,7 +1125,7 @@ def build_420():
             'type': 'event', 'name': f'Gate to Hanging Stair (820) {gx}', 'at': [gx, 0],
             'pages': [{'trigger': 'touch', 'through': True, 'commands': _guarded_transfer(
                 820, 40, 38, 'up',
-                "THE HANGING STAIR (820) — Bolted iron catwalks and chain-ladders climb into the mist toward the Drowned Road.",
+                "THE HANGING STAIR — Bolted iron catwalks and chain-ladders climb into the mist toward the Drowned Road.",
             )}],
         })
     for gx in (10, 11, 12, 13):
@@ -1133,7 +1133,7 @@ def build_420():
             'type': 'event', 'name': f'Gate to The Throat (852) {gx}', 'at': [gx, 67],
             'pages': [{'trigger': 'touch', 'through': True, 'commands': _guarded_transfer(
                 852, 32, 2, 'down',
-                "THE THROAT (852) — The dark subterranean river mouth swallowing the Sump toward Act V's Blind Road.",
+                "THE THROAT — The dark subterranean river mouth swallowing the Sump toward Act V's Blind Road.",
             )}],
         })
 
@@ -1141,7 +1141,7 @@ def build_420():
     _place_signpost(r, E, sign_bases, 'Underveil City Sign', 35, 36,
                     "UNDERVEIL — THE LANTERN TIERS (Nadir Undercity).\nNorth: Gym 16 Citadel, Hall of Whispers & Drowned Cathedral · Center: Moon Market & Bell Tower · East: Barons' Stair · South: Sump Docks.")
     _place_signpost(r, E, sign_bases, 'Gym 16 Sign', 50, 18,
-                    "UNDERVEIL GYM 16 — THE HALL OF WHISPERS.\nWarden Nyx Calloway · Dark Type · :NEW_MOON Double Battle.")
+                    "UNDERVEIL GYM 16 — THE HALL OF WHISPERS.\nWarden Nyx Calloway · Dark Type · New Moon Double Battle.")
     _place_signpost(r, E, sign_bases, 'Sump Overlook Sign', 64, 58,
                     "AURELIA CHASM OVERLOOK — Far below the broken retaining piers, gilded drowned spires glint faintly through the black water.")
 
@@ -1448,7 +1448,7 @@ def build_422():
         ]),
         _sign(
             'Nocturnal Field Guide', (14, 5),
-            "UNDERVEIL FIELD LEDGER: Magical Seeds grant +1 Accuracy & Focus Energy on :NEW_MOON! Elemental Seeds grant +1 Speed & Sp.Def on :UNDERWATER!",
+            "UNDERVEIL FIELD LEDGER: Magical Seeds grant +1 Accuracy & Focus Energy on New Moon! Elemental Seeds grant +1 Speed & Sp.Def on Underwater!",
         ),
     ]
 
@@ -1724,7 +1724,7 @@ def build_423():
         '  pbMessage(_INTL("\\\\pf[GUTTER,neutral]Mother Gutter: You\'ve settled {1}/3 market debtors on my list. Speak to the Bandage Peddler, Lantern Smith, and Sump Broker around the stalls!", cnt))\n'
         'else\n'
         '  pbMessage(_INTL("\\\\pf[GUTTER,angry]Mother Gutter: All three marks in my ledger crossed off! Now let\'s see if you\'ve got the spine to back your own ink — Collateral, front and center!"))\n'
-        '  if pbConfirmMessage(_INTL("Battle Sump Baron Mother Gutter (Lv. 71-73, :CORROSIVE_MIRE) to close her ledger?"))\n'
+        '  if pbConfirmMessage(_INTL("Battle Sump Baron Mother Gutter (Lv. 71-73, Corrosive Mire) to close her ledger?"))\n'
         '    setBattleRule("field", :CORROSIVE_MIRE)\n'
         '    if TrainerBattle.start(:SUMP_BARON, "Mother Gutter")\n'
         f'      $game_variables[{V_LEDGER_STATE}] = 3\n'
@@ -1817,7 +1817,7 @@ def build_423():
         '    pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: Look who wandered back into the Moon Market! Stencil and Voltage have been itching for an encore under the New Moon."))\n'
         '  else\n'
         '    pbMessage(_INTL("\\\\pf[ZARA,smug]Zara: Yo, null-kid! Heard you flipped Underveil\'s sixteenth badge right under Meridian\'s nose — and tagged the whole Moon Market with independence!"))\n'
-        '    pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: Been painting fresh murals over every Directorate checkpoint since dawn. Show me what sixteen badges look like on :NEW_MOON!"))\n'
+        '    pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: Been painting fresh murals over every Directorate checkpoint since dawn. Show me what sixteen badges look like on New Moon!"))\n'
         '  end\n'
         '  if pbConfirmMessage(_INTL("Battle Riot Punk Zara under the New Moon (repeatable)?"))\n'
         '    setBattleRule("canLose")\n'
@@ -1976,7 +1976,7 @@ def build_424():
         '  pbMessage(_INTL("\\\\pf[SAHAR,sad]Sahar: And don\'t touch anything gold. ANYTHING. I\'m serious. The Gilders made gold that WANTS things."))\n'
         f'  $game_variables[{V_CH17_STEP}] = 7\n'
         '  $game_map.need_refresh = true\n'
-        '  if pbConfirmMessage(_INTL("Descend with Sahar into the Drowned Spires of Aurelia (Map 824)?"))\n'
+        '  if pbConfirmMessage(_INTL("Descend with Sahar into the Drowned Spires of Aurelia?"))\n'
         '    if pbRgssExists?("Data/Map824.rxdata")\n'
         '      pbSEPlay("Anim/Dive", 85, 100) rescue nil\n'
         '      pbFadeOutIn do\n'
@@ -1987,12 +1987,12 @@ def build_424():
         '        $scene.transfer_player\n'
         '      end\n'
         '    else\n'
-        '      pbMessage(_INTL("DROWNED SPIRES OF AURELIA (824) — The dive bell winch hums above the green depths; the submerged Aurelian galleries await final charting."))\n'
+        '      pbMessage(_INTL("DROWNED SPIRES OF AURELIA — The dive bell winch hums above the green depths; the submerged Aurelian galleries await final charting."))\n'
         '    end\n'
         '  end\n'
         'else\n'
         '  cmd = pbMessage(_INTL("\\\\pf[SAHAR,happy]Sahar: Brass seals tight and tide tables checked! What\'s the plan?"), [\n'
-        '    _INTL("Dive to the Drowned Spires (824)"),\n'
+        '    _INTL("Dive to the Drowned Spires"),\n'
         '    _INTL("Hangout: Sahar\'s Field Notes"),\n'
         '    _INTL("Not right now")\n'
         '  ], 3)\n'
@@ -2007,7 +2007,7 @@ def build_424():
         '        $scene.transfer_player\n'
         '      end\n'
         '    else\n'
-        '      pbMessage(_INTL("DROWNED SPIRES OF AURELIA (824) — The brass dive bell swings gently above the green sump water, ready for the Aurelia expedition."))\n'
+        '      pbMessage(_INTL("DROWNED SPIRES OF AURELIA — The brass dive bell swings gently above the green sump water, ready for the Aurelia expedition."))\n'
         '    end\n'
         '  elsif cmd == 1\n'
         f'    idx = $game_variables[{V_SAHAR_NOTES}].to_i\n'
@@ -2373,7 +2373,7 @@ def build_425():
     hidden_pts = [(12, 46)]
     E.append(_hidden_item((12, 46), 'DUSKSTONE', 'HiddenItem 425 DuskStone'))
     _place_signpost(r, E, sign_bases, 'Barons Stair Sign', 14, 46,
-                    "BARONS' STAIR — Vertical Ascent to the Bell Tower of Aurel (426). Watch your step on the wet iron treads.")
+                    "BARONS' STAIR — Vertical Ascent to the Bell Tower of Aurel. Watch your step on the wet iron treads.")
 
     for bx, by in ((15, 13), (21, 13), (14, 30), (21, 30), (15, 47), (20, 47)):
         _place_brazier_out(r, bx, by, braziers)

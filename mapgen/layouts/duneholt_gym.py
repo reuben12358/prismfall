@@ -164,6 +164,8 @@ def _make_npc(name, at, sprite, d, lines, move='fixed'):
 
 
 def _sign(name, at, text):
+    if isinstance(text, (list, tuple)):
+        return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'commands': list(text)}
     return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'text': text}
 
 
@@ -435,7 +437,8 @@ def build_210():
         'pfm_shake(2, 10, 10)\n'
         f'if !$game_switches[{S_FIRST_FALL}]\n'
         f'  $game_switches[{S_FIRST_FALL}] = true\n'
-        '  pbMessage(_INTL("The shaded sand gives way beneath your boots! You slide down a carved excavation chute into the Under-Dig cellar below..."))\n'
+        '  pbMessage(_INTL("The shaded sand gives way beneath your boots!"))\n'
+        '  pbMessage(_INTL("You slide down a carved chute into the Under-Dig cellar below."))\n'
         'else\n'
         '  pbMessage(_INTL("You drop down the soft-sand chute into the Under-Dig cellar."))\n'
         'end\n'
@@ -459,25 +462,28 @@ def build_210():
     # Fake Painted North Door Mural on solid cliff wall (10, 3) -> reachable from (10, 4)!
     E.append(_sign(
         'Painted North Door', (10, 3),
-        "You press against the grand iron-banded door — it doesn't budge a hair. Looking closer, the hinges, rivets, and keyhole are painted straight onto solid canyon sandstone in red ochre!"
+        [
+            "You push the grand iron-banded door. It doesn't budge a hair.",
+            "Up close, the hinges, rivets, and keyhole are painted onto solid sandstone in red ochre!",
+        ]
     ))
 
     # Gym Guide (story/25_SCRIPT_CH6.md lines 322-326!)
     E.append(_make_npc('Gym Guide', (7, 13), 'NPC 21', 'right', [
-        "Gym Guide: Yo, challenger! Welcome to The Dig — Ground-types on the Desert field!",
+        "Gym Guide: Yo, challenger! Welcome to The Dig. Ground-types on the Desert field!",
         "Gym Guide: Water, Grass, and Ice dig in here. Electric doesn't, ever, at all.",
-        "Gym Guide: Sun hardens and shade sinks. The sun-mirrors downstairs pick which sand lanes bake into crust and which stay soft.",
-        "Gym Guide: Falling isn't failing in here. Warden Sahar says falling's how you find the second floor!",
+        "Gym Guide: Sun hardens and shade sinks. The sun-mirrors pick which lanes bake into crust.",
+        "Gym Guide: Falling isn't failing down here. Sahar says it's how you find the second floor!",
     ]))
 
     # Excavation Medic (full party heal right inside the entrance lobby!)
     heal_ruby = (
-        'pbMessage(_INTL("Excavation Medic: Desert grit gets into every joint. Let me brush off your Pokémon and patch them up!"))\n'
+        'pbMessage(_INTL("Excavation Medic: Desert grit gets into every joint. Let me patch your Pokémon up!"))\n'
         'pbMEPlay("Pkmn healing")\n'
         'pbFadeOutIn do\n'
         '  $player.heal_party\n'
         'end\n'
-        'pbMessage(_INTL("Excavation Medic: Right as rain — or as close as we get in Ossaria! Stop back anytime."))'
+        'pbMessage(_INTL("Excavation Medic: Good as new, or close as we get in Ossaria. Stop back anytime."))'
     )
     E.append({
         'type': 'event',
@@ -494,22 +500,26 @@ def build_210():
     # Sahar's Aide right beside the fake painted north door (story/25_SCRIPT_CH6.md:320-321!)
     E.append(_make_npc("Sahar's Aide", (12, 4), 'NPC 14', 'down', [
         "Sahar's Aide: Everyone tries the door. The door's painted on.",
-        "Sahar's Aide: The way in is down — step right onto the shaded cracked sand in the center of the hall!",
+        "Sahar's Aide: The way in is down. Step onto the shaded cracked sand in the center!",
     ]))
 
     # Excavator Foreman — teaches / awards HM04 Strength once Warden Sahar is beaten (story/25_SCRIPT_CH6.md:360-364!)
     excavator_ruby = (
         'if (pfm_gym_won?(:LEADER_SAHAR) rescue false)\n'
         f'  if !$game_switches[{S_STRENGTH_TAUGHT}]\n'
-        '    pbMessage(_INTL("Excavator Foreman: Word came up the lift! You beat Warden Sahar! She told us to hand this over the moment you surfaced."))\n'
+        '    pbMessage(_INTL("Excavator Foreman: Word came up the lift! You beat Warden Sahar!"))\n'
+        '    pbMessage(_INTL("Excavator Foreman: She told us to hand this over the moment you surfaced."))\n'
         '    pbReceiveItem(:HM04)\n'
         f'    $game_switches[{S_STRENGTH_TAUGHT}] = true\n'
-        '    pbMessage(_INTL("Excavator Foreman: HM04 Strength! Keep that licence in your pack with the Sandglass Badge and the Duneholt Sand-Excavators\' Golurk answers your call at any tomb boulder, no move slot needed."))\n'
+        '    pbMessage(_INTL("Excavator Foreman: HM04 Strength! Keep that licence in your pack with the Sandglass Badge."))\n'
+        '    pbMessage(_INTL("Excavator Foreman: Our Excavators\' Golurk answers at any tomb boulder, no move slot needed."))\n'
         '  else\n'
-        '    pbMessage(_INTL("Excavator Foreman: Put Strength to good use out in the Ossuary of Dunes. Our Excavators\' Golurk has been itching to shove those three-hundred-year-old boulders!"))\n'
+        '    pbMessage(_INTL("Excavator Foreman: Put Strength to good use out in the Ossuary of Dunes."))\n'
+        '    pbMessage(_INTL("Excavator Foreman: Our Golurk\'s been itching to shove those three-hundred-year-old boulders!"))\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("Excavator Foreman: We\'re shoring the upper excavation walls. Once you earn Sahar\'s Sandglass Badge, come talk to me: my crew has HM04 Strength waiting for you!"))\n'
+        '  pbMessage(_INTL("Excavator Foreman: We\'re shoring the upper dig walls. Come back after you beat Sahar."))\n'
+        '  pbMessage(_INTL("Excavator Foreman: Earn her Sandglass Badge and my crew has HM04 Strength waiting for you."))\n'
         'end'
     )
     E.append({
@@ -527,7 +537,7 @@ def build_210():
     # Canonical PBS Trainer for Map 210: [PICNICKER, Layla] (pbs/trainers.txt:12738 — sight 2 open to (5,9),(6,9)!)
     E.append(_trainer(
         (4, 9), 'PICNICKER', 'Layla', 'right',
-        "Picnicker Layla: I came down here to look for shade and a quiet lunch — and now the sand's trying to eat my basket! Battle me while I still have footing!",
+        "Picnicker Layla: I came down here for shade and lunch, and the sand ate my basket! Battle me!",
         "Picnicker Layla: The sand took my sandwich and you took the rest.",
         sight=2,
     ))
@@ -535,9 +545,12 @@ def build_210():
     # Solid Gym Statues flanking entrance arrival (10, 15) — pas=0xf bases at (8,14) and (12,14)!
     E += [
         _sign('Dig Statue West', (8, 14),
-              "DUNEHOLT GYM — THE DIG · WARDEN: SAHAR OSTRAND · TYPE: GROUND · FIELD: DESERT · BADGE: SANDGLASS BADGE."),
+              "DUNEHOLT GYM: THE DIG. Warden Sahar Ostrand. Ground-type, Desert field. Sandglass Badge."),
         _sign('Dig Statue East', (12, 14),
-              "SAHAR'S FIRST RULE OF EXCAVATION: SUN HARDENS SAND INTO CRUST; SHADE KEEPS IT SOFT. FALLING IS HOW YOU REACH THE SECOND FLOOR."),
+              [
+                  "SAHAR'S FIRST RULE: Sun hardens sand into crust; shade keeps it soft.",
+                  "Falling is how you reach the second floor.",
+              ]),
     ]
 
     # Protect arrival (10, 15), return warps, teach pit, walkways & events
@@ -692,7 +705,7 @@ pbFadeOutIn do
   $game_variables[{V_MIRROR_2}] = 0
 {warp}  $game_map.need_refresh = true
 end
-pbMessage(_INTL("Both sun-mirrors swung back to start: Lane A (west) and Lane D (northeast) are sun-hardened crust!"))'''
+pbMessage(_INTL("Both sun-mirrors reset: Lane A (west) and Lane D (northeast) are hardened crust!"))'''
 
 
 def _nadim_ruby():
@@ -714,11 +727,16 @@ elsif c == 1
 elsif c == 2
   h = (pfm_get(:g5_hint).to_i rescue 0)
   if h == 0
-    pbMessage(_INTL("Nadim (Hint 1): Sahar says the dig taught her more than the dunes ever did. Every soft sand lane drops you into a sealed gallery below — with its own ladder back up!"))
+    pbMessage(_INTL("Nadim: Sahar says the dig taught her more than the dunes ever did."))
+    pbMessage(_INTL("Nadim: Every soft sand lane drops to a sealed gallery below, with its own ladder back up."))
   elsif h == 1
-    pbMessage(_INTL("Nadim (Hint 2): Lane C's mirror is over on the east terrace. Walk west across Lane A, then step into soft Lane C on purpose and see where the tunnel beneath it leads!"))
+    pbMessage(_INTL("Nadim: Lane C's mirror sits over on the east terrace."))
+    pbMessage(_INTL("Nadim: Cross Lane A west, then drop through soft Lane C on purpose to see where it leads!"))
   else
-    pbMessage(_INTL("Nadim (Full Solution): 1) Walk west across lit Lane A to the West Terrace. 2) Step into soft Lane C to drop into the Under-Dig tunnel, follow it east, and climb Ladder Hc up to the East Terrace. 3) Rotate Mirror 2 TWICE (D -> Wall -> C) so Lane C hardens! 4) Step into soft Lane B to drop and climb back to this plaza. 5) Walk Lane A -> Lane C -> Warden Sahar's stairs!"))
+    pbMessage(_INTL("Nadim: First, cross lit Lane A west, then drop into soft Lane C into the Under-Dig tunnel."))
+    pbMessage(_INTL("Nadim: Follow that tunnel east and climb Ladder Hc up to the East Terrace."))
+    pbMessage(_INTL("Nadim: Turn Mirror 2 twice (D to Wall to C) so Lane C bakes into solid crust!"))
+    pbMessage(_INTL("Nadim: Drop through soft Lane B back to this plaza, then cross Lane A and Lane C to Sahar!"))
   end
   (pfm_set(:g5_hint, [h + 1, 2].min) rescue nil)
 elsif can_skip && c == 3
@@ -726,7 +744,8 @@ elsif can_skip && c == 3
   $game_variables[{V_MIRROR_1}] = 0
   $game_variables[{V_MIRROR_2}] = 2
   $game_map.need_refresh = true
-  pbMessage(_INTL("Nadim signals the mirror crew! Both Lane A and Lane C are now baked solid — walk straight west and north to Warden Sahar!"))
+  pbMessage(_INTL("Nadim signals the mirror crew! Both Lane A and Lane C bake solid in the light."))
+  pbMessage(_INTL("Nadim: Walk straight west and north to Warden Sahar!"))
 end'''
 
 
@@ -793,9 +812,9 @@ def build_211():
 
     # Sun-Mirror M1 on West Terrace T1 (3, 12) -> cycles V325: 0=Lane A, 1=Lane B, 2=Wall
     m1_ruby = _mirror_ruby('Sun-Mirror M1', V_MIRROR_1, [
-        (0, 'Lane A (southwest)', 'Sunlight floods Lane A! Its sand bakes into firm golden crust — Lane B goes soft in the shade.'),
-        (1, 'Lane B (southeast)', 'Sunlight pivots east across Lane B! Lane B hardens into crust while Lane A sinks back into shade.'),
-        (2, 'the bare canyon wall', 'The mirror tilts into the sandstone wall — both Lane A and Lane B fall into shade and turn soft!'),
+        (0, 'Lane A (southwest)', 'Sunlight floods Lane A into firm golden crust. Lane B goes soft in the shade.'),
+        (1, 'Lane B (southeast)', 'Sunlight pivots onto Lane B, baking it solid while Lane A sinks into shade.'),
+        (2, 'the bare canyon wall', 'The mirror tilts into sandstone. Both Lane A and Lane B fall into shade and turn soft!'),
     ])
     E.append({
         'type': 'event',
@@ -808,9 +827,9 @@ def build_211():
 
     # Sun-Mirror M2 on East Terrace T2 (25, 12) -> cycles V326: 0=Lane D (start), 1=Wall, 2=Lane C
     m2_ruby = _mirror_ruby('Sun-Mirror M2', V_MIRROR_2, [
-        (0, 'Lane D (northeast cistern)', 'Sunlight pours down Lane D! The path to the northeast cistern bakes solid — Lane C turns soft in the shade.'),
-        (1, 'the bare canyon wall', 'The mirror swings against the sandstone cliff — both Lane C and Lane D fall into shade and turn soft!'),
-        (2, 'Lane C (northwest arena approach)', 'A blinding sunbeam locks onto Lane C! Its sand hardens into bright golden crust all the way to the north terrace!'),
+        (0, 'Lane D (northeast cistern)', 'Sunlight pours down Lane D toward the cistern. Lane C turns soft in the shade.'),
+        (1, 'the bare canyon wall', 'The mirror swings into the cliff. Both Lane C and Lane D fall into shade and turn soft!'),
+        (2, 'Lane C (northwest arena approach)', 'A bright beam locks onto Lane C, baking firm golden crust up to the north terrace!'),
     ])
     E.append({
         'type': 'event',
@@ -825,17 +844,17 @@ def build_211():
     E.append({
         'type': 'event', 'name': 'Beam M1 Indicator', 'at': [2, 12],
         'pages': [
-            {'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["Mirror 1's bronze beacon burns gold — Lane A is sun-hardened."]},
-            {'cond': {'var': [V_MIRROR_1, 1]}, 'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["Mirror 1's bronze beacon burns gold — Lane B is sun-hardened."]},
-            {'cond': {'var': [V_MIRROR_1, 2]}, 'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ["Mirror 1 is angled at bare canyon rock — both lower lanes are shaded and soft."]},
+            {'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["Mirror 1's bronze beacon burns gold: Lane A is sun-hardened."]},
+            {'cond': {'var': [V_MIRROR_1, 1]}, 'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["Mirror 1's bronze beacon burns gold: Lane B is sun-hardened."]},
+            {'cond': {'var': [V_MIRROR_1, 2]}, 'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ["Mirror 1 aims at bare canyon rock. Both lower lanes are shaded and soft."]},
         ],
     })
     E.append({
         'type': 'event', 'name': 'Beam M2 Indicator', 'at': [26, 12],
         'pages': [
-            {'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["Mirror 2's bronze beacon burns gold — Lane D (northeast cistern) is sun-hardened."]},
-            {'cond': {'var': [V_MIRROR_2, 1]}, 'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ["Mirror 2 is angled at bare canyon rock — both upper lanes (C and D) are shaded and soft!"]},
-            {'cond': {'var': [V_MIRROR_2, 2]}, 'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["Mirror 2's bronze beacon burns gold — Lane C (arena terrace) is sun-hardened!"]},
+            {'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["Mirror 2's bronze beacon burns gold: Lane D (northeast cistern) is sun-hardened."]},
+            {'cond': {'var': [V_MIRROR_2, 1]}, 'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ["Mirror 2 aims at bare canyon rock. Both upper lanes (C and D) are shaded and soft!"]},
+            {'cond': {'var': [V_MIRROR_2, 2]}, 'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["Mirror 2's bronze beacon burns gold: Lane C (arena terrace) is sun-hardened!"]},
         ],
     })
 
@@ -856,14 +875,14 @@ def build_211():
     # [HIKER, Osman] on T1 south apron (3, 19) facing right, sight 2 -> (4,19), (5,19) 100% open!
     E.append(_trainer(
         (3, 19), 'HIKER', 'Osman', 'right',
-        "Hiker Osman: Made it over Lane A without losing a boot? Let's see how you stand when the earth shakes!",
+        "Hiker Osman: Crossed Lane A without losing a boot? Let's see you stand when the earth shakes!",
         "Hiker Osman: Buried to the knees. Carry on over me.",
         sight=2,
     ))
     # [RUINMANIAC, Darius] on North Terrace T3 (11, 3) facing left, sight 3 -> (10,3), (9,3), (8,3) 100% open!
     E.append(_trainer(
         (11, 3), 'RUINMANIAC', 'Darius', 'left',
-        "Ruin Maniac Darius: You hardened Lane C from across the entire canyon! Only one digger stands between you and Warden Sahar!",
+        "Ruin Maniac Darius: You baked Lane C from across the canyon! Let's see if you beat me too!",
         "Ruin Maniac Darius: Dig where the Warden says. I dug in the wrong place.",
         sight=3,
     ))
@@ -871,7 +890,10 @@ def build_211():
     # Plaques (on solid pf_signpost bases!) & Cistern X Max Ether Pickup
     E += [
         _sign('Dunes Schematic Sign', (11, 22),
-              "THE DUNES — SUN-MIRROR MAP: Mirror 1 (West Terrace) aims Lane A or Lane B. Mirror 2 (East Terrace) aims Lane D or Lane C. Bright golden crust holds firm; dark shaded sand drops you into the sealed Under-Dig gallery directly beneath it!"),
+              [
+                  "THE DUNES: Mirror 1 (West) aims Lane A or B. Mirror 2 (East) aims Lane D or C.",
+                  "Bright golden crust holds firm; dark shaded sand drops to the Under-Dig gallery below.",
+              ]),
         {'type': 'item', 'at': [25, 3], 'item': 'MAXETHER', 'name': 'Cistern Max Ether'},
     ]
 
@@ -962,13 +984,14 @@ def _tablet_ruby(slot_lbl, var_id):
 $game_variables[{var_id}] = v
 pbSEPlay("Strength push", 85, 100)
 nm = ["SUN", "EYE", "WAVE", "BONE"][v]
-pbMessage(_INTL("Tablet {slot_lbl} pivots with a sandstone grind — showing the carved glyph: {{1}}.", nm))'''
+pbMessage(_INTL("Tablet {slot_lbl} grinds round on sandstone, showing the glyph: {{1}}.", nm))'''
 
 
 def _mural_check_ruby():
     # Canonical targets from GYM_PUZZLES.md:873 -> Ua: Wave (2), Ub: Sun (0), Uc: Bone (3), Ud: Eye (1)
     return f'''if $game_switches[{S_MURAL_DONE}]
-  pbMessage(_INTL("Sahar's sealed Elector Mural stands open. Scratched along the frame: 'SEALED AF 281 — BY ORDER OF SOVEREIGN VALEN.'"))
+  pbMessage(_INTL("Sahar's sealed Elector Mural stands open."))
+  pbMessage(_INTL("Scratched along the frame: 'SEALED AF 281, BY ORDER OF THE DIRECTORATE ARCHIVES.'"))
 else
   a = $game_variables[{V_TAB_A}].to_i % 4
   b = $game_variables[{V_TAB_B}].to_i % 4
@@ -979,13 +1002,14 @@ else
     pbSEPlay("Mining reveal", 95, 100)
     pfm_shake(2, 8, 12)
     $game_switches[{S_MURAL_DONE}] = true
-    pbMessage(_INTL("CLICK! All four Elector tablets lock flush — a hidden sandstone niche slides open behind the mural!"))
-    pbMessage(_INTL("Inside lies a sealed wax rubbing note: 'THE CHAIN OF EIGHTEEN — SEALED AF 281 ON VALEN'S ORDER. — S.O.'"))
+    pbMessage(_INTL("CLICK! All four Elector tablets lock flush, and a hidden sandstone niche slides open!"))
+    pbMessage(_INTL("Inside lies a wax rubbing under a Directorate tag:"))
+    pbMessage(_INTL("'THE CHAIN OF EIGHTEEN. SEALED AF 281 UNDER DIRECTORATE WAX. - S.O.'"))
     pbReceiveItem(:TELLURICSEED, 2)
     pbReceiveItem(:SOFTSAND, 1)
   else
     pbSEPlay("GUI sel buzzer", 80, 100)
-    pbMessage(_INTL("'Each road remembers what lies beneath it.'\\nCurrent glyphs — A: {{1}} · B: {{2}} · C: {{3}} · D: {{4}}.", nms[a], nms[b], nms[c], nms[d]))
+    pbMessage(_INTL("'Each road remembers what lies beneath it.'\\nGlyphs: A={{1}}, B={{2}}, C={{3}}, D={{4}}.", nms[a], nms[b], nms[c], nms[d]))
     if a != 2
       pbMessage(_INTL("The A-tablet grinds and stops. {{1}} doesn't sit beneath Lane A.", nms[a]))
     elsif b != 0
@@ -1081,13 +1105,16 @@ def build_212():
     # Four Carved Elector Glyph Clues over each gallery's ladder (on solid cliff walls, pas=0xf -> 0 over_trigger?!)
     E += [
         _sign('Elector Glyph A (Wave)', (3, 13),
-              "CARVED ELECTOR GLYPH ABOVE LADDER A: WAVE — 'Worn smooth by water that has not run beneath Duneholt in three hundred years.'"),
+              [
+                  "CARVED ELECTOR GLYPH ABOVE LADDER A: WAVE.",
+                  "'Worn smooth by water that hasn't run beneath Duneholt in three hundred years.'",
+              ]),
         _sign('Elector Glyph B (Sun)', (18, 17),
-              "CARVED ELECTOR GLYPH ABOVE LADDER B: SUN — 'A sharp noon disk cut deep into the sandstone lintel.'"),
+              "GLYPH ABOVE LADDER B: SUN. 'A sharp noon disk cut deep into the sandstone lintel.'"),
         _sign('Elector Glyph C (Bone)', (22, 10),
-              "CARVED ELECTOR GLYPH ABOVE LADDER C: BONE — 'Ribs crossed over an ancient Elector's seal.'"),
+              "GLYPH ABOVE LADDER C: BONE. 'Ribs crossed over an ancient Elector's seal.'"),
         _sign('Elector Glyph D (Eye)', (26, 1),
-              "CARVED ELECTOR GLYPH ABOVE LADDER D: EYE — 'An unblinking stone eye watching the buried cistern.'"),
+              "GLYPH ABOVE LADDER D: EYE. 'An unblinking stone eye watching the buried cistern.'"),
     ]
 
     # Optional Gym 5 Mastery Puzzle in Ud (x=21..25, y=2): 4 Pivoting Sandstone Tablet Cradles + Carved Rune Mural Stele (ALL solid pas=0xf!)
@@ -1107,7 +1134,8 @@ def build_212():
 
     # Zero-Softlock Under-Dig Reset Apprentice Samim in Uc (17, 12) (100% off drop tiles!)
     samim_ruby = (
-        'c = pbMessage(_INTL("Digger Samim: Dropped straight through Lane C, huh? Climb Ladder Hc just ahead to pop up on the East Terrace! Or want me to reset both sun-mirrors and hoist you back to the South Plaza?"),\n'
+        'pbMessage(_INTL("Digger Samim: Dropped straight through Lane C? Climb Ladder Hc ahead to the East Terrace!"))\n'
+        'c = pbMessage(_INTL("Digger Samim: Or want me to reset both sun-mirrors and hoist you back to the South Plaza?"),\n'
         '              [_INTL("Reset mirrors & return to South Plaza"), _INTL("Keep digging")], 2)\n'
         'if c == 0\n'
         f'  {_reset_dig_ruby(True).replace(chr(10), chr(10) + "  ")}\n'
@@ -1129,14 +1157,14 @@ def build_212():
     # [RUINMANIAC, Farah] in Uc long dig tunnel at (13, 8) facing left, sight 3 -> (12,8),(11,8),(10,8) open!
     E.append(_trainer(
         (13, 8), 'RUINMANIAC', 'Farah', 'left',
-        "Ruin Maniac Farah: Welcome to the Elector-era necropolis under the Gym! Every layer down here is older than the last — let's dig in!",
+        "Ruin Maniac Farah: Welcome to the necropolis under the Gym! Every layer's older. Let's dig in!",
         "Ruin Maniac Farah: Every layer's older than the last. I feel ancient.",
         sight=3,
     ))
     # [HIKER, Burak] in Ub along south wall at (23, 22) facing left, sight 3 -> (22,22),(21,22),(20,22) open & clear of Lane b y=19..21!
     E.append(_trainer(
         (23, 22), 'HIKER', 'Burak', 'left',
-        "Hiker Burak: Fell straight through Lane B? Good landing — now hold your footing against my team before climbing up to the plaza!",
+        "Hiker Burak: Fell through Lane B? Nice landing. Hold your footing before climbing back up!",
         "Hiker Burak: Sahar reads sand like a book. You're the next chapter.",
         sight=3,
     ))
@@ -1265,7 +1293,7 @@ def build_213():
     # Lift Sign mounted on solid pf_signpost at (15, 11..12) -> 100% readable from walkable NON-WARP tile (15, 13)!
     E.append(_sign(
         'Excavation Lift Sign', (15, 12),
-        "EXCAVATION FAST-EXIT LIFT — Step onto the bolted lift deck to the right to ride straight back to the Gym Entrance!"
+        "EXCAVATION LIFT: Step onto the bolted deck to the right to ride back to the Gym Entrance!"
     ))
 
     # WARDEN SAHAR OSTRAND (story/25_SCRIPT_CH6.md lines 332-363 + GYM_PUZZLES.md:869, 879!)
@@ -1287,7 +1315,8 @@ if Prismfall.gym_battle(pfm_gym(:LEADER_SAHAR), double: false)
   pbMessage(_INTL("Five clear notes ring out from your badge case, one after another and then together. The light along its seams is steadier now."))
   pbMessage(_INTL("Sahar: It sings. ...Of course it does. Everything you carry is strange, isn't it."))
   pbReceiveItem(:TM83)
-  pbMessage(_INTL("Sahar: TM83 Bulldoze. Shake the ground, slow whatever's standing on it. And my excavators upstairs will hand you HM04 Strength — they've been waiting for an excuse."))
+  pbMessage(_INTL("Sahar: TM83 Bulldoze. Shake the ground, slow whatever's standing on it."))
+  pbMessage(_INTL("Sahar: My excavators upstairs have HM04 Strength for you. They've been waiting."))
   if $game_switches[{S_MURAL_DONE}]
     pbMessage(_INTL("Sahar: ...And I heard the lock grind in the east gallery. I buried that mural once. The sand dug it up. I'd rather not argue with sand twice."))
   end
@@ -1298,7 +1327,8 @@ end'''
     sahar_after_ruby = f'''if $game_switches[{S_MURAL_DONE}]
   pbMessage(_INTL("Sahar: I buried that mural in the Under-Dig. The sand dug it up. I'd rather not argue with sand twice."))
 end
-pbMessage(_INTL("Sahar: You earned the Sandglass Badge honestly. Stop by my excavators in the entrance lobby for HM04 Strength, then meet me out on the Marrow Road — the dunes shifted last night."))'''
+pbMessage(_INTL("Sahar: You earned the Sandglass Badge honestly. Grab HM04 Strength from my crew upstairs."))
+pbMessage(_INTL("Sahar: Then meet me out on the Marrow Road. The dunes shifted last night."))'''
 
     E.append({
         'type': 'event',

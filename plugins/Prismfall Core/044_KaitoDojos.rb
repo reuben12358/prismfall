@@ -53,100 +53,105 @@ module Prismfall
     # funded silently from his own Warden pension -> Ironreach Pit Conclave).
     REGION_LORE = {
       ELOWEN: {
-        title: "Stance I — The Cliffside Ring (Elowen)",
+        title: "Stance I: The Cliffside Ring (Elowen)",
         pre_ch13: [
-          "Every Proving Dojo in Velmora starts from the same blueprint Kaito Ren drafted on the cliffs above Ferrow's Landing.",
-          "Most folks only know him as the First Warden — the smiling veteran who trades his heavy Poké Balls for rookies' partners so every challenger gets a fair test.",
-          "What he never advertises is that he pays the lease on these timber halls out of his own Warden pension. No guild dues, no Accord sponsors, no locked doors."
+          "Every Proving Dojo starts from the plan Kaito Ren drafted on the cliffs above Ferrow.",
+          "Most trainers know him as Ironreach's Fighting Warden who swaps down for fair bouts.",
+          "Fewer know he leases these timber halls straight out of his own Warden pension.",
+          "No guild dues, no Accord sponsors, and not a single locked door."
         ],
         post_ch13: [
-          "Now that he's said Marrowgate's name aloud, the cedar boards of these Elowen halls make a different kind of sense.",
-          "Kaito built his first public ring right after AF 285 — and insisted every single hall be fitted with sliding cedar doors. Not one iron latch in the whole network.",
-          "He never stopped trying to build places where a trainer's strength belonged to the people standing inside, not the seal on a decree."
+          "Now that Kaito named Marrowgate aloud, these cedar boards make a different kind of sense.",
+          "He built his first public ring right after AF 285 and insisted on sliding cedar doors.",
+          "Not one iron latch anywhere in the network. Strength here belongs to who stands inside."
         ]
       },
       ZENITH: {
-        title: "Stance II — Open Mats in a Gilded City (Zenith)",
+        title: "Stance II: Open Mats in a Glass City (Zenith)",
         pre_ch13: [
-          "Directorate sponsors offered Kaito a marble tower in Lumen and a glass mezzanine in Skyreach. He turned both down on the same afternoon.",
-          "Instead, he rented modest floors right beside the Pokémon Centers so any kid off the rail line could drill EVs and footwork without signing a corporate contract.",
-          "A trainer who borrows their strength from a patron, he told us, forgets whose voice to listen to when the bell rings."
+          "Directorate sponsors offered Kaito a marble tower in Lumen and a glass hall in Skyreach.",
+          "He turned both down the same afternoon and rented plain floors beside the Pokémon Centers.",
+          "Any kid off the rail line can drill EVs here without signing a sponsor's contract.",
+          "Borrow your strength from a patron, he says, and you forget whose voice to trust."
         ],
         post_ch13: [
-          "Sovereign Valen once offered Kaito a permanent seat in Crownhaven's upper council after AF 285. Kaito handed back his Captain's shoulder-cord instead.",
-          "Building open dojos inside Zenith's own cities was his quiet answer: teach ten thousand trainers to think on their feet before anyone can order them to stand down."
+          "Crownhaven's High Council offered Kaito a permanent seat after AF 285.",
+          "He handed back his Captain's shoulder-cord instead and opened dojos across Zenith.",
+          "Teaching trainers to think on their feet was his answer before anyone could seal the gates."
         ]
       },
       OSSARIA: {
-        title: "Stance III — Dust on the Borderline (Ossaria)",
+        title: "Stance III: Dust on the Borderline (Ossaria)",
         pre_ch13: [
-          "If you ask the Duneholt caravan guides, Kaito still walks the sandstone roads east of Cragholm alone every autumn with Sawk and Lucario at his heels.",
-          "He checks the cisterns, drills the miners' apprentices, and leaves a fresh rack of Power Weights before heading back to the coast.",
-          "Once an apprentice asked why he checked the border cairns at dusk. Kaito only said a soldier who forgets the ground he marched over shouldn't teach anyone how to stand."
+          "Duneholt guides say Kaito still walks east of Cragholm every autumn with Sawk and Lucario.",
+          "He checks the cisterns, drills miners' apprentices, and leaves fresh Power Weights behind.",
+          "Asked why he walks border cairns at dusk, he said a soldier must remember the ground he held."
         ],
         post_ch13: [
-          "Marrowgate lay out past Ossaria's eastern ridge — scrubbed from every official map in AF 285, except the one Kaito carries in his head.",
-          "Every autumn he still walks that ridge with Sawk and Lucario, then comes straight back to Cragholm and Duneholt to drill the next generation twice as hard."
+          "Marrowgate lay past Ossaria's eastern ridge, scrubbed from every official map in AF 285.",
+          "Every autumn Kaito still walks that ridge, then returns to Cragholm to drill the next wave."
         ]
       },
       NADIR: {
-        title: "Stance IV — The Pit Beneath the Lifts (Nadir)",
+        title: "Stance IV: The Pit Beneath the Lifts (Nadir)",
         pre_ch13: [
-          "Down here in Nadir, Accord badges don't buy much respect — unless the badge came off Kaito Ren's belt.",
-          "Years ago he walked into Ironreach's underground pit with zero Wardguard escorts, fought six pit-champions back-to-back without using his ace, and bought out the fighters' debts.",
-          "He turned a rigged wager-ring into a public training floor. Even Mother Gutter's runners wipe their boots before stepping onto Kaito's crimson mat."
+          "Down here in Nadir, Accord seals buy little trust unless they came off Kaito Ren's belt.",
+          "Years ago he walked into Ironreach's pit alone and fought six pit-champions without his ace.",
+          "He bought out the fighters' debts and turned a rigged wager-ring into a public floor.",
+          "Even Mother Gutter's runners wipe their boots before stepping onto Kaito's crimson mat."
         ],
         post_ch13: [
           "When the Mandate locked the lifts, Kaito's Nadir dojos stayed lit on hand-cranked lamps.",
-          "He knew better than anyone what happens when the upper cities seal a gate on the people below. Here in Nadir, his mats are the one Accord promise nobody ever broke."
+          "He knew what happens when upper cities seal a gate. Here, his mats kept their promise."
         ]
       },
       ASHKAAR: {
-        title: "Stance V — Tempered Without Breaking (Ashkaar)",
+        title: "Stance V: Tempered Without Breaking (Ashkaar)",
         pre_ch13: [
-          "Brann Holloway and Kaito Ren used to spar in Cindervault's slag-yard until their knuckles split. Brann forged the iron weights still stacked in our corner.",
-          "Kaito calls Ashkaar's lesson 'Temper': raw effort without precision just burns a Pokémon out. That is why every Stance Master here isolates one single stat cleanly.",
-          "Measure the fire, he says. Strength that cannot stop on a dime is only weight falling downhill."
+          "Brann Holloway and Kaito used to spar in Cindervault's yard until their knuckles split.",
+          "Brann forged the iron weights stacked in our corner. Kaito calls Ashkaar's lesson Temper.",
+          "Raw effort without aim just burns a team out, so each Stance Master drills one stat cleanly.",
+          "Measure the fire, Kaito says. Force that can't stop on a dime is just weight falling downhill."
         ],
         post_ch13: [
           "Brann always said Kaito fought like a man trying to out-train a mistake he couldn't unmake.",
-          "After Lucent, we finally understood what Brann meant. Kaito forged these halls so no apprentice would ever mistake blind obedience for discipline."
+          "After Lucent we understood. He built these halls so obedience never replaces judgment."
         ]
       },
       ISENMAR: {
-        title: "Stance VI — The Quiet Watch (Isenmar)",
+        title: "Stance VI: The Quiet Watch (Isenmar)",
         pre_ch13: [
-          "Up in Rimeholt's frost, Kaito drilled the harbor watch through three winters without taking a single crown of northern stipends.",
-          "His Sawk used to stand motionless on the breakwater for six hours in sleet, just listening to the tide. Kaito said stillness is half of every strike.",
-          "Even when northern elders argued with the Accord, they kept Kaito's dojo stove burning day and night."
+          "Up in Rimeholt's frost, Kaito drilled the harbor watch three winters without taking pay.",
+          "His Sawk stood still on the breakwater six hours in sleet, listening to the tide.",
+          "Stillness is half of every strike, he told them. Northern elders kept his stove lit all night."
         ],
         post_ch13: [
-          "In Rimeholt, where people remember every lost ship by name, nobody mocked Kaito when Marrowgate came to light.",
-          "They looked at the fifteen years of quiet service he poured into every harbor and coal-town since AF 285, and kept the dojo stove burning for him anyway."
+          "In Rimeholt, where people remember every lost ship, nobody mocked Kaito over Marrowgate.",
+          "They weighed fifteen years of quiet service since AF 285 and kept his dojo stove burning."
         ]
       },
       ANTUMBRA: {
-        title: "Stance VII — Weight of the Seal (Antumbra)",
+        title: "Stance VII: Weight of the Seal (Antumbra)",
         pre_ch13: [
-          "Lucent's scholars study the mind; Gravenmoor's lantern-keepers tend the dead. Yet Kaito insisted Antumbra needed open proving mats more than anywhere.",
-          "His Lucario reads aura the way Antumbra's Wardens read echoes. Some nights, the disciples say, Lucario pauses at the threshold as if listening for a knock that never comes.",
-          "Kaito carved a single line onto this hall's cedar beam: 'Train until your judgment is heavier than any seal.'"
+          "Lucent studies the mind and Gravenmoor tends the dead, yet Kaito built open mats here too.",
+          "His Lucario reads aura like Wardens read echoes, pausing at doors as if waiting on a knock.",
+          "He carved one line on our cedar beam: Train until your judgment outweighs any seal."
         ],
         post_ch13: [
-          "In Lucent, with the ledger open in front of him, Kaito didn't hide behind anybody's order or his years of service. He named Marrowgate, and he named the year.",
-          "And look at the cedar beam above this ring — he carved that vow fifteen years before anyone else knew why: 'Train until your judgment is heavier than any seal.'"
+          "In Lucent, with the ledger open, Kaito hid behind nobody. He named Marrowgate and the year.",
+          "He carved that vow fifteen years before anyone knew why: judgment must outweigh any seal."
         ]
       },
       CROWNHAVEN: {
-        title: "Stance VIII — The Unbound Ring (Crownhaven)",
+        title: "Stance VIII: The Unbound Ring (Crownhaven)",
         pre_ch13: [
-          "Right beneath Crownhaven's crystal spires, Kaito leased the smallest timber hall on the avenue and painted the floor the exact same crimson as Ferrow's cliffside ring.",
-          "Champions, rookies, refugees, and Festival challengers all warm up on the same cedar planks here.",
-          "Before the Festival bracket begins, Kaito still slips in at dawn to sweep the mat himself."
+          "Beneath Crownhaven's spires, Kaito leased the smallest timber hall on the avenue.",
+          "He painted its planks the exact crimson of Ferrow's cliffside ring for rookies and veterans.",
+          "Before the Festival bracket opens, Kaito still slips in at dawn to sweep the mat himself."
         ],
         post_ch13: [
-          "Through the Mandate and the war and every dark night over Crownhaven, Kaito's eighteen dojos never closed for a single day.",
-          "Trainers from every kingdom of Velmora stand shoulder to shoulder on these mats now. Whatever Kaito broke in AF 285, he spent fifteen years building a world strong enough to mend it."
+          "Through the Mandate and the war over Crownhaven, Kaito's eighteen dojos never shut once.",
+          "Trainers from every kingdom stand shoulder to shoulder here, mending what AF 285 broke."
         ]
       }
     }.freeze
@@ -181,7 +186,7 @@ module Prismfall
         power_item: "Power Bracer"
       },
       DEFENSE: {
-        name: "Master Bram",
+        name: "Master Gorin",
         stance: "Stone Stance (Defense EVs)",
         stat: :DEFENSE,
         stat_label: "Defense",
@@ -194,7 +199,7 @@ module Prismfall
         power_item: "Power Belt"
       },
       SPECIAL_ATTACK: {
-        name: "Master Lyra",
+        name: "Master Eira",
         stance: "Prism Focus (Sp. Atk EVs)",
         stat: :SPECIAL_ATTACK,
         stat_label: "Sp. Atk",
@@ -207,7 +212,7 @@ module Prismfall
         power_item: "Power Lens"
       },
       SPECIAL_DEFENSE: {
-        name: "Master Soren",
+        name: "Master Daichi",
         stance: "Still Water (Sp. Def EVs)",
         stat: :SPECIAL_DEFENSE,
         stat_label: "Sp. Def",
@@ -355,9 +360,9 @@ module Prismfall
     def self.talk_envoy(map_id)
       info = CITY_ENVOYS[map_id] || CITY_ENVOYS[111]
       city = info[:city]
-      pbMessage(_INTL("Welcome, challenger! I'm the Envoy for {1}'s Kaito Proving Dojo.", city))
+      pbMessage(_INTL("Welcome! I'm the Envoy for {1}'s Kaito Proving Dojo.", city))
       cmd = pbMessage(
-        _INTL("All six EV Stance Masters, our Power-Item Quartermaster, and our Sparring Ring are open free of charge. Step inside?"),
+        _INTL("Six EV Masters, our Power-Item counter, and the Sparring Ring are free. Step in?"),
         [_INTL("Enter {1} Dojo", city), _INTL("Inspect Party EVs"), _INTL("Not right now")],
         3
       )
@@ -421,7 +426,7 @@ module Prismfall
 
       loop do
         cmd = pbMessage(
-          _INTL("{1} Proving Dojo — Kaito's open floor. How may I assist your training? (Chronicles read: {2}/8)",
+          _INTL("{1} Proving Dojo. How can I help your training? (Chronicles: {2}/8)",
                 info[:city], seen_count),
           [
             _INTL("Heal my party"),
@@ -436,18 +441,18 @@ module Prismfall
         when 0
           $player.heal_party if $player
           pbMEPlay("Pkmn healing") rescue nil
-          pbMessage(_INTL("Your Pokémon are restored to full vigor. Step back onto the mats whenever you're ready!"))
+          pbMessage(_INTL("Your Pokémon are rested and ready. Step back onto the mats anytime."))
         when 1
           # he has told it: at the old story's Tribunal, or to you in the Athenaeum (340, the new Chapter 12)
           post_tribunal = ($game_variables && $game_variables[134].to_i >= 8) || (respond_to?(:pfm_get, true) && pfm_get(:kaito_marrowgate_told))
           lines = post_tribunal ? lore[:post_ch13] : lore[:pre_ch13]
-          pbMessage(_INTL("— {1} —", lore[:title]))
+          pbMessage(_INTL("{1}", lore[:title]))
           lines.each { |ln| pbMessage(_INTL("{1}", ln)) }
           seen_map[region] = true
           seen_count = seen_map.keys.length
         when 2
           if defined?(pfm_cutscene)
-            pbMessage(_INTL("Watch closely — this is how Warden Kaito Ren and his solo Lucario dismantle a 2-on-1 ambush!"))
+            pbMessage(_INTL("Watch closely. This is how Kaito and his Lucario break a two-on-one ambush."))
             pfm_cutscene(:CH01_KAITO_DOJO_SAKUGA, preview: true)
           else
             pbMessage(_INTL("The Senior Disciple demonstrates Kaito's Five-Stance breathwork in silence."))
@@ -488,10 +493,10 @@ module Prismfall
       cfg = EV_MASTERS[stat_key]
       return if !cfg
       lv = training_level(5)
-      pbMessage(_INTL("I am {1}, keeper of {2}. Equip a {3} for +8 extra {4} EVs per KO!",
+      pbMessage(_INTL("{1}, {2}. Hold a {3} for +8 extra {4} EVs per KO.",
                       cfg[:name], cfg[:stance], cfg[:power_item], cfg[:stat_label]))
       cmd = pbMessage(
-        _INTL("Choose your {1} EV drill (Lv.{2}, zero-stall pure {1} squad):", cfg[:stat_label], lv),
+        _INTL("Pick your {1} EV drill (Lv.{2}, pure {1} squad):", cfg[:stat_label], lv),
         [
           _INTL("Quick Circuit (3 Pokémon · +{1} base EVs)", cfg[:quick_ev]),
           _INTL("Full Circuit (6 Pokémon · +{1} base EVs)", cfg[:full_ev]),
@@ -508,9 +513,9 @@ module Prismfall
       outcome = TrainerBattle.start_core(trainer)
       $player.heal_party if $player
       if outcome == 1
-        pbMessage(_INTL("Well fought! Your party has been healed on the mat. Check with the Quartermaster anytime to inspect exact EVs."))
+        pbMessage(_INTL("Well fought. Your party is healed; ask the Quartermaster to check EVs."))
       else
-        pbMessage(_INTL("No harm done — every stance begins with a stumble. Your party is healed and ready whenever you want another round."))
+        pbMessage(_INTL("No harm done. Every stance starts with a stumble. You're healed and ready."))
       end
     end
 
@@ -520,7 +525,7 @@ module Prismfall
     def self.talk_quartermaster
       loop do
         cmd = pbMessage(
-          _INTL("Kaito's Dojo Quartermaster at your service! Power gear, reset berries, and exact EV readouts."),
+          _INTL("Dojo Quartermaster here. Power gear, reset berries, and exact EV readouts."),
           [
             _INTL("Inspect Party EVs"),
             _INTL("Dojo Supply Counter (Power Items & EV Berries)"),
@@ -534,7 +539,7 @@ module Prismfall
           inspect_party_evs
         when 1
           pbPokemonMart(DOJO_MART_ITEMS,
-                        _INTL("All Power gear and EV-reset berries stocked at Kaito's dojo rate!"),
+                        _INTL("Power gear and EV-reset berries stocked at Kaito's dojo rate."),
                         _INTL("Need anything else for your training?"))
         when 2
           $player.heal_party if $player
@@ -561,7 +566,7 @@ module Prismfall
       return if idx < 0 || idx >= $player.party.length
       pkmn = $player.party[idx]
       if pkmn.egg?
-        pbMessage(_INTL("That's still an Egg — hatch it first before hitting the mats!"))
+        pbMessage(_INTL("That's still an Egg. Hatch it first before hitting the mats!"))
         return
       end
       hp  = pkmn.ev[:HP].to_i
@@ -572,7 +577,7 @@ module Prismfall
       spe = pkmn.ev[:SPEED].to_i
       tot = hp + atk + dfn + spa + spd + spe
       rem = [Pokemon::EV_LIMIT - tot, 0].max
-      pbMessage(_INTL("{1} (Lv.{2}) — Total EVs: {3}/{4} ({5} remaining)\nHP: {6} | Atk: {7} | Def: {8}\nSpA: {9} | SpD: {10} | Spe: {11}",
+      pbMessage(_INTL("{1} (Lv.{2}) EVs: {3}/{4} ({5} left)\nHP: {6} | Atk: {7} | Def: {8}\nSpA: {9} | SpD: {10} | Spe: {11}",
                       pkmn.name, pkmn.level, tot, Pokemon::EV_LIMIT, rem,
                       hp, atk, dfn, spa, spd, spe))
     end
@@ -585,7 +590,7 @@ module Prismfall
       exp_lv = [[cap - 2, 12].max, 96].min
       tac_lv = [[cap - 1, 15].max, 98].min
       cmd = pbMessage(
-        _INTL("Ready to test your steel? Current badge cap is Lv.{1}. Pick your sparring drill:", cap),
+        _INTL("Ready to test your steel? Badge cap is Lv.{1}. Pick your sparring drill:", cap),
         [
           _INTL("Exp Surge Drill (3x Audino/Blissey · Lv.{1})", exp_lv),
           _INTL("Tactical Martial Spar (4-Mon Balanced Team · Lv.{1})", tac_lv),
@@ -647,9 +652,9 @@ module Prismfall
         Prismfall::DojoMentor.record_spar_win if won && defined?(Prismfall::DojoMentor)   # Open Mats (044b)
         $player.heal_party if $player
         if won
-          pbMessage(_INTL("Outstanding bout! Your team held the ring cleanly. Full heal on the house."))
+          pbMessage(_INTL("Strong bout! Your team held the ring cleanly. Full heal on the house."))
         else
-          pbMessage(_INTL("Good spar — that's what the proving floor is for. Healed you right back up!"))
+          pbMessage(_INTL("Good spar. That's what the proving floor is for. Healed you right back up."))
         end
       end
     end

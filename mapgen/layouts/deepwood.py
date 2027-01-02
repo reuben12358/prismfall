@@ -103,8 +103,10 @@ def deepwood():
         {'cond': {'self': 'A'}}]})
     # Shelly's cameo sidequest "Lost in the Gossamer" (CAMEOS.md 1): S181 CAMEO_SHELLY_DONE, V123 CAMEO_QUESTS_DONE
     struggle = "pbReceiveItem(:BUGGEM)"         # item_curve.yaml (was BRIGHTPOWDER)
-    shelly_end = [say('SHELLY', 'neutral', "You stepped straight through that glass shimmer and calmed it down. Where I'm from, when a wood starts turning wrong like this, nobody walks back out without losing something."),
-                  say('SHELLY', 'happy', "Before I go, could we have one practice battle? Doubles? I'm supposed to be good at this and I don't want to be rusty when I get home."),
+    shelly_end = [say('SHELLY', 'neutral', "You walked straight through that shimmer and calmed it down like it was nothing."),
+                  say('SHELLY', 'sad', "Where I'm from, when a wood goes wrong like that, nobody leaves without losing something."),
+                  say('SHELLY', 'happy', "Before I head back, could we have one practice battle? Doubles, if you don't mind?"),
+                  say('SHELLY', 'blush', "I'm supposed to be good at this, and I don't want to be rusty when I get home."),
                   {'if': 'Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true, field: :SILKWOOD)',
                    'then': [
                        say('SHELLY', 'happy', "Your forest sounds like home used to, before the city got sick. Look after it?"),
@@ -114,18 +116,20 @@ def deepwood():
                        "She steps into the pond's reflection and is gone. One pink ribbon floats on the water.", {'selfswitch': ['A', True]}],
                    'else': [
                        {'script': '$player.heal_party'},
-                       say('SHELLY', 'sad', "Oh no, I'm sorry, I didn't mean to go that hard. Let them rest. I'll be right here when you want another try.")]}]
+                       say('SHELLY', 'panic', "Oh no, I'm sorry! I didn't mean to go that hard. Here, let your team rest."),
+                       say('SHELLY', 'sad', "I'll stay right by the pond until you're ready to try again.")]}]
     E.append({'type': 'event', 'name': 'Shelly', 'at': P['shelly'], 'pages': [
         {'graphic': {'sprite': 'NPC 11', 'dir': 'left'}, 'commands': [
             {'if': key(525, 'MASQ'), 'then': shelly_end, 'else': [
-                {'if': key(525, 'SHELLY'), 'then': [say('SHELLY', 'sad', "The pond's behind that shimmer. I can't go near it. You can, can't you?")], 'else': [
+                {'if': key(525, 'SHELLY'), 'then': [say('SHELLY', 'sad', "The pond's past that glass shimmer. I can't get through it. You can, can't you?")], 'else': [
                     {'script': 'Pokemon.play_cry(:CATERPIE) rescue nil'},
                     "A pink-haired girl is crouched in front of a Caterpie, bowing to it.",
-                    say('SHELLY', 'panic', "I'm so sorry, was this your leaf? I didn't know it was your leaf."),
-                    "\\pf[SHELLY,shocked,sweat]Shelly: Oh! A person! Um. Hello. Is this— this isn't the Rhodochrine Jungle, is it.",
-                    say('SHELLY', 'sad', "I looked into a pond at home and then I was looking OUT of this one. That was three days ago. The paths keep re-weaving."),
+                    say('SHELLY', 'panic', "I'm so sorry. Was this your leaf? I didn't know it was your leaf."),
+                    "\\pf[SHELLY,shocked,sweat]Shelly: Oh! A person! Um, hello. This... this isn't the Rhodochrine Jungle, is it?",
+                    say('SHELLY', 'sad', "I looked into a pond at home, and then I was looking out of this one."),
+                    say('SHELLY', 'sad', "That was three days ago. The paths keep re-weaving whenever I turn around."),
                     {'choices': ["I'll help you get back."], 'cancel': 1, 'branches': [[
-                        say('SHELLY', 'happy', "Really? You don't have to. I mean please do. I mean thank you."), setk(525, 'SHELLY')]]}]}]}]},
+                        say('SHELLY', 'happy', "Really? You don't have to. I mean, please do. I mean... thank you."), setk(525, 'SHELLY')]]}]}]}]},
         {'cond': {'self': 'A'}}]})
     E.append({'type': 'npc', 'name': 'Caterpie', 'at': P['caterpie'], 'sprite': 'Followers/CATERPIE', 'dir': 'right',
               'text': "The Caterpie is very solemnly eating its leaf. It has accepted the apology."})

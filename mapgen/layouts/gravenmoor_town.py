@@ -991,7 +991,7 @@ def build_380():
     # Gated on V136 < 4 (Kestrel went up to Vane Hall first; opens at V136 >= 4!)
     cathedral_pre = (
         f'if $game_variables[{V_CH15_STEP}].to_i < 4 && !(defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n'
-        '  pbMessage(_INTL("(The heavy oak cathedral doors are latched against the moor fog. Candles flicker behind the lead glass.)"))\n'
+        '  pbMessage(_INTL("The heavy oak cathedral doors are latched against the moor fog. Candles flicker behind the lead glass."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde (voice from the porch): Wait, ferry child. Kestrel went up the north-west hill to Vane Hall first — walk that house with him before you step into Morwen\'s nave."))\n'
         '  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\n'
         'else\n'
@@ -1047,13 +1047,13 @@ def build_380():
     louder_ruby = (
         f'if $game_variables[{V_CH15_STEP}].to_i == 2\n'
         '  pbSEPlay("Anim/HealBell", 65, 75) rescue nil\n'
-        '  pbMessage(_INTL("(Gravenmoor. Grey slate, candle-lanterns, and barrows knee-deep in fog. Faint grey echoes repeat quiet gestures along every lane.)"))\n'
-        '  pbMessage(_INTL("(At the gate stands an old man veiled in chips of mirror-glass: Archseer Dask.)"))\n'
+        '  pbMessage(_INTL("Gravenmoor. Grey slate, candle-lanterns, and barrows knee-deep in fog. Faint grey echoes repeat quiet gestures along every lane."))\n'
+        '  pbMessage(_INTL("At the gate stands an old man veiled in chips of mirror-glass: Archseer Dask."))\n'
         '  pbMessage(_INTL("\\\\pf[DASK,neutral]Dask: You came by the road. Good. Roads are honest. Mirrors are not."))\n'
         '  pbMessage(_INTL("\\\\pf[DASK,sad]Dask: The echoes are louder. Louder, the echoes. Since the Fault, since the boy came with his brass glove. Something behind the Glass is listening back."))\n'
         '  pbMessage(_INTL("\\\\pf[DASK,neutral]Dask: You still haven\'t looked back. Good. Keep not doing it. One day you\'ll have to decide whether that\'s a rule or a habit."))\n'
-        '  pbMessage(_INTL("(He walks off into the fog, and the fog doesn\'t seem to notice him go.)"))\n'
-        '  pbMessage(_INTL("(Further in, under a lit lantern on a pole, waits a pale woman in layered black lace: Warden Ysolde Ashgrave.)"))\n'
+        '  pbMessage(_INTL("He walks off into the fog, and the fog doesn\'t seem to notice him go."))\n'
+        '  pbMessage(_INTL("Further in, under a lit lantern on a pole, waits a pale woman in layered black lace: Warden Ysolde Ashgrave."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: You\'re the ferry child. I\'ve been waiting for you. And for him. He\'s come in on the white ship. He went straight up the hill."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde: Vane Hall. His home. Nobody\'s lived there since AF 290 except the dust and the... well. You\'ll see."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: The dead aren\'t gone here. They\'re just very bad at conversation."))\n'
@@ -1085,13 +1085,13 @@ def build_380():
     # POST-K6 MOOR'S-EDGE AUTORUN CONTROLLER (V136 == 7 -> plays once on stepping out of Hollow Cathedral!)
     moors_ruby = (
         f'if $game_variables[{V_CH15_STEP}].to_i == 7 && !(defined?(pfm?) && pfm?(:ch15_moors_edge))\n'
-        '  pbMessage(_INTL("(From the Cathedral steps, down at the edge of the moor in the fog: Kestrel walking fast. Ysolde catching him up with her lantern. You can\'t hear them. You can see them.)"))\n'
-        '  pbMessage(_INTL("(She holds out a Poké Ball. He looks at it. He takes it. Inside, for a second, a shape in a witch\'s hat.)"))\n'
-        '  pbMessage(_INTL("(She holds out a sealed letter. He looks at it for a long time. He doesn\'t take it. He walks on into the fog.)"))\n'
-        '  pbMessage(_INTL("(Ysolde stands there with the letter. Then she puts it inside her coat, very carefully, like something that could still break.)"))\n'
+        '  pbMessage(_INTL("From the Cathedral steps, down at the edge of the moor in the fog: Kestrel walking fast. Ysolde catching him up with her lantern. You can\'t hear them. You can see them."))\n'
+        '  pbMessage(_INTL("She holds out a Poké Ball. He looks at it. He takes it. Inside, for a second, a shape in a witch\'s hat."))\n'
+        '  pbMessage(_INTL("She holds out a sealed letter. He looks at it for a long time. He doesn\'t take it. He walks on into the fog."))\n'
+        '  pbMessage(_INTL("Ysolde stands there with the letter. Then she puts it inside her coat, very carefully, like something that could still break."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde (later, on the Cathedral steps): She made me swear. \'When he\'s ready.\' I don\'t think anyone is ever ready. I\'m sorry I waited."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde: I\'ll keep it. I\'m good at keeping things. It\'s the only thing I\'m good at."))\n'
-        '  pbMessage(_INTL("(Down in the barrows below the Lantern Hospice, someone is kneeling beside a plain headstone.)"))\n'
+        '  pbMessage(_INTL("Down in the barrows below the Lantern Hospice, someone is kneeling beside a plain headstone."))\n'
         '  pfm_set(:ch15_moors_edge) if defined?(pfm_set)\n'
         '  $game_self_switches[[380, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
@@ -1120,8 +1120,8 @@ def build_380():
     E.append(_make_npc(
         'Echo: Sweeping Woman', (40, 36), 'pf_reflection_shade', 'down',
         [
-            "(A faint grey echo of an old woman sweeps patiently across a stone step that isn't there anymore.)",
-            "(Her broom passes cleanly through the mist without moving a single fallen leaf.)",
+            "A faint grey echo of an old woman sweeps patiently across a stone step that isn't there anymore.",
+            "Her broom passes cleanly through the mist without moving a single fallen leaf.",
         ],
         opacity=160,
         route=['turn_left', 'wait 16', 'turn_down', 'wait 14', 'turn_right', 'wait 16', 'turn_down', 'wait 14'],
@@ -1129,7 +1129,7 @@ def build_380():
     E.append(_make_npc(
         'Echo: Child A', (45, 36), 'pf_reflection_shade', 'right',
         [
-            "(Two grey child echoes play a silent hopscotch game — the exact same three moves, over and over, for two hundred years.)",
+            "Two grey child echoes play a silent hopscotch game — the exact same three moves, over and over, for two hundred years.",
         ],
         opacity=155,
         route=['right', 'wait 12', 'down', 'wait 12', 'left', 'up', 'wait 18'],
@@ -1137,7 +1137,7 @@ def build_380():
     E.append(_make_npc(
         'Echo: Child B', (46, 39), 'pf_reflection_shade', 'up',
         [
-            "(The second child echo laughs without a sound and steps back to its chalk mark, waiting for the same turn to begin again.)",
+            "The second child echo laughs without a sound and steps back to its chalk mark, waiting for the same turn to begin again.",
         ],
         opacity=155,
         route=['up', 'wait 14', 'left', 'wait 12', 'right', 'down', 'wait 18'],
@@ -1146,13 +1146,13 @@ def build_380():
     # ECHO: ALDOUS WAVING AT THE BLANK WALL + AN_ALDOUS_DOOR RESOLUTION!
     aldous_ruby = (
         'if (defined?(pfm?) && pfm?(:an_aldous_done))\n'
-        '  pbMessage(_INTL("(Only a warm draft remains beside the weathered oak door leaning against the barrow wall. Aldous finally walked home.)"))\n'
+        '  pbMessage(_INTL("Only a warm draft remains beside the weathered oak door leaning against the barrow wall. Aldous finally walked home."))\n'
         'elsif (defined?(pfm?) && pfm?(:an_aldous_door_item) && pfm?(:an_aldous_plan))\n'
         '  if pbConfirmMessage(_INTL("Lean the old AF 211 oak door from Vane Hall against the exact spot marked on the Hospice plan?"))\n'
         '    pbSEPlay("Door enter", 85, 95) rescue nil\n'
-        '    pbMessage(_INTL("(You set the old oak door flush against the granite wall. Somewhere over Gravenmoor, a clock strikes six.)"))\n'
-        '    pbMessage(_INTL("(Aldous raises his translucent hand and waves at the door. Slowly, with a quiet creak of brass hinges, the door opens inward onto warm lamplight.)"))\n'
-        '    pbMessage(_INTL("(Aldous tips his hat to you — and steps through. The door closes behind him. He is the only echo in Gravenmoor that has ever left.)"))\n'
+        '    pbMessage(_INTL("You set the old oak door flush against the granite wall. Somewhere over Gravenmoor, a clock strikes six."))\n'
+        '    pbMessage(_INTL("Aldous raises his translucent hand and waves at the door. Slowly, with a quiet creak of brass hinges, the door opens inward onto warm lamplight."))\n'
+        '    pbMessage(_INTL("Aldous tips his hat to you — and steps through. The door closes behind him. He is the only echo in Gravenmoor that has ever left."))\n'
         '    pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde (softly): Oh. Oh, he\'s gone. That\'s — I\'ll miss him. Isn\'t that ridiculous. Nobody\'s ever left before."))\n'
         '    pfm_set(:an_aldous_done) if defined?(pfm_set)\n'
         '    pfm_take(:ALDOUS_OLD_DOOR) if defined?(pfm_take)\n'
@@ -1163,9 +1163,9 @@ def build_380():
         '    $game_map.need_refresh = true\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("(An echo of a cheerful bearded man in an old coat waves warmly at a completely blank granite wall.)"))\n'
+        '  pbMessage(_INTL("An echo of a cheerful bearded man in an old coat waves warmly at a completely blank granite wall."))\n'
         '  if (defined?(pfm?) && pfm?(:an_aldous_started))\n'
-        '    pbMessage(_INTL("(Ysolde\'s hint: Check the AF 211 town plan in the Lantern Hospice archive, and look for an old spare oak door in Vane Hall\'s music room cellar nook.)"))\n'
+        '    pbMessage(_INTL("Ysolde\'s hint: Check the AF 211 town plan in the Lantern Hospice archive, and look for an old spare oak door in Vane Hall\'s music room cellar nook."))\n'
         '  end\n'
         'end'
     )
@@ -1193,7 +1193,7 @@ def build_380():
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde: The wall looks terribly empty at six o\'clock now. Thank you for giving him his door back."))\n'
         'elsif !(defined?(pfm?) && pfm?(:an_aldous_started))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: This is Aldous. He died in AF 211. He\'d like to say hello."))\n'
-        '  pbMessage(_INTL("(The grey echo waves earnestly at the blank granite wall.)"))\n'
+        '  pbMessage(_INTL("The grey echo waves earnestly at the blank granite wall."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde: He\'s waving at where the door used to be. They do that."))\n'
         '  pbMessage(_INTL("Say hello to Aldous?"), [_INTL("Hello, Aldous.")], 1)\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,happy]Ysolde: Oh, he\'s delighted. He\'ll talk about that for decades."))\n'
@@ -1246,11 +1246,11 @@ def build_380():
     edda_ruby = (
         f'step = $game_variables[{V_CH15_STEP}].to_i\n'
         'if step == 7\n'
-        '  pbMessage(_INTL("(A squat old woman in a salt-stained sea-coat kneels at the plain A.G. stone, laying wet green kelp-flowers across the granite.)"))\n'
+        '  pbMessage(_INTL("A squat old woman in a salt-stained sea-coat kneels at the plain A.G. stone, laying wet green kelp-flowers across the granite."))\n'
         '  pbMessage(_INTL("\\\\pf[EDDA,neutral]Edda: Sprog."))\n'
         '  pbMessage(_INTL("\\\\pf[EDDA,neutral]Edda: I took you out on the night ferry. Brought you back on the last one. Tide\'s got a sense of humour."))\n'
         '  pbMessage(_INTL("\\\\pf[EDDA,neutral]Edda: She paid me in her Warden\'s ring. Hers. Off her own hand. I never sold it. Twenty different times I nearly did. Couldn\'t."))\n'
-        '  pbMessage(_INTL("(She holds it out: a heavy ring of black glass and silver. In the black glass, very faint, the same colourless chip as yours.)"))\n'
+        '  pbMessage(_INTL("She holds it out: a heavy ring of black glass and silver. In the black glass, very faint, the same colourless chip as yours."))\n'
         '  pbMessage(_INTL("\\\\pf[EDDA,sad]Edda: Her boy should have it. I\'m a coward about boys. You give it to him. When you think he\'ll not throw it in the sea."))\n'
         '  pfm_item(:MORWENS_RING, 1, "Morwen\'s Ring") if defined?(pfm_item)\n'
         '  pbMessage(_INTL("\\\\pf[EDDA,neutral]Edda (getting up, knees cracking): The Dovetail\'s at the Hindmoor staithe. Smuggling, these days, since they took my licence. Mail, medicine, the odd Warden. Come and see me."))\n'
@@ -1286,7 +1286,7 @@ def build_380():
         '  pbMessage(_INTL("\\\\pf[ODESSA,neutral]Odessa: Warden Anja Sorrel is held in the Ashkaar Siege Camp past the Glass Dunes. We\'ll fly over the lines; from the drop it\'s a short walk across the sands."))\n'
         '  pbMessage(_INTL("\\\\pf[ODESSA,neutral]Odessa: I don\'t land in camps. Camps shoot at things that land."))\n'
         '  if pbRgssExists?("Data/Map926.rxdata")\n'
-        '    ch = pbMessage(_INTL("Board Odessa\'s skiff for War 3: The Taken?"), [_INTL("Fly to the Glass Dunes (Map 926)"), _INTL("Resolve War 3 briefing here"), _INTL("Not yet")], 3)\n'
+        '    ch = pbMessage(_INTL("Board Odessa\'s skiff for War 3: The Taken?"), [_INTL("Fly to the Glass Dunes"), _INTL("Resolve War 3 briefing here"), _INTL("Not yet")], 3)\n'
         '    if ch == 0\n'
         '      pbSEPlay("Door enter", 85, 110) rescue nil\n'
         '      pbFadeOutIn do\n'
@@ -1810,13 +1810,13 @@ def build_383():
     kestrel_ruby = (
         f'vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\n'
         f'if $game_variables[{V_CH15_STEP}].to_i >= 4\n'
-        '  pbMessage(_INTL("(Only dust hangs in the entrance hall now. Kestrel is already waiting at the Cathedral altar.)"))\n'
+        '  pbMessage(_INTL("Only dust hangs in the entrance hall now. Kestrel is already waiting at the Cathedral altar."))\n'
         'elsif vstep == 0\n'
-        '  pbMessage(_INTL("(Kestrel stands in the entrance hall in his sponsor jacket, the brass Gauntlet on his left arm, staring up the stairs. He doesn\'t turn round.)"))\n'
+        '  pbMessage(_INTL("Kestrel stands in the entrance hall in his sponsor jacket, the brass Gauntlet on his left arm, staring up the stairs. He doesn\'t turn round."))\n'
         '  pbMessage(_INTL("\\\\pf[KESTREL,neutral]Kestrel: Go away."))\n'
-        '  pbMessage(_INTL("(He doesn\'t move. Neither do you.)"))\n'
+        '  pbMessage(_INTL("He doesn\'t move. Neither do you."))\n'
         '  pbMessage(_INTL("\\\\pf[KESTREL,angry]Kestrel: Fine. Don\'t touch anything."))\n'
-        '  pbMessage(_INTL("(The hall grandfather clock is stopped at 11:40. Faint clock-chimes whisper through the house — beginning in the West Parlour at 11:00.)"))\n'
+        '  pbMessage(_INTL("The hall grandfather clock is stopped at 11:40. Faint clock-chimes whisper through the house — beginning in the West Parlour at 11:00."))\n'
         'elsif vstep == 1\n'
         '  pbMessage(_INTL("\\\\pf[KESTREL,sad]Kestrel: ...Upstairs next. The Nursery clock stopped at 11:10."))\n'
         'elsif vstep == 2\n'
@@ -1827,15 +1827,15 @@ def build_383():
         '  # 5. HALL 11:40 FINALE!\n'
         '  pbSEPlay("Battle damage super", 90, 75) rescue nil\n'
         '  pfm_shake(5, 10, 14) if defined?(pfm_shake)\n'
-        '  pbMessage(_INTL("(11:40. The front door bangs violently open. Cold moor fog rolls across the parquet. Nobody comes through it. The grandfather clock pendulum shudders — and stops dead.)"))\n'
+        '  pbMessage(_INTL("11:40. The front door bangs violently open. Cold moor fog rolls across the parquet. Nobody comes through it. The grandfather clock pendulum shudders — and stops dead."))\n'
         '  pbMessage(_INTL("\\\\pf[KESTREL,sad]Kestrel (very quietly): She never came back. They said she was at the Festival. They said she did a terrible thing. Then they sold the horses."))\n'
-        '  pbMessage(_INTL("(Kestrel walks to the front door without looking at you.)"))\n'
+        '  pbMessage(_INTL("Kestrel walks to the front door without looking at you."))\n'
         '  pbMessage(_INTL("\\\\pf[KESTREL,neutral]Kestrel: Voss says it\'s all in the Cathedral. The whole night. Recorded. And I\'ve got a glove that can play it back."))\n'
         '  pbMessage(_INTL("\\\\pf[KESTREL,angry]Kestrel: Go and get your badge. I\'ll be waiting at the altar. You\'re going to watch it with me."))\n'
         f'  $game_variables[{V_CH15_STEP}] = 4 if $game_variables[{V_CH15_STEP}].to_i < 4\n'
         f'  $game_switches[{S_VANE_DONE}] = true\n'
         '  pfm_quest_done(:ch15_vane_hall) if defined?(pfm_quest_done)\n'
-        '  pbMessage(_INTL("(The Hollow Cathedral — Gravenmoor Gym 14 — is now open!)"))\n'
+        '  pbMessage(_INTL("The Hollow Cathedral — Gravenmoor Gym 14 — is now open!"))\n'
         '  $game_map.need_refresh = true\n'
         'end'
     )
@@ -1858,11 +1858,11 @@ def build_383():
     parlour_ruby = (
         'vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\n'
         'pbSEPlay("Anim/HealBell", 70, 95) rescue nil\n'
-        'pbMessage(_INTL("(11:00 — THE PARLOUR. A grey echo of a younger woman laughs warmly over a spread of playing cards beside the cold grate.)"))\n'
+        'pbMessage(_INTL("11:00 — THE PARLOUR. A grey echo of a younger woman laughs warmly over a spread of playing cards beside the cold grate."))\n'
         'pbMessage(_INTL("\\\\pf[KESTREL,sad]Kestrel (from the archway): ...She laughed. I forgot she did that."))\n'
         'if vstep < 1\n'
         '  pfm_set(:vane_step, 1) if defined?(pfm_set)\n'
-        '  pbMessage(_INTL("(Up the central staircase, a clock hand clicks forward to 11:10 in the Nursery.)"))\n'
+        '  pbMessage(_INTL("Up the central staircase, a clock hand clicks forward to 11:10 in the Nursery."))\n'
         'end'
     )
     E.append({
@@ -1881,14 +1881,14 @@ def build_383():
     nursery_ruby = (
         'vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\n'
         'if vstep < 1\n'
-        '  pbMessage(_INTL("(The nursery clock hands stand still at 11:10, waiting for the earlier echo in the West Parlour at 11:00.)"))\n'
+        '  pbMessage(_INTL("The nursery clock hands stand still at 11:10, waiting for the earlier echo in the West Parlour at 11:00."))\n'
         'else\n'
         '  pbSEPlay("Anim/HealBell", 70, 100) rescue nil\n'
-        '  pbMessage(_INTL("(11:10 — THE NURSERY. Morwen Vane sits in the rocking chair, reading aloud to a six-year-old boy in a nightshirt: a story about a gentle ferryman carrying lanterns across black water.)"))\n'
+        '  pbMessage(_INTL("11:10 — THE NURSERY. Morwen Vane sits in the rocking chair, reading aloud to a six-year-old boy in a nightshirt: a story about a gentle ferryman carrying lanterns across black water."))\n'
         '  pbMessage(_INTL("\\\\pf[KESTREL,panic]Kestrel (stopping dead in the doorway): That\'s my room. That\'s — don\'t touch that."))\n'
         '  if vstep < 2\n'
         '    pfm_set(:vane_step, 2) if defined?(pfm_set)\n'
-        '    pbMessage(_INTL("(Through the east archway, a pen scratches softly in the Study — 11:25.)"))\n'
+        '    pbMessage(_INTL("Through the east archway, a pen scratches softly in the Study — 11:25."))\n'
         '  end\n'
         'end'
     )
@@ -1908,16 +1908,16 @@ def build_383():
     sliver_ruby = (
         f'vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\n'
         f'if $game_variables[{V_CH15_STEP}].to_i < 4 && vstep < 3\n'
-        '  pbMessage(_INTL("(A hand-carved wooden model ferry sits on the windowsill. Something pale and glass-sharp glints behind its little tin lamp.)"))\n'
+        '  pbMessage(_INTL("A hand-carved wooden model ferry sits on the windowsill. Something pale and glass-sharp glints behind its little tin lamp."))\n'
         '  pbMessage(_INTL("\\\\pf[KESTREL,angry]Kestrel (sharply): I said don\'t touch that."))\n'
         'elsif !$game_self_switches[[383, @event_id, "A"]]\n'
-        '  pbMessage(_INTL("(Kestrel has left the nursery. Behind the little carved model ferry on the windowsill rests a pale splinter of colourless glass.)"))\n'
+        '  pbMessage(_INTL("Kestrel has left the nursery. Behind the little carved model ferry on the windowsill rests a pale splinter of colourless glass."))\n'
         '  pfm_item(:GLASSFALL_SLIVER, 1, "Glassfall Sliver") if defined?(pfm_item)\n'
         '  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n'
         '  $game_self_switches[[383, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         'else\n'
-        '  pbMessage(_INTL("(The little carved model ferry rests peacefully on the windowsill, its mast tilted toward the mist.)"))\n'
+        '  pbMessage(_INTL("The little carved model ferry rests peacefully on the windowsill, its mast tilted toward the mist."))\n'
         'end'
     )
     E.append({
@@ -1934,14 +1934,14 @@ def build_383():
     study_ruby = (
         'vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\n'
         'if vstep < 2\n'
-        '  pbMessage(_INTL("(The study clock holds at 11:25. Walk the Parlour (11:00) and Nursery (11:10) first so the night unfolds in order.)"))\n'
+        '  pbMessage(_INTL("The study clock holds at 11:25. Walk the Parlour (11:00) and Nursery (11:10) first so the night unfolds in order."))\n'
         'else\n'
         '  pbSEPlay("Anim/HealBell", 70, 105) rescue nil\n'
-        '  pbMessage(_INTL("(11:25 — THE STUDY. Morwen sits at the mahogany desk, writing a letter, crying without making a sound. She presses wax over the fold and writes on the front: \'Kestrel, when he\'s ready.\')"))\n'
-        '  pbMessage(_INTL("(Kestrel takes one quick step toward the desk — and the echo vanishes into dust.)"))\n'
+        '  pbMessage(_INTL("11:25 — THE STUDY. Morwen sits at the mahogany desk, writing a letter, crying without making a sound. She presses wax over the fold and writes on the front: \'Kestrel, when he\'s ready.\'"))\n'
+        '  pbMessage(_INTL("Kestrel takes one quick step toward the desk — and the echo vanishes into dust."))\n'
         '  if vstep < 3\n'
         '    pfm_set(:vane_step, 3) if defined?(pfm_set)\n'
-        '    pbMessage(_INTL("(Down the servants\' back stair to the south, hurried footsteps echo — 11:35.)"))\n'
+        '    pbMessage(_INTL("Down the servants\' back stair to the south, hurried footsteps echo — 11:35."))\n'
         '  end\n'
         'end'
     )
@@ -1961,14 +1961,14 @@ def build_383():
     servants_ruby = (
         'vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\n'
         'if vstep < 3\n'
-        '  pbMessage(_INTL("(The gallery clock points to 11:35. Complete the earlier echoes in order: 11:00 Parlour -> 11:10 Nursery -> 11:25 Study.)"))\n'
+        '  pbMessage(_INTL("The gallery clock points to 11:35. Complete the earlier echoes in order: 11:00 Parlour -> 11:10 Nursery -> 11:25 Study."))\n'
         'else\n'
         '  pbSEPlay("Anim/HealBell", 70, 90) rescue nil\n'
-        '  pbMessage(_INTL("(11:35 — THE SERVANTS\' STAIR. A maid\'s echo presses her palms against the tall pane: \'The Warden\'s not back yet. Ma\'am, the Warden\'s not back yet.\')"))\n'
-        '  pbMessage(_INTL("(From the darkened landing above, an old woman\'s sharp voice answers: \'Then lock the doors.\')"))\n'
+        '  pbMessage(_INTL("11:35 — THE SERVANTS\' STAIR. A maid\'s echo presses her palms against the tall pane: \'The Warden\'s not back yet. Ma\'am, the Warden\'s not back yet.\'"))\n'
+        '  pbMessage(_INTL("From the darkened landing above, an old woman\'s sharp voice answers: \'Then lock the doors.\'"))\n'
         '  if vstep < 4\n'
         '    pfm_set(:vane_step, 4) if defined?(pfm_set)\n'
-        '    pbMessage(_INTL("(In the central Entrance Hall, the great grandfather clock groans toward 11:40. Return to Kestrel in the hall.)"))\n'
+        '    pbMessage(_INTL("In the central Entrance Hall, the great grandfather clock groans toward 11:40. Return to Kestrel in the hall."))\n'
         '  end\n'
         'end'
     )
@@ -1987,7 +1987,7 @@ def build_383():
     # MUSIC ROOM: WARM TEACUP -> STATIC SINISTEA (ANTIQUE FORM) LV 64 ("V.H. AF 211")!
     sinistea_ruby = (
         'if !$game_self_switches[[383, @event_id, "A"]]\n'
-        '  pbMessage(_INTL("(A silver tea service rests beside the dust-sheeted grand piano. One porcelain cup is still warm. Stamped beneath the saucer rim: \'V.H. AF 211.\')"))\n'
+        '  pbMessage(_INTL("A silver tea service rests beside the dust-sheeted grand piano. One porcelain cup is still warm. Stamped beneath the saucer rim: \'V.H. AF 211.\'"))\n'
         '  if pbConfirmMessage(_INTL("Lift the warm Antique teacup?"))\n'
         '    Pokemon.play_cry(:SINISTEA, 1, 90, 100) rescue nil\n'
         '    pbMessage(_INTL("A swirl of violet tea rises out of the Antique cup — a wild Sinistea attacks!"))\n'
@@ -2006,7 +2006,7 @@ def build_383():
         '    $game_map.need_refresh = true\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("(The silver saucer bearing the \'V.H. AF 211\' authenticity mark now sits cool and quiet beside the piano.)"))\n'
+        '  pbMessage(_INTL("The silver saucer bearing the \'V.H. AF 211\' authenticity mark now sits cool and quiet beside the piano."))\n'
         'end'
     )
     E.append({
@@ -2019,15 +2019,15 @@ def build_383():
     # MUSIC ROOM CELLAR NOOK: OLD OAK DOOR FOR AN_ALDOUS_DOOR
     old_door_ruby = (
         'if (defined?(pfm?) && pfm?(:an_aldous_done))\n'
-        '  pbMessage(_INTL("(An empty patch of floor where the old oak cottage door used to lean.)"))\n'
+        '  pbMessage(_INTL("An empty patch of floor where the old oak cottage door used to lean."))\n'
         'elsif (defined?(pfm?) && pfm?(:an_aldous_door_item))\n'
-        '  pbMessage(_INTL("(You already took the old AF 211 oak door for Aldous.)"))\n'
+        '  pbMessage(_INTL("You already took the old AF 211 oak door for Aldous."))\n'
         'elsif (defined?(pfm?) && pfm?(:an_aldous_started))\n'
-        '  pbMessage(_INTL("(Leaning behind the music room bookshelves is a weathered AF 211 oak cottage door with brass hinges — matching the lane where Aldous still waves!)"))\n'
+        '  pbMessage(_INTL("Leaning behind the music room bookshelves is a weathered AF 211 oak cottage door with brass hinges — matching the lane where Aldous still waves!"))\n'
         '  pfm_item(:ALDOUS_OLD_DOOR, 1, "Old Oak Door") if defined?(pfm_item)\n'
         '  pfm_set(:an_aldous_door_item) if defined?(pfm_set)\n'
         'else\n'
-        '  pbMessage(_INTL("(An unhung weathered oak cottage door from AF 211 leans quietly against the wainscot.)"))\n'
+        '  pbMessage(_INTL("An unhung weathered oak cottage door from AF 211 leans quietly against the wainscot."))\n'
         'end'
     )
     E.append({
@@ -2039,7 +2039,7 @@ def build_383():
 
     # MORWEN VANE'S TROPHY CASE -> LIVE SCIZORITE MEGA STONE HOOK (design/TRIAL_EVENTS.yaml:424)!
     scizorite_ruby = (
-        'if $player && $player.badge_count >= 13\n'
+        'if $player && $player.badge_count >= 17\n'
         '  got = if defined?(pf_mega_stone)\n'
         '    pf_mega_stone(:SCIZORITE, "A red stone on a velvet stand. The card under it is in steady charcoal: FOR YSOLDE, WHEN THE CANDLES HOLD. - A.G.")\n'
         '  else\n'
@@ -2051,7 +2051,7 @@ def build_383():
         '    $game_map.need_refresh = true\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("Althea Greaves\'s velvet trophy stand holds a gleaming crimson Mega Stone. The card reads: \'FOR YSOLDE, WHEN THE CANDLES HOLD. - A.G.\' (Requires 13 Badges.)"))\n'
+        '  pbMessage(_INTL("Althea Greaves\'s velvet trophy stand holds a gleaming crimson Mega Stone. The card reads: \'FOR YSOLDE, WHEN THE CANDLES HOLD. - A.G.\' (Requires 17 Badges.)"))\n'
         'end'
     )
     E.append({
@@ -2179,7 +2179,7 @@ def build_384():
     ysolde_hospice_ruby = (
         f'step = $game_variables[{V_CH15_STEP}].to_i\n'
         'if step == 5 || step == 6\n'
-        '  pbMessage(_INTL("(Ysolde\'s lantern chair stands empty — she hurried back into the Hollow Cathedral\'s Living Nave.)"))\n'
+        '  pbMessage(_INTL("Ysolde\'s lantern chair stands empty — she hurried back into the Hollow Cathedral\'s Living Nave."))\n'
         'else\n'
         '  v = (defined?(pfm_add) ? pfm_add(:ysolde_hospice_visit, 1) : 1)\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,neutral]Ysolde: Quietly, please. I read to them every afternoon. Most can\'t hear me while the sun\'s up — late at night they become echoes for an hour, and then they can."))\n'
@@ -2212,7 +2212,7 @@ def build_384():
         'if (defined?(pfm?) && pfm?(:an_aldous_started) && !pfm?(:an_aldous_plan))\n'
         '  pfm_set(:an_aldous_plan) if defined?(pfm_set)\n'
         '  pbSEPlay("Mining reveal", 75, 105) rescue nil\n'
-        '  pbMessage(_INTL("(You note the exact position of Aldous\'s old doorway! Now check Vane Hall\'s music room for the spare AF 211 oak door.)"))\n'
+        '  pbMessage(_INTL("You note the exact position of Aldous\'s old doorway! Now check Vane Hall\'s music room for the spare AF 211 oak door."))\n'
         'end'
     )
     E.append({
@@ -2228,9 +2228,9 @@ def build_384():
         'pages': [{'trigger': 'action', 'commands': [{'script': archive_ruby}]}],
     })
 
-    # LIVE MIMIKIUMZ Z-CRYSTAL HOOK (design/TRIAL_EVENTS.yaml:429 — badges >= 13, bag-full-safe!)
+    # LIVE MIMIKIUMZ Z-CRYSTAL HOOK (design/TRIAL_EVENTS.yaml:429 — badges >= 16, bag-full-safe!)
     mimikiumz_ruby = (
-        'if $player && $player.badge_count >= 13\n'
+        'if $player && $player.badge_count >= 16\n'
         '  got = if defined?(pf_z_crystal)\n'
         '    pf_z_crystal(:MIMIKIUMZ, "Sewn into the belly of the rag doll, where its heart would be: a sliver of glass.")\n'
         '  else\n'
@@ -2242,7 +2242,7 @@ def build_384():
         '    $game_map.need_refresh = true\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("A worn Pikachu-shaped rag doll rests beside an empty cot. Something warm and crystalline glints inside its stitching. (Requires 13 Badges.)"))\n'
+        '  pbMessage(_INTL("A worn Pikachu-shaped rag doll rests beside an empty cot. Something warm and crystalline glints inside its stitching. (Requires 16 Badges.)"))\n'
         'end'
     )
     E.append({

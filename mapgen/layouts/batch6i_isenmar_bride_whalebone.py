@@ -1005,7 +1005,7 @@ def build_712():
         'else\n'
         '  pbMessage(_INTL("Juno clears her throat under the towering whale-rib arch and addresses your third Pokémon squarely:"))\n'
         '  pbMessage(_INTL("Juno: \'Your Majesty. Your sister\'s city is warm. I came to ask what it costs, and who pays.\'"))\n'
-        '  pbMessage(_INTL("(Your Pokémon sits straight up and looks at her properly for the first time.)"))\n'
+        '  pbMessage(_INTL("Your Pokémon sits straight up and looks at her properly for the first time."))\n'
         '  pbMessage(_INTL("Juno: ...It listened. Did you see? It *listened*!"))\n'
         f'  $game_switches[{S_JUNO_SPEECH3_712}] = true\n'
         'end'

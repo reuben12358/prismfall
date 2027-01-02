@@ -485,10 +485,10 @@ def build_681():
     P6A._warp_strip(E, 'East Road to Wallshadow Row', [(131, y) for y in range(38, 43)], 594, 2, 22, 'right', se='Door exit')
     P6A._warp_strip(E, 'NW Rainbow Stair to The Briarway', [(x, 0) for x in range(36, 41)], 693, 36, 116, 'up', se='Door exit')
 
-    # CANON HIDDEN MEGA STONE: BLASTOISINITE (`design/TRIAL_EVENTS.yaml` — behind the falls, Surf, badges >= 8!)
+    # CANON HIDDEN MEGA STONE: BLASTOISINITE (`design/TRIAL_EVENTS.yaml` — behind the falls, Surf, badges >= 16!)
     E.append(_mega_stone_event(
-        'Mega Stone: BLASTOISINITE', [61, 62], 'BLASTOISINITE', badge_req=8, hidden=True,
-        msg_locked='A cool cerulean prism-stone pulses behind the waterfall curtain... (Requires 8 Warden Seals.)',
+        'Mega Stone: BLASTOISINITE', [61, 62], 'BLASTOISINITE', badge_req=16, hidden=True,
+        msg_locked='A cool cerulean prism-stone pulses behind the waterfall curtain... (Requires 16 Warden Seals.)',
     ))
 
     # CANON SECRET: "Behind the falls, a cave where the rainbow is the wrong way round" (`S826`!)
@@ -1689,10 +1689,10 @@ def build_703():
         ],
     })
 
-    # CANON HIDDEN MEGA STONE: BEEDRILLITE (`design/TRIAL_EVENTS.yaml` — inside the hollow of the old hive tree, badges >= 9!)
+    # CANON HIDDEN MEGA STONE: BEEDRILLITE (`design/TRIAL_EVENTS.yaml` — inside the hollow of the old hive tree, badges >= 17!)
     E.append(_mega_stone_event(
-        'Mega Stone: BEEDRILLITE', [61, 40], 'BEEDRILLITE', badge_req=9, hidden=True,
-        msg_locked='Inside the amber hollow of the Old Hive Tree glints a wasp-striped Mega Stone... (Requires 9 Warden Seals.)',
+        'Mega Stone: BEEDRILLITE', [61, 40], 'BEEDRILLITE', badge_req=17, hidden=True,
+        msg_locked='Inside the amber hollow of the Old Hive Tree glints a wasp-striped Mega Stone... (Requires 17 Warden Seals.)',
     ))
 
     # CANON "THE FOREST IS A LOOM" — 3 Silk-Tension Resonance Anchors (`S541..S543`) unlocking Vault Shrine (`S831`)!

@@ -1922,7 +1922,7 @@ def build_verdance_280():
         {'type': 'warp', 'at': [71, 9], 'to': {'map': 285, 'x': 24, 'y': 60, 'dir': 'up'}},
         # REFINE_QUEUE L600: Clean two-way West Bridleway Gate <-> 700 The Hart's Run (138, 32..34, left)!
         {'type': 'sign', 'name': 'West Bridleway Sign', 'at': [5, 44], 'post': False,
-         'text': "WEST BRIDLEWAY — ← The Hart's Run (700) & The Hoarwood.\nRoyal Hunt Road toward Isenmar."},
+         'text': "WEST BRIDLEWAY — ← The Hart's Run & The Hoarwood.\nRoyal Hunt Road toward Isenmar."},
         {'type': 'warp', 'name': "West Bridleway to The Hart's Run 45", 'at': [0, 45],
          'to': {'map': 700, 'x': 138, 'y': 32, 'dir': 'left'}, 'se': 'Door exit'},
         {'type': 'warp', 'name': "West Bridleway to The Hart's Run 46", 'at': [0, 46],

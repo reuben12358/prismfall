@@ -32,11 +32,9 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map673.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
       else:
-      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers
-        and Wardens may pass once the road clears!'
+      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers and Wardens may pass once the road clears!'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: South Road to Wyrmtongue 2
@@ -49,11 +47,9 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map673.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
       else:
-      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers
-        and Wardens may pass once the road clears!'
+      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers and Wardens may pass once the road clears!'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: South Road to Wyrmtongue 3
@@ -66,11 +62,9 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map673.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
       else:
-      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers
-        and Wardens may pass once the road clears!'
+      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers and Wardens may pass once the road clears!'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: South Road to Wyrmtongue 4
@@ -83,11 +77,9 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map673.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
       else:
-      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers
-        and Wardens may pass once the road clears!'
+      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers and Wardens may pass once the road clears!'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: South Road to Wyrmtongue 5
@@ -100,11 +92,9 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map673.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
       else:
-      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers
-        and Wardens may pass once the road clears!'
+      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers and Wardens may pass once the road clears!'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: South Road to Wyrmtongue 6
@@ -117,11 +107,9 @@ events:
     commands:
     - if: pbRgssExists?("Data/Map673.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x\
-          \ = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 673\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
       else:
-      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers
-        and Wardens may pass once the road clears!'
+      - 'Legion Gate-Guard: The Wyrmtongue basalt causeway south to Glasswake is under heavy dragon-supply traffic. Only couriers and Wardens may pass once the road clears!'
       - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: Launch-Master Ilka Spar
@@ -134,11 +122,7 @@ events:
       dir: left
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Dragon-Flight Captain: You walked all the way up the basalt ramps of Cinder Cape Warfort!\
-        \ Care to test your heat-tolerance in a volcanic deck bout?\"))\nif pbConfirmMessage(_INTL(\"Accept the sparring battle?\"\
-        ))\n  if TrainerBattle.start(:COOLTRAINER_F, \"Ilka\")\n    pbMessage(_INTL(\"Dragon-Flight Captain: Fired in clean\
-        \ iron! No wonder Warden Sigrun talks about you.\"))\n  end\nelse\n  pbMessage(_INTL(\"Dragon-Flight Captain: Stand\
-        \ clear of the east grates when the Charizard wings take off!\"))\nend"
+    - script: "pbMessage(_INTL(\"Dragon-Flight Captain: You climbed Cinder Cape! Ready for a volcanic deck bout?\"))\nif pbConfirmMessage(_INTL(\"Accept the sparring battle?\"))\n  if TrainerBattle.start(:COOLTRAINER_F, \"Ilka\")\n    pbMessage(_INTL(\"Dragon-Flight Captain: Fired in clean iron! No wonder Warden Sigrun talks about you.\"))\n  end\nelse\n  pbMessage(_INTL(\"Dragon-Flight Captain: Stand clear of the east grates when the Charizard wings take off!\"))\nend"
 - type: event
   name: Legion Cinder-Medic
   at:
@@ -150,10 +134,7 @@ events:
       dir: down
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Legion Medic: Ash-dust clogs lungs and burns paws fast out on the cape. Let me cool your\
-        \ Pokémon down.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80,\
-        \ 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Legion Medic: Fit for the\
-        \ flight deck! Watch your footing on the iron grates over the magma channel.\"))\nend"
+    - script: "pbMessage(_INTL(\"Legion Medic: Ash-dust clogs lungs fast out here. Let me cool your Pokémon down.\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Legion Medic: Fit for the flight deck! Watch the iron grates over the magma channel.\"))\nend"
 - type: event
   name: Warfort Quartermaster
   at:
@@ -166,10 +147,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Quartermaster: Every dragon-barge, siege sling, and coal-sack bound for the Ashkaar Siege Camp in Ossaria stages right
-      here on Cinder Cape.'
-    - 'Quartermaster: From these basalt cliffs we see straight across the Ember Sea — and west all the way to the smoke over
-      Glasswake.'
+    - 'Quartermaster: Every barge, sling, and coal-sack bound for Ossaria stages on Cinder Cape.'
+    - 'Quartermaster: From these cliffs we see straight over the Ember Sea, and west to Glasswake.'
 - type: event
   name: Siege Gate Sentry
   at:
@@ -182,7 +161,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Sentry: Cinder Cape Warfort — the Dominion''s northeast iron fist. State your business and mind the molten moat.'
+    - 'Sentry: Cinder Cape Warfort, the Dominion''s iron fist. State your business and mind the moat.'
 - type: event
   name: Dragon-Handler
   at:
@@ -195,8 +174,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Dragon-Handler: Both cantilevered iron ramps catch the updraft off the Ember Sea. A Salamence leaps off that edge and
-      hits cloud-height in six heartbeats.'
+    - 'Dragon-Handler: Both iron ramps catch the warm updraft off the Ember Sea.'
+    - 'Dragon-Handler: A Salamence leaps that edge and hits cloud-height in six heartbeats.'
 - type: event
   name: Signal Telegrapher
   at:
@@ -209,8 +188,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Signal Telegrapher: Clack-clack-clack — supply tally from Glasswake''s furnaces, and a coded dispatch from the Dominar''s
-      Command Pavilion on the bone sands.'
+    - 'Signal Telegrapher: Clack-clack-clack. Supply tally from Glasswake''s furnaces.'
+    - 'Signal Telegrapher: Plus a coded dispatch from the Dominar''s camp out on the bone sands.'
 - type: event
   name: Cape Charizard
   at:
@@ -223,8 +202,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - se: Cries/CHARIZARD
-    - Charizard flares its wings over the Ember Sea updraft, tail-flame roaring orange against the dark basalt!
+    - Charizard flares its wings in the Ember Sea updraft, tail-flame roaring against dark basalt!
 - type: event
   name: Cape Salamence
   at:
@@ -237,8 +215,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SALAMENCE
-    - Salamence crouches along the cantilevered iron launch ramp, gazing west toward Ossaria's distant smoke!
+    - Salamence crouches on the cantilevered iron ramp, gazing west toward Ossaria's smoke!
 - type: event
   name: Arsenal Torkoal
   at:
@@ -251,23 +228,23 @@ events:
     trigger: action
     move: fixed
     commands:
-    - se: Cries/TORKOAL
-    - Torkoal puffs thick amber furnace-smoke beside the siege bonfire, warming the iron drawbridge chains!
+    - Torkoal puffs thick amber smoke by the siege bonfire, warming the iron drawbridge chains!
 - type: sign
   name: Cinder Cape Gate Sign
   at:
   - 28
   - 47
   post: false
-  text: CINDER CAPE WARFORT — Ashkaar Dragonfire Dominion Staging Fortress. ↑ Citadel Keep & Logistics · → Ember Sea Dragon
-    Launch Ramps · ↓ The Wyrmtongue.
+  commands:
+  - 'CINDER CAPE WARFORT: Ashkaar Dragonfire Dominion Staging Fortress.'
+  - ↑ Citadel Keep & Logistics  |  → Ember Sea Launch Ramps  |  ↓ The Wyrmtongue.
 - type: sign
   name: Launch Ramp Warning
   at:
   - 60
   - 26
   post: false
-  text: DRAGON LAUNCH DECK — Clear all iron grates during updraft launches. Look east across the Ember Sea.
+  text: 'DRAGON LAUNCH DECK: Clear all iron grates during updraft launches.'
 - type: item
   name: Item 927 DragonFang
   at:

@@ -528,7 +528,7 @@ def build_822(Lr_821=None):
     ))
 
     # 6. Underwater Lore Tablet & Collectibles
-    E.append(P6A._sign('Sunken Street Marker', [32, 14], 'AURELIA OUTER QUAY — "Three hundred years beneath the Hallow Strait. Westward lies the Gate of Drowned Spires (824)."'))
+    E.append(P6A._sign('Sunken Street Marker', [32, 14], 'AURELIA OUTER QUAY — "Three hundred years beneath the Hallow Strait. Westward lies the Gate of Drowned Spires."'))
     E.append(P6A._item_ball([32, 9], 'RELICGOLD', 'Item 822 RelicGold'))
     E.append(P6A._item_ball([55, 42], 'BIGPEARL', 'Item 822 BigPearl'))
     E.append(P6A._hidden_item([10, 41], 'WATERSTONE', 'Hidden 822 WaterStone'))
@@ -767,7 +767,7 @@ def build_824():
     # 3. Sahar's Brass Dive-Bell Winch at Arrival Terrace (returns cleanly to 424 Underveil Sump Docks at (23, 27)!)
     winch_824_rb = (
         'pbMessage(_INTL("SAHAR\'S BRASS DIVE-BELL WINCH — Thick steel hawser rises into the sunlit green water toward Underveil\'s Sump Docks."))\n'
-        'if pbConfirmMessage(_INTL("Signal Edda to winch you back up to Underveil - Sump Docks (424)?"))\n'
+        'if pbConfirmMessage(_INTL("Signal Edda to winch you back up to Underveil - Sump Docks?"))\n'
         '  pbSEPlay("Door exit", 80, 100)\n'
         '  pbFadeOutIn do\n'
         '    $PokemonGlobal.diving = false if $PokemonGlobal\n'
@@ -838,11 +838,11 @@ def build_824():
                 'if n > 0\n'
                 f'  $game_variables[{V_BREATH}] = 30\n'
                 '  pbMessage(_INTL("Drained water from the Air Halls above has formed #{n}/3 pressurized air pockets down here! Breath refilled."))\n'
-                '  if pbConfirmMessage(_INTL("Swim straight up the open floodgate shaft into Aurelia - Air Halls (825)?"))\n'
+                '  if pbConfirmMessage(_INTL("Swim straight up the open floodgate shaft into Aurelia - Air Halls?"))\n'
                 + '    ' + P6A._transfer_rb(825, 24, 34, 'up', se='Door enter').replace('\n', '\n    ') + '\n'
                 '  end\n'
                 'else\n'
-                '  pbMessage(_INTL("A sealed bronze drainage shaft drops down from the Air Halls (825) overhead. Opening floodgates above will release air pockets here."))\n'
+                '  pbMessage(_INTL("A sealed bronze drainage shaft drops down from the Air Halls overhead. Opening floodgates above will release air pockets here."))\n'
                 'end'
             ),
         }]}],
@@ -917,24 +917,41 @@ def build_824():
     # 9. Canonical Post-Gym-16 Cameo "Deliverer": Amaria + Titania Double Battle (`design/CAMEOS.md` §6, `S186`)!
     deliverer_rb = (
         f'if $game_switches[{S_DELIVERER_DONE}]\n'
-        '  pbMessage(_INTL("The flooded Gilder gallery is hushed and rippling softly. Amaria and Titania have already gone home through the Glass."))\n'
+        '  pbMessage(_INTL("The flooded gallery lies still. Amaria and Titania have already gone home."))\n'
         'elsif !$player || $player.badge_count < 16\n'
-        '  pbMessage(_INTL("A faint, clear song echoes across the flooded lower gallery beside a gentle Lapras. (Edda\'s divers say this sanctuary awakens after Gym 16.)"))\n'
+        '  pbMessage(_INTL("\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song."))\n'
+        '  pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: Leave her be. Come back once Underveil\'s sixteenth badge is behind you."))\n'
         'else\n'
-        '  pbMessage(_INTL("\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania. This city isn\'t dead. It\'s *waiting*."))\n'
-        '  pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: Don\'t romanticise a drowned tyrant\'s vault, Amy. ...Wait. Another challenger? Let\'s see if you deserve to walk deeper."))\n'
-        '  if pbConfirmMessage(_INTL("Accept Amaria & Titania\'s Double Battle on :WATER_SURFACE?"))\n'
+        '  pbMessage(_INTL("\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania. This drowned city isn\'t dead. It\'s waiting."))\n'
+        '  pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned stone, Amy. You know what still water does to you."))\n'
+        '  pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole, prove it against us first."))\n'
+        '  if pbConfirmMessage(_INTL("Accept Amaria & Titania\'s Double Battle on Water Surface?"))\n'
         '    setBattleRule("field", :WATER_SURFACE)\n'
         '    setBattleRule("canLose")\n'
         '    if TrainerBattle.start(:FESTIVAL_AMARIA, "Amaria", 1, :FESTIVAL_TITANIA, "Titania", 1)\n'
+        '      if defined?(Prismfall::Ledger)\n'
+        '        f1 = Prismfall::Ledger.record_cameo(:FESTIVAL_AMARIA)\n'
+        '        f2 = Prismfall::Ledger.record_cameo(:FESTIVAL_TITANIA)\n'
+        '        pbMessage(_INTL("\\\\se[]New names were written in the Ledger: Amaria & Titania.")) if f1 || f2\n'
+        '      end\n'
         f'      $game_switches[{S_DELIVERER_DONE}] = true\n'
+        '      $game_variables[123] = $game_variables[123].to_i + 1\n'
         '      $game_map.need_refresh = true\n'
-        '      pbMessage(_INTL("\\\\pf[AMARIA,happy]Amaria: The water says you won. Take Deliverer\'s calf with you — and this Assault Vest. Keep listening for what waits behind the Glass."))\n'
+        '      pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: Good. You didn\'t buckle when the footing gave. Take this spare vest."))\n'
+        '      pbMessage(_INTL("\\\\pf[AMARIA,happy]Amaria: And take Deliverer\'s calf with you. She\'ll carry you out of a flood someday."))\n'
         '      pbReceiveItem(:ASSAULTVEST)\n'
+        '      pbReceiveItem(:TM99)\n'
         '      pbReceiveItem(:MYSTICWATER)\n'
-        '      pbAddPokemon(:LAPRAS, 65) if defined?(pbAddPokemon)\n'
+        '      if defined?(pbAddPokemon)\n'
+        '        lv = (defined?(Prismfall::EventMons) ? [65, Prismfall::EventMons.level_floor].max : 65)\n'
+        '        pk = Pokemon.new(:LAPRAS, lv)\n'
+        '        pk.name = "Deliverer"\n'
+        '        pk.calc_stats\n'
+        '        pbAddPokemon(pk)\n'
+        '      end\n'
         '    else\n'
-        '      pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: Sharp effort. Catch your breath and try us again whenever you\'re ready."))\n'
+        '      $player.heal_party if $player\n'
+        '      pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: You stood your ground longer than most. Catch your breath and come back."))\n'
         '    end\n'
         '  end\n'
         'end'
@@ -944,7 +961,7 @@ def build_824():
         'pages': [
             {'graphic': {'sprite': 'AMARIA', 'dir': 'left'}, 'trigger': 'action', 'commands': [{'script': deliverer_rb}]},
             {'if': {'switch': S_DELIVERER_DONE}, 'trigger': 'action', 'through': True,
-             'commands': ['Only ripples remain in the flooded Gilder hall where Amaria sang.']},
+             'commands': ['Only slow ripples remain in the flooded hall where Amaria sang.']},
         ],
     })
     E.append({
@@ -1190,8 +1207,8 @@ def build_825():
         'type': 'event', 'name': 'Floodgate Dive Hatch', 'at': [cx, 34],
         'pages': [{'trigger': 'action', 'through': True, 'commands': [{
             'script': (
-                'pbMessage(_INTL("A bronze floor-grate opens onto the flooded column shaft down to Aurelia - Drowned Spires (824)."))\n'
-                'if pbConfirmMessage(_INTL("Drop back into the Drowned Spires (824) through the air-pocket shaft?"))\n'
+                'pbMessage(_INTL("A bronze floor-grate opens onto the flooded column shaft down to Aurelia - Drowned Spires."))\n'
+                'if pbConfirmMessage(_INTL("Drop back into the Drowned Spires through the air-pocket shaft?"))\n'
                 + P6A._transfer_rb(824, 39, 47, 'down', se='Door enter') + '\n'
                 'end'
             ),
@@ -1208,7 +1225,7 @@ def build_825():
         '    setBattleRule("field", :WATER_SURFACE) if defined?(FieldEffects)\n'
         '    won = TrainerBattle.start(:FESTIVAL_AMARIA, "Amaria", 2, :FESTIVAL_TITANIA, "Titania", 2)\n'
         '    if won\n'
-        '      pbMessage(_INTL("\\\\pf[AMARIA,happy]Amaria: Stronger than ever! Deliverer is singing again."))\n'
+        '      pbMessage(_INTL("\\\\pf[AMARIA,happy]Amaria: You\'ve grown so steady. Listen... Deliverer is singing for you again."))\n'
         '      pbMessage(_INTL("\\\\pf[TITANIA,happy]Titania: Sharp blade, steady footing. Worth crossing the Glass twice for."))\n'
         '    else\n'
         '      $player.heal_party if $player\n'
@@ -1216,8 +1233,10 @@ def build_825():
         '    end\n'
         '  end\n'
         'elsif $player && $player.badge_count >= 16\n'
-        '  pbMessage(_INTL("\\\\pf[AMARIA,sad]Amaria: I followed a city under a city through the Glass. Drowned places call to me... and Aurelia isn\'t dead. It\'s waiting."))\n'
-        '  pbMessage(_INTL("\\\\pf[TITANIA,angry]Titania: And I followed her before she forgot how to surface. If you\'re the one who can walk through walls, prove the way back is safe."))\n'
+        '  pbMessage(_INTL("\\\\pf[AMARIA,sad]Amaria: I followed a city under a city through the Glass. Drowned places always call to me."))\n'
+        '  pbMessage(_INTL("\\\\pf[AMARIA,sad]Amaria: Listen closely to the arches. Aurelia isn\'t dead. It\'s waiting."))\n'
+        '  pbMessage(_INTL("\\\\pf[TITANIA,angry]Titania: And I came after her before she forgot how to surface again."))\n'
+        '  pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: You\'re the one who walks through Bleed Veils. Prove the way back is safe."))\n'
         '  if pbConfirmMessage(_INTL("Accept Amaria & Titania\'s Double Battle on the flooded basin?"))\n'
         '    setBattleRule("canLose")\n'
         '    setBattleRule("field", :WATER_SURFACE) if defined?(FieldEffects)\n'
@@ -1243,12 +1262,12 @@ def build_825():
         '      $game_map.need_refresh = true\n'
         '    else\n'
         '      $player.heal_party if $player\n'
-        '      pbMessage(_INTL("\\\\pf[AMARIA,sad]Amaria: Easy now — let me dry your team off. The tide will wait until you\'re ready to try again."))\n'
+        '      pbMessage(_INTL("\\\\pf[AMARIA,sad]Amaria: Easy now. Let me dry your team off. The tide can wait until you\'re ready again."))\n'
         '    end\n'
         '  end\n'
         'else\n'
         '  pbMessage(_INTL("\\\\pf[AMARIA,sad]Amaria: Listen to the water under these arches... a whole drowned kingdom holding its breath."))\n'
-        '  pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: Come back once you\'ve settled Underveil\'s sixteenth badge. Until then, let her listen in peace."))\n'
+        '  pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: Come back once Underveil\'s sixteenth badge is yours. Until then, let her breathe."))\n'
         'end'
     )
     E.append({
@@ -1678,7 +1697,7 @@ def build_826():
             'script': (
                 f'if $game_switches[{S_CH17_AURELIA_DONE}]\n'
                 '  pbMessage(_INTL("\\\\pf[NYX,sad]Nyx: Come on, sweetheart. Ysolde\'s waiting with lanterns up at the Moon Market, and Brann came down on the night lift."))\n'
-                '  if pbConfirmMessage(_INTL("Return with Nyx & Sahar straight to Underveil - Sump Docks (424)?"))\n'
+                '  if pbConfirmMessage(_INTL("Return with Nyx & Sahar straight to Underveil - Sump Docks?"))\n'
                 + '    ' + P6A._transfer_rb(424, 23, 27, 'up', se='Door exit').replace('\n', '\n    ') + '\n'
                 '  end\n'
                 'else\n'

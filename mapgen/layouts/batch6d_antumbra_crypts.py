@@ -600,25 +600,25 @@ def build_743():
     # CANONICAL CH13 BEAT: "Don't Look Back" (`V134 == 2 -> 3`, `S134`, `GO_LOOKING_BACK`)
     dont_look_rb = (
         f'if $game_variables[{V_CH13_STEP}].to_i == 2 && !$game_switches[{S_CH13_ANTUMBRA}]\n'
-        '  pbMessage(_INTL("(Behind you, very far, from the shore you left, a voice calls out.)"))\n'
+        '  pbMessage(_INTL("Behind you, very far, from the shore you left, a voice calls out."))\n'
         '  pbMessage(_INTL("Juno (far off): \\\\PN! \\\\PN, wait! It\'s me! I came the long way — wait for me! Please!"))\n'
-        '  pbMessage(_INTL("(It is her voice exactly. The catch in it. The way she says your name like a question.)"))\n'
+        '  pbMessage(_INTL("It is her voice exactly. The catch in it. The way she says your name like a question."))\n'
         '  pbMessage(_INTL("\\\\pf[DASK,neutral]Archseer Dask (ahead, not turning): Behind, welcome."))\n'
         '  ch = pbMessage(_INTL("The voice calls again from the Elowen shore."), [_INTL("Keep walking."), _INTL("Look back.")], 1)\n'
         '  if ch == 1\n'
         '    if pbConfirmMessage(_INTL("Look back?"))\n'
-        '      pbMessage(_INTL("(You turn. On the far shore there is no one. In the water at your feet, there is you, already walking back toward Elowen without looking round.)"))\n'
-        '      pbMessage(_INTL("(When you try to move, your feet move the wrong way.)"))\n'
+        '      pbMessage(_INTL("You turn. On the far shore there is no one. In the water at your feet, there is you, already walking back toward Elowen without looking round."))\n'
+        '      pbMessage(_INTL("When you try to move, your feet move the wrong way."))\n'
         '      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n'
         '        Prismfall.game_over(:GO_LOOKING_BACK)\n'
         '      end\n'
         '    else\n'
-        '      pbMessage(_INTL("(You keep your eyes forward. The voice calls twice more, then stops in the middle of your name.)"))\n'
+        '      pbMessage(_INTL("You keep your eyes forward. The voice calls twice more, then stops in the middle of your name."))\n'
         f'      $game_switches[{S_CH13_ANTUMBRA}] = true\n'
         f'      $game_variables[{V_CH13_STEP}] = 3\n'
         '    end\n'
         '  else\n'
-        '    pbMessage(_INTL("(You keep walking. The voice calls twice more, then stops in the middle of your name. Ahead, the twilight monoliths open onto Antumbra.)"))\n'
+        '    pbMessage(_INTL("You keep walking. The voice calls twice more, then stops in the middle of your name. Ahead, the twilight monoliths open onto Antumbra."))\n'
         f'    $game_switches[{S_CH13_ANTUMBRA}] = true\n'
         f'    $game_variables[{V_CH13_STEP}] = 3\n'
         '  end\n'
@@ -633,7 +633,7 @@ def build_743():
     # Archseer Dask standing on the North Monolith Terrace (ahead, facing north away from Elowen!)
     E.append(P6A._npc('Archseer Dask', [38, 12], 'DASK', 'up', [
         '\\pf[DASK,neutral]Archseer Dask: Once you\'re behind, you\'re behind. I said it twice. Remember that I said it twice.',
-        '\\pf[DASK,neutral]Archseer Dask: Everything flips across this threshold — water climbs uphill, shadows lean toward lamps, and type matchups turn inside out on :INVERSE.',
+        '\\pf[DASK,neutral]Archseer Dask: Everything flips across this threshold — water climbs uphill, shadows lean toward lamps, and type matchups turn inside out on Inverse Field.',
     ]))
 
     # Six-Winged Shadow Reflections (Giratina foreshadowing at water reflections — `pf_reflection_shade`!)
@@ -662,7 +662,7 @@ def build_743():
         '    pbReceiveItem(:SPELLTAG)\n'
         f'    $game_switches[{S_UMBRELLA_743}] = true\n'
         '  else\n'
-        '    pbMessage(_INTL("Man with Umbrella: Now it\'s raining sideways! Try thinking backwards — on :INVERSE, indoors is outdoors!"))\n'
+        '    pbMessage(_INTL("Man with Umbrella: Now it\'s raining sideways! Try thinking backwards — on Inverse Field, indoors is outdoors!"))\n'
         '  end\n'
         'end'
     )
@@ -677,7 +677,7 @@ def build_743():
     E.append(P6B._trainer_event(
         'Psychic Thaddeus', [22, 41], 'trainer_PSYCHIC_M', 'right',
         'PSYCHIC_M', 'Thaddeus',
-        'Psychic Thaddeus: Careful where you step on the Threshold — here on :INVERSE, every weakness flips on its head!',
+        'Psychic Thaddeus: Careful where you step on the Threshold — here on Inverse Field, every weakness flips on its head!',
         'Psychic Thaddeus: The roots are overhead. You get used to it. I haven\'t.',
         field='INVERSE', sight=3,
     ))
@@ -692,11 +692,11 @@ def build_743():
     # Field Rest Medic + Mirror-Writing Signs + Collectibles
     E.append(P6A._medic_npc(
         'Threshold Lantern-Keeper', [34, 48], 'NPC 07', 'right',
-        'Lantern-Keeper: The dusk at the Threshold drains teams fast, especially with :INVERSE flipping every type chart. Warm your hands by my brazier?',
+        'Lantern-Keeper: The dusk at the Threshold drains teams fast, especially with Inverse Field flipping every type chart. Warm your hands by my brazier?',
         'Lantern-Keeper: All restored! Remember Dask\'s rule as you walk north: never look back across the Glass.'
     ))
     E.append(P6A._sign('Threshold Crossroads Sign', [35, 42],
-                       'ANTUMBRA THRESHOLD (Borderland H, :INVERSE). ↑ Monolith Gateway & Widdershins Walk (755) · → Looking-Glass Wood (752) · ↓ Mirror Mere (742).'))
+                       'ANTUMBRA THRESHOLD (Borderland H, Inverse Field). ↑ Monolith Gateway & Widdershins Walk · → Looking-Glass Wood · ↓ Mirror Mere.'))
     E.append(P6A._sign('Mirror-Writing Signpost', [41, 24],
                        'MIRROR-WRITTEN SIGNPOST — Carved backwards: "KCAB KOOL TON OD." Read in the puddle at its foot: "DO NOT LOOK BACK."'))
     E.append(P6A._item_ball([10, 14], 'DUSKSTONE', 'Item 743 DuskStone'))
@@ -974,7 +974,7 @@ def build_768():
         'Lantern-Watcher: All steadied! Step west down the grand stair to walk the Dreaming Quarter.'
     ))
     E.append(P6A._sign('Dreaming Quarter Plaque', [30, 24],
-                       'THE DREAMING QUARTER (:BLEED) — Former lower canyon street of Cragholm. Walk gently among the sleepers\' mirages. ↑ Cragholm Rim Return (360).'))
+                       'THE DREAMING QUARTER (The Bleed) — Former lower canyon street of Cragholm. Walk gently among the sleepers\' mirages. ↑ Cragholm Rim Return.'))
     E.append(P6A._item_ball([58, 30], 'SPELLTAG', 'Item 768 SpellTag'))
     E.append(P6A._item_ball([33, 47], 'MOONSTONE', 'Item 768 MoonStone'))
     E.append(P6A._hidden_item([19, 13], 'MAXELIXIR', 'Hidden 768 MaxElixir'))
@@ -1221,10 +1221,10 @@ def build_804():
                            'Sableye twitches its jewel-bright eyes toward the looted grave-niche just above — it refuses to bite one glittering stone tucked among the shards!'))
     E.append(_hidden_mega_stone_event(
         804, [8, 12], 'SABLENITE',
-        'Among the gnawed gems in the looted grave-niche, a dark crystalline Mega Stone hums softly — requires 14 Warden Badges to claim.',
+        'Among the gnawed gems in the looted grave-niche, a dark crystalline Mega Stone hums softly — requires 16 Warden Badges to claim.',
         'Among the gnawed gems, one stone nobody has dared to bite.',
         'Only gnawed quartz splinters remain in the Sableye\'s grave-niche.',
-        req_badges=14, name='Mega Stone: SABLENITE',
+        req_badges=16, name='Mega Stone: SABLENITE',
     ))
 
     # CANON ALDOUS GRAVESTONE (`story/34_SCRIPT_CH15.md` L412!) + Revenant Lord Faraday + Verified PBS Trainer Umbra!
@@ -1237,7 +1237,7 @@ def build_804():
     E.append(P6B._trainer_event(
         'Channeler Umbra', [24, 24], 'trainer_CHANNELER', 'down',
         'CHANNELER', 'Umbra',
-        'Channeler Umbra: None walk the Barrow of the Wardens unweighed! Show the sleeping eighteen how you fight on :CAVE!',
+        'Channeler Umbra: None walk the Barrow of the Wardens unweighed! Show the sleeping eighteen how you fight on Cave!',
         'Channeler Umbra: Steady footsteps. Even the ancient lamps lean toward you — pass on to the Vigil Braziers and the Sanctum above.',
         field='CAVE', sight=3,
     ))
@@ -1389,10 +1389,10 @@ def build_805():
     # CENTERED VISIBLE MEGA STONE: `GENGARITE` on the Altar of the Nameless Warden `(19, 8)` (`TRIAL_EVENTS.yaml` L574!)
     E.append(_mega_stone_event(
         805, [19, 8], 'GENGARITE',
-        'On the Altar of the Nameless Warden, a violet-black Mega Stone gleams behind a quiet seal — requires 14 Warden Badges.',
+        'On the Altar of the Nameless Warden, a violet-black Mega Stone gleams behind a quiet seal — requires 17 Warden Badges.',
         'On the altar, a stone with a grin in it.',
         'Only pale candle-wax rests upon the Altar of the Nameless Warden.',
-        req_badges=14, name='Mega Stone: GENGARITE',
+        req_badges=17, name='Mega Stone: GENGARITE',
     ))
 
     # WEST ALCOVE: THE BELL OF AF 211 — Static `Bronzong "Six O'Clock"` (Lv 66, Heavy Metal, `story/34_SCRIPT_CH15.md` L412!)
@@ -1404,7 +1404,7 @@ def build_805():
         '  if pbConfirmMessage(_INTL("Wait for the six-o\'clock chime and strike the ancient bronze bell?"))\n'
         '    pbSEPlay("Bell", 85, 90) rescue pbSEPlay("Switch", 85, 100)\n'
         '    Pokemon.play_cry(:BRONZONG)\n'
-        '    pbMessage(_INTL("(BONG... Two crimson eyes snap open inside the bronze casting! Bronzong \\"Six O\'Clock\\" descends from the belfry!)"))\n'
+        '    pbMessage(_INTL("BONG... Two crimson eyes snap open inside the bronze casting! Bronzong \\"Six O\'Clock\\" descends from the belfry!"))\n'
         '    setBattleRule("field", :HOLLOW_CATHEDRAL)\n'
         '    setBattleRule("canLose")\n'
         '    pk = Pokemon.new(:BRONZONG, 66)\n'
@@ -1430,8 +1430,8 @@ def build_805():
 
     # CENTERED BARROW-DOOR INTO THE SKY `(18..20, 19)` -> LIVE WARP INTO **806 GIRATINA'S REVERSE DEPTHS** `(27, 46, 'up')`!
     barrow_door_rb = (
-        'pbMessage(_INTL("(In the center of the Sanctum floor lies a heavy stone trapdoor carved with six folded wings. It opens downward.)"))\n'
-        'pbMessage(_INTL("(Below your feet stretches an upside-down grey sky going down forever — and somewhere in that sky, something enormous is moving.)"))\n'
+        'pbMessage(_INTL("In the center of the Sanctum floor lies a heavy stone trapdoor carved with six folded wings. It opens downward."))\n'
+        'pbMessage(_INTL("Below your feet stretches an upside-down grey sky going down forever — and somewhere in that sky, something enormous is moving."))\n'
         'if pbConfirmMessage(_INTL("Descend through the Barrow-Door into Giratina\'s Reverse Depths?"))\n'
         f'  $game_variables[{V_CH15_STEP}] = 10 if $game_variables[{V_CH15_STEP}].to_i < 10\n'
         + '  ' + P6A._transfer_rb(806, 27, 46, 'up', se='Door enter').replace('\n', '\n  ') + '\n'
@@ -1695,12 +1695,12 @@ def build_806():
     # CENTERED HERO BOSS EVENT: GIRATINA (`Followers/GIRATINA_1` at exact `(27, 11)` -> `:GIRATINA_DEPTHS`!)
     giratina_806_rb = (
         f'if $game_switches[{S_CH15_GIRATINA}]\n'
-        '  pbMessage(_INTL("(Where the jagged crack bled grey light across the Reverse Depths, only calm twilight glass remains. Far away in the dark, Giratina watches the mended seam.)"))\n'
+        '  pbMessage(_INTL("Where the jagged crack bled grey light across the Reverse Depths, only calm twilight glass remains. Far away in the dark, Giratina watches the mended seam."))\n'
         'else\n'
         '  Pokemon.play_cry(:GIRATINA)\n'
-        '  pbMessage(_INTL("(The tear in the air stands wide open. Through it you can see the Hollow Cathedral nave, the candles, an altar step. Something pulls it wider from the other side.)"))\n'
-        '  pbMessage(_INTL("(A shape like a shadow with a crown of ribs drags itself halfway through the tear and turns its red eyes on you. Along its side gleams a long grey wound like glass.)"))\n'
-        '  if pbConfirmMessage(_INTL("Confront Giratina inside the torn Glass (:INVERSE, 3-bar Boss)?"))\n'
+        '  pbMessage(_INTL("The tear in the air stands wide open. Through it you can see the Hollow Cathedral nave, the candles, an altar step. Something pulls it wider from the other side."))\n'
+        '  pbMessage(_INTL("A shape like a shadow with a crown of ribs drags itself halfway through the tear and turns its red eyes on you. Along its side gleams a long grey wound like glass."))\n'
+        '  if pbConfirmMessage(_INTL("Confront Giratina inside the torn Glass (Inverse Field, 3-bar Boss)?"))\n'
         '    res = nil\n'
         '    if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n'
         '      res = Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)\n'
@@ -1711,13 +1711,13 @@ def build_806():
         '      res = [1, 4].include?($game_variables[1]) ? :yielded : :lost\n'
         '    end\n'
         '    if res && res != :lost && res != 2\n'
-        '      pbMessage(_INTL("(Giratina does not flee. It looks at you — the way the sea-beast in Isenmar looked at you, and the red one under the sand. It knows what you carry.)"))\n'
-        '      pbMessage(_INTL("(It turns its back on you, takes the edges of the tear in its claws, and pulls them shut, slowly, like a sailor mending a net. The grey light goes out.)"))\n'
-        '      pbMessage(_INTL("(The wound along its side does not close. It glides back into the dark with it still open. To the east, a silent rift opens toward The Hush.)"))\n'
+        '      pbMessage(_INTL("Giratina does not flee. It looks at you — the way the sea-beast in Isenmar looked at you, and the red one under the sand. It knows what you carry."))\n'
+        '      pbMessage(_INTL("It turns its back on you, takes the edges of the tear in its claws, and pulls them shut, slowly, like a sailor mending a net. The grey light goes out."))\n'
+        '      pbMessage(_INTL("The wound along its side does not close. It glides back into the dark with it still open. To the east, a silent rift opens toward The Hush."))\n'
         f'      $game_switches[{S_CH15_GIRATINA}] = true\n'
         f'      $game_variables[{V_CH15_STEP}] = 11 if $game_variables[{V_CH15_STEP}].to_i < 11\n'
         '    else\n'
-        '      pbMessage(_INTL("(Giratina coils back inside the flaring rift. Rest by the southern mirror flame and climb back onto the arena when ready.)"))\n'
+        '      pbMessage(_INTL("Giratina coils back inside the flaring rift. Rest by the southern mirror flame and climb back onto the arena when ready."))\n'
         '    end\n'
         '  end\n'
         'end'
@@ -1727,7 +1727,7 @@ def build_806():
         'pages': [
             {'graphic': {'sprite': 'Followers/GIRATINA_1', 'dir': 'down'}, 'trigger': 'action', 'commands': [{'script': giratina_806_rb}]},
             {'cond': {'switch': S_CH15_GIRATINA}, 'trigger': 'action', 'through': True,
-             'commands': ['(Only quiet, mended twilight glass hovers above the luminous octagon where Giratina closed the tear.)']},
+             'commands': ['Only quiet, mended twilight glass hovers above the luminous octagon where Giratina closed the tear.']},
         ],
     })
 
@@ -1739,18 +1739,18 @@ def build_806():
         f'elsif $game_switches[{S_LOOK_BACK_DONE}]\n'
         '  pbMessage(_INTL("The black glass pane stands silent now. Whatever called from behind it has stopped forever."))\n'
         'else\n'
-        '  pbMessage(_INTL("(At the far edge of the Depths, a pane of black glass stands on its own, like a door with no wall.)"))\n'
-        '  pbMessage(_INTL("(In it: Juno, waving and laughing from the Lucent stairs, calling your name. You know this picture. You have died in it.)"))\n'
+        '  pbMessage(_INTL("At the far edge of the Depths, a pane of black glass stands on its own, like a door with no wall."))\n'
+        '  pbMessage(_INTL("In it: Juno, waving and laughing from the Lucent stairs, calling your name. You know this picture. You have died in it."))\n'
         '  ch = pbMessage(_INTL("Look back?"), [_INTL("Don\'t."), _INTL("Look back.")], 1)\n'
         '  if ch == 1\n'
         '    pf_choose(:ch15_look_back, :yes) if defined?(pf_choose)\n'
         f'    $game_switches[{S_LOOK_BACK_DONE}] = true\n'
-        '    pbMessage(_INTL("(You look. Nothing happens to you. The reflection lowers her hand and steps aside. It isn\'t Juno.)"))\n'
+        '    pbMessage(_INTL("You look. Nothing happens to you. The reflection lowers her hand and steps aside. It isn\'t Juno."))\n'
         '    Prismfall::Ledger.start_ruin_route if defined?(Prismfall::Ledger) && Prismfall::Ledger.respond_to?(:start_ruin_route)\n'
         '  else\n'
         '    pf_choose(:ch15_look_back, :no) if defined?(pf_choose)\n'
         f'    $game_switches[{S_LOOK_BACK_DONE}] = true\n'
-        '    pbMessage(_INTL("(You walk past. Behind you the glass goes on calling — until it stops, and never starts again on this save.)"))\n'
+        '    pbMessage(_INTL("You walk past. Behind you the glass goes on calling — until it stops, and never starts again on this save."))\n'
         '  end\n'
         'end'
     )
@@ -1821,7 +1821,7 @@ def build_806():
         '    pbReceiveItem(:GRISEOUSORB)\n'
         '  end\n'
         f'  if $game_switches[{S_POSTGAME}] && pbRgssExists?("Data/Map910.rxdata")\n'
-        '    if pbConfirmMessage(_INTL("The post-game Distortion Core (910) answers through the mended seal. Step into the Core?"))\n'
+        '    if pbConfirmMessage(_INTL("The post-game Distortion Core answers through the mended seal. Step into the Core?"))\n'
         + '      ' + P6A._transfer_rb(910, 21, 38, 'up', se='Door enter').replace('\n', '\n      ') + '\n'
         '    end\n'
         '  else\n'
@@ -1834,7 +1834,7 @@ def build_806():
     # East Reversal Island: Optional Verified Inverse Mirror Duel (`[REFLECTION, "???"]`, Lv 66!)
     refl_806_rb = (
         'pbMessage(_INTL("\\\\pf[REFLECTION,neutral]Reflection: Look closely at your shadow here — in Giratina\'s Depths, your own strengths turn inside out."))\n'
-        'if pbConfirmMessage(_INTL("Challenge your Reflection on :INVERSE (Lv. 66)?"))\n'
+        'if pbConfirmMessage(_INTL("Challenge your Reflection on Inverse Field (Lv. 66)?"))\n'
         '  setBattleRule("field", :INVERSE)\n'
         '  setBattleRule("canLose")\n'
         '  TrainerBattle.start(:REFLECTION, "???")\n'
@@ -1855,7 +1855,7 @@ def build_806():
             '  pbFadeOutIn do\n'
             '    $player.heal_party if $player\n'
             '  end\n'
-            '  pbMessage(_INTL("Your Pokémon feel grounded and ready for the :INVERSE field ahead!"))\n'
+            '  pbMessage(_INTL("Your Pokémon feel grounded and ready for the Inverse Field ahead!"))\n'
             'end'
         )}]}],
     })

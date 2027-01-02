@@ -476,33 +476,33 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("\\pf[GARRET,neutral]Garret: ...You. Seen a girl, about this tall? Brown hair. Name''s Eden."))
-
-        pbMessage(_INTL("\\pf[GARRET,sad]Garret: Never mind. Nobody down here has. Good crowd in the Pit, though — my Lucario hasn''t stopped staring at Kaito''s."))'}
+    - {script: "pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: ...You. Seen a girl about this tall? Brown hair. Name's Eden.\"))\npbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: Never\
+        \ mind. Nobody down here has.\"))\npbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Good crowd in the Pit, though. My Lucario hasn't taken its eyes off Kaito's.\"\
+        ))"}
   - cond: {switch: 123}
     graphic: {sprite: GARRET, dir: left}
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[183]\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Talk less. Fight more. You held your own inside the chalk — I'll remember\
-        \ that.\"))\n  if $game_switches[160]\n    pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: Heard a rumor from a caravan runner — a girl matching Eden's description\
-        \ seen near the Quiet Towns out past Marrowgate. Dead end, maybe. Still worth walking.\"))\n    if pbConfirmMessage(_INTL(\"Garret: Before I head back down\
-        \ the shafts, give me one more bout. Full strength, Lv. 100?\"))\n      won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n           \
-        \   Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 2, field: :COLOSSEUM)\n            else\n              setBattleRule(\"canLose\")\n             \
-        \ setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n              TrainerBattle.start(:FESTIVAL_GARRET, \"Garret\", 2)\n            end\n  \
-        \    if won\n        pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: Heh. Kaito wasn't exaggerating about you. Take care of yourself, kid.\"))\n      else\n\
-        \        $player.heal_party if $player\n        pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Good scrap. Patch up and step back in whenever you want another\
-        \ round.\"))\n      end\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Walked out of a puddle in the lower shafts a week back. Looking\
-        \ for my sister. Eden.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: Kaito lent me a cot and let Lucario sweep the old Aurel shafts. Lucario sensed people\
-        \ sleeping behind the walls... not her. Just quiet sleepers.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,angry]Garret: Talk less. Fight more. Then we'll talk.\
-        \ Show me if this world's worth searching.\"))\n  if pbConfirmMessage(_INTL(\"Accept Garret's challenge in the Iron Pit?\"))\n    won = if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:cameo_battle)\n            Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 1, field: :COLOSSEUM)\n          else\n      \
-        \      setBattleRule(\"canLose\")\n            setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n            TrainerBattle.start(:FESTIVAL_GARRET,\
-        \ \"Garret\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: ...Alright. You don't fold. Kaito was right about this place.\"\
-        ))\n      pbReceiveItem(:BLACKBELT)\n      pbReceiveItem(:FOCUSSASH)\n      $game_switches[183] = true\n      $game_variables[123] = $game_variables[123].to_i\
-        \ + 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Keep those. If you ever hear word of a brown-haired girl\
-        \ named Eden, you know where to find me.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Hit harder\
-        \ next time. Catch your breath — I'm not moving till I check the deeper shafts.\"))\n    end\n  end\nend"}
+    - {script: "if $game_switches[183]\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: You held your own inside the chalk. Not many do. I'll remember that.\"))\n  if $game_switches[160]\n\
+        \    pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: A caravan runner mentioned a girl like Eden out past Marrowgate, near the Quiet Towns.\"))\n    pbMessage(_INTL(\"\
+        \\\\pf[GARRET,neutral]Garret: Probably another dead end. Still worth walking.\"))\n    if pbConfirmMessage(_INTL(\"Garret: Give me one more bout before I head back\
+        \ out. Full strength, Lv. 100?\"))\n      won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n              Prismfall.cameo_battle(:FESTIVAL_GARRET,\
+        \ \"Garret\", 2, field: :COLOSSEUM)\n            else\n              setBattleRule(\"canLose\")\n              setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n\
+        \              TrainerBattle.start(:FESTIVAL_GARRET, \"Garret\", 2)\n            end\n      if won\n        pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: Heh. Kaito\
+        \ wasn't exaggerating. Watch your back out there, kid.\"))\n      else\n        $player.heal_party if $player\n        pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret:\
+        \ Good scrap. Patch up and step back in whenever you want another round.\"))\n      end\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret:\
+        \ Walked out of a puddle in the lower shafts a week back. Looking for my sister. Eden.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: Kaito lent me a cot and\
+        \ let Lucario sweep the sealed shafts down below.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: It sensed people sleeping behind the walls. Not her, though.\
+        \ Just quiet sleepers.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,angry]Garret: Talk less. Fight more. Then we'll talk. Show me if this world's worth searching.\"))\n\
+        \  if pbConfirmMessage(_INTL(\"Accept Garret's challenge in the Iron Pit?\"))\n    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n      \
+        \      Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 1, field: :COLOSSEUM)\n          else\n            setBattleRule(\"canLose\")\n            setBattleRule(\"\
+        field\", :COLOSSEUM) if defined?(FieldEffects)\n            TrainerBattle.start(:FESTIVAL_GARRET, \"Garret\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\
+        \\\\pf[GARRET,happy]Garret: ...Alright. You don't fold. Kaito was right about this place.\"))\n      pbReceiveItem(:BLACKBELT)\n      pbReceiveItem(:FOCUSSASH)\n\
+        \      $game_switches[183] = true\n      $game_variables[123] = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\\
+        pf[GARRET,neutral]Garret: Keep those. If you hear anything about a brown-haired girl named Eden, find me.\"))\n    else\n      $player.heal_party if $player\n \
+        \     pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Hit harder next time. Catch your breath. I'm staying till I check the lower shafts.\"))\n    end\n  end\n\
+        end"}
   - cond:
       var: [STORY_CHAPTER, 8]
     graphic: {sprite: GARRET, dir: left}
@@ -510,25 +510,25 @@ events:
     move: fixed
     story: new_story_lines
     commands:
-    - {script: "if $game_switches[183]\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Talk less. Fight more. You held your own inside the chalk — I'll remember\
-        \ that.\"))\n  if $game_switches[160]\n    pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: Heard a rumor from a caravan runner — a girl matching Eden's description\
-        \ seen near the Quiet Towns out past Marrowgate. Dead end, maybe. Still worth walking.\"))\n    if pbConfirmMessage(_INTL(\"Garret: Before I head back down\
-        \ the shafts, give me one more bout. Full strength, Lv. 100?\"))\n      won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n           \
-        \   Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 2, field: :COLOSSEUM)\n            else\n              setBattleRule(\"canLose\")\n             \
-        \ setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n              TrainerBattle.start(:FESTIVAL_GARRET, \"Garret\", 2)\n            end\n  \
-        \    if won\n        pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: Heh. Kaito wasn't exaggerating about you. Take care of yourself, kid.\"))\n      else\n\
-        \        $player.heal_party if $player\n        pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Good scrap. Patch up and step back in whenever you want another\
-        \ round.\"))\n      end\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Walked out of a puddle in the lower shafts a week back. Looking\
-        \ for my sister. Eden.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: Kaito lent me a cot and let Lucario sweep the old Aurel shafts. Lucario sensed people\
-        \ sleeping behind the walls... not her. Just quiet sleepers.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,angry]Garret: Talk less. Fight more. Then we'll talk.\
-        \ Show me if this world's worth searching.\"))\n  if pbConfirmMessage(_INTL(\"Accept Garret's challenge in the Iron Pit?\"))\n    won = if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:cameo_battle)\n            Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 1, field: :COLOSSEUM)\n          else\n      \
-        \      setBattleRule(\"canLose\")\n            setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n            TrainerBattle.start(:FESTIVAL_GARRET,\
-        \ \"Garret\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: ...Alright. You don't fold. Kaito was right about this place.\"\
-        ))\n      pbReceiveItem(:BLACKBELT)\n      pbReceiveItem(:FOCUSSASH)\n      $game_switches[183] = true\n      $game_variables[123] = $game_variables[123].to_i\
-        \ + 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Keep those. If you ever hear word of a brown-haired girl\
-        \ named Eden, you know where to find me.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Hit harder\
-        \ next time. Catch your breath — I'm not moving till I check the deeper shafts.\"))\n    end\n  end\nend"}
+    - {script: "if $game_switches[183]\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: You held your own inside the chalk. Not many do. I'll remember that.\"))\n  if $game_switches[160]\n\
+        \    pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: A caravan runner mentioned a girl like Eden out past Marrowgate, near the Quiet Towns.\"))\n    pbMessage(_INTL(\"\
+        \\\\pf[GARRET,neutral]Garret: Probably another dead end. Still worth walking.\"))\n    if pbConfirmMessage(_INTL(\"Garret: Give me one more bout before I head back\
+        \ out. Full strength, Lv. 100?\"))\n      won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n              Prismfall.cameo_battle(:FESTIVAL_GARRET,\
+        \ \"Garret\", 2, field: :COLOSSEUM)\n            else\n              setBattleRule(\"canLose\")\n              setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n\
+        \              TrainerBattle.start(:FESTIVAL_GARRET, \"Garret\", 2)\n            end\n      if won\n        pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: Heh. Kaito\
+        \ wasn't exaggerating. Watch your back out there, kid.\"))\n      else\n        $player.heal_party if $player\n        pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret:\
+        \ Good scrap. Patch up and step back in whenever you want another round.\"))\n      end\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret:\
+        \ Walked out of a puddle in the lower shafts a week back. Looking for my sister. Eden.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: Kaito lent me a cot and\
+        \ let Lucario sweep the sealed shafts down below.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: It sensed people sleeping behind the walls. Not her, though.\
+        \ Just quiet sleepers.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,angry]Garret: Talk less. Fight more. Then we'll talk. Show me if this world's worth searching.\"))\n\
+        \  if pbConfirmMessage(_INTL(\"Accept Garret's challenge in the Iron Pit?\"))\n    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n      \
+        \      Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 1, field: :COLOSSEUM)\n          else\n            setBattleRule(\"canLose\")\n            setBattleRule(\"\
+        field\", :COLOSSEUM) if defined?(FieldEffects)\n            TrainerBattle.start(:FESTIVAL_GARRET, \"Garret\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\
+        \\\\pf[GARRET,happy]Garret: ...Alright. You don't fold. Kaito was right about this place.\"))\n      pbReceiveItem(:BLACKBELT)\n      pbReceiveItem(:FOCUSSASH)\n\
+        \      $game_switches[183] = true\n      $game_variables[123] = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\\
+        pf[GARRET,neutral]Garret: Keep those. If you hear anything about a brown-haired girl named Eden, find me.\"))\n    else\n      $player.heal_party if $player\n \
+        \     pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Hit harder next time. Catch your breath. I'm staying till I check the lower shafts.\"))\n    end\n  end\n\
+        end"}
 - type: event
   name: Garret's Lucario
   at: [35, 22]
@@ -536,7 +536,7 @@ events:
   - graphic: {sprite: Followers/LUCARIO, dir: left}
     trigger: action
     move: fixed
-    commands: ['Garret''s Lucario studies the chalk pit with quiet, unblinking aura — listening for faint echoes behind the cavern walls.']
+    commands: ['Garret''s Lucario watches the chalk pit in stillness, listening for echoes past the walls.']
 - type: event
   name: Ysa's Gran
   at: [35, 16]

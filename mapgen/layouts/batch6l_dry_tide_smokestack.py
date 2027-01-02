@@ -389,7 +389,7 @@ def build_810():
     E.append({
         'type': 'event', 'name': 'Bone-Carters White Signal Banner', 'at': [35, 15],
         'pages': [{'graphic': {'sprite': 'pfw_banner_carters', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                   'commands': ['(A bleached white bone-banner snaps in the dry wind: Ossaria\'s burial guild standard. Both Ashkaar and Isenmar hold fire beneath it.)']}],
+                   'commands': ['A bleached white bone-banner snaps in the dry wind: Ossaria\'s burial guild standard. Both Ashkaar and Isenmar hold fire beneath it.']}],
     })
     carter_way_rb = (
         f'if $game_variables[{V_CH19_STEP}].to_i >= 5\n'
@@ -429,7 +429,7 @@ def build_810():
     E.append({
         'type': 'event', 'name': "Stranded Ship's Ribs", 'at': [26, 37],
         'pages': [{'trigger': 'action', 'commands': [
-            "(Colossal sun-bleached ship ribs curve out of the rippled shell pavement, cradling a rusted iron anchor. Barnacles still cling to the timber two hundred years after the sea vanished.)",
+            "Colossal sun-bleached ship ribs curve out of the rippled shell pavement, cradling a rusted iron anchor. Barnacles still cling to the timber two hundred years after the sea vanished.",
         ]}],
     })
 
@@ -463,11 +463,11 @@ def build_810():
                    'commands': ['"ELECTOR\'S LEASE NOTICE: The Dry Tide remains Ossarian neutral ground under the White Banner of the Bone-Carters. Fighting within cairn sight is forfeit."']}],
     })
     E.append(P6A._sign('Waystation Sign', (43, 18),
-                       "THE DRY TIDE (Ossaria, :DESERT).\n← Stranded Ship's Ribs & Bone-Carters' Camp (930) · → Duneholt West Gate (200)"))
+                       "THE DRY TIDE (Ossaria, Desert).\n← Stranded Ship's Ribs & Bone-Carters' Camp · → Duneholt West Gate"))
     E.append(P6A._sign('West Camp Sign', (5, 33),
-                       "← THE BONE-CARTERS' CAMP (930) & THE GLASS DUNES WAR FRONT.\nUnder the White Banner, all dead are carried home."))
+                       "← THE BONE-CARTERS' CAMP & THE GLASS DUNES WAR FRONT.\nUnder the White Banner, all dead are carried home."))
     E.append(P6A._sign('East Duneholt Sign', (89, 14),
-                       "→ DUNEHOLT - TERRACE BAZAAR (200).\nFollow the sandstone canyon east to the Elector's city."))
+                       "→ DUNEHOLT - TERRACE BAZAAR.\nFollow the sandstone canyon east to the Elector's city."))
     E.append(P6A._item_ball((17, 15), 'SMOOTHROCK'))
     E.append(P6A._item_ball((78, 39), 'MAXREVIVE'))
     E.append(P6A._hidden_item((32, 46), 'STARDUST'))
@@ -842,9 +842,9 @@ def build_811():
 
     # Signs & Collectibles
     E.append(P6A._sign('West Slag Mesa Sign', (8, 31),
-                       "THE SMOKESTACK PARADE (Zenith, :FACTORY).\n← The Slag Mesa (801) · ↓ Cogsworth Grand Archway (400) · ↑ Founding Patents Stacks 1-9"))
+                       "THE SMOKESTACK PARADE (Zenith, Factory).\n← The Slag Mesa · ↓ Cogsworth Grand Archway · ↑ Founding Patents Stacks 1-9"))
     E.append(P6A._sign('South Cogsworth Archway Sign', (57, 60),
-                       "↓ COGSWORTH FOUNDRY DISTRICT (400).\nMind the third-shift steam bells."))
+                       "↓ COGSWORTH FOUNDRY DISTRICT.\nMind the third-shift steam bells."))
     E.append(P6A._sign('Central Parade Sign', (58, 31),
                        "COGSWORTH CEREMONIAL PARADE — One chimney per Founding Patent. Three Shift-Clocks mark the day."))
     E.append(P6A._item_ball((14, 17), 'IRONBALL'))

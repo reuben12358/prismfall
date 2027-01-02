@@ -190,7 +190,7 @@ def build_838():
         '  pbMessage(_INTL("\\\\pf[BRANN,sad]Brann: The Concordance\'s Secret Articles. These are the originals. Maren\'s hand. Read them, or let me read them to you — it\'s quicker."))\n'
         '  pbMessage(_INTL("\\\\pf[BRANN,neutral]Brann: The Tuning is real. Every Festival, the Crown sings the Plates into tune, and it costs the one who wears it. It kills Sovereigns. Slowly. That\'s what the Accord\'s for. Not peace. Replacement."))\n'
         '  pbMessage(_INTL("\\\\pf[BRANN,sad]Brann: After the Fracture I reset the Crown\'s stone. I\'m the only man alive who can. I knew it was short. A splinter short. I never asked where the rest went. I made very sure I never asked."))\n'
-        '  pbMessage(_INTL("(He looks at your chest. You haven\'t told him. He looks anyway.)"))\n'
+        '  pbMessage(_INTL("He looks at your chest. You haven\'t told him. He looks anyway."))\n'
         '  pbMessage(_INTL("\\\\pf[BRANN,sad]Brann: Valen\'s arm is crystal to the shoulder. He has weeks. Maybe the Festival."))\n'
         '  pbMessage(_INTL("\\\\pf[BRANN,neutral]Brann (drawing old vellum from an oilskin case — notes written as colours): The Hymn of Return. Maren\'s own copy. The Hollow have most of it. Nobody has all of it. Now you\'ve got the first page. Keep it dry."))\n'
         '  pfm_item(:MAREN_HYMN_PAGE, 1, "Maren\'s Hymn Page") if defined?(pfm_item)\n'

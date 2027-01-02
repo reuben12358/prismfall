@@ -809,9 +809,9 @@ def build_921():
     _stamp_into(m, W, H, 'pf_signpost', 43, 31, solid=True, top_rows=1)
     _stamp_into(m, W, H, 'pf_signpost', 69, 37, solid=True, top_rows=1)
     E.append(_sign('Skaldfast Courtyard Sign', [43, 32],
-                   'SKALDFAST — OUTER WALLS (Isenmar Border Fortress). ↑ Rime Keep & Great Hall (922) · ← Mast Glacier · → The Rimed Sands (920).'))
+                   'SKALDFAST — OUTER WALLS (Isenmar Border Fortress). ↑ Rime Keep & Great Hall · ← Mast Glacier · → The Rimed Sands.'))
     E.append(_sign('Breached Siege Gate Plaque', [69, 38],
-                   'EASTERN BREACH — CAUTION: Active front toward The Rimed Sands (920). Watch for Ashkaar sorties and frozen trench-lines.'))
+                   'EASTERN BREACH — CAUTION: Active front toward The Rimed Sands. Watch for Ashkaar sorties and frozen trench-lines.'))
     E.append(_item_ball([56, 24], 'NEVERMELTICE', 'Item 921 NeverMeltIce'))
     E.append(_item_ball([20, 43], 'ICYROCK', 'Item 921 IcyRock'))
     E.append(_item_ball([58, 15], 'FULLRESTORE', 'Item 921 FullRestore'))
@@ -1042,7 +1042,7 @@ def build_922():
     # Signpost & Collectibles
     _stamp_into(m, W, H, 'pf_signpost', 29, 44, solid=True, top_rows=1)
     E.append(_sign('Rime Keep Plaque', [29, 45],
-                   'SKALDFAST — RIME KEEP. ↑ Skaldfast Great Hall (923) · ← Hostage Watchtower · → Frozen Spring Overlook · ↓ Outer Walls (921).'))
+                   'SKALDFAST — RIME KEEP. ↑ Skaldfast Great Hall · ← Hostage Watchtower · → Frozen Spring Overlook · ↓ Outer Walls.'))
     E.append(_item_ball([56, 23], 'ICEGEM', 'Item 922 IceGem'))
     E.append(_item_ball([17, 46], 'STARPIECE', 'Item 922 StarPiece'))
     E.append(_hidden_item([48, 12], 'PPUP', 'Hidden 922 PPUp'))
@@ -1548,7 +1548,7 @@ def build_927():
     _stamp_into(m, W, H, 'pf_signpost', 28, 46, solid=True, top_rows=1)
     _stamp_into(m, W, H, 'pf_signpost', 60, 25, solid=True, top_rows=1)
     E.append(_sign('Cinder Cape Gate Sign', [28, 47],
-                   'CINDER CAPE WARFORT — Ashkaar Dragonfire Dominion Staging Fortress. ↑ Citadel Keep & Logistics · → Ember Sea Dragon Launch Ramps · ↓ The Wyrmtongue (673).'))
+                   'CINDER CAPE WARFORT — Ashkaar Dragonfire Dominion Staging Fortress. ↑ Citadel Keep & Logistics · → Ember Sea Dragon Launch Ramps · ↓ The Wyrmtongue.'))
     E.append(_sign('Launch Ramp Warning', [60, 26],
                    'DRAGON LAUNCH DECK — Clear all iron grates during updraft launches. Look east across the Ember Sea.'))
     E.append(_item_ball([73, 20], 'DRAGONFANG', 'Item 927 DragonFang'))

@@ -34,24 +34,24 @@ tr.quest(:ZE_BEAUTY_CONTEST, {
   :scenes => {
     :talk => [
       { :if => "quest_done(:SELF)", :then => [
-        { :choice => [:BC_ASSESSOR, :neutral, "Back for another seating beneath the balance lamps? The floor pot stands at $5000, and the regulars already have their chalk poised."],
+        { :choice => [:BC_ASSESSOR, :neutral, "Back under the balance lamps? The pot's $5000, and the regulars have chalk ready."],
           :options => [
             ["Sit down", [
               { :beauty_contest => :ZE_EXCHANGE,
-                :won  => [[:BC_ASSESSOR, :neutral, "Last lamp burning again. Three market veterans, and they still keep mispricing your nerve."],
+                :won  => [[:BC_ASSESSOR, :neutral, "Last lamp burning again. Three market veterans, still mispricing your nerve."],
                           { :money => 5000 }, { :count => [:wins, 1] }],
-                :lost => [[:BC_ASSESSOR, :neutral, "The floor read your hand this round. No shame in it, your chair stays warm whenever you want a rematch."]] }]],
+                :lost => [[:BC_ASSESSOR, :neutral, "The floor read your hand this round. Your chair stays warm for a rematch."]] }]],
             ["Not now", [[:BC_ASSESSOR, :neutral, "The brass lamp stays lit whenever you're ready to read the room."]]]],
           :cancel => 1 }],
         :else => [
-          [:BC_ASSESSOR, :neutral, "Out on the Concourse they price turbines and silver. Under these brass lamps, we price each other's minds."],
-          { :choice => [:BC_ASSESSOR, :neutral, "One chair is open beside Dalia, Kerr, and Moll. Outlast all three and the rare prize on the velvet tray is yours. Care to take a seat?"],
+          [:BC_ASSESSOR, :neutral, "Out on the Concourse they price silver. Under these lamps, we price each other."],
+          { :choice => [:BC_ASSESSOR, :neutral, "One seat's open beside Dalia, Kerr, and Moll. Outlast all three for the velvet tray."],
             :options => [
               ["Sit down", [
                 { :if => "!quest_active(:SELF)", :then => [{ :accept => true }] },
                 { :beauty_contest => :ZE_EXCHANGE,
-                  :won  => [[:BC_ASSESSOR, :neutral, "Well played! Every lamp on the table went dark except yours. The Exchange mispriced you, and this rare Feebas, Prism Scale and all, belongs to you."], { :complete => true }],
-                  :lost => [[:BC_ASSESSOR, :neutral, "That's the balance scale for you: watching the crowd beats textbook maths every time. Pull the chair back in whenever you're ready."]] }]],
+                  :won  => [[:BC_ASSESSOR, :neutral, "Every lamp went dark but yours. Take this rare Feebas, Prism Scale and all."], { :complete => true }],
+                  :lost => [[:BC_ASSESSOR, :neutral, "Watching the crowd beats textbook maths every time. Pull up a chair anytime."]] }]],
               ["Not now", [[:BC_ASSESSOR, :neutral, "The chair keeps. Listen to how the regulars talk before you sit down."]]]],
             :cancel => 1 }] }
     ]

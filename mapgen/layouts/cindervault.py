@@ -123,7 +123,7 @@ def crisis_commands():
         "In his hand, a brass detonator with one red key.",
         "Hammer Bomber: You saw the Lowlight. I know you did. You were there.",
         "Hammer Bomber: Do it. They'll finally listen.",
-        {'choices': ["(Turn the key.)", "(Throw it into the glow.)", "(Don't take it.)"], 'cancel': 3, 'branches': [
+        {'choices': ["Turn the key.", "Throw it into the glow.", "Don't take it."], 'cancel': 3, 'branches': [
             [{'script': 'Prismfall.game_over(:GO_LET_THEM_LISTEN)'}],
             [{'se': 'Battle throw'}, MV(BOMBER, ['turn_up']), {'wait': 44},                  # into the pipe's throat, without a sound
              MV(BOMBER, ['turn_down']),

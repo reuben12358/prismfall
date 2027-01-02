@@ -413,26 +413,32 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[187]\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Careful what you dream in permanent dusk, lighthouse. I might drop by for a rematch\
-        \ once the Festival's over.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"Challenge Champion Shiv to a Lv. 100 post-game Dreamwalker rematch?\"\
-        ))\n    won2 = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n             Prismfall.cameo_battle(:FESTIVAL_SHIV, \"Shiv\", 2)\n        \
-        \   else\n             setBattleRule(\"canLose\")\n             TrainerBattle.start(:FESTIVAL_SHIV, \"Shiv\", 2)\n           end\n    if won2\n      pbMessage(_INTL(\"\
-        \\\\pf[SHIV,happy]Shiv: Wide awake even at full throttle. Ayrith's Champion tips his hat, lighthouse.\"))\n    else\n      $player.heal_party if $player\n\
-        \      pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Caught you nodding off! Shake the dust out — I'll be right here by the dusk-chapel lantern.\"))\n    end\n\
-        \  end\nelsif ($player && $player.badge_count >= 17) || $game_variables[139].to_i >= 6\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Met you already. You were\
-        \ standing on a ferry, glowing like a lighthouse.\"))\n  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n    pbMessage(_INTL(\"\
-        \\\\pf[SHIV,neutral]Shiv: ...You've done this before, haven't you. I can smell the other nights on you.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[SHIV,neutral]Shiv:\
-        \ Dreams leak through your Glass like water through a roof. I followed one too far — helped three townsfolk settle a lost name, an unfinished sentence, and\
-        \ a stray dreamer along the way.\"))\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Before I slip back across the dream-road, let's see if a lighthouse can\
-        \ out-trick Ayrith's Champion!\"))\n  if pbConfirmMessage(_INTL(\"Accept Shiv's Dreamwalker challenge?\"))\n    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n\
-        \            Prismfall.cameo_battle(:FESTIVAL_SHIV, \"Shiv\", 1)\n          else\n            setBattleRule(\"canLose\")\n            TrainerBattle.start(:FESTIVAL_SHIV,\
-        \ \"Shiv\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Ha! Not bad, lighthouse. Ambipom's going to sulk all the way back\
-        \ to Ayrith.\"))\n      pbReceiveItem(:DUSKSTONE)\n      pfm_item(:DREAM_MIST, 1, \"Dream Mist\") if defined?(pfm_item)\n      $game_switches[187] = true\n\
-        \      $game_variables[123] = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\
-        \\\\pf[SHIV,happy]Shiv: Slept right through that trick, didn't you? Shake it off — I'm not going anywhere till dusk lifts. Which here is never.\"))\n    end\n\
-        \  end\nelse\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Met you already, lighthouse — on a ferry that hasn't docked in your dreams yet.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[SHIV,neutral]Shiv: Go let Lady Celestine weigh your story at the Cloister first. Once you carry seventeen badges, meet me back by this dusk-chapel\
-        \ lantern.\"))\nend"}
+    - script: "if $game_switches[187]\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Careful what you dream in endless dusk, lighthouse. Come\
+        \ back after the Festival.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"Challenge Champion Shiv to a Lv. 100\
+        \ post-game Dreamwalker rematch?\"))\n    won2 = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n      \
+        \       Prismfall.cameo_battle(:FESTIVAL_SHIV, \"Shiv\", 2)\n           else\n             setBattleRule(\"canLose\")\n\
+        \             TrainerBattle.start(:FESTIVAL_SHIV, \"Shiv\", 2)\n           end\n    if won2\n      pbMessage(_INTL(\"\\\\\
+        pf[SHIV,happy]Shiv: Still wide awake at full tilt. Guess Ayrith's Champion owes you a bow, lighthouse.\"))\n    else\n \
+        \     $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Caught you nodding off there. Shake\
+        \ it out. I'll be waiting right by this lantern.\"))\n    end\n  end\nelsif ($player && $player.badge_count >= 17) || $game_variables[139].to_i\
+        \ >= 6\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Met you already. You were standing on a ferry, glowing like a lighthouse.\"\
+        ))\n  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n    pbMessage(_INTL(\"\\\\pf[SHIV,neutral]Shiv:\
+        \ ...You've done this before, haven't you. I can smell the other nights on you.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[SHIV,neutral]Shiv:\
+        \ Dreams leak through your Glass like water through a roof. I followed one too far.\"))\n  pbMessage(_INTL(\"\\\\pf[SHIV,neutral]Shiv:\
+        \ Spent the evening sorting a lost name, a half-said sentence, and a stray dreamer here.\"))\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv:\
+        \ Before I head back down the dream-road, want to see what Ayrith's Champion fights like?\"))\n  if pbConfirmMessage(_INTL(\"\
+        Accept Shiv's Dreamwalker challenge?\"))\n    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n   \
+        \         Prismfall.cameo_battle(:FESTIVAL_SHIV, \"Shiv\", 1)\n          else\n            setBattleRule(\"canLose\")\n\
+        \            TrainerBattle.start(:FESTIVAL_SHIV, \"Shiv\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv:\
+        \ Ha! Not bad, lighthouse. Ambipom's going to sulk all the way back to Ayrith.\"))\n      pbReceiveItem(:DUSKSTONE)\n  \
+        \    pfm_item(:DREAM_MIST, 1, \"Dream Mist\") if defined?(pfm_item)\n      $game_switches[187] = true\n      $game_variables[123]\
+        \ = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n    else\n      $player.heal_party if $player\n\
+        \      pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Slept right through that turn, didn't you? Shake it off and catch your\
+        \ breath.\"))\n      pbMessage(_INTL(\"\\\\pf[SHIV,neutral]Shiv: I'm not going anywhere until dusk lifts. Around here, that\
+        \ gives us plenty of time.\"))\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Met you already, lighthouse.\
+        \ On a ferry that hasn't docked in your dreams yet.\"))\n  pbMessage(_INTL(\"\\\\pf[SHIV,neutral]Shiv: Go let Lady Celestine\
+        \ have her turn with you at the Cloister first.\"))\n  pbMessage(_INTL(\"\\\\pf[SHIV,neutral]Shiv: Once you're carrying\
+        \ seventeen badges, find me back here under the lantern.\"))\nend"
 - type: event
   name: Juno at Bakery Booth
   at: [44, 34]

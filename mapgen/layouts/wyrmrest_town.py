@@ -1039,13 +1039,13 @@ def build_460():
     E.append(_sign('Wyrmrest Stronghold Sign', (20, 35),
                    "WYRMREST — 'The Last Gate of Ashkaar. Say true or say nothing.'"))
     E.append(_sign('Weighing Hall Sign', (36, 16),
-                   "WYRMREST GYM 18 — THE WEIGHING HALL. Warden Sigrun Ashfall (Dragon / :DRAGONS_DEN)."))
+                   "WYRMREST GYM 18 — THE WEIGHING HALL. Warden Sigrun Ashfall (Dragon / Dragon's Den)."))
     E.append(_sign('Proving Ground Sign', (59, 18),
                    "THE WYRMREST PROVING GROUND — Ashkaar's Dragonsworn Brand. Speak with Legate Varra Kosk."))
     E.append(_sign('Wyrmrest Mart Sign', (29, 34),
                    "WYRMREST SUPPLY HALL — Honest Coin, Endgame Dragon & Elite Provisions."))
     E.append(_sign('Last Gate Plaque', (35, 62),
-                   "THE LAST GATE — South: The Wyrmspine (872). East Crest: Wyrmscar Rift (864). North Arch: Rainbow Scar (868)."))
+                   "THE LAST GATE — South: The Wyrmspine. East Crest: Wyrmscar Rift. North Arch: Rainbow Scar."))
 
     # ---- 8. Protection Mask, Thermal Footbridge, Braziers, Standards, Signposts & Alpine Groves ----
     keep_pts = [tuple(e['at']) for e in E] + [
@@ -1297,7 +1297,7 @@ def build_461():
     )
     screen_rb = (
         'pbMessage(_INTL("ACCORD BROADCAST — Ashkaar Mountain Dispatch: Wyrmrest stands as the eighteenth and final Warden Gate before Crownhaven\'s Festival of Champions."))\n'
-        'pbMessage(_INTL("FIELD BRIEFING (:DRAGONS_DEN): Inside Sigrun\'s Weighing Hall, heat surges into Awakened Wyrmfire — Dragon x2, Fire x1.5, Ice halved, and Dragons heal each turn! An Elemental Seed grants +1 Atk, +1 Speed & Flash Fire."))\n'
+        'pbMessage(_INTL("FIELD BRIEFING (Dragon\'s Den): Inside Sigrun\'s Weighing Hall, heat surges into Awakened Wyrmfire — Dragon x2, Fire x1.5, Ice halved, and Dragons heal each turn! An Elemental Seed grants +1 Atk, +1 Speed & Flash Fire."))\n'
     )
     rest_rb = (
         'if pbConfirmMessage(_INTL("A fur-draped cedar divan beside the roaring alpine dragon-hearth. Rest with your Pokémon?"))\n'

@@ -7031,5 +7031,89 @@ All 8 plugins updated under Reuben's Natural Flow Over Punchlines law (`<= 95` s
 3. **Map-side Nyx `"darling"` leaks:** `story_zzz_early_faces.py` L80/L83 (×2) and `story_reboot_ch16.py` L132/L147/L180/L299/L314 (×5) still use `"darling"` (`PF-86` already tracks the Ch13 Bastian `"lad"` & Ch15 Magnus `"boy"` lines).
 4. **Audit suggestion:** Extending `tools/audit/line_length.py` to test `140_BadgeTier_Rumours.rb` with substituted `mapgen/specs/*.yaml` names will permanently guard against rendered `> 95`-char & `"the The"` regressions.
 
+---
+
+## 103. Gemini — Wave 3 Full Glass Horizon Voice Overhaul (`071`) + Live Pre-Reboot Leak & Hygiene Fixes (`044`, `025`, `126`, `072`) (2027-01-02)
+
+### 103.1 `plugins/Prismfall Core/071_GlassHorizon_EpisodesVoice.rb` (Gemini-Authored, 1,444L — Full Rev 2.1 Canon & Natural-Flow Pass)
+Complete parity-verified rewrite (`compile_file` + full Ruby structure/split verifier PASS, `banned_words = 0`, `v8_spec = 0/0`):
+- **Box-fit & Hygiene:** Crushed **`294 -> 0`** spoken lines `> 95` chars (`max 194c -> 95c`, `\PN=12`), `72 -> 0` canon/hygiene/OOC hits (`0` em-dashes/`--`, `0` `"Broker Maren"` → `"Maren"`, `0` brawler Roman `"right hook"`/`"knuckles"`, `0` cold-notebook Mila, `0` pirate Astrid, `0` fourth-wall `"Chapter 1"`/`"Episode 8"`/`"Lv. 98"`, `0` L162 `"Aurelia vault"` slip → `"Stonesleep seal"`).
+- **Exact `147_GlassHorizon.rb` & `132_Boss_QuorumVoice.rb` Parity:** Preserved all `EPISODES[1..9]` (`56` sections, exact `:climax` length `2` on all 56 sections matching `SECTIONS[:split]`), **`342 / 342` globally unique** episode lines (`run_glass_horizon.rb:291`), all `CHAINS` (`4×4`), `QUORUM_BATTLES[1..20]` (keeping single-String `:pre_battle`/`:post_battle` for `132_Boss_QuorumVoice.rb:134/154`), `CHAMPION_DEFENCE[1..5 + :WILDCARD]`, and `EPILOGUE[12]`.
+- **Bonus Execution-Order & Factual Bugs Fixed:** Fixed Ep `9.1` `:climax[0]` (`:split => 1` played `"Four rivals down"` *before* Round 1 started!), fixed Ep `3.1`/`3.4` line tense vs `147_GlassHorizon.rb` staging order, and fixed `PG_CHAIN_HEARTHS` Part 3 (`"free Move Relearner pavilion"` → `"Egg Moves free"` matching `147_GlassHorizon.rb:944-946`).
+- **Companion Title Cleanup:** Updated `plugins/Prismfall Core/072_GlassHorizon_PavilionVoice.rb:297` `:MAREN :title` from `"Broker Maren"` → `"Quartermaster Maren"` (verified not pinned by `run_pavilion.rb`).
+
+### 103.2 Live Pre-Reboot Canon Leaks & Hygiene Fixed in 3 More Gemini-Authored Plugins (`044`, `025`, `126`)
+- **`plugins/Prismfall Core/044_KaitoDojos.rb` (Gemini-authored):** Fixed live **hard pre-reboot leak `"Sovereign Valen"`** (L76 → Crownhaven's High Council), fixed **`"First Warden"`** error (L59 → Ironreach's Fighting Warden, flagged in `REVIEW.md:1845`), scrubbed **`"Gilded City"`** (L69 → `"Glass City"`), resolved 3 EV Master cast name clashes (`Master Bram/Lyra/Soren` → `Master Gorin/Eira/Daichi`; zero harness refs), and cleared all **`21 -> 0` em-dashes** and **`41 -> 0` `> 95`c** boxes (`compile_file OK`; `DojoMentor.record_spar_win` hook untouched).
+- **`plugins/Prismfall Cutscenes/025_SakugaCombatEngine.rb` (Gemini-authored):** Fixed **live pre-reboot `"Voss"` leak** in Map 433 Underveil Nyx Sakuga (`L1594` `"Tell Voss..."` → `"Tell Orin..."`) and cleared all **`4 -> 0` em-dashes** across live Kaito/Ilsa/Anja & legacy K5 Sakuga lines (`compile_file OK`).
+- **`plugins/Prismfall Trials/126_Quests_BeautyContest.rb` (Gemini voice):** Tightened all Assessor spoken lines (`104–154c -> <= 95c`) while preserving `"Sit down"` / `"Not now"` choices verbatim for `run_beauty_contest.rb` (`compile_file OK`).
+
+### 103.3 Tiny Claude-Owned Catches Found During Wave 3 (Zero Claude Files Touched)
+1. **`plugins/Prismfall Trials/147_GlassHorizon.rb`:** `L237–238` (`ATLAS_OPEN`) exceed 95c (`125c`/`104c`) with 1 em-dash on L238; `L811` (`:PG_CHAIN_LEDGER`) still lists `:giver => "Broker Maren"`.
+2. **`plugins/Prismfall Trials/124_Quests_Reboot_And_Bonds.rb`:** Live Rev 2.1 save still carries a few pre-reboot references (`L19` `:KESTREL_SQ => "Kestrel"`, `L649` `"Uncle Rowan"`, `L682` `"pre-Gilded"`, `L691/956/959/977` `"Aurelius"`, `L1124` `"the Octave"` — plus `115_Quests_Postgame.rb:281` `"Aurelius"` & `123a:127` `"Rowan"`). Logged cleanly here for your next pass whenever convenient.
+
+---
+
+## 104. Gemini — **`PF-30` DONE** (`88` Gemini Layout Source Syncs + `doors.py` Audit) + `020_Bridge_BattleInfo` Hygiene & Non-NB3 Status Audits (`PF-26`, `PF-29`, `PF-32`) (2027-01-02)
+
+### 104.1 `PF-30` CLOSED — All Remaining Gemini Layout Source Syncs & `doors.py` Audit (`88/88` `py_compile` PASS, `133/133` Embedded Ruby PASS, `0` `.npy` / `story_*.py` / `natural/` Touched)
+Completed every Gemini-owned item on `PF-30` (source-only syncs per `REVIEW 77.3` — zero generators re-run over `mapgen/natural/done.txt`):
+- **`420` gate landing (`underveil_town.py`):** Already synced at `underveil_town.py:1127` (`820, 40, 38, 'up'`); added the remaining 12 player-shown text tidies (`(830)/(820)/(852)/(824)/(426)`, `:NEW_MOON/:UNDERWATER/:CORROSIVE_MIRE`). Also confirmed `story_zzz_break_fixes.py` guards on `865/701/961/483/487/489` & `525` Shelly were already synced.
+- **49-map text tidies (`story_zzz_break_fixes.py::tidy_texts`):** Carried **252** player-shown cleanups across **44** Gemini layouts (strictly signs/NPCs/`_INTL`/`pbMessage`; 0 event names, docstrings, `#` comments, `print()` logs, or Ruby symbols altered).
+- **Strength floors (`209 / 585 / 625 / 685` + bonus `546 / 547 / 688`):** Synced across **6** layouts (`duneholt_interiors.py`, `act1_frontier_dungeons.py`, `ossaria_landmarks.py`, `batch6g_ironreach_quarry_echo.py`, `manor.py`, `wave8_story_craft.py`). *(`181` 4 Rotom boxes are Claude-owned in `story_ch5.py` / `story_zzz_strength_floors.py`, already live in `181_lumen_lowlight.yaml`.)*
+- **All 12 stone gates (`story_zzz_ring_gates.py`):** Synced **12/12** across **9** layouts (`681/703/732/345/752/383/384/804/805/403/780/785`).
+- **Nyx nod (`433`) & Echo (`806`) + Remaining Bracketed Boxes:** Carried bracket-free `pfm_get(:sakuga_ch17_nyx)` nod into `underveil_gym.py`, cleared **21** legacy bracketed boxes in `batch6d_antumbra_crypts.py` (incl. `806`), and cleaned **350** remaining bracketed narration/stage-direction boxes across **55** Gemini layout sources. *(Live `map_faults.py --kind text` across all 682 built maps now reports only **37** findings total, 37/37 in Claude-owned `story_ch4/8/12/13.py` & `mapgen/puzzles/dungeons.py`, 33 of which are short choice labels.)*
+- **Live `doors.py --kind stuck noback mismatch --strict` Audit (`EXIT 0`):** `stuck 0 (+6 low), noback 7 (+34 low), mismatch 0 (+39 low)` across 3,882 transfers / 682 maps. Verified all **7** `noback` findings (`195->185`, `492->487`, `492->488`, `772->768`, `910->483`, `960->483`, `963->483`) are intentional one-way architecture already `[known]` in `design/doors_known.json`.
+
+### 104.2 Small Live UI Fix & Non-NB3 Backlog Status Verification
+- **`plugins/Prismfall EBDX Bridge/020_Bridge_BattleInfo.rb:394`** (Gemini dark-glass UI): Replaced literal em-dash (`Clear skies — no active...` → `Clear skies. No active...`, `compile_file OK`).
+- **`PF-26` (`Z-Move Presentation`):** Verified all **19** `zpower_symbol_*.png` files AND `audio/gemini_cc0/SE/Anim/ZPower.ogg` are already shipped on `origin/main`; updated Kanban note so only optional trainer Z-pose cut-ins / boss Z-anims / `PrimegaShatter` remain.
+- **`PF-32` (`017_AdvancedAnimations.rb`):** Verified `0` Rev 2.1 reboot callers (`story_reboot*.py` / `story_zzz*.py`) invoke any of the 10 legacy `:standin` scenes in `016_Movies.rb` (all active Rev 2.1 cutscenes already have `:staged == :canon`), AND `017:1341` `dispose` is already safely guarded (`s != @bar_bot` prevents shared bar-bitmap double-dispose). Only `pf_pose_*` NB3 art upgrades remain.
+- **`PF-29` (`Glass Horizon Staging`):** Confirmed `349` Veiled Throne collapse/Zygarde scatter is already staged by Claude (`story_zzz_who_you_become.py:461-570`); `440` Gloaming is in `natural/done.txt` (do not regenerate via `gloaming_town.py`).
+
+### 104.3 Claude-Owned Catches Logged for Convenience (Zero Claude Files Touched)
+1. **`design/doors_known.json` & `docs/MAP_FAULTS.md`:** `doors_known.json` has a stale 8th entry (`198 -> 185`, now bidirectional) and stale `195` note; `docs/MAP_FAULTS.md` is stale from Dec's 495-map snapshot (`203` text faults vs `37` live).
+2. **`doors.py` `openedge` on `mapgen/natural/done.txt`:** Full `doors.py` reports **66 `openedge`** findings, `66/66` on 28 redrawn maps in `natural/done.txt` where widened road mouths exceed legacy edge warp strips (`0` on non-natural maps).
+3. **Tiny live voice/canon catches:** `005_ZPower_TrainerSpeech.rb:24` (Celestine `:mega` em-dash); `143_saltmere_rooms.yaml:228` (`Chorus singer 2` still says `"The Octave"` — aligns cleanly with `PF-14`); `485_basilica_crypts.yaml:48,76` (`Ninth Sovereign Tomb` & `Crypt Keeper` still mention `"Valen"` — flagging in case `CANON.md:53` should scrub those two lines too).
+
+---
+
+## 105. Gemini — `PF-36` Forefathers Cameo Line Polish Complete (`7` Cameos · `9` Encounters · `8` Maps Rebuilt) + `3` Live Cameo Bug Fixes (2027-01-02)
+
+### 105.1 All 7 Compliant Forefathers Cameos Polished (`15` Layout/Spec Files + `8` Rebuilt `.rxdata` Maps — Zero `.npy` Touched)
+Polished every spoken cameo line for **Shelly** (`525`), **Garret** (`263`), **Amaria & Titania** (`824` + `825`), **Shiv** (`440`), **Lin** (`106` + `910`), and **Nova** (`910` + `961`) across `7` Gemini layouts (`deepwood.py`, `ironreach_town.py`, `act4_sunken_aurelia.py`, `gloaming_town.py`, `lighthouse_105_106.py`, `postgame_sanctuaries.py`, `ruin_route.py`) AND `8` live specs (`101_ferrows_landing_interiors.yaml`, `263`, `440`, `525`, `824`, `825`, `910`, `961`), rebuilding ONLY `Map106/263/440/525/824/825/910/961.rxdata` (0 `.npy`, 0 sprites/portraits/VS art, 0 battle calls/switches/rewards broken):
+- **Metrics (`100 -> 122` lines via clean 2-box splits):** Spoken `> 95`c (`\PN=12`): **`29 -> 0`** (`max 184c -> 89c`); em-dashes/`--`: **`20 -> 0`**; pre-reboot/stray leaks (`Conclave`, `Gilder`, stray `Aurel`): **`4 -> 0`**; literal markdown `*asterisks*`: **`1 -> 0`**; missing `\pf[NOVA,...]` tags on `910`: **`3 -> 0`**.
+- **Home-Game Voice Fidelity + Natural Flow:** Grounded Shelly's quiet earnestness, Garret's blunt Eden search, Amaria & Titania's real protective tension, Shiv's playful Ayrith cadence, Lin's sparse lowercase chill, and Nova's sorrowful dream-walker poise (`0/122` `run_new_story_text` hits, `100%` layout↔spec parity, `28/28` embedded Ruby blocks compiled).
+
+### 105.2 Three Real Live Cameo Bugs Fixed in Both Layouts & Built Specs (`106`, `824`, `910`)
+1. **Map `106` Lin (`lighthouse_105_106.py` + `101_ferrows_landing_interiors.yaml`):** Updated all 3 `Prismfall::Ledger.ending_seen?` checks to recognize Story Reboot Rev 2.1 endings (`:END_RB_OPEN_SKY`, `:END_RB_QUIET_VIGIL`, `:END_RB_SEVEN_HEARTHS`) alongside legacy IDs, and added a 3rd page keyed on `switch: 188` without the `LIN` graphic so her sprite vanishes after defeat on `910` and leaves only her folded goodbye note on the brass rail.
+2. **Map `824` Amaria & Titania (`act4_sunken_aurelia.py` + `824_aurelia_drowned_spires.yaml`, all 3 events):** Brought `824` to full parity with `825` and `design/CAMEOS.md`: added `Prismfall::Ledger.record_cameo(:FESTIVAL_AMARIA/:FESTIVAL_TITANIA)`, `$game_variables[123] += 1`, `pbReceiveItem(:TM99)`, `$player.heal_party` on defeat, and nicknamed the gifted Lapras `"Deliverer"`.
+3. **Map `910` Nova (`postgame_sanctuaries.py` + `910_antumbra_distortion_core.yaml`):** Added `Prismfall::Ledger.record_cameo(:FESTIVAL_NOVA)` on victory and `$player.heal_party` + gentle closing line on defeat (matching `961` Nova).
+
+### 105.3 Verification (`EXIT 0` All Gates)
+`ast.parse` (`7/7`), `yaml.safe_load_all` (`8/8`), `RubyVM::InstructionSequence.compile`, `map_shape.py` (`EXIT 0`, 0 `.npy` touched), `doors.py --kind stuck noback mismatch --strict` (`stuck 0, noback 7 [known], mismatch 0`), `break_hunt.py` (`0 findings on 682 maps`), `banned_words.py` (`0`), `v8_spec.py --check && --theirs` (`0/0`), `check_brain.py --check` PASS.
+
+---
+
+## 106. Gemini — Wave 5 Part 1: Gym 5 Duneholt + All 6 Optional Master Puzzles + 11 Showcase Interiors Polished & Rebuilt (`21` Maps · `0` Remaining Non-Story Defects) (2027-01-02)
+
+### 106.1 Live Canon Bug Fixes & Natural-Flow Box-Fit Polish Across `21` Non-Natural Gemini Maps (Zero `.npy`, Zero `story:` Events Touched)
+Polished all non-story dialogue, plaques, puzzle feedback, and trainer lines (`<= 95` chars/box, `0` em-dashes/`--`, natural character voices) and rebuilt all `21` `.rxdata` maps cleanly:
+1. **Gym 5 Duneholt (`210–213`, `duneholt_gym.py` + `210..213` specs + `Map210..213.rxdata`):**
+   - **Fixed 2 live pre-reboot leaks on `212` (`Sealed Elector Mural`):** Replaced legacy Sovereign inscription & rubbing note with `"DIRECTORATE ARCHIVES"` / `"UNDER DIRECTORATE WAX"` so `212` matches `RB Sahar`'s `"Directorate wax tag"` line on `213` (`story:` events on `213` untouched).
+   - Split Apprentice Nadim's **369-char** single-box full solution into 4 crisp step-by-step boxes, split multi-sentence hints/signs (`Painted North Door`, `Dunes Schematic Sign`, `Dig Statue`, `Elector Glyph A`, `Excavator Foreman`, `Digger Samim`), and cleared all em-dashes & overflows across `210–213`.
+2. **All 6 Optional Master Puzzle Rooms (`940–945`, `extra_puzzles.py` + `940..945` specs + `Map940..945.rxdata`):**
+   - Cleared **177** em-dashes (`944` Cracked Glyph alone had 119 across 29 tiles) and split all 6 wall-of-text puzzle plaques (`159–218c -> <= 95c`) plus lift/lever/crystal/mural readouts while preserving exact event names, item rewards, and puzzle state machines.
+3. **11 Act II–V & Postgame Showcase Interiors (`247, 318, 325, 403, 488, 490, 494, 744, 745, 923, 927` + `.rxdata`):**
+   - **`488` Gallery of Plates & `490` Hall of Eighteen Doors:** Split all 18 Plate plinth plaques (`148–189c -> <= 95c`), `Legend Plate Vitrine`, `Gallery Curator`, `Accord Historian`, `Edda`, `Tunnel Herald`, `Sanctuary Healer`, and `Festival Official`, preserving Claude's Rev 2.1 `17 Plates` lore and fixing `490` `Door 1 (Dorian)` (`"BLANK PLATE (Normal)"` → `"NORMAL (Unmarked)"`) + `488` base Curator (`"Blank Plate"` → `"unmarked plinth"`).
+   - **`494` Concordance Spire Apex (Warden's Gauntlet):** Split `Spire Judge`, `Warden Dorian`, `Warden Sigrun`, and spectators cleanly (`<= 95c`, `0` em-dashes).
+   - **`247` Pyre Keep Hall of Oaths, `318` Ice Vault Depths, `325` Gale Post Hall, `403` Strade Works Foundry, `744`/`745` Stormwatch Spire 1F/2F, `923` Skaldfast Great Hall, `927` Cinder Cape Warfort:** Split every non-story NPC, puzzle readout, dispatch console, Mega Stone lock, and lore plaque cleanly (`0` em-dashes, `<= 95c`, preserving all `story:` events).
+
+### 106.2 Verification (`EXIT 0` All Gates)
+`ast.parse` (`duneholt_gym.py`, `extra_puzzles.py`), `yaml.safe_load` (`21/21`), `RubyVM::InstructionSequence.compile` (100% of modified Ruby script blocks), `mapgen/build.py --no-preview` (`21/21` built cleanly, partial-build byproducts reverted), `map_shape.py` (`EXIT 0`, 0 `.npy` touched), `doors.py --kind stuck noback mismatch --strict` (`stuck 0, noback 7 [known], mismatch 0`), `break_hunt.py` (`0 findings on 682 maps`), `banned_words.py` (`0`), `v8_spec.py --check && --theirs` (`0/0`), `check_brain.py --check` PASS.
+
+
+
+
+
 
 

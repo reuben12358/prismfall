@@ -630,7 +630,7 @@ def build_485():
         'pbMessage(_INTL("\\"Morwen stepped between the child and the falling light. Sovereign Valen sealed this ledger under his third Boon so the seven crowns would not tear the Plates from the earth.\\""))\n'
         'if !$game_switches[628]\n'
         '  $game_switches[628] = true\n'
-        '  pbMessage(_INTL("(You close the cold silver clasp carefully. Every piece of the last ten years fits together now.)"))\n'
+        '  pbMessage(_INTL("You close the cold silver clasp carefully. Every piece of the last ten years fits together now."))\n'
         'end'
     )
     E.append({
@@ -1181,7 +1181,7 @@ def build_487():
         '  pbMessage(_INTL("\\\\pf[VALEN,panic]Sovereign Valen: (Standing too fast, lifting the cracked Crown off his own head.) Wait. Tonight. I could do it tonight. Skip the Final — so I don\'t have to hurt you first."))\n'
         '  early = pbMessage(_INTL("Valen holds the trembling Crown out toward you."), [_INTL("Don\'t let him."), _INTL("Let him set it on your brow tonight.")], 1)\n'
         '  if early == 1\n'
-        '    pbMessage(_INTL("(Ilsa\'s voice echoes from the colonnade: \\"Don\'t let him hand you anything tonight. He\'s not thinking — he\'s drowning.\\")"))\n'
+        '    pbMessage(_INTL("Ilsa\'s voice echoes from the colonnade: \\"Don\'t let him hand you anything tonight. He\'s not thinking — he\'s drowning.\\""))\n'
         '    if pbConfirmMessage(_INTL("Take the Crown tonight anyway?"))\n'
         '      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n'
         '        Prismfall.game_over(:GO_EARLY_CROWN)\n'
@@ -1435,7 +1435,7 @@ def build_488():
             f'Plate {num} ({pname})', (px, py + 1),
             f"PLINTH {num} — THE {pname.upper()} ({ptype}) · {kingdom}.\n"
             f"Warden: {warden}. {lore}\n"
-            "(During Festival week, the plinth stands empty while its Plate rests in the Concordance Ring.)",
+            "During Festival week, the plinth stands empty while its Plate rests in the Concordance Ring.",
         ))
     for idx in range(9):
         num, pname, ptype, warden, kingdom, lore = PLATE_LORE_18[9 + idx]
@@ -1445,7 +1445,7 @@ def build_488():
             f'Plate {num} ({pname})', (px, py + 1),
             f"PLINTH {num} — THE {pname.upper()} ({ptype}) · {kingdom}.\n"
             f"Warden: {warden}. {lore}\n"
-            "(During Festival week, the plinth stands empty while its Plate rests in the Concordance Ring.)",
+            "During Festival week, the plinth stands empty while its Plate rests in the Concordance Ring.",
         ))
 
     # Central Legend Plate / Nineteenth Space Vitrine (`lm_cradle_plate` illuminated gold at (24, 11)!)

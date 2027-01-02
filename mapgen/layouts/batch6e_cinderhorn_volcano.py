@@ -1104,7 +1104,7 @@ def build_666():
     E.append(P6A._item_ball([16, 23], 'STARPIECE', 'Item 666 StarPiece'))
     E.append(P6A._hidden_item([27, 12], 'FULLRESTORE', 'Hidden 666 FullRestore'))
     E.append(P6A._sign('Caldera Rim Sign', [24, 47],
-                       'THE CINDERHORN CALDERA — Open Summit Crater. ↑ Summit Brazier Altar (drain C2 & C3 on 2F) · ← Mastery Ledge (drain C1 on 2F) · ↓ Cinderhorn 2F (665).'))
+                       'THE CINDERHORN CALDERA — Open Summit Crater. ↑ Summit Brazier Altar (drain C2 & C3 on 2F) · ← Mastery Ledge (drain C1 on 2F) · ↓ Cinderhorn 2F.'))
 
     P6A._seal_cells(Lr, TID_FORGE, [(27, 21), (31, 43), (21, 43), (46, 26), (47, 26), (24, 47)])
     _verify_cinderhorn_map(

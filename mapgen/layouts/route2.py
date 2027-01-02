@@ -135,7 +135,7 @@ def build():
     E.append({'type': 'event', 'name': 'Accord guard (aside)', 'at': P['guard2'], 'pages': [
         {'graphic': {'sprite': 'NPC 07', 'dir': 'right'}, 'commands': ["Second Guard: Nobody past. Orders came down this morning."]},
         {'cond': {'switch': 'CH1_ORCHARD_DONE'}, 'graphic': {'sprite': 'NPC 07', 'dir': 'right'}, 'commands': [
-            "Second Guard: (low) That's the null one from the dock. Captain said let them through, whatever happens.",
+            "Second Guard: That's the null one from the dock. Captain said let them through, whatever happens.",
             "Accord Guard: Which captain?",
             "Second Guard: Didn't say. Came down from Crownhaven with a white seal on it.",
             "\\pf[ACCORD_GUARD,deadpan,sweat,Accord guard](They notice you listening.)",

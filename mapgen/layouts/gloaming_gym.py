@@ -806,7 +806,7 @@ def build_450():
     # Gym Guide (Fairy Tale Field + Double Battle + Gloaming's Oath tips!)
     E.append(_npc('Gym Guide', (10, 17), 'NPC 14', 'right', [
         "Gym Guide: Yo, Champ in the making! Welcome to Gloaming's Storybook Cloister — Gym 17!",
-        "Gym Guide: Warden Celestine fights a Double Battle on the :FAIRY_TALE Field ('the knight and the dragon'). Fairy, Steel, and blade moves get boosted, Dragon fire wakes the Dragon's Den, and her Mimikyu holds a Z-Crystal!",
+        "Gym Guide: Warden Celestine fights a Double Battle on the Fairy Tale Field ('the knight and the dragon'). Fairy, Steel, and blade moves get boosted, Dragon fire wakes the Dragon's Den, and her Mimikyu holds a Z-Crystal!",
         "Gym Guide: Every sign and guest inside obeys Gloaming's Oath — nobody can LIE, they can only PHRASE. Read the plaques ahead carefully, and rest on the west bench anytime!",
     ]))
 
@@ -1538,7 +1538,7 @@ def build_454():
 
     # Fast-Return Storybook Lantern Shortcut (on solid lamp-post base (10, 18) -> 0 over_trigger!)
     fast_ret_rb = (
-        'if pbConfirmMessage(_INTL("A glowing moth-lantern hangs beside the steps — return directly to the Storybook Cloister Entrance (450)?"))\n'
+        'if pbConfirmMessage(_INTL("A glowing moth-lantern hangs beside the steps — return directly to the Storybook Cloister Entrance?"))\n'
         '  pbSEPlay("Anim/Teleport", 75, 110) rescue nil\n'
         '  pbFadeOutIn do\n'
         '    $game_temp.player_new_map_id = 450\n'

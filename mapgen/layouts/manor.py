@@ -400,8 +400,8 @@ def scenes():
             {'graphic': {'sprite': sprite, 'dir': d, 'opacity': opacity}, 'commands': [
                 line, {'choices': choices, 'cancel': 0, 'branches': [
                     [wins, {'script': 'pfm_set(:manor_scene_%d)' % n}, {'selfswitch': ['A', True]}],
-                    [loses[0], {'script': 'WildBattle.start(:%s, 13)' % mon}],
-                    [loses[1], {'script': 'WildBattle.start(:%s, 13)' % mon}]]}]},
+                    [loses[0], {'script': 'setBattleRule("disablePokeBalls") if $player.badge_count < %d   # line floor\nWildBattle.start(:%s, 13)' % (8 if mon == 'MISDREAVUS' else 12, mon)}],
+                    [loses[1], {'script': 'setBattleRule("disablePokeBalls") if $player.badge_count < %d   # line floor\nWildBattle.start(:%s, 13)' % (8 if mon == 'MISDREAVUS' else 12, mon)}]]}]},
             {'cond': {'self': 'A'}, 'commands': [after]}]})
     scene('Scene 1', (30, 11), 'NPC 25', 'down', 160,
           "A ghostly actor in a ruff glares at you. \"You're late! Scene one - the battlements! Your line?\"",
@@ -447,8 +447,8 @@ def finale():
     offer = [R("Stay. Join the company. Forever. The run never closes here, you know. Not ever. Nobody here has ever stopped a show."),
              "In the wings, Fenwick the butler mouths a single word, very slowly: don't.",
              {'choices': ['Thank you, but I have a gym to get to.', "I'd love to."], 'cancel': 1, 'branches': [
-                 [R("(sighs) They always do. The good ones always have somewhere to be."), {'selfswitch': ['A', True]}],
-                 [R("Wonderful! Wonderful! Places, everyone!"), "Fenwick: (very quietly) Oh, dear.",
+                 [R("They always do. The good ones always have somewhere to be."), {'selfswitch': ['A', True]}],
+                 [R("Wonderful! Wonderful! Places, everyone!"), "Fenwick: Oh, dear.",
                   {'se': 'Anim/Wind1'}, {'tone': [-255, -255, -255, 0, 12]}, {'wait': 18}, {'tone': [-22, -26, -2, 28, 16]},
                   "The candles all go out at once. When they come back up, you are on the attic stage in a ruff, and the dust sheets are an audience.",
                   {'script': 'Prismfall.game_over(:GO_CURTAIN_CALL)'}]]}]
@@ -458,8 +458,8 @@ def finale():
             {'if': SCENES_DONE, 'then': [
                 R("Bravo. BRAVO. Darling, you have it. The thing. We've been rehearsing for sixty years and never had it."),
                 {'script': 'pbReceiveItem(:SPELLTAG)'},
-                "A chipped teacup rattles out of a costume trunk and follows you. It wants to see the second act.",
-                {'script': 'pbAddPokemon(:SINISTEA, 14)'},
+                "A chipped teacup rattles out of a costume trunk and trundles after you, as far as the stage.",
+                {'script': 'pf_event_gift(:EL_SINISTEA)'},
                 {'switch': ['THISTLEDOWN_CLEARED', True]}, {'selfswitch': ['B', True]},
                 {'script': 'Prismfall.checkpoint'}] + offer,         # (a reload after the curtain call lands on page B: the offer again, no second gift)
              'else': [R("Not yet, darling! The second act can't begin without the first. Your scenes: the battlements, the closet, the graveyard.")]}]},
@@ -496,7 +496,7 @@ def build_547():
         {'type': 'warp', 'name': 'Stairs down', 'at': [4, 14], 'to': {'map': 546, 'x': 49, 'y': 24, 'dir': 'down'}, 'se': 'Door exit'},
         {'type': 'event', 'name': 'Greavard', 'at': [10, 11], 'pages': [
             {'graphic': {'tile': P1('mn_sheet_chair')}, 'commands': [
-                "Something under a dust sheet wags its tail.", {'script': 'WildBattle.start(:GREAVARD, 16)'}, {'selfswitch': ['A', True]}]},
+                "Something under a dust sheet wags its tail.", {'script': 'setBattleRule("disablePokeBalls") if $player.badge_count < 8   # line floor\nWildBattle.start(:GREAVARD, 16)'}, {'selfswitch': ['A', True]}]},
             {'cond': {'self': 'A'}}]},
         {'type': 'item', 'at': [19, 5], 'item': 'REVIVE'},                          # (the Spell Tag is Dame Rosamund's now)
         finale(),

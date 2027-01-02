@@ -1241,7 +1241,7 @@ def build_480():
     # (c) Living Ambient Capital Cast: Meridian Security, Disguised Lantern Hollow Porter, Edda, Pilgrims, Wardguard!
     porter_rb = (
         'if (Prismfall::Standing.get(:HOLLOW) >= 2 rescue false)\n'
-        '  pbMessage(_INTL("Choir Porter: (He shifts a crate of candles, catches your eye, and winks once.)"))\n'
+        '  pbMessage(_INTL("He shifts a crate of candles, catches your eye, and winks once."))\n'
         '  pbMessage(_INTL("Choir Porter: Quiet shoes, friend. Half the porters on the Basilica stairs are Hollow ears tonight. We\'re watching the arena cables."))\n'
         'else\n'
         '  pbMessage(_INTL("Choir Porter: Eighteen hundred beeswax candles hauled up from the lower tier before dusk! Festival week never sleeps."))\n'
@@ -2105,7 +2105,7 @@ def build_483():
         '    ans = pbMessage(_INTL("You carry enough evidence to prove the Bleed is engineered, not a plague."), [_INTL("Lay out the proof"), _INTL("Plead with her")], 1)\n'
         '  else\n'
         '    ans = 1\n'
-        '    pbMessage(_INTL("(You lack two complete pillars of proof: the Larch Papers, the Arbiter Blueprints, and testimony that the Fixed still dream.)"))\n'
+        '    pbMessage(_INTL("You lack two complete pillars of proof: the Larch Papers, the Arbiter Blueprints, and testimony that the Fixed still dream."))\n'
         '  end\n'
         '  if ans == 0\n'
         '    pf_choose(:ch20_envoy, :proof) if defined?(pf_choose)\n'
@@ -2151,7 +2151,7 @@ def build_483():
         '  $game_switches[157] = true\n'
         '  $game_variables[141] = 8 if $game_variables[141].to_i < 8\n'
         '  $game_map.need_refresh = true\n'
-        '  pbMessage(_INTL("(Near the eastern pillar of the square, a shaking figure in a Meridian lanyard is trying to catch your eye...)"))\n'
+        '  pbMessage(_INTL("Near the eastern pillar of the square, a shaking figure in a Meridian lanyard is trying to catch your eye..."))\n'
         'end'
     )
     E.append({
@@ -2263,7 +2263,7 @@ def build_483():
             {'commands': []},
             {'cond': {'switch': S_POSTGAME, 'switch2': S_ILSA_RECONCILED},
              'graphic': {'sprite': 'ILSA', 'dir': 'right'}, 'trigger': 'action',
-             'commands': ["\\pf[ILSA,neutral]Ilsa: (Her earmuffs rest around her neck, not over her ears.) The square is finally quiet enough to listen to."]},
+             'commands': ["\\pf[ILSA,neutral]Ilsa: The square is finally quiet enough to listen to."]},
         ],
     })
 
@@ -2466,7 +2466,7 @@ def build_489():
         'if defined?(pf_trial_talk)\n'
         '  res = pf_trial_talk(:OCTAVE_CAROL)\n'
         '  if !res\n'
-        '    pbMessage(_INTL("Carol: (She looks up from her slate beside the crystalline figures, a Sylveon\'s ribbons wound gently round her wrist.)"))\n'
+        '    pbMessage(_INTL("She looks up from her slate beside the crystalline figures, a Sylveon\'s ribbons wound gently round her wrist."))\n'
         '    pbMessage(_INTL("Carol: Someone has to sing to the ones who didn\'t get out. Once you\'ve met all seven of my brothers and sisters on the road, come tell me their verses in order!"))\n'
         '  end\n'
         'else\n'

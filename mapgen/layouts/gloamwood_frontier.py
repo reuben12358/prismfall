@@ -372,8 +372,8 @@ def build_860():
     # Solid Road Signposts
     CC._place_signpost(
         r, E, sign_bases, 'Gloamwood North Sign', 66, 6,
-        "THE GLOAMWOOD — Road 18: The Truce Road (:FAIRY_TALE).\n"
-        "North: Gloaming (440)  |  South-East: The Thornwar Marches (861) & Thornwatch (870).",
+        "THE GLOAMWOOD — Road 18: The Truce Road (Fairy Tale).\n"
+        "North: Gloaming  |  South-East: The Thornwar Marches & Thornwatch.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Moon-Moth Pond Sign', 41, 33,
@@ -674,8 +674,8 @@ def build_861():
     # Solid Highland Signposts
     CC._place_signpost(
         r, E, sign_bases, 'Thornwar Marches West Sign', 9, 76,
-        "THE THORNWAR MARCHES — Elowen / Ashkaar Borderland (:MOUNTAIN).\n"
-        "West: The Gloamwood (860)  |  North Ridge Switchbacks: Thornwatch (870).",
+        "THE THORNWAR MARCHES — Elowen / Ashkaar Borderland (Mountain).\n"
+        "West: The Gloamwood  |  North Ridge Switchbacks: Thornwatch.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Ruined Fort Marker', 34, 37,
@@ -683,7 +683,7 @@ def build_861():
     )
     CC._place_signpost(
         r, E, sign_bases, 'Thornwatch Approach Sign', 33, 6,
-        "NORTH: THORNWATCH (870) — Old Thornwar Border Fort & Frontier Market Town.\n"
+        "NORTH: THORNWATCH — Old Thornwar Border Fort & Frontier Market Town.\n"
         "'Three hundred years of border bells; charcoal and steel keep the peace.'",
     )
 
@@ -995,7 +995,7 @@ def build_870():
     CC._place_signpost(
         r, E, sign_bases, 'Thornwatch Welcome Sign', 19, 36,
         "THORNWATCH — Old Thornwar Border Fort & Market Town.\n"
-        "East: The Wyrmspine (872) -> Wyrmrest  |  South: The Thornwar Marches (861)  |  Upper Bastion: Truce Bell.",
+        "East: The Wyrmspine -> Wyrmrest  |  South: The Thornwar Marches  |  Upper Bastion: Truce Bell.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Truce Bell Plaque', 20, 8,
@@ -1150,7 +1150,7 @@ def build_870():
         "Dragon-Rider: Nothing calms a Flygon's dry scales after high-altitude patrol like Elowen dusk-herb salve. Don't tell the Dominar I buy it here!",
     ]))
     E.append(CC._make_npc('Wyrmspine Gate Lookout', (43, 22), 'trainer_ASHKAAR_EMBER_RIDER', 'left', [
-        "Wyrmspine Lookout: East lies The Wyrmspine (872) — vertebral crags, dragon roost-poles, and hot springs all the way up to Wyrmrest's Last Gate!",
+        "Wyrmspine Lookout: East lies The Wyrmspine — vertebral crags, dragon roost-poles, and hot springs all the way up to Wyrmrest's Last Gate!",
     ]))
     E.append({
         'type': 'event', 'name': 'Market Flygon', 'at': [38, 34],
@@ -1312,13 +1312,13 @@ def build_871():
     # Events & Standard Poké Center Services
     board_rb = (
         'pbMessage(_INTL("THORNWATCH GARRISON INFIRMARY BOARD — Frontier Advisories:"))\n'
-        'pbMessage(_INTL("1. THE WYRMSPINE (872): East ridge fights on :DRAGONS_DEN! Dragon & Fire attacks surge; watch for a steaming Turtonator sleeping in the hot-spring cove."))\n'
+        'pbMessage(_INTL("1. THE WYRMSPINE: East ridge fights on Dragon\'s Den! Dragon & Fire attacks surge; watch for a steaming Turtonator sleeping in the hot-spring cove."))\n'
         'pbMessage(_INTL("2. TRUCE BELL: Watch-Captain Brome stands guard on the upper bastion, and the foundry smith east of the hall is seeking help recasting the bell."))\n'
-        'pbMessage(_INTL("3. RAIN-CAMP: Travellers heading back west into The Thornwar Marches (861) report a friendly Goomy lingering by the deserters\' campfire."))\n'
+        'pbMessage(_INTL("3. RAIN-CAMP: Travellers heading back west into The Thornwar Marches report a friendly Goomy lingering by the deserters\' campfire."))\n'
     )
     screen_rb = (
         'pbMessage(_INTL("BORDER WATCH DISPATCH — Road 18 (The Truce Road): Clear passage reported from Gloaming through Thornwatch up to Wyrmrest\'s Last Gate."))\n'
-        'pbMessage(_INTL("WEATHER ADVISORY: Volcanic updrafts strengthen along The Wyrmspine (872); keep Ice, Fairy, and Dragon counters sharp!"))\n'
+        'pbMessage(_INTL("WEATHER ADVISORY: Volcanic updrafts strengthen along The Wyrmspine; keep Ice, Fairy, and Dragon counters sharp!"))\n'
     )
     rest_rb = (
         'if pbConfirmMessage(_INTL("A warm leather garrison divan beside the roaring charcoal-forge hearth. Rest with your Pokémon?"))\n'
@@ -1340,7 +1340,7 @@ def build_871():
         {'type': 'event', 'name': 'Forge-Hearth Divan E', 'at': list(rb1),
          'pages': [{'trigger': 'action', 'commands': [{'script': rest_rb}]}]},
         CC._make_npc('Dragon-Rider Info Scout', anc['npc_spots'][0], 'trainer_WYRM_RIDER', 'right', [
-            "Dragon-Rider Scout: Climbing The Wyrmspine (872) east of town? Those volcanic roost-poles wake a full :DRAGONS_DEN field!",
+            "Dragon-Rider Scout: Climbing The Wyrmspine east of town? Those volcanic roost-poles wake a full Dragon's Den field!",
             "Dragon-Rider Scout: Look for the steaming hot-spring cove on the lower flank — a huge Turtonator naps right in the vents, and an old dragon mother guards a clutch in the rib-cave nearby.",
         ]),
         CC._make_npc('Elowen Garrison Herbalist', anc['npc_spots'][1], 'NPC 08', 'left', [

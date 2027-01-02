@@ -592,13 +592,13 @@ def build_640():
 
     # Signs & Collectibles
     E.append(P6A._sign('Leechmans Walk West Sign', [7, 35],
-                       'LEECHMAN\'S WALK — ← Mirefen & the Sweet Market (220) · → Lake Sallow & the Sulfur Road (641). "Boards only. The boards know where the bottom is. You don\'t."'))
+                       'LEECHMAN\'S WALK — ← Mirefen & the Sweet Market · → Lake Sallow & the Sulfur Road. "Boards only. The boards know where the bottom is. You don\'t."'))
     E.append(P6A._sign('Leechmans Walk East Sign', [69, 26],
-                       'EAST TO LAKE SALLOW (641) — Sulfur hot-spring lake & Scaldwater ferry-stage.'))
+                       'EAST TO LAKE SALLOW — Sulfur hot-spring lake & Scaldwater ferry-stage.'))
     E.append(P6A._sign('Miasma Caverns Sump Sign', [53, 20],
-                       'MIASMA CAVERNS (644) — Subterranean runoff tunnels under Mirefen & Lake Sallow. Mind the gas curtains!'))
+                       'MIASMA CAVERNS — Subterranean runoff tunnels under Mirefen & Lake Sallow. Mind the gas curtains!'))
     E.append(P6A._sign('Weeping Fen Pier Sign', [16, 52],
-                       'SOUTH TO THE WEEPING FEN (648) — Drowned chapel marsh.'))
+                       'SOUTH TO THE WEEPING FEN — Drowned chapel marsh.'))
     E.append(P6A._item_ball([17, 23], 'BLACKSLUDGE', 'Item 640 BlackSludge'))
     E.append(P6A._item_ball([49, 41], 'NETBALL', 'Item 640 NetBall'))
     E.append(P6A._item_ball([71, 24], 'FULLHEAL', 'Item 640 FullHeal'))
@@ -938,17 +938,17 @@ def build_641():
 
     # Signs & Collectibles
     E.append(P6A._sign('Lake Sallow West Sign', [8, 26],
-                       'LAKE SALLOW — Elowen\'s last water. ↑ Scaldwater (650) · ← Leechman\'s Walk (640). "Warm water. Do not drink. Do not boil. It\'s already boiling."'))
+                       'LAKE SALLOW — Elowen\'s last water. ↑ Scaldwater · ← Leechman\'s Walk. "Warm water. Do not drink. Do not boil. It\'s already boiling."'))
     E.append(P6A._sign('Ferry Suspended Notice', [18, 26],
                        'FERRY SUSPENDED (HOT) — Lake Sallow surface temp elevated. Cross via the Timber Piers or HM03 Surf!'))
     E.append(P6A._sign('Scaldwater Ferry Sign', [57, 8],
-                       'NORTH-EAST TO SCALDWATER (650) — The Truce Baths & Sulfur Reach Pokémon Center.'))
+                       'NORTH-EAST TO SCALDWATER — The Truce Baths & Sulfur Reach Pokémon Center.'))
     E.append(P6A._sign('Miasma Caverns Lake Sign', [19, 45],
-                       'MIASMA CAVERNS (644) — Subterranean runoff grotto connecting Lake Sallow to Mirefen\'s sumps.'))
+                       'MIASMA CAVERNS — Subterranean runoff grotto connecting Lake Sallow to Mirefen\'s sumps.'))
     E.append(P6A._sign('Rocky Islet Shrine Plaque', [41, 24],
                        'THE SULFUR ISLET SHRINE — "Where Elowen\'s cool springs first kissed Ashkaar\'s sleeping fire."'))
     E.append(P6A._sign('Lantern Isle Pier Sign', [47, 51],
-                       'SOUTH PIER — LANTERN ISLE (658). Unlit lighthouse ahead across the steaming channel.'))
+                       'SOUTH PIER — LANTERN ISLE. Unlit lighthouse ahead across the steaming channel.'))
     E.append(P6A._item_ball([69, 38], 'WATERSTONE', 'Item 641 WaterStone'))
     E.append(P6A._item_ball([28, 46], 'DAMPROCK', 'Item 641 DampRock'))
     E.append(P6A._item_ball([8, 34], 'ULTRABALL', 'Item 641 UltraBall'))
@@ -1264,7 +1264,7 @@ def build_644():
     E.append(P6A._item_ball([8, 25], 'DUSKBALL', 'Item 644 DuskBall'))
     E.append(P6A._hidden_item([27, 12], 'BLACKSLUDGE', 'Hidden 644 BlackSludge'))
     E.append(P6A._sign('Miasma Caverns 1F Sign', [24, 46],
-                       'MIASMA CAVERNS 1F — Sump Conservation Puzzle: Only TWO stone dams can be dry at once! Align A=DRY, B=FLOODED, C=DRY to purge the North Gas Curtain -> B1F (645); align B=DRY & C=DRY for the NE Crystal Vault!'))
+                       'MIASMA CAVERNS 1F — Sump Conservation Puzzle: Only TWO stone dams can be dry at once! Align A=DRY, B=FLOODED, C=DRY to purge the North Gas Curtain -> B1F; align B=DRY & C=DRY for the NE Crystal Vault!'))
 
     P6A._seal_cells(Lr, TID_CAVE, [(22, 44), (24, 29), (25, 29), (27, 24), (29, 29), (30, 29), (9, 22), (10, 22), (44, 25), (45, 25), (24, 46)])
     P6EC._verify_cinderhorn_map(

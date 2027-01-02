@@ -504,10 +504,10 @@ def build_752():
     # CANON MEGA STONE: GARDEVOIRITE at the Heart of the Mirror Maze (42, 20) (`design/MEGA_EVOLUTION.md` L263)!
     E.append(_mega_stone_event(
         752, [42, 20], 'GARDEVOIRITE',
-        'A pearlescent Mega Stone floats above the mirror-glass pedestal — requires 13 Warden Badges to claim.',
+        'A pearlescent Mega Stone floats above the mirror-glass pedestal — requires 16 Warden Badges to claim.',
         'At the silent heart of the Looking-Glass Wood\'s mirror maze, your reflection hands you a radiant GARDEVOIRITE!',
         'The glassy heart pedestal reflects a calm twilight sky.',
-        req_badges=13, name='Mega Stone: GARDEVOIRITE',
+        req_badges=16, name='Mega Stone: GARDEVOIRITE',
     ))
     E.append(P6A._follower('Sanctum Gardevoir', [40, 20], 'GARDEVOIR', 'right',
                            'Gardevoir bows serenely beside the heart pedestal — its reflection in the water bows a heartbeat earlier!'))
@@ -546,7 +546,7 @@ def build_752():
     P6A._stamp_into(m, W, H, 'pf_signpost', 28, 37, solid=True, top_rows=1)
     P6A._stamp_into(m, W, H, 'pf_signpost', 45, 37, solid=True, top_rows=1)
     E.append(P6A._sign('Looking-Glass Crossroads Sign', [28, 38],
-                       'THE LOOKING-GLASS WOOD (Borderland H). ↑ Glassmere (753) · ← Mirror Mere (742) · → Mirror Maze & Kingsmead (756).'))
+                       'THE LOOKING-GLASS WOOD (Borderland H). ↑ Glassmere · ← Mirror Mere · → Mirror Maze & Kingsmead.'))
     E.append(P6A._sign('Mirror Maze Riddle Plaque', [45, 38],
                        'THE HEART OF THE WOOD — "Stand before both twin-pond reflections until the wrong sky agrees; then the veil across the bridge shall part."'))
     E.append(P6A._item_ball([11, 16], 'FAIRYGEM', 'Item 752 FairyGem'))
@@ -823,7 +823,7 @@ def build_753():
         'type': 'event', 'name': 'Waving Lake Reflection', 'at': [26, 31],
         'pages': [{'graphic': {'sprite': 'pf_reflection_pc', 'dir': 'left', 'opacity': 145},
                    'trigger': 'action', 'through': True, 'commands': [
-                       '(In the glassy surface of Glassmere, your own reflection nods politely a half-second before you blink.)',
+                       'In the glassy surface of Glassmere, your own reflection nods politely a half-second before you blink.',
                    ]}],
     })
 
@@ -842,7 +842,7 @@ def build_753():
     P6A._stamp_into(m, W, H, 'pf_signpost', 31, 44, solid=True, top_rows=1)
     P6A._stamp_into(m, W, H, 'pf_signpost', 22, 14, solid=True, top_rows=1)
     E.append(P6A._sign('Glassmere Welcome Sign', [31, 45],
-                       'GLASSMERE — The Lake That Shows You the Wrong Sky (Borderland H). ↑ Pokémon Center & Reading-Pool · ← Mirror Mere (742) · ↓ Looking-Glass Wood (752).'))
+                       'GLASSMERE — The Lake That Shows You the Wrong Sky (Borderland H). ↑ Pokémon Center & Reading-Pool · ← Mirror Mere · ↓ Looking-Glass Wood.'))
     E.append(P6A._sign('Glassmere PC Sign', [22, 15],
                        'GLASSMERE POKÉMON CENTER — Twilight-Slate Sanctuary & Reflection Lounge.'))
     E.append(P6A._item_ball([56, 12], 'MIRRORHERB', 'Item 753 MirrorHerb'))
@@ -1003,13 +1003,13 @@ def build_754():
     # Events & Standard Pokémon Center Services
     board_rb = (
         'pbMessage(_INTL("GLASSMERE WAYFARER BOARD — Borderland H Advisories:"))\n'
-        'pbMessage(_INTL("1. LOOKING-GLASS WOOD (752): Follow the twin pond reflections to reach the Mirror Maze heart (GARDEVOIRITE)."))\n'
-        'pbMessage(_INTL("2. MIRROR MERE (742): Frozen solid in midsummer — speak with Lector Saffi at the eastern reading-pool before crossing."))\n'
+        'pbMessage(_INTL("1. LOOKING-GLASS WOOD: Follow the twin pond reflections to reach the Mirror Maze heart (GARDEVOIRITE)."))\n'
+        'pbMessage(_INTL("2. MIRROR MERE: Frozen solid in midsummer — speak with Lector Saffi at the eastern reading-pool before crossing."))\n'
         'pbMessage(_INTL("3. REFLECTION ETIQUETTE: If your reflection waves first, simply tip your hat and keep walking."))\n'
     )
     screen_rb = (
         'pbMessage(_INTL("GLASSMERE SCREEN (flickering slightly backwards): \'...tonight\'s tide on the Mirror Mere stands at zero inches; sky reflections forecast clear stars during daytime.\'"))\n'
-        'pbMessage(_INTL("FIELD ADVISORY: Looking-Glass Wood & Glassmere fight on :MINDSCAPE — Psychic moves and reflections resonate strongly here."))\n'
+        'pbMessage(_INTL("FIELD ADVISORY: Looking-Glass Wood & Glassmere fight on Mindscape — Psychic moves and reflections resonate strongly here."))\n'
     )
     rest_rb = (
         'pbMessage(_INTL("Twilight lanterns glow softly over the velvet bench beside the kettle stove. Rest for a moment?"))\n'

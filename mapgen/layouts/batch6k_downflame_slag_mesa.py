@@ -324,11 +324,11 @@ def build_790():
     E.append(P6A._follower('Moor Drifblim', (70, 27), 'DRIFBLIM', 'left',
                            'A buoyant Drifblim tugs gently against the cool wind blowing off Hindmoor.'))
     E.append(P6A._sign('NW Gravenmoor Gate Sign', (18, 4),
-                       "↑ GRAVENMOOR (380, Antumbra).\nDOWNFLAME ROAD (790, :INVERSE) — 'Downhill both ways; mind the hanging flames.'"))
+                       "↑ GRAVENMOOR (380, Antumbra).\nDOWNFLAME ROAD (790, Inverse Field) — 'Downhill both ways; mind the hanging flames.'"))
     E.append(P6A._sign('Hilltop Lantern Hospice Sign', (37, 14),
                        "HILLTOP LANTERN HOSPICE OUTPOST — Free lantern warmth and rest for travellers of the Moor Road."))
     E.append(P6A._sign('East Hindmoor Gate Sign', (76, 26),
-                       "→ HINDMOOR (781) & VIGIL (770).\nFog thickens east; do not stare straight at the standing pools."))
+                       "→ HINDMOOR & VIGIL.\nFog thickens east; do not stare straight at the standing pools."))
     E.append(P6A._item_ball((8, 15), 'SPELLTAG'))
     E.append(P6A._item_ball((72, 13), 'FULLRESTORE'))
     E.append(P6A._hidden_item((32, 49), 'DUSKSTONE'))
@@ -606,11 +606,11 @@ def build_800():
     E.append(P6A._follower('Roadside Houndstone', (76, 28), 'HOUNDSTONE', 'left',
                            'A loyal Houndstone guards the eastern approach where twilight meets Cogsworth\'s slag haze.'))
     E.append(P6A._sign('West Gravenmoor Sign', (6, 11),
-                       "THE NOONLESS ROAD (Antumbra, :INVERSE).\n← Gravenmoor (380) · ↑ Barrow of the Wardens (804) · → The Slag Mesa & Cogsworth (801)"))
+                       "THE NOONLESS ROAD (Antumbra, Inverse Field).\n← Gravenmoor · ↑ Barrow of the Wardens · → The Slag Mesa & Cogsworth"))
     E.append(P6A._sign('Barrow Portal Sign', (32, 7),
-                       "↑ BARROW OF THE WARDENS (804).\nEighteen alcoves on each side. Tread gently among the replica Plates."))
+                       "↑ BARROW OF THE WARDENS.\nEighteen alcoves on each side. Tread gently among the replica Plates."))
     E.append(P6A._sign('East Slag Mesa Sign', (80, 26),
-                       "→ THE SLAG MESA (801, :WASTELAND) -> COGSWORTH.\nWhere Antumbra's twilight meets Zenith's cooled black slag."))
+                       "→ THE SLAG MESA (801, Wasteland) -> COGSWORTH.\nWhere Antumbra's twilight meets Zenith's cooled black slag."))
     E.append(P6A._item_ball((11, 35), 'MAXELIXIR'))
     E.append(P6A._item_ball((74, 9), 'DUSKBALL'))
     E.append(P6A._hidden_item((31, 46), 'SPELLTAG'))
@@ -894,9 +894,9 @@ def build_801():
         '  pbMessage(_INTL("The Durant mound rattles indignantly in peace now that Torch the Heatmor has moved on."))\n'
         'else\n'
         '  Pokemon.play_cry(:DURANT)\n'
-        '  pbMessage(_INTL("(Angry metallic Durant cries rattle from inside the slag mound! Standing politely beside the entrance is a soot-glossy Heatmor, dining one ant at a time!)"))\n'
+        '  pbMessage(_INTL("Angry metallic Durant cries rattle from inside the slag mound! Standing politely beside the entrance is a soot-glossy Heatmor, dining one ant at a time!"))\n'
         '  Pokemon.play_cry(:HEATMOR)\n'
-        '  if pbConfirmMessage(_INTL("Challenge the Slagglass Heatmor \'Torch\' (Lv 67, :WASTELAND)?"))\n'
+        '  if pbConfirmMessage(_INTL("Challenge the Slagglass Heatmor \'Torch\' (Lv 67, Wasteland)?"))\n'
         '    setBattleRule("field", :WASTELAND)\n'
         '    WildBattle.start(:HEATMOR, 67)\n'
         f'    $game_switches[{S_HEATMOR_801}] = true\n'
@@ -910,7 +910,7 @@ def build_801():
             {'graphic': {'sprite': 'Followers/HEATMOR', 'dir': 'right'}, 'trigger': 'action', 'move': 'fixed',
              'commands': [{'script': heatmor_rb}]},
             {'cond': {'switch': S_HEATMOR_801}, 'trigger': 'action', 'through': True,
-             'commands': ['(Faint Durant chittering echoes safely inside the cooled slag mound.)']},
+             'commands': ['Faint Durant chittering echoes safely inside the cooled slag mound.']},
         ],
     })
 
@@ -986,13 +986,13 @@ def build_801():
     E.append(P6A._follower('Gantry Revavroom', (65, 14), 'REVAVROOM', 'down',
                            'A rattling Revavroom revs its exhaust near the edge of the humming Slagglass!'))
     E.append(P6A._sign('South Hush Trailhead Sign', (30, 54),
-                       "THE SLAG MESA (Borderland Elowen/Zenith, :WASTELAND).\n↓ The Hush (808) · ← The Noonless Road (800) · → Smokestack Parade & Cogsworth (811)"))
+                       "THE SLAG MESA (Borderland Elowen/Zenith, Wasteland).\n↓ The Hush · ← The Noonless Road · → Smokestack Parade & Cogsworth"))
     E.append(P6A._sign('West Noonless Gate Sign', (6, 26),
                        "← THE NOONLESS ROAD (800, Antumbra).\nWhere the sun freezes at a quarter to twelve."))
     E.append(P6A._sign('Meridian Remediation Sign', (58, 26),
                        "REMEDIATION ZONE — UNITY THROUGH INDUSTRY. (The iron signboard is flaking away in rust.)"))
     E.append(P6A._sign('East Smokestack Parade Sign', (79, 25),
-                       "→ THE SMOKESTACK PARADE (811) -> COGSWORTH FOUNDRY DISTRICT (400)."))
+                       "→ THE SMOKESTACK PARADE -> COGSWORTH FOUNDRY DISTRICT."))
     E.append(P6A._item_ball((14, 21), 'BLACKSLUDGE'))
     E.append(P6A._item_ball((74, 33), 'MAXPOTION'))
     E.append(P6A._hidden_item((46, 51), 'ASSAULTVEST' if False else 'NUGGET'))

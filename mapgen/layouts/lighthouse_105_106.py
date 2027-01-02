@@ -419,15 +419,16 @@ def _lin_106_event():
         'if !(defined?(PBDayNight) && PBDayNight.isNight?)\n'
         '  pbMessage(_INTL("\\\\pf[LIN,deadpan]lin: too bright. come back at night."))\n'
         'elsif $game_switches[188]\n'
-        '  pbMessage(_INTL("\\\\pf[LIN,neutral]a folded note lies on the brass rail, written entirely in neat lowercase:"))\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,neutral]a folded note sits on the brass rail, written in neat lowercase."))\n'
         '  pbMessage(_INTL("\\\\pf[LIN,smug]lin: see you in the next one."))\n'
         'else\n'
-        '  pbMessage(_INTL("\\\\pf[LIN,neutral]lin: came through the glass the night your god came down. felt it from my side. mine wouldn\'t follow."))\n'
-        '  if defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_HOMECOMING)\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,neutral]lin: came through the glass the night your god came down."))\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,deadpan]lin: felt it from my side. mine wouldn\'t follow."))\n'
+        '  if defined?(Prismfall::Ledger) && (Prismfall::Ledger.ending_seen?(:END_RB_OPEN_SKY) || Prismfall::Ledger.ending_seen?(:END_HOMECOMING))\n'
         '    pbMessage(_INTL("\\\\pf[LIN,neutral]lin: you gave it back. good. i couldn\'t."))\n'
-        '  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_LONG_VIGIL)\n'
+        '  elsif defined?(Prismfall::Ledger) && (Prismfall::Ledger.ending_seen?(:END_RB_QUIET_VIGIL) || Prismfall::Ledger.ending_seen?(:END_LONG_VIGIL))\n'
         '    pbMessage(_INTL("\\\\pf[LIN,smug]lin: you kept it. i kept mine too. look at us."))\n'
-        '  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_CONCORD_DAWN)\n'
+        '  elsif defined?(Prismfall::Ledger) && (Prismfall::Ledger.ending_seen?(:END_RB_SEVEN_HEARTHS) || Prismfall::Ledger.ending_seen?(:END_CONCORD_DAWN))\n'
         '    pbMessage(_INTL("\\\\pf[LIN,deadpan]lin: it\'s quiet, isn\'t it. for a while."))\n'
         '  else\n'
         '    pbMessage(_INTL("\\\\pf[LIN,neutral]lin: quiet up here. nice lamp. terrible stairs."))\n'
@@ -435,7 +436,8 @@ def _lin_106_event():
         '  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n'
         '    pbMessage(_INTL("\\\\pf[LIN,smug]lin: you\'ve done this before, haven\'t you."))\n'
         '  end\n'
-        '  pbMessage(_INTL("\\\\pf[LIN,neutral]lin: if you want to see what a real champion looks like, meet me in the distortion core antechamber. don\'t bring an umbrella."))\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,neutral]lin: if you want to see a real champion, come to the distortion core antechamber."))\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,smug]lin: bring six. i\'ll wait."))\n'
         'end'
     )
     return {
@@ -450,6 +452,14 @@ def _lin_106_event():
                 'trigger': 'action',
                 'move': 'fixed',
                 'commands': [{'script': lin_rb}],
+            },
+            {
+                'cond': {'switch': 188},
+                'trigger': 'action',
+                'commands': [
+                    '\\pf[LIN,neutral]a folded note sits on the brass rail, written in neat lowercase.',
+                    '\\pf[LIN,smug]lin: see you in the next one.',
+                ],
             },
         ],
     }

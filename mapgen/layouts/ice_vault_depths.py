@@ -95,7 +95,7 @@ def _sanctum_door_event(at):
         'pbSEPlay("Mirror Crack", 75, 80)\n'
         'pbMessage(_INTL("THE WHALESONG SANCTUM SEAL — Four resonant channels converge on this towering glacier door: Wavy (Low), Double (Mid), Dotted (High), and Plain (Whale)."))\n'
         'if step > 0 && step < 4\n'
-        '  pbMessage(_INTL("({1} of 4 verses currently humming in the ice. Complete the Sleeping Whale song in order: Low -> Mid -> High -> Whale!)", step))\n'
+        '  pbMessage(_INTL("{1} of 4 verses currently humming in the ice. Complete the Sleeping Whale song in order: Low -> Mid -> High -> Whale!", step))\n'
         'else\n'
         '  pbMessage(_INTL("Strike all four Song Pillars in the Sleeping Whale\'s order — Low (I), Mid (II), High (III), Whale (IV) — to wake the Sanctum seal."))\n'
         'end'

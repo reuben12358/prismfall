@@ -321,8 +321,8 @@ def build_808():
     # CANON CHAPTER 15 CLOSE TRIGGER at Far North Edge (`V136 == 11 -> 12`, `V102 = 16`, `story/34_SCRIPT_CH15.md` L458-461!)
     ch15_close_rb = (
         f'if $game_variables[{V_CH15_STEP}].to_i == 11\n'
-        '  pbMessage(_INTL("(At the far edge of the Hush, where the sound starts again, you stop and listen to it come back: wind, then a bird, then far off, something industrial: hammers. A lot of hammers. Cogsworth.)"))\n'
-        '  pbMessage(_INTL("(In your pocket, Morwen\'s Ring is cold. Under your collar, the scar is warm.)"))\n'
+        '  pbMessage(_INTL("At the far edge of the Hush, where the sound starts again, you stop and listen to it come back: wind, then a bird, then far off, something industrial: hammers. A lot of hammers. Cogsworth."))\n'
+        '  pbMessage(_INTL("In your pocket, Morwen\'s Ring is cold. Under your collar, the scar is warm."))\n'
         f'  $game_variables[{V_CH15_STEP}] = 12\n'
         f'  $game_variables[{V_STORY_CH}] = 16 if $game_variables[{V_STORY_CH}].to_i < 16\n'
         'end'
@@ -632,7 +632,7 @@ def build_770():
         f'if $game_variables[{V_CH14_STEP}].to_i == 0\n'
         '  pbMessage(_INTL("Vigil Embalmer: North? Through the Grave Glass? Living folk go through now and then. Mind you come out the far side the same shape."))\n'
         '  pbMessage(_INTL("Vigil Embalmer (squinting at you): ...Huh. You don\'t show up right in it. Not wrong. Just thin. Like you\'ve been through before."))\n'
-        '  pbMessage(_INTL("(Under your collar, the scar is cool. For once, it\'s the glass that\'s warm.)"))\n'
+        '  pbMessage(_INTL("Under your collar, the scar is cool. For once, it\'s the glass that\'s warm."))\n'
         f'  $game_variables[{V_CH14_STEP}] = 1\n'
         'else\n'
         '  pbMessage(_INTL("Vigil Embalmer: The Grave Glass remembers every face that crosses between Ossaria\'s sand and Antumbra\'s twilight. Yours still gleams warm in the frame."))\n'
@@ -691,7 +691,7 @@ def build_770():
     # CANON HANGOUT: ODESSA AT THE GALE POST SKIFF MOORING (`story/34_SCRIPT_CH15.md` L111!)
     odessa_rb = (
         'pbMessage(_INTL("\\\\pf[ODESSA,happy]Odessa: Mail\'s mail! I fly both sides\' letters out of Vigil\'s cliff pier now — same sack, read nothing, know everything."))\n'
-        'ch = pbMessage(_INTL("Want a Gale Post skiff hop, or just here for Mail Call?"), [_INTL("Fly to Gravenmoor (380)"), _INTL("Fly to Cragholm (360)"), _INTL("Just catching up")], 3)\n'
+        'ch = pbMessage(_INTL("Want a Gale Post skiff hop, or just here for Mail Call?"), [_INTL("Fly to Gravenmoor"), _INTL("Fly to Cragholm"), _INTL("Just catching up")], 3)\n'
         'if ch == 0 && pbRgssExists?("Data/Map380.rxdata")\n'
         + '  ' + P6A._transfer_rb(380, 16, 37, 'down', se='Door enter').replace('\n', '\n  ') + '\n'
         'elsif ch == 1 && pbRgssExists?("Data/Map360.rxdata")\n'
@@ -716,7 +716,7 @@ def build_770():
         'Synod Medium: Stand on Vigil\'s promenade at dusk and look straight up — when the Glass is thin, Ossaria\'s dunes hang upside down across the clouds.',
     ]))
     E.append(P6A._sign('Vigil Welcome Sign', [34, 43],
-                       'VIGIL — The Watch Kept Over the Dead (Borderland I, Antumbra/Ossaria). ↑ The Grave Glass (760) · NW Pokémon Center (771) · NE House of Echoes · SE Gale Post Pier.'))
+                       'VIGIL — The Watch Kept Over the Dead (Borderland I, Antumbra/Ossaria). ↑ The Grave Glass · NW Pokémon Center · NE House of Echoes · SE Gale Post Pier.'))
     E.append(P6A._sign('Vigil Center Board', [17, 16],
                        'VIGIL POKÉMON CENTER & GALE POST BOARD — Antumbra-Slate / Ossaria-Ochre Waystation.'))
     E.append(P6A._item_ball([11, 34], 'SOFT_SAND' if False else 'SOFTSAND', 'Item 770 SoftSand'))
@@ -913,7 +913,7 @@ def build_771():
             'Acolyte: Check the Wardens\' Circular screen on the back wall whenever you pass through Vigil — even the Wardens are seeing six wings in their mirrors now.',
         ]),
         P6A._npc('Bone-Road Scout', anc['npc_spots'][2], 'NPC 20', 'up', [
-            'Scout: If you\'re bound for the Obsidian Barrows or Hindmoor, keep a Ghost-resist or Dark counter handy for :INVERSE fields!',
+            'Scout: If you\'re bound for the Obsidian Barrows or Hindmoor, keep a Ghost-resist or Dark counter handy for Inverse fields!',
         ]),
     ]
     take_events = [
@@ -1273,7 +1273,7 @@ def build_850():
 
     # Signage & Collectibles
     E.append(P6A._sign('Mothwell Welcome Sign', [33, 40],
-                       'MOTHWELL — Where the Root River Meets the Lantern Moths (Borderland F, Nadir/Elowen). ↑ Pokémon Center (851) & Silk Guild · ← Blindwater (840) · → Gloamwood Verge (841).'))
+                       'MOTHWELL — Where the Root River Meets the Lantern Moths (Borderland F, Nadir/Elowen). ↑ Pokémon Center & Silk Guild · ← Blindwater · → Gloamwood Verge.'))
     E.append(P6A._sign('Mothwell PC Sign', [21, 16],
                        'MOTHWELL POKÉMON CENTER — Warm Timber & Amber-Lantern Waystation.'))
     E.append(P6A._item_ball([60, 16], 'LUMINOUSMOSS', 'Item 850 LuminousMoss'))
