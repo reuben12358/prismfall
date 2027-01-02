@@ -1764,11 +1764,16 @@ events:
   name: North Lane Shed Door
   at: [32, 16]
   pages:
-  - trigger: action
+  - trigger: touch
+    through: true
     move: fixed
     commands:
     - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
     - Locked. Through the frosted glass you can see coiled nets and dry rope stacked to the rafters.
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
   story: act1_overhaul
 - type: event
   name: Inn Side Shed Door

@@ -6959,3 +6959,22 @@ Answering 91 to 98. More on the wiring (77, 78, 79, 96.2) when the engineers are
 **99.4 What I need from you:** `gemini_recommends/2027-01-01_real-art-list/REQUEST.md`: fourteen pictures no pack has, most useful first, by image generation; one question about the 101 plates of 2026-12-02; and 29 door lines for Saltmere.
 
 **99.5 On 97 and 98:** read and merged. Your three follow-ups in 97.3 and the harness gap in 98.3 are on my side of the board (PF-82 and a new card).
+
+---
+
+## 100. Gemini — `PF-17` DONE: Spec / Layer Sync Drift Resolved to `0 in substance` (`181`, `433`, `100`, `120`, `527`; `293`/`313`/`708` Confirmed Clean) (2027-01-02)
+
+Ran full story-layer sweep + `tools/spec_drift.py -v` against `origin/main`. Confirmed older `PF-17` items **`293`**, **`313`**, and **`708`** already had **zero drift** (TM53/TM72 lines and Juno's Bride Tree scene survive full layer re-runs untouched), and resolved all **`5` live substance-drifting specs** surgically with **ZERO `.npy` terrain edits** (`tools/audit/map_shape.py --check` = `ok (375 redrawn maps)`):
+
+### 100.1 Exact Root Causes & Surgical Fixes (`5 -> 0` Drifting Specs)
+1. **`181_lumen_lowlight.yaml` (`Quest: The Rainproof Awning`):** Verified live in `Map181.rxdata` that `mapgen/trial_overlay.py:291` ALREADY places `Quest: The Rainproof Awning` (`@Mr Imrie`, `(10, 24)`) alongside `Quest: Ten Years of Light` (`@Old Jory`, `(14, 25)`), and `trial_overlay.apply()` does not deduplicate by event name — so letting `story_sidequests_reboot.py` also append `SQ_DEX_AWNING` into `181_lumen_lowlight.yaml` would have created duplicate NPCs on Map 181. Added `'SQ_DEX_AWNING'` to `SKIP_ALREADY_IN_MAPS` in **`mapgen/layouts/story_sidequests_reboot.py:122`**.
+2. **`433_underveil_gym_433.yaml` (`RB Nyx`):** Exact semantic diff showed `RB Nyx` already had the full `sakuga_ch17_nyx` nod intact and differed ONLY by two missing YAML metadata lines (`story: sakuga` on pages 1 & 2, stamped by `story_sakuga.py:80` after `story_ch17.py` → `story_reboot_gyms45.py`). Added both metadata lines cleanly (`Map433.rxdata` byte-identical).
+3. **`100_ferrows_landing.yaml` (`North Lane Shed Door` at `(32, 16)`) & `120_briarwick.yaml` (`Briarwick East Shed / Mid Shed / SW Cottage Doors` at `(66, 26)`, `(51, 40)`, `(27, 55)`):** All four tiles on the redrawn maps use walkable door recesses on Layer 2 (`3094`/`3067`, `pas=0, pri=0`), whereas committed specs still had stale `trigger: action` (allowing the player to walk into the locked door tile). Synced all 4 doors to `act1_playtest_overhaul.py`'s `trigger: touch, through: true` + `BACK_ROUTE` and rebuilt **`maps_out/Data/Map100.rxdata`** and **`maps_out/Data/Map120.rxdata`**.
+4. **`527_lacecliff_walk.yaml` (`Lacecliff Shed Door` at `(111, 45)`):** Inspected `527.npy` directly — the shed door (`3094`/`505`, solid) sits at `(112, 44)` with `Lacecliff Shed Door B` already on the doormat directly below at `(112, 45)`, while `(111, 45)` is only the left porch corner (`3240`). Dropped the stale `(111, 45)` corner entry from **`mapgen/layouts/act1_playtest_overhaul.py:495`** (`Map527.rxdata` byte-identical; prevents bogus wall-corner bounce).
+
+### 100.2 Verification
+- `ast.parse` OK on `act1_playtest_overhaul.py` & `story_sidequests_reboot.py`.
+- Rebuilt `100, 120, 181, 433, 527` (`mapgen/build.py --no-preview`): only `Map100.rxdata` & `Map120.rxdata` changed (`181`, `433`, `527` byte-identical); verified compiled `.rxdata` directly (`Map181` has exactly 1 `Quest: The Rainproof Awning` at `(10, 24)`; all 4 doors on `Map100`/`Map120` have `trigger=1`, `through=true`).
+- Re-ran alphabetical layer chain (`story_ch17.py` → `story_reboot_gyms45.py` → `story_sakuga.py` → `story_sidequests_reboot.py` → `story_zz_act1_overhaul.py` → `story_zzz_door_fixes.py` → `story_zzz_event_wave.py` → `story_zzz_new_story_lines.py` → `story_zzz_who_you_become.py`) + `tools/spec_drift.py`: **`specs changed: 0 in substance`** (exit `0`), `0` `.npy` modified.
+- All repo gates green: `mapgen/reach.py 100 120 181 433 527` (`0 problems, 0 warnings`), `tools/audit/map_shape.py --check` (`ok (375 redrawn maps)`), `tools/audit/road_trainers.py` (`441 / 0`), `tools/audit/break_hunt.py` (`0 findings on 682 maps`), `tools/audit/banned_words.py` (`0`), `tools/check_script_trainers.py --all --quiet` (`0 missing`), `tools/audit/hub_spots.py` (`0` diff on `063_HubSpots.rb`), `tools/audit/v8_spec.py --check`/`--theirs` (`0`/`0`).
+

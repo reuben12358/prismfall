@@ -692,6 +692,7 @@ events:
         then: ['\pf[NYX,neutral,,RB Nyx]Nyx: Brann''s outside. He carried it all the way down before he heard.']
         else: ['\pf[NYX,serious,,RB Nyx]Nyx: Brann came down from Cindervault this morning. He''s been waiting for you.']
       - selfswitch: [A, true]
+    story: sakuga
   - trigger: action
     move: fixed
     graphic: {sprite: NYX, dir: down}
@@ -700,6 +701,7 @@ events:
       then: ['\pf[NYX,neutral,,RB Nyx]Nyx: Brann''s outside. He carried it all the way down before he heard.']
       else: ['\pf[NYX,serious,,RB Nyx]Nyx: Brann came down from Cindervault this morning. He''s been waiting for you.']
     cond: {self: A}
+    story: sakuga
   story: reboot_gyms45
 - type: event
   name: RB Maren (Underveil Gym)
