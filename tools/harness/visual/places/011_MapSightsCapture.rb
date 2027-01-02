@@ -2,7 +2,7 @@
 # Standing about in the redrawn maps (mapgen/natural), in the real engine (dev tool, Claude 2026-12-27; PF-72).
 #   RUN=/home/claude/run_real2 DISPLAY_NUM=178 bash tools/harness/visual/intro/run_intro.sh \
 #     --capture "$PWD/tools/harness/visual/places/011_MapSightsCapture.rb" --plan sights
-# MS_SPOTS="480,46,38,2 420,30,30,2 ..." (map,x,y,direction). Frames: $RUN/frames/intro_sights/<map>.png; RESULT lines in demo.log.
+# MS_SPOTS="480,46,38,2 420,30,30,2 ..." (map,x,y,direction). Frames: $RUN/frames/intro_sights/<map>_<x>_<y>.png; RESULT lines in demo.log.
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s == "sights"
   class << DemoRun
@@ -30,7 +30,7 @@ if ENV["DEMO_PLAN"].to_s == "sights"
         $game_system.map_interpreter.clear
         Graphics.transition(0)
         50.times { Graphics.update; $scene.miniupdate }
-        Graphics.screenshot("#{MS_DIR}/#{map}.png")
+        Graphics.screenshot("#{MS_DIR}/#{map}_#{x}_#{y}.png")
         log("RESULT sights #{map}: on foot at #{$game_player.x},#{$game_player.y}, #{$game_map.passable?(x, y, dir) ? 'free' : 'shut in'}")
       rescue StandardError => e
         log("RESULT sights #{s}: FAIL #{e.class}: #{e.message}\n  " + (e.backtrace || []).first(6).join("\n  "))

@@ -17,10 +17,10 @@ def anchor(mid):
     os.makedirs(C, exist_ok=True); pickle.dump(d, open(f, 'wb')); return d
 
 
-def check(h, mid, moved=None, waive=()):
+def check(h, mid, moved=None, waive=(), a=None):
     """moved: {(x, y): (x, y)} for the things that go somewhere else on the new map"""
     import passguard, contextlib, io
-    a = anchor(mid); mv = moved or {}
+    a = a or anchor(mid); mv = moved or {}
     with contextlib.redirect_stdout(io.StringIO()): passguard.guard(h.out, h.tid, [(e[0], e[1]) for e in a['events']], 'map %d' % mid)          # the build shuts what is solid under a decoration: judge the map as it will be
     L = h.out; ts = RD.tilesets()[h.tid]; H, W = L.shape[1:]; msg = []
     def op(x, y):
