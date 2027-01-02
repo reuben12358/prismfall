@@ -958,7 +958,7 @@ HESPER = [
     "\"Everyone who gets close to that boy's mother's ghost gets hurt.\"",
     # Larch reads over your shoulder, because of course she does
     MV('Professor Larch', ['through_on', {'speed': 5}, 'down', 'down', 'down', 'left', 'turn_left', 'through_off']),
-    P('LARCH', 'neutral', "That's Hesper Vane's paper. She buys it from the Landing chandler by the ream and writes to nobody.", '', 'Professor Larch'),
+    P('LARCH', 'neutral', "That's Wynn's paper. She buys it from the Landing chandler by the ream and writes to nobody.", '', 'Professor Larch'),
     N('Larch', "...Well. She wrote to you."),
     IF(chose('ch4_kestrel_mourner', 'kind'), [
         S('pbSEPlay("GUI storage pick up", 60, 130)'),                            # a second note, folded small, under the blotter

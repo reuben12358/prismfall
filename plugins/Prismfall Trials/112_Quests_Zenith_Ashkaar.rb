@@ -26,7 +26,7 @@ tr.quest(:ZE_FORM_7B, {
   :summary => "CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $500.",
   :steps => { :ask => "Read Crate 7-B's paperwork at the customs kiosk.",
               :stamps => "Form 7-C (adoption) needs three stamps: Tidewatch Station, the Dockmaster, and the customs duty officer.",
-              :warm => "The Charcadet in Crate 7-B is freezing. Take it up to the lighthouse lamp. Hesper keeps it there until you hold two badges." },
+              :warm => "The Charcadet in Crate 7-B is freezing. Take it up to the lighthouse lamp. Wynn keeps it there until you hold two badges." },
   # Revision 16: Charcadet is a Fire type (Tamsin's answer), so the form is filed in Chapter 1 but the crate stays
   # by the lamp until Badge 2; the player collects it on a "2 Badge Quests" trip back down the coast.
   :reward => {},
@@ -82,7 +82,7 @@ tr.quest(:ZE_FORM_7B, {
           { :step => :warm }] }
     ],
     :warm => [
-      { :map => "The lighthouse lamp room. Hesper Vane is polishing the lens. She does not turn round." },
+      { :map => "The lighthouse lamp room. Wynn is polishing the lens. She does not turn round." },
       [:HESPER, :angry, "Out."],
       "You set the crate down by the lamp. The two small flames inside it sway toward the light.",
       [:HESPER, :deadpan, "...Put it nearer, then. Not touching the lens. Nobody touches the lens."],
@@ -95,7 +95,7 @@ tr.quest(:ZE_FORM_7B, {
         ], :else => [
           [:HESPER, :deadpan, "It'll not last a day on the coast road in this fog. It stays by the lamp till it can walk on its own."],
           [:HESPER, :angry, "Come back when you've twelve of those badges rattling in your pocket. Not before. And shut the door."],
-          "(Hesper will keep the Charcadet by the lamp until you hold twelve badges.)"
+          "(Wynn will keep the Charcadet by the lamp until you hold twelve badges.)"
         ] }
     ]
   }

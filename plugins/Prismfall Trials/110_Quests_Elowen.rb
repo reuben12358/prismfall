@@ -15,7 +15,7 @@
 tr = Prismfall::Trials
 tr::SPEAKERS.merge!({
   :TEASEL => "Brother Teasel", :HOLLIN => "Sister Hollin", :ALDRETH => "Mother Aldreth",
-  :WENNA => "Wenna", :COLL => "Coll", :MINA => "Mina", :JUNO => "Juno", :HESPER => "Hesper",
+  :WENNA => "Wenna", :COLL => "Coll", :MINA => "Mina", :JUNO => "Juno", :HESPER => "Wynn",
   :DOCKMASTER => "Dockmaster", :DOBBS => "Dobbs", :FANE => "Marguerite Fane", :BRUSH => "Brush",
   :HETT => "Hett", :TAMSIN => "Tamsin", :STAGEHAND => "Ottilie", :ROPEGIRL => "Rope-skipping girl", :CARAMEL => "Caramel seller",
   :LARCH => "Larch", :DORIAN => "Dorian"

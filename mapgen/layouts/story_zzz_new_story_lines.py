@@ -304,27 +304,27 @@ MORE.update({
     (780, 'South-East Trail to Stonesleep *'): OPENS(14), (783, 'East Collapse Tunnel to Stonesleep *'): OPENS(14),
 })
 # ... and a door that only had one lock (the lighthouse waited for the Glassed Orchard, of the old Chapter 1)
-LOCK = {(100, 'Lighthouse door'): {'until': 'CH1_STARTER_GOT', 'text': 'Locked. A note: "LAMP DAY. COME BACK WHEN YOU\'VE SOMETHING TO DO. H.V."'}}
+LOCK = {(100, 'Lighthouse door'): {'until': 'CH1_STARTER_GOT', 'text': 'Locked. A note: "LAMP DAY. COME BACK WHEN YOU\'VE SOMETHING TO DO. WYNN"'}}
 GO = lambda mid, x, y, d: {'transfer': {'map': mid, 'x': x, 'y': y, 'dir': d}}
 # whole pages, for somebody who has more than one thing to say
 FULL = {
     (106, 'Hesper Vane'): [
         {'commands': [
             {'script': 'pbSEPlay("Anim/Wind1", 20, 150)'}, {'wait': 10},
-            '\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Thirty winters polishing this Fresnel glass, and salt-fog still smears the leeward pane.',
+            '\\pf[HESPER,deadpan,,Hesper Vane]Wynn: Thirty winters polishing this Fresnel glass, and salt-fog still smears the leeward pane.',
             {'move': {'who': 'Hesper Vane', 'route': ['turn_down'], 'wait': True}}, {'anim': ['Hesper Vane', 3]}, {'wait': 16},
-            '\\pf[HESPER,annoyed,,Hesper Vane]Hesper: Who let boots up my stair? Tower\'s shut. Tide\'s shut. Can\'t you read plain chalk on a door?',
+            '\\pf[HESPER,annoyed,,Hesper Vane]Wynn: Who let boots up my stair? Tower\'s shut. Tide\'s shut. Can\'t you read plain chalk on a door?',
             {'choices': ['The note just said lamp day.', "I'm sorry.", '...'], 'cancel': 3, 'branches': [
-                ['\\pf[HESPER,deadpan,,Hesper Vane]Hesper: ...Hmph. So it does. Next week I\'m writing KEEP OUT in tar.'],
-                ["\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Keep your apologies. Sorry never kept a beacon dry in a gale."],
-                ['\\pf[HESPER,deadpan,,Hesper Vane]Hesper: Quiet, at least. Good. Last rookie who climbed these steps tried to whistle.']]},
-            "\\pf[HESPER,neutral,,Hesper Vane]Hesper: Fresh off the morning packet, then—one of Imelda's strays. Eighteen Gyms and a squashed sandwich.",
-            "Hesper: Go on, take your look at the strait—that's all anybody climbs up here for. Just keep your fingers off my brass.",
+                ['\\pf[HESPER,deadpan,,Hesper Vane]Wynn: ...Hmph. So it does. Next week I\'m writing KEEP OUT in tar.'],
+                ["\\pf[HESPER,deadpan,,Hesper Vane]Wynn: Keep your apologies. Sorry never kept a beacon dry in a gale."],
+                ['\\pf[HESPER,deadpan,,Hesper Vane]Wynn: Quiet, at least. Good. Last rookie who climbed these steps tried to whistle.']]},
+            "\\pf[HESPER,neutral,,Hesper Vane]Wynn: Fresh off the morning packet, then—one of Imelda's strays. Eighteen Gyms and a squashed sandwich.",
+            "Wynn: Go on, take your look at the strait—that's all anybody climbs up here for. Just keep your fingers off my brass.",
             {'move': {'who': 'Hesper Vane', 'route': ['turn_up'], 'wait': True}}, {'selfswitch': ['A', True]}],
          'trigger': 'autorun', 'move': 'fixed', 'graphic': {'sprite': 'NPC 11', 'dir': 'up'}},
         {'commands': [{'if': 'pfm?(:saw_mirror) && !pfm?(:hesper_mirror)',
-                       'then': ['\\pf[HESPER,deadpan]Hesper: Step clear of that glass. Mirrors bend the truth sideways, same as politicians.', {'script': 'pfm_set(:hesper_mirror)'}],
-                       'else': ['\\pf[HESPER,deadpan]Hesper: Still breathing my lamp-oil? The stairs work in both directions, you know.']}],
+                       'then': ['\\pf[HESPER,deadpan]Wynn: Step clear of that glass. Mirrors bend the truth sideways, same as politicians.', {'script': 'pfm_set(:hesper_mirror)'}],
+                       'else': ['\\pf[HESPER,deadpan]Wynn: Still breathing my lamp-oil? The stairs work in both directions, you know.']}],
          'cond': {'self': 'A'}, 'trigger': 'action', 'move': 'fixed', 'graphic': {'sprite': 'NPC 11', 'dir': 'up'}}],
 }
 # events the maps never had

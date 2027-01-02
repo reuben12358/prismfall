@@ -499,7 +499,7 @@ module Prismfall
       :END_HOMECOMING       => WAKINGS + [VOSS_SUNRISE, { :key => :one_year_later, :map => nil, :note => "the epilogue slides, 08 order" }, FERRY_RAIL],
       :END_UNFINISHED       => WAKINGS + [{ :key => :last_shatter, :map => nil, :note => "one Last Shatter slide per refusing Warden (shatter_slides)" },
                                           VOSS_SUNRISE, FERRY_RAIL],
-      :END_EMPTY_LIGHTHOUSE => WAKINGS + [{ :key => :hesper_lamp, :map => 105, :note => "Hesper's lamp each night" },
+      :END_EMPTY_LIGHTHOUSE => WAKINGS + [{ :key => :hesper_lamp, :map => 105, :note => "Wynn's lamp each night" },
                                           { :key => :kestrel_grave, :map => 384, :note => "the Gravenmoor barrows: the letter read at Kestrel's grave" },
                                           FERRY_RAIL],
       :END_LONG_VIGIL       => [{ :key => :crown_worn, :map => 491, :note => "the PC wears the Crown; Arceus leaves" },

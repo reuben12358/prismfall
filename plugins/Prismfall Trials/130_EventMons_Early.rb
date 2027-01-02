@@ -167,8 +167,8 @@ em.register(:ZE_CHARCADET, {
   :species => :CHARCADET, :level => 18, :ability => :FLAMEBODY, :nature => :ADAMANT, :ivs => 20,
   :moves => [:EMBER, :CLEARSMOG, :FIRESPIN, :WILLOWISP], :obtain_text => "Crate 7-B, Ferrow's Landing",
   :kind => :gift, :badges => 12,
-  :map => 106, :where => "Ferrow Lighthouse lamp room (Hesper keeps it by the lamp until you hold twelve badges)", :chapter => 4,
-  :quest => :ZE_FORM_7B, :trigger => "File adoption Form 7-C in Chapter 1; collect it from Hesper after Badge 2",
+  :map => 106, :where => "Ferrow Lighthouse lamp room (Wynn keeps it by the lamp until you hold twelve badges)", :chapter => 4,
+  :quest => :ZE_FORM_7B, :trigger => "File adoption Form 7-C in Chapter 1; collect it from Wynn after Badge 2",
   :why => "Fire before Gym 2 would hand over Tamsin's answer, so the crate stays by the lamp until her badge; an Armarouge/Ceruledge future"
 })
 

@@ -226,11 +226,11 @@ tr.quest(:AS_KILNS_TWIN, {
 #===============================================================================
 # Before the Ring (3 badges): the lamp lens Morwen set in the Ferrow lighthouse.
 tr.quest(:EL_LAMP_LENS, {
-  :trial => :ELOWEN, :title => "The Humming Lamp", :giver => "Hesper Vane", :map => 106,
+  :trial => :ELOWEN, :title => "The Humming Lamp", :giver => "Wynn", :map => 106,
   :where => "the Ferrow Lighthouse lamp room", :rank => 1, :points => 1, :rec_level => 35, :chapter => 5,
   :unlock => "badges >= 3", :board => true, :tags => [:mega, :kindness],
   :summary => "A paper lantern from the lighthouse: 'THE LAMP HUMS. MAKE IT STOP. - H.V.'",
-  :steps => { :ask => "Hesper's lamp hums at night. Look behind the great lens." },
+  :steps => { :ask => "Wynn's lamp hums at night. Look behind the great lens." },
   :reward => { :items => [[:AMPHAROSITE, 1]] },
   :touches => "Kestrel's family: Morwen set the stone; it hums for the PC.",
   :scenes => {

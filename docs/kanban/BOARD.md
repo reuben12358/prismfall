@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2027-01-02T09:37:45Z` · **Base Commit:** `046c76a0` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-02T09:43:20Z` · **Base Commit:** `d8d04471` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 4 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 7 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 5 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 15 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **31** |
-| Recently Archived (`done`) | 61 |
+| **Total Active Leftover** | **29** |
+| Recently Archived (`done`) | 63 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -26,7 +26,7 @@
 | **Gemini · Art/Media** | 11 | 2 | 1 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 4 | 3 | 0 | 1 | 0 |
 | **Gemini · Audio** | 1 | 1 | 0 | 0 | 0 |
-| **Claude · Code/Systems** | 4 | 2 | 2 | 0 | 0 |
+| **Claude · Code/Systems** | 2 | 2 | 0 | 0 | 0 |
 | **Joint · Claude+Gemini** | 3 | 2 | 0 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -49,7 +49,7 @@
 - **[P0 · task] `PF-85` (Claude)** Re-house every town with real buildings (Saltmere done), then replace code-made rock and rooms
   - tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py _(discovered by reuben, 2027-01-02)_
 
-## Next Up (Ready Now) (7)
+## Next Up (Ready Now) (5)
 
 - **[P1 · bug] `PF-14` (Gemini Voice)** Resolve 8 Legacy Singer Events & Vesper/Lento Sightings (REVIEW 55.5) (`TODO_QUOTA.md L27`)
   - Eight retired-faction singer events still sit on reboot maps (147, 300, 324, 380, 420, 606, 641, 841) plus CR_OCTAVE & AN_OCTAVE_STILL_WATER. _(discovered by claude, 2026-12-26)_
@@ -61,10 +61,6 @@
   - Reuben: no pixel art by code. Image generation only, exact sizes in the request. _(discovered by claude, 2027-01-02)_
 - **[P2 · improvement] `PF-84` (Gemini Voice)** Saltmere: one line for each of the 29 doors you can knock on — **Blocked:** Waiting on mapgen/natural/drawn/saltmere_140.py DOORS table from Claude's claude-maps branch (origin/main 140_saltmere.yaml still has 38 old coordinates).
   - They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is. _(discovered by claude, 2027-01-02)_
-- **[P1 · bug] `PF-87` (Claude)** Map 106 Ferrow Lighthouse: retire pre-reboot Hesper Vane autorun on Rev 2.1 (`mapgen/specs/101_ferrows_landing_interiors.yaml:4971,plugins/Prismfall Story/053_StoryReboot.rb,mapgen/specs/100_ferrows_landing.yaml:642`)
-  - story_reboot_ch1.py:334 sets CH1_STARTER_GOT, unlocking 100 Lighthouse door (note signed H.V.), and 106 Hesper Vane (story: new_story_lines, autorun) is missing from 053_StoryReboot.rb RETIRED[106] so banned pre-reboot Hesper Vane autoruns live on Rev 2.1. _(discovered by gemini, 2027-01-02)_
-- **[P1 · bug] `PF-88` (Claude)** Map 523 Hale Farmhouse: gate unretired pre-reboot Bed/Wenna Ch1->Ch2 scene on S195 (`mapgen/specs/121_briarwick_interiors.yaml,plugins/Prismfall Story/053_StoryReboot.rb,mapgen/specs/521_windfall_row.yaml:42`)
-  - 521_windfall_row lets Rev 2.1 players enter 522 (sets CH1_ORCHARD_DONE) and 523 Hale Farmhouse, where unretired Bed p1 runs the old pre-reboot Ch1->Ch2 overnight scene (STORY_CHAPTER=2, pfm_juno_join(:saltmere)). Live leaks/dashes scrubbed; gate Bed p1 & Wenna p1 off on S195. _(discovered by gemini, 2027-01-02)_
 
 ## Backlog (Polish & Ideas) (15)
 
@@ -106,8 +102,10 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (61)
+## Recently Completed (63)
 
+- [x] **`PF-88` (Claude, `d8d04471`, 2027-01-02)** Map 523 Hale Farmhouse: gate unretired pre-reboot Bed/Wenna Ch1->Ch2 scene on S195 — 521_windfall_row lets Rev 2.1 players enter 522 (sets CH1_ORCHARD_DONE) and 523 Hale Farmhouse, where unretired Bed p1 runs the old pre-reboot Ch1->Ch2 overnight scene (STORY_CHAPTER=2, pfm_juno_join(:saltmere)). Live leaks/dashes scrubbed; gate Bed p1 & Wenna p1 off on S195.
+- [x] **`PF-87` (Claude, `d8d04471`, 2027-01-02)** Map 106 Ferrow Lighthouse: retire pre-reboot Hesper Vane autorun on Rev 2.1 — story_reboot_ch1.py:334 sets CH1_STARTER_GOT, unlocking 100 Lighthouse door (note signed H.V.), and 106 Hesper Vane (story: new_story_lines, autorun) is missing from 053_StoryReboot.rb RETIRED[106] so banned pre-reboot Hesper Vane autoruns live on Rev 2.1.
 - [x] **`PF-86` (Claude, `046c76a0`, 2027-01-02)** REVIEW 97.3: festival harness to 95 characters, self-pronoun in opening(), two gendered lines in ch13/ch15 — See REVIEW 97.3
 - [x] **`PF-82` (Claude, `046c76a0`, 2027-01-02)** Include HOMEWARD_KID & tighten 95-char ceiling in run_ruin_returns.rb — tools/harness/run_ruin_returns.rb:156 omits RR::HOMEWARD_KID from the text-check bank and line 157 still asserts > 125 instead of PF-71's 95-char ceiling.
 - [x] **`PF-80` (Claude, `046c76a0`, 2027-01-02)** Wire Mentor Tove OW sprite & portrait in 044b_DojoMentor.rb — 044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE).
@@ -121,5 +119,3 @@
 - [x] **`PF-15` (Claude, `046c76a0`, 2027-01-02)** Rewrite REVIEW 55.1 & 56.2 Stand-In Battle & Handover Lines — Claude placed functional stand-ins for newly split/upgraded fights and rewards that need Gemini's Velmoran cast voice.
 - [x] **`PF-13` (Claude, `046c76a0`, 2027-01-02)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves — Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves.
 - [x] **`PF-30` (Gemini Maps, `108d4e3e`, 2027-01-02)** Layout Source Syncs, Pass 3 Craft & Remaining Bracketed Boxes — REVIEW 104: Synced all 88 remaining Gemini layouts (252 text tidies, 12/12 stone gates, 7 strength floors, 433 Nyx nod & 806 Echo, 350 bracketed boxes; 88/88 py_compile & 133/133 Ruby PASS; 0 .npy/story/natural touched) + verified all 7 doors.py noback findings [known] (EXIT 0).
-- [x] **`PF-17` (Gemini Maps, `c4dcb0cf`, 2027-01-02)** Resolve Spec/Layer Sync Drift (181, 433 + 293, 313, 708) — REVIEW 100: Confirmed 293/313/708 clean; resolved all 5 live drifting specs (181 SQ_DEX_AWNING skipped in story_sidequests_reboot.py since trial_overlay.py:291 places it @Mr Imrie, 433 RB Nyx story: sakuga metadata, 100/120 4 walkable-recess locked doors synced to trigger: touch + Map100/120 rebuilt, 527 stale (111,45) corner dropped from act1_playtest_overhaul.py). spec_drift.py=0 in substance, 0 .npy modified (map_shape ok 375), reach 0, break_hunt 0, hub_spots 0 diff.
-- [x] **`PF-23` (Gemini Voice, `9e62a7fd`, 2027-01-02)** Voice Ruin Boss Rules (Bosses 134) & Returning Trainers (Core 089) — REVIEW 98: Voiced all 84 returning-trainer lines across all 9 banks in 089_RuinReturns.rb (max 89c <= 95c, all 7 robbed Plates grounded in Velmora, haunting HOMEWARD_KID, UK spelling harmonized, 0 em-dashes, 0 anachronisms/banned words); compile_file + harness parity + banned_words + v8_spec PASS.

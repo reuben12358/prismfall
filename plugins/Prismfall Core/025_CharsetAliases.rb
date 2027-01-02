@@ -43,7 +43,7 @@ module Prismfall
     "Morwen" => "MORWEN", "Dask" => "DASK", "Imre" => "DASK",
     # Art Drop 15: story NPCs. Not bare "Pip": 151's "Apprentice Pip" is a Saltmere stagehand and two route
     # trainers are called Pip; Bastian's granddaughter is "Pip Ore" (name her events that, or set charset PIP).
-    "Edda" => "EDDA", "Calla" => "CALLA", "Wenna" => "WENNA", "Hesper" => "HESPER", "Coll" => "COLL",
+    "Edda" => "EDDA", "Calla" => "CALLA", "Wenna" => "WENNA", "Hesper" => "HESPER", "Wynn" => "HESPER", "Coll" => "COLL",
     "Dex" => "DEX", "Pip Ore" => "PIP", "Hollis" => "HOLLIS", "Martin" => "MARTIN",
     "Maud" => "MAUD", "Ellery" => "MAUD", "Hierophant" => "MAUD",
     # Art Drops 15-16: rulers and the Council

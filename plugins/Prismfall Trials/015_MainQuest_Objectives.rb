@@ -300,7 +300,7 @@ module Prismfall
       },
       23 => {   # V143 PG_STEP
         0 => ["The Registry", "A note under a cup of the good tea: Registry, Spire lobby, when you have slept."],
-        1 => ["The lighthouse", "Hesper Vane is at the lamp of the Ferrow lighthouse. She wants to hear it from you."],
+        1 => ["The lighthouse", "Wynn is at the lamp of the Ferrow lighthouse. She wants to hear it from you."],
         2 => ["Valen's memorial", "Valen's memorial is in the Basilica garden in Crownhaven. Something is waiting there."],
         3 => ["The Warden's Gauntlet", "The Concordance Spire is open. Larch has the Warden's Gauntlet ready in the lobby."],
         4 => ["Concord Zero", "Clear the Warden's Gauntlet once. Dr Quent has not finished, and somebody should."],

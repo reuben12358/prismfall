@@ -4975,22 +4975,22 @@ events:
   - commands:
     - {script: 'pbSEPlay("Anim/Wind1", 20, 150)'}
     - {wait: 10}
-    - '\pf[HESPER,deadpan,,Hesper Vane]Hesper: Thirty winters polishing this Fresnel glass, and salt-fog still smears the leeward pane.'
+    - '\pf[HESPER,deadpan,,Hesper Vane]Wynn: Thirty winters polishing this Fresnel glass, and salt-fog still smears the leeward pane.'
     - move:
         who: Hesper Vane
         route: [turn_down]
         wait: true
     - anim: [Hesper Vane, 3]
     - {wait: 16}
-    - '\pf[HESPER,annoyed,,Hesper Vane]Hesper: Who let boots up my stair? Tower''s shut. Tide''s shut. Can''t you read plain chalk on a door?'
+    - '\pf[HESPER,annoyed,,Hesper Vane]Wynn: Who let boots up my stair? Tower''s shut. Tide''s shut. Can''t you read plain chalk on a door?'
     - choices: [The note just said lamp day., I'm sorry., '...']
       cancel: 3
       branches:
-      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: ...Hmph. So it does. Next week I''m writing KEEP OUT in tar.']
-      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: Keep your apologies. Sorry never kept a beacon dry in a gale.']
-      - ['\pf[HESPER,deadpan,,Hesper Vane]Hesper: Quiet, at least. Good. Last rookie who climbed these steps tried to whistle.']
-    - '\pf[HESPER,neutral,,Hesper Vane]Hesper: Fresh off the morning packet, then—one of Imelda''s strays. Eighteen Gyms and a squashed sandwich.'
-    - 'Hesper: Go on, take your look at the strait—that''s all anybody climbs up here for. Just keep your fingers off my brass.'
+      - ['\pf[HESPER,deadpan,,Hesper Vane]Wynn: ...Hmph. So it does. Next week I''m writing KEEP OUT in tar.']
+      - ['\pf[HESPER,deadpan,,Hesper Vane]Wynn: Keep your apologies. Sorry never kept a beacon dry in a gale.']
+      - ['\pf[HESPER,deadpan,,Hesper Vane]Wynn: Quiet, at least. Good. Last rookie who climbed these steps tried to whistle.']
+    - '\pf[HESPER,neutral,,Hesper Vane]Wynn: Fresh off the morning packet, then—one of Imelda''s strays. Eighteen Gyms and a squashed sandwich.'
+    - 'Wynn: Go on, take your look at the strait—that''s all anybody climbs up here for. Just keep your fingers off my brass.'
     - move:
         who: Hesper Vane
         route: [turn_up]
@@ -5003,9 +5003,9 @@ events:
   - commands:
     - if: pfm?(:saw_mirror) && !pfm?(:hesper_mirror)
       then:
-      - '\pf[HESPER,deadpan]Hesper: Step clear of that glass. Mirrors bend the truth sideways, same as politicians.'
+      - '\pf[HESPER,deadpan]Wynn: Step clear of that glass. Mirrors bend the truth sideways, same as politicians.'
       - {script: 'pfm_set(:hesper_mirror)'}
-      else: ['\pf[HESPER,deadpan]Hesper: Still breathing my lamp-oil? The stairs work in both directions, you know.']
+      else: ['\pf[HESPER,deadpan]Wynn: Still breathing my lamp-oil? The stairs work in both directions, you know.']
     cond: {self: A}
     trigger: action
     move: fixed
@@ -5116,7 +5116,7 @@ events:
         route: [wait 10, turn_left]
         wait: true
     - {wait: 16}
-    - '\pf[HESPER,sad,,Hesper Vane]Hesper: Oh, my boy. Don''t.'
+    - '\pf[HESPER,sad,,Hesper Vane]Wynn: Oh, my boy. Don''t.'
     - {wait: 30}
     - {script: pfm_fade_out(30)}
     - {script: pfm_il1_end}

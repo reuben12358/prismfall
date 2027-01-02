@@ -2813,7 +2813,7 @@ events:
         - turn_left
         - through_off
         wait: true
-    - '\pf[LARCH,neutral,,Professor Larch]Larch: That''s Hesper Vane''s paper. She buys it from the Landing chandler by the ream and writes to nobody.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: That''s Wynn''s paper. She buys it from the Landing chandler by the ream and writes to nobody.'
     - 'Larch: ...Well. She wrote to you.'
     - if: pf_chose?(:ch4_kestrel_mourner, :kind)
       then:
