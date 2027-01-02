@@ -1,13 +1,13 @@
 # 876: Wyrmscar Rift Ember Den - bespoke Prismfall v2 volcanic lava den off map 864
 # (mapgen/layouts/side_caves_v2.py; arrival (15,29), way out (15,30)).
 id: 876
-name: Wyrmscar Rift Ember Den
+name: Staring It Out
 parent: 864
 bgm: Dungeon - Deep
 map_audio: {bgm: Dungeon - Deep, bgs: Lava - Ashkaar}
 field: VOLCANIC
 tone: [14, -6, -16, 6]
-metadata: {Name: Wyrmscar Rift Ember Den, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
+metadata: {Name: "Staring It Out", Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
 fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 170, sx: 1, sy: -1}
@@ -24,14 +24,14 @@ events:
     commands:
     - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 864\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y = 26\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: item
-  at: [22, 6]
+  at: [12, 16]
   item: EXPCANDYXL
   name: OA item 1
 - type: item
-  at: [5, 17]
+  at: [23, 21]
   item: PPUP
   name: OA item 2
 - type: item
-  at: [24, 21]
+  at: [15, 10]
   item: MIRACLESEED
   name: OA item 3

@@ -1,0 +1,6 @@
+# Who lives on map 855.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ZWEILOUS, at: [20, 10], does: stands, path: [], face: down, shy: 3, why: "one of it's looking left and one of it's looking right, and that's how it's been since the spring"}
+- {who: DEINO, at: [19, 22], does: stands, path: [], face: up, shy: 3, why: "can't see.  Has walked into the bit in the middle, and is thinking about that"}
+- {who: SABLEYE, at: [9, 23], does: stands, path: [], face: up, shy: 3, why: "lives off the left one.  It takes one from the big end every night and moves the rest up"}
+- {who: MORPEKO, at: [26, 25], does: stands, path: [], face: right, shy: 3, why: "lives off the right one.  You only have to follow along behind"}
+- {who: CROBAT, at: [12, 23], does: flies, path: [[5, 23], [5, 9], [19, 8], [28, 6], [35, 10], [30, 16], [28, 19], [30, 22], [25, 24], [19, 25]], face: down, shy: 3, why: "round and round.  In by the one and out by the other.  It's the best thing in Nadir"}

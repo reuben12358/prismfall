@@ -1,0 +1,11 @@
+# Who lives on map 874.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRAGAPULT, at: [11, 8], does: stands, path: [], face: right, shy: 3, turns: false, why: "lining up.  He's very careful about it"}
+- {who: DREEPY, at: [17, 6], does: flies, path: [[25, 6], [26, 8], [22, 14], [17, 17], [8, 15], [8, 9], [11, 8]], face: right, shy: 3, why: "again"}
+- {who: DREEPY, at: [9, 8], does: stands, path: [], face: right, shy: 3, why: "next"}
+- {who: DREEPY, at: [7, 8], does: stands, path: [], face: right, shy: 3, why: "after that"}
+- {who: DREEPY, at: [6, 9], does: stands, path: [], face: right, shy: 3, why: "after that, and can't keep still"}
+- {who: GIBLE, at: [4, 8], does: stands, path: [], face: right, shy: 3, why: "isn't a Dreepy.  Is keeping its mouth shut, which isn't like it"}
+- {who: DREEPY, at: [24, 7], does: flies, path: [[24, 7]], face: up, shy: 3, why: "head first.  It'll say it in a minute"}
+- {who: DREEPY, at: [28, 7], does: flies, path: [[28, 7]], face: up, shy: 3, why: "up to the tail.  It's saying it now, into the heap"}
+- {who: DRAKLOAK, at: [23, 13], does: walks, path: [[21, 17], [15, 17], [8, 15], [8, 11]], face: down, shy: 3, why: "fetches them back.  Has done it eleven hundred times today"}
+- {who: SLIGGOO, at: [31, 5], does: flies, path: [[31, 5]], face: left, shy: 3, why: "had a go.  It went a bit high.  It's stuck to the wall, and it's thinking"}

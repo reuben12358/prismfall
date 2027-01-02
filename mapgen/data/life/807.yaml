@@ -1,0 +1,10 @@
+# Who lives on map 807.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLURK, at: [12, 10], does: stands, path: [], face: down, shy: 3, turns: false, why: "was told to hold the light.  It's holding the light"}
+- {who: GLIMMET, at: [8, 11], does: stands, path: [], face: right, shy: 3, turns: false, why: "thinks it's a flower"}
+- {who: GLIMMET, at: [9, 13], does: stands, path: [], face: right, shy: 3, turns: false, why: "thinks it's a flower, and that it's doing rather well"}
+- {who: GLIMMET, at: [12, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "thinks it's a flower"}
+- {who: GLIMMET, at: [15, 13], does: stands, path: [], face: left, shy: 3, turns: false, why: "thinks it's a flower"}
+- {who: GLIMMET, at: [16, 10], does: stands, path: [], face: left, shy: 3, turns: false, why: "thinks it's a flower"}
+- {who: GLIMMET, at: [15, 8], does: stands, path: [], face: left, shy: 3, turns: false, why: "has started to wonder"}
+- {who: MACHOKE, at: [15, 16], does: stands, path: [], face: up, shy: 3, why: "from the pump.  Comes over in his tea break and takes his hat off"}
+- {who: DRILBUR, at: [21, 12], does: stands, path: [], face: left, shy: 3, why: "has dug a hole, for the next one, if there's ever a next one"}

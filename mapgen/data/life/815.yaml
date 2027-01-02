@@ -1,0 +1,7 @@
+# Who lives on map 815.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ONIX, at: [5, 7], does: stands, path: [], face: left, shy: 3, why: "is waiting for the front.  He thinks it might be his dad"}
+- {who: DURANT, at: [13, 10], does: flies, path: [[22, 10], [25, 13], [15, 17], [25, 13]], face: right, shy: 3, why: "it's a good road, once you're up"}
+- {who: DURANT, at: [21, 16], does: flies, path: [[11, 17], [25, 13], [17, 10], [25, 13]], face: left, shy: 3, why: "the same, going home"}
+- {who: CRUSTLE, at: [15, 20], does: stands, path: [], face: up, shy: 3, why: "has had its eye on that one for a while.  South facing.  It'd want carrying"}
+- {who: SABLEYE, at: [11, 14], does: stands, path: [], face: down, shy: 3, why: "went round the other side in March, for something, and it moved"}
+- {who: BOLDORE, at: [24, 7], does: stands, path: [], face: down, shy: 3, why: "says you can hear it breathe if you put your ear to it.  It has its ear to the wrong wall"}

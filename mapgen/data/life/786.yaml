@@ -1,0 +1,9 @@
+# Who lives on map 786.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SQUAWKABILLY_2, at: [15, 12], does: stands, path: [], face: down, shy: 3, why: "the canary.  Eleven years without a night off, and it only knows the one song"}
+- {who: STEELIX, at: [9, 16], does: stands, path: [], face: right, shy: 3, why: "as long as it's singing it's all right.  It hasn't lain down since it was an Onix"}
+- {who: GOLURK, at: [21, 14], does: stands, path: [], face: left, shy: 3, why: "on its feet, so as to be quick"}
+- {who: GARGANACL, at: [18, 19], does: stands, path: [], face: up, shy: 3, why: "sits near the door, with one foot pointing at it"}
+- {who: ONIX, at: [6, 13], does: stands, path: [], face: right, shy: 3, why: "up on the gallery, where you get the top notes"}
+- {who: EXCADRILL, at: [15, 17], does: stands, path: [], face: up, shy: 3, why: "has brought it something hot for its throat.  Honey in it"}
+- {who: DEINO, at: [23, 7], does: stands, path: [], face: left, shy: 3, why: "comes for the singing.  Has never seen it, and thinks it must be about the size of the Steelix"}
+- {who: LAIRON, at: [7, 21], does: sleeps, path: [], face: right, shy: 3, why: "they take it in turns to sleep, one at a time, and this is its go"}

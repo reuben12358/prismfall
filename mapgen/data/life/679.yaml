@@ -1,0 +1,10 @@
+# Who lives on map 679.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HARIYAMA, at: [19, 19], does: stands, path: [], face: up, shy: 3, why: "the referee.  He hasn't looked away in eleven years, in case it happens"}
+- {who: LIEPARD, at: [20, 22], does: stands, path: [], face: down, shy: 3, why: "holds the stakes.  Has money on both, which it says is the only way to be fair"}
+- {who: PARASECT, at: [9, 21], does: flies, path: [[9, 21]], face: up, shy: 3, why: "for the brown one.  It's an oak, and there's nothing like an oak"}
+- {who: TOEDSCRUEL, at: [12, 24], does: flies, path: [[12, 24]], face: up, shy: 3, why: "for the brown one.  Waves both arms whenever it thinks it's moved"}
+- {who: BOLDORE, at: [15, 23], does: stands, path: [], face: up, shy: 3, why: "for the brown one.  Has been saying \"any minute now\" since it was a Roggenrola"}
+- {who: DRUDDIGON, at: [25, 24], does: flies, path: [[25, 24]], face: up, shy: 3, why: "for the white one.  Birches are quick.  Everybody forgets that"}
+- {who: GRAVELER, at: [23, 22], does: stands, path: [], face: up, shy: 3, why: "for the white one.  Was for the brown one until the year before last"}
+- {who: BRAMBLIN, at: [31, 20], does: flies, path: [[31, 20]], face: left, shy: 3, why: "for the white one, and blew in late, and wants to know what it's missed"}
+- {who: SHIINOTIC, at: [17, 24], does: stands, path: [], face: up, shy: 3, why: "came over to do the light.  Hasn't picked a side, and everybody's asked it to"}

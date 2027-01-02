@@ -1,0 +1,8 @@
+# Who lives on map 863.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LANTURN, at: [9, 13], does: swims, path: [[13, 13], [14, 12], [8, 12]], face: down, shy: 3, why: "has been talking to it for years.  It hasn't had an answer, but it's very good company"}
+- {who: GOLBAT, at: [18, 5], does: flies, path: [[22, 2], [27, 5], [22, 8]], face: down, shy: 3, why: "round and round the lamp"}
+- {who: ZUBAT, at: [26, 3], does: flies, path: [[22, 7], [18, 4], [22, 1]], face: down, shy: 3, why: "round and round the lamp, the other way"}
+- {who: ZUBAT, at: [19, 7], does: flies, path: [[25, 7], [26, 2], [20, 1]], face: down, shy: 3, why: "just round"}
+- {who: THIEVUL, at: [30, 15], does: stands, path: [], face: up, shy: 3, why: "has the oil.  Not all of it.  It isn't greedy"}
+- {who: MORELULL, at: [24, 19], does: stands, path: [], face: down, shy: 3, why: "at the door.  Somebody taught it to say good evening"}
+- {who: DEINO, at: [19, 15], does: sleeps, path: [], face: right, shy: 3, why: "can't see it, and is the only one it's ever been any use to.  It's warm"}

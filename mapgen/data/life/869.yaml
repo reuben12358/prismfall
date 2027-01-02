@@ -1,0 +1,7 @@
+# Who lives on map 869.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BAGON, at: [18, 11], does: flies, path: [[18, 13], [22, 15], [24, 13], [24, 7], [18, 7]], face: down, shy: 3, why: "on its way.  Straight down, along the bottom, and round by the steps"}
+- {who: BAGON, at: [17, 6], does: stands, path: [], face: left, shy: 3, why: "next.  Is asking him how he did it.  He's told it: you just keep going"}
+- {who: BAGON, at: [20, 6], does: stands, path: [], face: left, shy: 3, why: "after that.  Has a run up planned, and it starts at home"}
+- {who: SHELGON, at: [21, 18], does: sleeps, path: [], face: left, shy: 3, why: "has gone in to think about it.  May be some time"}
+- {who: DRAGONAIR, at: [10, 21], does: stands, path: [], face: right, shy: 3, why: "used to put the stones down.  Got the next one ready two years ago"}
+- {who: GIBLE, at: [6, 15], does: stands, path: [], face: right, shy: 3, why: "only came to watch people fall off things"}

@@ -1,0 +1,12 @@
+# Who lives on map 736.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GALVANTULA, at: [7, 13], does: stands, path: [], face: up, shy: 3, why: "can do eight at once.  Is doing eight at once"}
+- {who: PAWMO, at: [11, 13], does: stands, path: [], face: up, shy: 3, why: "has got a quarrel in Brink, and is enjoying it"}
+- {who: HELIOLISK, at: [15, 13], does: stands, path: [], face: up, shy: 3, why: "is putting somebody through to the wrong aunt"}
+- {who: LUXRAY, at: [19, 13], does: stands, path: [], face: up, shy: 3, why: "can see who it is"}
+- {who: BOLTUND, at: [23, 13], does: stands, path: [], face: up, shy: 3, why: "barks.  They all think it's the line"}
+- {who: MANECTRIC, at: [27, 13], does: stands, path: [], face: up, shy: 3, why: "has gone very quiet and is holding the plug with both feet"}
+- {who: PAWMOT, at: [8, 21], does: stands, path: [], face: up, shy: 3, why: "does abroad.  Doesn't speak it"}
+- {who: VIKAVOLT, at: [25, 21], does: stands, path: [], face: up, shy: 3, why: "does abroad, on the night side"}
+- {who: BELLIBOLT, at: [17, 19], does: stands, path: [], face: down, shy: 3, why: "runs it.  She's got the Governor, and he's got his mother"}
+- {who: ELECTRODE, at: [22, 24], does: stands, path: [], face: down, shy: 3, why: "can't hold the plugs, so it does the speaking clock.  At the third stroke everybody steps back"}
+- {who: DELIBIRD, at: [8, 25], does: flies, path: [[8, 25]], face: down, shy: 3, why: "has been on hold since the winter.  It knows the tune now"}

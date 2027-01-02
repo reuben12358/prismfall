@@ -1,0 +1,9 @@
+# Who lives on map 789.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KROOKODILE, at: [18, 12], does: stands, path: [], face: down, shy: 3, turns: false, why: "hasn't a care in the world"}
+- {who: SANDILE, at: [30, 14], does: stands, path: [], face: left, shy: 3, why: "top of the class.  Thinks about a dropped bun"}
+- {who: SANDILE, at: [31, 17], does: stands, path: [], face: right, shy: 3, why: "nearly has it.  Keeps laughing"}
+- {who: SANDILE, at: [33, 14], does: stands, path: [], face: left, shy: 3, why: "is trying to think of something sad"}
+- {who: GARGANACL, at: [13, 21], does: stands, path: [], face: right, shy: 3, why: "really is upset.  It's losing a bit of its foot over it"}
+- {who: RHYDON, at: [17, 21], does: stands, path: [], face: up, shy: 3, why: "has brought him another one.  It's a hat"}
+- {who: BISHARP, at: [23, 21], does: stands, path: [], face: left, shy: 3, why: "has seen it before, and has its arms folded"}
+- {who: DEINO, at: [21, 22], does: stands, path: [], face: up, shy: 3, why: "doesn't know what it's about.  Everybody else was doing it"}

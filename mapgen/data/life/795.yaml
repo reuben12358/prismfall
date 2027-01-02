@@ -1,0 +1,7 @@
+# Who lives on map 795.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: RHYDON, at: [15, 12], does: stands, path: [], face: down, shy: 3, turns: false, why: "hasn't breathed since Monday.  It's all right as long as it doesn't think about its tail"}
+- {who: MAWILE, at: [20, 16], does: stands, path: [], face: down, shy: 3, turns: false, why: "it's her shop.  She's got her hands over her eyes.  She's going to look when somebody tells her"}
+- {who: EXCADRILL, at: [15, 15], does: stands, path: [], face: up, shy: 3, turns: false, why: "talking him out of it.  Left foot.  No.  Your other left"}
+- {who: SABLEYE, at: [16, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "has got its arms out, ready.  It can't think which one he'll get first, and it's only got the two arms"}
+- {who: DUGTRIO, at: [11, 12], does: stands, path: [], face: right, shy: 3, turns: false, why: "came up in the middle of the floor, had a look round, and wishes it hadn't"}
+- {who: DEINO, at: [24, 10], does: sleeps, path: [], face: left, shy: 3, why: "was told to wait out at the back.  It's for the best"}

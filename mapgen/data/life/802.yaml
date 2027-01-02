@@ -1,0 +1,12 @@
+# Who lives on map 802.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TINKATON, at: [19, 13], does: stands, path: [], face: left, shy: 3, turns: false, why: "four years.  She's nearly had that one"}
+- {who: DIGLETT, at: [22, 13], does: stands, path: [], face: left, shy: 3, why: "is right behind her"}
+- {who: DIGLETT, at: [17, 9], does: flies, path: [[22, 9], [22, 17], [17, 17], [12, 17], [12, 9]], face: down, shy: 3, why: "goes round them all, in order.  She hasn't spotted that there's an order"}
+- {who: DIGLETT, at: [12, 13], does: stands, path: [], face: right, shy: 3, why: "yawning"}
+- {who: DIGLETT, at: [17, 17], does: flies, path: [[12, 13], [17, 9], [22, 13]], face: up, shy: 3, why: "goes corner to corner, for a change"}
+- {who: DIGLETT, at: [12, 9], does: stands, path: [], face: right, shy: 3, why: "only two days old.  Its first go"}
+- {who: DUGTRIO, at: [9, 19], does: stands, path: [], face: right, shy: 3, why: "mother, father and uncle.  Aren't worried"}
+- {who: PAWNIARD, at: [27, 12], does: stands, path: [], face: left, shy: 3, why: "keeps the score.  It's nil"}
+- {who: KROOKODILE, at: [4, 11], does: flies, path: [[4, 11]], face: right, shy: 3, why: "has a good feeling about today.  He's had one every day for four years"}
+- {who: SANDILE, at: [6, 13], does: flies, path: [[6, 13]], face: right, shy: 3, why: "cheers every time she misses, which is every time"}
+- {who: GOLURK, at: [25, 18], does: stands, path: [], face: up, shy: 3, turns: false, why: "can't look"}

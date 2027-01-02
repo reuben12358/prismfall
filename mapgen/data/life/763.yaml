@@ -1,0 +1,11 @@
+# Who lives on map 763.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NOSEPASS, at: [6, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "got here in the spring of the year 61.  Hasn't noticed"}
+- {who: NOSEPASS, at: [11, 11], does: stands, path: [], face: up, shy: 3, turns: false, why: "next along"}
+- {who: NOSEPASS, at: [13, 11], does: stands, path: [], face: up, shy: 3, turns: false, why: "hatched in the room, so it hadn't far to come"}
+- {who: NOSEPASS, at: [18, 6], does: stands, path: [], face: up, shy: 3, turns: false, why: "is winning.  Four yards into the wall and still going"}
+- {who: NOSEPASS, at: [28, 9], does: stands, path: [], face: up, shy: 3, turns: false, why: "has the corner"}
+- {who: NOSEPASS, at: [25, 18], does: stands, path: [], face: up, shy: 3, turns: false, why: "met a rock.  It's the rock that'll have to move"}
+- {who: NOSEPASS, at: [15, 20], does: stands, path: [], face: up, shy: 3, turns: false, why: "still on its way.  It's getting up speed for the last bit"}
+- {who: PROBOPASS, at: [25, 12], does: stands, path: [], face: down, shy: 3, why: "got to the wall, grew up, and found it had three noses that'd point anywhere it liked.  It's going back to tell everybody it knows"}
+- {who: CARBINK, at: [15, 13], does: sleeps, path: [], face: down, shy: 3, why: "asleep in the way of the one that's coming.  It's got till about the year 340"}
+- {who: SABLEYE, at: [12, 20], does: stands, path: [], face: right, shy: 3, why: "has been watching that one since breakfast.  It swears it moved"}

@@ -1,0 +1,14 @@
+# Who lives on map 857.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AMOONGUSS, at: [11, 12], does: stands, path: [], face: down, shy: 3, turns: false, why: "in the middle, with its hands over its mouth"}
+- {who: FOONGUS, at: [11, 7], does: stands, path: [], face: left, shy: 3, turns: false, why: "the one at the top.  Has practised the button"}
+- {who: FOONGUS, at: [8, 8], does: stands, path: [], face: right, shy: 3, turns: false, why: "is a very good one"}
+- {who: FOONGUS, at: [6, 10], does: stands, path: [], face: left, shy: 3, turns: false, why: "got its hat on a bit crooked, and knows it"}
+- {who: FOONGUS, at: [5, 15], does: stands, path: [], face: right, shy: 3, turns: false, why: "was carried as far as Underveil once"}
+- {who: FOONGUS, at: [10, 18], does: stands, path: [], face: right, shy: 3, turns: false, why: "right in front of you, which is the last place you'd think"}
+- {who: FOONGUS, at: [13, 18], does: stands, path: [], face: left, shy: 3, turns: false, why: "is holding its breath"}
+- {who: FOONGUS, at: [16, 16], does: stands, path: [], face: right, shy: 3, turns: false, why: "is the one everybody tries first"}
+- {who: FOONGUS, at: [17, 12], does: stands, path: [], face: left, shy: 3, turns: false, why: "has been told off for giggling"}
+- {who: FOONGUS, at: [14, 7], does: sleeps, path: [], face: right, shy: 3, turns: false, why: "fell asleep like that"}
+- {who: SABLEYE, at: [4, 11], does: stands, path: [], face: right, shy: 3, why: "has tried eight.  Is keeping a list"}
+- {who: BRELOOM, at: [17, 19], does: stands, path: [], face: left, shy: 3, why: "is the same sort of thing itself, and thinks it's gone far enough"}
+- {who: MORELULL, at: [19, 20], does: grazes, path: [], face: down, shy: 3, why: "isn't pretending to be anything"}

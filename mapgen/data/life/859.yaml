@@ -1,0 +1,14 @@
+# Who lives on map 859.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MALAMAR, at: [17, 4], does: flies, path: [[17, 4]], face: down, shy: 3, turns: false, why: "playing black.  It's known how this ends for a month, and it's being nice about it"}
+- {who: PAWNIARD, at: [14, 8], does: stands, path: [], face: down, shy: 3, why: "black's.  Stands very straight"}
+- {who: PAWNIARD, at: [16, 9], does: stands, path: [], face: down, shy: 3, why: "black's.  Has been told it's important"}
+- {who: PAWNIARD, at: [19, 8], does: stands, path: [], face: down, shy: 3, why: "black's"}
+- {who: BISHARP, at: [17, 7], does: stands, path: [], face: down, shy: 3, why: "black's queen.  Nobody's said anything to him about it"}
+- {who: GRIMMSNARL, at: [16, 15], does: flies, path: [[16, 15]], face: up, shy: 3, turns: false, why: "playing white.  It's his move.  He's got one finger on the Deino, and as long as he doesn't take it off he hasn't gone"}
+- {who: DUSCLOPS, at: [17, 13], does: stands, path: [], face: up, shy: 3, why: "white's king.  He only ever goes one square at a time, so they thought of him at once"}
+- {who: DEINO, at: [14, 11], does: stands, path: [], face: up, shy: 3, why: "white's bishop.  It can't see, so it was never going to go straight"}
+- {who: PUPITAR, at: [20, 13], does: stands, path: [], face: up, shy: 3, why: "white's castle.  Came for the job because there isn't much walking"}
+- {who: MORPEKO, at: [16, 11], does: stands, path: [], face: up, shy: 3, why: "white's pawn.  Was told there'd be lunch"}
+- {who: SABLEYE, at: [18, 10], does: stands, path: [], face: up, shy: 3, why: "white's pawn.  Has moved itself up one while nobody was looking"}
+- {who: PAWNIARD, at: [7, 11], does: flies, path: [[7, 11]], face: right, shy: 3, why: "taken, on the fourth move.  It's all right; you can see better from here"}
+- {who: WEAVILE, at: [8, 11], does: flies, path: [[8, 11]], face: right, shy: 3, why: "taken.  Was white's knight.  Knows exactly what white should do, and isn't allowed to say"}

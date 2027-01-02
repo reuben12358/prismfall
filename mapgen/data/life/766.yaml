@@ -1,0 +1,10 @@
+# Who lives on map 766.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SOLROCK, at: [22, 17], does: stands, path: [], face: right, shy: 3, why: "stopped to say hello.  That was Tuesday"}
+- {who: MINIOR, at: [24, 16], does: stands, path: [], face: left, shy: 3, why: "hasn't seen him for eleven thousand years.  They've got as far as the second ice age"}
+- {who: BRONZONG, at: [23, 5], does: stands, path: [], face: left, shy: 3, why: "does the striking.  It's had its arms up for two days"}
+- {who: AGGRON, at: [17, 5], does: stands, path: [], face: right, shy: 3, why: "has had his plate out since Tuesday and has started to look at the plate"}
+- {who: GARGANACL, at: [15, 6], does: stands, path: [], face: right, shy: 3, why: "brought the salt"}
+- {who: SABLEYE, at: [21, 5], does: stands, path: [], face: left, shy: 3, why: "has moved up one every time somebody went to look"}
+- {who: GRAVELER, at: [13, 8], does: stands, path: [], face: right, shy: 3, why: "has said that by its reckoning it must be nearly one, and been looked at"}
+- {who: CRUSTLE, at: [11, 11], does: walks, path: [[11, 14], [14, 17]], face: down, shy: 3, why: "keeps the face swept.  It's only ever the same bit that needs it"}
+- {who: LUNATONE, at: [32, 12], does: stands, path: [], face: left, shy: 3, why: "comes on at six.  She'd like her evening"}

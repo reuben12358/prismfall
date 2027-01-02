@@ -434,8 +434,8 @@
 675	660	Ashmarch Brand Den
 676	665	The Back Door
 677	682	The Lick
-678	681	Prism Falls Hollow
-679	680	Rootdeep Hollow
+678	681	Where It Comes Down
+679	680	Best of Three
 680	690	The Rootdeep
 681	690	Prism Falls
 682	693	The Royal Chase
@@ -445,14 +445,14 @@
 686	685	The Loser's Bench
 687	684	The Big One
 688	692	Echo Coliseum
-689	701	Hoarwood Burrow
+689	701	Nobody Started It
 690	680	Lanternroot
 691	690	Lanternroot Pokémon Center
 692	260	The Tailings
 693	280	The Briarway
 694	703	An Inch a Year
 695	700	Second Sitting
-696	701	Hoarwood Rootway
+696	701	The King's Ices
 697	703	The Old Lady's Garden
 698	685	Hollow Sanctuary
 699	680	Directorate Black Site
@@ -486,12 +486,12 @@
 731	730	Anchorhold Pokémon Center
 732	323	The Tetherline
 733	730	Airship Windcutter - Deck
-734	743	Antumbra Threshold Den
-735	745	Stormwatch Spire Relay Pit
-736	744	Stormwatch Spire Cable Cut
-737	741	Wired Wood Hollow
-738	740	Conductors' Causeway Spark Hollow
-739	743	Antumbra Threshold Grotto
+734	743	Behind You
+735	745	Pit Stop
+736	744	Number Please
+737	741	Spring Bulbs
+738	740	What Holds It Up
+739	743	Fair Exchange
 740	324	Conductors' Causeway
 741	750	The Wired Wood
 742	753	Mirror Mere
@@ -499,9 +499,9 @@
 744	324	Stormwatch Spire 1F
 745	744	Stormwatch Spire 2F
 746	745	Stormwatch Spire Roof
-747	745	Stormwatch Spire Bolt Hole
+747	745	The Bolt Hole
 748	340	The Shattered Sky
-749	746	Stormwatch Spire Wire Den
+749	746	Departures
 750	741	Verdigris
 751	750	Verdigris Pokémon Center
 752	753	The Looking-Glass Wood
@@ -515,62 +515,62 @@
 760	770	The Obsidian Barrows
 761	360	Spinefall Gorge
 762	761	The Skittle Alley
-763	764	Geode Hollow Glyph Hollow
+763	764	Due North
 764	761	Geode Hollow
 765	764	Geode Hollow B1F
-766	765	Geode Hollow Sand Den
-767	765	Geode Hollow Sunken Cellar
+766	765	Ten to Twelve
+767	765	A Good Year
 768	360	The Dreaming Quarter
-769	764	Geode Hollow Dune Grotto
+769	764	Out of Reach
 770	360	Vigil
 771	770	Vigil Pokémon Center
 772	770	Yesterday's Road
 773	360	The Vertebrae
 774	781	The Stone's Foot
 775	783	Duneholt Undersands Tomb Cut
-776	780	Jawbone Ridge Tomb Cut
-777	784	Darkglass Mine Tomb Cut
+776	780	Open Wide
+777	784	No Naked Lights
 778	781	The Skylight
-779	780	Jawbone Ridge Sand Den
+779	780	The Cold Shower
 780	360	The Jawbone Ridge
 781	770	Hindmoor
 782	781	Veil Hollow
 783	204	Duneholt Undersands
 784	360	Darkglass Mine
 785	784	Darkglass Mine B1F
-786	784	Darkglass Mine Dune Grotto
+786	784	The Canary
 787	783	Duneholt Undersands Sand Den
 788	360	Stonesleep
-789	785	Darkglass Mine Bone Hole
+789	785	Crocodile Tears
 790	380	Downflame Road
-791	785	Darkglass Mine Sunken Cellar
-792	784	Darkglass Mine Sand Den
-793	780	Jawbone Ridge Glyph Hollow
+791	785	Start Small
+792	784	One More
+793	780	Every Little Helps
 794	783	Duneholt Undersands Glyph Hollow
-795	785	Darkglass Mine Glyph Hollow
+795	785	Breakages
 796	781	The Shepherd's Howff
-797	784	Darkglass Mine Bone Hole 2
-798	780	Jawbone Ridge Dune Grotto
+797	784	Five Opinions
+798	780	Tools Down
 799	783	Duneholt Undersands Sunken Cellar
 800	380	The Noonless Road
 801	400	The Slag Mesa
-802	785	Darkglass Mine Sand Den 2
+802	785	Nine Holes
 803	781	The Waiting House
 804	380	Barrow of the Wardens
 805	804	Barrow Sanctum
 806	805	Giratina's Reverse Depths
-807	784	Darkglass Mine Glyph Hollow 2
+807	784	One Flower
 808	806	The Hush
-809	780	Jawbone Ridge Sunken Cellar
+809	780	The Pip
 810	200	The Dry Tide
 811	400	The Smokestack Parade
 812	783	Duneholt Undersands Dune Grotto
-813	785	Darkglass Mine Glyph Hollow 3
+813	785	Off Ground
 814	781	Under the Planks
-815	784	Darkglass Mine Sunken Cellar 2
+815	784	The Middle
 816	806	Giratina's Reverse Dusk Hole
 817	801	Slag Mesa Burrow
-818	805	Barrow Sanctum Veil Hollow
+818	805	Night Fishing
 819	804	The Tide Stair
 820	832	The Hanging Stair
 821	820	The Drownings
@@ -585,50 +585,50 @@
 830	820	Midstair
 831	830	Midstair Pokémon Center
 832	400	The Brink
-833	805	Barrow Sanctum Gloam Cut
-834	804	Barrow of the Wardens Mirror Den
+833	805	Many Happy Returns
+834	804	The Third Ship
 835	800	Noonless Road Shade Grotto
 836	806	Giratina's Reverse Gloam Cut
 837	801	Slag Mesa Den
 838	821	Accord Archive
-839	805	Barrow Sanctum Wraith Den
+839	805	The Last Piece
 840	850	The Blindwater
 841	440	The Gloamwood Verge
-842	804	Barrow of the Wardens Dusk Hole
+842	804	Ready or Not
 843	800	Noonless Road Wraith Den
 844	840	Lightless Deep
 845	844	Lightless Deep B1F
 846	806	Giratina's Reverse Wraith Den
 847	801	Slag Mesa Fernhole
 848	840	The Inverted Ward
-849	845	Lightless Deep Soot Cellar
+849	845	The Scarecrows
 850	440	Mothwell
 851	850	Mothwell Pokémon Center
 852	420	The Throat
-853	840	Blindwater Fernhole
-854	841	Gloamwood Verge Rootway
-855	844	Lightless Deep Gutter Hole
-856	845	Lightless Deep Drain Den
-857	840	Blindwater Burrow
-858	841	Gloamwood Verge Fernhole
-859	844	Lightless Deep Rat Run
+853	840	Growing Up
+854	841	The Big Day
+855	844	Two Minds
+856	845	Company
+857	840	Pick One
+858	841	What You'll Be
+859	844	The Long Game
 860	0	The Gloamwood
 861	0	The Thornwar Marches
-862	845	Lightless Deep Sump
-863	840	Blindwater Grotto
+862	845	Ear to the Wall
+863	840	The Lighthouse
 864	0	Wyrmscar Rift
 865	0	Wyrmscar Depths
-866	841	Gloamwood Verge Den
-867	844	Lightless Deep Rust Hollow
+866	841	Quiet Please
+867	844	Up There
 868	0	The Rainbow Scar
-869	865	Wyrmscar Ash Hollow
+869	865	How Far
 870	0	Thornwatch
 871	870	Thornwatch Pokémon Center
 872	0	The Wyrmspine
 873	861	Halfway
-874	864	Wyrmscar Rift Brand Den
+874	864	Again Again
 875	860	The Dancing Floor
-876	864	Wyrmscar Rift Ember Den
+876	864	Staring It Out
 880	0	The Pilgrim Pass
 884	0	Sovereign's Ascent 1F
 885	0	Sovereign's Ascent 2F

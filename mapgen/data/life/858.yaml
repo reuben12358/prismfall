@@ -1,0 +1,14 @@
+# Who lives on map 858.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: RALTS, at: [17, 21], does: stands, path: [], face: up, shy: 3, why: "brought by its mother, who's at the other end.  It can see her twice"}
+- {who: GARDEVOIR, at: [17, 18], does: held, path: [], face: down, shy: 3, why: "what the Ralts sees"}
+- {who: COTTONEE, at: [14, 21], does: stands, path: [], face: up, shy: 3, why: "likes the ears"}
+- {who: WHIMSICOTT, at: [14, 18], does: held, path: [], face: down, shy: 3, why: "what the Cottonee sees"}
+- {who: SNUBBULL, at: [20, 21], does: stands, path: [], face: up, shy: 3, why: "doesn't like the teeth at all.  Keeps going away and coming back to check"}
+- {who: GRANBULL, at: [20, 18], does: held, path: [], face: down, shy: 3, why: "what the Snubbull sees.  It looks sorry"}
+- {who: IGGLYBUFF, at: [10, 15], does: stands, path: [], face: right, shy: 3, why: "can't get over how big it's going to be"}
+- {who: WIGGLYTUFF, at: [12, 15], does: held, path: [], face: left, shy: 3, why: "what the Igglybuff sees"}
+- {who: TOGEPI, at: [25, 17], does: stands, path: [], face: left, shy: 3, why: "has seen wings, and is practising"}
+- {who: TOGEKISS, at: [22, 17], does: held, path: [], face: right, shy: 3, why: "what the Togepi sees"}
+- {who: DEDENNE, at: [25, 14], does: stands, path: [], face: left, shy: 3, why: "has looked three times from three sides.  It's exactly the same, and it's delighted"}
+- {who: DEDENNE, at: [22, 14], does: held, path: [], face: right, shy: 3, why: "what the Dedenne sees"}
+- {who: MIMIKYU, at: [7, 12], does: stands, path: [], face: left, shy: 3, why: "won't look.  Everybody's been very kind about it"}

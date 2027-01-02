@@ -1,0 +1,14 @@
+# Who lives on map 734.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MISDREAVUS, at: [17, 10], does: flies, path: [[12, 10], [22, 9]], face: down, shy: 3, why: "doing everything it knows, up and down, right behind them"}
+- {who: BANETTE, at: [19, 10], does: stands, path: [], face: down, shy: 3, why: "does the faces.  This is the good one"}
+- {who: TREVENANT, at: [23, 10], does: stands, path: [], face: left, shy: 3, why: "was asked because of its arms.  Has got them right up"}
+- {who: PUMPKABOO, at: [12, 9], does: stands, path: [], face: right, shy: 3, why: "only came for the candles"}
+- {who: PUMPKABOO, at: [7, 9], does: stands, path: [], face: right, shy: 3, why: "the same"}
+- {who: SPOINK, at: [13, 13], does: stands, path: [], face: down, shy: 3, turns: false, why: "can't stop bouncing, and it isn't the bouncing that's the trouble"}
+- {who: SAWSBUCK, at: [15, 13], does: stands, path: [], face: down, shy: 3, turns: false, why: "can see something in your eyes.  Is trying to work out what shape it is"}
+- {who: MEOWSTIC, at: [17, 13], does: stands, path: [], face: down, shy: 3, turns: false, why: "knows exactly what it is, and when, and isn't telling the others"}
+- {who: SHIINOTIC, at: [19, 13], does: stands, path: [], face: down, shy: 3, turns: false, why: "has gone very bright"}
+- {who: EXEGGCUTE, at: [21, 13], does: stands, path: [], face: down, shy: 3, turns: false, why: "six of them, and not one'll be the first"}
+- {who: FLOETTE, at: [14, 15], does: stands, path: [], face: down, shy: 3, turns: false, why: "is asking you.  With her eyebrows"}
+- {who: DUSTOX, at: [16, 15], does: stands, path: [], face: down, shy: 3, turns: false, why: "wants to know if it's a big one"}
+- {who: RIBOMBEE, at: [20, 15], does: stands, path: [], face: down, shy: 3, turns: false, why: "has its hands over its ears.  It thinks that's the same thing"}

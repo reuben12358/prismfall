@@ -1,0 +1,7 @@
+# Who lives on map 797.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DEINO, at: [33, 15], does: stands, path: [], face: left, shy: 3, why: "has got the tail.  It's a rope"}
+- {who: DEINO, at: [30, 17], does: stands, path: [], face: left, shy: 3, why: "has got the back leg.  It's a tree, and somebody ought to tell them there's no sun"}
+- {who: DEINO, at: [9, 11], does: flies, path: [[9, 11]], face: left, shy: 3, why: "has got its head in the eye.  It's a cave, and quite a nice one, and it might take it"}
+- {who: ZWEILOUS, at: [23, 11], does: flies, path: [[23, 11]], face: down, shy: 3, why: "on the backbone.  One says it's a wall.  The other says it's a ladder, lying down"}
+- {who: SABLEYE, at: [14, 19], does: stands, path: [], face: up, shy: 3, why: "can see perfectly well what it is, and isn't going to say"}
+- {who: EXCADRILL, at: [27, 8], does: stands, path: [], face: down, shy: 3, why: "did the digging.  Would like to know if it can stop"}

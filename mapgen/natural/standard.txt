@@ -345,3 +345,55 @@
 762 The Skittle Alley  open=24 a side cave, and the lane has to be clear or he can't bowl
 583 The Watch Bath  open=31 a side cave: a hot room, cold water, and twelve steps you run
 597 Forty Seven  open=23 a side cave of one room, round one lamp
+678 Where It Comes Down
+679 Best of Three
+689 Nobody Started It
+696 The King's Ices
+734 Behind You
+735 Pit Stop
+736 Number Please
+737 Spring Bulbs
+738 What Holds It Up
+739 Fair Exchange
+747 The Bolt Hole
+749 Departures
+763 Due North
+766 Ten to Twelve
+767 A Good Year
+769 Out of Reach
+776 Open Wide
+777 No Naked Lights
+779 The Cold Shower
+786 The Canary
+789 Crocodile Tears
+791 Start Small
+792 One More
+793 Every Little Helps
+795 Breakages
+797 Five Opinions
+798 Tools Down
+802 Nine Holes
+807 One Flower
+809 The Pip
+813 Off Ground
+815 The Middle
+818 Night Fishing
+833 Many Happy Returns
+834 The Third Ship
+839 The Last Piece
+842 Ready or Not
+849 The Scarecrows
+853 Growing Up
+854 The Big Day
+855 Two Minds
+856 Company
+857 Pick One
+858 What You'll Be
+859 The Long Game
+862 Ear to the Wall
+863 The Lighthouse
+866 Quiet Please
+867 Up There
+869 How Far
+874 Again Again
+876 Staring It Out

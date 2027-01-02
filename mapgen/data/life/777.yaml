@@ -1,0 +1,8 @@
+# Who lives on map 777.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TORKOAL, at: [15, 9], does: sleeps, path: [], face: down, shy: 3, why: "asleep since Wednesday.  Dreaming about something, by the look of its chimney"}
+- {who: GOLURK, at: [13, 10], does: stands, path: [], face: right, shy: 3, turns: false, why: "has put itself between it and the worst of them.  It doesn't know what it'll do if anything happens, but it'll be there"}
+- {who: EXCADRILL, at: [19, 10], does: walks, path: [[24, 10], [24, 16]], face: right, shy: 3, why: "number twelve.  On tiptoe, which isn't easy with those feet"}
+- {who: DRILBUR, at: [23, 7], does: stands, path: [], face: left, shy: 3, why: "is working out which one to take next without the ones on top of it noticing"}
+- {who: SABLEYE, at: [16, 19], does: stands, path: [], face: down, shy: 3, turns: false, why: "behind the sacks, with its fingers in its ears"}
+- {who: KROOKODILE, at: [11, 20], does: stands, path: [], face: up, shy: 3, why: "counting them in.  Under its breath"}
+- {who: ROLYCOLY, at: [20, 20], does: stands, path: [], face: left, shy: 3, why: "works here.  It's alight.  It's been asked very nicely to wait by the door, and can't think what it's done"}

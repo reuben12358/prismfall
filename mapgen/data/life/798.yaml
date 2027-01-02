@@ -1,0 +1,9 @@
+# Who lives on map 798.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CARKOL, at: [15, 17], does: stands, path: [], face: down, shy: 3, why: "the fire.  It says it isn't working, it's just warm"}
+- {who: EXCADRILL, at: [13, 17], does: stands, path: [], face: right, shy: 3, why: "does the talking"}
+- {who: RHYDON, at: [13, 18], does: stands, path: [], face: right, shy: 3, why: "agrees with him"}
+- {who: GRAVELER, at: [15, 15], does: sleeps, path: [], face: down, shy: 3, why: "sat on the line.  It's very comfortable, as lines go"}
+- {who: GRAVELER, at: [15, 19], does: stands, path: [], face: up, shy: 3, why: "the same, at the other end"}
+- {who: BOLDORE, at: [17, 19], does: flies, path: [[17, 19]], face: left, shy: 3, why: "has joined.  It isn't sure what.  Somebody gave it a bun"}
+- {who: COALOSSAL, at: [8, 16], does: stands, path: [], face: right, shy: 3, why: "the oldest.  Was out for eleven weeks the last time, and says that this is nothing"}
+- {who: DONPHAN, at: [17, 14], does: stands, path: [], face: left, shy: 3, why: "on the wrong side of them, with its tools.  Would quite like to go to work, and doesn't like to say"}

@@ -1,0 +1,15 @@
+# Who lives on map 849.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CACTURNE, at: [19, 18], does: stands, path: [], face: down, shy: 3, turns: false, why: "this one's yours.  It won't move, it won't look round, and it'd rather you went round the side"}
+- {who: CACTURNE, at: [14, 17], does: stands, path: [], face: down, shy: 3, turns: false, why: "hasn't blinked since October"}
+- {who: CACTURNE, at: [25, 17], does: stands, path: [], face: down, shy: 3, turns: false, why: "the one the birds have got their money on"}
+- {who: CACTURNE, at: [11, 14], does: stands, path: [], face: left, shy: 3, turns: false, why: "faces the nest.  Hates it"}
+- {who: CACTURNE, at: [27, 13], does: stands, path: [], face: right, shy: 3, turns: false, why: "faces the other ledge"}
+- {who: CACTURNE, at: [14, 10], does: stands, path: [], face: up, shy: 3, turns: false, why: "does the back, left of the water"}
+- {who: CACTURNE, at: [24, 10], does: stands, path: [], face: up, shy: 3, turns: false, why: "does the back, right of the water, and has got a bird on its hat"}
+- {who: CACNEA, at: [21, 18], does: stands, path: [], face: down, shy: 3, turns: false, why: "learning.  It's got the arms right.  It did blink, but nobody saw"}
+- {who: MURKROW, at: [24, 9], does: flies, path: [[24, 9]], face: down, shy: 3, why: "has got as far as the hat.  It isn't sure what happens now"}
+- {who: MURKROW, at: [19, 13], does: sleeps, path: [], face: down, shy: 3, why: "got through, on Tuesday.  It had one bite.  It's asleep, and it's smiling, and it won't wake up"}
+- {who: HONCHKROW, at: [30, 9], does: stands, path: [], face: left, shy: 3, why: "in charge of the birds.  Isn't worried.  Everybody blinks"}
+- {who: MURKROW, at: [30, 15], does: flies, path: [[30, 15]], face: left, shy: 3, why: "is staring at the one in front of it.  Its eyes are watering"}
+- {who: MANDIBUZZ, at: [7, 8], does: stands, path: [], face: right, shy: 3, why: "on the nest, with her dinner in mind"}
+- {who: MURKROW, at: [8, 15], does: flies, path: [[8, 15]], face: right, shy: 3, why: "keeps saying it saw one move"}

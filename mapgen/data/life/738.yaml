@@ -1,0 +1,15 @@
+# Who lives on map 738.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRIFBLIM, at: [8, 6], does: flies, path: [[8, 5]], face: down, shy: 3, why: "has the corner.  It's the lowest, because it's the oldest"}
+- {who: DRIFBLIM, at: [11, 7], does: flies, path: [[11, 6]], face: down, shy: 3, why: "hums while it does it"}
+- {who: DRIFBLIM, at: [13, 5], does: flies, path: [[13, 4]], face: down, shy: 3, why: "pushing"}
+- {who: DRIFBLIM, at: [16, 7], does: flies, path: [[16, 6]], face: down, shy: 3, why: "pushing, with its eyes shut"}
+- {who: DRIFBLIM, at: [18, 5], does: flies, path: [[18, 4]], face: down, shy: 3, why: "pushing, and thinking about Thursday"}
+- {who: DRIFBLIM, at: [21, 7], does: flies, path: [[21, 6]], face: down, shy: 3, why: "has asked if anybody else can hear a creak"}
+- {who: DRIFBLIM, at: [23, 5], does: flies, path: [[23, 4]], face: down, shy: 3, why: "pushing"}
+- {who: DRIFBLIM, at: [26, 6], does: flies, path: [[26, 5]], face: down, shy: 3, why: "doing the Drifloon's bit as well as its own"}
+- {who: DRIFBLIM, at: [30, 5], does: flies, path: [[30, 4]], face: down, shy: 3, why: "has been up longest, and it's its turn next"}
+- {who: DRIFLOON, at: [26, 18], does: stands, path: [], face: down, shy: 3, why: "has sat down for a minute.  That's why it leans"}
+- {who: BRAVIARY, at: [26, 15], does: stands, path: [], face: right, shy: 3, why: "has the ballast.  One on when it goes up, one off when it goes down.  He hasn't looked away since spring"}
+- {who: EMOLGA, at: [15, 19], does: stands, path: [], face: up, shy: 3, why: "has just had a look down the hole for the first time.  It's going to sit here for a bit"}
+- {who: DODRIO, at: [6, 15], does: stands, path: [], face: right, shy: 3, why: "two of them don't think about it.  The third one doesn't think about anything else"}
+- {who: ALTARIA, at: [19, 17], does: flies, path: [[11, 14], [20, 14]], face: left, shy: 3, why: "under the floor, going home"}

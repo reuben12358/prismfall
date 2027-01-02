@@ -1,0 +1,10 @@
+# Who lives on map 809.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: APPLIN, at: [15, 6], does: flies, path: [[15, 6]], face: down, shy: 3, why: "up"}
+- {who: APPLIN, at: [17, 5], does: flies, path: [[17, 5]], face: down, shy: 3, why: "up, and nearly ripe"}
+- {who: APPLIN, at: [19, 7], does: flies, path: [[19, 7]], face: left, shy: 3, why: "up, and can see the Phanpy"}
+- {who: APPLIN, at: [18, 12], does: sleeps, path: [], face: right, shy: 3, why: "down.  It's been down since Thursday, right beside the Phanpy, who's looking up"}
+- {who: PHANPY, at: [17, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "has had its mouth open since breakfast"}
+- {who: DONPHAN, at: [12, 12], does: walks, path: [[14, 12]], face: right, shy: 3, why: "its mother.  Gives the trunk a nudge, goes back, and gives it another"}
+- {who: SUDOWOODO, at: [23, 13], does: stands, path: [], face: down, shy: 3, turns: false, why: "has stood next to it for years with its arms out, hoping nobody compares them"}
+- {who: LICKITUNG, at: [12, 16], does: stands, path: [], face: right, shy: 3, why: "has licked every one of them, so nobody else will want them"}
+- {who: GLIGAR, at: [24, 9], does: flies, path: [[20, 5], [12, 6], [10, 10], [20, 13]], face: down, shy: 3, why: "lives up it.  Nobody on the Ridge has ever lived up a tree before, and it goes on about it"}

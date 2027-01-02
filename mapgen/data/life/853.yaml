@@ -1,0 +1,6 @@
+# Who lives on map 853.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LINOONE_1, at: [32, 6], does: walks, path: [[13, 6]], face: left, shy: 3, why: "one end to the other as fast as it can go, and then back.  It can't stop, and it can't turn; it can only arrive"}
+- {who: ZIGZAGOON_1, at: [25, 14], does: walks, path: [[28, 20], [31, 16]], face: right, shy: 3, why: "in front.  Knows a short cut.  It's longer"}
+- {who: ZIGZAGOON_1, at: [22, 16], does: stands, path: [], face: up, shy: 3, why: "behind, and has started to wonder"}
+- {who: ZIGZAGOON_1, at: [14, 14], does: grazes, path: [], face: left, shy: 3, why: "has found the false start, and thinks it's the first one ever to go down it"}
+- {who: GOLBAT, at: [28, 5], does: flies, path: [[13, 5], [34, 5]], face: down, shy: 3, why: "has learned to keep to the one side"}

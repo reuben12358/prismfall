@@ -1,0 +1,13 @@
+# Who lives on map 735.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: VAROOM, at: [8, 16], does: flies, path: [[22, 16], [25, 13], [25, 9], [22, 6], [8, 6], [4, 9], [4, 13]], face: right, shy: 3, why: "in front"}
+- {who: VAROOM, at: [25, 9], does: flies, path: [[22, 6], [8, 6], [4, 9], [4, 13], [8, 16], [22, 16], [25, 13]], face: up, shy: 3, why: "in front"}
+- {who: VAROOM, at: [8, 6], does: flies, path: [[4, 9], [4, 13], [8, 16], [22, 16], [25, 13], [25, 9], [22, 6]], face: left, shy: 3, why: "in front.  It's been lapped twice, or the other way about"}
+- {who: REVAVROOM, at: [10, 12], does: flies, path: [[10, 12]], face: right, shy: 3, turns: false, why: "in the pits.  Came in for a wheel in the second year"}
+- {who: ELECTRODE, at: [11, 12], does: flies, path: [[11, 12]], face: down, shy: 3, turns: false, why: "is a wheel.  Thinks it's come to watch"}
+- {who: PAWMOT, at: [9, 11], does: stands, path: [], face: right, shy: 3, why: "four seconds.  They've been four seconds for two years"}
+- {who: PAWMOT, at: [12, 11], does: flies, path: [[12, 11]], face: left, shy: 3, why: "does the other side"}
+- {who: KLANG, at: [13, 13], does: flies, path: [[13, 13]], face: left, shy: 3, why: "the spare gears.  Hopes it won't come to that"}
+- {who: ZEBSTRIKA, at: [17, 14], does: stands, path: [], face: down, shy: 3, turns: false, why: "they hadn't got a flag"}
+- {who: BRONZONG, at: [19, 14], does: stands, path: [], face: down, shy: 3, why: "rings for the last lap.  It's had its mouth open since the spring"}
+- {who: DELIBIRD, at: [20, 11], does: stands, path: [], face: down, shy: 3, why: "does the buns.  They're what's in the sack"}
+- {who: SANDSHREW_1, at: [21, 13], does: flies, path: [[21, 13]], face: down, shy: 3, why: "has backed the one in front"}

@@ -1,0 +1,7 @@
+# Who lives on map 834.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLURK, at: [20, 15], does: walks, path: [[23, 15]], face: right, shy: 3, why: "carries the boards across.  He did the other two, and he doesn't say anything about who they were for"}
+- {who: DUSCLOPS, at: [13, 10], does: sleeps, path: [], face: right, shy: 3, why: "is being measured against.  It's about the right size, and it doesn't mind"}
+- {who: HAUNTER, at: [24, 8], does: flies, path: [[28, 9], [22, 11], [26, 7]], face: down, shy: 3, why: "does the nails.  Goes through the wood, instead of round it"}
+- {who: LAMPENT, at: [19, 7], does: flies, path: [[26, 6], [16, 6]], face: down, shy: 3, why: "holds itself up, so that they can see"}
+- {who: SABLEYE, at: [31, 12], does: stands, path: [], face: left, shy: 3, why: "has the nails.  It's being asked for them back"}
+- {who: MIMIKYU, at: [15, 12], does: flies, path: [[15, 12]], face: up, shy: 3, why: "isn't a Warden, and isn't dead.  It's picked its seat all the same"}

@@ -1,0 +1,13 @@
+# Who lives on map 689.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CUBCHOO, at: [7, 13], does: stands, path: [], face: right, shy: 3, why: "the captain.  Hasn't thrown one all day; it points"}
+- {who: CUBCHOO, at: [5, 14], does: stands, path: [], face: right, shy: 3, why: "makes them.  It makes them properly, and it's four behind"}
+- {who: CUBCHOO, at: [3, 14], does: sleeps, path: [], face: left, shy: 3, why: "wounded"}
+- {who: CUBCHOO, at: [11, 12], does: stands, path: [], face: right, shy: 3, why: "has gone over the top, and wishes it hadn't"}
+- {who: EXEGGCUTE, at: [5, 12], does: stands, path: [], face: down, shy: 3, why: "sat down by the heap for a rest.  They've been picked up twice, and put back, and nobody's said sorry"}
+- {who: SANDSHREW_1, at: [23, 11], does: stands, path: [], face: left, shy: 3, why: "their captain.  Started it, if you ask the Cubchoo"}
+- {who: SANDSHREW_1, at: [24, 12], does: stands, path: [], face: left, shy: 3, why: "passes them up"}
+- {who: SANDSHREW_1, at: [25, 9], does: stands, path: [], face: right, shy: 3, why: "says it's the lookout.  It's looking at its lunch"}
+- {who: SANDSHREW_1, at: [19, 12], does: stands, path: [], face: left, shy: 3, why: "has got as far as the Bouffalant, and is going to wait there till it's dark"}
+- {who: BOUFFALANT, at: [15, 13], does: sleeps, path: [], face: down, shy: 3, why: "came in out of the wind.  Both sides are using him for cover.  He's got snow on one side of his face and snow on the other, and he hasn't noticed"}
+- {who: SNOM, at: [22, 10], does: flies, path: [[8, 13], [8, 19], [19, 19], [27, 17]], face: down, shy: 3, why: "keeps being thrown.  Lands, goes all the way round, and gets in the queue to be thrown again"}
+- {who: BEARTIC, at: [17, 19], does: stands, path: [], face: left, shy: 3, why: "somebody's mother.  She's said dinner twice, and she isn't going to say it again"}

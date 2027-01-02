@@ -1,0 +1,12 @@
+# Who lives on map 842.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DUSCLOPS, at: [17, 7], does: stands, path: [], face: up, shy: 3, turns: false, why: "it.  Has its face to the wall and its hand over its eye, and has got to sixty, and lost count, and started again"}
+- {who: PHANTUMP, at: [14, 12], does: flies, path: [[14, 12]], face: down, shy: 3, turns: false, why: "flat on its back in the ship's boat.  Has gone to sleep"}
+- {who: MISDREAVUS, at: [17, 8], does: stands, path: [], face: up, shy: 3, turns: false, why: "right behind it.  Nobody ever looks"}
+- {who: LAMPENT, at: [24, 4], does: flies, path: [[24, 4]], face: down, shy: 3, turns: false, why: "in the lamps.  It's the one that's swinging"}
+- {who: LITWICK, at: [25, 6], does: stands, path: [], face: down, shy: 3, turns: false, why: "in the candles.  Trying not to flicker"}
+- {who: GOLURK, at: [10, 5], does: stands, path: [], face: down, shy: 3, turns: false, why: "in the statues, breathing in"}
+- {who: SINISTEA, at: [28, 14], does: flies, path: [[28, 14]], face: down, shy: 3, turns: false, why: "in the cups"}
+- {who: SABLEYE, at: [6, 11], does: flies, path: [[6, 11]], face: down, shy: 3, turns: false, why: "in the jewels, with its eyes open.  It's always with its eyes open"}
+- {who: MIMIKYU, at: [11, 17], does: stands, path: [], face: down, shy: 3, turns: false, why: "in the sacks.  It's got a cloth over its head already, so it was ahead of everybody"}
+- {who: BANETTE, at: [23, 14], does: stands, path: [], face: down, shy: 3, turns: false, why: "behind the barrels.  It's the wrong side of them.  Nobody's told it"}
+- {who: HAUNTER, at: [8, 8], does: flies, path: [[8, 8]], face: right, shy: 3, turns: false, why: "half in the wall.  That's cheating, and it knows it"}

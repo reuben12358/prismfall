@@ -1,0 +1,4 @@
+# Who lives on map 856.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SABLEYE, at: [11, 14], does: flies, path: [[11, 14]], face: up, shy: 3, turns: false, why: "being a stone.  It's very good at it.  You get a plate"}
+- {who: MIGHTYENA, at: [15, 15], does: sleeps, path: [], face: up, shy: 3, why: "has decided the one in that chair's hers.  She's brought it a bone, and she's waiting for it to say something"}
+- {who: POOCHYENA, at: [4, 8], does: stands, path: [], face: left, shy: 3, why: "hers.  Has got one of the stones that didn't work out, and it's working out fine"}

@@ -1,0 +1,13 @@
+# Who lives on map 769.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CARBINK, at: [15, 12], does: stands, path: [], face: down, shy: 3, why: "says good morning to each of them by name"}
+- {who: CARBINK, at: [11, 11], does: stands, path: [], face: left, shy: 3, why: "has counted the planks.  It knew before they did"}
+- {who: CARBINK, at: [17, 11], does: stands, path: [], face: right, shy: 3, why: "watching the stones.  At this rate it's got eleven years"}
+- {who: CARBINK, at: [15, 8], does: flies, path: [[15, 8]], face: down, shy: 3, why: "asleep on the top of the heap with its mouth open, which they all think is a bit much"}
+- {who: SABLEYE, at: [9, 11], does: stands, path: [], face: right, shy: 3, why: "the jetty was its idea.  It hadn't counted the planks"}
+- {who: SABLEYE, at: [8, 17], does: stands, path: [], face: right, shy: 3, why: "at the bottom, and it wants to get down now"}
+- {who: SABLEYE, at: [8, 16], does: flies, path: [[8, 16]], face: right, shy: 3, why: "in the middle"}
+- {who: SABLEYE, at: [8, 15], does: flies, path: [[8, 15]], face: right, shy: 3, why: "on the top.  It can see everything from here except how this helps"}
+- {who: SABLEYE, at: [22, 16], does: walks, path: [[22, 18]], face: up, shy: 3, why: "stones.  It fetches one, drops it in, has a look, and goes for the next"}
+- {who: SABLEYE, at: [24, 7], does: stands, path: [], face: left, shy: 3, why: "is going to take a run at it.  It's only working out which foot"}
+- {who: SABLEYE, at: [15, 19], does: stands, path: [], face: up, shy: 3, why: "hasn't got a plan.  Just likes looking"}
+- {who: CHINCHOU, at: [13, 15], does: swims, path: [[18, 14], [11, 14]], face: right, shy: 3, why: "would take anybody across who asked it nicely"}

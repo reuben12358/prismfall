@@ -1,0 +1,9 @@
+# Who lives on map 839.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HAUNTER, at: [25, 20], does: stands, path: [], face: up, shy: 3, turns: false, why: "sitting next to it.  Looking at the ceiling.  It's had it since the spring, and it's gone on too long now to say"}
+- {who: RUNERIGUS, at: [15, 7], does: stands, path: [], face: down, shy: 3, why: "the only one who remembers what it's a picture of.  They keep asking.  It says: a sun"}
+- {who: YAMASK_1, at: [12, 13], does: stands, path: [], face: right, shy: 3, why: "fetches.  Has brought the same one four times"}
+- {who: YAMASK_1, at: [20, 18], does: grazes, path: [], face: left, shy: 3, why: "fetches.  Is looking where it's already looked"}
+- {who: COFAGRIGUS, at: [21, 14], does: stands, path: [], face: down, shy: 3, why: "looking under itself, again"}
+- {who: DUSCLOPS, at: [15, 17], does: stands, path: [], face: up, shy: 3, why: "has its eye right down to the hole.  It fits the eye"}
+- {who: GOLURK, at: [25, 14], does: stands, path: [], face: left, shy: 3, why: "isn't allowed on it.  He did stand on it, once.  That was three hundred years ago"}
+- {who: BANETTE, at: [6, 18], does: stands, path: [], face: left, shy: 3, why: "going through the ones left over.  There are eleven, and it's nearly finished, and nobody wants to talk about it"}

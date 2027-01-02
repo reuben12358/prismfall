@@ -1,0 +1,10 @@
+# Who lives on map 739.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DHELMISE, at: [10, 11], does: stands, path: [], face: right, shy: 3, why: "works the winch.  Was a ship's anchor, so it's used to going up and down and not being told why"}
+- {who: SPOINK, at: [13, 14], does: stands, path: [], face: up, shy: 3, why: "ten.  This'll be the one"}
+- {who: PHANTUMP, at: [9, 13], does: stands, path: [], face: right, shy: 3, why: "next.  Has said goodbye to everybody twice"}
+- {who: PUMPKABOO, at: [7, 13], does: flies, path: [[7, 13]], face: right, shy: 3, why: "after that.  Wants to come back tall"}
+- {who: HAUNTER, at: [6, 15], does: flies, path: [[6, 15]], face: right, shy: 3, why: "says it's only here to see somebody off"}
+- {who: TREVENANT, at: [21, 10], does: stands, path: [], face: left, shy: 3, why: "went down on Tuesday.  Or somebody did"}
+- {who: GOURGEIST, at: [20, 13], does: stands, path: [], face: left, shy: 3, why: "can't stop looking at its own hands"}
+- {who: GENGAR, at: [22, 13], does: stands, path: [], face: left, shy: 3, why: "keeps telling them it's just the same.  It's got a funny way of saying it"}
+- {who: MEOWSTIC, at: [10, 9], does: stands, path: [], face: down, shy: 3, why: "writes it down.  One in, one out.  It's never once been wrong, and that's what worries it"}

@@ -1,0 +1,9 @@
+# Who lives on map 876.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRUDDIGON, at: [14, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "eighty years in the spring.  It thinks the other one's starting to go"}
+- {who: GARCHOMP, at: [9, 17], does: stands, path: [], face: right, shy: 3, turns: false, why: "backs the Druddigon.  Always has.  Is down eleven"}
+- {who: HAKAMOO, at: [9, 19], does: stands, path: [], face: right, shy: 3, turns: false, why: "backs the Druddigon.  Is doing the noise, quietly"}
+- {who: NOIVERN, at: [8, 15], does: stands, path: [], face: right, shy: 3, turns: false, why: "backs the Druddigon.  Says it can hear the other one's heart going"}
+- {who: DURALUDON, at: [20, 15], does: stands, path: [], face: left, shy: 3, turns: false, why: "backs the statue.  Has been right about everything so far"}
+- {who: TURTONATOR, at: [20, 19], does: stands, path: [], face: left, shy: 3, why: "holds the money.  Won't say how much it's got to"}
+- {who: GIBLE, at: [14, 20], does: walks, path: [[14, 17], [11, 17], [11, 20]], face: up, shy: 3, why: "brings him his dinner, and has to put it where he can reach without looking"}
+- {who: AXEW, at: [11, 15], does: stands, path: [], face: right, shy: 3, turns: false, why: "has been told if it's very good it can stay till somebody wins"}

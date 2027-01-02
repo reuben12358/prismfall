@@ -1,0 +1,9 @@
+# Who lives on map 866.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SHIINOTIC, at: [22, 12], does: stands, path: [], face: right, shy: 3, why: "the reading lamp.  Nobody's allowed a flame, so they do it"}
+- {who: SHIINOTIC, at: [7, 13], does: stands, path: [], face: down, shy: 3, why: "the other one.  It does the stacks, and stands wherever you're looking"}
+- {who: HATENNA, at: [12, 12], does: walks, path: [[12, 9], [4, 9], [12, 9]], face: up, shy: 3, why: "putting things back where they go.  It can feel it if one's upside down"}
+- {who: JIGGLYPUFF, at: [24, 12], does: flies, path: [[24, 12]], face: right, shy: 3, why: "with her mouth shut tight.  She's got to the good bit, and it's a song"}
+- {who: HOOTHOOT, at: [26, 12], does: flies, path: [[26, 12]], face: left, shy: 3, why: "reads standing up, on the one leg, and turns the page with the other"}
+- {who: GRANBULL, at: [24, 17], does: flies, path: [[24, 17]], face: down, shy: 3, why: "asleep on the couch.  He snores.  It's being dealt with"}
+- {who: CLEFAIRY, at: [14, 18], does: stands, path: [], face: up, shy: 3, why: "has come in on tiptoe with something eighty years overdue"}
+- {who: AZURILL, at: [22, 15], does: stands, path: [], face: right, shy: 3, why: "has been told not to bounce, and is thinking about nothing else"}

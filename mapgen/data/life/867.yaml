@@ -1,0 +1,7 @@
+# Who lives on map 867.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ZOROARK, at: [18, 20], does: stands, path: [], face: up, shy: 3, turns: false, why: "holding it up.  Her eyes are shut.  If you've ever carried a full tray across a room you know the face"}
+- {who: ZORUA, at: [9, 16], does: swims, path: [[11, 16], [11, 14], [10, 13], [10, 16]], face: down, shy: 3, why: "is being a duck.  There ought to be one, and it isn't sure how big they are"}
+- {who: ZORUA, at: [20, 15], does: sleeps, path: [], face: left, shy: 3, why: "asleep on the sun"}
+- {who: MORPEKO, at: [13, 16], does: stands, path: [], face: left, shy: 3, why: "ate one of the flowers.  It tasted of cave"}
+- {who: DUSCLOPS, at: [11, 18], does: flies, path: [[11, 18]], face: up, shy: 3, why: "comes every day, sits on the bench, and goes home at six.  It knows.  It doesn't matter"}
+- {who: PUPITAR, at: [26, 13], does: stands, path: [], face: left, shy: 3, why: "right up against the edge.  It'd like to go in, and it's heard what the sun does to you"}
