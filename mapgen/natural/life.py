@@ -21,7 +21,7 @@ import numpy as np
 import yaml
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'life')
-DOES = ('stands', 'walks', 'grazes', 'sleeps', 'bolts', 'swims', 'flies', 'held')
+DOES = ('stands', 'walks', 'grazes', 'sleeps', 'bolts', 'swims', 'flies', 'held', 'sits')
 HELD = 175                                                                                         # how much of a held one is there, of 255: what the two stopped people on Stillwater (728) have
 FACE = {'down': 2, 'left': 4, 'right': 6, 'up': 8}
 WATER = (5, 6, 7, 8, 9)
@@ -36,6 +36,16 @@ def most(W, H): return max(22, min(48, round(W * H / 145)))                     
 def file(mid): return os.path.join(DATA, '%d.yaml' % mid)
 
 
+ASLEEP = re.compile(r"(?<!isn't )\b(?:asleep|sleeps|gone to sleep|snores|nodding off)\b", re.I)
+
+
+def settle(l):
+    """A `flies` that never leaves its square isn't flying: it's on the sofa, the shelf, the rail, the winding gear.  The artists wrote it so because only a flying one may be drawn on something
+    solid, and then the game hung it a tile up in the air and sent it round and round (Claude 2027-01-02: 327 of them).  So it `sits`, or it `sleeps` if that's what it's there for, top=True: on top of whatever that is"""
+    if l['does'] == 'flies' and l['path'] and all(tuple(q) == tuple(l['at']) for q in l['path']): l.update(does='sleeps' if ASLEEP.search(l.get('why') or '') else 'sits', path=[], top=True)
+    return l
+
+
 def save(mid, alive):
     """as drawn, one to a line; no file for a map nobody lives on"""
     if not alive:
@@ -46,7 +56,7 @@ def save(mid, alive):
         f.write('# Who lives on map %d.  Written by mapgen/natural/put.py from the map\'s own drawing: change it there.\n' % mid)
         for l in alive:
             f.write('- {who: %s, at: [%d, %d], does: %s, path: [%s], face: %s, shy: %d, %swhy: %s}\n' % (
-                l['who'], *l['at'], l['does'], ', '.join('[%d, %d]' % tuple(p) for p in l['path']), l['face'], l['shy'], '' if l.get('turns', True) else 'turns: false, ', q(l['why'])))
+                l['who'], *l['at'], l['does'], ', '.join('[%d, %d]' % tuple(p) for p in l['path']), l['face'], l['shy'], ('' if l.get('turns', True) else 'turns: false, ') + ('top: true, ' if l.get('top') else ''), q(l['why'])))
 
 
 def load(mid):
@@ -60,6 +70,11 @@ class Ground:
         self.pas, self.pri, self.tag = ts['passages'], ts['priorities'], ts['terrain_tags']
 
     def on(self, x, y): return 0 <= x < self.W and 0 <= y < self.H
+
+    def over(self, x, y):
+        """how far up the thing on this square is drawn, and the thing behind its head: the game has to draw it over both"""
+        up = lambda a, b: max([self.pri[int(self.L[z, b, a])] for z in (0, 1, 2) if self.L[z, b, a]] + [0]) if self.on(a, b) else 0
+        return int(max(up(x, y), up(x, y - 1) - 1, 0))
 
     def land(self, x, y, bit=0):
         if not self.on(x, y): return False
@@ -168,6 +183,7 @@ def name(l, n, g, k=0):
         f.insert(0, ' way=' + short(w))
     elif d == 'flies': f.insert(0, ' pts=' + ';'.join('%d,%d' % tuple(p) for p in [(x, y)] + list(l['path'])))
     elif d == 'grazes': f.insert(0, ' yard=%06x' % g.yard(x, y))
+    if l.get('top'): f.insert(0, ' on=%d' % g.over(x, y))
     elif d == 'bolts': f.insert(0, ' shy=%d' % l.get('shy', 3))
     if k: f.insert(1, ' kin=%d' % k)
     if not l.get('turns', True): f.append(' turns=0')
@@ -225,7 +241,7 @@ def faults(alive, L, ts, evs, reached=None):
         if d not in DOES: say('nothing does "%s"' % d); continue
         for q in [(x, y), *map(tuple, l['path'])]:
             if not g.on(*q): say('%d,%d is off the map' % q)
-            elif d == 'flies': continue
+            elif d == 'flies' or l.get('top'): continue
             elif d == 'swims' and not g.water(*q): say('%d,%d is not open water' % q)
             elif d == 'held' and not (g.land(*q) or g.water(*q)): say('%d,%d is solid' % q)                 # (on the ground or on the water: whatever it was doing when it stopped)
             elif d not in ('swims', 'held') and not g.land(*q): say('%d,%d is solid' % q)
@@ -233,7 +249,7 @@ def faults(alive, L, ts, evs, reached=None):
             elif q in saw: say('%d,%d is where %s is looking' % (*q, saw[q]))
         if (x, y) in at and d != 'flies': say('two of them on one square')
         at.add((x, y))
-        if d in ('stands', 'sleeps', 'grazes') and (reached is None or (x, y) in reached) and g.plugs(x, y): say('it plugs a gap: people have to get past')
+        if d in ('stands', 'sits', 'sleeps', 'grazes') and not l.get('top') and (reached is None or (x, y) in reached) and g.plugs(x, y): say('it plugs a gap: people have to get past')
         if d in ('walks', 'swims', 'flies') and not l['path']: say('it needs a path')
         elif d in ('walks', 'swims') and len(out) == n:
             try: name(l, 1, g)

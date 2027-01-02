@@ -1,6 +1,6 @@
 # Who lives on map 345.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: KLEFKI, at: [15, 20], does: flies, path: [[15, 20]], face: right, shy: 3, why: "is the keys.  It counts itself every night, and then it counts itself again"}
-- {who: NOIBAT, at: [20, 16], does: flies, path: [[20, 16]], face: down, shy: 3, why: "is the other half of the bell.  You put your foot down, and it looks at Lorimer"}
-- {who: CATERPIE, at: [9, 20], does: flies, path: [[9, 20]], face: down, shy: 3, why: "is a bookworm.  It got six months"}
-- {who: DIGLETT, at: [6, 20], does: flies, path: [[6, 20]], face: down, shy: 3, why: "says it was like that when it got here"}
+- {who: KLEFKI, at: [15, 20], does: sits, path: [], face: right, shy: 3, top: true, why: "is the keys.  It counts itself every night, and then it counts itself again"}
+- {who: NOIBAT, at: [20, 16], does: sits, path: [], face: down, shy: 3, top: true, why: "is the other half of the bell.  You put your foot down, and it looks at Lorimer"}
+- {who: CATERPIE, at: [9, 20], does: sits, path: [], face: down, shy: 3, top: true, why: "is a bookworm.  It got six months"}
+- {who: DIGLETT, at: [6, 20], does: sits, path: [], face: down, shy: 3, top: true, why: "says it was like that when it got here"}
 - {who: RATTATA, at: [29, 24], does: stands, path: [], face: left, shy: 3, why: "collects the pages and takes them up to the kitchen.  It's having them bound"}

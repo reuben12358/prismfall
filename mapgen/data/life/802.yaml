@@ -7,6 +7,6 @@
 - {who: DIGLETT, at: [12, 9], does: stands, path: [], face: right, shy: 3, why: "only two days old.  Its first go"}
 - {who: DUGTRIO, at: [9, 19], does: stands, path: [], face: right, shy: 3, why: "mother, father and uncle.  Aren't worried"}
 - {who: PAWNIARD, at: [27, 12], does: stands, path: [], face: left, shy: 3, why: "keeps the score.  It's nil"}
-- {who: KROOKODILE, at: [4, 11], does: flies, path: [[4, 11]], face: right, shy: 3, why: "has a good feeling about today.  He's had one every day for four years"}
-- {who: SANDILE, at: [6, 13], does: flies, path: [[6, 13]], face: right, shy: 3, why: "cheers every time she misses, which is every time"}
+- {who: KROOKODILE, at: [4, 11], does: sits, path: [], face: right, shy: 3, top: true, why: "has a good feeling about today.  He's had one every day for four years"}
+- {who: SANDILE, at: [6, 13], does: sits, path: [], face: right, shy: 3, top: true, why: "cheers every time she misses, which is every time"}
 - {who: GOLURK, at: [25, 18], does: stands, path: [], face: up, shy: 3, turns: false, why: "can't look"}

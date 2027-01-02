@@ -19,7 +19,7 @@
 - {who: KLANG, at: [45, 25], does: flies, path: [[52, 28], [56, 35], [52, 43], [45, 46], [38, 43], [34, 35], [38, 28]], face: down, shy: 3, why: "goes round the edge at the speed the wheel used to"}
 - {who: PORYGON, at: [48, 30], does: stands, path: [], face: up, shy: 3, why: "watches the screens.  It knows the words"}
 - {who: PAWMO, at: [46, 46], does: stands, path: [], face: left, shy: 3, why: "works the kiosk's hotplate, and has eaten most of the takings"}
-- {who: FERROSEED, at: [55, 40], does: flies, path: [[55, 40]], face: down, shy: 3, why: "where the two wheels meet.  It got wedged there in the spring, and that was the day it all stopped.  Nobody has looked"}
+- {who: FERROSEED, at: [55, 40], does: sits, path: [], face: down, shy: 3, top: true, why: "where the two wheels meet.  It got wedged there in the spring, and that was the day it all stopped.  Nobody has looked"}
 - {who: BRONZOR, at: [60, 46], does: stands, path: [], face: up, shy: 3, why: "stopped with the pinion, and is waiting to be told to go on"}
 - {who: MAGMORTAR, at: [78, 36], does: stands, path: [], face: up, shy: 3, why: "breathes on the furnace when the bellows are off sick"}
 - {who: MAGBY, at: [79, 37], does: stands, path: [], face: up, shy: 3, why: "breathes on it too.  They say it helps"}

@@ -95,6 +95,6 @@ L('POOCHYENA', 15, 23, face='up', why="isn't a wolf, but it's in most of the pic
 L('KOMALA', 26, 14, 'flies', [(26, 14)], face='down', why="is one of the exhibits.  Somebody comes and writes down what it says")
 L('PSYDUCK', 26, 21, 'flies', [(26, 21)], face='down', why="has got as far as chapter two, and it's about somebody who can't swim")
 L('SLOWBRO', 5, 19, face='right', why="has been reading the same page since Michaelmas.  It's got the glasses on somewhere")
-L('HATTERENE', 23, 8, 'flies', [(23, 8)], face='left', why="has the sofa.  Anybody who thinks anything loud finds out who the sofa belongs to")
+L('HATTERENE', 23, 9, 'sits', [], face='left', why="has the sofa.  Anybody who thinks anything loud finds out who the sofa belongs to")
 L('NOCTOWL', 14, 5, 'flies', [(14, 5)], face='down', why="is the clock for the top shelf: if it's awake, go home")
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

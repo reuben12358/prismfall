@@ -1,11 +1,11 @@
 # Who lives on map 696.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: VANILLITE, at: [11, 15], does: flies, path: [[11, 15]], face: down, shy: 3, why: "plain.  Nobody's ever asked for plain"}
-- {who: VANILLITE, at: [13, 15], does: flies, path: [[13, 15]], face: down, shy: 3, why: "strawberry"}
-- {who: VANILLITE, at: [14, 15], does: flies, path: [[14, 15]], face: down, shy: 3, why: "strawberry as well.  There was a run on strawberry"}
-- {who: VANILLITE, at: [16, 15], does: flies, path: [[16, 15]], face: down, shy: 3, why: "rose petal, for the Queen"}
-- {who: VANILLITE, at: [18, 15], does: flies, path: [[18, 15]], face: down, shy: 3, why: "brown bread.  It's nicer than it sounds, and it's been waiting three hundred years to say so"}
-- {who: VANILLITE, at: [20, 15], does: flies, path: [[20, 15]], face: left, shy: 3, why: "has gone to sleep smiling"}
+- {who: VANILLITE, at: [11, 15], does: sits, path: [], face: down, shy: 3, top: true, why: "plain.  Nobody's ever asked for plain"}
+- {who: VANILLITE, at: [13, 15], does: sits, path: [], face: down, shy: 3, top: true, why: "strawberry"}
+- {who: VANILLITE, at: [14, 15], does: sits, path: [], face: down, shy: 3, top: true, why: "strawberry as well.  There was a run on strawberry"}
+- {who: VANILLITE, at: [16, 15], does: sits, path: [], face: down, shy: 3, top: true, why: "rose petal, for the Queen"}
+- {who: VANILLITE, at: [18, 15], does: sits, path: [], face: down, shy: 3, top: true, why: "brown bread.  It's nicer than it sounds, and it's been waiting three hundred years to say so"}
+- {who: VANILLITE, at: [20, 15], does: sleeps, path: [], face: left, shy: 3, top: true, why: "has gone to sleep smiling"}
 - {who: VANILLUXE, at: [16, 13], does: stands, path: [], face: down, shy: 3, why: "in charge.  Two scoops, so it counts as the manager"}
 - {who: VANILLISH, at: [9, 19], does: stands, path: [], face: up, shy: 3, why: "has come round the front to put a spoon straight.  Nobody's sat there.  It still wasn't straight"}
-- {who: URSARING, at: [20, 19], does: flies, path: [[20, 19]], face: right, shy: 3, why: "only came in to get out of the wind.  They were so pleased that he sat down, and that was this morning, and now he doesn't like to leave"}
+- {who: URSARING, at: [20, 19], does: sits, path: [], face: right, shy: 3, top: true, why: "only came in to get out of the wind.  They were so pleased that he sat down, and that was this morning, and now he doesn't like to leave"}
 - {who: CUBCHOO, at: [22, 16], does: stands, path: [], face: up, shy: 3, why: "nose on the glass.  It's got no money.  It's never got any money"}

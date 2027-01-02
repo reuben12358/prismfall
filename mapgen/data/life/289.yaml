@@ -2,7 +2,7 @@
 - {who: ODDISH, at: [19, 25], does: stands, path: [], face: down, shy: 3, why: "has planted itself, to help"}
 - {who: ODDISH, at: [20, 25], does: stands, path: [], face: left, shy: 3, why: "has planted itself too"}
 - {who: ODDISH, at: [21, 25], does: stands, path: [], face: up, shy: 3, why: "isn't sure it's working"}
-- {who: MINCCINO, at: [30, 14], does: flies, path: [[30, 14]], face: left, shy: 3, why: "does the Queen's every morning.  You could eat off it"}
+- {who: MINCCINO, at: [30, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "does the Queen's every morning.  You could eat off it"}
 - {who: TANGELA, at: [8, 15], does: stands, path: [], face: left, shy: 3, why: "came in with the roots, and hasn't noticed it isn't one"}
-- {who: DUSKULL, at: [8, 18], does: flies, path: [[8, 18]], face: right, shy: 3, why: "is sitting up with Griselda.  Keeps nodding off"}
+- {who: DUSKULL, at: [8, 18], does: sleeps, path: [], face: right, shy: 3, top: true, why: "is sitting up with Griselda.  Keeps nodding off"}
 - {who: GOLBAT, at: [24, 12], does: flies, path: [[18, 9], [27, 17]], face: left, shy: 3, why: "sleeps in the tree over Isolde, and the tree's just been moved by somebody putting a light on"}

@@ -1,6 +1,6 @@
 # Who lives on map 923.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: MAMOSWINE, at: [25, 11], does: flies, path: [[25, 11]], face: left, shy: 3, why: "has been asleep for eleven thousand years, and it's too hot"}
+- {who: MAMOSWINE, at: [25, 11], does: sleeps, path: [], face: left, shy: 3, top: true, why: "has been asleep for eleven thousand years, and it's too hot"}
 - {who: VANILLITE, at: [16, 12], does: stands, path: [], face: right, shy: 3, why: "has been told where the line is, and is looking at the other side of it"}
 - {who: HOUNDOUR, at: [23, 21], does: sleeps, path: [], face: left, shy: 3, why: "came with the Dominar's people, and has found the one good thing about the place"}
 - {who: MUNCHLAX, at: [18, 13], does: stands, path: [], face: down, shy: 3, why: "is neutral.  It's had the dates, and then it had the dates that were under those"}
-- {who: AUDINO, at: [7, 19], does: flies, path: [[7, 19]], face: left, shy: 3, why: "listens to people's chests, and can tell which of them says he's fine"}
+- {who: AUDINO, at: [7, 19], does: sits, path: [], face: left, shy: 3, top: true, why: "listens to people's chests, and can tell which of them says he's fine"}

@@ -1,0 +1,3 @@
+# Who lives on map 582.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGNEMITE, at: [7, 3], does: flies, path: [[6, 4], [7, 5], [8, 4], [7, 3]], face: down, shy: 3, why: "is going round it.  It's been going round it since it was lit"}
+- {who: ELECTRIKE, at: [9, 6], does: sits, path: [], face: left, shy: 3, top: true, why: "comes in to get warm.  It's got a whole bench"}

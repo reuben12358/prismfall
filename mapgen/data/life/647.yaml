@@ -2,6 +2,6 @@
 - {who: GOLETT, at: [19, 16], does: stands, path: [], face: right, shy: 3, why: "will need to see your ticket.  Has needed to since Thursday"}
 - {who: NUMEL, at: [11, 15], does: stands, path: [], face: down, shy: 3, why: "carries the bags.  Hasn't seen a bag"}
 - {who: FLAAFFY, at: [27, 14], does: stands, path: [], face: up, shy: 3, why: "does the lamp at the end, so they can find the way in"}
-- {who: DRIFLOON, at: [12, 12], does: flies, path: [[12, 12]], face: down, shy: 3, why: "tied to the rail, for the look of it"}
-- {who: DRIFLOON, at: [15, 12], does: flies, path: [[15, 12]], face: down, shy: 3, why: "the same, other side"}
-- {who: SLOWPOKE, at: [15, 10], does: flies, path: [[15, 10]], face: right, shy: 3, turns: false, why: "got on.  Did think it was quiet"}
+- {who: DRIFLOON, at: [12, 12], does: sits, path: [], face: down, shy: 3, top: true, why: "tied to the rail, for the look of it"}
+- {who: DRIFLOON, at: [15, 12], does: sits, path: [], face: down, shy: 3, top: true, why: "the same, other side"}
+- {who: SLOWPOKE, at: [15, 10], does: sits, path: [], face: right, shy: 3, turns: false, top: true, why: "got on.  Did think it was quiet"}

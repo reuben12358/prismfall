@@ -1,5 +1,5 @@
 # Who lives on map 953.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: HONEDGE, at: [12, 3], does: flies, path: [[12, 3]], face: down, shy: 3, why: "is the sword over the bench.  It's been over it for two hundred years, and the Sovereign keeps thinking he's seen it look at him"}
+- {who: HONEDGE, at: [12, 3], does: sits, path: [], face: down, shy: 3, top: true, why: "is the sword over the bench.  It's been over it for two hundred years, and the Sovereign keeps thinking he's seen it look at him"}
 - {who: LITWICK, at: [17, 6], does: stands, path: [], face: left, shy: 3, why: "is one of the candles.  It's seen off three judges"}
-- {who: BRONZONG, at: [22, 9], does: flies, path: [[22, 9]], face: left, shy: 3, why: "is the church bell.  It came in a crate marked 41, and it's still got the label"}
-- {who: MIMIKYU, at: [7, 19], does: flies, path: [[7, 19]], face: up, shy: 3, why: "is on the back pew but one, being somebody's coat"}
+- {who: BRONZONG, at: [22, 9], does: sits, path: [], face: left, shy: 3, top: true, why: "is the church bell.  It came in a crate marked 41, and it's still got the label"}
+- {who: MIMIKYU, at: [7, 19], does: sits, path: [], face: up, shy: 3, top: true, why: "is on the back pew but one, being somebody's coat"}

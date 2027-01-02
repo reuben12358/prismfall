@@ -1,0 +1,5 @@
+# Who lives on map 531.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: VOLBEAT, at: [16, 6], does: flies, path: [[16, 6], [18, 8], [16, 10], [14, 8]], face: down, shy: 3, why: "is the light on the machine.  Goes round when it's working.  It's always working"}
+- {who: KANGASKHAN, at: [16, 4], does: sits, path: [], face: left, shy: 3, top: true, why: "minds the chest.  Looks in it every so often, in case"}
+- {who: SKWOVET, at: [5, 11], does: sleeps, path: [], face: left, shy: 3, why: "it's the berries.  It's always the berries"}
+- {who: CATERPIE, at: [7, 11], does: stands, path: [], face: right, shy: 3, why: "isn't ill.  It's raining, and it's Thursday"}

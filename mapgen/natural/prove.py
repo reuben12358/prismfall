@@ -33,7 +33,8 @@ def check(h, mid, moved=None, waive=(), a=None):
             if ts['priorities'][t] == 0: return True
         return True
     if (W, H) != (a['W'], a['H']): msg.append('size %dx%d was %dx%d' % (W, H, a['W'], a['H']))
-    st = [mv.get(s, s) for s in a['start']]; st = [s for s in st if 0 <= s[0] < W and 0 <= s[1] < H and op(*s)]; got = set()
+    st = [mv.get(s, s) for s in list(dict.fromkeys([*map(tuple, a['start']), *map(tuple, a['seeds'])]))];          # seeds: where a stair inside the map puts you down (the guildhall's loft)
+    st = [s for s in st if 0 <= s[0] < W and 0 <= s[1] < H and op(*s)]; got = set()
     parts = []
     for s in st:
         if s not in got: g = walk(L, h.tid, s); parts.append((len(g), s)); got |= g

@@ -1,5 +1,5 @@
 # Who lives on map 145.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: SMEARGLE, at: [14, 6], does: stands, path: [], face: up, shy: 3, turns: false, why: "doing the trees.  It's been told about the green"}
-- {who: AIPOM, at: [25, 2], does: flies, path: [[25, 2]], face: down, shy: 3, why: "on the ropes.  It's pulled the wrong one twice and it's enjoying this"}
-- {who: MISDREAVUS, at: [3, 10], does: flies, path: [[3, 10]], face: right, shy: 3, why: "has the box for the season.  Nobody's seen it pay"}
+- {who: AIPOM, at: [25, 2], does: sits, path: [], face: down, shy: 3, top: true, why: "on the ropes.  It's pulled the wrong one twice and it's enjoying this"}
+- {who: MISDREAVUS, at: [3, 10], does: sits, path: [], face: right, shy: 3, top: true, why: "has the box for the season.  Nobody's seen it pay"}
 - {who: SKWOVET, at: [30, 18], does: walks, path: [[23, 18]], face: left, shy: 3, why: "does the rows, between the acts.  You'd be surprised what people drop"}

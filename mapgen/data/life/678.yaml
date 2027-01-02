@@ -1,5 +1,5 @@
 # Who lives on map 678.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: MILCERY, at: [14, 24], does: flies, path: [[14, 24]], face: down, shy: 3, why: "there is a pot.  It's in it.  It isn't gold, and it does wish people wouldn't look like that"}
+- {who: MILCERY, at: [14, 24], does: sits, path: [], face: down, shy: 3, top: true, why: "there is a pot.  It's in it.  It isn't gold, and it does wish people wouldn't look like that"}
 - {who: FARFETCHD, at: [7, 23], does: stands, path: [], face: left, shy: 3, why: "was told there'd be gold.  Three holes so far, and it's thinking where the fourth goes"}
 - {who: KLEFKI, at: [11, 25], does: stands, path: [], face: right, shy: 3, why: "came for the same gold, by another road.  It's been looking at the pot for an hour"}
 - {who: RIBOMBEE, at: [10, 20], does: flies, path: [[12, 15], [18, 9], [26, 7], [26, 9], [19, 11], [14, 17], [23, 19]], face: down, shy: 3, why: "does one colour, sees the next one, does that"}

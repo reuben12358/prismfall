@@ -1,0 +1,5 @@
+# Who lives on map 572.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: COMBEE, at: [7, 7], does: flies, path: [[7, 7], [9, 9], [14, 8], [13, 6]], face: right, shy: 3, why: "honey, in"}
+- {who: COMBEE, at: [9, 6], does: flies, path: [[9, 6], [6, 8], [8, 9]], face: down, shy: 3, why: "was told left at the Mart"}
+- {who: COMBEE, at: [15, 6], does: flies, path: [[15, 6], [12, 8], [16, 9]], face: left, shy: 3, why: "has found the sugar"}
+- {who: VESPIQUEN, at: [9, 3], does: sits, path: [], face: down, shy: 3, top: true, why: "doesn't go out.  Receives"}

@@ -1,6 +1,6 @@
 # Who lives on map 779.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: HAKAMOO, at: [10, 12], does: flies, path: [[10, 12]], face: down, shy: 3, turns: false, why: "the middle one.  Two winters.  It's nearly stopped minding"}
-- {who: JANGMOO, at: [5, 12], does: flies, path: [[5, 12]], face: down, shy: 3, turns: false, why: "the little one.  Its first morning.  You can hear its teeth from the door"}
+- {who: HAKAMOO, at: [10, 12], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the middle one.  Two winters.  It's nearly stopped minding"}
+- {who: JANGMOO, at: [5, 12], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the little one.  Its first morning.  You can hear its teeth from the door"}
 - {who: JANGMOO, at: [5, 17], does: stands, path: [], face: right, shy: 3, why: "at the fire, in a towel.  It's starting tomorrow.  It was starting yesterday, too"}
 - {who: HIPPOWDON, at: [24, 13], does: swims, path: [[24, 11]], face: down, shy: 3, why: "only came for a wash, and doesn't see what the fuss is about"}
 - {who: LYCANROC, at: [10, 18], does: stands, path: [], face: right, shy: 3, why: "came in for a drink a while ago, and hasn't liked to walk past in front of them"}

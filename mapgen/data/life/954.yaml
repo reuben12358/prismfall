@@ -1,6 +1,6 @@
 # Who lives on map 954.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: BRONZONG, at: [22, 20], does: flies, path: [[22, 20]], face: left, shy: 3, why: "came down with the roof.  It rang on the way"}
-- {who: HONEDGE, at: [15, 11], does: flies, path: [[15, 11]], face: down, shy: 3, why: "was over the bench, and is now in it"}
+- {who: BRONZONG, at: [22, 20], does: sits, path: [], face: left, shy: 3, top: true, why: "came down with the roof.  It rang on the way"}
+- {who: HONEDGE, at: [15, 11], does: sits, path: [], face: down, shy: 3, top: true, why: "was over the bench, and is now in it"}
 - {who: LITWICK, at: [21, 12], does: stands, path: [], face: left, shy: 3, why: "is still lit.  It's seen off four judges"}
 - {who: WOOPER, at: [12, 13], does: stands, path: [], face: down, shy: 3, why: "lives in the lake, and has come to see who's moved in"}
-- {who: MIMIKYU, at: [10, 20], does: flies, path: [[10, 20]], face: up, shy: 3, why: "hasn't moved.  It's being a coat as hard as it can"}
+- {who: MIMIKYU, at: [10, 20], does: sits, path: [], face: up, shy: 3, top: true, why: "hasn't moved.  It's being a coat as hard as it can"}

@@ -2,6 +2,6 @@
 - {who: STEELIX, at: [25, 16], does: stands, path: [], face: down, shy: 3, turns: false, why: "bolt upright, with its head against the roof.  Hasn't been able to look anybody in the face since the autumn"}
 - {who: GARGANACL, at: [20, 19], does: stands, path: [], face: down, shy: 3, turns: false, why: "is that shape anyway"}
 - {who: GRAVELER, at: [15, 17], does: stands, path: [], face: down, shy: 3, why: "on the bottom"}
-- {who: GRAVELER, at: [15, 16], does: flies, path: [[15, 16]], face: down, shy: 3, why: "on the top.  They swap on Sundays"}
+- {who: GRAVELER, at: [15, 16], does: sits, path: [], face: down, shy: 3, top: true, why: "on the top.  They swap on Sundays"}
 - {who: DONPHAN, at: [10, 14], does: stands, path: [], face: left, shy: 3, why: "does the middle, and walks it twice a day to see it's still there"}
 - {who: PHANPY, at: [4, 15], does: stands, path: [], face: left, shy: 3, turns: false, why: "pushing as hard as it can, where there's only an inch in it.  It's quite sure that it's the only thing holding this up"}

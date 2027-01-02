@@ -1,0 +1,6 @@
+# Who lives on map 569.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SNOM, at: [14, 6], does: sits, path: [], face: down, shy: 3, top: true, why: "is in"}
+- {who: SNOM, at: [15, 6], does: sleeps, path: [], face: left, shy: 3, top: true, why: "is in.  Snores"}
+- {who: SNOM, at: [17, 6], does: sits, path: [], face: down, shy: 3, top: true, why: "is in.  Always has this one"}
+- {who: SNOM, at: [14, 8], does: sits, path: [], face: down, shy: 3, top: true, why: "is in, and isn't asleep"}
+- {who: SNOM, at: [16, 8], does: sits, path: [], face: left, shy: 3, top: true, why: "is in.  It's moved over a bit, in case"}

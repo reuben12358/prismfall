@@ -9,4 +9,4 @@
 - {who: VIKAVOLT, at: [25, 21], does: stands, path: [], face: up, shy: 3, why: "does abroad, on the night side"}
 - {who: BELLIBOLT, at: [17, 19], does: stands, path: [], face: down, shy: 3, why: "runs it.  She's got the Governor, and he's got his mother"}
 - {who: ELECTRODE, at: [22, 24], does: stands, path: [], face: down, shy: 3, why: "can't hold the plugs, so it does the speaking clock.  At the third stroke everybody steps back"}
-- {who: DELIBIRD, at: [8, 25], does: flies, path: [[8, 25]], face: down, shy: 3, why: "has been on hold since the winter.  It knows the tune now"}
+- {who: DELIBIRD, at: [8, 25], does: sits, path: [], face: down, shy: 3, top: true, why: "has been on hold since the winter.  It knows the tune now"}

@@ -87,3 +87,4 @@
 708 | GONE | * | people in the way | the same: with people counted as walls the Veil's four doors are some of them
 308 | NEW | (IceVault) | , | Kyogre and Reid are scene figures with nothing to say; you can stand beside them on Solis's platform now, which is where Reid comes down (Hawthorn, taken in 2027-01-02)
 104 | NEW | Innkeeper | , | there's no counter shutting her in now: the top table from a wedding is the front desk, and you can walk round the end of it (Aspen, taken in 2027-01-02)
+531 | NEW | Audino (Healer)@10,5 | , | the lodge has no counter any more: you walk up to Audino and ask (Birch, taken in 2027-01-02)

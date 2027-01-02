@@ -1,4 +1,4 @@
 # Who lives on map 619.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: HIPPOPOTAS, at: [18, 5], does: flies, path: [[18, 5]], face: down, shy: 3, why: "on the very top, under the thread, with its nose shut and its eyes shut.  It's having a shower"}
+- {who: HIPPOPOTAS, at: [18, 5], does: sits, path: [], face: down, shy: 3, top: true, why: "on the very top, under the thread, with its nose shut and its eyes shut.  It's having a shower"}
 - {who: HIPPOPOTAS, at: [10, 13], does: stands, path: [], face: right, shy: 3, why: "the small one, at the bottom, waiting for a go.  It's been told it's next"}
 - {who: BALTOY, at: [14, 15], does: walks, path: [[14, 15], [16, 16], [18, 16], [16, 16]], face: down, shy: 3, why: "to and fro along the foot of the heap, turning.  It's counting something.  Nobody's asked what in"}

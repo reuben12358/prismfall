@@ -20,4 +20,4 @@
 - {who: SIZZLIPEDE, at: [30, 23], does: sleeps, path: [], face: right, shy: 3, why: "end to end with the other, so they make one long one, like their mother"}
 - {who: DRUDDIGON, at: [43, 4], does: stands, path: [], face: up, shy: 3, why: "on the top edge with its wings open to the fire, getting warm for the night.  It's got the cold side of the mountain to go home to"}
 - {who: TALONFLAME, at: [34, 22], does: flies, path: [[34, 22], [38, 21], [39, 25], [36, 28], [32, 27]], face: right, shy: 3, why: "going round and round over the middle, where the air goes up by itself, not moving a feather"}
-- {who: SKARMORY, at: [4, 5], does: flies, path: [[4, 5]], face: down, shy: 3, why: "nests on the shoulder of the horn that's left.  She was on the other one before"}
+- {who: SKARMORY, at: [4, 5], does: sits, path: [], face: down, shy: 3, top: true, why: "nests on the shoulder of the horn that's left.  She was on the other one before"}

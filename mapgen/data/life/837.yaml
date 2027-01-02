@@ -2,7 +2,7 @@
 - {who: DURANT, at: [6, 7], does: stands, path: [], face: right, shy: 3, why: "lets go of the cart.  Nobody can say it's the Durant"}
 - {who: COPPERAJAH, at: [12, 13], does: stands, path: [], face: up, shy: 3, why: "sits down when she's bumped.  Is nearly always bumped"}
 - {who: EXCADRILL, at: [20, 14], does: stands, path: [], face: up, shy: 3, why: "has the plans.  Has never once got past the seventh slab, and this is the seventh slab"}
-- {who: KLINK, at: [32, 14], does: flies, path: [[32, 14]], face: down, shy: 3, turns: false, why: "goes round when the wheel does"}
-- {who: KLANG, at: [31, 15], does: flies, path: [[31, 15]], face: down, shy: 3, turns: false, why: "goes round when the Klink does"}
+- {who: KLINK, at: [32, 14], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "goes round when the wheel does"}
+- {who: KLANG, at: [31, 15], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "goes round when the Klink does"}
 - {who: GARBODOR, at: [21, 17], does: stands, path: [], face: right, shy: 3, why: "has got a book, and has been on page one for nine years"}
 - {who: MEOWTH_2, at: [17, 19], does: stands, path: [], face: down, shy: 3, why: "leant on this wall last Tuesday and found the switch.  Is waiting for a good time to say"}

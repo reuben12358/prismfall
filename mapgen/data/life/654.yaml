@@ -3,7 +3,7 @@
 - {who: GARBODOR, at: [18, 12], does: stands, path: [], face: down, shy: 3, turns: false, why: "doesn't see what the fuss is.  Has just come as she is"}
 - {who: GLOOM, at: [22, 12], does: stands, path: [], face: down, shy: 3, turns: false, why: "first time.  Very nervous, and it helps"}
 - {who: MUK, at: [26, 12], does: stands, path: [], face: left, shy: 3, turns: false, why: "came from under something, and would like to get back"}
-- {who: PAWMO, at: [20, 5], does: flies, path: [[20, 5]], face: down, shy: 3, turns: false, why: "the judge.  Is down to one nostril"}
+- {who: PAWMO, at: [20, 5], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the judge.  Is down to one nostril"}
 - {who: EKANS, at: [9, 20], does: sleeps, path: [], face: right, shy: 3, why: "judge.  Got as far as the second mat"}
 - {who: TOXEL, at: [10, 20], does: sleeps, path: [], face: down, shy: 3, why: "judge.  Said he'd be fine"}
 - {who: SALANDIT, at: [11, 20], does: sleeps, path: [], face: up, shy: 3, why: "judge.  Put his hand up, and went over"}

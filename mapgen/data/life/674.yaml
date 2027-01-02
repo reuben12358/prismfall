@@ -1,14 +1,14 @@
 # Who lives on map 674.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: DURANT, at: [7, 9], does: flies, path: [[7, 9]], face: left, shy: 3, turns: false, why: "has packed.  Is standing there with his hand on the trunk"}
-- {who: DURANT, at: [16, 9], does: flies, path: [[16, 9]], face: right, shy: 3, turns: false, why: "says they can't go on like this"}
-- {who: DURANT, at: [18, 9], does: flies, path: [[18, 9]], face: left, shy: 3, turns: false, why: "says she'll tell him on Sunday"}
-- {who: DURANT, at: [17, 7], does: flies, path: [[17, 7]], face: down, shy: 3, turns: false, why: "was only passing.  Has heard the lot"}
+- {who: DURANT, at: [7, 9], does: sits, path: [], face: left, shy: 3, turns: false, top: true, why: "has packed.  Is standing there with his hand on the trunk"}
+- {who: DURANT, at: [16, 9], does: sits, path: [], face: right, shy: 3, turns: false, top: true, why: "says they can't go on like this"}
+- {who: DURANT, at: [18, 9], does: sits, path: [], face: left, shy: 3, turns: false, top: true, why: "says she'll tell him on Sunday"}
+- {who: DURANT, at: [17, 7], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "was only passing.  Has heard the lot"}
 - {who: DURANT, at: [10, 5], does: flies, path: [[13, 5], [21, 5], [28, 6], [21, 5], [13, 5]], face: right, shy: 3, turns: false, why: "carries glass.  Isn't in it, just walks through"}
-- {who: DURANT, at: [25, 9], does: flies, path: [[25, 9]], face: down, shy: 3, turns: false, why: "cook.  Knows everything, and nobody's asked her"}
+- {who: DURANT, at: [25, 9], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "cook.  Knows everything, and nobody's asked her"}
 - {who: HEATMOR, at: [14, 12], does: stands, path: [], face: up, shy: 3, turns: false, why: "nose on the glass.  Has been told he can come if he only looks"}
-- {who: CAMERUPT, at: [10, 15], does: flies, path: [[10, 15]], face: up, shy: 3, turns: false, why: "says he's no good for her"}
-- {who: NUMEL, at: [13, 15], does: flies, path: [[13, 15]], face: up, shy: 3, turns: false, why: "isn't allowed to stay up for it usually"}
-- {who: SIZZLIPEDE, at: [20, 15], does: flies, path: [[20, 15]], face: right, shy: 3, turns: false, why: "has come in half way.  Who's that?"}
-- {who: TURTONATOR, at: [21, 15], does: flies, path: [[21, 15]], face: left, shy: 3, turns: false, why: "says shush.  Then tells him"}
-- {who: SANDACONDA, at: [23, 15], does: flies, path: [[23, 15]], face: up, shy: 3, turns: false, why: "cries at it, every time"}
+- {who: CAMERUPT, at: [10, 15], does: sits, path: [], face: up, shy: 3, turns: false, top: true, why: "says he's no good for her"}
+- {who: NUMEL, at: [13, 15], does: sits, path: [], face: up, shy: 3, turns: false, top: true, why: "isn't allowed to stay up for it usually"}
+- {who: SIZZLIPEDE, at: [20, 15], does: sits, path: [], face: right, shy: 3, turns: false, top: true, why: "has come in half way.  Who's that?"}
+- {who: TURTONATOR, at: [21, 15], does: sits, path: [], face: left, shy: 3, turns: false, top: true, why: "says shush.  Then tells him"}
+- {who: SANDACONDA, at: [23, 15], does: sits, path: [], face: up, shy: 3, turns: false, top: true, why: "cries at it, every time"}
 - {who: COALOSSAL, at: [28, 15], does: stands, path: [], face: left, shy: 3, why: "stands at the side so he doesn't spoil anybody's view.  Everybody sits that side, for the warm"}

@@ -6,7 +6,7 @@
 - {who: NACLI, at: [6, 8], does: stands, path: [], face: down, shy: 3, turns: false, why: "is the third block along.  They've moved it twice"}
 - {who: MACHOP, at: [20, 6], does: stands, path: [], face: up, shy: 3, why: "hits the wall when Taro does, a bit after"}
 - {who: MAWILE, at: [36, 10], does: stands, path: [], face: down, shy: 3, why: "is eating a pit prop.  It's the fourth, and everybody up here thinks the roof's moving"}
-- {who: SPINARAK, at: [35, 7], does: flies, path: [[35, 7]], face: left, shy: 3, why: "has the best corner in the mine, and a web over it"}
+- {who: SPINARAK, at: [35, 7], does: sits, path: [], face: left, shy: 3, top: true, why: "has the best corner in the mine, and a web over it"}
 - {who: WOOBAT, at: [30, 15], does: flies, path: [[22, 16], [37, 15]], face: left, shy: 3, why: "goes up and down the Cut, which is the only one of them who can"}
-- {who: HOOTHOOT, at: [26, 17], does: flies, path: [[26, 17]], face: down, shy: 3, why: "sits on the winding gear.  It's sat there since it stopped"}
+- {who: HOOTHOOT, at: [26, 17], does: sits, path: [], face: down, shy: 3, top: true, why: "sits on the winding gear.  It's sat there since it stopped"}
 - {who: SKWOVET, at: [44, 23], does: bolts, path: [], face: left, shy: 3, why: "has come down the adit for something in those boxes"}

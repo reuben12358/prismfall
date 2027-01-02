@@ -1,2 +1,2 @@
 # Who lives on map 110.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: PURRLOIN, at: [15, 8], does: flies, path: [[15, 8]], face: left, shy: 3, why: "has the end bunk.  It isn't on the Captain's books, and the cook's hoping it won't come up"}
+- {who: PURRLOIN, at: [15, 8], does: sits, path: [], face: left, shy: 3, top: true, why: "has the end bunk.  It isn't on the Captain's books, and the cook's hoping it won't come up"}

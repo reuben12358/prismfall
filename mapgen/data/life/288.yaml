@@ -1,7 +1,7 @@
 # Who lives on map 288.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: ARIADOS, at: [5, 9], does: stands, path: [], face: right, shy: 3, why: "is doing Aldric again, with the hedge facing outwards.  It was told to"}
 - {who: SMEARGLE, at: [15, 5], does: stands, path: [], face: right, shy: 3, why: "touches up the collars.  Has gone off red altogether"}
-- {who: WOOLOO, at: [27, 11], does: flies, path: [[27, 11]], face: left, shy: 3, why: "is the wool.  About half of it's gone into Ossaria"}
-- {who: KECLEON, at: [26, 4], does: flies, path: [[26, 4]], face: down, shy: 3, why: "is standing in front of the plain gold panel, being a plain gold panel"}
+- {who: WOOLOO, at: [27, 11], does: sits, path: [], face: left, shy: 3, top: true, why: "is the wool.  About half of it's gone into Ossaria"}
+- {who: KECLEON, at: [26, 4], does: sits, path: [], face: down, shy: 3, top: true, why: "is standing in front of the plain gold panel, being a plain gold panel"}
 - {who: PURRLOIN, at: [19, 8], does: stands, path: [], face: down, shy: 3, why: "has got the end of something, and nobody's noticed yet, and it goes all the way back to Isolde"}
 - {who: BEAUTIFLY, at: [33, 9], does: flies, path: [[32, 8], [36, 7]], face: right, shy: 3, why: "comes in to look at the big window, and can't see why there's no garden in it"}

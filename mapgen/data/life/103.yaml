@@ -1,10 +1,10 @@
 # Who lives on map 103.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: BULBASAUR, at: [20, 6], does: flies, path: [[20, 6]], face: down, shy: 3, why: "from Kanto.  Has a pen to itself, because of what it does to the others' dinners"}
-- {who: TURTWIG, at: [24, 6], does: flies, path: [[24, 6]], face: right, shy: 3, why: "from Sinnoh.  Is explaining something to the Snivy"}
-- {who: SNIVY, at: [25, 6], does: flies, path: [[25, 6]], face: down, shy: 3, why: "from Unova.  Isn't listening"}
-- {who: MUDKIP, at: [24, 9], does: flies, path: [[24, 9]], face: down, shy: 3, why: "from Hoenn.  It's its pond"}
-- {who: QUAXLY, at: [25, 10], does: flies, path: [[25, 10]], face: left, shy: 3, why: "from Paldea.  Doesn't put its head under.  It's just had it done"}
-- {who: FROAKIE, at: [23, 11], does: flies, path: [[23, 11]], face: right, shy: 3, why: "from Kalos.  Is going to jump on the Quaxly as soon as it's not looking"}
-- {who: ROWLET, at: [21, 12], does: flies, path: [[21, 12]], face: down, shy: 3, why: "from Alola.  On the perch, asleep with its eyes open"}
+- {who: BULBASAUR, at: [20, 6], does: sits, path: [], face: down, shy: 3, top: true, why: "from Kanto.  Has a pen to itself, because of what it does to the others' dinners"}
+- {who: TURTWIG, at: [24, 6], does: sits, path: [], face: right, shy: 3, top: true, why: "from Sinnoh.  Is explaining something to the Snivy"}
+- {who: SNIVY, at: [25, 6], does: sits, path: [], face: down, shy: 3, top: true, why: "from Unova.  Isn't listening"}
+- {who: MUDKIP, at: [24, 9], does: sits, path: [], face: down, shy: 3, top: true, why: "from Hoenn.  It's its pond"}
+- {who: QUAXLY, at: [25, 10], does: sits, path: [], face: left, shy: 3, top: true, why: "from Paldea.  Doesn't put its head under.  It's just had it done"}
+- {who: FROAKIE, at: [23, 11], does: sits, path: [], face: right, shy: 3, top: true, why: "from Kalos.  Is going to jump on the Quaxly as soon as it's not looking"}
+- {who: ROWLET, at: [21, 12], does: sleeps, path: [], face: down, shy: 3, top: true, why: "from Alola.  On the perch, asleep with its eyes open"}
 - {who: CYNDAQUIL, at: [15, 5], does: stands, path: [], face: left, shy: 3, turns: false, why: "from Johto.  Got out, and has gone to sit by the stove.  Gets put back every night"}
 - {who: GROOKEY, at: [16, 10], does: stands, path: [], face: down, shy: 3, why: "from Galar.  Has found the hay"}

@@ -1,6 +1,6 @@
 # Who lives on map 847.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: EXCADRILL, at: [4, 11], does: stands, path: [], face: right, shy: 3, why: "digs.  Would like it noted that there's a road"}
-- {who: WEEZING, at: [25, 12], does: flies, path: [[25, 12]], face: left, shy: 3, why: "does the smoke.  Has been asked to save it"}
+- {who: WEEZING, at: [25, 12], does: sits, path: [], face: left, shy: 3, top: true, why: "does the smoke.  Has been asked to save it"}
 - {who: STUNFISK_1, at: [20, 18], does: stands, path: [], face: left, shy: 3, why: "is the trapdoor.  Is practising"}
 - {who: REVAVROOM, at: [24, 19], does: stands, path: [], face: left, shy: 3, why: "the getaway.  Hasn't turned it off since Thursday"}
 - {who: MEOWTH_2, at: [9, 19], does: stands, path: [], face: up, shy: 3, why: "wants to know what it is they're stealing.  Nobody's said.  They'd all been hoping somebody else would ask"}

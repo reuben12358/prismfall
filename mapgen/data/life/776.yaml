@@ -1,8 +1,8 @@
 # Who lives on map 776.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: HIPPOWDON, at: [19, 11], does: stands, path: [], face: right, shy: 3, turns: false, why: "in the chair, with everything open.  There's a lot of it"}
 - {who: DRAPION, at: [22, 9], does: stands, path: [], face: left, shy: 3, why: "hands him things.  It can hand him four things at once, and they're usually the right four"}
-- {who: KROOKODILE, at: [11, 9], does: flies, path: [[11, 9]], face: right, shy: 3, why: "next.  Says it's stopped hurting, now he comes to think of it, and he might just go"}
-- {who: LYCANROC, at: [10, 12], does: flies, path: [[10, 12]], face: right, shy: 3, why: "has one loose, and can't leave it alone"}
+- {who: KROOKODILE, at: [11, 9], does: sits, path: [], face: right, shy: 3, top: true, why: "next.  Says it's stopped hurting, now he comes to think of it, and he might just go"}
+- {who: LYCANROC, at: [10, 12], does: sits, path: [], face: right, shy: 3, top: true, why: "has one loose, and can't leave it alone"}
 - {who: SANDSLASH, at: [12, 10], does: stands, path: [], face: up, shy: 3, why: "there's nothing wrong with it.  It came to hold the Krookodile's hand"}
 - {who: GLIGAR, at: [24, 11], does: flies, path: [[18, 8], [12, 7], [16, 13]], face: down, shy: 3, why: "does the small ones, and the gaps"}
 - {who: RHYDON, at: [24, 21], does: sleeps, path: [], face: left, shy: 3, why: "had his out this morning.  It was the big one on the front.  He isn't talking to anybody"}

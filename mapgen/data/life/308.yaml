@@ -1,7 +1,7 @@
 # Who lives on map 308.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: LAMPENT, at: [12, 15], does: flies, path: [[12, 15]], face: right, shy: 3, why: "has lit all the others.  It's going to have a word with whoever put a crane there"}
+- {who: LAMPENT, at: [12, 15], does: sits, path: [], face: right, shy: 3, top: true, why: "has lit all the others.  It's going to have a word with whoever put a crane there"}
 - {who: DRILBUR, at: [9, 15], does: stands, path: [], face: right, shy: 3, why: "is Dr. Solis's drill.  It's a temporary position"}
 - {who: CUBCHOO, at: [22, 13], does: walks, path: [[22, 17]], face: down, shy: 3, why: "learning to skate, as far as the bench and back"}
-- {who: SNORUNT, at: [22, 19], does: flies, path: [[22, 19]], face: left, shy: 3, why: "won't skate.  It's minding the bench"}
-- {who: MISDREAVUS, at: [11, 20], does: flies, path: [[11, 20]], face: right, shy: 3, why: "sings the low one to the stone, and waits, and the stone sings it back"}
-- {who: CRYOGONAL, at: [18, 24], does: flies, path: [[18, 24]], face: left, shy: 3, why: "has come this far and no further, every day for three hundred years"}
+- {who: SNORUNT, at: [22, 19], does: sits, path: [], face: left, shy: 3, top: true, why: "won't skate.  It's minding the bench"}
+- {who: MISDREAVUS, at: [11, 20], does: sits, path: [], face: right, shy: 3, top: true, why: "sings the low one to the stone, and waits, and the stone sings it back"}
+- {who: CRYOGONAL, at: [18, 24], does: sits, path: [], face: left, shy: 3, top: true, why: "has come this far and no further, every day for three hundred years"}

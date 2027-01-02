@@ -2,5 +2,5 @@
 - {who: LARVITAR, at: [10, 14], does: stands, path: [], face: right, shy: 3, turns: false, why: "today's the day"}
 - {who: TYRANITAR, at: [6, 12], does: stands, path: [], face: right, shy: 3, why: "its mother.  Says oh, well done.  Puts them all back up at night, when it's asleep"}
 - {who: PUPITAR, at: [15, 17], does: stands, path: [], face: up, shy: 3, why: "its brother.  Did the fourth last year, by rolling into it.  Has never said it was an accident"}
-- {who: SABLEYE, at: [28, 7], does: flies, path: [[28, 7]], face: down, shy: 3, why: "has climbed the last one.  Hasn't thought about the other half of that"}
+- {who: SABLEYE, at: [28, 7], does: sits, path: [], face: down, shy: 3, top: true, why: "has climbed the last one.  Hasn't thought about the other half of that"}
 - {who: EXCADRILL, at: [24, 17], does: stands, path: [], face: up, shy: 3, why: "does the fiddly bits for her.  The trees were his idea"}

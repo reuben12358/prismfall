@@ -4,8 +4,8 @@
 - {who: ALTARIA, at: [7, 13], does: stands, path: [], face: up, shy: 3, why: "is being very good about it"}
 - {who: FLAMIGO, at: [12, 13], does: stands, path: [], face: up, shy: 3, why: "same leg since this morning"}
 - {who: FLAMIGO, at: [13, 14], does: stands, path: [], face: left, shy: 3, why: "has just noticed it's the wrong leg"}
-- {who: FARFETCHD, at: [21, 15], does: flies, path: [[21, 15]], face: down, shy: 3, why: "brought a packed lunch.  It's had it.  It's now thinking about the leek"}
-- {who: EMOLGA, at: [24, 15], does: flies, path: [[24, 15]], face: left, shy: 3, why: "asleep across two seats"}
+- {who: FARFETCHD, at: [21, 15], does: sits, path: [], face: down, shy: 3, top: true, why: "brought a packed lunch.  It's had it.  It's now thinking about the leek"}
+- {who: EMOLGA, at: [24, 15], does: sleeps, path: [], face: left, shy: 3, top: true, why: "asleep across two seats"}
 - {who: DODRIO, at: [10, 17], does: stands, path: [], face: right, shy: 3, why: "can't fly.  Came to see somebody off, and it's been the longest goodbye any of them's had"}
 - {who: DRIFBLIM, at: [23, 11], does: flies, path: [[23, 10]], face: up, shy: 3, why: "tied to its bag, by itself, so as not to miss anything by leaving"}
 - {who: ARCHEN, at: [11, 9], does: stands, path: [], face: up, shy: 3, why: "has never flown.  Has come every day for a year with a little case.  It's got a good feeling about today"}

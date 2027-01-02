@@ -20,7 +20,7 @@ metadata:
   SnapEdges: true
   BattleBack: indoor1
 biome: interior
-tileset: 59
+tileset: 34
 events:
 - type: exit
   name: Exit to Gravenmoor 11

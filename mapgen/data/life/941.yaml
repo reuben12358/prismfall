@@ -1,4 +1,4 @@
 # Who lives on map 941.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: NUMEL, at: [1, 6], does: stands, path: [], face: right, shy: 3, why: "did this in the mine.  It was told there'd be less pulling"}
 - {who: TIMBURR, at: [21, 6], does: stands, path: [], face: left, shy: 3, why: "pushes from this side.  They haven't noticed each other"}
-- {who: KLINK, at: [12, 8], does: flies, path: [[12, 8]], face: down, shy: 3, why: "is part of the works.  It goes round when you pull something, whether that helps or not"}
+- {who: KLINK, at: [12, 8], does: sits, path: [], face: down, shy: 3, top: true, why: "is part of the works.  It goes round when you pull something, whether that helps or not"}

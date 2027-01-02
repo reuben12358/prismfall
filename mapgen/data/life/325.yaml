@@ -1,0 +1,5 @@
+# Who lives on map 325.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PIDGEOTTO, at: [21, 10], does: flies, path: [[21, 10], [9, 10]], face: left, shy: 3, why: "the eleven o'clock from Elowen"}
+- {who: ROOKIDEE, at: [7, 10], does: sits, path: [], face: right, shy: 3, top: true, why: "is the eleven o'clock from Isenmar.  It can't stop yet"}
+- {who: HOOTHOOT, at: [4, 4], does: sits, path: [], face: down, shy: 3, top: true, why: "is nights"}
+- {who: DELIBIRD, at: [9, 13], does: stands, path: [], face: up, shy: 3, why: "has brought something back.  It was supposed to deliver it"}

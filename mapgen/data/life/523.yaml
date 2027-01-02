@@ -1,0 +1,3 @@
+# Who lives on map 523.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: APPLIN, at: [2, 8], does: sits, path: [], face: right, shy: 3, top: true, why: "is in with the apples.  Everybody knows.  Nobody's had the heart"}
+- {who: COMBEE, at: [16, 9], does: flies, path: [[16, 9], [17, 8], [15, 8]], face: right, shy: 3, why: "came in after Juno's flowers in April and hasn't found the way out, or hasn't looked"}

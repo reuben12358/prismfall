@@ -1,8 +1,8 @@
 # Who lives on map 286.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: ROSELIA, at: [9, 14], does: stands, path: [], face: right, shy: 3, why: "came in with the roses, and has been showing people to their seats"}
-- {who: CHERUBI, at: [23, 8], does: flies, path: [[23, 8]], face: down, shy: 3, why: "lives in the third post.  Drops on people"}
-- {who: SKWOVET, at: [12, 15], does: flies, path: [[12, 15]], face: down, shy: 3, why: "has started"}
-- {who: SKWOVET, at: [20, 16], does: flies, path: [[20, 16]], face: left, shy: 3, why: "has started on the other table"}
+- {who: CHERUBI, at: [23, 8], does: sits, path: [], face: down, shy: 3, top: true, why: "lives in the third post.  Drops on people"}
+- {who: SKWOVET, at: [12, 15], does: sits, path: [], face: down, shy: 3, top: true, why: "has started"}
+- {who: SKWOVET, at: [20, 16], does: sits, path: [], face: left, shy: 3, top: true, why: "has started on the other table"}
 - {who: GREEDENT, at: [20, 13], does: stands, path: [], face: down, shy: 3, why: "is their mother, and is going to have a word with them, after"}
-- {who: PHANTUMP, at: [24, 17], does: flies, path: [[24, 17]], face: down, shy: 3, why: "is the fourth post.  It doesn't mind company"}
+- {who: PHANTUMP, at: [24, 17], does: sits, path: [], face: down, shy: 3, top: true, why: "is the fourth post.  It doesn't mind company"}
 - {who: LEAVANNY, at: [13, 10], does: stands, path: [], face: up, shy: 3, why: "does the sewing.  It's the only one who's let near the tree with anything sharp"}

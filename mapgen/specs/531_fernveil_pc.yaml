@@ -13,7 +13,7 @@ metadata:
   SnapEdges: true
 biome: interior
 raw: data/raw/531.npy
-tileset: 34
+tileset: 59
 events:
 - type: warp
   name: Exit to Fernveil W

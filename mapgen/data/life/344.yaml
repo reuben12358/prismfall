@@ -1,8 +1,8 @@
 # Who lives on map 344.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: GULPIN, at: [16, 14], does: stands, path: [], face: down, shy: 3, why: "lives in the kitchen.  Three of the cookery books are out on loan, as far as anybody's been told"}
 - {who: POOCHYENA, at: [15, 23], does: stands, path: [], face: up, shy: 3, why: "isn't a wolf, but it's in most of the pictures"}
-- {who: KOMALA, at: [26, 14], does: flies, path: [[26, 14]], face: down, shy: 3, why: "is one of the exhibits.  Somebody comes and writes down what it says"}
-- {who: PSYDUCK, at: [26, 21], does: flies, path: [[26, 21]], face: down, shy: 3, why: "has got as far as chapter two, and it's about somebody who can't swim"}
+- {who: KOMALA, at: [26, 14], does: sits, path: [], face: down, shy: 3, top: true, why: "is one of the exhibits.  Somebody comes and writes down what it says"}
+- {who: PSYDUCK, at: [26, 21], does: sits, path: [], face: down, shy: 3, top: true, why: "has got as far as chapter two, and it's about somebody who can't swim"}
 - {who: SLOWBRO, at: [5, 19], does: stands, path: [], face: right, shy: 3, why: "has been reading the same page since Michaelmas.  It's got the glasses on somewhere"}
-- {who: HATTERENE, at: [23, 8], does: flies, path: [[23, 8]], face: left, shy: 3, why: "has the sofa.  Anybody who thinks anything loud finds out who the sofa belongs to"}
-- {who: NOCTOWL, at: [14, 5], does: flies, path: [[14, 5]], face: down, shy: 3, why: "is the clock for the top shelf: if it's awake, go home"}
+- {who: HATTERENE, at: [23, 9], does: sits, path: [], face: left, shy: 3, top: true, why: "has the sofa.  Anybody who thinks anything loud finds out who the sofa belongs to"}
+- {who: NOCTOWL, at: [14, 5], does: sits, path: [], face: down, shy: 3, top: true, why: "is the clock for the top shelf: if it's awake, go home"}

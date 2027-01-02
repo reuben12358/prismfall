@@ -1,0 +1,3 @@
+# Who lives on map 124.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NATU, at: [8, 10], does: stands, path: [], face: up, shy: 3, why: "fetches.  It's been trained to bring him one thing at a time, and it brings him what it thinks he ought to have"}
+- {who: COTTONEE, at: [28, 5], does: sits, path: [], face: down, shy: 3, top: true, why: "is the last cushion.  It thought it was helping"}

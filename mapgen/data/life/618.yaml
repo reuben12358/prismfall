@@ -1,7 +1,7 @@
 # Who lives on map 618.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: BALTOY, at: [14, 12], does: walks, path: [[20, 12], [21, 18], [14, 19], [13, 13]], face: right, shy: 3, why: "pushing.  Goes round with it, and round while it goes round"}
 - {who: BALTOY, at: [20, 18], does: walks, path: [[14, 18], [13, 12], [20, 11], [21, 17]], face: left, shy: 3, why: "pushing from the other end.  They've never discussed stopping"}
-- {who: PAWMI, at: [17, 13], does: flies, path: [[17, 13]], face: right, shy: 3, why: "on the roof.  Has been on it since this morning, and thinks it must be nearly there"}
+- {who: PAWMI, at: [17, 13], does: sits, path: [], face: right, shy: 3, top: true, why: "on the roof.  Has been on it since this morning, and thinks it must be nearly there"}
 - {who: FLAAFFY, at: [28, 14], does: stands, path: [], face: left, shy: 3, why: "has the bench to herself.  Is waiting for it to be her stop"}
 - {who: KLINK, at: [22, 22], does: stands, path: [], face: up, shy: 3, why: "has come to see how it's done, and has some ideas"}
 - {who: DRIFLOON, at: [10, 15], does: flies, path: [[12, 9], [18, 7], [25, 10], [24, 19], [17, 23], [10, 19]], face: down, shy: 3, why: "caught a string on the tram's pole once, and has been going round with it since, a bit behind"}

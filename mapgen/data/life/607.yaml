@@ -2,7 +2,7 @@
 - {who: BERGMITE, at: [14, 12], does: stands, path: [], face: right, shy: 3, why: "as near as it cares to come.  It looks at the water"}
 - {who: BERGMITE, at: [13, 13], does: stands, path: [], face: right, shy: 3, why: "behind the first one, and wants to know what it can see"}
 - {who: SKWOVET, at: [17, 18], does: stands, path: [], face: left, shy: 3, why: "that's its dinner over there, on the other side of the stones.  It rolled.  It hasn't worked out what to do about it"}
-- {who: HOOTHOOT, at: [15, 15], does: flies, path: [[15, 15]], face: down, shy: 3, why: "sits on the stone, belongs to nobody, and sleeps with the left eye shut because that side's brighter"}
+- {who: HOOTHOOT, at: [15, 15], does: sleeps, path: [], face: down, shy: 3, top: true, why: "sits on the stone, belongs to nobody, and sleeps with the left eye shut because that side's brighter"}
 - {who: KRICKETOT, at: [20, 20], does: stands, path: [], face: left, shy: 3, why: "plays for the warm side.  It's always the same tune, and it's always summer in it"}
 - {who: SNOM, at: [11, 15], does: grazes, path: [], face: right, shy: 3, why: "eats the edge of the winter, here, every day.  It's never got any further"}
 - {who: TADBULB, at: [21, 12], does: swims, path: [[23, 12], [19, 13]], face: left, shy: 3, why: "goes as far as the line and turns round.  It did try it once"}

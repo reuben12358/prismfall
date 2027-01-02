@@ -1,7 +1,7 @@
 # Who lives on map 646.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: GARBODOR, at: [17, 17], does: stands, path: [], face: left, shy: 3, turns: false, why: "went out for five minutes"}
-- {who: TRUBBISH, at: [10, 13], does: flies, path: [[10, 13]], face: down, shy: 3, turns: false, why: "didn't see anything"}
-- {who: TRUBBISH, at: [11, 13], does: flies, path: [[11, 13]], face: down, shy: 3, turns: false, why: "didn't see anything either, and wasn't asked"}
-- {who: ARIADOS, at: [24, 5], does: flies, path: [[24, 5]], face: down, shy: 3, turns: false, why: "saw all of it.  Is waiting to be asked"}
-- {who: GLOOM, at: [4, 12], does: flies, path: [[4, 12]], face: down, shy: 3, turns: false, why: "is only a plant"}
+- {who: TRUBBISH, at: [10, 13], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "didn't see anything"}
+- {who: TRUBBISH, at: [11, 13], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "didn't see anything either, and wasn't asked"}
+- {who: ARIADOS, at: [24, 5], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "saw all of it.  Is waiting to be asked"}
+- {who: GLOOM, at: [4, 12], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "is only a plant"}
 - {who: GRIMER, at: [24, 8], does: stands, path: [], face: up, shy: 3, turns: false, why: "is behind the big chair and there's nobody here"}

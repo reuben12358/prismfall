@@ -1,0 +1,3 @@
+# Who lives on map 959.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SNORLAX, at: [4, 7], does: sleeps, path: [], face: down, shy: 3, why: "is the envoy's.  It's down as hand luggage.  It's been there since Tuesday, and nothing's been weighed since"}
+- {who: MAGNEMITE, at: [15, 3], does: flies, path: [[15, 3], [12, 4], [11, 6]], face: left, shy: 3, why: "is loose"}

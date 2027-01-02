@@ -12,7 +12,6 @@ places:
   # Lumen
   190-192: {trim: engine, walls: {Z: engine}, floors: {Z: tread}}                                                 # Circuit Gym
   193: {trim: engine, walls: {Z: engine}, floors: {Z: lattice}}
-  582: {trim: parchment, walls: {Y: parchment}, floors: {Z: lattice}}
   # Ossaria
   211-213: {trim: tan, walls: {E: tan}, floors: {G: sunset, E: cream}}
   # Mirefen
@@ -29,7 +28,6 @@ places:
   310-313: {trim: frost, walls: {T: frost, B: frost}, floors: {T: seatile, N: plank}}                             # Rimeholt Gym
   315: {trim: frost, walls: {T: frost}, floors: {T: seatile, N: plank}}
   # Skyreach
-  325: {trim: parlour, walls: {Y: parlour}, floors: {N: oak, Y: diamond}}                                         # the Gale Post
   330-333: {trim: stripe, walls: {Q: stripe}, floors: {N: oak, T: diamond, Q: grey}}
   744-745: {trim: slate, walls: {Q: slate}, floors: {Q: tread, T: grey}}
   # Lucent
@@ -37,7 +35,6 @@ places:
   # Cragholm
   370-374: {trim: tan, walls: {E: tan}, floors: {Z: umber, Q: taupe}}
   # Gravenmoor
-  384: {trim: taupewall, walls: {F: taupewall, H: taupewall}, floors: {H: mauve, N: plank}}                       # the Hospice
   390-394: {trim: night, walls: {N: night, G: night}, floors: {T: crypt, F: flag, H: dark, N: plank, Z: crypt}}   # the Hollow Cathedral
   # Cogsworth
   403-404: {trim: slate, walls: {Q: slate}, floors: {Q: tread, Z: grey, T: taupe}}                                # Strade Works
@@ -88,4 +85,3 @@ places:
   848: {floors: {Q: tread}}
   # the manor in the Gloamwood: every room its own paper
   546: {trim: frost, walls: {H: velvet, F: olive, N: frost, P: ivy, G: parlour, B: olive}, floors: {H: parquet, N: mauve, P: oak, G: sunset}}
-  547: {trim: saddle, walls: {A: saddle}, floors: {A: mauve, H: parquet, N: plank}}

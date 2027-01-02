@@ -2,7 +2,7 @@
 - {who: PHANTUMP, at: [17, 18], does: stands, path: [], face: up, shy: 3, turns: false, why: "has got his arms up.  Can't see it from there.  Hasn't any idea"}
 - {who: MIMIKYU, at: [5, 17], does: stands, path: [], face: right, shy: 3, turns: false, why: "behind a bench.  Doesn't think much of the workmanship"}
 - {who: DUSCLOPS, at: [8, 18], does: stands, path: [], face: left, shy: 3, turns: false, why: "behind a bench, and has got hold of the Misdreavus"}
-- {who: MISDREAVUS, at: [7, 17], does: flies, path: [[7, 17]], face: right, shy: 3, turns: false, why: "has got hold of the Dusclops"}
+- {who: MISDREAVUS, at: [7, 17], does: sits, path: [], face: right, shy: 3, turns: false, top: true, why: "has got hold of the Dusclops"}
 - {who: HOUNDSTONE, at: [29, 16], does: stands, path: [], face: left, shy: 3, turns: false, why: "behind a bench.  Is a very big dog"}
 - {who: GOURGEIST, at: [26, 17], does: stands, path: [], face: right, shy: 3, turns: false, why: "behind a bench.  Was asked to sing, and is glad now she said no"}
-- {who: SINISTEA, at: [11, 18], does: flies, path: [[11, 18]], face: down, shy: 3, turns: false, why: "has gone back in the cup"}
+- {who: SINISTEA, at: [11, 18], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "has gone back in the cup"}

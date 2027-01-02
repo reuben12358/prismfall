@@ -5,6 +5,6 @@
 - {who: BANETTE, at: [21, 18], does: walks, path: [[13, 18], [13, 12], [24, 12], [24, 18]], face: left, shy: 3, turns: false, why: "going round.  Only came to ask the time"}
 - {who: MALAMAR, at: [15, 18], does: walks, path: [[24, 18], [24, 12], [13, 12], [13, 18]], face: right, shy: 3, turns: false, why: "going round the other way.  Has been told"}
 - {who: BEHEEYEM, at: [13, 15], does: walks, path: [[13, 12], [24, 12], [24, 18], [13, 18]], face: up, shy: 3, turns: false, why: "going round.  It was his idea as well"}
-- {who: BEHEEYEM, at: [18, 6], does: flies, path: [[18, 6]], face: up, shy: 3, turns: false, why: "on the ladder, holding the bulb.  It was his idea"}
-- {who: TADBULB, at: [18, 4], does: flies, path: [[18, 4]], face: down, shy: 3, turns: false, why: "was told there was a job going in lighting"}
-- {who: CLAYDOL, at: [27, 15], does: flies, path: [[27, 15]], face: left, shy: 3, turns: false, why: "has the instructions.  Has just seen which way it says"}
+- {who: BEHEEYEM, at: [18, 6], does: sits, path: [], face: up, shy: 3, turns: false, top: true, why: "on the ladder, holding the bulb.  It was his idea"}
+- {who: TADBULB, at: [18, 4], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "was told there was a job going in lighting"}
+- {who: CLAYDOL, at: [27, 15], does: sits, path: [], face: left, shy: 3, turns: false, top: true, why: "has the instructions.  Has just seen which way it says"}

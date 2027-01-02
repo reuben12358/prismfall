@@ -65,7 +65,7 @@ tone:
 - 4
 biome: interior
 raw: data/raw/126.npy
-tileset: 34
+tileset: 59
 events:
 - type: exit
   at:

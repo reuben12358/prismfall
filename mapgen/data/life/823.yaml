@@ -1,9 +1,9 @@
 # Who lives on map 823.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: HONCHKROW, at: [4, 8], does: flies, path: [[4, 8]], face: down, shy: 3, turns: false, why: "on till six.  Is a bit vain about it"}
-- {who: DRIFBLIM, at: [9, 8], does: flies, path: [[9, 8]], face: down, shy: 3, turns: false, why: "on till six.  Is holding its breath in"}
-- {who: MIMIKYU, at: [14, 8], does: flies, path: [[14, 8]], face: down, shy: 3, turns: false, why: "the best of them.  Has been practising all his life"}
-- {who: MISDREAVUS, at: [19, 8], does: flies, path: [[19, 8]], face: down, shy: 3, turns: false, why: "on till six.  Laughs, and they've had complaints"}
+- {who: HONCHKROW, at: [4, 8], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "on till six.  Is a bit vain about it"}
+- {who: DRIFBLIM, at: [9, 8], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "on till six.  Is holding its breath in"}
+- {who: MIMIKYU, at: [14, 8], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the best of them.  Has been practising all his life"}
+- {who: MISDREAVUS, at: [19, 8], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "on till six.  Laughs, and they've had complaints"}
 - {who: GOURGEIST, at: [7, 17], does: stands, path: [], face: up, shy: 3, turns: false, why: "is doing her hair.  She's the eight o'clock"}
-- {who: BANETTE, at: [20, 16], does: flies, path: [[20, 16]], face: down, shy: 3, turns: false, why: "on his break.  Has had to be somebody with a cold"}
-- {who: LAMPENT, at: [24, 10], does: flies, path: [[24, 10]], face: up, shy: 3, turns: false, why: "is keeping the light on over the end one, in case"}
+- {who: BANETTE, at: [20, 16], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "on his break.  Has had to be somebody with a cold"}
+- {who: LAMPENT, at: [24, 10], does: sits, path: [], face: up, shy: 3, turns: false, top: true, why: "is keeping the light on over the end one, in case"}
 - {who: PHANTUMP, at: [22, 18], does: stands, path: [], face: left, shy: 3, why: "is being trained.  Keeps waving"}

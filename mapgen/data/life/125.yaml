@@ -1,0 +1,2 @@
+# Who lives on map 125.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BIDOOF, at: [4, 9], does: sits, path: [], face: right, shy: 3, top: true, why: "has been told.  Dead ones only.  It isn't doing anything.  It's only looking"}

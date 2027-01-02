@@ -1,2 +1,2 @@
 # Who lives on map 148.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: WHISMUR, at: [11, 8], does: flies, path: [[11, 8]], face: down, shy: 3, turns: false, why: "was left on the step, with a note.  It's asleep.  Nobody's to wake it, and nobody's to ask how loud"}
+- {who: WHISMUR, at: [11, 8], does: sleeps, path: [], face: down, shy: 3, turns: false, top: true, why: "was left on the step, with a note.  It's asleep.  Nobody's to wake it, and nobody's to ask how loud"}

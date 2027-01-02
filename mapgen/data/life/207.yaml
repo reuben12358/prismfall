@@ -1,6 +1,6 @@
 # Who lives on map 207.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: SMEARGLE, at: [8, 11], does: flies, path: [[8, 11]], face: left, shy: 3, why: "has done the gold.  It's waiting to be told how much of him there is"}
-- {who: MEOWTH, at: [6, 12], does: flies, path: [[6, 12]], face: down, shy: 3, why: "sits for him when he's busy.  It's got the hand right"}
+- {who: SMEARGLE, at: [8, 11], does: sits, path: [], face: left, shy: 3, top: true, why: "has done the gold.  It's waiting to be told how much of him there is"}
+- {who: MEOWTH, at: [6, 12], does: sits, path: [], face: down, shy: 3, top: true, why: "sits for him when he's busy.  It's got the hand right"}
 - {who: TINKATINK, at: [19, 7], does: stands, path: [], face: up, shy: 3, why: "has got the hammer, and a list of what's to come off, and it can't read"}
-- {who: SIGILYPH, at: [30, 5], does: flies, path: [[30, 5]], face: left, shy: 3, why: "was here before the gallery was.  It looks at the third one and then it looks at you"}
+- {who: SIGILYPH, at: [30, 5], does: sits, path: [], face: left, shy: 3, top: true, why: "was here before the gallery was.  It looks at the third one and then it looks at you"}
 - {who: SANDSHREW, at: [36, 10], does: stands, path: [], face: up, shy: 3, why: "keeps coming up through the floor to see if it's open yet"}

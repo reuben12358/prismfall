@@ -1,14 +1,14 @@
 # Who lives on map 854.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: LILLIGANT, at: [14, 12], does: stands, path: [], face: up, shy: 3, why: "her.  She's had the petals done"}
 - {who: GRANBULL, at: [16, 12], does: stands, path: [], face: up, shy: 3, why: "him.  He's the gentlest thing in the wood, and he's shaking like a leaf"}
-- {who: COMFEY, at: [15, 6], does: flies, path: [[15, 6]], face: down, shy: 3, why: "the flowers on the top of the arch.  It's very proud to have been asked"}
-- {who: CLEFABLE, at: [11, 15], does: flies, path: [[11, 15]], face: right, shy: 3, why: "hers.  Has brought a handkerchief and is going to need it"}
-- {who: FLOETTE, at: [12, 17], does: flies, path: [[12, 17]], face: right, shy: 3, why: "hers.  Helped with the petals"}
-- {who: WIGGLYTUFF, at: [11, 20], does: flies, path: [[11, 20]], face: right, shy: 3, why: "hers.  Was going to sing, and has been asked not to until after the cake"}
-- {who: AZUMARILL, at: [19, 12], does: flies, path: [[19, 12]], face: left, shy: 3, why: "his.  They were pups and bubbles together on the river"}
-- {who: SNUBBULL, at: [18, 14], does: flies, path: [[18, 14]], face: left, shy: 3, why: "his.  His little sister, who's been told to sit still"}
-- {who: GRIMMSNARL, at: [18, 21], does: flies, path: [[18, 21]], face: left, shy: 3, why: "the back row, in floods of tears.  Says it's the candle"}
-- {who: ALCREMIE, at: [25, 15], does: flies, path: [[25, 15]], face: down, shy: 3, why: "the cake.  It takes this very seriously, and hasn't moved since noon"}
+- {who: COMFEY, at: [15, 6], does: sits, path: [], face: down, shy: 3, top: true, why: "the flowers on the top of the arch.  It's very proud to have been asked"}
+- {who: CLEFABLE, at: [11, 15], does: sits, path: [], face: right, shy: 3, top: true, why: "hers.  Has brought a handkerchief and is going to need it"}
+- {who: FLOETTE, at: [12, 17], does: sits, path: [], face: right, shy: 3, top: true, why: "hers.  Helped with the petals"}
+- {who: WIGGLYTUFF, at: [11, 20], does: sits, path: [], face: right, shy: 3, top: true, why: "hers.  Was going to sing, and has been asked not to until after the cake"}
+- {who: AZUMARILL, at: [19, 12], does: sits, path: [], face: left, shy: 3, top: true, why: "his.  They were pups and bubbles together on the river"}
+- {who: SNUBBULL, at: [18, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "his.  His little sister, who's been told to sit still"}
+- {who: GRIMMSNARL, at: [18, 21], does: sits, path: [], face: left, shy: 3, top: true, why: "the back row, in floods of tears.  Says it's the candle"}
+- {who: ALCREMIE, at: [25, 15], does: sits, path: [], face: down, shy: 3, top: true, why: "the cake.  It takes this very seriously, and hasn't moved since noon"}
 - {who: SLURPUFF, at: [23, 16], does: stands, path: [], face: right, shy: 3, turns: false, why: "hasn't taken its eyes off the cake, and hasn't noticed there's a wedding"}
 - {who: RIBOMBEE, at: [15, 14], does: flies, path: [[15, 14], [14, 18], [16, 22], [15, 17]], face: down, shy: 3, why: "up and down the aisle, dropping petals, whether it's time to or not"}
 - {who: MIMIKYU, at: [6, 17], does: stands, path: [], face: right, shy: 3, why: "wasn't asked.  It's brought a present all the same, and it can see quite well from here"}

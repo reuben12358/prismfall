@@ -1,6 +1,6 @@
 # Who lives on map 318.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: LAPRAS, at: [12, 16], does: swims, path: [[12, 17]], face: right, shy: 3, why: "knows the low note, and gives it back when you strike the blue one"}
-- {who: CARBINK, at: [28, 14], does: flies, path: [[28, 14]], face: left, shy: 3, why: "has been standing with the pink ones so long it thinks it's one of the four.  If you hit it, it says ow"}
+- {who: CARBINK, at: [28, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "has been standing with the pink ones so long it thinks it's one of the four.  If you hit it, it says ow"}
 - {who: LANTURN, at: [8, 30], does: swims, path: [[9, 31], [7, 29]], face: right, shy: 3, why: "comes up to see who's brought a lamp"}
 - {who: CHINCHOU, at: [7, 31], does: swims, path: [[8, 32], [6, 31]], face: right, shy: 3, why: "comes up behind it, to see who it's looking at"}
 - {who: FRILLISH, at: [24, 30], does: swims, path: [[24, 31], [25, 29]], face: left, shy: 3, why: "drifts round the whale with the other one.  Neither of them has ever touched it"}

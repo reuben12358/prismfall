@@ -1,5 +1,5 @@
 # Who lives on map 383.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: MINCCINO, at: [12, 18], does: walks, path: [[12, 18], [13, 18], [14, 18], [15, 18], [15, 17], [15, 16]], face: right, shy: 3, why: "does it every night, from the chair to the front door.  It won't do the rest until she's back"}
-- {who: BANETTE, at: [14, 7], does: flies, path: [[14, 7]], face: right, shy: 3, why: "was his.  He's sixteen now, and nobody's told it"}
-- {who: ROTOM, at: [18, 14], does: flies, path: [[18, 14]], face: down, shy: 3, why: "gets into the clock every night to see if it'll go.  It's very good with clocks, and it won't"}
-- {who: SPINARAK, at: [3, 5], does: flies, path: [[3, 5]], face: down, shy: 3, why: "did the curtains in the music room.  It's the only one who's made anything in here since"}
+- {who: BANETTE, at: [14, 7], does: sits, path: [], face: right, shy: 3, top: true, why: "was his.  He's sixteen now, and nobody's told it"}
+- {who: ROTOM, at: [18, 14], does: sits, path: [], face: down, shy: 3, top: true, why: "gets into the clock every night to see if it'll go.  It's very good with clocks, and it won't"}
+- {who: SPINARAK, at: [3, 5], does: sits, path: [], face: down, shy: 3, top: true, why: "did the curtains in the music room.  It's the only one who's made anything in here since"}

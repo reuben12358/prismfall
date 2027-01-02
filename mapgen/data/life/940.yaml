@@ -2,4 +2,4 @@
 - {who: GRIMER, at: [13, 20], does: stands, path: [], face: left, shy: 3, turns: false, why: "is the drain.  Or it's in the drain.  Nobody's gone to see"}
 - {who: GREEDENT, at: [10, 14], does: stands, path: [], face: right, shy: 3, why: "was sent down to fetch the cheese"}
 - {who: PELIPPER, at: [6, 10], does: stands, path: [], face: left, shy: 3, why: "does the post room.  It's got a bigger mouth than the sack has"}
-- {who: KLEFKI, at: [13, 5], does: flies, path: [[13, 5]], face: left, shy: 3, why: "has the key to the lockbox, and won't say which one it is"}
+- {who: KLEFKI, at: [13, 5], does: sits, path: [], face: left, shy: 3, top: true, why: "has the key to the lockbox, and won't say which one it is"}

@@ -1,2 +1,2 @@
 # Who lives on map 168.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: SNOM, at: [9, 3], does: flies, path: [[9, 3]], face: down, shy: 3, turns: false, why: "on the third notch.  It's been there since the first frost, and he's put it in a song"}
+- {who: SNOM, at: [9, 3], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "on the third notch.  It's been there since the first frost, and he's put it in a song"}

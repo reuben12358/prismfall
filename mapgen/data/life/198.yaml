@@ -1,5 +1,5 @@
 # Who lives on map 198.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: GOLETT, at: [20, 9], does: stands, path: [], face: down, shy: 3, turns: false, why: "came with the house.  It was standing in the yard when they found it, so they stood it in the yard"}
 - {who: SINISTEA, at: [12, 8], does: flies, path: [[12, 9]], face: down, shy: 3, why: "came with the jars"}
-- {who: PERSIAN, at: [15, 8], does: flies, path: [[15, 8]], face: down, shy: 3, why: "belongs to the one in the middle.  It's the only one up here who likes the arrangement"}
+- {who: PERSIAN, at: [15, 8], does: sits, path: [], face: down, shy: 3, top: true, why: "belongs to the one in the middle.  It's the only one up here who likes the arrangement"}
 - {who: MAGNEMITE, at: [24, 6], does: flies, path: [[24, 5]], face: left, shy: 3, why: "watches the grid while whoever it is has lunch"}

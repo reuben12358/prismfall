@@ -128,7 +128,7 @@ begin
           l = e.pf_life
           bad << "#{e.name.split[0, 2].join(' ')} in a trainer's sight" if !l[:pts] && ML.watched?($game_map, e.x, e.y)
           went[e][[e.x, e.y]] = true
-          next if l[:pts] || l[:run]
+          next if l[:pts] || l[:run] || l[:on]                       # (on the sofa: that may be as solid as it likes)
           bad << "#{e.name.split[0, 2].join(' ')} on #{taken[[e.x, e.y]]}" if taken[[e.x, e.y]]
           bad << "#{e.name.split[0, 2].join(' ')} at #{e.x},#{e.y}: nothing to stand on" if !ground?(e, e.x, e.y)
         end
@@ -146,7 +146,7 @@ begin
     check("the ones that graze stay about home", off.values.all? { |n| n <= 4 }, off.select { |_k, n| n > 4 }.inspect)
     frozen = all.select { |e| e.pf_life[:does] == :held }
     check("the held ones haven't moved, turned or changed by a hair", frozen.all? { |e| went[e].length == 1 && e.direction == e.pf_life[:face] && e.opacity == 175 && e.pattern.odd? }, frozen.map { |e| [e.name, went[e].keys, e.direction, e.opacity, e.pattern] }.first(3).inspect) if frozen.any?
-    strays = all.select { |e| %i[stands sleeps bolts].include?(e.pf_life[:does]) && went[e].keys.any? { |x, y| (x - e.original_x).abs + (y - e.original_y).abs > 1 } }
+    strays = all.select { |e| %i[stands sits sleeps bolts].include?(e.pf_life[:does]) && went[e].keys.any? { |x, y| (x - e.original_x).abs + (y - e.original_y).abs > 1 } }
     check("the ones that don't, don't (but for a step out of somebody's way)", strays.empty?, strays.map { |e| [e.name, went[e].keys] }.inspect)
 
     kin = all.select { |e| e.pf_life[:kin] }.group_by { |e| e.pf_life[:kin] }.values
@@ -172,7 +172,7 @@ begin
       (LONG ? 4 : 2).times do |k|
         go(id, 0, 0)
         e = $game_map.events[i]
-        next if !%i[stands grazes walks sleeps held].include?(e.pf_life[:does])
+        next if !%i[stands sits grazes walks sleeps held].include?(e.pf_life[:does])
         s = sides(e)[k]
         next if !s
         x, y = e.x, e.y

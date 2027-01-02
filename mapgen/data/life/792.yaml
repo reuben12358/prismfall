@@ -1,12 +1,12 @@
 # Who lives on map 792.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: PUPITAR, at: [4, 15], does: flies, path: [[4, 15]], face: right, shy: 3, why: "a hundred and fifty two.  It's having a lovely time"}
-- {who: GOLETT, at: [14, 14], does: flies, path: [[14, 14]], face: down, shy: 3, why: "doesn't count.  It's in the middle"}
-- {who: EXCADRILL, at: [26, 14], does: flies, path: [[26, 14]], face: left, shy: 3, why: "forty, and sat right on the end, because it knows about levers"}
-- {who: KROKOROK, at: [24, 14], does: flies, path: [[24, 14]], face: left, shy: 3, why: "thirty three"}
-- {who: ROGGENROLA, at: [23, 14], does: flies, path: [[23, 14]], face: left, shy: 3, why: "eighteen"}
-- {who: DEINO, at: [21, 14], does: flies, path: [[21, 14]], face: left, shy: 3, why: "seventeen.  Can't see what the trouble is"}
-- {who: MAWILE, at: [20, 14], does: flies, path: [[20, 14]], face: left, shy: 3, why: "eleven and a half, and she'd rather you didn't pass it on"}
-- {who: SABLEYE, at: [18, 14], does: flies, path: [[18, 14]], face: left, shy: 3, why: "eleven.  Jumping isn't helping"}
-- {who: DRILBUR, at: [17, 14], does: flies, path: [[17, 14]], face: left, shy: 3, why: "eight and a half.  Came straight from work"}
+- {who: PUPITAR, at: [4, 15], does: sits, path: [], face: right, shy: 3, top: true, why: "a hundred and fifty two.  It's having a lovely time"}
+- {who: GOLETT, at: [14, 14], does: sits, path: [], face: down, shy: 3, top: true, why: "doesn't count.  It's in the middle"}
+- {who: EXCADRILL, at: [26, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "forty, and sat right on the end, because it knows about levers"}
+- {who: KROKOROK, at: [24, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "thirty three"}
+- {who: ROGGENROLA, at: [23, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "eighteen"}
+- {who: DEINO, at: [21, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "seventeen.  Can't see what the trouble is"}
+- {who: MAWILE, at: [20, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "eleven and a half, and she'd rather you didn't pass it on"}
+- {who: SABLEYE, at: [18, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "eleven.  Jumping isn't helping"}
+- {who: DRILBUR, at: [17, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "eight and a half.  Came straight from work"}
 - {who: BOLDORE, at: [8, 18], does: stands, path: [], face: left, shy: 3, why: "a hundred and two, and would love to help.  Nobody's had the heart to say it's going to the wrong end"}
 - {who: NACLI, at: [15, 21], does: stands, path: [], face: up, shy: 3, why: "sixteen.  Only came in to ask the way"}

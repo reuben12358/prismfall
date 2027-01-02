@@ -1,10 +1,10 @@
 # Who lives on map 813.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: DEINO, at: [8, 15], does: flies, path: [[8, 15]], face: right, shy: 3, why: "can't see the next one, so it's going to have to trust them"}
-- {who: DRILBUR, at: [12, 12], does: flies, path: [[12, 12]], face: right, shy: 3, why: "has been on these boxes for two goes and isn't getting off"}
-- {who: PAWNIARD, at: [17, 11], does: flies, path: [[17, 11]], face: right, shy: 3, why: "was here first"}
-- {who: PAWNIARD, at: [18, 11], does: flies, path: [[18, 11]], face: left, shy: 3, why: "was here second, and there isn't room for two"}
-- {who: ROGGENROLA, at: [23, 14], does: flies, path: [[23, 14]], face: left, shy: 3, why: "it's got wheels.  It's just thought of that"}
-- {who: SABLEYE, at: [26, 12], does: flies, path: [[26, 12]], face: down, shy: 3, why: "says it can touch the bench from here.  It can't"}
-- {who: GOLURK, at: [21, 18], does: flies, path: [[21, 18]], face: down, shy: 3, turns: false, why: "was asked if he'd like to play.  He's not been out yet, and he doesn't intend to be"}
+- {who: DEINO, at: [8, 15], does: sits, path: [], face: right, shy: 3, top: true, why: "can't see the next one, so it's going to have to trust them"}
+- {who: DRILBUR, at: [12, 12], does: sits, path: [], face: right, shy: 3, top: true, why: "has been on these boxes for two goes and isn't getting off"}
+- {who: PAWNIARD, at: [17, 11], does: sits, path: [], face: right, shy: 3, top: true, why: "was here first"}
+- {who: PAWNIARD, at: [18, 11], does: sits, path: [], face: left, shy: 3, top: true, why: "was here second, and there isn't room for two"}
+- {who: ROGGENROLA, at: [23, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "it's got wheels.  It's just thought of that"}
+- {who: SABLEYE, at: [26, 12], does: sits, path: [], face: down, shy: 3, top: true, why: "says it can touch the bench from here.  It can't"}
+- {who: GOLURK, at: [21, 18], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "was asked if he'd like to play.  He's not been out yet, and he doesn't intend to be"}
 - {who: DUGTRIO, at: [13, 19], does: stands, path: [], face: up, shy: 3, why: "is out.  It's been explained to it.  It's been out all its life"}
 - {who: CARBINK, at: [15, 13], does: flies, path: [[16, 13], [15, 14], [14, 13]], face: down, shy: 3, why: "has never once touched a floor.  They all say it's cheating"}

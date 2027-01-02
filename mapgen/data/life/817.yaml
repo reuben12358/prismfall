@@ -1,8 +1,8 @@
 # Who lives on map 817.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: MAGNETON, at: [15, 5], does: flies, path: [[15, 5]], face: right, shy: 3, turns: false, why: "doing that shoulder"}
-- {who: MAGNETON, at: [22, 5], does: flies, path: [[22, 5]], face: left, shy: 3, turns: false, why: "doing this one.  They've done them at different heights and aren't speaking"}
-- {who: KLANG, at: [14, 10], does: flies, path: [[14, 10]], face: down, shy: 3, turns: false, why: "is being his hand until they find one"}
-- {who: KLINK, at: [24, 2], does: flies, path: [[24, 2]], face: down, shy: 3, turns: false, why: "is being the other one.  Says it's very high up"}
+- {who: MAGNETON, at: [15, 5], does: sits, path: [], face: right, shy: 3, turns: false, top: true, why: "doing that shoulder"}
+- {who: MAGNETON, at: [22, 5], does: sits, path: [], face: left, shy: 3, turns: false, top: true, why: "doing this one.  They've done them at different heights and aren't speaking"}
+- {who: KLANG, at: [14, 10], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "is being his hand until they find one"}
+- {who: KLINK, at: [24, 2], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "is being the other one.  Says it's very high up"}
 - {who: MAGNEMITE, at: [17, 15], does: stands, path: [], face: up, shy: 3, why: "has a bolt ready.  Has been told it isn't time for the bolt"}
 - {who: EXCADRILL, at: [22, 16], does: stands, path: [], face: up, shy: 3, why: "did the legs.  One's shorter.  She's hoping it's the floor"}
 - {who: MEOWTH_2, at: [6, 12], does: stands, path: [], face: right, shy: 3, why: "sells them the parts.  Gets most of them round the back of him at night"}

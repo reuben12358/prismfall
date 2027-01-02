@@ -485,3 +485,22 @@
 951 Lumen Spire - Service Lifts
 952 Lumen Spire - Plate Vault
 983 Lumen Spire - Director's Office
+123 Briarwick Pokémon Center
+124 Briarwick Pokémon Center
+125 Briarwick Pokémon Center
+126 Saltmere Lantern House
+325 Gale Post Hall
+384 Lantern Hospice
+523 Briarwick Pokémon Center
+526 Briarwick Pokémon Center
+531 Fernveil - Healing Lodge
+542 Saltmere Lantern House
+547 Thistledown Manor - Attic
+569 Frostwick Storm Waystation
+572 Frostwick Pokémon Center
+573 Frostwick Pokémon Center
+574 Frostwick Pokémon Center
+575 Frostwick Pokémon Center
+576 Frostwick Pokémon Center
+582 Lumen West Gate
+959 Skyport Customs

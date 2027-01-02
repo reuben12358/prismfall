@@ -13,6 +13,9 @@
 #     Life:KRABBY 1 grazes yard=077d40 face=2        potters about the squares round home that have a bit in `yard`
 #     Life:PELIPPER 1 stands face=2                  on the spot; looks round at you now and then
 #     Life:WOOLOO 3 sleeps face=2
+#     Life:PERSIAN 1 sits on=1 face=2                on top of something: the sofa, a shelf, the rail. That may be solid, so nobody
+#                                                    steps round it, and `on` is how far up what it sits on is drawn: it's drawn
+#                                                    over that. `sleeps on=1` is the same with its eyes shut
 #     Life:KRABBY 2 bolts shy=3 face=2               sees you at three squares, and it's off
 #     Life:DELIBIRD 1 held face=8                    stopped in the middle of a step, half there (Stillwater): nothing moves it,
 #                                                    it answers nothing, and you walk through it
@@ -47,7 +50,10 @@ module Prismfall
     ON_FOOT  = %i[DODUO DODRIO GYARADOS DELIBIRD HAWLUCHA ARCHEN].freeze
     # What comes up when you speak to one: rows of Graphics/Animations/pf_emote_balloons.png
     ROWS     = { :exclaim => 0, :question => 2, :dots => 3, :heart => 6, :music => 8 }.freeze
-    SAYS     = { :stands => %i[music heart question], :walks => %i[question music exclaim], :grazes => %i[heart question music],
+    # The ones that hang in the air by themselves: where one of these sits, it bobs
+    HANGS    = %i[MAGNEMITE MAGNETON MAGNEZONE BELDUM METANG KLINK KLANG KLINKLANG KLEFKI DRIFLOON DRIFBLIM COMFEY SIGILYPH HONEDGE
+                  MALAMAR BEHEEYEM VANILLITE GASTLY HAUNTER FROSLASS].freeze
+    SAYS     = { :stands => %i[music heart question], :sits => %i[music heart question], :walks => %i[question music exclaim], :grazes => %i[heart question music],
                  :sleeps => %i[dots], :bolts => %i[exclaim], :swims => %i[music heart] }.freeze
 
     module_function
@@ -58,7 +64,7 @@ module Prismfall
       l = { :v => V, :who => m[1], :n => m[2].to_i, :does => m[3].to_sym, :face => 2, :way => "", :i => 0, :wait => rand * 1.5, :off => [] }
       m[4].scan(/(\w+)=(\S+)/) do |k, v|
         case k
-        when "face", "shy", "kin" then l[k.to_sym] = v.to_i
+        when "face", "shy", "kin", "on" then l[k.to_sym] = v.to_i
         when "turns"       then l[:still] = (v == "0")
         when "way"         then l[:way] = v.gsub(/([DLRU])(\d+)/) { $1 * $2.to_i }
         when "yard"        then l[:yard] = v.to_i(16)
@@ -86,6 +92,13 @@ module Prismfall
       sp, form = species(who)
       data = GameData::Species.get_species_form(sp, form) rescue nil
       return data ? data.types.include?(type) : false
+    end
+
+    def hangs?(who)
+      sp, form = species(who)
+      return false if %i[UNOWN BRONZOR BRONZONG].include?(sp)         # (a chart on a wall, a plate on a dresser, a church bell)
+      data = GameData::Species.get_species_form(sp, form) rescue nil
+      return HANGS.include?(sp) || (data ? data.abilities.include?(:LEVITATE) : false)
     end
 
     def wings?(who); return !ON_FOOT.include?(species(who)[0]) && type?(who, :FLYING); end
@@ -339,6 +352,7 @@ module Prismfall
         when :walks  then self.move_speed = 2.1 + (pf_life_luck(l, 1) * 0.4)
         when :grazes then self.move_speed = 1.9 + (rand * 0.4)
         when :sleeps then @step_anime = false; @pattern = 0; l[:zee] = rand * 2
+        when :sits   then l[:hangs] = MapLife.hangs?(l[:who])
         else              self.move_speed = 2.0 + (rand * 0.5)
         end
         l[:pace0] = @move_speed
@@ -394,6 +408,12 @@ module Prismfall
         return pf_life_kin(l).any? { |e| (o = e.pf_life) && !e.instance_variable_get(:@erased) && !o[:run] && (o[:rests] || 0) < (l[:rests] || 0) }
       end
 
+      # Drawn over what it sits on. (A tile drawn n up stands at the foot of its square and 32 times n and 1; a sprite at 31.)
+      def screen_z(height = 0)
+        up = (@pf_life) ? @pf_life[:on].to_i : 0
+        return (up > 0) ? super + ((up - 1) * Game_Map::TILE_HEIGHT) + 3 : super
+      end
+
       #--- the engine's questions ----------------------------------------------------------------------------------------------
       def at_coordinate?(x, y); return pf_life ? false : super; end
       def start; return super if !pf_life; end
@@ -424,6 +444,7 @@ module Prismfall
         case l[:does]
         when :swims  then @bob_height = (((System.uptime / 1.6) + l[:beat]) % 1 < 0.5) ? 0 : 2
         when :sleeps then @bob_height = (!@step_anime && ((System.uptime / 2.6) + l[:beat]) % 1 < 0.45) ? 2 : 0      # it breathes
+        when :sits   then @bob_height = (Math.sin((System.uptime * 1.7) + (l[:beat] * 6)) * 2.4).round if l[:hangs]
         end
         pf_life_fade(l) if l[:fade]
       end

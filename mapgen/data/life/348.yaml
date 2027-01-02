@@ -2,5 +2,5 @@
 - {who: WOBBUFFET, at: [6, 5], does: stands, path: [], face: up, shy: 3, why: "saluted it.  It's waiting to be saluted back, and it can wait"}
 - {who: ESPURR, at: [13, 7], does: stands, path: [], face: up, shy: 3, why: "saw them too, in the corner, and hasn't blinked since in case it misses them"}
 - {who: MIMEJR, at: [22, 5], does: stands, path: [], face: up, shy: 3, why: "is going to turn round very suddenly and catch itself out.  It's been about to since Thursday"}
-- {who: BRONZOR, at: [21, 13], does: flies, path: [[21, 13]], face: up, shy: 3, why: "isn't a mirror, but it's been done twice this week and hasn't said anything"}
-- {who: NATU, at: [15, 6], does: flies, path: [[15, 6]], face: up, shy: 3, why: "remembers the party, and who's going to sit there next"}
+- {who: BRONZOR, at: [21, 13], does: sits, path: [], face: up, shy: 3, top: true, why: "isn't a mirror, but it's been done twice this week and hasn't said anything"}
+- {who: NATU, at: [15, 6], does: sits, path: [], face: up, shy: 3, top: true, why: "remembers the party, and who's going to sit there next"}

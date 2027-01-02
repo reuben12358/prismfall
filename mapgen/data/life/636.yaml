@@ -4,6 +4,6 @@
 - {who: SANDSHREW, at: [8, 20], does: stands, path: [], face: left, shy: 3, why: "has got hold of hers with everything she's got"}
 - {who: SILICOBRA, at: [22, 20], does: stands, path: [], face: left, shy: 3, why: "twice round his.  Has been told that's the best place"}
 - {who: ROLYCOLY, at: [26, 18], does: stands, path: [], face: left, shy: 3, why: "hasn't any arms.  Is leaning on his"}
-- {who: BRONZOR, at: [25, 12], does: flies, path: [[25, 12]], face: down, shy: 3, turns: false, why: "gone down flat behind the bench"}
+- {who: BRONZOR, at: [25, 12], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "gone down flat behind the bench"}
 - {who: BALTOY, at: [19, 23], does: walks, path: [[20, 23], [20, 24], [19, 24]], face: down, shy: 3, why: "says you're better off if you're already spinning"}
 - {who: SANDYGAST, at: [9, 23], does: stands, path: [], face: right, shy: 3, why: "hasn't been told"}

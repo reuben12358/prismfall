@@ -1,3 +1,3 @@
 # Who lives on map 106.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: WINGULL, at: [13, 9], does: flies, path: [[13, 9]], face: left, shy: 3, turns: false, why: "on the rail, looking in.  It knows when she has her lunch"}
+- {who: WINGULL, at: [13, 9], does: sits, path: [], face: left, shy: 3, turns: false, top: true, why: "on the rail, looking in.  It knows when she has her lunch"}
 - {who: PELIPPER, at: [15, 4], does: flies, path: [[18, 2], [16, 10], [19, 12], [15, 4]], face: down, shy: 3, why: "going round the light, which it does all day.  Nobody's told it"}

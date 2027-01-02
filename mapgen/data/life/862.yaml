@@ -1,7 +1,7 @@
 # Who lives on map 862.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: MIGHTYENA, at: [3, 10], does: sleeps, path: [], face: up, shy: 3, turns: false, why: "hers has got a boulder in it.  She was here before any of the others, and they don't like to tell her"}
 - {who: SKUNTANK, at: [5, 9], does: stands, path: [], face: right, shy: 3, turns: false, why: "the docks.  He's listening for one particular boat"}
-- {who: POOCHYENA, at: [10, 9], does: flies, path: [[10, 9]], face: right, shy: 3, turns: false, why: "the baker's.  It can't reach, so somebody's found it a box"}
+- {who: POOCHYENA, at: [10, 9], does: sits, path: [], face: right, shy: 3, turns: false, top: true, why: "the baker's.  It can't reach, so somebody's found it a box"}
 - {who: SCRAFTY, at: [14, 9], does: stands, path: [], face: right, shy: 3, turns: false, why: "the Moon Market.  Says he's only leaning"}
 - {who: ZWEILOUS, at: [19, 11], does: stands, path: [], face: up, shy: 3, turns: false, why: "the works.  A head each side, so as not to miss anything.  It's the one thing they've ever done together"}
 - {who: WEAVILE, at: [24, 11], does: stands, path: [], face: up, shy: 3, why: "somebody's front room.  It doesn't listen.  It talks up it, every night, and tells them everybody's all right"}

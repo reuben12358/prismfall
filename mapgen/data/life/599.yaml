@@ -5,5 +5,5 @@
 - {who: BELLIBOLT, at: [13, 21], does: swims, path: [[13, 22]], face: down, shy: 3, turns: false, why: "has the smallest.  It fitted when he moved in"}
 - {who: TRUBBISH, at: [10, 17], does: grazes, path: [], face: down, shy: 3, why: "is sorting it.  It's been sorting it since 291"}
 - {who: GRIMER, at: [13, 19], does: stands, path: [], face: right, shy: 3, why: "floated down with the last of the water and is still very slightly moving"}
-- {who: HOOTHOOT, at: [16, 3], does: flies, path: [[16, 3]], face: down, shy: 3, why: "liked the noise.  Is waiting for it to come back on"}
+- {who: HOOTHOOT, at: [16, 3], does: sits, path: [], face: down, shy: 3, top: true, why: "liked the noise.  Is waiting for it to come back on"}
 - {who: PHANTUMP, at: [18, 9], does: stands, path: [], face: left, shy: 3, why: "looks at the wheels.  Used to be one of their trees"}

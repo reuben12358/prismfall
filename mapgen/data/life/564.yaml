@@ -1,5 +1,5 @@
 # Who lives on map 564.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: PELIPPER, at: [30, 21], does: flies, path: [[30, 21]], face: down, shy: 3, why: "has the top of the stack, and the whole of the daylight"}
+- {who: PELIPPER, at: [30, 21], does: sits, path: [], face: down, shy: 3, top: true, why: "has the top of the stack, and the whole of the daylight"}
 - {who: WINGULL, at: [28, 18], does: flies, path: [[28, 18], [32, 18], [33, 23], [29, 25], [26, 22]], face: right, shy: 3, why: "round and round the stack.  When they all go up at once the tide's on the turn"}
 - {who: WINGULL, at: [31, 24], does: flies, path: [[31, 24], [26, 23], [27, 19], [31, 17], [33, 20]], face: left, shy: 3, why: "the other way round, which causes trouble"}
 - {who: WATTREL, at: [30, 8], does: stands, path: [], face: down, shy: 3, why: "stands at the edge of the roost and shouts down at the Wingull on the stack.  They say they were here first.  So does it"}

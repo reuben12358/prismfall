@@ -3984,7 +3984,7 @@ tone:
 - -8
 - 0
 biome: interior
-tileset: 34
+tileset: 59
 raw: data/raw/123.npy
 events:
 - type: exit
@@ -4262,7 +4262,7 @@ tone:
 - -8
 - 0
 biome: interior
-tileset: 34
+tileset: 59
 raw: data/raw/124.npy
 events:
 - type: exit
@@ -4687,7 +4687,7 @@ tone:
 - -10
 - 0
 biome: interior
-tileset: 34
+tileset: 59
 raw: data/raw/526.npy
 events:
 - type: exit

@@ -1,2 +1,2 @@
 # Who lives on map 189.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: NOCTOWL, at: [8, 6], does: flies, path: [[8, 6]], face: up, shy: 3, turns: false, why: "is the navigator.  It's been on that rail since they landed, and it's still looking where they're going"}
+- {who: NOCTOWL, at: [8, 6], does: sits, path: [], face: up, shy: 3, turns: false, top: true, why: "is the navigator.  It's been on that rail since they landed, and it's still looking where they're going"}

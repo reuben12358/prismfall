@@ -1,15 +1,15 @@
 # Who lives on map 794.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: UNOWN_8, at: [19, 3], does: flies, path: [[19, 3]], face: down, shy: 3, turns: false, why: "the top one.  Everybody gets this one"}
-- {who: UNOWN, at: [18, 4], does: flies, path: [[18, 4]], face: down, shy: 3, turns: false, why: "second row, on the left"}
-- {who: UNOWN_12, at: [20, 4], does: flies, path: [[20, 4]], face: down, shy: 3, turns: false, why: "second row, on the right.  Gets taken for its neighbour upside down"}
-- {who: UNOWN_13, at: [17, 5], does: flies, path: [[17, 5]], face: down, shy: 3, turns: false, why: "third row"}
-- {who: UNOWN_14, at: [19, 5], does: flies, path: [[19, 5]], face: down, shy: 3, turns: false, why: "third row.  People say nought"}
-- {who: UNOWN_19, at: [21, 5], does: flies, path: [[21, 5]], face: down, shy: 3, turns: false, why: "third row, and the last one most people get"}
-- {who: UNOWN_18, at: [16, 6], does: flies, path: [[16, 6]], face: down, shy: 3, turns: false, why: "the bottom line"}
-- {who: UNOWN_20, at: [18, 6], does: flies, path: [[18, 6]], face: down, shy: 3, turns: false, why: "the bottom line"}
-- {who: UNOWN_17, at: [20, 6], does: flies, path: [[20, 6]], face: down, shy: 3, turns: false, why: "the bottom line"}
-- {who: UNOWN_4, at: [22, 6], does: flies, path: [[22, 6]], face: down, shy: 3, turns: false, why: "the bottom line.  It's never once been read out, and it stands up very straight in case"}
-- {who: CLAYDOL, at: [15, 9], does: flies, path: [[15, 9]], face: right, shy: 3, why: "does the testing.  Better with this one?  Or this one?  Or this one?  He's got eight, so it takes a while"}
+- {who: UNOWN_8, at: [19, 3], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the top one.  Everybody gets this one"}
+- {who: UNOWN, at: [18, 4], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "second row, on the left"}
+- {who: UNOWN_12, at: [20, 4], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "second row, on the right.  Gets taken for its neighbour upside down"}
+- {who: UNOWN_13, at: [17, 5], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "third row"}
+- {who: UNOWN_14, at: [19, 5], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "third row.  People say nought"}
+- {who: UNOWN_19, at: [21, 5], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "third row, and the last one most people get"}
+- {who: UNOWN_18, at: [16, 6], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the bottom line"}
+- {who: UNOWN_20, at: [18, 6], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the bottom line"}
+- {who: UNOWN_17, at: [20, 6], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the bottom line"}
+- {who: UNOWN_4, at: [22, 6], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the bottom line.  It's never once been read out, and it stands up very straight in case"}
+- {who: CLAYDOL, at: [15, 9], does: sits, path: [], face: right, shy: 3, top: true, why: "does the testing.  Better with this one?  Or this one?  Or this one?  He's got eight, so it takes a while"}
 - {who: DUGTRIO, at: [19, 15], does: stands, path: [], face: up, shy: 3, turns: false, why: "on the mat.  Has given three different answers, and they're all sure"}
 - {who: HIPPOWDON, at: [8, 14], does: stands, path: [], face: right, shy: 3, why: "thinks this is the baker's"}
 - {who: MAROWAK, at: [32, 14], does: stands, path: [], face: up, shy: 3, why: "turned his round to try something on, and has found out he's had it on back to front since he was small"}

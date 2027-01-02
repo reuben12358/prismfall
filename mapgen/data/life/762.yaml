@@ -1,5 +1,5 @@
 # Who lives on map 762.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: SUDOWOODO, at: [6, 9], does: flies, path: [[6, 9]], face: right, shy: 3, turns: false, why: "was hiding from the Rhydon, and stood still, where there were some other things standing still.  That was the morning"}
+- {who: SUDOWOODO, at: [6, 9], does: sits, path: [], face: right, shy: 3, turns: false, top: true, why: "was hiding from the Rhydon, and stood still, where there were some other things standing still.  That was the morning"}
 - {who: RHYDON, at: [4, 10], does: stands, path: [], face: right, shy: 3, why: "stands them up again.  Has noticed there are ten, and isn't going to be the one to say"}
 - {who: DONPHAN, at: [32, 9], does: walks, path: [[11, 9]], face: left, shy: 3, why: "rolls up to the first of them, doesn't like the line, goes back, and starts again.  It's been doing that since the one in the back row blinked"}
 - {who: KLAWF, at: [18, 15], does: stands, path: [], face: up, shy: 3, why: "keeps the score.  It can only count to two, one a claw, so it's been a close game"}

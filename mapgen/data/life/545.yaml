@@ -1,6 +1,6 @@
 # Who lives on map 545.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: LAPRAS, at: [30, 19], does: swims, path: [[32, 19], [28, 19]], face: left, shy: 3, why: "is what sings.  It turned up in here the night of the Prismfall, and it can't think how, and it's hoping somebody'll hear"}
-- {who: WOOBAT, at: [29, 12], does: flies, path: [[29, 12]], face: down, shy: 3, why: "has come down to listen.  Comes every night"}
+- {who: WOOBAT, at: [29, 12], does: sits, path: [], face: down, shy: 3, top: true, why: "has come down to listen.  Comes every night"}
 - {who: CHINCHOU, at: [17, 14], does: swims, path: [[18, 14], [17, 13]], face: left, shy: 3, why: "has taken over from the lamps"}
 - {who: CHINCHOU, at: [21, 13], does: swims, path: [[22, 13], [21, 14]], face: down, shy: 3, why: "does the next two"}
 - {who: CHINCHOU, at: [15, 17], does: swims, path: [[16, 17], [17, 17]], face: right, shy: 3, why: "does the other side, and is late"}

@@ -1,7 +1,7 @@
 # Who lives on map 583.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: HOUNDOOM, at: [8, 15], does: stands, path: [], face: left, shy: 3, why: "the watch's.  Breathes on the stones when they go dull.  Nobody else is allowed to, after last time"}
-- {who: CUBCHOO, at: [11, 12], does: flies, path: [[11, 12]], face: down, shy: 3, why: "on the bench, feet not touching the floor.  Its nose has stopped running for the first time ever, and it doesn't know what to do with its hands"}
-- {who: DELIBIRD, at: [14, 12], does: flies, path: [[14, 12]], face: down, shy: 3, why: "came in to deliver something and was told to shut the door"}
+- {who: CUBCHOO, at: [11, 12], does: sits, path: [], face: down, shy: 3, top: true, why: "on the bench, feet not touching the floor.  Its nose has stopped running for the first time ever, and it doesn't know what to do with its hands"}
+- {who: DELIBIRD, at: [14, 12], does: sits, path: [], face: down, shy: 3, top: true, why: "came in to deliver something and was told to shut the door"}
 - {who: STANTLER, at: [12, 17], does: sleeps, path: [], face: left, shy: 3, why: "came in out of the wind on Tuesday"}
 - {who: BERGMITE, at: [19, 19], does: stands, path: [], face: left, shy: 3, why: "was told he'd like it.  Has got as far as the door, and there's already a puddle"}
 - {who: BUNEARY, at: [28, 17], does: stands, path: [], face: down, shy: 3, why: "did the pool.  It was a dare"}

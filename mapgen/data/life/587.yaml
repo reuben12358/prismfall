@@ -9,4 +9,4 @@
 - {who: TADBULB, at: [5, 16], does: sleeps, path: [], face: right, shy: 3, why: "tried it.  Lit up, and everybody else went out"}
 - {who: SKWOVET, at: [21, 18], does: stands, path: [], face: left, shy: 3, why: "asked if it could have a go.  Had one.  That was Thursday, and its tail's still like that"}
 - {who: BERGMITE, at: [10, 9], does: stands, path: [], face: down, shy: 3, why: "has been moving back from that lamp an inch a week, and is keeping count"}
-- {who: HOOTHOOT, at: [7, 12], does: flies, path: [[7, 12]], face: down, shy: 3, why: "on top of the lamp.  It's the only one here who'd rather it was off"}
+- {who: HOOTHOOT, at: [7, 12], does: sits, path: [], face: down, shy: 3, top: true, why: "on top of the lamp.  It's the only one here who'd rather it was off"}

@@ -1,9 +1,9 @@
 # Who lives on map 747.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: KLINKLANG, at: [17, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "on the piano.  It's a good deal of piano"}
 - {who: ZEBSTRIKA, at: [19, 14], does: stands, path: [], face: left, shy: 3, why: "is only in here because the others were"}
-- {who: GALVANTULA, at: [14, 14], does: flies, path: [[14, 14]], face: right, shy: 3, why: "has got hold of somebody's paw with four of its own"}
+- {who: GALVANTULA, at: [14, 14], does: sits, path: [], face: right, shy: 3, top: true, why: "has got hold of somebody's paw with four of its own"}
 - {who: PAWMOT, at: [20, 13], does: stands, path: [], face: down, shy: 3, why: "paws over its ears.  Very brave, as a rule"}
 - {who: KILOWATTREL, at: [13, 13], does: stands, path: [], face: down, shy: 3, turns: false, why: "head under its wing"}
-- {who: EELEKTRIK, at: [22, 14], does: flies, path: [[22, 14]], face: left, shy: 3, why: "behind the lamp.  Somebody said metal draws it, and it's working out what's metal"}
-- {who: ELECTRODE, at: [30, 15], does: flies, path: [[30, 15]], face: left, shy: 3, why: "is as frightened as anybody.  They asked it very nicely if it'd mind sitting over there"}
+- {who: EELEKTRIK, at: [22, 14], does: sits, path: [], face: left, shy: 3, top: true, why: "behind the lamp.  Somebody said metal draws it, and it's working out what's metal"}
+- {who: ELECTRODE, at: [30, 15], does: sits, path: [], face: left, shy: 3, top: true, why: "is as frightened as anybody.  They asked it very nicely if it'd mind sitting over there"}
 - {who: PAWMO, at: [18, 18], does: stands, path: [], face: down, shy: 3, why: "isn't scared.  It's holding the door"}

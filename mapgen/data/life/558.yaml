@@ -1,5 +1,5 @@
 # Who lives on map 558.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: SEEL, at: [24, 11], does: flies, path: [[24, 11]], face: down, shy: 3, why: "sits on the crest every day, looking over, in case today's the day it finishes"}
+- {who: SEEL, at: [24, 11], does: sits, path: [], face: down, shy: 3, top: true, why: "sits on the crest every day, looking over, in case today's the day it finishes"}
 - {who: CLOBBOPUS, at: [13, 16], does: stands, path: [], face: up, shy: 3, why: "has been getting the boat out since the night it stopped.  It's got the bows clear.  It thinks there's something in her"}
 - {who: EISCUE, at: [20, 15], does: stands, path: [], face: up, shy: 3, why: "found out it can see itself in the face, and hasn't got over it"}
 - {who: BERGMITE, at: [9, 23], does: stands, path: [], face: up, shy: 3, why: "a bit of the wave that got up.  It stands and looks at where it came from"}

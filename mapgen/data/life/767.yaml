@@ -1,9 +1,9 @@
 # Who lives on map 767.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: SHUCKLE, at: [7, 9], does: flies, path: [[7, 9]], face: down, shy: 3, turns: false, why: "a light one.  Plums"}
-- {who: SHUCKLE, at: [13, 9], does: flies, path: [[13, 9]], face: down, shy: 3, turns: false, why: "a dry year, and it's a dry sort of a Shuckle"}
-- {who: SHUCKLE, at: [22, 9], does: flies, path: [[22, 9]], face: down, shy: 3, turns: false, why: "nobody's tried this one yet.  They've all said they're saving it"}
-- {who: SHUCKLE, at: [10, 16], does: flies, path: [[10, 16]], face: down, shy: 3, turns: false, why: "the one they all agree about"}
-- {who: SHUCKLE, at: [22, 16], does: flies, path: [[22, 16]], face: down, shy: 3, turns: false, why: "a bit cloudy.  It's all right if you don't shake it"}
+- {who: SHUCKLE, at: [7, 9], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "a light one.  Plums"}
+- {who: SHUCKLE, at: [13, 9], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "a dry year, and it's a dry sort of a Shuckle"}
+- {who: SHUCKLE, at: [22, 9], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "nobody's tried this one yet.  They've all said they're saving it"}
+- {who: SHUCKLE, at: [10, 16], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "the one they all agree about"}
+- {who: SHUCKLE, at: [22, 16], does: sits, path: [], face: down, shy: 3, turns: false, top: true, why: "a bit cloudy.  It's all right if you don't shake it"}
 - {who: AGGRON, at: [12, 20], does: sleeps, path: [], face: left, shy: 3, why: "flat out.  He only came in to get warm"}
 - {who: MINIOR, at: [12, 18], does: flies, path: [[13, 19], [12, 20], [11, 19]], face: down, shy: 3, why: "going round and round over his head.  He did ask it to stop"}
 - {who: SABLEYE, at: [16, 20], does: walks, path: [[18, 20], [18, 22], [15, 22], [15, 23], [18, 23]], face: right, shy: 3, why: "has been asked to walk in a straight line, and is surprised how well it's going"}

@@ -1,7 +1,7 @@
 # Who lives on map 818.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: DUSCLOPS, at: [15, 20], does: flies, path: [[15, 20]], face: up, shy: 3, turns: false, why: "has been here longest, and never caught anything.  It isn't about that"}
+- {who: DUSCLOPS, at: [15, 20], does: sits, path: [], face: up, shy: 3, turns: false, top: true, why: "has been here longest, and never caught anything.  It isn't about that"}
 - {who: BANETTE, at: [13, 19], does: stands, path: [], face: up, shy: 3, why: "has the crane, and no patience.  Winds it up every two minutes to see"}
-- {who: HAUNTER, at: [27, 14], does: flies, path: [[27, 14]], face: left, shy: 3, turns: false, why: "has just had a bite.  It was this big"}
-- {who: MIMIKYU, at: [20, 9], does: flies, path: [[20, 9]], face: down, shy: 3, turns: false, why: "asleep, with a line in.  Something's been pulling on it for an hour"}
+- {who: HAUNTER, at: [27, 14], does: sits, path: [], face: left, shy: 3, turns: false, top: true, why: "has just had a bite.  It was this big"}
+- {who: MIMIKYU, at: [20, 9], does: sleeps, path: [], face: down, shy: 3, turns: false, top: true, why: "asleep, with a line in.  Something's been pulling on it for an hour"}
 - {who: LAMPENT, at: [19, 17], does: flies, path: [[22, 15], [17, 15]], face: down, shy: 3, why: "does the light.  You have to keep it low or they won't come up"}
-- {who: DRIFLOON, at: [29, 16], does: flies, path: [[29, 16]], face: down, shy: 3, why: "last night's.  They've tied it to the bollard while they argue about whether it's big enough to keep"}
+- {who: DRIFLOON, at: [29, 16], does: sits, path: [], face: down, shy: 3, top: true, why: "last night's.  They've tied it to the bollard while they argue about whether it's big enough to keep"}

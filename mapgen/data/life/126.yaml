@@ -1,0 +1,2 @@
+# Who lives on map 126.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ZUBAT, at: [8, 5], does: sits, path: [], face: down, shy: 3, top: true, why: "can't see either.  They get on.  It tells her who's at the door"}
