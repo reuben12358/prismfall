@@ -162,6 +162,7 @@ begin
   $who = :tamsin
   plain, = read.call
   check("the count: the floor steadies your side, and doesn't say what the foe will use", tx.include?("Dawn steadies your side against the next two strikes!") && tx !~ /Dawn (reads|reveals)/, tx[-900..])
+  check("the fight doesn't bring a picture of its own: that would hide the floor's (it did, until 2027-01-02)", !File.read(File.expand_path("../../plugins/Prismfall Bosses/122_Boss_ArceusEighteen.rb", __dir__)).include?("nextBattleBack"))
   stages = lambda { |f| [f[:backdrop]] + [2, 3].map { |n| f[:stages][n][:backdrop] } }
   reg = FieldEffects.instance_variable_get(:@registry)[:ALTAR_FLOOR]
   pics = ([stages.call(reg), stages.call(reg.merge(reg[:ruin]))] + reg[:by_belief].values.map { |v| stages.call(reg.merge(v)) })
