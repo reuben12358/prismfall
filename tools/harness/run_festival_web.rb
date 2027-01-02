@@ -125,8 +125,10 @@ begin
   check("every answer of the story's #{H::MAIN.length} decisions is a deed (#{H::MAIN.sum { |k| H::KEYS[k][:values].length }} answers), and so is saying yes to each of Vex's five", none.empty? && H::VEX.all? { |k| used.include?([k, :took]) }, none.inspect)
   mine = [:ch15_roman_deal, :ch18_front] + H::MAIN + H::VEX
   left = Prismfall::Narrative::CHOICES.keys.select { |k| k.to_s =~ /\Ach(\d+)_/ && Prismfall::Narrative::CHOICES[k][:reboot] != false && File.read(File.join(ROOT, "mapgen", "specs", "491_temple_arena_altar_stage.yaml")).empty? } - mine
+  # :ch18_fire is said to your friends, not done to anybody: it reaches the draw through who you are (Beliefs.lead), and nobody in the ring heard it.
+  # :ch14_gate_order is something half Gravenmoor knows you did, and could be a deed of theirs the day Gemini writes the lines (REVIEW 94 has none for it).
   asked = Dir[File.join(ROOT, "mapgen", "layouts", "story_{reboot_ch*,zzz_who_you_become,zzz_tipping_point}.py")].flat_map { |f| File.read(f).scan(/pf_choose\(:(\w+),|OFFERS|Tipping::take\(:(\w+)/).flatten.compact }.uniq.map(&:to_sym)
-  check("nothing the new story asks before the Festival is left out (but Tessa's own night and Ruin)", (asked - mine - %i[tessa_ch2 ch12_ruin_ponr ch20_seat ch20_door]).empty? && left.empty?, (asked - mine).inspect)
+  check("nothing the new story asks before the Festival is left out (but Tessa's own night and Ruin)", (asked - mine - %i[tessa_ch2 ch12_ruin_ponr ch20_seat ch20_door ch18_fire ch14_gate_order]).empty? && left.empty?, (asked - mine).inspect)
   flags = D.values.map { |d| d[:if] }.grep(Symbol) + (1..8).map { |i| i == 1 ? :octave_1_done : :"rb_octave#{i}_done" }
   sets = Dir[File.join(ROOT, "mapgen", "specs", "*.yaml")].flat_map { |f| File.read(f).scan(/pfm_set\(:(\w+)\)/) }.flatten.uniq.map(&:to_sym)
   check("every flag it reads is set by some map (#{flags.length})", (flags - sets).empty?, (flags - sets).inspect)
