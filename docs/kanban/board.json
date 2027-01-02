@@ -634,10 +634,11 @@
       "discovered_by": "claude",
       "added_date": "2026-12-27",
       "title": "Hand-drawn maps: the whole game, to the standard of the real ones",
-      "summary": "81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns.",
+      "summary": "455 maps are drawn by hand: every road, every town, all 165 side caves, both levels of Brinecut Mine, and the first twenty-eight of the story's halls. What's left is indoors: about eighty rooms, with three artists on 47 of them now (the harbour towns, Lumen, the works and waters), then the inland houses, the Temple-Arena, the dream and the last dungeons. Gyms, Centers and Marts are Gemini's.",
       "details": [
         "81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns.",
-        "[2027-01-02] 291 maps drawn by hand. 134 side caves left; two artists are on the first 56."
+        "[2027-01-02] 291 maps drawn by hand. 134 side caves left; two artists are on the first 56.",
+        "[2027-01-02, evening] 455 maps are drawn by hand: every road, every town, all 165 side caves, both levels of Brinecut Mine, and the first twenty-eight of the story's halls. What's left is indoors: about eighty rooms, with three artists on 47 of them now (the harbour towns, Lumen, the works and waters), then the inland houses, the Temple-Arena, the dream and the last dungeons. Gyms, Centers and Marts are Gemini's."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 82 to 90",
@@ -714,7 +715,8 @@
       "summary": "tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py",
       "details": [
         "tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py",
-        "[2027-01-02] No painted house in any town. 160 rooms have real walls, floors and furniture; 19 great buildings on the sheet. Left: 14 single farmhouses with dyed roofs (an artist is on them), coded cave walls on 544/545, and what's in the second art list."
+        "[2027-01-02] No painted house in any town. 160 rooms have real walls, floors and furniture; 19 great buildings on the sheet. Left: 14 single farmhouses with dyed roofs (an artist is on them), coded cave walls on 544/545, and what's in the second art list.",
+        "[2027-01-02, evening] Towns done. Rooms: real walls and floors everywhere, and twenty-eight halls redrawn outright. The puzzle boxes, the Shelf Ledger and the falling mirror are cut from real sheets (tools/art/real_chars.py). Still drawn by a script: 45 kinds of event pictures (levers, bells, the Gym 13 and 14 sets); they're on the art lists."
       ],
       "refs": []
     }

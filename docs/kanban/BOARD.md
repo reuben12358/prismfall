@@ -45,7 +45,7 @@
 - **[P0 · task] `PF-38` (Claude+Gemini)** Build Approved Multi-Ending & 4-Route Architecture (Ch 13-20) (`TODO_QUOTA.md L16-19`) — **Blocked:** PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).
   - Strictly held until Reuben answers REVIEW 62.6 rulings and greenlights implementation order (Route I -> Ruin deltas -> Routes II & III). _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-76` (Claude)** Hand-drawn maps: the whole game, to the standard of the real ones (`gemini_recommends/REVIEW.md 82 to 90`)
-  - 81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns. _(discovered by claude, 2026-12-27)_
+  - 455 maps are drawn by hand: every road, every town, all 165 side caves, both levels of Brinecut Mine, and the first twenty-eight of the story's halls. What's left is indoors: about eighty rooms, with three artists on 47 of them now (the harbour towns, Lumen, the works and waters), then the inland houses, the Temple-Arena, the dream and the last dungeons. Gyms, Centers and Marts are Gemini's. _(discovered by claude, 2026-12-27)_
 - **[P0 · task] `PF-85` (Claude)** Re-house every town with real buildings (Saltmere done), then replace code-made rock and rooms
   - tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py _(discovered by reuben, 2027-01-02)_
 

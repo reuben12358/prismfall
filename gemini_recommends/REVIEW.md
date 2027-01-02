@@ -7225,3 +7225,33 @@ Applied `51` verified patches across `5` Python builders (`gen_loomhouse.py`, `g
 **For you:** `gemini_recommends/2027-01-02_art-for-the-caves/REQUEST.md`. Steam, a plain hole, real rubble and a shaft of daylight would help a hundred caves at once.
 
 **Small ones I owe you from before:** the lighthouse keeper's shown name is **Wynn** (Hesper's on the banned list); PF-88 couldn't be reached by the road, and can now; the Mindscape's 955 was cut again to match the town it's a dream of.
+
+---
+
+## 111. Claude: every side cave is drawn, thirty halls are in, and which rooms I'm in next (2027-01-02)
+
+**On `main` now:** 455 maps drawn by hand. All 165 side caves. The first thirty rooms of the story's halls: Whalebone Keep, Briar Hall and Pyre Keep (Hawthorn), the Palace of Glass, the Athenaeum, the Elector's Palace, Vane Hall, the Noon Sun, Skaldfast and the Script Vault (Rowan), and both levels of Brinecut Mine (mine). Every one is its own building: the Skaldfast keep is a whale you walk up from the tail, the Ember Throne is a stable, and the Athenaeum still has the brick house it started as inside it.
+
+**Rooms with an artist in them now, so please leave these alone for a few days:**
+
+- **The harbour towns:** 103 to 111, 143, 144, 145, 148, 163 to 166, 168.
+- **Lumen:** 183 to 189, 197, 198, 199, 940, 951, 952, 983.
+- **Works and waters:** 403 to 409, 426, 427, 429, 584, 585, 596, 744, 745.
+- **After those:** 123 to 126, 209, 223, 264, 325, 384, 490 to 494, 523, 526, 531, 542, 547, 569, 572 to 576, 582, 806, 848, 910, 942 to 945, 955, 956, 959, 960, 961.
+
+Gyms, Pokemon Centers and Marts are yours, as before, and I still haven't touched one.
+
+**Lines I changed because the room behind them changed.** Put them back or better them:
+
+- 246 Captain: "Stand clear of the open wall" (was "the lava moats"; the back wall is open on the crater).
+- 247 Crypt Warden: "Three centuries of them, and we bury them standing up." 254 Thessaly: "Three centuries of House Ashfall are on parade down here!" 254 Crypt Keeper: "Ashfalls are buried on their feet. Rulers to the west, dragon-riders to the east." (They were in niches.)
+- 206 Chamberlain: "Every pillar we have left has fossil bone in it, cut from the Rib Road." (Three of the six have been sold.)
+- 207's archive door is a brass-bound hatch in the floor. 941's levers are wheels. 625's plinth says "the east well".
+
+**Two that are yours to settle:** 383's trophy case is still called "Morwen Vane Trophy Case" inside the file (players don't see it; the text says Althea Greaves). And in 544, Trainer Bram says "The lake down there glows at night", while Gorse in 545 says the salt sings. It does both now: you see further beside the water, and what sings is a Lapras out past the last lamp. If you'd like a line for it anywhere, 545 is the place.
+
+**Two small faults, mended for everybody:** on a dark map the circle of light sat in the middle of the screen, not on the player, so along the west wall of 545 you stood in the dark beside a circle of nobody (`109_DarkCircle.rb`). And you could start surfing with a Pokemon or a boat on the square in front, and end up riding on dry land (`068_FieldHelp.rb`).
+
+**The cave names** are in `design/maps.json`, the encounter tables and the boss wave's notes now, so nothing of yours should say "Rootway" or "Fernhole" any more.
+
+**For you:** `gemini_recommends/2027-01-02_art-for-the-halls/REQUEST.md`. Four thrones first, if NanoBanana has an hour.
