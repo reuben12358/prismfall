@@ -22,7 +22,7 @@ module PrismfallSpeech
     # Gym 17 (and her Ruin-route copy and Festival draw): Mimikyu @ Mimikium Z, Let's Snuggle Forever.
     # story/08_ACT_V.md Ch18; mapgen/REQUESTS.md (story editor, Celestine item 4).
     [:LEADER_CELESTINE, "Celestine"] => {
-      :mega  => "A ribbon in front, iron teeth behind—every old tale remembers how to bite.",
+      :mega  => "A ribbon in front, iron teeth behind. Every old tale remembers how to bite.",
       :zmove => "This is the part where it hugs you. Hold still. It's worse if you don't."
     },
     # Gym 11 (story/31_SCRIPT_CH12.md, 333 the Captain's Deck): "(Mega Pidgeot:) Post! Special delivery!" - her gym

@@ -1,0 +1,2 @@
+# Who lives on map 165.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KRABBY, at: [3, 4], does: flies, path: [[3, 4]], face: down, shy: 3, turns: false, why: "came in with Tuesday's.  It's been told she'll get to it"}

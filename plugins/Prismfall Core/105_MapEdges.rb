@@ -357,3 +357,38 @@ def pbScrollMapTo(x, y, speed = 4)
     end
   end
 end
+
+#-------------------------------------------------------------------------------
+# A room smaller than the screen: the indoor sheet's dark isn't quite black, and with an evening tint on it you could see
+# where the map stopped. The same dark goes on underneath, out to the edges of the screen, in the same light.
+#-------------------------------------------------------------------------------
+module Prismfall
+  module MapEdges
+    INDOOR_SHEET = "Prismfall Interior"
+
+    module_function
+
+    # The dark in the room's own top left corner: [tile number], or nil if the map isn't a small room with dark round it
+    def small_room_dark(map)
+      return nil if !map || (map.width * Game_Map::TILE_WIDTH >= Graphics.width && map.height * Game_Map::TILE_HEIGHT >= Graphics.height)
+      return nil if map.tileset_name != INDOOR_SHEET
+      tile = map.data[0, 0, 0].to_i
+      return (tile >= 384) ? tile : nil
+    end
+  end
+end
+
+EventHandlers.add(:on_new_spriteset_map, :pf_small_room_dark,
+  proc { |spriteset, viewport|
+    tile = Prismfall::MapEdges.small_room_dark(spriteset.map)
+    next if !tile
+    picture = pbGetTileBitmap(spriteset.map.tileset_name, tile, 0) rescue next
+    dark = Sprite.new(viewport)
+    dark.bitmap = picture.respond_to?(:bitmap) ? picture.bitmap : picture
+    dark.src_rect.set(0, 0, 1, 1)                     # one dot of it, as big as the screen
+    dark.zoom_x = Graphics.width
+    dark.zoom_y = Graphics.height
+    dark.z = -100
+    spriteset.addUserSprite(dark)
+  }
+)

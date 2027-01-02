@@ -3,13 +3,11 @@
 # ID: {trim: the wall whose edge runs round the whole map, walls: {old family: wall}, floors: {old family: floor}}.  '*' is any family not named.
 places:
   # the sea and Saltmere
-  109: {trim: saddle, walls: {N: saddle, Q: steel, H: saddle}, floors: {N: oak}}                                  # the Dovetail's deck
   733: {trim: saddle, walls: {N: saddle, Q: slate}, floors: {N: mauve}}                                           # the Windcutter's
   170-174: {trim: mint, walls: {T: mint}, floors: {T: seatile}}                                                   # Tidelock Gym, tiled like a bath
   900: {trim: saddle, floors: {N: mauve}}
   808: {trim: saddle, floors: {N: plank}}
   # the Free Coast
-  111: {trim: parchment, walls: {T: parchment, B: parchment}, floors: {T: cream, H: parquet, N: plank}}
   133: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: taupe, H: parquet, N: plank}}                     # the Spindle
   # Lumen
   185: {trim: regency, walls: {Y: regency}, floors: {Z: lattice}}

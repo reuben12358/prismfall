@@ -453,3 +453,21 @@
 941 Elector's Palace - Shelf Archive
 953 Lucent Athenaeum - The Glass Court
 954 Lucent Athenaeum - Court Undercroft
+103 Ferrow's Landing Pokémon Center
+104 Ferrow's Landing Pokémon Center
+105 Ferrow's Landing Pokémon Center
+106 Ferrow's Landing Pokémon Center
+107 Ferrow's Landing Pokémon Center
+108 Ferrow's Landing Pokémon Center
+109 The Dovetail - Deck
+110 The Dovetail - Deck
+111 Accord Proving Ring  open=37 it's a practice floor: the mats are bare, and everybody's stood round the edge of them
+143 Saltmere Harbour Office
+144 Saltmere Harbour Office
+145 Saltmere Harbour Office
+148 Saltmere Lantern House
+163 Ebbmouth Pokémon Center
+164 Ebbmouth Pokémon Center
+165 Ebbmouth Pokémon Center
+166 Reyes Cellar (Hollow cell)
+168 Saltmere Lantern House

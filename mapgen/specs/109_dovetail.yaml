@@ -22,7 +22,7 @@ metadata:
   - 14
   - 27
 raw: data/raw/109.npy
-tileset: 51
+tileset: 34
 events:
 - type: event
   name: Prologue intro

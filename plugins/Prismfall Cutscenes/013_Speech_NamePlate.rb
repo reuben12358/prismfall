@@ -24,11 +24,11 @@ module Prismfall
     MAX_LABEL  = 36
     Z          = 100_000            # over the box and over the faces (014 VIEWPORT_Z)
     # Labels that aren't anybody.
-    NOT_PEOPLE = /\b(?:seed|notice|sign|quest|contract|condition|name|gauge|lamp|plate|bout|wave|streak|shrines?|evolution|challengers|glass|entry|
+    NOT_PEOPLE = /\b(?:seeds?|cue|notice|sign|quest|contract|condition|name|gauge|lamp|plate|bout|wave|streak|shrines?|evolution|challengers|glass|entry|
                     act|pin|sent|cost|reward|prize|record|score|total|level|step|goal|hint|note|answer|riddle|warning|stone|rope|scales?|board|
                     screen|book|letter|carousel|game|stage|gym|door|map|list|page|poster|card|crest|wheel|valve|lever|switch|mural|text|tablet|
                     inscription|label|tag|rules?|difficulty|abilit(?:y|ies)|[ie]vs|items?|type|moves?|party|rank|result|mode|status|badges?|cost|tip|speed|
-                    solution|combo|chain|jobs|savings|time|power|received|registered|field|bed|bench|bell|lit|reads|cap)(?:\s+(?:\d+|[A-Z]|[IVX]+))?\z/ix     # the last word is what it is
+                    solution|combo|chain|jobs|savings|time|power|received|registered|field|bed|bench|bell|lit|reads|cap)(?:\s+(?:\d+|[A-Z]|[IVX]+|one|two|three|four|five))?\z/ix     # the last word is what it is
     CODES      = /\A((?:\\(?:[A-Za-z.|!<>^]\[[^\]]*\]|[A-Za-z]{1,4}\[[^\]]*\]|[brBR]|[.|!])|\s)*)/     # colours, sounds and waits before the name
 
     # -> [name, the words without it], or nil when nobody is named

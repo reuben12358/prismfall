@@ -1,0 +1,2 @@
+# Who lives on map 143.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CHATOT, at: [12, 7], does: flies, path: [[12, 7]], face: down, shy: 3, turns: false, why: "does the announcements.  It used to be at the playhouse too, and it still does the interval bell"}

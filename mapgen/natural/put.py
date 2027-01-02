@@ -11,6 +11,12 @@ def spec(mid):
     return [q for q in glob.glob(os.path.join(_M, 'specs', '*.yaml')) if re.search(r'(?m)^id: *%d\b' % mid, open(q, encoding='utf-8').read())][:1]
 
 
+def part_of(t, mid):
+    """several small rooms can share a spec file: (what's before this map's own part, the part, what's after)"""
+    C = re.split(r'(?m)^(?=---[ \t]*$)', t); k = [i for i, c in enumerate(C) if re.search(r'(?m)^id: *%d\b' % mid, c)]
+    return ''.join(C[:k[0]]), C[k[0]], ''.join(C[k[0] + 1:])
+
+
 def shift(t, x, y, a, b):
     """whatever stands at (x, y) in a side cave's spec, put at (a, b)"""
     B = re.split(r'(?m)^(?=- type: )', t); at = r'(?m)^  at: *\[ *%d, *%d *\]' % (x, y); k = [i for i, c in enumerate(B) if re.search(at, c)]
@@ -63,8 +69,10 @@ def painted(h):
 
 
 def put(mid, force=False):
-    f = glob.glob(os.path.join(_M, 'natural', 'drawn', '*_%d.py' % mid))[0]; m = importlib.import_module(os.path.basename(f)[:-3]); h = m.h; out = h.paint(); import house_swap; out = house_swap.at_home(out, mid)
-    import rooms, tall; out = tall.raise_(rooms.dress(out, mid))                                  # a room's real walls and floors; what stands higher than the coded thing it took the place of
+    f = glob.glob(os.path.join(_M, 'natural', 'drawn', '*_%d.py' % mid))[0]; m = importlib.import_module(os.path.basename(f)[:-3]); h = m.h; out = h.paint(); big = RD.tilesets()[h.tid]['tileset_name'] == 'PF Rejuv'             # the next three know the big sheet's numbers and nobody else's
+    if big:
+        import house_swap, rooms, tall; out = house_swap.at_home(out, mid)
+        out = tall.raise_(rooms.dress(out, mid))                                                  # a room's real walls and floors; what stands higher than the coded thing it took the place of
     mv, new = getattr(m, 'MOVED', None), getattr(m, 'NAME', None)
     if (mv or new) and '_oa_' not in ''.join(spec(mid)): raise SystemExit('%d moves or renames things, and only the side caves may (their specs are ours, no story layer reads them)' % mid)
     doors, signs = getattr(m, 'DOORS', None), getattr(m, 'SIGNS', None); text, a = furnish(mid, doors, signs) if doors is not None or signs else (None, None)
@@ -75,7 +83,9 @@ def put(mid, force=False):
     import passguard; a = a or anchor(mid); passguard.guard(out, h.tid, [(e[0], e[1]) for e in a['events']], 'map %d' % mid)
     import cave_doors; out = cave_doors.stamp(out, mid)                                            # the ways into the side caves (data/cave_doors.txt)
     r = os.path.join(_M, 'data', 'raw', '%d.npy' % mid); old = np.load(r); np.save(r, out.astype(old.dtype))
-    sp = spec(mid)[0]; s = open(sp, encoding='utf-8').read(); t = re.sub(r'(?m)^tileset: *\d+', 'tileset: %d' % h.tid, text or s, count=1)
+    sp = spec(mid)[0]; s = open(sp, encoding='utf-8').read(); pre, own, post = part_of(text or s, mid)
+    if not re.search(r'(?m)^raw: ', own): raise SystemExit('%d is built from letters or a template still: give its spec raw: data/raw/%d.npy and tileset: %d first' % (mid, mid, h.tid))
+    t = pre + re.sub(r'(?m)^tileset: *\d+', 'tileset: %d' % h.tid, own, count=1) + post
     for (x, y), (a, b) in (mv or {}).items():                                # MOVED = {(old square): (new square)}, and safe to run twice
         if re.search(r'(?m)^  at: *\[ *%d, *%d *\]' % (x, y), t): t = shift(t, x, y, a, b)
     if new: old = re.search(r'(?m)^name: *(.+)$', t)[1]; t = re.sub(r'(?m)^name: .+$', lambda _: 'name: ' + new, t, count=1); t = re.sub(r'\{Name: ["\']?%s["\']?,' % re.escape(old.strip('"\'')), lambda _: '{Name: "%s",' % new, t)

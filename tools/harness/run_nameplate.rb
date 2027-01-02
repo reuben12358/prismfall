@@ -17,7 +17,7 @@ named = { "Juno: Hi." => ["Juno", "Hi."], "\\PN: ..." => ["Wren", "..."], "???: 
 named["Behind the Door: Come back inside, Mina."] = nil
 named.each { |t, want| ok.call("#{t.inspect} -> #{want.inspect}", NP.split(t) == want) }
 ["GAZETTE: STRADE WORKS TO REOPEN.", "PYLON 1 (Normal — Dorian): lit", "Magical Seed: raises Attack", "You got it: well done.", "It's 5:30 now.", "Locked. A tiny placard reads: BACK SOON.",
- "Bout 1/4: the Vanguard", "A brass plate: Founded 1702.", "Difficulty: Hard", "Nobody is here."].each { |t| ok.call("no plate: #{t.inspect}", NP.split(t).nil?) }
+ "Bout 1/4: the Vanguard", "A brass plate: Founded 1702.", "Difficulty: Hard", "Nobody is here.", "Under the seeds: a key.", "Cue: thunder.", "Act Two: the storm."].each { |t| ok.call("no plate: #{t.inspect}", NP.split(t).nil?) }
 Box = Struct.new(:x, :y, :width, :height)
 low, top = Box.new(0, 288, 512, 96), Box.new(0, 0, 512, 96)
 ok.call("no face: at the left end, on the box's top edge", NP.place(80, low, nil) == [12, 266])

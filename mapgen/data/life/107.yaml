@@ -1,0 +1,2 @@
+# Who lives on map 107.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LILLIPUP, at: [10, 11], does: flies, path: [[10, 11]], face: left, shy: 3, turns: false, why: "came in a crate, on the Tuesday boat, and the label had run.  It's been told nobody's coming.  It likes to keep an eye on the door all the same"}

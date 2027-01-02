@@ -1,0 +1,2 @@
+# Who lives on map 163.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGIKARP, at: [5, 7], does: flies, path: [[5, 7]], face: down, shy: 3, why: "in the washtub.  He's been told he's in with a chance"}
