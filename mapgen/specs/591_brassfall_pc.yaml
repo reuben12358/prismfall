@@ -2633,8 +2633,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("ACCORD BROADCAST — Brassfall Lock Station: Icefall Locks lift operating on auxiliary charge.
-        Travellers bound east for the Crown Road check lock clearance outside."))'
+    - script: 'pbMessage(_INTL("ACCORD BROADCAST: Brassfall Lock Station. Icefall lift runs on auxiliary charge."))
+
+        pbMessage(_INTL("Travellers bound east for the Crown Road should check lock clearance outside."))'
 - type: event
   name: Wardens Circular Board
   at:
@@ -2643,8 +2644,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Brassfall Lock Post: The Four Ways inn stands east past Coppice Ride.
-        Stock real-coin supplies in the lodge pantry before ascending the locks!"))'
+    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR: Brassfall Lock Post. The Four Ways inn stands east past Coppice Ride."))
+
+        pbMessage(_INTL("Stock real-coin supplies in the lodge pantry before climbing the locks!"))'
 - type: event
   name: Guest Rest Bench
   at:
@@ -2653,9 +2655,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"
 - type: event
   name: Guest Rest Bench East
   at:
@@ -2664,9 +2664,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"
 - type: event
   name: Lock Road Traveler
   at:
@@ -2679,9 +2677,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Climbing the Icefall Locks on foot is a haul, friend. If you've got an Electric-type — or a spare Cell Battery from
-      the old Sluiceworks — the lift-boy outside can wake the frozen Ice Elevator!
-    - And keep warm by the stove. Isenmar frost doesn't let go till you crest the top lock into Elowen.
+    - Climbing the Icefall Locks on foot is a haul, friend.
+    - Bring an Electric-type, or a spare Cell Battery from the old Sluiceworks,
+    - and the lift-boy outside can wake the frozen Ice Elevator!
+    - Keep warm by the stove. Isenmar frost lingers till you crest the top lock into Elowen.
 - type: event
   name: Gale Post Clerk
   at:
@@ -2694,23 +2693,20 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Gale Post Clerk: Gale Post Express! A letter arrived from Elowen with your name on it — green ink, and three exclamation
-      marks on the envelope.'
-    - '"\PN!!! Uncle Rowan was invited to Meridian''s gala in Lumen (the TENTH YEAR OF LIGHT, with AIRSHIPS) and he''s got
-      Warden business, again, so he gave me his invitation and said, ''Go and eat their little cakes for me, Juno. All of
-      them.''"'
-    - '"He''s never once missed a chance to tell Meridian what he thinks of them. I think he''s being nice to me. He''s been
-      very nice to me lately. It''s a bit worrying."'
-    - '"I''m coming down the Prism Falls road. Meet me at the Four Ways on the Crown Road? It''s the inn with the signpost
-      that points at four kingdoms. You can''t miss it. FOUR KINGDOMS. — Juno"'
+    - 'Gale Post Clerk: Gale Post Express! A letter came from Elowen with your name on it.'
+    - 'Gale Post Clerk: Green ink, and three exclamation marks on the envelope.'
+    - '"\PN!!! Verdance got invited to the Directorate''s gala in Lumen (with AIRSHIPS!)"'
+    - '"Warden business came up, so they handed me the pass: ''Eat their little cakes, Juno.''"'
+    - '"All of them. Honestly, everyone''s been way too nice to me lately. It''s a bit worrying."'
+    - '"I''m taking the Prism Falls road. Meet me at the Four Ways inn on the Crown Road?"'
+    - '"The signpost points at four kingdoms. You can''t miss it. FOUR KINGDOMS. - Juno"'
     - '"P.S. The Spewpa evolved. It''s a Vivillon now, and it''s still rude."'
     - if: $game_variables[125] < 1
       then:
       - var:
         - CH5_STEP
         - 1
-      - script: pfm_quest(:ch5_eighteen_roads, "Eighteen Roads", "Meet Juno at the Four Ways on Wallshadow Row, then go on
-          to Lumen.")
+      - script: pfm_quest(:ch5_eighteen_roads, "Eighteen Roads", "Meet Juno at the Four Ways on Wallshadow Row, then go on to Lumen.")
       else: []
     - selfswitch:
       - A
@@ -2723,8 +2719,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Gale Post Clerk: No fresh mail from Elowen yet. The Four Ways inn is east over the Icefall Locks and along Coppice
-      Ride!'
+    - 'Gale Post Clerk: No fresh mail from Elowen yet.'
+    - 'Gale Post Clerk: The Four Ways inn lies east over the Icefall Locks past Coppice Ride!'
 - type: event
   name: Lockmaster's Mate
   at:
@@ -2737,7 +2733,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Lockmaster''s Mate: The Directorate pays the lock crews in vouchers, so half the town relies on this lodge''s real-coin provision pantry when winter hits.'
+    - 'Lockmaster''s Mate: The Directorate pays the lock crews in vouchers.'
+    - 'Lockmaster''s Mate: Half the town relies on this lodge''s real-coin pantry in winter.'
 take_events:
 - template: pokecenter
   name: Nurse

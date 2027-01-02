@@ -50,7 +50,7 @@ import render as R
 
 
 # Canonical real-coin stock for Brassfall's built-in wall-backed timber provision pantry
-# (Meridian's company store outside only takes scrip!)
+# (Directorate company store outside only takes scrip!)
 BRASSFALL_ITEMS = [
     'POKEBALL', 'GREATBALL', 'NETBALL',
     'SUPERPOTION', 'HYPERPOTION',
@@ -765,7 +765,8 @@ def build_all_14():
     s0, s1, s2 = anc['npc_spots']
     lucent_screen_ruby = (
         'if $game_switches[137]\n'
-        '  pbMessage(_INTL("ACCORD BROADCAST: ◆ SEISMIC ALERT ◆ Tremors recorded on all eighteen Imprints. Coastal recession reported off Zenith."))\n'
+        '  pbMessage(_INTL("ACCORD BROADCAST: ◆ SEISMIC ALERT ◆ Tremors logged on all seventeen Plates."))\n'
+        '  pbMessage(_INTL("Coastal recession has been reported off Zenith."))\n'
         'elsif $game_variables[134].to_i >= 8\n'
         '  pbMessage(_INTL("Director Orin Vey (Screen): \'If any Directorate contractor acted outside the charter, they acted alone. A full tribunal review is underway.\'"))\n'
         '  pbMessage(_INTL("TICKER: ◆ DIRECTORATE APPROVAL +4 · \'DIRECTOR\'S CANDOUR PRAISED\' ◆"))\n'
@@ -926,8 +927,8 @@ def build_all_14():
                         'move': 'fixed',
                         'commands': [
                             'Gale Post Clerk: Gale Post Express! A letter arrived from Elowen with your name on it — green ink, and three exclamation marks on the envelope.',
-                            '"\\PN!!! Uncle Rowan was invited to Meridian\'s gala in Lumen (the TENTH YEAR OF LIGHT, with AIRSHIPS) and he\'s got Warden business, again, so he gave me his invitation and said, \'Go and eat their little cakes for me, Juno. All of them.\'"',
-                            '"He\'s never once missed a chance to tell Meridian what he thinks of them. I think he\'s being nice to me. He\'s been very nice to me lately. It\'s a bit worrying."',
+                            '"\\PN! Someone passed along an invite to the Directorate gala in Lumen (with AIRSHIPS!)"',
+                            '"Said to go eat their little cakes for him, every last one. Suspiciously nice lately."',
                             '"I\'m coming down the Prism Falls road. Meet me at the Four Ways on the Crown Road? It\'s the inn with the signpost that points at four kingdoms. You can\'t miss it. FOUR KINGDOMS. — Juno"',
                             '"P.S. The Spewpa evolved. It\'s a Vivillon now, and it\'s still rude."',
                             {
@@ -992,7 +993,8 @@ def build_all_14():
                 "Gale Post Clerk: Mail bound for Duneholt rides north along the Rib Road; everything south heads back across the Brass Dunes toward Lumen.",
             ]),
             _npc('Off-Duty Rail Ganger', t1, 'NPC 18', 'right', [
-                "Rail Ganger: Three times Meridian laid brass track across the dunes, and three times the sand swallowed it whole.",
+                "Rail Ganger: Three times the Directorate laid brass track across the dunes.",
+                "Rail Ganger: Three times the sand swallowed it whole.",
                 "Rail Ganger: At least the Pokémon Center's shaded lounge never runs short of water — best rest stop between Candle Down and Duneholt!",
             ]),
             _npc('Caravan Scout', t2, 'NPC 20', 'up', [

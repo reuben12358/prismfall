@@ -188,12 +188,16 @@ def build_190():
         at(ev('Door 191', page(["A steel shutter. The red light over it says NO POWER."], tile=P1('lm_pdoor')),
               page([{'se': 'Door exit'}, {'transfer': {'map': 191, 'x': 13, 'y': 23, 'dir': 'up'}}], tile=P1('lm_pdoor_open'),
                    cond={'switch': S320}, trigger='touch')), 10, 5),
-        at(ev('Gym Guide', page([N('Gym Guide', "The Circuit Gym! Electric-types on the Neon Grid. Ground-types laugh at Rook. He knows. He's made three videos about it."),
-                                  N('Gym Guide', "The puzzle's power: turn the nodes, light the doors. The tees split power three ways, so make sure the third way's a wall. And never, ever light the camera lamp. Rook's camera is the alarm.")],
+        at(ev('Gym Guide', page([N('Gym Guide', "The Circuit Gym! Electric-types on the Neon Grid."),
+                                  N('Gym Guide', "Ground-types laugh at Rook. He knows. He's made three videos about it."),
+                                  N('Gym Guide', "The puzzle's power: turn the nodes, light the doors. Tees split power three ways."),
+                                  N('Gym Guide', "Make sure the third way's a wall, and never light the camera lamp. It's the alarm.")],
                                  sprite='NPC 21', d='down')), 6, 11),
         HK.apprentice('Spark', SPARK, 3, 12, 'g4_190', "I'm Spark! I hold Rook's spare cables. Want a hint?"),
         at(ev('Rotom drone', page(["Rotom: Bzzt! Chat says turn the sideways ones. Chat is, for once, right."], tile=P1('lm_drone'))), 14, 12),
-        at(sign('Studio sign', "THE CIRCUIT GYM - WARDEN: ROOK CALDER - LIVE EVERY NIGHT AT NINE - PLEASE DO NOT LICK THE WIRES.", post=False), 7, 5),
+        at({'type': 'sign', 'name': 'Studio sign', 'post': False, 'commands': [
+            "THE CIRCUIT GYM. WARDEN: ROOK CALDER.",
+            "LIVE EVERY NIGHT AT NINE. PLEASE DO NOT LICK THE WIRES."]}, 7, 5),
     ]
     for t in TRAINERS[190]:
         e = trainer_if(*t)
@@ -458,7 +462,9 @@ def build_192():
     E += [gate, core, alarm,
           {'type': 'warp', 'name': 'To the Breadboard Hall', 'at': [6, 27], 'to': {'map': 191, 'x': 20, 'y': 6, 'dir': 'down'}, 'se': 'Door exit'},
           HK.apprentice('Spark', SPARK, 3, 24, 'g4_192', "Rook lends you his drone in here. Don't drop it. He'll cry on stream."),
-          sign('Warning', "LIVE WIRE HALL. STRIPS CARRY CURRENT WHEN THE BOARD IS POWERED. ROTOM IS NOT A TOY. (ROTOM IS A WIRE.)", post=False)]
+          {'type': 'sign', 'name': 'Warning', 'post': False, 'commands': [
+              "LIVE WIRE HALL. STRIPS CARRY CURRENT WHEN THE BOARD IS POWERED.",
+              "ROTOM IS NOT A TOY. (ROTOM IS A WIRE.)"]}]
     E[-1]['at'] = [9, 5]
     for t in TRAINERS[192]:
         e = trainer_if(*t)
@@ -580,12 +586,14 @@ def build_193():
     m.keep_clear |= {(x, 13) for x in range(1, 20)}
     SPL = CI.S_SPLICE
     juno = 'JUNO'
-    cradle_lines = ["PLATE CRADLE: A cradle of brass and crystal on a plinth, where the Zap Plate should sit. It's cold and dusty—a thick Directorate cable runs past it straight down toward the Vault.",
-                    P(juno, 'neutral', "...Where's the Plate? Uncle Rowan's sits in the Heartgarden where anyone can see it. It's warm. It hums at you."),
-                    P(juno, 'sad', "This is just a chair nobody sits in.")]
+    cradle_lines = ["PLATE CRADLE: A brass-and-crystal plinth where the Zap Plate should sit.",
+                    "It's cold and dusty. A thick Directorate cable runs past it straight toward the Vault.",
+                    "A brass inspection tag hangs from the cable: 'REDIRECTED TO SPIRE VAULT. DIRECTORATE ORDER.'",
+                    "The empty cradle feels colder than the rest of the arena."]
     m.put('lm_cradle_cold', 5, 14)
     cradle = ev('Plate cradle', page(cradle_lines)); cradle['at'] = [5, 15]
-    splice = ev('Splice node', page(["You turn the last node onto the Spire main. The arena door opens. In the corner of the ceiling, the drone's red light has been on the whole time.",
+    splice = ev('Splice node', page(["You turn the last node onto the Spire main. The arena door clicks open.",
+                                     "In the corner of the ceiling, the drone's red light has been on the whole time.",
                                      {'switch': [SPL, True]}, {'se': 'Battle ball shake'},
                                      "PA (Rook): Rotom. Cut the feed. ...That bit's not for chat, buddy. Cut it."],
                                     tile=P1('lm_splice')),

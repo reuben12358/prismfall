@@ -140,17 +140,21 @@ def build_133():
     E = []
     _warp_strip(E, 'Exit to Briarwick', [(8, 15), (9, 15), (10, 15)], 120, 58, 43, 'down', se='Door exit')
     E.append(B6C._npc('Master Spinner Maren', [7, 6], 'NPC 11', 'right', [
-        "Master Spinner: Easy on the floor-boards, traveler — this old frame is the original Spindle of Briarwick.",
-        "Master Spinner: Before the Loomhouse ever took a Warden's oath, every thread for Elowen's banners was spun right beneath these rafters.",
-        "Master Spinner: When the Glasswood creeps in, the silk holds its tension better than iron. Listen close and you can hear the whole forest humming through the weft.",
+        "Master Spinner: Easy on the floor-boards, traveler. This old frame is Briarwick's original Spindle.",
+        "Master Spinner: Before the Loomhouse ever took a Warden's oath, this hall clothed all of Elowen.",
+        "Master Spinner: Every thread for the province's banners was spun right beneath these rafters.",
+        "Master Spinner: When the Glasswood creeps in, good silk holds its tension better than iron.",
+        "Master Spinner: Listen close and you can hear the whole forest humming right through the weft.",
     ]))
     E.append(B6C._npc('Spindle Apprentice', [12, 12], 'NPC 06', 'left', [
-        "Apprentice: Warden Tamsin still stops in after dusk to check the tension pegs. She says a slack warp makes for a sloppy battle!",
+        "Apprentice: Warden Tamsin still stops in after dusk to check the tension pegs.",
+        "Apprentice: She says a slack warp always makes for a sloppy battle!",
     ]))
     E.append({
         'type': 'event', 'name': 'Great Spindle Loom', 'at': [9, 5],
         'pages': [{'trigger': 'action', 'commands': [
-            "THE GREAT SPINDLE — An ancient cedar-and-brass loom wound with luminous moth-silk skeins from Gossamer Wood.",
+            "THE GREAT SPINDLE: An ancient cedar-and-brass loom wound with luminous moth-silk skeins.",
+            "Every skein comes straight from Gossamer Wood.",
             "Carved along the beam: 'Hold the warp steady, and even glass cannot snap the thread.'",
         ]}],
     })

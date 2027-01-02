@@ -2639,8 +2639,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("ACCORD BROADCAST — Mirefen Sump Station: Sulfur mist rising over the lower boardwalks. Gutterfall
-        lift service running on half-hour intervals."))'
+    - script: 'pbMessage(_INTL("ACCORD BROADCAST: Mirefen Sump Station. Sulfur mist rising over lower boardwalks."))
+
+        pbMessage(_INTL("Gutterfall lift service is running on half-hour intervals."))'
 - type: event
   name: Wardens Circular Board
   at:
@@ -2649,8 +2650,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Nadir Sump Branch: Corvin Mott''s Infirmary and Mirefen Gym sit along
-        the upper piers. Carry Antidotes!"))'
+    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR (Nadir Sump): Corvin Mott''s Infirmary and Mirefen Gym are open."))
+
+        pbMessage(_INTL("Both sit along the upper piers. Carry plenty of Antidotes!"))'
 - type: event
   name: Guest Rest Bench
   at:
@@ -2659,9 +2661,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"
 - type: event
   name: Guest Rest Bench East
   at:
@@ -2670,9 +2670,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"
 - type: event
   name: Sump Ferryhand
   at:
@@ -2685,7 +2683,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Ferryhand: Best cup of wormwood tea in Nadir''s right on this stove. Keeps the copper taste out of your lungs.'
+    - 'Ferryhand: Best cup of wormwood tea in Nadir sits right on this stove.'
+    - 'Ferryhand: Keeps the copper taste right out of your lungs.'
 - type: event
   name: Marsh Botanist
   at:
@@ -2698,8 +2697,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Corvin's Corrosive Mire field makes Poison moves sting even Steel-types — and Fairies wilt fast down there.
-    - Bring Ground or Psychic moves, or clear the gas with a strong Fire attack if you want to turn the Mire into dry Wasteland!
+    - Corvin's Corrosive Mire makes Poison sting even Steel-types, and Fairies wilt fast.
+    - Bring Ground or Psychic moves, or hit the gas with Fire to burn it to Wasteland!
 - type: event
   name: Gale Post Clerk
   at:
@@ -2712,13 +2711,10 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Gale Post Clerk: Gale Post — Mirefen Sump Branch! Waterproof satchels only down here.'
-    - 'Gale Post Clerk: A sealed note just came down the Gutterfall lift from Professor Larch at Tidewatch:'
-    - '"Mirefen: trust Corvin Mott''s medicine, ignore his bedside manner, and do NOT touch the pastel peaches on the lower
-      walkway. — I.L."'
-    - selfswitch:
-      - A
-      - true
+    - 'Gale Post Clerk: Mirefen Sump Branch! Waterproof satchels only down here.'
+    - 'Gale Post Clerk: A sealed note just came down the Gutterfall lift from Prof. Larch:'
+    - '"Mirefen: trust Corvin Mott''s medicine and ignore his bedside manner."'
+    - '"And do NOT touch the pastel peaches on the lower walkway. Signed, I.L."'
   - cond:
       self: A
     graphic:
@@ -2727,7 +2723,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Gale Post Clerk: Dispatches for Ashkaar go east over Leechman''s Walk once the sulfur fog lifts. Safe travels!'
+    - 'Gale Post Clerk: Mail for Ashkaar crosses Leechman''s Walk once the sulfur fog lifts.'
+    - 'Gale Post Clerk: Safe travels out there!'
 take_events:
 - template: pokecenter
   name: Nurse

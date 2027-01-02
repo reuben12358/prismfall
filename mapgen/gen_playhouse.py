@@ -98,21 +98,25 @@ def main():
           {'type': 'event', 'name': 'House count', 'at': [0, 1], 'pages': [{'trigger': 'parallel', 'commands': [
               {'script': 'pf_audience_sync'}, {'raw': [116, []]}]}]},
           {'type': 'npc', 'name': 'Usher', 'at': list(A['usher']), 'sprite': 'trainer_GENTLEMAN', 'dir': 'down', 'commands': [
-              "Usher: Ah, our challenger! Tonight's bill: Dorian Pell, in person. Through the doors, up the aisle, onto the stage.",
-              {'script': 'pbMessage(_INTL("Usher: And tonight we have {1}. Everyone you shake hands with in Saltmere ends up in a seat, you know. It\'s that sort of town.", pf_house_name))'},
+              "Usher: Ah, our challenger! Tonight's bill: Dorian Pell, in person.",
+              "Usher: Through the doors, up the aisle, and right onto the stage.",
+              {'script': 'pbMessage(_INTL("Usher: And tonight we have {1}. It\'s that sort of town.", pf_house_name))'},
+              "Usher: Everyone you shake hands with in Saltmere ends up in a seat, you know.",
               "Usher: The cast may want a word on your way. Actors. They always want a word."]},
           {'type': 'npc', 'name': 'Gym guide', 'at': list(A['guide']), 'sprite': 'NPC 01', 'dir': 'left', 'commands': [
               "Gym Guide: Your first Warden! Dorian uses Normal-types, on the Grand Stage field.",
-              "Gym Guide: Here's the trick of a field: the house loves a show. Sound moves and dances get a cheer, and the cheer makes "
-              "the next move hit harder. It works for you too.",
-              "Gym Guide: Normal-types don't fear much. Fighting-types, they fear. Rock shrugs them off. And Ghosts just don't care, "
-              "which Dorian finds very rude."]},
+              "Gym Guide: Here's the trick of a field: the house loves a show. Sound moves and dances get a cheer.",
+              "Gym Guide: That cheer makes the next move hit harder, and it works for you too.",
+              "Gym Guide: Normal-types don't fear much. Fighting-types, they fear. Rock shrugs them off.",
+              "Gym Guide: And Ghosts just don't care at all, which Dorian finds very rude."]},
           {'type': 'npc', 'name': 'Lady', 'at': list(A['lady']), 'sprite': 'trainer_LADY', 'dir': 'right',
            'text': "I come every night. Every. Night. He has never once taken a bow the same way twice."},
           {'type': 'npc', 'name': 'Box office', 'at': list(A['clerk']), 'sprite': 'NPC 12', 'dir': 'down', 'commands': [
               "Box Office: Challengers go in free. Everyone else pays. Dorian says a challenger IS the show."]},
           {'type': 'npc', 'name': 'Theatregoer 1', 'at': [14, 8], 'sprite': 'trainer_BEAUTY', 'dir': 'left',
-           'text': "We saw the matinee. He did the whole second act as a Ditto. Nobody knew what was happening. It was wonderful."},
+           'commands': [
+               "We saw the matinee. He did the whole second act as a Ditto.",
+               "Nobody knew what was happening. It was wonderful."]},
           {'type': 'npc', 'name': 'Theatregoer 2', 'at': [15, 8], 'sprite': 'trainer_GENTLEMAN', 'dir': 'left',
            'text': "Dear, the challenger is HERE. Stop talking about the Ditto."},
           {'type': 'npc', 'name': 'Theatregoer 3', 'at': [7, 9], 'sprite': 'NPC 08', 'dir': 'up',
@@ -120,11 +124,19 @@ def main():
           {'type': 'npc', 'name': 'Theatregoer 4', 'at': [19, 12], 'sprite': 'trainer_PAINTER', 'dir': 'right',
            'text': "I'm sketching the audience. Nobody ever sketches the audience. They make the better faces."},
           {'type': 'npc', 'name': 'Theatregoer 5', 'at': [4, 12], 'sprite': 'NPC 16', 'dir': 'right',
-           'text': "Sound moves get a cheer in there. My Jigglypuff got a standing ovation once. Then everyone fell asleep."},
-          sign('Old poster', (21, 5), 'An old poster, under the others. A title has been pasted over, years ago. Where the paste has lifted, two letters show through: "...ED K..."'),
-          sign('Poster: The Lady in Red', (7, 5), 'A poster: "THE LADY IN RED. Dorian Pell, Rosalind Vane. Held over by popular demand." (Popular demand: D. Pell.)'),
+           'commands': [
+               "Sound moves get a cheer in there. My Jigglypuff got a standing ovation once.",
+               "Then everyone fell asleep."]},
+          sign('Old poster', (21, 5), [
+              'An old poster, layered beneath the others. A title was pasted over years ago.',
+              'Where the paste has lifted, two letters show through: "...ED K..."']),
+          sign('Poster: The Lady in Red', (7, 5), [
+              'A poster: "THE LADY IN RED. Dorian Pell, Rosalind Vane."',
+              '"Held over by popular demand." (Popular demand: D. Pell.)']),
           sign('Poster: Rain Fall', (3, 5), 'A poster: "RAIN FALL. A comedy in one wet act. Umbrellas will not be provided."'),
-          sign('Poster: The Loyal Three', (17, 5), 'A poster: "THE LOYAL THREE - the Festival-year companion piece to the Pageant of the Prismfall. Three faithful hounds! One wicked Ogre! Bring the children!"')]
+          sign('Poster: The Loyal Three', (17, 5), [
+              'A poster: "THE LOYAL THREE, the Festival-year companion to the Pageant of the Prismfall."',
+              '"Three faithful hounds! One wicked Ogre! Bring the children!"'])]
     d = head(150, 'Pell Playhouse - Lobby', 147, {'metadata': dict(M, SnapEdges=True)}); d.update(h.write(150, [tuple(e['at']) for e in ev if e.get('at')])); d['events'] = ev; docs.append(d)
 
     # ---------------------------------------------------------------- 154 Auditorium (GYM 1; art pass 2026-11-19)
@@ -201,7 +213,7 @@ def main():
     LINES = ["Shh! It's about to start.", "Is he on yet? Is that him? That's the curtain. I knew that.",
              "Third night running. I know every line. Don't tell him.", "Sound moves get a cheer in here. Watch the crowd when someone sings.",
              "The footlights make everyone look braver. Even me.", "I came for the chandelier, honestly.",
-             "My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.",
+             "My seat's the best in the house. Every seat is. He printed that right on the tickets.",
              "Psst. If you're the challenger: he hates being boring more than he hates losing."]
     # SPINE Rev 19: the Saltmere audience (V313 STAGE_AUDIENCE; plugins/Prismfall Puzzles/007_Puzzles_SaltmereCrowd.rb).
     # Three layers: ten regulars who are always in; every townsperson you met, in their own seat by the aisle (event
@@ -253,8 +265,10 @@ def main():
     for i, (x, y, spr) in enumerate(((6, 13, 'NPC 05'), (8, 14, 'NPC 18'), (16, 13, 'NPC 20'), (18, 14, 'NPC 03'), (21, 13, 'NPC 22'))):
         ev.append({'type': 'event', 'name': 'Musician %d' % i, 'at': [x, y], 'pages': [{'graphic': {'sprite': spr, 'dir': 'down'}}]})
     ev.append({'type': 'npc', 'name': 'Conductor', 'at': [10, 15], 'sprite': 'trainer_GENTLEMAN', 'dir': 'up', 'commands': [
-        "Conductor: The orchestra is tuning. Someone in the brass is playing the Wingull Shanty, very quietly, as a joke.",
-        "Conductor: When Dorian's Pokémon sing, we play under them. The house goes wild for it. It's in the field notes, apparently."]})
+        "Conductor: The orchestra is tuning up. Someone in the brass is playing the Wingull Shanty.",
+        "Conductor: Very quietly, as a joke. I can still hear them.",
+        "Conductor: When Dorian's Pokémon sing, we play under them and the house goes wild.",
+        "Conductor: It's in the field notes, apparently."]})
     for i, (x, y, spr) in enumerate(((2, 5, 'trainer_LADY'), (22, 5, 'trainer_GENTLEMAN'))):
         ev.append({'type': 'npc', 'name': 'Box %d' % i, 'at': [x, y], 'sprite': spr, 'dir': 'down',
                    'text': "Opera glasses glint in the box."})
@@ -273,8 +287,10 @@ def main():
                say('DORIAN', 'deadpan', "One night only. The best kind.")]},
            {'if': 'pf_audience > 0', 'then': [{'script': 'n = pf_audience * 150\n$player.money += n\npbMessage(_INTL("The box office sends up your share of the takings: ${1}.", n.to_s_formatted))'}]},
            {'script': 'pbReceiveItem(:TM10)'},
-           say('DORIAN', 'neutral', "Work Up. Every great performance begins before the curtain rises. Warm up well — the second act only gets louder."),
-           say('DORIAN', 'neutral', "That badge is the Accord's word that Pokémon up to level thirty will heed you. Briarwick's will let you cut the dead wood, when you've earned it. They have a man for that."),
+           say('DORIAN', 'neutral', "Work Up. Every great performance begins before the curtain rises."),
+           say('DORIAN', 'neutral', "Warm up well, darling. The second act only gets louder."),
+           say('DORIAN', 'neutral', "That badge is the Accord's word that Pokémon up to level thirty will heed you."),
+           say('DORIAN', 'neutral', "Briarwick's will let you cut the dead wood, when you've earned it. They have a man for that."),
            # the old story's Understudy; the story reboot (S195) gives its Eevee at the Travelling Octave's sixth voice instead
            {'if': '!(defined?(Prismfall::Reboot) && Prismfall::Reboot.act1?)', 'then': [
                "The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.",
@@ -302,7 +318,8 @@ def main():
              'then': ["Stagehand: Places! He won't come out till the curtain's up. That rope, there. Give it a good haul."],
              'else': ["Stagehand: Break a leg. Not literally. He gets very upset about the paperwork."]}]},
         {'type': 'event', 'name': 'Dressing rooms', 'at': [22, 10], 'pages': [{'commands': [
-            'A door in the wings, gilt letters on black: "DRESSING ROOMS. Company only." Someone inside is warming up: "Mi-mi-mi-MEE."']}]},
+            'A door in the wings, gilt letters on black: "DRESSING ROOMS. Company only."',
+            'Someone inside is warming up: "Mi-mi-mi-MEE."']}]},
         {'type': 'event', 'name': 'Dorian', 'at': [dx, dy], 'pages': [
             {'graphic': {'tile': MG(4689)}},
             {'cond': {'var': ['STAGE_CURTAIN', 1]}, 'graphic': {'sprite': 'trainer_GENTLEMAN', 'dir': 'down'}, 'commands': [
@@ -310,8 +327,10 @@ def main():
                     {'if': NRB, 'then': ["Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He may have."]},
                     say('DORIAN', 'happy', "Enter, stage left, our brave challenger! To thunderous applause!"),
                     {'if': NRB, 'then': ["The audience applauds, thunderously."]},
-                    say('DORIAN', 'neutral', "Your first Warden. Your first field. Your first audience. I envy you, darling. You only get one of each."),
-                    say('DORIAN', 'smug', "On my stage the house loves a show. Sing, dance, dazzle them, and they'll carry you. Bore them, and they'll let you fall."),
+                    say('DORIAN', 'neutral', "Your first Warden. Your first field. Your first audience."),
+                    say('DORIAN', 'neutral', "I envy you, darling. You only ever get one of each."),
+                    say('DORIAN', 'smug', "On my stage the house loves a show. Sing, dance, dazzle them, and they'll carry you."),
+                    say('DORIAN', 'smug', "Bore them, and they'll let you fall."),
                     say('DORIAN', 'happy', "Shall we give them something to remember?")]},
                 {'if': 'pf_house_stage >= 3', 'then': [
                     say('DORIAN', 'shocked', "...A FULL house. Darling, did you shake every hand in Saltmere? They're here for YOU."),
@@ -327,19 +346,20 @@ def main():
                 {'if': RB, 'then': [say('DORIAN', 'happy', "Briarwick's up the Weavers' Road, darling. Take a bow on your way out.")],  # filler (Gemini)
                  'else': [say('DORIAN', 'happy', "Rehearsal at the Lantern Theatre, darling! Opening night at eight!")]},
                 {'if': 'pfm_gym_won?(:LEADER_TAMSIN)', 'then': [
-                    say('DORIAN', 'smug', "And a second badge! Then the old stage-left wing is yours. The revolve back there hasn't turned since "
-                        "my debut. Get it through all three acts."),
+                    say('DORIAN', 'smug', "And a second badge! Then the old stage-left wing is yours."),
+                    say('DORIAN', 'smug', "The revolve back there hasn't turned since my debut. Get it through all three acts."),
                     say('DORIAN', 'smug', "There's a prompt-book in the prop room I'd rather you found than the Crown's inspectors.")]}]}]},
         {'type': 'event', 'name': 'Stage-left wing', 'at': [wx, wy], 'pages': [{'trigger': 'touch', 'commands': [
             {'if': 'pfm_gym_won?(:LEADER_TAMSIN)', 'then': [
                 {'se': 'Door exit'}, {'transfer': {'map': 151, 'x': P.STAGE_AT['exit'][0], 'y': P.STAGE_AT['exit'][1] - 1, 'dir': 'up'}}],
-             'else': ['A door in the wings, chalked: "OLD REVOLVE - CREW ONLY. Come back with a second badge, darling. - D.P."']}]}]},
+             'else': ['A door in the wings, chalked: "OLD REVOLVE. CREW ONLY."',
+                      '"Come back with a second badge, darling. Signed, D.P."']}]}]},
         {'type': 'event', 'name': 'Field Notes', 'at': [0, 1], 'pages': [    # the first field's pop-up, once, on the first step up the aisle
             {'trigger': 'parallel', 'commands': [
                 {'if': '!pfm?(:fn_grand_stage) && $game_player.y <= %d && !$game_temp.message_window_showing' % (T['start'][1] - 1), 'then': [
                     {'script': 'pfm_set(:fn_grand_stage)'},
-                    "FIELD NOTES: GRAND STAGE - the audience reacts. Sound moves and dances earn applause, and applause lifts the next move. "
-                    "Nothing on this stage is real, which is the point.",
+                    "FIELD NOTES: GRAND STAGE. The audience reacts to sound moves and dances with applause.",
+                    "Applause lifts the next move. Nothing on this stage is real, which is the point.",
                     {'if': NRB, 'then': ["Larch, in the margin: 'Saltmere. The one place I never worry about you. Don't make me start.'"]}]},
                 {'wait': 6}]}]},
         {'type': 'event', 'name': 'Juno reveal', 'at': [0, 0], 'pages': [   # Juno comes into the stalls once one actor is beaten
@@ -401,22 +421,24 @@ def main():
                         {'script': 'pfp_fail(:pb_stage, "You can\'t call a cue from here: the rope only reaches the painted mark.")'}],
                      'else': [{'if': 'pbGet(%d) == %d' % (P.V_SCENE, n), 'then': ['The stage is already set for %s.' % scene], 'else': [
                          {'var': [P.V_SCENE, n]}, {'se': 'Door exit'}, {'raw': [225, [2, 8, 12]]}, {'wait': 12},
-                         'Cue: %s! The revolve groans round, and the whole set changes.' % scene]}]}]}]})
+                         'CUE: %s! The revolve groans round, and the whole set changes.' % scene]}]}]}]})
             elif ch in 'LK':
                 lx, ly = P.find(P.LOFT, ch)[0]
                 ev.append({'type': 'warp', 'name': 'Ladder %s' % ch, 'at': [x, y], 'to': {'map': 152, 'x': lx, 'y': ly + 1, 'dir': 'down'}})
     ev += [
         {'type': 'event', 'name': 'Upstage door', 'at': list(A['goal']), 'pages': [{'trigger': 'touch', 'commands': [
             {'if': '!pfm?(:backstage_done)', 'then': [
-                "Behind the dais, a prop room no one has opened in years. On the throne's cushion: an old Pageant prompt-book. "
-                "Every line about the old capital has been struck out in red. In the margin, in Dorian's hand: \"The stage tells the truth the throne won't.\"",
+                "Behind the dais lies a prop room no one has opened in years.",
+                "On the throne's cushion rests an old Pageant prompt-book.",
+                "Every line about the old capital has been struck out in red ink.",
+                'In the margin, in Dorian\'s hand: "The stage tells the truth the throne won\'t."',
                 {'script': 'pfm_item(:MAGICALSEED, 2, "Magical Seed")'}, {'script': 'pfm_item(:PPUP, 1, "PP Up")'},
                 {'script': 'pfm_set(:backstage_done)'}]},
             {'se': 'Door exit'}, {'transfer': {'map': 154, 'x': P.THEATRE_AT['wing'][0], 'y': P.THEATRE_AT['wing'][1] + 1, 'dir': 'down'}}]}]},
         {'type': 'warp', 'name': 'To the auditorium', 'at': list(A['exit']), 'to': {'map': 154, 'x': P.THEATRE_AT['wing'][0], 'y': P.THEATRE_AT['wing'][1] + 1, 'dir': 'down'}},
         K.apprentice('Pip', 'NPC 07', A['pip'][0], A['pip'][1], 'pb_stage', "Stage manager Pip. I can strike the whole set, loft and all, back to work lights."),
         trainer(A['ferdie'], 'JUGGLER', 'Pierrot', 2, 'right', "Act One! I drown beautifully. Watch!", "Glub.", cond={'var': ['STAGE_SCENE', 1]}),
-        trainer(A['rosalind'], 'LADY', 'Odette', 2, 'right', "Act Two: the Forest. I play a tree with opinions.", "Timber.", cond={'var': ['STAGE_SCENE', 2]}),
+        trainer(A['rosalind'], 'LADY', 'Odette', 2, 'right', "Act Two, the Forest! I play a tree with opinions.", "Timber.", cond={'var': ['STAGE_SCENE', 2]}),
         trainer(A['crewe'], 'GENTLEMAN', 'Reginald', 2, 'left', "Act Three! Kneel before the Gilded King's understudy's understudy!", "Long live... you, I suppose.",
                 cond={'var': ['STAGE_SCENE', 3]})]
     d = head(151, 'Pell Playhouse Backstage - The Old Revolve', 150); d.update(h.write(151, [tuple(e['at']) for e in ev if e.get('at')])); d['events'] = ev; docs.append(d)
@@ -436,7 +458,8 @@ def main():
                 sc = '\n'.join('pfp_flip(%d)' % (P.S_A + i) for i in P.ROPE_FLATS[n])
                 ev.append({'type': 'event', 'name': 'Loft rope %d %s' % (n, 'L' if x < 12 else 'R'), 'at': [x, y], 'pages': [{'graphic': {'tile': CU('post_' + ('red', 'green', 'gold')[n - 1])}, 'commands': [
                     {'se': 'Door exit'}, {'script': sc},
-                    'Counterweight rope %d: flat%s. Whatever was on the stage flies up here, and whatever hung here drops back in.' % (n, (' ' + FL[n]) if n == 1 else ('s ' + FL[n]))]}]})
+                    'Counterweight rope %d: flat%s.' % (n, (' ' + FL[n]) if n == 1 else ('s ' + FL[n])),
+                    'Whatever stood on the stage flies up here, and whatever hung here drops back in.']}]})
             elif ch in 'LK':
                 sx, sy = P.find(S, ch)[0]
                 h.put(MG(3151), x, y, 1)
@@ -476,7 +499,8 @@ def main():
         {'type': 'event', 'name': 'Prop chest', 'at': [T['chest'][0] + ox, T['chest'][1] + oy], 'pages': [
             {'graphic': {'sprite': 'Object ball'}, 'commands': [
                 {'script': 'pfm_item(:MAGICALSEED, 2, "Magical Seed")'}, {'script': 'pfm_item(:PPUP, 1, "PP Up")'},
-                "Under the seeds: the old Crown prop. Its paste jewels are long gone, but the centre stone is real, and whole.", {'script': 'pfm_set(:old_crown_prop)'},
+                "Tucked beneath the seeds lies the old Crown prop. Its paste jewels are long gone.",
+                "The centre stone, though, is real, and whole.", {'script': 'pfm_set(:old_crown_prop)'},
                 {'switch': ['STAGE_TRAP_DONE', True]}, {'selfswitch': ['A', True]}]},
             {'cond': {'self': 'A'}}]},
         K.apprentice('Old Joss', 'NPC 11', T['joss'][0] + ox, T['joss'][1] + oy, 'pb_trap', "Old Joss. I built the revolve. Dizzy? I'll wind it back."),

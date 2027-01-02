@@ -88,7 +88,9 @@ events:
   name: Union board
   at: [5, 12]
   post: false
-  text: 'EBBMOUTH DOCKERS'' UNION, LOCAL 3. TIDELOCK GYM. WARDEN: M. REYES. NO SWIMMING IN THE LOCKS DURING A CHANGE OF WATER.'
+  commands:
+  - 'EBBMOUTH DOCKERS'' UNION, LOCAL 3. TIDELOCK GYM. WARDEN: M. REYES.'
+  - NO SWIMMING IN THE LOCKS DURING A CHANGE OF WATER.
 - type: event
   name: Practice raft 2,9
   at: [2, 9]

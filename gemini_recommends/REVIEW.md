@@ -7135,6 +7135,37 @@ Applied `71` verified exact patches across all `7` layout `.py` files (`mirefen_
 ### 107.4 Verification (`EXIT 0` All Gates)
 `ast.parse` (`7/7`), `yaml.safe_load` (`33/33`), `RubyVM::InstructionSequence.compile`, isolated sandbox puzzle proofs (`6/6` Gyms PASS), `mapgen/build.py --no-preview` (`33/33` built cleanly incl. built-map `g7_250`/`g7_foundry` proofs; partial-build byproducts reverted), `map_shape.py` (`EXIT 0`, `0` `.npy` touched), `doors.py --kind stuck noback mismatch --strict` (`stuck 0, noback 7 [known], mismatch 0`), `break_hunt.py` (`0 findings on 682 maps`), `banned_words.py` (`0`), `v8_spec.py --check && --theirs` (`0/0`), `check_brain.py --check` PASS.
 
+---
+
+## 108. Gemini — Wave 6: 70 Non-Natural Maps Polished & Rebuilt (ALL 28 Grand Pokémon Centers + Act I Gyms 1–4 + Act I Starter Interiors + `343` Tribunal Ward + `8` Showcase Interiors · `0` `.npy` / `story:` Touched) (2027-01-02)
+
+### 108.1 Eight More Showcase Interiors (`288, 306, 344, 345, 408, 591, 804, 910`)
+- **`344` Lucent Athenaeum Reading Hall:** Fixed `2×` live `"Octave"` → `"Travelling Choir"` on Vesper.
+- **`408` Cogsworth Clock Tower:** Fixed live `"Voss"` → `"Chairman Orin"` on Magnus.
+- **`591` Brassfall Grand PC:** Fixed live `"Uncle Rowan"` + `2× "Meridian"` in Juno's `cond=None` Gale Post letter.
+- **`804` Barrow of the Wardens:** Aligned Alcove E29 `"BLANK PLATE REPLICA"` → `"UNMARKED STONE REPLICA (Normal, AF 261)"`.
+- **`288`, `306`, `345`, `910`:** Cleared all remaining non-story em-dashes and `> 95c` overflows (`0` defects remaining; `story:` untouched).
+
+### 108.2 ALL 28 Grand Pokémon Centers Across Velmora (`13` City + `15` Outpost) + `343` Lucent Tribunal Ward
+- **13 City Grand PCs (`201, 221, 241, 261, 301, 321, 341, 361, 381, 401, 421, 441, 461` + `grand_pcs_phase2a.py` sync):** Cleared all `107` non-story defects (`0` dashes, `<= 95c` rendered incl. `{1}=12`), and fixed **4 live canon leaks**: `341` `Accord Broadcast Screen` (`VOSS/Director/Meridian/eighteen Imprints` → `ORIN/Chairman/Directorate/seventeen Plates`), `381` `Moor Wayfarer` (pre-reboot Vane boy → Rev 2.1 Gravenmoor Ysolde/hospice), `421` `Wardens Circular Board` (Nyx `"darling"` → `"love"`).
+- **15 Outpost Grand PCs (`182, 611, 631, 651, 671, 691, 711, 731, 751, 754, 771, 831, 851, 871, 891`):** Cleared every non-story em-dash and `> 95c` overflow (`0` remaining), fixed `182` `Director Orin Vey` → `Chairman Orin Vey`, `771` double-word bug (`"Inverse Field fields!"` → `"the Inverse Field!"`), `871` `Dragon-Rider Scout` → `Ember-Rider Scout`, and `891` (`"All eighteen kingdom delegations"` → `"All eighteen Warden delegations"` + removed raw `(884–886)` map IDs from player text).
+- **`343` Lucent Tribunal Ward (`+ lucent_town.py` sync):** Fixed **9 live canon leaks** (`4× Accord Broadcast Screen` `VOSS/Meridian/DIRECTOR'S/eighteen Plates` → `ORIN/Directorate/CHAIRMAN'S/seventeen Plates`, `Pamphlet Hawker` Rowan trial → Directorate summons, `Directorate Counsel` Director → Chairman, `Warden Coachman` Juno Budew/satchel; confirmed & preserved canon `Thane Eirik` and `Archseer Imre Dask`).
+
+### 108.3 Act I Gyms 1–4 (`130–134, 150–154, 170, 174, 190, 192, 193`) + Act I Starter Interiors (`101–108, 121–125, 143–145, 523, 526`)
+Applied `51` verified patches across `5` Python builders (`gen_loomhouse.py`, `gen_playhouse.py`, `p2_story_interiors.py`, `tidelock.py`, `circuit_gym.py`) and `9` YAML specs (`101, 121, 133, 143, 170, 174, 190, 192, 193`), regenerating `130` & `150` cleanly via `mapgen/build.py`:
+- **Metrics (`649` live non-story strings verified against live Ruby `013_Speech_NamePlate.rb`):** Dashes **`34 -> 0`**, `> 95c` overflows **`133 -> 0`** (max `95c`), live leaks **`6 -> 0`** (`tidelock.py` Meridian, `circuit_gym.py` Uncle Rowan, `121` Map `523` Bookshelf/Wenna/Bed, `143` Map `145` Chorus singer 2 `The Octave` → `The Travelling Choir`), `160/160` Ruby scripts compiled PASS.
+- **3 Live `NamePlate.person?` False-Positive UI Bugs Fixed** in `gen_playhouse.py` (`"Under the seeds:"`, `"Cue:"`, `"Act Two:"` were rendering bogus speaker nameplates!) + hidden `102` `take_events.prepend` `Mart Clerk` (`161c`) fixed.
+- **Built-map puzzle proofs ALL PASS:** `lh_lofts (132)`, `lh_canopy (131)`, `ph_theatre (154)`, `pb_stage (151+152)`, `pb_trap (153)`.
+
+### 108.4 Two P1 Live Bugs & P2 Catches Logged for Claude (Zero Claude Files Touched)
+1. **[P1 Live Bug — Logged on Kanban] Map `106` (`Ferrow Lighthouse Lamp Room`) — Banned `Hesper Vane` Autoruns on Rev 2.1:** `story_reboot_ch1.py:334` sets `CH1_STARTER_GOT`, unlocking `100` `Lighthouse door` (`FL_LIGHT`, note signed `"H.V."`), and `106` `Hesper Vane` (`story: new_story_lines`, `autorun`) is missing from `053_StoryReboot.rb RETIRED[106]`. Recommend adding `106 => ["Hesper Vane"]` to `RETIRED` and scrubbing `"H.V."` from `100` `Lighthouse door`.
+2. **[P1 Live Bug — Logged on Kanban] Map `523` (`Hale Farmhouse`) — Unretired Pre-Reboot `Bed` p1 Advances `STORY_CHAPTER = 2`:** `521_windfall_row` lets Rev 2.1 players reach `522` (`CH1_ORCHARD_DONE`) and `523`, where unretired `Bed` p1 runs the old Ch1→Ch2 overnight scene (`pfm_juno_join(:saltmere)`). Live text leaks were scrubbed safely without changing switches; recommend gating `Bed` p1 & `Wenna` p1 off on `S195`.
+3. **[P2 Polish Catches]:** `circuit_gym.py:613` base template says `"Volt Switch"`/`"level thirty-one"` vs live `193` `:TM57` (`Charge Beam`)/`"level forty-four"`; hardening `013_Speech_NamePlate.rb` `NOT_PEOPLE` with `seeds?`, `\bcue\b`, `Act (?:One|Two|Three|Four|Five)` prevents future bogus nameplates.
+
+### 108.5 Verification (`EXIT 0` All Gates)
+`py_compile` (`7/7` `.py`), `yaml.safe_load_all`, `RubyVM::InstructionSequence.compile`, `100%` byte-identical `story:`/`RB *`/`OLD *` parity vs `HEAD`, `0` `.npy` modified, `mapgen/build.py --no-preview` (`70` maps rebuilt; partial-build byproducts reverted), `map_shape.py`, `doors.py --strict`, `break_hunt.py` (`0`), `banned_words.py` (`0`), `v8_spec.py --check --theirs` (`0/0`), `check_brain.py --check` PASS.
+
+
 
 
 

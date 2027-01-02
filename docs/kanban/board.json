@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-02T08:37:15Z",
-    "base_commit": "67092db2",
+    "updated_at": "2027-01-02T09:33:58Z",
+    "base_commit": "281d61cb",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 87,
+    "next_id": 89,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -983,6 +983,44 @@
         "See REVIEW 97.3"
       ],
       "refs": []
+    },
+    {
+      "id": "PF-87",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P1",
+      "cat": "Story & Voice",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2027-01-02",
+      "title": "Map 106 Ferrow Lighthouse: retire pre-reboot Hesper Vane autorun on Rev 2.1",
+      "summary": "story_reboot_ch1.py:334 sets CH1_STARTER_GOT, unlocking 100 Lighthouse door (note signed H.V.), and 106 Hesper Vane (story: new_story_lines, autorun) is missing from 053_StoryReboot.rb RETIRED[106] so banned pre-reboot Hesper Vane autoruns live on Rev 2.1.",
+      "details": [
+        "story_reboot_ch1.py:334 sets CH1_STARTER_GOT, unlocking 100 Lighthouse door (note signed H.V.), and 106 Hesper Vane (story: new_story_lines, autorun) is missing from 053_StoryReboot.rb RETIRED[106] so banned pre-reboot Hesper Vane autoruns live on Rev 2.1."
+      ],
+      "refs": [
+        "mapgen/specs/101_ferrows_landing_interiors.yaml:4971,plugins/Prismfall Story/053_StoryReboot.rb,mapgen/specs/100_ferrows_landing.yaml:642"
+      ]
+    },
+    {
+      "id": "PF-88",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P1",
+      "cat": "Story & Voice",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2027-01-02",
+      "title": "Map 523 Hale Farmhouse: gate unretired pre-reboot Bed/Wenna Ch1->Ch2 scene on S195",
+      "summary": "521_windfall_row lets Rev 2.1 players enter 522 (sets CH1_ORCHARD_DONE) and 523 Hale Farmhouse, where unretired Bed p1 runs the old pre-reboot Ch1->Ch2 overnight scene (STORY_CHAPTER=2, pfm_juno_join(:saltmere)). Live leaks/dashes scrubbed; gate Bed p1 & Wenna p1 off on S195.",
+      "details": [
+        "521_windfall_row lets Rev 2.1 players enter 522 (sets CH1_ORCHARD_DONE) and 523 Hale Farmhouse, where unretired Bed p1 runs the old pre-reboot Ch1->Ch2 overnight scene (STORY_CHAPTER=2, pfm_juno_join(:saltmere)). Live leaks/dashes scrubbed; gate Bed p1 & Wenna p1 off on S195."
+      ],
+      "refs": [
+        "mapgen/specs/121_briarwick_interiors.yaml,plugins/Prismfall Story/053_StoryReboot.rb,mapgen/specs/521_windfall_row.yaml:42"
+      ]
     }
   ],
   "done": [

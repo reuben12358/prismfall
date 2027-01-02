@@ -3573,8 +3573,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("ACCORD BROADCAST — Cindervault Forge Terraces: Caldera draft pressure steady. Hearthguild
-        bellows shifts rotate on the sixth bell."))'
+    - script: 'pbMessage(_INTL("ACCORD BROADCAST: Cindervault Forge Terraces. Caldera draft pressure holds steady."))
+
+        pbMessage(_INTL("Hearthguild bellows shifts rotate on the sixth bell."))'
 - type: event
   name: Wardens Circular Board
   at:
@@ -3583,8 +3584,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Ashkaar Dispatch: Warden Brann''s Foundry Gym runs on the Volcanic field.
-        Cool your team and stock Burn Heals at Cindervault Mart before the climb to Pyre Keep!"))'
+    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR (Ashkaar): Warden Brann''s Foundry Gym runs on the Volcanic field."))
+
+        pbMessage(_INTL("Cool your team and stock Burn Heals at Cindervault Mart before Pyre Keep!"))'
 - type: event
   name: Guest Rest Bench
   at:
@@ -3593,9 +3595,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"
 - type: event
   name: Guest Rest Bench East
   at:
@@ -3604,9 +3604,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n \
-        \ pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"\
-        ))\nend"
+    - script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"
 - type: event
   name: Ashkaar Traveler
   at:
@@ -3619,10 +3617,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Ashkaar Traveler: Best kettle in Cindervault—you don''t even have to light the grate under it when the caldera runs
-      hot.'
-    - 'Ashkaar Traveler: If you''re heading into The Foundry, heal up first. Brann''s Volcanic field makes Fire moves hit
-      like a falling anvil.'
+    - 'Ashkaar Traveler: Best kettle in Cindervault. You barely have to light the grate.'
+    - 'Ashkaar Traveler: When the caldera runs hot, the flagstones boil it for you.'
+    - 'Ashkaar Traveler: Heal up before The Foundry. Volcanic Fire hits like a falling anvil.'
 - type: event
   name: Gale Post Clerk
   at:
@@ -3635,9 +3632,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Gale Post Clerk: Gale Post — Cindervault Branch. Mail from the eastern passes has been thin since the Dominar''s envoys
-      rode in.'
-    - 'Gale Post Clerk: Still sorting dispatches for the Hearthguild, though. Iron-sealed envelopes don''t melt in the updrafts.'
+    - 'Gale Post Clerk: Cindervault Branch. Mail from the eastern passes has been thin lately.'
+    - 'Gale Post Clerk: Ever since the Dominar''s envoys rode in, couriers keep their heads down.'
+    - 'Gale Post Clerk: Still sorting Hearthguild post, though. Iron seals beat the updrafts.'
 - type: event
   name: Hearthguild Apprentice
   at:
@@ -3650,7 +3647,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Crimson-obsidian arches keep the ash outside while the iron lanterns burn clean all night. Best forge hall on the terraces!
+    - Crimson-obsidian arches keep the ash outside while iron lanterns burn clean all night.
+    - Best forge hall on the terraces!
 take_events:
 - template: pokecenter
   name: Nurse

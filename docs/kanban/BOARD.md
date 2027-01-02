@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2027-01-02T08:37:15Z` · **Base Commit:** `67092db2` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-02T09:33:58Z` · **Base Commit:** `281d61cb` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,10 +10,10 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 4 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 6 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 8 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 26 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **41** |
+| **Total Active Leftover** | **43** |
 | Recently Archived (`done`) | 49 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
@@ -26,7 +26,7 @@
 | **Gemini · Art/Media** | 11 | 2 | 1 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 4 | 3 | 0 | 1 | 0 |
 | **Gemini · Audio** | 1 | 1 | 0 | 0 | 0 |
-| **Claude · Code/Systems** | 15 | 6 | 6 | 3 | 0 |
+| **Claude · Code/Systems** | 17 | 6 | 8 | 3 | 0 |
 | **Joint · Claude+Gemini** | 3 | 2 | 0 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -49,7 +49,7 @@
 - **[P0 · task] `PF-85` (Claude)** Re-house every town with real buildings (Saltmere done), then replace code-made rock and rooms
   - tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py _(discovered by reuben, 2027-01-02)_
 
-## Next Up (Ready Now) (6)
+## Next Up (Ready Now) (8)
 
 - **[P2 · bug] `PF-21` (Claude)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
@@ -63,6 +63,10 @@
   - Reuben: no pixel art by code. Image generation only, exact sizes in the request. _(discovered by claude, 2027-01-02)_
 - **[P2 · improvement] `PF-84` (Gemini Voice)** Saltmere: one line for each of the 29 doors you can knock on — **Blocked:** Waiting on mapgen/natural/drawn/saltmere_140.py DOORS table from Claude's claude-maps branch (origin/main 140_saltmere.yaml still has 38 old coordinates).
   - They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is. _(discovered by claude, 2027-01-02)_
+- **[P1 · bug] `PF-87` (Claude)** Map 106 Ferrow Lighthouse: retire pre-reboot Hesper Vane autorun on Rev 2.1 (`mapgen/specs/101_ferrows_landing_interiors.yaml:4971,plugins/Prismfall Story/053_StoryReboot.rb,mapgen/specs/100_ferrows_landing.yaml:642`)
+  - story_reboot_ch1.py:334 sets CH1_STARTER_GOT, unlocking 100 Lighthouse door (note signed H.V.), and 106 Hesper Vane (story: new_story_lines, autorun) is missing from 053_StoryReboot.rb RETIRED[106] so banned pre-reboot Hesper Vane autoruns live on Rev 2.1. _(discovered by gemini, 2027-01-02)_
+- **[P1 · bug] `PF-88` (Claude)** Map 523 Hale Farmhouse: gate unretired pre-reboot Bed/Wenna Ch1->Ch2 scene on S195 (`mapgen/specs/121_briarwick_interiors.yaml,plugins/Prismfall Story/053_StoryReboot.rb,mapgen/specs/521_windfall_row.yaml:42`)
+  - 521_windfall_row lets Rev 2.1 players enter 522 (sets CH1_ORCHARD_DONE) and 523 Hale Farmhouse, where unretired Bed p1 runs the old pre-reboot Ch1->Ch2 overnight scene (STORY_CHAPTER=2, pfm_juno_join(:saltmere)). Live leaks/dashes scrubbed; gate Bed p1 & Wenna p1 off on S195. _(discovered by gemini, 2027-01-02)_
 
 ## Backlog (Polish & Ideas) (26)
 

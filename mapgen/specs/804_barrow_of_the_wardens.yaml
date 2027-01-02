@@ -4,601 +4,815 @@ name: Barrow of the Wardens
 parent: 380
 bgm: Cave
 field: CAVE
-tone: [-20, -18, 14, 16]
-fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}
+tone:
+- -20
+- -18
+- 14
+- 16
+fog:
+  name: prismfall_cave
+  opacity: 24
+  blend: 0
+  zoom: 150
+  sx: 1
+  sy: 0
 metadata:
   ShowArea: true
   SnapEdges: true
-  MapPosition: [0, 29, 17]
+  MapPosition:
+  - 0
+  - 29
+  - 17
   BattleBack: cave1
 biome: interior
 tileset: 59
 events:
 - type: event
   name: South Exit to Noonless Road 1
-  at: [23, 42]
+  at:
+  - 23
+  - 42
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map800.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 800\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 800\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
       else:
       - 'Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon. Continue deep into the Barrow Sanctum north!'
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: South Exit to Noonless Road 2
-  at: [24, 42]
+  at:
+  - 24
+  - 42
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map800.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 800\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 800\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
       else:
       - 'Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon. Continue deep into the Barrow Sanctum north!'
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: South Exit to Noonless Road 3
-  at: [25, 42]
+  at:
+  - 25
+  - 42
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map800.rxdata")
       then:
-      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 800\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
-          \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 800\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
       else:
       - 'Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon. Continue deep into the Barrow Sanctum north!'
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
 - type: event
   name: North Stair to Barrow Sanctum 23
-  at: [23, 6]
+  at:
+  - 23
+  - 6
   pages:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100)\
-        \ rescue nil\n    pfm_shake(3, 8, 12)\n    pfm_flash(190, 220, 255, 12, 160)\n    pbMessage(_INTL(\"Both Vigil Braziers resonate across the nave! The ancient\
-        \ Warden seal yields, opening the descent into the Barrow Sanctum!\"))\n  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
-        \ = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
-        else\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs. Two unlit Vigil Braziers wait at the southern ends of the West and East Tomb Galleries.\"\
-        ))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
+    - script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100) rescue nil\n    pfm_shake(3, 8, 12)\n    pfm_flash(190, 220, 255, 12, 160)\n    pbMessage(_INTL(\"Both Vigil Braziers resonate across the nave!\"))\n  pbMessage(_INTL(\"The ancient Warden seal yields, opening the descent into the Barrow Sanctum!\"))\n  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nelse\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs.\"))\n  pbMessage(_INTL(\"Two unlit Vigil Braziers wait at the south ends of the West and East Galleries.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"
 - type: event
   name: North Stair to Barrow Sanctum 24
-  at: [24, 6]
+  at:
+  - 24
+  - 6
   pages:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100)\
-        \ rescue nil\n    pfm_shake(3, 8, 12)\n    pfm_flash(190, 220, 255, 12, 160)\n    pbMessage(_INTL(\"Both Vigil Braziers resonate across the nave! The ancient\
-        \ Warden seal yields, opening the descent into the Barrow Sanctum!\"))\n  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
-        \ = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
-        else\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs. Two unlit Vigil Braziers wait at the southern ends of the West and East Tomb Galleries.\"\
-        ))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
+    - script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100) rescue nil\n    pfm_shake(3, 8, 12)\n    pfm_flash(190, 220, 255, 12, 160)\n    pbMessage(_INTL(\"Both Vigil Braziers resonate across the nave!\"))\n  pbMessage(_INTL(\"The ancient Warden seal yields, opening the descent into the Barrow Sanctum!\"))\n  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nelse\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs.\"))\n  pbMessage(_INTL(\"Two unlit Vigil Braziers wait at the south ends of the West and East Galleries.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"
 - type: event
   name: North Stair to Barrow Sanctum 25
-  at: [25, 6]
+  at:
+  - 25
+  - 6
   pages:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100)\
-        \ rescue nil\n    pfm_shake(3, 8, 12)\n    pfm_flash(190, 220, 255, 12, 160)\n    pbMessage(_INTL(\"Both Vigil Braziers resonate across the nave! The ancient\
-        \ Warden seal yields, opening the descent into the Barrow Sanctum!\"))\n  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
-        \ = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
-        else\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs. Two unlit Vigil Braziers wait at the southern ends of the West and East Tomb Galleries.\"\
-        ))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
+    - script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100) rescue nil\n    pfm_shake(3, 8, 12)\n    pfm_flash(190, 220, 255, 12, 160)\n    pbMessage(_INTL(\"Both Vigil Braziers resonate across the nave!\"))\n  pbMessage(_INTL(\"The ancient Warden seal yields, opening the descent into the Barrow Sanctum!\"))\n  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nelse\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs.\"))\n  pbMessage(_INTL(\"Two unlit Vigil Braziers wait at the south ends of the West and East Galleries.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"
 - type: event
   name: West Vigil Brazier
-  at: [10, 35]
+  at:
+  - 10
+  - 35
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[762]\n  pbMessage(_INTL(\"The West Vigil Brazier burns with pale indigo flame in honor of the buried Wardens.\"))\nelse\n  $game_switches[762]\
-        \ = true\n  pbSEPlay(\"Anim/Fire2\", 80, 110) rescue nil\n  pfm_flash(160, 200, 255, 10, 130)\n  pbMessage(_INTL(\"You kindle the West Vigil Brazier! Cold\
-        \ blue fire leaps up and echoes through the stone vaults.\"))\n  if $game_switches[763]\n    pbSEPlay(\"Door slide\", 85, 65) rescue nil\n    pfm_shake(3,\
-        \ 8, 14)\n    pfm_flash(190, 225, 255, 12, 160)\n    pbMessage(_INTL(\"Far to the north, a heavy stone latch slides open — the Barrow Sanctum stairs are now\
-        \ unsealed!\"))\n  else\n    pbSEPlay(\"Mining ping\", 70, 95) rescue nil\n    pbMessage(_INTL(\"One half of the northern Sanctum seal softens; the opposite\
-        \ gallery's Vigil Brazier still waits dark.\"))\n  end\nend"}
+    - script: "if $game_switches[762]\n  pbMessage(_INTL(\"The West Vigil Brazier burns with pale indigo flame in honor of the buried Wardens.\"))\nelse\n  $game_switches[762] = true\n  pbSEPlay(\"Anim/Fire2\", 80, 110) rescue nil\n  pfm_flash(160, 200, 255, 10, 130)\n  pbMessage(_INTL(\"You kindle the West Vigil Brazier! Cold blue fire leaps up and echoes through the stone vaults.\"))\n  if $game_switches[763]\n    pbSEPlay(\"Door slide\", 85, 65) rescue nil\n    pfm_shake(3, 8, 14)\n    pfm_flash(190, 225, 255, 12, 160)\n    pbMessage(_INTL(\"Far to the north, a heavy latch slides open. The Barrow Sanctum stairs are unsealed!\"))\n  else\n    pbSEPlay(\"Mining ping\", 70, 95) rescue nil\n    pbMessage(_INTL(\"Half the northern Sanctum seal softens. The opposite gallery's Vigil Brazier waits dark.\"))\n  end\nend"
 - type: event
   name: East Vigil Brazier
-  at: [38, 35]
+  at:
+  - 38
+  - 35
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[763]\n  pbMessage(_INTL(\"The East Vigil Brazier burns with pale indigo flame in honor of the buried Wardens.\"))\nelse\n  $game_switches[763]\
-        \ = true\n  pbSEPlay(\"Anim/Fire2\", 80, 110) rescue nil\n  pfm_flash(160, 200, 255, 10, 130)\n  pbMessage(_INTL(\"You kindle the East Vigil Brazier! Cold\
-        \ blue fire leaps up and echoes through the stone vaults.\"))\n  if $game_switches[762]\n    pbSEPlay(\"Door slide\", 85, 65) rescue nil\n    pfm_shake(3,\
-        \ 8, 14)\n    pfm_flash(190, 225, 255, 12, 160)\n    pbMessage(_INTL(\"Far to the north, a heavy stone latch slides open — the Barrow Sanctum stairs are now\
-        \ unsealed!\"))\n  else\n    pbSEPlay(\"Mining ping\", 70, 95) rescue nil\n    pbMessage(_INTL(\"One half of the northern Sanctum seal softens; the opposite\
-        \ gallery's Vigil Brazier still waits dark.\"))\n  end\nend"}
+    - script: "if $game_switches[763]\n  pbMessage(_INTL(\"The East Vigil Brazier burns with pale indigo flame in honor of the buried Wardens.\"))\nelse\n  $game_switches[763] = true\n  pbSEPlay(\"Anim/Fire2\", 80, 110) rescue nil\n  pfm_flash(160, 200, 255, 10, 130)\n  pbMessage(_INTL(\"You kindle the East Vigil Brazier! Cold blue fire leaps up and echoes through the stone vaults.\"))\n  if $game_switches[762]\n    pbSEPlay(\"Door slide\", 85, 65) rescue nil\n    pfm_shake(3, 8, 14)\n    pfm_flash(190, 225, 255, 12, 160)\n    pbMessage(_INTL(\"Far to the north, a heavy latch slides open. The Barrow Sanctum stairs are unsealed!\"))\n  else\n    pbSEPlay(\"Mining ping\", 70, 95) rescue nil\n    pbMessage(_INTL(\"Half the northern Sanctum seal softens. The opposite gallery's Vigil Brazier waits dark.\"))\n  end\nend"
 - type: sign
   name: Warden Alcove W15
-  at: [5, 15]
+  at:
+  - 5
+  - 15
   post: false
-  text: MEADOW PLATE REPLICA (AF 48) — "Warden Elspeth of Verdance. She planted twelve orchards and refused to sign a single tax roll."
+  commands:
+  - 'MEADOW PLATE REPLICA (AF 48): "Warden Elspeth of Verdance."'
+  - '"She planted twelve orchards and refused to sign a single tax roll."'
 - type: sign
   name: Warden Alcove W17
-  at: [5, 17]
+  at:
+  - 5
+  - 17
   post: false
-  text: SPLASH PLATE REPLICA (AF 112) — "Warden of Ebbmouth, elected. She was voted out the year she died, and won the recount posthumously."
+  commands:
+  - 'SPLASH PLATE REPLICA (AF 112): "Warden of Ebbmouth, elected."'
+  - '"Voted out the year she died, and won the recount posthumously."'
 - type: sign
   name: Warden Alcove W19
-  at: [5, 19]
+  at:
+  - 5
+  - 19
   post: false
-  text: ZAP PLATE REPLICA (AF 134) — "Warden Calloway of Lumen. First to hang copper wire across the gorge; died with his boots still sparking."
+  commands:
+  - 'ZAP PLATE REPLICA (AF 134): "Warden Calloway of Lumen."'
+  - '"First to hang copper wire across the gorge; died with his boots sparking."'
 - type: sign
   name: Warden Alcove W21
-  at: [5, 21]
+  at:
+  - 5
+  - 21
   post: false
-  text: FLAME PLATE REPLICA (AF 159) — "Warden Torsten of Cindervault. Forged three bell-clappers before breakfast and never raised his voice."
+  commands:
+  - 'FLAME PLATE REPLICA (AF 159): "Warden Torsten of Cindervault."'
+  - '"Forged three bell-clappers before breakfast and never raised his voice."'
 - type: sign
   name: Warden Alcove W23
-  at: [5, 23]
+  at:
+  - 5
+  - 23
   post: false
-  text: ICICLE PLATE REPLICA (AF 176) — "Warden Signe of Rimeholt. Kept the sea-ice lantern lit through forty-seven unbroken winters."
+  commands:
+  - 'ICICLE PLATE REPLICA (AF 176): "Warden Signe of Rimeholt."'
+  - '"Kept the sea-ice lantern lit through forty-seven unbroken winters."'
 - type: sign
   name: Warden Alcove W25
-  at: [5, 25]
+  at:
+  - 5
+  - 25
   post: false
-  text: STONE PLATE REPLICA (AF 194) — "Warden Maren Ore of Cragholm. Taught her grandson Bastian that rock remembers longer than kings."
+  commands:
+  - 'STONE PLATE REPLICA (AF 194): "Warden Maren Ore of Cragholm."'
+  - '"Taught her grandson Bastian that rock remembers longer than kings."'
 - type: sign
   name: Warden Alcove W27
-  at: [5, 27]
+  at:
+  - 5
+  - 27
   post: false
-  text: EARTH PLATE REPLICA (AF 208) — "Warden Tariq of Duneholt. Found seven sweet wells in dry sand and left the eighth unmarked for travellers."
+  commands:
+  - 'EARTH PLATE REPLICA (AF 208): "Warden Tariq of Duneholt."'
+  - '"Found seven sweet wells in dry sand and left the eighth unmarked for travellers."'
 - type: sign
   name: Warden Alcove W29
-  at: [5, 29]
+  at:
+  - 5
+  - 29
   post: false
-  text: TOXIC PLATE REPLICA (AF 221) — "Warden Corva of Mirefen. Distilled fen-moss into tonic so the sump-cutters could sleep through fever."
+  commands:
+  - 'TOXIC PLATE REPLICA (AF 221): "Warden Corva of Mirefen."'
+  - '"Distilled fen-moss into tonic so the sump-cutters could sleep through fever."'
 - type: sign
   name: Warden Alcove W31
-  at: [5, 31]
+  at:
+  - 5
+  - 31
   post: false
-  text: INSECT PLATE REPLICA (AF 239) — "Warden Hett of Briarwick. Wove a shroud of gossamer silk light enough to drift up into the rafters."
+  commands:
+  - 'INSECT PLATE REPLICA (AF 239): "Warden Hett of Briarwick."'
+  - '"Wove a shroud of gossamer silk light enough to drift into the rafters."'
 - type: sign
   name: Warden Alcove E15
-  at: [43, 15]
+  at:
+  - 43
+  - 15
   post: false
-  text: SKY PLATE REPLICA (AF 64) — "Warden Gavain of Skyreach. Carried Gale Post letters through a hurricane with two broken ribs."
+  commands:
+  - 'SKY PLATE REPLICA (AF 64): "Warden Gavain of Skyreach."'
+  - '"Carried Gale Post letters through a hurricane with two broken ribs."'
 - type: sign
   name: Warden Alcove E17
-  at: [43, 17]
+  at:
+  - 43
+  - 17
   post: false
-  text: MIND PLATE REPLICA (AF 103) — "Provost Soren of Lucent. Built the Sealed Stacks so no student could finish the last chapter by accident."
+  commands:
+  - 'MIND PLATE REPLICA (AF 103): "Provost Soren of Lucent."'
+  - '"Built the Sealed Stacks so no student could finish the last chapter by accident."'
 - type: sign
   name: Warden Alcove E19
-  at: [43, 19]
+  at:
+  - 43
+  - 19
   post: false
-  text: FIST PLATE REPLICA (AF 145) — "Warden Brogan of Ironreach. Held the lower pit gate alone with a bent crowbar until the miners cleared."
+  commands:
+  - 'FIST PLATE REPLICA (AF 145): "Warden Brogan of Ironreach."'
+  - '"Held the lower pit gate alone with a bent crowbar until the miners cleared."'
 - type: sign
   name: Warden Alcove E21
-  at: [43, 21]
+  at:
+  - 43
+  - 21
   post: false
-  text: IRON PLATE REPLICA (AF 168) — "Warden Greta of Cogsworth. Refused to stamp Spire brass on an Accord boiler; buried with her hammer."
+  commands:
+  - 'IRON PLATE REPLICA (AF 168): "Warden Greta of Cogsworth."'
+  - '"Refused to stamp Spire brass on an Accord boiler; buried with her hammer."'
 - type: sign
   name: Warden Alcove E23
-  at: [43, 23]
+  at:
+  - 43
+  - 23
   post: false
-  text: DREAD PLATE REPLICA (AF 199) — "Warden Vespera of Underveil. Kept a candle in the Sump Docks window for every smuggler who never docked."
+  commands:
+  - 'DREAD PLATE REPLICA (AF 199): "Warden Vespera of Underveil."'
+  - '"Kept a candle in the Sump Docks window for every smuggler who never docked."'
 - type: sign
   name: Warden Alcove E25
-  at: [43, 25]
+  at:
+  - 43
+  - 25
   post: false
-  text: PIXIE PLATE REPLICA (AF 218) — "Warden Aurelie of Gloaming. Sang the complete Hymn of Return without missing a dusk-note."
+  commands:
+  - 'PIXIE PLATE REPLICA (AF 218): "Warden Aurelie of Gloaming."'
+  - '"Sang the complete Hymn of Return without missing a dusk-note."'
 - type: sign
   name: Warden Alcove E27
-  at: [43, 27]
+  at:
+  - 43
+  - 27
   post: false
-  text: DRACO PLATE REPLICA (AF 244) — "Warden Halvar of Wyrmrest. Swore his oath over white fire and kept it even when the Dominar wept."
+  commands:
+  - 'DRACO PLATE REPLICA (AF 244): "Warden Halvar of Wyrmrest."'
+  - '"Swore his oath over white fire and kept it even when the Dominar wept."'
 - type: sign
   name: Warden Alcove E29
-  at: [43, 29]
+  at:
+  - 43
+  - 29
   post: false
-  text: BLANK PLATE REPLICA (AF 261) — "Warden Pell of Saltmere. Played his own funeral march on a salt-warped fiddle in three-quarter time."
+  commands:
+  - 'UNMARKED STONE REPLICA (Normal, AF 261): "Warden Pell of Saltmere."'
+  - '"Played his own funeral march on a salt-warped fiddle in three-quarter time."'
 - type: sign
   name: Warden Alcove E31
-  at: [43, 31]
+  at:
+  - 43
+  - 31
   post: false
-  text: 'SPOOKY PLATE REPLICA (AF 289) — "Beside the empty eighteenth niche, fresh wax drips: Warden Althea Greaves''s stone lies under the Hospice instead."'
+  commands:
+  - 'SPOOKY PLATE REPLICA (AF 289): Fresh wax drips by the empty eighteenth niche.'
+  - '"Warden Althea Greaves''s stone lies under the Hospice instead."'
 - type: event
   name: Gem-Mining Sableye
-  at: [7, 14]
+  at:
+  - 7
+  - 14
   pages:
-  - graphic: {sprite: Followers/SABLEYE, dir: up}
+  - graphic:
+      sprite: Followers/SABLEYE
+      dir: up
     trigger: action
     move: fixed
     commands:
-    - {se: Cries/SABLEYE}
-    - Sableye twitches its jewel-bright eyes toward the looted grave-niche just above — it refuses to bite one glittering stone tucked among the shards!
+    - se: Cries/SABLEYE
+    - Sableye twitches its jewel-bright eyes toward the looted grave-niche just above.
+    - It refuses to bite one glittering stone tucked among the shards!
 - type: event
   name: 'Mega Stone: SABLENITE'
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_self_switches[[804, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only gnawed quartz splinters remain in the Sableye's grave-niche.\"))\nelsif\
-        \ $player && $player.badge_count >= 16 && !$bag.has?(:SABLENITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:SABLENITE, \"Among the gnawed gems,\
-        \ one stone nobody has dared to bite.\")\n  else\n    pbMessage(_INTL(\"Among the gnawed gems, one stone nobody has dared to bite.\"))\n    pbReceiveItem(:SABLENITE)\n\
-        \  end\n  if got\n    $game_self_switches[[804, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:SABLENITE)\n  $game_self_switches[[804,\
-        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only gnawed quartz splinters remain in the Sableye's grave-niche.\"))\n\
-        else\n  pbMessage(_INTL(\"Among the gnawed gems in the looted grave-niche, a dark crystalline Mega Stone hums softly — requires 16 Warden Badges to claim.\"\
-        ))\nend"}
-  - cond: {self: A}
+    - script: "if $game_self_switches[[804, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only gnawed quartz splinters remain in the Sableye's grave-niche.\"))\nelsif $player && $player.badge_count >= 16 && !$bag.has?(:SABLENITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:SABLENITE, \"Among the gnawed gems, one stone nobody has dared to bite.\")\n  else\n    pbMessage(_INTL(\"Among the gnawed gems, one stone nobody has dared to bite.\"))\n    pbReceiveItem(:SABLENITE)\n  end\n  if got\n    $game_self_switches[[804, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:SABLENITE)\n  $game_self_switches[[804, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only gnawed quartz splinters remain in the Sableye's grave-niche.\"))\nelse\n  pbMessage(_INTL(\"Among the gnawed gems in the looted niche, a dark Mega Stone hums softly.\"))\n  pbMessage(_INTL(\"Requires 16 Warden Badges to claim.\"))\nend"
+  - cond:
+      self: A
     trigger: action
-    commands: [Only gnawed quartz splinters remain in the Sableye's grave-niche.]
+    commands:
+    - Only gnawed quartz splinters remain in the Sableye's grave-niche.
 - type: sign
   name: Aldous Gravestone
-  at: [40, 13]
+  at:
+  - 40
+  - 13
   post: false
-  text: WEATHERED BARROW STONE — "ALDOUS (AF 211) — who said hello. Every evening at six."
+  text: 'WEATHERED BARROW STONE: "ALDOUS (AF 211). Who said hello. Every evening at six."'
 - type: event
   name: Revenant Lord Faraday
-  at: [37, 18]
+  at:
+  - 37
+  - 18
   pages:
-  - graphic: {sprite: NPC 14, dir: left, opacity: 150}
+  - graphic:
+      sprite: NPC 14
+      dir: left
+      opacity: 150
     trigger: action
     move: fixed
-    commands: [A translucent nobleman in a frost-dusted coat bows deeply beside the eastern Warden alcoves., 'Barrow Steward: Three centuries of Wardens rest beneath
-        these grey-glass Plate replicas. Kindle both southern Vigil Braziers, living traveller, and the Sanctum north will receive you.']
+    commands:
+    - A translucent nobleman in a frost-dusted coat bows deeply by the east Warden alcoves.
+    - 'Barrow Steward: Three centuries of Wardens rest beneath these grey-glass Plate replicas.'
+    - 'Barrow Steward: Kindle both southern Vigil Braziers, and the Sanctum north will open.'
 - type: trainer
   name: Channeler Umbra
-  at: [24, 24]
+  at:
+  - 24
+  - 24
   sprite: trainer_GENTLEMAN
   dir: down
   sight: 3
-  trainer: [GENTLEMAN, Faraday]
-  intro: 'Revenant Lord Faraday: None walk the Barrow of the Wardens unweighed! Show the sleeping eighteen how you fight on Cave!'
-  after: 'Revenant Lord Faraday: Steady footsteps. Even the ancient lamps lean toward you — pass on to the Vigil Braziers and the Sanctum above.'
+  trainer:
+  - GENTLEMAN
+  - Faraday
+  intro: 'Revenant Lord Faraday: None walk the Barrow unweighed! Show the eighteen how you fight!'
+  after: 'Revenant Lord Faraday: Steady footsteps. Even the lamps lean your way. Pass north.'
   field: CAVE
   story_trainer: ch15
 - type: event
   name: Barrow Lantern-Priest
-  at: [21, 38]
+  at:
+  - 21
+  - 38
   pages:
-  - graphic: {sprite: NPC 07, dir: right}
+  - graphic:
+      sprite: NPC 07
+      dir: right
     trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"Lantern-Priest: The Barrow air chills the living quickly. Rest beside the entrance braziers before walking the eighteen alcoves?\"\
-        ))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n\
-        \  end\n  pbMessage(_INTL(\"Lantern-Priest: May the Wardens' replicas light your way north into the Sanctum.\"))\nend"}
+    - script: "pbMessage(_INTL(\"Lantern-Priest: The Barrow air chills the living quickly.\"))\npbMessage(_INTL(\"Lantern-Priest: Rest by the entrance braziers before walking the eighteen alcoves?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Lantern-Priest: May the Wardens' replicas light your way north into the Sanctum.\"))\nend"
 - type: item
   name: Item 804 DuskStone
-  at: [12, 13]
+  at:
+  - 12
+  - 13
   item: DUSKSTONE
 - type: item
   name: Item 804 ReaperCloth
-  at: [36, 26]
+  at:
+  - 36
+  - 26
   item: REAPERCLOTH
 - type: item
   name: Hidden 804 CleanseTag
-  at: [14, 26]
+  at:
+  - 14
+  - 26
   item: CLEANSETAG
   hidden: true
 - type: event
   name: Box c15_tog_1 plaque
-  at: [16, 33]
+  at:
+  - 16
+  - 33
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box_plaque(:c15_tog_1)'}
+    - script: pf_box_plaque(:c15_tog_1)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_plaque, dir: down}
+    graphic:
+      sprite: pf_box_plaque
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_1 0
-  at: [18, 33]
+  at:
+  - 18
+  - 33
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_1, 0)'}
+    - script: pf_box(:c15_tog_1, 0)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_1 1
-  at: [20, 33]
+  at:
+  - 20
+  - 33
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_1, 1)'}
+    - script: pf_box(:c15_tog_1, 1)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_1 2
-  at: [22, 33]
+  at:
+  - 22
+  - 33
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_1, 2)'}
+    - script: pf_box(:c15_tog_1, 2)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_1 3
-  at: [24, 33]
+  at:
+  - 24
+  - 33
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_1, 3)'}
+    - script: pf_box(:c15_tog_1, 3)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_1 4
-  at: [26, 33]
+  at:
+  - 26
+  - 33
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_1, 4)'}
+    - script: pf_box(:c15_tog_1, 4)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_1 5
-  at: [28, 33]
+  at:
+  - 28
+  - 33
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_1, 5)'}
+    - script: pf_box(:c15_tog_1, 5)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_1 6
-  at: [30, 33]
+  at:
+  - 30
+  - 33
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_1, 6)'}
+    - script: pf_box(:c15_tog_1, 6)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_8 plaque
-  at: [10, 16]
+  at:
+  - 10
+  - 16
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box_plaque(:c15_tog_8)'}
+    - script: pf_box_plaque(:c15_tog_8)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_plaque, dir: down}
+    graphic:
+      sprite: pf_box_plaque
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_8 0
-  at: [12, 16]
+  at:
+  - 12
+  - 16
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_8, 0)'}
+    - script: pf_box(:c15_tog_8, 0)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_8 1
-  at: [14, 16]
+  at:
+  - 14
+  - 16
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_8, 1)'}
+    - script: pf_box(:c15_tog_8, 1)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_8 2
-  at: [16, 16]
+  at:
+  - 16
+  - 16
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_8, 2)'}
+    - script: pf_box(:c15_tog_8, 2)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_8 3
-  at: [18, 16]
+  at:
+  - 18
+  - 16
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_8, 3)'}
+    - script: pf_box(:c15_tog_8, 3)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_8 4
-  at: [20, 16]
+  at:
+  - 20
+  - 16
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_8, 4)'}
+    - script: pf_box(:c15_tog_8, 4)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_8 5
-  at: [22, 16]
+  at:
+  - 22
+  - 16
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_8, 5)'}
+    - script: pf_box(:c15_tog_8, 5)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: Box c15_tog_8 6
-  at: [24, 16]
+  at:
+  - 24
+  - 16
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pf_box(:c15_tog_8, 6)'}
+    - script: pf_box(:c15_tog_8, 6)
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic:
+      sprite: pf_veil_shrine
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: puzzle_boxes
 - type: event
   name: OA way in Barrow of the Wardens Shade Grotto
-  at: [19, 19]
+  at:
+  - 19
+  - 19
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Barrow of the Wardens Shade Grotto: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\"\
-        , 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 819\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"Barrow of the Wardens Shade Grotto: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 819\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"
     trigger: action
     move: fixed
-    graphic: {sprite: pf_oa_antumbra, dir: down}
+    graphic:
+      sprite: pf_oa_antumbra
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: optional_areas
 - type: event
   name: OA way in Barrow of the Wardens Mirror Den
-  at: [27, 18]
+  at:
+  - 27
+  - 18
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Barrow of the Wardens Mirror Den: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\"\
-        , 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 834\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"Barrow of the Wardens Mirror Den: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 834\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"
     trigger: action
     move: fixed
-    graphic: {sprite: pf_oa_antumbra, dir: down}
+    graphic:
+      sprite: pf_oa_antumbra
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: optional_areas
 - type: event
   name: OA way in Barrow of the Wardens Dusk Hole
-  at: [31, 13]
+  at:
+  - 31
+  - 13
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Barrow of the Wardens Dusk Hole: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\"\
-        , 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 842\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"Barrow of the Wardens Dusk Hole: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 842\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"
     trigger: action
     move: fixed
-    graphic: {sprite: pf_oa_antumbra, dir: down}
+    graphic:
+      sprite: pf_oa_antumbra
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   story: optional_areas
 - type: event
   name: RB Barrow-Shade Crobat
-  at: [34, 30]
+  at:
+  - 34
+  - 30
   pages:
-  - graphic: {sprite: Followers/CROBAT, dir: down}
+  - graphic:
+      sprite: Followers/CROBAT
+      dir: down
     trigger: action
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:CROBAT, 0) rescue nil'}
+    - script: Pokemon.play_cry(:CROBAT, 0) rescue nil
     - Four wings slice past the barrow torches without a sound! A fierce Crobat swoops down to attack!
-    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C15_CROBAT)'}
+    - script: Prismfall::Bosses.wild_battle(:WAVE_C15_CROBAT)
     - if: $game_variables[1] == 1
       then:
       - move:
           who: 0
           route:
           - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
+          - jump:
+            - 0
+            - -1
+          - opacity: 0
           wait: true
       - Wheeling high above the ancient cairns, the Crobat vanishes into the vaulted darkness.
-      - {script: 'pfm_set(:wave_c15_crobat)'}
-      - selfswitch: [A, true]
-  - cond: {self: A}
+      - script: pfm_set(:wave_c15_crobat)
+      - selfswitch:
+        - A
+        - true
+  - cond:
+      self: A
     trigger: action
     through: true
     commands: []

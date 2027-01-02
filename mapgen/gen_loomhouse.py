@@ -46,7 +46,7 @@ def reveal_if(cond, names):
 
 
 def sign(name, at, text, tile=None):
-    pg = {'commands': [text]}
+    pg = {'commands': [text] if isinstance(text, str) else list(text)}
     if tile: pg['graphic'] = {'tile': tile}
     return {'type': 'event', 'name': name, 'at': list(at), 'pages': [pg]}
 
@@ -108,7 +108,8 @@ NET_DOWN = ["Far below the ledge, Tamsin's safety net sways in the dark. Drop in
             {'choices': ['Drop.', 'Not yet.'], 'cancel': 2, 'branches': [
                 ["You drop into Tamsin's safety net, far below.", {'se': 'Battle damage weak'},
                  {'transfer': {'map': 131, 'x': 12, 'y': 33, 'dir': 'up'}},          # puzzles/canopy.py AT['start']
-                 'The net lowers you, very gently, all the way back to the bottom of the hollow. A card is pinned to it: "Sorry! \u2014 T.L."'],
+                 'The net lowers you, very gently, all the way back to the bottom of the hollow.',
+                 'A little card is pinned to the weave: "Sorry! Signed, T.L."'],
                 []]}]
 
 
@@ -131,7 +132,8 @@ def main():
     # story/21_SCRIPT_CH3.md, Map 131 (Revision 14 lines)
     win = [
         say('TAMSIN', 'shocked', "...It held, and you still came through it."),
-        say('TAMSIN', 'happy', "That's allowed. Gran said a good web always leaves one way through, for the right one. I didn't think I'd ever meet one."),
+        say('TAMSIN', 'happy', "That's allowed. Gran said a good web always leaves one way through, for the right one."),
+        named('TAMSIN', "I didn't think I'd ever actually meet one."),
         # the story reboot (S195, story/51_REBOOT_SCRIPT_CH2.md 2.9): the badge, TM101 and the cap; Juno isn't in the
         # gym and the loft (the Meridian contract, :ch2_tamsin) belongs to the old Briarwick arc
         {'if': '(Prismfall::Reboot.act1? rescue false)', 'then': ["You received the WEFT BADGE."]},     # before the cap line
@@ -144,7 +146,8 @@ def main():
             say('TAMSIN', 'deadpan', "It's a very sensible box.")]},
         {'script': 'pbReceiveItem(:TM101)'},
         say('TAMSIN', 'neutral', "Struggle Bug. Small threads still pull the loud ones down."),
-        say('TAMSIN', 'neutral', "That's the Accord's word that Pokémon up to level thirty-five will heed you. And the Cutter will give you Cut now. He'll say no first. Wait for the second answer.")]
+        say('TAMSIN', 'neutral', "That's the Accord's word that Pokémon up to level thirty-five will heed you."),
+        named('TAMSIN', "The Cutter will give you Cut now too. He'll say no first, so wait for his second answer.")]
     loft = [
         say('TAMSIN', 'sad', "\\PN... could you come up to the loft? There's something I should say to someone, and you've an honest sort of silence."),
         {'tone': [-255, -255, -255, 0, 12]}, {'wait': 14}, {'tone': [-30, -20, -10, 30, 12]},
@@ -182,18 +185,24 @@ def main():
     # Cocoonfall Hollow (548) only opens for Mother Loom's shuttle, and only the old loft scene gave it: the Hollow, the
     # Glass Matriarch, The Note Under the Glass and an errand's lost thing were out of reach on every new save. Her own
     # line for the shuttle, and pfm_item so the anchors can tell it's carried (the item has no PBS entry).
-    north += [say('TAMSIN', 'neutral', "Wait—before you go. Take this. It was Gran's shuttle. Plain ashwood, nothing fancy, but she never dropped a thread while she held it. If the Deepwood's silk tries to shut on you, show it that."),   # Gemini, 2026-12-25
+    north += [say('TAMSIN', 'neutral', "Wait, before you go. Take this. It was Gran's shuttle."),   # Gemini, 2026-12-25
+              named('TAMSIN', "Plain ashwood, nothing fancy, but she never dropped a thread while she held it."),
+              named('TAMSIN', "If the Deepwood's silk ever tries to shut on you, show it that."),
               {'script': 'pfm_item(:MOTHERLOOMSSHUTTLE, 1, "Mother Loom\'s Shuttle")'}]   # no quest-log note here: nothing ever closes :ringing_wood
     win = win + [{'if': '(Prismfall::Reboot.act1? rescue false)', 'then': north + [{'selfswitch': ['A', True]}], 'else': loft}]
     tamsin_fight = [
-        {'if': key(131, 'TRIED'), 'then': [say('TAMSIN', 'neutral', "Again? Good. I mean— sorry. I mean good.")], 'else': [
+        {'if': key(131, 'TRIED'), 'then': [say('TAMSIN', 'neutral', "Again? Good. I mean, sorry. I mean good.")], 'else': [
             {'if': '!(Prismfall::Reboot.act1? rescue false)', 'then': ["Tamsin stands at the top of the hollow, among the webs. She has stopped fidgeting."]},
             {'if': '(Prismfall::Reboot.act1? rescue false) && pf_chose?(:ch2_moths, :tamsin)', 'then': [say('TAMSIN', 'sad', "Sorry. I haven't slept. I'm all right.")]},
             {'if': '(Prismfall::Reboot.act1? rescue false)', 'then': [say('TAMSIN', 'neutral', "Your friend's been. The loud one. He won, and he said to tell you. He said it twice.")]},
-            say('TAMSIN', 'neutral', "Gran wove the looms downstairs. She never came up here. She said the Bugs had better hands than hers, and she was right."),
-            say('TAMSIN', 'sad', "She held this village together for fifty years with thread and shouting. I've had it since spring. I can't shout."),
-            say('TAMSIN', 'neutral', "Dorian goes first because he makes people brave. I go second because by then you think you know what a gym is."),
-            say('TAMSIN', 'angry', "But I can hold a thread. So can they. We spun this whole hollow together, the Bugs and me. Don't you dare tear it.")]},
+            say('TAMSIN', 'neutral', "Gran wove the looms downstairs. She never came up here."),
+            named('TAMSIN', "She said the Bugs had better hands than hers, and she was right."),
+            say('TAMSIN', 'sad', "She held this village together for fifty years with thread and shouting."),
+            named('TAMSIN', "I've only had it since spring, and I can't shout."),
+            say('TAMSIN', 'neutral', "Dorian goes first because he makes people brave."),
+            named('TAMSIN', "I go second because by then you think you know what a gym is."),
+            say('TAMSIN', 'angry', "But I can hold a thread, and so can they."),
+            named('TAMSIN', "We spun this whole hollow together, the Bugs and me. Don't you dare tear it.")]},
         {'script': key(131, 'TRIED') + ' = true'},
         {'if': 'Prismfall.gym_battle(pfm_gym(:LEADER_TAMSIN), double: true)', 'then': win}]
     # ---------------------------------------------------------------- 130 Lobby (the weavers' hall at the elder's foot)
@@ -215,18 +224,27 @@ def main():
           {'type': 'warp', 'name': 'Up into the tree', 'at': list(A['stair']),
            'to': {'map': 131, 'x': C.AT['start'][0], 'y': C.AT['start'][1], 'dir': 'up'}},
           {'type': 'npc', 'name': 'Gym guide', 'at': list(A['guide']), 'sprite': 'NPC 01', 'dir': 'right', 'commands': [
-              "Gym Guide: Challenger! This is the Loomhouse. Bug-types, and the Silkwood field. Fire and Flying do well. Grass does not. "
-              "I say this to everyone and half of them bring a Bulbasaur.",
-              "Gym Guide: The gym's up the stair, in the hollow of the elder itself. Tamsin's Bug Pokémon have strung it with webs.",
-              "Gym Guide: Step on a tight one and it throws you, three good bounds, the way you stepped on. Step on a sticky one and it keeps you.",
-              "Gym Guide: The Joltik up there feed on the strands. When one sparks, every web on its strand changes its mind.",
+              "Gym Guide: Challenger! This is the Loomhouse. Bug-types, and the Silkwood field.",
+              "Gym Guide: Fire and Flying do well here. Grass does not. Half of them still bring a Bulbasaur.",
+              "Gym Guide: The gym's up the stair, right inside the hollow of the elder itself.",
+              "Gym Guide: Tamsin's Bug Pokémon have strung the whole place with webs.",
+              "Gym Guide: Step on a tight web and it throws you three good bounds, the way you stepped on.",
+              "Gym Guide: Step on a sticky one and it keeps you right where you land.",
+              "Gym Guide: The Joltik up there feed on the strands.",
+              "Gym Guide: When one sparks, every web on its strand changes its mind.",
               "Gym Guide: And Tamsin fights two at a time. A thread holds because it's twisted with others.",
-              "Gym Guide: Old Mother Loom never once went up there. Said the Bugs had better hands than hers. Tamsin added the safety nets. And the apology cards."]},
+              "Gym Guide: Old Mother Loom never once went up there. Said the Bugs had better hands than hers.",
+              "Gym Guide: Tamsin added the safety nets herself. And the apology cards."]},
           {'type': 'npc', 'name': 'Weaver Tibb', 'at': list(A['weaver']), 'sprite': 'NPC 05', 'dir': 'left', 'commands': [
               "Weaver Tibb: The looms down here are Granny Loom's. The webs up there are the Bugs'.",
-              "Weaver Tibb: Tamsin says that's the difference between a weaver and a Warden: a weaver makes cloth, a Warden makes room for things to make themselves."]},
-          sign('Apology card', A['card'], "A card pinned by the stair: \"The gym is UP. If a web throws you somewhere silly, the nets are soft. Sorry! — T.L.\""),
-          sign('Portrait', A['portrait'], "A fierce old woman at a loom. Brass plate: \"Mother Loom, Warden AF 247–299. 'Twist it or lose it.'\""),
+              "Weaver Tibb: Tamsin says that's the difference between a weaver and a Warden.",
+              "Weaver Tibb: A weaver makes cloth. A Warden makes room for things to make themselves."]},
+          sign('Apology card', A['card'], [
+              'A card pinned by the stair: "The gym is UP. If a web throws you somewhere silly,"',
+              '"the nets are soft. Sorry! Signed, T.L."']),
+          sign('Portrait', A['portrait'], [
+              "A fierce old woman at a loom. A brass plate sits beneath the frame.",
+              '"Mother Loom, Warden AF 247 to 299. \'Twist it or lose it.\'"']),
           {'type': 'item', 'at': list(A['item']), 'item': 'POTION'},
           # the story reboot, Ch2 2.6 (story/51_REBOOT_SCRIPT_CH2.md): the doors close behind you and Reid; black screen,
           # the card, and Tessa's section (pf_interlude_start(6)) opens in Gossamer Wood. "RB " events exist only on a
@@ -249,8 +267,8 @@ def main():
           {'type': 'event', 'name': 'First loom', 'at': list(A['first_loom']), 'pages': [{'commands': [
               {'if': 'pfm_quest?(:locked_ledger) && !pfm_has?(:LEDGERKEY)',
                'then': ['A small brass key is tied into the very first warp thread.', {'script': 'pfm_item(:LEDGERKEY, 1, "Ledger Key")'}],
-               'else': ["Mother Loom's first loom. The warp stops mid-row: up, down, up, down, up - and then nothing, as if she meant "
-                        "to come back to it."]}]}]}]
+               'else': ["Mother Loom's first loom. The warp stops mid-row: up, down, up, down, up.",
+                        "And then nothing, as if she meant to come back to it."]}]}]}]
     d = head(130, 'Loomhouse Gym - Lobby', 120, [-10, -6, -18, 10]); d.update(h.write(130, [tuple(e['at']) for e in ev if e.get('at')])); d['events'] = ev; docs.append(d)
 
     # ---------------------------------------------------------------- 131 The Canopy (Gym 2's puzzle: web trampolines, SPINE Rev 19)
@@ -322,34 +340,46 @@ def main():
         ev.append({'type': 'event', 'name': 'Joltik %d' % n, 'at': [x, y], 'pages': [
             {'graphic': {'sprite': 'Followers/JOLTIK', 'dir': 'down'}, 'step_anime': True, 'commands': [
                 {'se': 'Anim/Thunder1'}, {'raw': [225, [2, 4, 6]]}, {'script': 'pfp_cycle(%d, 2)\npfp_cycle(%d, 2)' % (va, vb)},
-                "The Joltik sparks! The charge runs the whole %s strand, and every web hanging on it flips: slack snaps taut, "
-                "taut sags slack." % ('gold' if n == 1 else 'blue')]}]})
+                "The Joltik sparks! The charge races down the whole %s strand." % ('gold' if n == 1 else 'blue'),
+                "Every web hanging on it flips: slack snaps taut, and taut sags slack."]}]})
     ev += [
         {'type': 'warp', 'name': 'Down to the lobby', 'at': list(A['entrance']), 'to': {'map': 130, 'x': g1.LOBBY_AT['arrive'][0], 'y': g1.LOBBY_AT['arrive'][1], 'dir': 'down'}},
         {'type': 'event', 'name': 'Tamsin', 'at': list(A['tamsin']), 'pages': [
             {'graphic': {'sprite': 'trainer_LASS', 'dir': 'down'}, 'commands': tamsin_fight},
             {'cond': {'self': 'A'}, 'graphic': {'sprite': 'trainer_LASS', 'dir': 'down'}, 'commands': [
                 {'if_switch': [g1.S_KNOT, True], 'then': [
-                    say('TAMSIN', 'crying', "You finished Gran's row. ...She'd have shouted. Happily. Sorry — I'm crying, that's the Silkwood, it's very dusty.")]},
-                say('TAMSIN', 'neutral', "The Cutter in town owes me a favour. Tell him I sent you. And— thank you. Not sorry. Thank you."),
-                say('TAMSIN', 'neutral', "The stair behind me goes up to Gran's practice lofts. They're open to you now. Mind the brass wire. It isn't hers.")]}]},
+                    say('TAMSIN', 'crying', "You finished Gran's row. ...She'd have shouted. Happily."),
+                    named('TAMSIN', "Sorry, I'm crying. It's the Silkwood, it's very dusty up here.")]},
+                say('TAMSIN', 'neutral', "The Cutter in town owes me a favour. Tell him I sent you."),
+                named('TAMSIN', "And... thank you. Not sorry. Thank you."),
+                say('TAMSIN', 'neutral', "The stair behind me goes up to Gran's practice lofts. They're open to you now."),
+                named('TAMSIN', "Mind the brass wire up there, though. It isn't hers.")]}]},
         *[{'type': 'event', 'name': 'Safety net %d' % (x - 14), 'at': [x, 8], 'pages': [{'trigger': 'touch', 'commands': NET_DOWN}]}
           for x in range(15, 23)],    # the way back down from Tamsin's ledge (the webs only climb; the lofts loop back here)
         {'type': 'event', 'name': 'Upper lofts stair', 'at': list(A['stair']), 'pages': [{'trigger': 'touch', 'commands': [
             {'if': 'pfm_gym_won?(:LEADER_TAMSIN)', 'then': [{'se': 'Door exit'},
                 {'transfer': {'map': 132, 'x': g1.LOFT_AT['arrive'][0], 'y': g1.LOFT_AT['arrive'][1], 'dir': 'up'}}],
-             'else': ["A silk rope across the stair, and a card: \"Upper lofts: Gran's old practice rooms. After your badge. Sorry! — T.L.\"",
+             'else': ["A silk rope stretches across the stair, with a card pinned to it.",
+                      '"Upper lofts: Gran\'s old practice rooms. After your badge. Sorry! Signed, T.L."',
                       {'move': {'who': -1, 'route': ['down']}}]}]}]},
         trainer(A['bram'], 'GENTLEMAN', 'Bram', 3, 'left', "Granny Loom taught me the looms. Tamsin taught me the webs. I prefer the looms.",
                 "They don't throw you, you see."),
         trainer(A['nell'], 'BUGCATCHER', 'Nell', 3, 'right', "A thread alone is just string!", "Two of us would've had you."),
         trainer(A['orla'], 'LASS', 'Orla', 3, 'left', "Mind the webs. I bounced into the net twice. It's very comfortable.", "...I'm going back to the net."),
-        sign('Card: webs', A['sign_teach'], "A card on a twig: \"Tight webs THROW you, three bounds, the way you step on. Mind which way you're facing. — T.L.\"", CU('post_silk')),
-        sign('Card: sticky', A['sign_sticky'], "A card: \"Sticky webs keep you. You can step off one any way you like. That's how you turn round up here. — T.L.\"", CU('post_silk')),
-        sign('Card: Joltik', A['sign_joltik'], "A card: \"The Joltik eat the current in the strands. Spark one and every web on its strand changes. Gold strand here, blue strand on the perch. Sorry about the zaps. — T.L.\"", CU('post_gold')),
+        sign('Card: webs', A['sign_teach'], [
+            'A card on a twig: "Tight webs THROW you three bounds, the way you step on."',
+            '"Mind which way you\'re facing. Signed, T.L."'], CU('post_silk')),
+        sign('Card: sticky', A['sign_sticky'], [
+            'A card on a twig: "Sticky webs keep you, and you can step off them any way you like."',
+            '"That\'s how you turn round up here. Signed, T.L."'], CU('post_silk')),
+        sign('Card: Joltik', A['sign_joltik'], [
+            'A card: "The Joltik eat the current in the strands. Spark one and its strand flips."',
+            '"Gold strand down here, blue strand up on the perch."',
+            '"Sorry about the zaps. Signed, T.L."'], CU('post_gold')),
         K.apprentice('Pim', 'NPC 05', A['pim'][0], A['pim'][1], 'lh_canopy', "Pim. I mind the nets. Want the Joltik calmed down, or a nudge?"),
         {'type': 'npc', 'name': 'Leavanny', 'at': list(A['leavanny']), 'sprite': 'Followers/LEAVANNY', 'dir': 'down', 'commands': [
-            "Leavanny is tailoring a challenger's cloak out of leaf and silk. It holds the leaf up against you, decides you're the wrong colour, and starts again.",
+            "Leavanny is tailoring a challenger's cloak out of leaf and silk.",
+            "It holds the leaf up against you, decides you're the wrong colour, and starts again.",
             {'se': 'Cries/LEAVANNY'}]},
         reveal_if("$game_map.events.values.count { |e| e.name[/^Trainer\\(/] && $game_self_switches[[131, e.id, 'A']] } >= 1", ['Juno']),
         {'type': 'event', 'name': 'Juno', 'at': list(A['juno']), 'pages': [
@@ -402,7 +432,7 @@ def main():
             "This one isn't silk. It's brass wire, stamped with a little gold sunburst.", {'selfswitch': ['A', True]}]},
         {'se': 'Door exit'}, {'script': 'pfp_flip(%d)\npfp_cycle(%d, 3)' % (g1.S_BRASS, g1.V_BRIDGE)},
         {'if': 'pbGet(%d) == 0' % g1.V_BRIDGE, 'then': ['The wire hums. Far across the canopy, a plank bridge folds away.'],
-         'else': ['The wire hums. Somewhere ahead, something heavy slides: a plank bridge swings out over the drop.']}]}]})
+         'else': ['The wire hums. Ahead, something heavy slides as a plank bridge swings out over the drop.']}]}]})
     # The rope ladders are STOOD ON (mapgen/reach.py STANDON, 2026-11-27): the ladder tile is a walk-on tile, so Essentials
     # runs an event showing it only from the tile itself (Game_Event#over_trigger?), never from beside. They trigger as
     # you step onto them (Player Touch); the Lofts model (puzzles/loomhouse.py) uses each from its own cell.
@@ -434,7 +464,9 @@ def main():
     h.obj('web', 3, 1); h.obj('shelf', 13, 2); h.obj('plant', 3, 3); h.obj('silk', 15, 5 - 1); h.obj('vat_y', 3, 7); h.obj('mat_mi', 8, 11)
     for x, y in g1.KNOT_THREADS: h.put(MI(1049), x, y, 0)
     ev = [{'type': 'warp', 'name': 'Back to the Lofts', 'at': list(A['exit']), 'to': {'map': 132, 'x': 21, 'y': 3, 'dir': 'down'}},
-          sign('Sampler', A['sampler'], "A sampler in Mother Loom's hand, one row of five threads: UP, down, UP, down, UP. Under it: \"Twist it or lose it.\"")]
+          sign('Sampler', A['sampler'], [
+              "A sampler in Mother Loom's hand, one row of five threads: UP, down, UP, down, UP.",
+              'Stitched right underneath it: "Twist it or lose it."'])]
     for i, (x, y) in enumerate(g1.KNOT_THREADS):
         ev.append(K.tile_event('T%d' % (i + 1), x, y, [(None, CU('knot_down')), ({'self': 'A'}, CU('knot_up'))]))
     for i, (x, y) in enumerate(g1.KNOT_TREADLES):
@@ -443,7 +475,8 @@ def main():
             {'se': 'Door exit'}, {'script': 'pfp_flip_self(%%w[%s])' % names},
             {'if': '!$game_switches[%d] && pfp_check(:lh_knot)[0] == :ok' % g1.S_KNOT, 'then': [
                 {'switch': [g1.S_KNOT, True]}, {'se': 'Door exit'},
-                "Up, down, up, down, up. The row Granny Loom never finished is finished. A knot on the chest lets go."]}]}]})
+                "Up, down, up, down, up. The row Granny Loom never finished is finished at last.",
+                "With a soft click, a knot on the chest lets go."]}]}]})
     ev += [
         {'type': 'event', 'name': "Granny's chest", 'at': list(A['chest']), 'pages': [
             {'graphic': {'sprite': 'Object ball'}, 'commands': [
