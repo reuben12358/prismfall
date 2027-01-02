@@ -420,7 +420,8 @@ def reverse_depths():
         TURN(YS_EX, 'up'),
         IF(WARNED, [P('JUNO', 'happy', "Mrs. Mara's whole lane packed warm cots into the crypt! Gravenmoor's ready if they try.")],
            [IF('pf_chose?(:%s, :broadcast_mila)' % GATE, [P('JUNO', 'neutral', "Tessa got the Gate order onto Mila's wire. Crownhaven won't bury this town in the dark.")],
-               [P('YSOLDE', 'neutral', "The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.")])]),
+               [IF('pf_chose?(:%s, :seal_quiet)' % GATE,                          # nothing, for a save that was past the hospice before anybody was asked
+                   [P('YSOLDE', 'neutral', "The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.")])])]),
         P('JUNO', 'happy', "Next stop's east off Noonless, across Slag Mesa to Cogsworth and Magnus's foundry!"),
         P('YSOLDE', 'neutral', "Mind the ash on Slag Mesa, \\PN. Gravenmoor remembers who walked its glass straight."),
         MV(JU_EX, ['through_on', {'speed': 4}, 'down 6', {'opacity': 0}], wait=False), MV(YS_EX, ['through_on', {'speed': 3}, 'down 6', {'opacity': 0}]), {'waitmove': True}, SE('Door exit'),

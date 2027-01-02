@@ -20,7 +20,7 @@
   "scenes": 6
  },
  "6": {
-  "lines": 109,
+  "lines": 108,
   "scenes": 8
  },
  "7": {
@@ -52,7 +52,7 @@
   "scenes": 7
  },
  "14": {
-  "lines": 107,
+  "lines": 84,
   "scenes": 8
  },
  "15": {
@@ -68,15 +68,15 @@
   "scenes": 3
  },
  "18": {
-  "lines": 54,
-  "scenes": 4
+  "lines": 139,
+  "scenes": 5
  },
  "19": {
   "lines": 41,
   "scenes": 4
  },
  "20": {
-  "lines": 78,
+  "lines": 77,
   "scenes": 2
  }
 }

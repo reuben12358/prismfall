@@ -114,14 +114,16 @@ For a built row the check has to find the words in the file. For a paper row it 
 | Ilana wrong about the Crucible, on the bridge | built | `rb_ilana_ch8_seen` | `mapgen/layouts/story_reboot_ch8.py` |
 | Ilana, her Gardevoir and a burned Maschiff at Lake Sallow, in Chapter 7. Nothing to do with the Directorate | built | `rb_ilana_ch7_sallow` | `maps_out/Data/Map641.rxdata` |
 | The fall that runs upward, at Prism Falls, in Chapter 9. It isn't one of the three sightings | built | `rb_anom_prism` | `maps_out/Data/Map681.rxdata` |
-| Orin's forty years, 1: the manifest a clerk drops in Mirefen, with his initials on it | built | `Saltmere Tide Stone siphon transfer` | `maps_out/Data/Map220.rxdata` |
-| 2: Harlan puts the ledger to him at the throne, and says what Zygarde has done for the seam for twelve years | built | `left Zygarde holding the seam` | `maps_out/Data/Map349.rxdata` |
-| 3: Celestine's root-logs name him, and she tells you Crownhaven's order to blast the Gates | built | `Orin drained it himself` | `maps_out/Data/Map440.rxdata` |
-| 4: he says so himself, before he offers you the seat | built | `I tapped the Tide Stone` | `maps_out/Data/Map491.rxdata` |
-| Chapter 14, in Gravenmoor: Juno at the gate, Ilana's aunt by the hospice, the bells and what Giratina is | built | `Giratina folded this realm` | `maps_out/Data/Map380.rxdata` |
-| Ysolde tells you about the seam and the order to blast the Gates, in the hospice | built | `Crownhaven keeps an old standing order` | `maps_out/Data/Map384.rxdata` |
+| Orin's forty years, 1: a slip a clerk drops in Mirefen. The date is wrong, the name is smeared, and nobody is named | built | `ink's salt-smeared. Just 'O.'` | `maps_out/Data/Map220.rxdata` |
+| 2: Harlan puts it to him at the throne, by that slip if you saw it and by his own ledger if you didn't. Orin neither owns it nor denies it | built | `salvage slip matched my ledger` | `maps_out/Data/Map349.rxdata` |
+| and Harlan says what Zygarde has done for the seam for twelve years | built | `fed its cells into the seam` | `maps_out/Data/Map349.rxdata` |
+| 3: Celestine's root-logs have his seal on them, and Crownhaven's order to blast the Gates is real | built | `Orin Vey's own seal` | `maps_out/Data/Map440.rxdata` |
+| 4: he owns it, in his own words, before he offers you the seat | built | `bled because of my hand` | `maps_out/Data/Map491.rxdata` |
+| Chapter 14, in Gravenmoor: Juno at the gate, Ilana's aunt by the hospice, the bells and what Giratina is | built | `Giratina folded Antumbra` | `maps_out/Data/Map380.rxdata` |
+| Crownhaven's standing order is in Corvin's crates, in the hospice, and you say what's done with it (`:ch14_gate_order`) | built | `:ch14_gate_order, :warn_gravenmoor` | `maps_out/Data/Map384.rxdata` |
+| The town answers for it: Mrs. Mara, the sexton, the stair under the Barrow, and Celestine | built | `My crates are packed` | `maps_out/Data/Map380.rxdata` |
 | and on Ruin, on the step of it | built | `standing order is to blast the Gates shut` | `maps_out/Data/Map380.rxdata` |
-| Juno and Ysolde at the bottom of the stair, after Giratina | built | `Third proof` | `maps_out/Data/Map806.rxdata` |
+| Juno and Ysolde at the bottom of the stair, after Giratina | built | `The glass rim stopped ringing` | `maps_out/Data/Map806.rxdata` |
 | The Quiet Vigil has a lonely pier of its own | built | `Send the quarterly sheets` | `maps_out/Data/Map100.rxdata` |
 | A night by the fire after the war | built | `Official verdict` | `maps_out/Data/Map920.rxdata` |
 | By that fire a friend tells you who you've been, from three things you really did; another friend doesn't agree; you own it or push back | built | `say_campfire_deeds(:ROMAN` | `maps_out/Data/Map920.rxdata` |

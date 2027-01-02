@@ -605,8 +605,8 @@ begin
     check("  and nobody has told you a name", n == 4 || t !~ /Ilana|Ysolde|Ilsa|Orin|Crucible/) if n < 4
   end
   pfm_set(:rb_anom_2, true)
-  fresh({}, 102 => 14); one = words(play(384, "RB Ysolde (Hospice)")); pfm_set(:rb_anom_2, nil)
-  fresh({}, 102 => 14); two = words(play(384, "RB Ysolde (Hospice)"))
+  fresh({}, 102 => 14); one = words(play(384, "RB Ysolde (Hospice)", "Seal the paper here. Panic kills faster.")); pfm_set(:rb_anom_2, nil)
+  fresh({}, 102 => 14); two = words(play(384, "RB Ysolde (Hospice)", "Seal the paper here. Panic kills faster."))
   check("Ysolde has the kettle on if she met you, and doesn't mention it if she didn't", one.include?("The kettle is on") && !two.include?("The kettle is on"), one[0, 200])
   %i[hold_square rush_vault].each do |v|
     fresh({ :ch4_lumen_split => v }, 102 => 4, 153 => 3); pfm_set(:rb_ch4_vault, nil)
@@ -766,17 +766,49 @@ begin
   check("  and nothing about the towns if none of them came", (fresh(kind.merge(:ch12_ruin_ponr => :canon)); B.lead == :people && EE.empty_ring?) && dawn.call(kind, :together).include?("the blank facet at the end") && !dawn.call(kind, :together).include?("every town"), [B.score, T.turned_out].inspect)
   check("  on Ruin nobody says a word", voices.call(carer, :together, :ruin).empty?)
 
-  puts "== PF-78: Orin's forty years (REVIEW 92), one after another, and nobody misses one"
+  puts "== PF-78: Orin's forty years in four steps, each of them new (REVIEW 94)"
+  pfm_set(:rb_ch6_manifest_seen, nil)
   one = words(tell.call({}, { 102 => 6, 155 => 1 }, 220, "RB Mirefen standoff 1"))
-  check("Mirefen: the clerk's folio, before you're asked anything", one.include?("signed 'O.V.'.") && one.index("O.V.") < one.index("three Bone-Char Filter Towers") && $game_variables[155] == 2, one[-300..])
-  one = words(tell.call({ :ch2_moths => :them }, { 102 => 12, 161 => 1 }, 349, "RB Throne climax 2", "Harlan."))
-  check("the throne: the ledger, and what Zygarde has done for twelve years, before the Plate", one.index("sealed harbour ledger").to_i > 0 && one.include?("fed its cells into the seam") && one.index("sealed harbour ledger") < one.index("I came for the Mind Plate"), one[0, 300])
-  pfm_set(:rb_ch17_proof_seen, nil)
-  one = words(tell.call({ :ch8_reids_bridge => :turn_in, :ch12_ruin_ponr => :canon }, { 102 => 17, 166 => 0 }, 440, "RB Celestine (Great Tree)"))
-  check("Gloaming: whose hand it was, and Crownhaven's order", one.include?("Orin drained it himself") && one.include?("they blast the Gates shut"), one[0, 300])
+  check("1, Mirefen: something's wrong with a date, and nobody is named", one.include?("Just 'O.'.") && one.include?("forty years ago") && one !~ /O\.V\.|Orin Vey|Orin didn't/ && one.index("forty years ago") < one.index("three Bone-Char Filter Towers") && $game_variables[155] == 2 && pfm?(:rb_ch6_manifest_seen), one[-300..])
+  throne = lambda { |seen| pfm_set(:rb_ch6_manifest_seen, seen); words(tell.call({ :ch2_moths => :them }, { 102 => 12, 161 => 1 }, 349, "RB Throne climax 2", "Harlan.")) }
+  saw, missed = throne.call(true), throne.call(nil)
+  check("2, the throne: Harlan puts it to him by the slip you saw", saw.include?("Mirefen's salvage slip matched my ledger") && !saw.include?("sealed harbour ledger"), saw[0, 400])
+  check("  or by his own ledger if you never saw it, and nobody mentions a slip", missed.include?("sealed harbour ledger from forty years ago") && !missed.include?("Mirefen"), missed[0, 400])
+  check("  he neither owns it nor denies it, and then it's the Plate", [saw, missed].all? { |t| t.include?("Harbour gossip") && t.include?("fed its cells into the seam") && t.index("Harbour gossip") < t.index("I came for the Mind Plate") && !t.include?("I chose living wards") })
+  tree = lambda { |held| pfm_set(:rb_ch17_proof_seen, nil); words(tell.call({ :ch8_reids_bridge => :turn_in, :ch12_ruin_ponr => :canon }.merge(held), { 102 => 17, 166 => 0 }, 440, "RB Celestine (Great Tree)")) }
+  GATE = %i[warn_gravenmoor broadcast_mila seal_quiet].freeze
+  new_, old = GATE.map { |v| tree.call(:ch14_gate_order => v) }, tree.call({})
+  check("3, Gloaming: the proof, with his seal on it", (new_ + [old]).all? { |t| t.include?("Orin Vey's own seal") && t.include?("forty years ago") })
+  check("  and the Gates' order: you found it, whatever you did with it; an old save hears it here first", new_.all? { |t| t.include?("the standing order you found in Gravenmoor is real") } && old.include?("Crownhaven wrote a standing order to blast the Gates") && !old.include?("you found in Gravenmoor"), old[0, 200])
   fresh(carer.merge(:ch12_ruin_ponr => :canon), 102 => 20, 169 => 0); pfm_set(:rb_ch20_tag_done); pfm_set(:rb_ch20_orin_done, nil)
   one = words(play(491, "RB Crucible finale (Altar Stage)", REFUSE))
-  check("the Altar: he says it himself, before he asks you", one.include?("Forty winters ago") && one.index("I tapped the Tide Stone") < one.index("Take the seat beside me"), one[0, 300])
+  check("4, the Altar: he owns it in his own words, and doesn't go through the paperwork again", one.include?("Forty winters ago") && one.include?("because of my hand") && !one.include?("Tide Stone") && one.index("Forty winters ago") < one.index("Take the seat beside me"), one[0, 300])
+
+  puts "== PF-78: the Gates' standing order is yours to do something about (REVIEW 94)"
+  %i[rb_ch14_arrival_done rb_ch14_mara_done rb_ch14_bellsteps_done rb_ch14_depths_debrief rb_tessa_split].each { |f| pfm_set(f, nil) }
+  ask = { :warn_gravenmoor => "Warn Mrs. Mara and the square tonight.", :broadcast_mila => "Wire it to Mila by Gale Post. Make them deny it.", :seal_quiet => "Seal the paper here. Panic kills faster." }
+  says = { :warn_gravenmoor => "I'm telling Mrs. Mara right now", :broadcast_mila => "I'll wire Mila's relay", :seal_quiet => "I'll lock the sheet in my desk" }
+  after = {}
+  ask.each do |v, box|
+    [nil, true].each do |split|
+      fresh({ :ch12_ruin_ponr => :canon }, 102 => 14, 163 => 0); pfm_set(:rb_tessa_split, split)
+      r = play(384, "RB Ysolde (Hospice)", box); t = words(r)
+      check("#{v}#{split ? ', with Tessa on her own road' : ''}: it's written down, and only that one is done", C[:ch14_gate_order] == v && says.select { |_k, x| t.include?(x) }.keys == [v] && r.asked.length == 1 && $game_variables[163] == 1, [C[:ch14_gate_order], says.select { |_k, x| t.include?(x) }.keys].inspect)
+      check("  and Back doesn't answer it for you", r.asked[0][1] == 0, r.asked.inspect) if v == :warn_gravenmoor && !split
+    end
+    pfm_set(:rb_tessa_split, nil); pfm_set(:rb_ch14_mara_done, true); pfm_set(:rb_ch14_depths_debrief, nil)
+    $game_variables[163] = 1
+    mara, sexton = words(play(380, "RB Aunt Mara (Forecourt)")), words(play(380, "RB Gate Sexton (Arrival)"))
+    $game_variables[163] = 3; $game_variables[102] = 15
+    after[v] = [mara, sexton, words(play(806, "RB Depths stair foot 3"))]
+  end
+  check("warn them, and the town is packing: Mrs. Mara, the sexton, and the crypt", after[:warn_gravenmoor][0].include?("My crates are packed") && after[:warn_gravenmoor][1].include?("dry lantern oil") && after[:warn_gravenmoor][2].include?("packed warm cots into the crypt"), after[:warn_gravenmoor].inspect)
+  check("  and if you didn't, nobody there knows", %i[broadcast_mila seal_quiet].all? { |v| !after[v][0].include?("order") && after[v][1].include?("Keep your voice down near the cots") })
+  check("below, each of the three is answered for, in its own words", after[:broadcast_mila][2].include?("onto Mila's wire") && after[:seal_quiet][2].include?("The square stayed calm") && after.values.map { |x| x[2] }.uniq.length == 3)
+  fresh({ :ch12_ruin_ponr => :canon }, 102 => 15, 163 => 3); pfm_set(:rb_ch14_depths_debrief, nil)
+  old = words(play(806, "RB Depths stair foot 3"))
+  check("a save that was never asked isn't told that it was", old.include?("freezing") && old !~ /Gate order|stayed calm|crypt/, old)
+  pfm_set(:rb_ch14_mara_done, nil)
 
   puts "== PF-78: the lonely pier, and supper"
   left = count.merge(:ch10_mila_split => :stop_solis)                                           # the sums every time, and no town that owes you anything
@@ -787,20 +819,23 @@ begin
   check("  and in the other two endings it's the old one", EE.kind == :seven_hearths && words(other).include?("You broke the Crucible on raw math") && !words(other).include?("quarterly sheets"), [EE.kind, words(other)[0, 120]].inspect)
   check("Mila sets out bowls for yours, war or no war", [peace, war].all? { |t| t.include?("Set extra bowls by your pack") })
 
-  puts "== PF-78: Chapter 14 (REVIEW 92)"
+  puts "== PF-78: Chapter 14 (REVIEW 92, and trimmed in 94)"
   ch14 = lambda { |held, step, map, name| fresh(held.merge(:ch12_ruin_ponr => :canon), 102 => (step > 2 ? 15 : 14), 163 => step); play(map, name) }
   %i[rb_ch14_arrival_done rb_ch14_mara_done rb_ch14_bellsteps_done rb_ch14_depths_debrief rb_tessa_split].each { |f| pfm_set(f, nil) }
-  { "RB Gravenmoor gate 2" => [0, 380, "swallowed your trail", 12], "RB Hospice forecourt 5" => [0, 380, "Proud fool of a girl", 11], "RB Cathedral steps 1" => [2, 380, "Giratina folded this realm", 15], "RB Depths stair foot 3" => [3, 806, "Third proof", 10] }.each do |strip, (step, map, say, least)|
+  { "RB Gravenmoor gate 2" => [0, 380, "swallowed your trail", 7], "RB Hospice forecourt 5" => [0, 380, "Says the mainland needs fixing so our roofs hold", 8], "RB Cathedral steps 1" => [2, 380, "Giratina folded Antumbra behind that flame", 7], "RB Depths stair foot 3" => [3, 806, "The glass rim stopped ringing a minute ago", 4] }.each do |strip, (step, map, say, least)|
     one = ch14.call({}, step, map, strip); two = ch14.call({}, step, map, strip)
     check("#{strip}: once", words(one).include?(say) && one.said.length >= least && two.said.empty?, [one.said.length, two.said.length, words(one)[0, 100]].inspect)
   end
   pfm_set(:rb_ch14_bellsteps_done, nil)
   one = words(ch14.call({}, 2, 380, "RB Lantern-Priest (Steps)")); two = words(ch14.call({}, 2, 380, "RB Lantern-Priest (Steps)"))
-  check("the priest tells you if you walk up to him instead, and then only the last of it", one.include?("Giratina folded this realm") && two.include?("footsteps, not titles") && !two.include?("folded this realm"), [one[0, 80], two[0, 80]].inspect)
-  sides = [nil, true].map { |split| pfm_set(:rb_tessa_split, split); pfm_set(:rb_ch14_bellsteps_done, nil); [words(ch14.call({}, 0, 384, "RB Ysolde (Hospice)")), words(ch14.call({}, 2, 380, "RB Cathedral steps 1"))] }
-  check("Tessa, still with you", sides[0][0].include?("Glad you made it through the fog") && sides[0][0].include?("buy you a fresh tin") && !sides[0][0].include?("Stay out of my way") && sides[0][1].include?("roast your coat"), sides[0][0][0, 200])
-  check("Tessa, on her own road", sides[1][0].include?("hunt the same ghosts") && sides[1][0].include?("Stay out of my way") && !sides[1][0].include?("fresh tin") && sides[1][1].include?("like we're a squad"), sides[1][0][0, 200])
-  check("both ways the Shuppet gets the biscuits, and Ysolde tells you about the seam and the Gates", sides.all? { |a, _b| a.include?("My ginger biscuits!") && a.include?("fed its cells into the seam") && a.include?("standing order") && a.include?("blast the Gates shut") })
+  check("the priest tells you if you walk up to him instead, and then only the last of it", one.include?("Giratina folded Antumbra") && two.include?("footsteps, not titles") && !two.include?("folded Antumbra"), [one[0, 80], two[0, 80]].inspect)
+  sides = [nil, true].map { |split| pfm_set(:rb_tessa_split, split); pfm_set(:rb_ch14_bellsteps_done, nil); [(fresh({ :ch12_ruin_ponr => :canon }, 102 => 14, 163 => 0); words(play(384, "RB Ysolde (Hospice)", ask[:seal_quiet]))), words(ch14.call({}, 2, 380, "RB Cathedral steps 1"))] }
+  check("Tessa, still with you", sides[0][0].include?("Glad you made it through the fog") && sides[0][0].include?("buy you a fresh tin") && !sides[0][0].include?("Stay out of my way") && sides[0][1].include?("coat unsinged"), sides[0][0][0, 200])
+  check("Tessa, on her own road", sides[1][0].include?("hunt the same ghosts") && sides[1][0].include?("Stay out of my way") && !sides[1][0].include?("fresh tin") && sides[1][1].include?("We're not a squad"), sides[1][0][0, 200])
+  check("both ways the Shuppet gets the biscuits, there's a shard in the dish, and Corvin reads you the order", sides.all? { |a, _b| a.include?("My ginger biscuits!") && a.include?("fed cells into the seam") && a.include?("standing order") && a.include?("blast the Gates shut") })
+  pfm_set(:rb_ilana_ch7_sallow, true); fresh({}, 102 => 14, 163 => 0); stray = Play.new(380, find(380, "RB Maschiff (Forecourt)"), []).page
+  cond = iv(stray, :@list).map { |c| iv(c, :@parameters)[0].to_s }.grep(/Condition/).first.to_s
+  check("the stray from Lake Sallow is on Mrs. Mara's side of town, if you met it", iv(iv(stray, :@graphic), :@character_name) == "Followers/MASCHIFF" && cond.include?("map_flag(:rb_ilana_ch7_sallow)") && cond.include?("!= :ruin"), cond)
   pfm_set(:rb_tessa_split, nil); %i[rb_ch14_arrival_done rb_ch14_mara_done rb_ch14_bellsteps_done rb_ch14_depths_debrief].each { |f| pfm_set(f, nil) }
   quiet = [["RB Gravenmoor gate 1", 0, 380], ["RB Hospice forecourt 1", 0, 380], ["RB Cathedral steps 1", 2, 380], ["RB Depths stair foot 1", 3, 806]].map { |n, st, m| fresh({ :ch12_ruin_ponr => :ruin }, 102 => (st > 2 ? 15 : 14), 163 => st); words(play(m, n)) }
   check("on Ruin none of them come to meet you", quiet.all?(&:empty?), quiet.map { |t| t[0, 60] }.inspect)

@@ -7949,7 +7949,9 @@ events:
         else:
         - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
           then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
-          else: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
       - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
       - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
@@ -8028,7 +8030,9 @@ events:
         else:
         - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
           then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
-          else: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
       - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
       - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
@@ -8107,7 +8111,9 @@ events:
         else:
         - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
           then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
-          else: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
       - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
       - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
@@ -8186,7 +8192,9 @@ events:
         else:
         - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
           then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
-          else: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
       - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
       - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
@@ -8265,7 +8273,9 @@ events:
         else:
         - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
           then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
-          else: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
       - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
       - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
