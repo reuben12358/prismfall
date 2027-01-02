@@ -94,6 +94,7 @@ check extra_rooms            300 "[1-9][0-9]* failure" "$PY" -I tools/audit/extr
 check road_rooms             300 "[1-9][0-9]* failure" "$PY" -I tools/audit/road_rooms.py
 # every hand-drawn map walked from every door and edge, and across to its neighbours, against the game before they were drawn (what is meant to differ: mapgen/data/ways_ok.txt)
 check map_ways               900 "^map_ways: FAIL" "$PY" -I tools/audit/map_ways.py
+check map_strips             900 "^map_strips: FAIL" "$PY" -I tools/audit/map_strips.py                 # the squares that start a scene still reach from wall to wall
 # side content per chapter against Reborn / Rejuvenation (design/CONTENT_BY_CHAPTER.md): never below what we had
 check optional_areas         300 "[1-9][0-9]* failure" "$PY" -I tools/audit/optional_areas.py
 check content_by_chapter     900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" "$PY" -I tools/audit/content_by_chapter.py --check

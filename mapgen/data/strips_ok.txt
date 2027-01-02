@@ -1,0 +1,9 @@
+# Rows of squares that start a scene and may be walked round, and why (tools/audit/map_strips.py).  ID | the row's name without its number | why
+160 | RB Ebbmouth water | something seen off the end of the pier, for whoever goes and looks
+160 | RB Pier dispute | the squares are all round three people arguing, not across a road
+160 | RB Towpath gate | the gate is the end of the path: there's nothing behind it but the way off the map
+160 | Towpath gate | the same
+280 | RB Siege trigger | the other street is fifty steps round. Juno's message sends you here, and nothing later in the chapter opens until you've come
+621 | Escort | the old story's: it waits for a choice nobody on a new save is asked
+648 | Weeping Fen Field Notes | a torn page on the ground, for whoever steps on it
+652 | Oath-gate | the old story's Chapter 7 waits behind it, which never comes round on a new save

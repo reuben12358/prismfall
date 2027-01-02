@@ -52,7 +52,7 @@ def sunbleach():
         N('Roman', "Next time we cross paths, I'm not pulling punches early."),
     ]
     scene = [IF('$game_variables[154] == 0', [
-        *WALK(53, 5, 'up', first='x'), SE('Cries/WEAVILE'), MV(WEA_W, ['face_player', {'jump': [0, 0]}]), {'wait': 10},      # it sees you first; he takes his time
+        *WALK(55, 5, 'up', first='x'), SE('Cries/WEAVILE'), MV(WEA_W, ['face_player', {'jump': [0, 0]}]), {'wait': 10},      # it sees you first; he takes his time
         TURN(ROM_W, 'face_player'),
         P('ROMAN', 'smug', "Took you long enough. Even the sand-crabs crossed the Brass Road faster than you."),
         N('Roman', "Your orange-jacket friend beat you to this ridge by twelve hours, by the way."),
@@ -70,12 +70,21 @@ def sunbleach():
         MV(WEA_W, ['through_on', {'speed': 4}, 'right', 'down 6', {'opacity': 0}], wait=False), MV(ROM_W, ['through_on', 'right', 'down 7', {'opacity': 0}]),       # past you, back the way you came
         SETV(1),
     ])]
-    t = strips('RB Roman wall', [(x, 5) for x in range(51, 56)], CH5, scene)
+    # He stands in the middle of the road (53 to 57 on the map as it's drawn now).  Most people walk into the line in front of him; whoever goes round him
+    # through the grass meets the second one where the cliffs close in, and gets called back, round the side he isn't on
+    BACK_TO_HIM = S('px, py, r = $game_player.x, $game_player.y, []\n'
+                    'side = (px >= 56) ? 57 : 54\n'
+                    '(px - side).abs.times { r.push((px > side) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }\n'
+                    '(5 - py).abs.times { r.push(PBMoveRoute::DOWN) }\n'
+                    '(side - 55).abs.times { r.push((side > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }\n'
+                    'pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])')
+    t = strips('RB Roman wall', [(x, 5) for x in range(51, 60)], CH5, scene) + \
+        strips('RB Roman wall behind', [(x, 2) for x in range(50, 58)], CH5, [IF('$game_variables[154] == 0', [BACK_TO_HIM, {'waitmove': True}])] + scene)
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
     return [
-        ev('RB Roman', (53, 3), page([], 'ROMAN', 'down'), page(scene, 'ROMAN', 'down', cond=CH5), page(HIDE, cond=AT(1))),
-        ev('RB Roman Weavile', (54, 3), page([], 'Followers/WEAVILE', 'down'),
+        ev('RB Roman', (55, 3), page([], 'ROMAN', 'down'), page(scene, 'ROMAN', 'down', cond=CH5), page(HIDE, cond=AT(1))),
+        ev('RB Roman Weavile', (56, 3), page([], 'Followers/WEAVILE', 'down'),
            page([SE('Cries/WEAVILE')], 'Followers/WEAVILE', 'down', cond=CH5), page(HIDE, cond=AT(1))),
     ] + t
 

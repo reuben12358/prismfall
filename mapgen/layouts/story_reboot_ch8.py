@@ -65,7 +65,7 @@ def ironreach():
         N('Pit Foreman', "Head north to the Pit Arch first—the Iron Pit opens as soon as that brass-coat clears out."),
         BACK,
     ]
-    t = strips('RB Kaito Hollis trigger', [(x, 14) for x in range(32, 36)], CH8, scene)
+    t = strips('RB Kaito Hollis trigger', [(x, 14) for x in range(31, 43)], CH8, scene)             # from the rock on the west to the rock on the east: the forecourt is wider than it was
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
     return [

@@ -483,7 +483,7 @@ def harbour():
                 page(HIDE, cond=AT(7)))]
             + [ev(n, at, page([]), page([N('Foreman Hask', "Not now, kid.") if 'Hask' in n else (N('Surveyor Orlo', "Not now, kid.") if 'Orlo' in n else "Not now, kid.")], spr, d, cond=AT(5)), page(HIDE, cond=AT(7)))      # filler
                for n, at, spr, d in crowd]
-            + strips('RB Standoff W', [(49, 60), (49, 61), (49, 62)], AT(6), [IF('%s == 6' % V, standoff)])
+            + strips('RB Standoff W', [(49, y) for y in range(60, 65)], AT(6), [IF('%s == 6' % V, standoff)])
             + strips('RB Standoff E', [(57, 60), (57, 61), (57, 62)], AT(6), [IF('%s == 6' % V, standoff)])
             + logs_on(146) + nickit_breakwater())
 

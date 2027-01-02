@@ -827,7 +827,7 @@ events:
   story: reboot_ch8
 - type: event
   name: RB Kaito Hollis trigger 1
-  at: [32, 14]
+  at: [31, 14]
   pages:
   - commands: []
     trigger: action
@@ -957,7 +957,7 @@ events:
   story: reboot_ch8
 - type: event
   name: RB Kaito Hollis trigger 2
-  at: [33, 14]
+  at: [32, 14]
   pages:
   - commands: []
     trigger: action
@@ -1087,7 +1087,7 @@ events:
   story: reboot_ch8
 - type: event
   name: RB Kaito Hollis trigger 3
-  at: [34, 14]
+  at: [33, 14]
   pages:
   - commands: []
     trigger: action
@@ -1217,7 +1217,7 @@ events:
   story: reboot_ch8
 - type: event
   name: RB Kaito Hollis trigger 4
-  at: [35, 14]
+  at: [34, 14]
   pages:
   - commands: []
     trigger: action
@@ -1850,4 +1850,1044 @@ events:
     move: fixed
     cond:
       var: [RB_CH8_STEP, 1]
+  story: reboot_ch8
+- type: event
+  name: RB Kaito Hollis trigger 5
+  at: [35, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[157] == 0
+      then:
+      - {script: '# walk 33 14 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 33).abs.times { r.push((px > 33) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 14).abs.times { r.push((py > 14) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [left, wait 12]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - through_on
+          - wait 4
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - {se: Mining hammer}
+      - {waitmove: true}
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: true
+      - {se: GUI storage pick up}
+      - {wait: 6}
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route:
+          - through_on
+          - right
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 1 (Ironreach)
+          route:
+          - through_on
+          - wait 6
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Ironreach)
+          route:
+          - through_on
+          - wait 10
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Kaito (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
+      - var: [RB_CH8_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH8_STEP, 1]
+    through: true
+  story: reboot_ch8
+- type: event
+  name: RB Kaito Hollis trigger 6
+  at: [36, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[157] == 0
+      then:
+      - {script: '# walk 33 14 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 33).abs.times { r.push((px > 33) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 14).abs.times { r.push((py > 14) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [left, wait 12]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - through_on
+          - wait 4
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - {se: Mining hammer}
+      - {waitmove: true}
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: true
+      - {se: GUI storage pick up}
+      - {wait: 6}
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route:
+          - through_on
+          - right
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 1 (Ironreach)
+          route:
+          - through_on
+          - wait 6
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Ironreach)
+          route:
+          - through_on
+          - wait 10
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Kaito (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
+      - var: [RB_CH8_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH8_STEP, 1]
+    through: true
+  story: reboot_ch8
+- type: event
+  name: RB Kaito Hollis trigger 7
+  at: [37, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[157] == 0
+      then:
+      - {script: '# walk 33 14 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 33).abs.times { r.push((px > 33) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 14).abs.times { r.push((py > 14) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [left, wait 12]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - through_on
+          - wait 4
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - {se: Mining hammer}
+      - {waitmove: true}
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: true
+      - {se: GUI storage pick up}
+      - {wait: 6}
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route:
+          - through_on
+          - right
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 1 (Ironreach)
+          route:
+          - through_on
+          - wait 6
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Ironreach)
+          route:
+          - through_on
+          - wait 10
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Kaito (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
+      - var: [RB_CH8_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH8_STEP, 1]
+    through: true
+  story: reboot_ch8
+- type: event
+  name: RB Kaito Hollis trigger 8
+  at: [38, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[157] == 0
+      then:
+      - {script: '# walk 33 14 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 33).abs.times { r.push((px > 33) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 14).abs.times { r.push((py > 14) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [left, wait 12]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - through_on
+          - wait 4
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - {se: Mining hammer}
+      - {waitmove: true}
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: true
+      - {se: GUI storage pick up}
+      - {wait: 6}
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route:
+          - through_on
+          - right
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 1 (Ironreach)
+          route:
+          - through_on
+          - wait 6
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Ironreach)
+          route:
+          - through_on
+          - wait 10
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Kaito (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
+      - var: [RB_CH8_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH8_STEP, 1]
+    through: true
+  story: reboot_ch8
+- type: event
+  name: RB Kaito Hollis trigger 9
+  at: [39, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[157] == 0
+      then:
+      - {script: '# walk 33 14 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 33).abs.times { r.push((px > 33) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 14).abs.times { r.push((py > 14) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [left, wait 12]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - through_on
+          - wait 4
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - {se: Mining hammer}
+      - {waitmove: true}
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: true
+      - {se: GUI storage pick up}
+      - {wait: 6}
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route:
+          - through_on
+          - right
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 1 (Ironreach)
+          route:
+          - through_on
+          - wait 6
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Ironreach)
+          route:
+          - through_on
+          - wait 10
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Kaito (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
+      - var: [RB_CH8_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH8_STEP, 1]
+    through: true
+  story: reboot_ch8
+- type: event
+  name: RB Kaito Hollis trigger 10
+  at: [40, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[157] == 0
+      then:
+      - {script: '# walk 33 14 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 33).abs.times { r.push((px > 33) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 14).abs.times { r.push((py > 14) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [left, wait 12]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - through_on
+          - wait 4
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - {se: Mining hammer}
+      - {waitmove: true}
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: true
+      - {se: GUI storage pick up}
+      - {wait: 6}
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route:
+          - through_on
+          - right
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 1 (Ironreach)
+          route:
+          - through_on
+          - wait 6
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Ironreach)
+          route:
+          - through_on
+          - wait 10
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Kaito (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
+      - var: [RB_CH8_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH8_STEP, 1]
+    through: true
+  story: reboot_ch8
+- type: event
+  name: RB Kaito Hollis trigger 11
+  at: [41, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[157] == 0
+      then:
+      - {script: '# walk 33 14 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 33).abs.times { r.push((px > 33) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 14).abs.times { r.push((py > 14) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [left, wait 12]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - through_on
+          - wait 4
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - {se: Mining hammer}
+      - {waitmove: true}
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: true
+      - {se: GUI storage pick up}
+      - {wait: 6}
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route:
+          - through_on
+          - right
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 1 (Ironreach)
+          route:
+          - through_on
+          - wait 6
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Ironreach)
+          route:
+          - through_on
+          - wait 10
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Kaito (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
+      - var: [RB_CH8_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH8_STEP, 1]
+    through: true
+  story: reboot_ch8
+- type: event
+  name: RB Kaito Hollis trigger 12
+  at: [42, 14]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[157] == 0
+      then:
+      - {script: '# walk 33 14 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 33).abs.times { r.push((px > 33) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 14).abs.times { r.push((py > 14) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {wait: 6}
+      - '\pf[HOLLIS,neutral]Commander Hollis: Warden Kaito. Under Crownhaven''s Emergency Charter, the Directorate is inspecting every deep-shaft Plate.'
+      - 'Commander Hollis: Your signature on this transfer ledger saves everyone ink, delay, and unnecessary friction.'
+      - {se: GUI storage put down}
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [left, wait 12]
+          wait: true
+      - {wait: 14}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - through_on
+          - wait 0
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - through_on
+          - wait 4
+          - {opacity: 130}
+          - down
+          - {opacity: 255}
+          - turn_right
+          wait: false
+      - {se: Mining hammer}
+      - {waitmove: true}
+      - '\pf[KAITO,serious]Kaito: My miners cut these shafts by lantern-light, Commander. Three generations of Ironreach bone in this rock.'
+      - 'Kaito: No outside boots ride my cage down to the Fist Plate without my seal—and my hand isn''t signing.'
+      - '\pf[HOLLIS,deadpan]Commander Hollis: A stirring speech, Warden. Unfortunately, your seal answers to the Festival Council, not sentiment.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [dir_fix_on, right, dir_fix_off]
+          wait: true
+      - {se: GUI storage pick up}
+      - {wait: 6}
+      - 'Commander Hollis: You have forty-eight hours to reconsider before my engineers bring their own keys.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[HOLLIS,neutral]Commander Hollis: Ah—\PN. Clean footwork in Lumen. Keep your paperwork current; the Mandate moves quickly.'
+      - move:
+          who: RB Hollis (Ironreach)
+          route:
+          - through_on
+          - right
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 1 (Ironreach)
+          route:
+          - through_on
+          - wait 6
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Trooper 2 (Ironreach)
+          route:
+          - through_on
+          - wait 10
+          - left
+          - down 4
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - move:
+          who: RB Miner 1 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Miner 2 (Ironreach)
+          route:
+          - turn_down
+          - wait 6
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Kaito (Ironreach)
+          route: [face_player]
+          wait: true
+      - '\pf[KAITO,serious]Kaito: Polite soldiers are the most dangerous kind, \PN. They never raise their voice while they bolt the gate.'
+      - 'Kaito: When paper doesn''t open a shaft, folks like Hollis send someone quieter after sundown.'
+      - '\pf[KAITO,happy]Kaito: Come down into the Iron Pit. Let''s see if your stance holds firmer than Hollis''s charter!'
+      - var: [RB_CH8_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH8_STEP, 1]
+    through: true
   story: reboot_ch8

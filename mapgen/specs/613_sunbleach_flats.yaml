@@ -233,7 +233,7 @@ events:
   fixed: true
 - type: event
   name: RB Roman
-  at: [53, 3]
+  at: [55, 3]
   pages:
   - commands: []
     trigger: action
@@ -242,11 +242,11 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
-      - {script: '# walk 53 5 up x
+      - {script: '# walk 55 5 up x
 
           px, py, r = $game_player.x, $game_player.y, []
 
-          (px - 53).abs.times { r.push((px > 53) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
 
           (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
 
@@ -332,7 +332,7 @@ events:
   story: reboot_ch5
 - type: event
   name: RB Roman Weavile
-  at: [54, 3]
+  at: [56, 3]
   pages:
   - commands: []
     trigger: action
@@ -362,11 +362,11 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
-      - {script: '# walk 53 5 up x
+      - {script: '# walk 55 5 up x
 
           px, py, r = $game_player.x, $game_player.y, []
 
-          (px - 53).abs.times { r.push((px > 53) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
 
           (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
 
@@ -462,11 +462,11 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
-      - {script: '# walk 53 5 up x
+      - {script: '# walk 55 5 up x
 
           px, py, r = $game_player.x, $game_player.y, []
 
-          (px - 53).abs.times { r.push((px > 53) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
 
           (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
 
@@ -562,11 +562,11 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
-      - {script: '# walk 53 5 up x
+      - {script: '# walk 55 5 up x
 
           px, py, r = $game_player.x, $game_player.y, []
 
-          (px - 53).abs.times { r.push((px > 53) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
 
           (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
 
@@ -662,11 +662,11 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
-      - {script: '# walk 53 5 up x
+      - {script: '# walk 55 5 up x
 
           px, py, r = $game_player.x, $game_player.y, []
 
-          (px - 53).abs.times { r.push((px > 53) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
 
           (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
 
@@ -762,11 +762,11 @@ events:
   - commands:
     - if: $game_variables[154] == 0
       then:
-      - {script: '# walk 53 5 up x
+      - {script: '# walk 55 5 up x
 
           px, py, r = $game_player.x, $game_player.y, []
 
-          (px - 53).abs.times { r.push((px > 53) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
 
           (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
 
@@ -895,3 +895,1315 @@ events:
     graphic: {sprite: Followers/ENTEI, dir: down}
     step_anime: true
   story: glass_horizon
+- type: event
+  name: RB Roman wall 6
+  at: [56, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall 7
+  at: [57, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall 8
+  at: [58, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall 9
+  at: [59, 5]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall behind 1
+  at: [50, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: 'px, py, r = $game_player.x, $game_player.y, []
+
+          side = (px >= 56) ? 57 : 54
+
+          (px - side).abs.times { r.push((px > side) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (5 - py).abs.times { r.push(PBMoveRoute::DOWN) }
+
+          (side - 55).abs.times { r.push((side > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall behind 2
+  at: [51, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: 'px, py, r = $game_player.x, $game_player.y, []
+
+          side = (px >= 56) ? 57 : 54
+
+          (px - side).abs.times { r.push((px > side) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (5 - py).abs.times { r.push(PBMoveRoute::DOWN) }
+
+          (side - 55).abs.times { r.push((side > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall behind 3
+  at: [52, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: 'px, py, r = $game_player.x, $game_player.y, []
+
+          side = (px >= 56) ? 57 : 54
+
+          (px - side).abs.times { r.push((px > side) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (5 - py).abs.times { r.push(PBMoveRoute::DOWN) }
+
+          (side - 55).abs.times { r.push((side > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall behind 4
+  at: [53, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: 'px, py, r = $game_player.x, $game_player.y, []
+
+          side = (px >= 56) ? 57 : 54
+
+          (px - side).abs.times { r.push((px > side) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (5 - py).abs.times { r.push(PBMoveRoute::DOWN) }
+
+          (side - 55).abs.times { r.push((side > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall behind 5
+  at: [54, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: 'px, py, r = $game_player.x, $game_player.y, []
+
+          side = (px >= 56) ? 57 : 54
+
+          (px - side).abs.times { r.push((px > side) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (5 - py).abs.times { r.push(PBMoveRoute::DOWN) }
+
+          (side - 55).abs.times { r.push((side > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall behind 6
+  at: [55, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: 'px, py, r = $game_player.x, $game_player.y, []
+
+          side = (px >= 56) ? 57 : 54
+
+          (px - side).abs.times { r.push((px > side) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (5 - py).abs.times { r.push(PBMoveRoute::DOWN) }
+
+          (side - 55).abs.times { r.push((side > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall behind 7
+  at: [56, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: 'px, py, r = $game_player.x, $game_player.y, []
+
+          side = (px >= 56) ? 57 : 54
+
+          (px - side).abs.times { r.push((px > side) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (5 - py).abs.times { r.push(PBMoveRoute::DOWN) }
+
+          (side - 55).abs.times { r.push((side > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
+- type: event
+  name: RB Roman wall behind 8
+  at: [57, 2]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[154] == 0
+      then:
+      - {script: 'px, py, r = $game_player.x, $game_player.y, []
+
+          side = (px >= 56) ? 57 : 54
+
+          (px - side).abs.times { r.push((px > side) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (5 - py).abs.times { r.push(PBMoveRoute::DOWN) }
+
+          (side - 55).abs.times { r.push((side > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+    - if: $game_variables[154] == 0
+      then:
+      - {script: '# walk 55 5 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 55).abs.times { r.push((px > 55) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 5).abs.times { r.push((py > 5) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {se: Cries/WEAVILE}
+      - move:
+          who: RB Roman Weavile
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Roman
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Took you long enough. Even the sand-crabs crossed the Brass Road faster than you.'
+      - 'Roman: Your orange-jacket friend beat you to this ridge by twelve hours, by the way.'
+      - '\pf[ROMAN,deadpan]Roman: Marched into my six-on-six swinging like Lumen never happened. Didn''t even take two of mine.'
+      - 'Roman: Didn''t heal, didn''t speak—just bolted south toward the canyon road with smoke in his eyes.'
+      - choices: ['Where did Reid go?', Then stop talking and send them out.]
+        branches:
+        - ['\pf[ROMAN,neutral]Roman: South toward Mirefen, probably. Chasing something he can punch until his pride stops aching.', 'Roman: Relax—I didn''t hurt his
+            team. I just refused to pretend enthusiasm beats math.']
+        - ['\pf[ROMAN,smug]Roman: Ha. Now THAT''S an attitude I can actually respect. Saves us both five minutes of sermon.']
+        cancel: 0
+      - move:
+          who: RB Roman Weavile
+          route: [through_on, down, left, turn_down]
+          wait: true
+      - {se: Cries/WEAVILE}
+      - '\pf[ROMAN,smug]Roman: Let''s see if you''re made of sturdier brick than he is, \PN. Full six. No excuses.'
+      - if: setBattleRule("field", :DESERT); setBattleRule("canLose"); TrainerBattle.start(:RIVAL_ROMAN, "Roman", 1)
+        then: ['\pf[ROMAN,serious]Roman: ...Hmph. You actually read the switch-ins instead of panicking.', 'Roman: Even baited Weavile without burning your anchor.
+            Not bad for a coast rookie.', '\pf[ROMAN,neutral]Roman: Good. At least one person off Ferrow''s ferry actually belongs on this circuit.', 'Roman: Duneholt''s
+            just past the sandgate. Tell Sahar the canyons are humming—her caravans are rattled.', '\pf[ROMAN,smug]Roman: Oh—and don''t let the Elector''s pretty
+            tiles lull you to sleep. Someone in a clean coat beat us both here.']
+        else:
+        - '\pf[ROMAN,smug]Roman: Told you. Lumen wasn''t a fluke—you''re still half a step slow for the inner circuit.'
+        - 'Roman: Here. Patch your roster up—I want a real match next time, not a charity sweep.'
+        - move:
+            who: RB Roman
+            route: [down]
+            wait: true
+        - {se: GUI storage pick up}
+        - {se: Heal}
+        - {heal: true}
+        - move:
+            who: RB Roman
+            route: [up, turn_down]
+            wait: true
+        - '\pf[ROMAN,neutral]Roman: Go earn Badge Five off Sahar and figure out what your sixth slot is actually for.'
+        - 'Roman: Next time we cross paths, I''m not pulling punches early.'
+      - move:
+          who: RB Roman Weavile
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 6
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: RB Roman
+          route:
+          - through_on
+          - right
+          - down 7
+          - {opacity: 0}
+          wait: true
+      - var: [RB_CH5_STEP, 1]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH5_STEP, 1]
+    through: true
+  story: reboot_ch5
