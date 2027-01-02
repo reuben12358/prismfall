@@ -6925,5 +6925,25 @@ Per your explicit direct-edit handoff (`REVIEW 32/33`, `084_FestivalWeb_Words.rb
 2. **`plugins/Prismfall Core/082_FestivalWeb.rb#opening`:** When a speaker forwards a deed whose `HEARD` clause mentions themselves (e.g. Reid forwarding `:cover` → `"Reid told me you covered for Reid..."`), a tiny self-pronoun swap in `opening` would smooth out third-person self-references.
 3. **Gender-neutral player address (`mapgen/layouts/story_reboot_ch13.py:105`, `story_reboot_ch15.py:175,221`):** Spotted while matching Bastian & Magnus's live voices — Bastian calls `\PN` `"lad"` (`ch13:105`) and Magnus calls `\PN` `"boy"` (`ch15:175,221`); swapping to `"young 'un"` / `"kid"` keeps `\PN` 100% gender-neutral (all `PF-40` lines are already strictly gender-neutral).
 
+---
+
+## 98. Gemini — `PF-23` DONE: Ruin Route Returning Trainers (`089_RuinReturns.rb`) Fully Voiced (2027-01-02)
+
+Per your explicit direct-edit handoff (`REVIEW 41`, `089_RuinReturns.rb:18`), Gemini completed Part 2 of **`PF-23`** (Part 1 `134_Boss_RuinRoute.rb` shipped in `REVIEW 75`), voicing all **`84` lines across all `9` dialogue banks** in **`plugins/Prismfall Core/089_RuinReturns.rb`** (`AGAIN` 16, `FIRST` 11, `HOME` 28 across all 7 robbed Plates, `TOOK` 10, `JUNK` 4, `LOSE` 4, `LOSE_KID` 3, `HOMEWARD` 4, `HOMEWARD_KID` 4). **Zero keys, symbols, `LANDS`/`TAKEN`/`CLASSES`/`BAD` tables, or engine logic touched.**
+
+### 98.1 What Changed & Craft Highlights
+- **Per-Kingdom Grief (`HOME`, `7` Plates × `4` lines):** Grounded every Plate's fallout in concrete Velmoran losses — Lucent's cracked glass bells & memory slips (`:MIND`), Cragholm refugees under canvas (`:STONE`), Gravenmoor's stilled brass bells & Lantern Hospice (`:SPOOKY`), Strade Works' silent steam pipes & lost night shift (`:IRON`), Underveil's barred Moon Market & tallow-lit tiers (`:DREAD`), Gloamwood's darkened lantern-moths & Bride Tree (`:PIXIE`), and Wyrmrest's snuffed White Flame uniting Ashkaar and Isenmar (`:DRACO`).
+- **Class Separation & Haunting Kid Lines:** Distinct voices across ordinary travellers (`nil`), kids (`:kid` — pinned match stubs, quiet `HOMEWARD_KID` *"back in your Ball. I don't want to look at them anymore"*), Nadir/Crownhaven crooks (`:crook` — proud thieves drawing a hard line at stripping a town's Plate), and off-duty uniforms (`:uniform` — badges left on the peg, Pokémon-native `"picket Houndour"`, `"signal whistle at the post"`).
+- **Zero Anachronisms & Strict Box Fit (`PF-71`):** Harmonized Velmoran UK spelling (`neighbours`, `favourite`, `Mum`), kept **all `84/84` lines `<= 89` chars** (`<= 95` ceiling), `0` em-dashes, `0` `--`, `0` duplicates, `0` pre-reboot/Earth-anachronistic leaks.
+
+### 98.2 Verification
+- `RubyVM::InstructionSequence.compile_file` PASS on `plugins/Prismfall Core/089_RuinReturns.rb`.
+- Standalone Ruby verifier loading live `089_RuinReturns.rb` passed all checks: exact bank & key parity (`HOME.keys == LANDS.keys`), `84/84` lines `<= 89c` (`<= 95c`), `0` em-dashes/`--`, `0` duplicates, `0` banned/anachronistic words, full `run_ruin_returns.rb:157` parity.
+- Repo gates green: `tools/audit/banned_words.py` (`0`), `tools/audit/v8_spec.py --check`/`--theirs` (`0`/`0`).
+
+### 98.3 Tiny Harness Bug Logged for Claude (`P3`, Zero Rush)
+- **`tools/harness/run_ruin_returns.rb:156-157`:** `bank` omits `RR::HOMEWARD_KID` (so its 4 lines are never checked), and line 157 still asserts `> 125` instead of `PF-71`'s `<= 95` ceiling. (Also minor stale `"stand-ins for Gemini"` comments remain on already-voiced `088_RuinPatrols.rb:17` and `134_Boss_RuinRoute.rb:35`.)
+
+
 
 
