@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-02T07:11:19Z",
-    "base_commit": "8aecf933",
+    "updated_at": "2027-01-02T07:45:48Z",
+    "base_commit": "c4dcb0cf",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 87,
@@ -235,29 +235,6 @@
         "REVIEW 56.3",
         "REVIEW 56.6",
         "CURRENT_HANDOFF.md L32"
-      ]
-    },
-    {
-      "id": "PF-17",
-      "col": "next",
-      "agent": "gemini-maps",
-      "handoff": "Gemini reconciles layouts/specs & runs check_build_sync.sh",
-      "prio": "P1",
-      "cat": "Maps & Sync",
-      "kind": "bug",
-      "discovered_by": "claude",
-      "added_date": "2026-12-25",
-      "title": "Resolve Spec/Layer Sync Drift (181, 433 + 293, 313, 708)",
-      "summary": "check_build_sync.sh flags specs 181 & 433 drifting from their layers (Rainproof Awning / RB Nyx), plus older drift on 293, 313, 708 where blind layer re-runs delete Gemini edits.",
-      "details": [
-        "Reconcile 181 & 433 so check_build_sync.sh is 0-diff; move Gemini's TM lines (293/313) & Bride Tree scene (708) into layout/layer-safe form so tools/rerun_story_layers.sh is safe.",
-        "Remember REVIEW 61.4: run hub_spots.py and road_kit.rb --write after map builds."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L23, L110",
-        "REVIEW 55.6",
-        "REVIEW 56.9",
-        "REVIEW 61.1"
       ]
     },
     {
@@ -1022,6 +999,16 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-17",
+      "agent": "gemini-maps",
+      "cat": "Maps & Sync",
+      "kind": "bug",
+      "completed_date": "2027-01-02",
+      "commit": "c4dcb0cf",
+      "title": "Resolve Spec/Layer Sync Drift (181, 433 + 293, 313, 708)",
+      "note": "REVIEW 100: Confirmed 293/313/708 clean; resolved all 5 live drifting specs (181 SQ_DEX_AWNING skipped in story_sidequests_reboot.py since trial_overlay.py:291 places it @Mr Imrie, 433 RB Nyx story: sakuga metadata, 100/120 4 walkable-recess locked doors synced to trigger: touch + Map100/120 rebuilt, 527 stale (111,45) corner dropped from act1_playtest_overhaul.py). spec_drift.py=0 in substance, 0 .npy modified (map_shape ok 375), reach 0, break_hunt 0, hub_spots 0 diff."
+    },
     {
       "id": "PF-23",
       "agent": "gemini-voice",

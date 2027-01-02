@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2027-01-02T07:11:19Z` · **Base Commit:** `8aecf933` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-02T07:45:48Z` · **Base Commit:** `c4dcb0cf` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 3 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 7 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 6 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 28 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **43** |
-| Recently Archived (`done`) | 47 |
+| **Total Active Leftover** | **42** |
+| Recently Archived (`done`) | 48 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -24,7 +24,7 @@
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
 | **Gemini · Voice/Canon** | 4 | 1 | 0 | 3 | 0 |
 | **Gemini · Art/Media** | 11 | 2 | 1 | 8 | 0 |
-| **Gemini · Maps/Deploy** | 6 | 4 | 1 | 1 | 0 |
+| **Gemini · Maps/Deploy** | 5 | 4 | 0 | 1 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
 | **Claude · Code/Systems** | 13 | 6 | 5 | 2 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
@@ -47,10 +47,8 @@
 - **[P0 · task] `PF-85` (Claude)** Re-house every town with real buildings (Saltmere done), then replace code-made rock and rooms
   - tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py _(discovered by reuben, 2027-01-02)_
 
-## Next Up (Ready Now) (7)
+## Next Up (Ready Now) (6)
 
-- **[P1 · bug] `PF-17` (Gemini Maps)** Resolve Spec/Layer Sync Drift (181, 433 + 293, 313, 708) (`TODO_QUOTA.md L23, L110`)
-  - check_build_sync.sh flags specs 181 & 433 drifting from their layers (Rainproof Awning / RB Nyx), plus older drift on 293, 313, 708 where blind layer re-runs delete Gemini edits. _(discovered by claude, 2026-12-25)_
 - **[P2 · bug] `PF-21` (Claude+Gemini)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
@@ -130,8 +128,9 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (47)
+## Recently Completed (48)
 
+- [x] **`PF-17` (Gemini Maps, `c4dcb0cf`, 2027-01-02)** Resolve Spec/Layer Sync Drift (181, 433 + 293, 313, 708) — REVIEW 100: Confirmed 293/313/708 clean; resolved all 5 live drifting specs (181 SQ_DEX_AWNING skipped in story_sidequests_reboot.py since trial_overlay.py:291 places it @Mr Imrie, 433 RB Nyx story: sakuga metadata, 100/120 4 walkable-recess locked doors synced to trigger: touch + Map100/120 rebuilt, 527 stale (111,45) corner dropped from act1_playtest_overhaul.py). spec_drift.py=0 in substance, 0 .npy modified (map_shape ok 375), reach 0, break_hunt 0, hub_spots 0 diff.
 - [x] **`PF-23` (Gemini Voice, `9e62a7fd`, 2027-01-02)** Voice Ruin Boss Rules (Bosses 134) & Returning Trainers (Core 089) — REVIEW 98: Voiced all 84 returning-trainer lines across all 9 banks in 089_RuinReturns.rb (max 89c <= 95c, all 7 robbed Plates grounded in Velmora, haunting HOMEWARD_KID, UK spelling harmonized, 0 em-dashes, 0 anachronisms/banned words); compile_file + harness parity + banned_words + v8_spec PASS.
 - [x] **`PF-40` (Gemini Voice, `60d817c9`, 2027-01-02)** Voice Festival Web (~400 Lines) & Arena Crowd Stands — REVIEW 97: Voiced all 29 entrants in 084_FestivalWeb_Words.rb (176->0 over-95 spoken lines, max 95; reachable hearsay 173->126; Web rule voiced in ROUND[1]/HARLAN_AT; Travelling Choir scrub; 7 sparing profanity drops) + all 19 crowd stands in 087_FestivalStands.rb (max 84 chars, Chorister); 26/26 Ruby harness parity checks + compile_file + banned_words + v8_spec PASS.
 - [x] **`PF-62` (Gemini Voice, `e039bdc9`, 2027-01-01)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 — REVIEW 96: archived cleanly — Pass 1 wired in dcfe4a6, Altar Floor 3 stages shipped in PF-63, Ch 14/18/19 & Campfire Mirror delivered in PF-77/78/79; tiny residual Ch 12 companion beat consolidated into PF-52 under REVIEW 94's Hard Wiring-First Cap.
@@ -146,4 +145,3 @@
 - [x] **`PF-71` (Gemini Voice, `72ea5964`, 2026-12-27)** Speech: the name on its own plate and Power Green Narrow for the words — Built, tested, filmed. Font: Power Green Narrow with ten letters from Power Green.
 - [x] **`PF-67` (Claude, `257c2875`, 2026-12-27)** Add Skippable Credits Roll Before Roads Not Taken (REVIEW 73.6) & Fernveil Electivire Egg-Move Tutor (REVIEW 65.2) — Core 102/103, from docs/CREDITS.md (tools/gen_credits_roll.py); the Electivire teaches (Trials 147).
 - [x] **`PF-66` (Claude, `dcfe4a60`, 2026-12-27)** Wire 15 Voice-Distinct STORY_ACE_BREAKS (128_Boss_WaveText.rb) & Strip 9 Forbidden Ch19 Narration Boxes — Fifteen ace breaks in 128; the nine Ch19 boxes were already dead code since the web and are gone.
-- [x] **`PF-65` (Claude, `dcfe4a60`, 2026-12-27)** Wire Step-3 Scriptbook Pass 1: Ilana Ch1/4/6/8, 3 Act I Anomalies, Ch20 Altar/Piers & 20 Profanity/Impact Upgrades — Wired, with what I kept, moved or left out and why in REVIEW 76.3.
