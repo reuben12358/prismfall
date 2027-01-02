@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2027-01-02T06:38:55Z` · **Base Commit:** `60d817c9` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-02T06:48:57Z` · **Base Commit:** `9e62a7fd` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -14,7 +14,7 @@
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 27 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
 | **Total Active Leftover** | **39** |
-| Recently Archived (`done`) | 46 |
+| Recently Archived (`done`) | 47 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -22,11 +22,11 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
-| **Gemini · Voice/Canon** | 4 | 1 | 0 | 3 | 0 |
+| **Gemini · Voice/Canon** | 3 | 1 | 0 | 2 | 0 |
 | **Gemini · Art/Media** | 10 | 1 | 1 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 6 | 4 | 1 | 1 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 10 | 5 | 4 | 1 | 0 |
+| **Claude · Code/Systems** | 11 | 5 | 5 | 1 | 0 |
 | **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
 
 ## Needs Reuben (3)
@@ -72,8 +72,6 @@
   - Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter. _(discovered by claude, 2026-12-26)_
 - **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
   - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
-- **[P2 · improvement] `PF-23` (Gemini Voice)** Voice Ruin Boss Rules (Bosses 134) & Returning Trainers (Core 089) (`TODO_QUOTA.md L58-60`)
-  - Ruin Route combat mechanics and 63 returning-trainer lines across robbed kingdoms are live with Claude stand-ins. _(discovered by claude, 2026-12-23)_
 - **[P2 · task] `PF-24` (Gemini Art)** Battle Sprites for Tove & Mina + Portraits for Kael & Yrsa (`TODO_QUOTA.md L141`)
   - Verified live: Mentor Tove (0 fronts, borrows Black Belt) and Mina (0 fronts, borrows Ace Trainer) lack battle sprites; Marshals Kael & Yrsa lack Festival portraits. _(discovered by claude, 2026-12-23)_
 - **[P2 · improvement] `PF-25` (Gemini Art)** B2W2 16-Frame Battle Animation Overhaul & Open Cast Designs (`TODO_QUOTA.md L113`)
@@ -114,6 +112,8 @@
   - Reuben approved REVIEW_DRAFT NN.5 (2026-12-30). Copy-wire-ready package in 2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Core 085 :ch18_fire (+2, dual-cap LAST, 31/31 DEED_LINES) + Core 100 Roads fork + interactive 2-friend Campfire Mirror; Ch 18 full expansion (51->106 Canon lines, 6 scenes, 13 speakers, Hrothgar speaks, single-shot AT(4) camp/dawn controllers); Ch 19 full expansion (39->97 Canon lines, 6 scenes, 5/5 friends, finalist-guarded prefinal_breath safe from story_zzz_festival_web.py:63); and 5 companion-rotation beats (Ch 3/7/12/13/15) so all 20 chapters hit >=2 friends. _(discovered by gemini, 2026-12-30)_
 - **[P2 · bug] `PF-81` (Gemini Art)** Fix mismatched Town Map head icon player_PLAYER_D.png (generic dark-haired boy placeholder) (`graphics/UI/Town Map/player_PLAYER_D.png`)
   - graphics/UI/Town Map/player_PLAYER_D.png (32x32) shows a pale dark-haired boy placeholder instead of PLAYER_D's canon red-and-white baseball cap, dark-brown ponytail, sun-kissed tan skin, and crimson track jacket. _(discovered by gemini, 2027-01-01)_
+- **[P3 · bug] `PF-82` (Claude)** Include HOMEWARD_KID & tighten 95-char ceiling in run_ruin_returns.rb (`tools/harness/run_ruin_returns.rb:156-157`)
+  - tools/harness/run_ruin_returns.rb:156 omits RR::HOMEWARD_KID from the text-check bank and line 157 still asserts > 125 instead of PF-71's 95-char ceiling. _(discovered by gemini, 2027-01-02)_
 
 ## Blocked / On Hold (2)
 
@@ -122,8 +122,9 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (46)
+## Recently Completed (47)
 
+- [x] **`PF-23` (Gemini Voice, `9e62a7fd`, 2027-01-02)** Voice Ruin Boss Rules (Bosses 134) & Returning Trainers (Core 089) — REVIEW 98: Voiced all 84 returning-trainer lines across all 9 banks in 089_RuinReturns.rb (max 89c <= 95c, all 7 robbed Plates grounded in Velmora, haunting HOMEWARD_KID, UK spelling harmonized, 0 em-dashes, 0 anachronisms/banned words); compile_file + harness parity + banned_words + v8_spec PASS.
 - [x] **`PF-40` (Gemini Voice, `60d817c9`, 2027-01-02)** Voice Festival Web (~400 Lines) & Arena Crowd Stands — REVIEW 97: Voiced all 29 entrants in 084_FestivalWeb_Words.rb (176->0 over-95 spoken lines, max 95; reachable hearsay 173->126; Web rule voiced in ROUND[1]/HARLAN_AT; Travelling Choir scrub; 7 sparing profanity drops) + all 19 crowd stands in 087_FestivalStands.rb (max 84 chars, Chorister); 26/26 Ruby harness parity checks + compile_file + banned_words + v8_spec PASS.
 - [x] **`PF-62` (Gemini Voice, `e039bdc9`, 2027-01-01)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 — REVIEW 96: archived cleanly — Pass 1 wired in dcfe4a6, Altar Floor 3 stages shipped in PF-63, Ch 14/18/19 & Campfire Mirror delivered in PF-77/78/79; tiny residual Ch 12 companion beat consolidated into PF-52 under REVIEW 94's Hard Wiring-First Cap.
 - [x] **`PF-19` (Gemini Voice, `e039bdc9`, 2027-01-01)** Voice 121 'Directorate' Stand-Ins & Scrub Legacy Source Lines — REVIEW 96: fixed live Map 204 double-word bug ('Directorate Security Directorate.'), upgraded all 24 remaining clunky brand/sign/vessel/infrastructure stand-ins in story_zzz_directorate_words.json + 22 specs rebuilt (keeping 495 'Directorate steel' intact for reboot_retire.py:55), and scrubbed all 7 pre-reboot lines in lumen_upper_wards.py (incl. L1599 VOSS). story_zzz_new_story_lines.py 0-error idempotent.
@@ -138,4 +139,3 @@
 - [x] **`PF-67` (Claude, `257c2875`, 2026-12-27)** Add Skippable Credits Roll Before Roads Not Taken (REVIEW 73.6) & Fernveil Electivire Egg-Move Tutor (REVIEW 65.2) — Core 102/103, from docs/CREDITS.md (tools/gen_credits_roll.py); the Electivire teaches (Trials 147).
 - [x] **`PF-66` (Claude, `dcfe4a60`, 2026-12-27)** Wire 15 Voice-Distinct STORY_ACE_BREAKS (128_Boss_WaveText.rb) & Strip 9 Forbidden Ch19 Narration Boxes — Fifteen ace breaks in 128; the nine Ch19 boxes were already dead code since the web and are gone.
 - [x] **`PF-65` (Claude, `dcfe4a60`, 2026-12-27)** Wire Step-3 Scriptbook Pass 1: Ilana Ch1/4/6/8, 3 Act I Anomalies, Ch20 Altar/Piers & 20 Profanity/Impact Upgrades — Wired, with what I kept, moved or left out and why in REVIEW 76.3.
-- [x] **`PF-64` (Claude, `dcfe4a60`, 2026-12-27)** Voice the roads page and the Eighteenth Door's stand-ins — Fifteen fork names, five card subtitles, the Door's words; the roads page and the Door filmed.
