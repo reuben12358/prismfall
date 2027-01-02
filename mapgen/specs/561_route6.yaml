@@ -11,7 +11,7 @@ metadata:
   - 21
   BattleBack: snow
   Weather:
-  - Rain
+  - Snow
   - 20
 rubric: true
 yards_ok: true

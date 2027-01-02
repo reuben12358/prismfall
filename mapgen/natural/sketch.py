@@ -143,11 +143,12 @@ class Sketch(Land):
         """a timber quay or pier: planks on the ground itself, so things and people stand on it; the last row has the edge of the boards but for the columns in open_"""
         self.boards.append((x0, y0, x1, y1, open_)); self.clear(x0, y0, x1, y1)
     def clear(self, x0, y0, x1, y1): b = self.box(max(0, x0), max(0, y0), x1, y1); self.wild[b] = False; self.cleared |= b; self.others = [(m & ~b, v) for m, v in self.others]
-    DOES = ('stands', 'walks', 'grazes', 'sleeps', 'bolts', 'swims', 'flies')
+    DOES = ('stands', 'walks', 'grazes', 'sleeps', 'bolts', 'swims', 'flies', 'held')
     def life(self, who, x, y, does='stands', path=(), face='down', why='', shy=3, turns=True):
         """a Pokemon that lives here.  who: its internal name (Followers/NAME.png).  does: stands (on the spot), walks (path: squares it goes to, one after another, and back round), grazes (wanders a
         step or two from home), sleeps, bolts (gone when you come within `shy`), swims (path, on water), flies (path, over everything).  why: what it's doing there, for whoever reads this next; the
-        player never sees it.  turns=False: it never looks round at you, not when you pass and not when you speak to it; you hear its cry and that's all.
+        player never sees it.  held: stopped where it is, like the people on Stillwater: it doesn't step, turn, breathe or answer, it's half there (175 of 255), and you walk through it.
+        turns=False: it never looks round at you, not when you pass and not when you speak to it; you hear its cry and that's all.
         Never in a doorway, on a sign, or where the way is one tile wide."""
         assert does in self.DOES, does; assert why, 'say why %s is there' % who
         if not hasattr(self, 'alive'): self.alive = []

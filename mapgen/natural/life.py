@@ -11,6 +11,7 @@ An event is a picture and a name, nothing more: through, no commands.  The name 
     Life:WINGULL 1 flies pts=40,26;52,23;58,34 face=4
     Life:KRABBY 2 grazes yard=00e7c4 face=2          the squares round home it may stand on: 5 by 5, a bit each, from the top left
     Life:KRABBY 1 bolts shy=3 face=2
+    Life:DELIBIRD 1 held face=8                      stopped where it is, mid-step, half there: nothing moves it, it answers nothing, and you walk through it
     Life:STANTLER 1 stands face=8 turns=0            never looks round, not even when it's spoken to (h.life(..., turns=False))
     Life:LECHONK 2 walks way=L6.R6. kin=1 face=4     with the others of kin 1: they set out together, keep one pace, and wait for each other at the rests
 """
@@ -20,7 +21,8 @@ import numpy as np
 import yaml
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'life')
-DOES = ('stands', 'walks', 'grazes', 'sleeps', 'bolts', 'swims', 'flies')
+DOES = ('stands', 'walks', 'grazes', 'sleeps', 'bolts', 'swims', 'flies', 'held')
+HELD = 175                                                                                         # how much of a held one is there, of 255: what the two stopped people on Stillwater (728) have
 FACE = {'down': 2, 'left': 4, 'right': 6, 'up': 8}
 WATER = (5, 6, 7, 8, 9)
 SHADE = frozenset(__import__('json').load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'data', 'house_tiles.json')))['shade'])   # the tiles that are a building's shadow (tools/art/hand_houses.py)
@@ -179,7 +181,7 @@ def others(evs):
 
 def reach(L, ts, evs):
     """the ground people walk on: all that hangs together with a way in or out, or with somebody who's waiting to battle"""
-    g = Ground(L, ts); at = [(e.x + i, e.y + j) for e in evs if re.search(r'trainer\(', e.name, re.I) or any(c.code == 201 for p in e.pages for c in p.list) for i, j in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0))]
+    g = Ground(L, ts); evs = list(evs); ways = [e for e in evs if re.search(r'trainer\(', e.name, re.I) or any(c.code == 201 for p in e.pages for c in p.list)]; at = [(e.x + i, e.y + j) for e in ways or evs for i, j in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0))]
     got = {p for p in at if g.land(*p)}; q = list(got)
     while q:
         x, y = q.pop()
@@ -196,7 +198,8 @@ def events(mid, L, ts, evs, first, warn=lambda m: None):
         n[l['who']] = n.get(l['who'], 0) + 1; x, y = l['at']; d = l['does']
         try: s = name(l, n[l['who']], g, fam.get(j, 0))
         except ValueError as e: warn('LIFE %s at %d,%d: %s' % (l['who'], x, y, e)); continue
-        pg = G.page(gfx=G.graphic('Followers/' + l['who'], FACE[l['face']]), through=True, step_anime=d not in ('sleeps',), on_top=d == 'flies', speed=2 if d in ('walks', 'grazes', 'swims') else 3)
+        held = d == 'held'                                                                           # caught in the middle of a step: the second or the fourth picture of its four, and it stays on it
+        pg = G.page(gfx=G.graphic('Followers/' + l['who'], FACE[l['face']], 1 + 2 * ((x + y) % 2) if held else 0, opacity=HELD if held else 255), through=True, step_anime=d not in ('sleeps', 'held'), walk_anime=not held, dir_fix=held, on_top=d == 'flies', speed=2 if d in ('walks', 'grazes', 'swims') else 3)
         out[first] = G.event(first, s, x, y, [pg]); first += 1
     return out
 
@@ -224,7 +227,8 @@ def faults(alive, L, ts, evs, reached=None):
             if not g.on(*q): say('%d,%d is off the map' % q)
             elif d == 'flies': continue
             elif d == 'swims' and not g.water(*q): say('%d,%d is not open water' % q)
-            elif d != 'swims' and not g.land(*q): say('%d,%d is solid' % q)
+            elif d == 'held' and not (g.land(*q) or g.water(*q)): say('%d,%d is solid' % q)                 # (on the ground or on the water: whatever it was doing when it stopped)
+            elif d not in ('swims', 'held') and not g.land(*q): say('%d,%d is solid' % q)
             elif q in g.taken: say('%d,%d already has something on it' % q)
             elif q in saw: say('%d,%d is where %s is looking' % (*q, saw[q]))
         if (x, y) in at and d != 'flies': say('two of them on one square')

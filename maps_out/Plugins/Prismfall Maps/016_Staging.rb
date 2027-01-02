@@ -226,6 +226,10 @@ end
 
 def pfm_pan_home(dur = 20)
   return false if !$game_map || !$game_player
+  # (where the camera leans in from the edge of the map, Core 105 knows where home is, and where a scene left off)
+  if defined?(Prismfall::MapEdges) && $game_map.respond_to?(:pf_cam_mine?) && $game_map.pf_cam_mine?
+    return Prismfall::MapEdges.pan_home([dur / 20.0, 0.05].max)
+  end
   x0 = $game_map.display_x
   y0 = $game_map.display_y
   $game_player.center($game_player.x, $game_player.y)      # where the camera belongs (Game_Player clamps it)
