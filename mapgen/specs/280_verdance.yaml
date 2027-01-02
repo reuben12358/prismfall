@@ -243,7 +243,7 @@ events:
   story: ch10
 - type: event
   name: Verdance Door (52,33)
-  at: [52, 33]
+  at: [53, 33]
   pages:
   - trigger: touch
     through: true
@@ -257,23 +257,8 @@ events:
         wait: true
   story: acts2_5_overhaul
 - type: event
-  name: Verdance Door (60,33)
-  at: [60, 33]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
   name: Verdance Door (83,33)
-  at: [83, 33]
+  at: [60, 33]
   pages:
   - trigger: touch
     through: true
@@ -288,7 +273,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (91,33)
-  at: [91, 33]
+  at: [82, 33]
   pages:
   - trigger: touch
     through: true
@@ -303,7 +288,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (7,37)
-  at: [7, 37]
+  at: [5, 36]
   pages:
   - trigger: touch
     through: true
@@ -318,7 +303,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (13,37)
-  at: [13, 37]
+  at: [87, 33]
   pages:
   - trigger: touch
     through: true
@@ -333,7 +318,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (22,37)
-  at: [22, 37]
+  at: [13, 37]
   pages:
   - trigger: touch
     through: true
@@ -347,38 +332,8 @@ events:
         wait: true
   story: acts2_5_overhaul
 - type: event
-  name: Verdance Door (26,37)
-  at: [26, 37]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
-  name: Verdance Door (8,44)
-  at: [8, 44]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
   name: Verdance Door (14,44)
-  at: [14, 44]
+  at: [10, 44]
   pages:
   - trigger: touch
     through: true
@@ -393,7 +348,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (20,44)
-  at: [20, 44]
+  at: [77, 73]
   pages:
   - trigger: touch
     through: true
@@ -408,7 +363,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (26,44)
-  at: [26, 44]
+  at: [35, 44]
   pages:
   - trigger: touch
     through: true
@@ -423,7 +378,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (29,44)
-  at: [29, 44]
+  at: [24, 44]
   pages:
   - trigger: touch
     through: true
@@ -438,7 +393,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (34,44)
-  at: [34, 44]
+  at: [92, 33]
   pages:
   - trigger: touch
     through: true
@@ -452,33 +407,8 @@ events:
         wait: true
   story: acts2_5_overhaul
 - type: event
-  name: Verdance Door (12,63)
-  at: [12, 63]
-  pages:
-  - trigger: action
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
-  story: acts2_5_overhaul
-- type: event
-  name: Verdance Door (14,63)
-  at: [14, 63]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
   name: Verdance Door (40,63)
-  at: [40, 63]
+  at: [93, 63]
   pages:
   - trigger: touch
     through: true
@@ -493,7 +423,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (78,63)
-  at: [78, 63]
+  at: [16, 72]
   pages:
   - trigger: touch
     through: true
@@ -508,7 +438,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (83,63)
-  at: [83, 63]
+  at: [84, 62]
   pages:
   - trigger: touch
     through: true
@@ -522,23 +452,8 @@ events:
         wait: true
   story: acts2_5_overhaul
 - type: event
-  name: Verdance Door (90,63)
-  at: [90, 63]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
   name: Verdance Door (93,63)
-  at: [93, 63]
+  at: [39, 63]
   pages:
   - trigger: touch
     through: true
@@ -552,23 +467,8 @@ events:
         wait: true
   story: acts2_5_overhaul
 - type: event
-  name: Verdance Door (7,64)
-  at: [7, 64]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - 'A neat parchment hangs from the knocker: ''CLOSED FOR ROYAL COURT SESSION.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
   name: Verdance Door (23,64)
-  at: [23, 64]
+  at: [23, 63]
   pages:
   - trigger: touch
     through: true
@@ -582,18 +482,8 @@ events:
         wait: true
   story: acts2_5_overhaul
 - type: event
-  name: Verdance Door (22,72)
-  at: [22, 72]
-  pages:
-  - trigger: action
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - The door is latched. A wicker basket of pressed lavender rests on the stone threshold.
-  story: acts2_5_overhaul
-- type: event
   name: Verdance Door (24,72)
-  at: [24, 72]
+  at: [15, 64]
   pages:
   - trigger: touch
     through: true
@@ -608,7 +498,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (8,73)
-  at: [8, 73]
+  at: [28, 73]
   pages:
   - trigger: touch
     through: true
@@ -623,7 +513,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (13,73)
-  at: [13, 73]
+  at: [77, 63]
   pages:
   - trigger: touch
     through: true
@@ -638,7 +528,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (18,73)
-  at: [18, 73]
+  at: [8, 73]
   pages:
   - trigger: touch
     through: true
@@ -652,23 +542,8 @@ events:
         wait: true
   story: acts2_5_overhaul
 - type: event
-  name: Verdance Door (30,73)
-  at: [30, 73]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - Bolted from within. Through the frosted panes you see rows of glass seed-jars catching the light.
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
   name: Verdance Door (76,73)
-  at: [76, 73]
+  at: [8, 62]
   pages:
   - trigger: touch
     through: true
@@ -683,7 +558,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (79,73)
-  at: [79, 73]
+  at: [91, 73]
   pages:
   - trigger: touch
     through: true
@@ -697,38 +572,8 @@ events:
         wait: true
   story: acts2_5_overhaul
 - type: event
-  name: Verdance Door (84,73)
-  at: [84, 73]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
-  name: Verdance Door (90,73)
-  at: [90, 73]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
   name: Verdance Door (95,73)
-  at: [95, 73]
+  at: [85, 73]
   pages:
   - trigger: touch
     through: true

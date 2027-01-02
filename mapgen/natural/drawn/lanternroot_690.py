@@ -5,7 +5,9 @@
    dark, four hundred years ago; an Excadrill has come up off the shift and hasn't opened his eyes yet.
 4. The small places: the beds, tier by tier, gold and violet; the string of lights over the tree's own door; the pool with a light on it for anybody still down there; the washing in the crook of the east root;
    the lift, with its rails to the scales and a Carbink that sat down on them; the cut root in the low field.
-Heights: 0 the floor of the wood, up to 2 the roots; 1 the beds."""
+Heights: 0 the floor of the wood, up to 2 the roots; 1 the beds.
+BUILT OF (Briar, 2027-01-02): whatever the tree dropped: black timber at the ale-house, whole logs with the lamps lit behind them at the quiet one.  The apothecaries' guild sent down a Verdance house in pieces, sawn boards, green
+plaster and all, and it's the only thing here that looks as if it's expecting the sun.  ITS OWN BUILDING is the tree, which has a front door."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -34,7 +36,7 @@ h = Sketch(76, 58, 53, rock('brown'), "0-57| 0", COVER, dict(l='tg_gold', v='tg_
 r = q.g == 'r'; h.ht = np.minimum(ND.distance_transform_cdt(np.pad(r, 1, mode='edge'), 'chessboard')[1:-1, 1:-1], 2); h.rocky |= r; h.ridges = True; h.wild &= ~r; h.wet &= ~r
 P = h.put
 # ---- the houses: the tree itself, the Center, the ale-house, the apothecaries' guild, and the quiet one with the painted vines.  The neighbours' trees are back in the wood
-h.house('pf_g_elder', 38, 14); h.house('red_care', 22, 15); h.house('sh_cot', 12, 15); h.house('th_r', 59, 16); h.house('th_d', 10, 35)
+h.house('pf_g_elder', 38, 14); h.house('ap_pcred', 22, 15); h.house('sh_cot', 12, 15); h.house('mm18', 59, 16); h.house('gl_cot', 10, 35)
 P('pf_g_tree6', 47, 2); P('pf_g_tree4', 26, 1); P('pf_g_tree4p', 66, 3); P('pf_g_tree2', 2, 5)
 # ---- the beds: lamp-moss (gold), violet ink-caps, and balm-mushrooms (pink).  Boxes, because somebody built them
 BEDS = [(18, 40, 22, 43, 'l'), (5, 37, 9, 40, 'v'), (6, 43, 12, 46, 'l'), (18, 45, 23, 48, 'v'), (8, 48, 13, 51, 'l'), (57, 47, 63, 50, 'p'), (65, 46, 70, 49, 'l'), (62, 40, 67, 42, 'v')]

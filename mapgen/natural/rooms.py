@@ -53,7 +53,7 @@ def part(old, c):
 
 def dress(L, mid, say=None):
     d = data(); P = d['places'].get(mid)
-    if not P or not any(t in d['old'] for t in np.unique(L).tolist()): return L
+    if not P or 'wl_cream' not in d['kit'] or not any(t in d['old'] for t in np.unique(L).tolist()): return L
     import render as RD
     spec = [t for t in RD.tilesets().values() if t['tileset_name'] == 'PF Rejuv'][0]; pas, pri, tag = spec['passages'], spec['priorities'], spec['terrain_tags']; old, kit = d['old'], d['kit']; H, W = L.shape[1:]; out = L.copy()
     Q = [[part(old, [int(v) for v in L[:, y, x]]) for x in range(W)] for y in range(H)]; walls, floors = P.get('walls') or {}, P.get('floors') or {}; trim = P.get('trim')

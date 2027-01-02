@@ -6,7 +6,11 @@ THE BIG THING  The steps: a hillside of white stone that the spring has built by
 WHO            Everybody, with nothing on but a towel.  Elowen's people camp on the west side under green, the legion on the east under red, and the Pokemon get in with whoever they like.
 SMALL PLACES   1. the sword racks at the top of the steps, and a Pawniard who can't come in because he's all steel   2. the spring   3. the middle pool, where there's about to be a fight about a towel
                4. the two camps, each with its back to the wood and its front to the other one   5. the lantern garden, red maples and five lanterns   6. the ferry stage, and the end of the low bath's jetty
-0 the lake and the camps, 1 to 3 the pools, 4 the shelf the town is on."""
+0 the lake and the camps, 1 to 3 the pools, 4 the shelf the town is on.
+
+WHAT IT IS BUILT OF   Half and half.  West of the steps it's Elowen: thatch, dark timber, a well.  East of them it's Ashkaar: tan clay, terracotta, red cloth.
+NOBODY ELSE HAS   The Truce Baths, which are two houses: one for each country, side by side, with the same orange tiles, the same sliding windows and the same number of steps to the water.  They were measured.  They are
+               measured again every spring."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -36,17 +40,22 @@ for x, y, w, n in ((26, 20, 3, 1), (28, 25, 3, 1), (46, 32, 3, 1), (38, 40, 3, 1
 for b in ((35, 25, 38, 25), (40, 30, 43, 31), (29, 38, 32, 39), (29, 41, 32, 43), (33, 43, 35, 49), (20, 50, 24, 53)): h.planks(*b, 'pier')
 h.dyes = {'y': h.wet & h.box(30, 0, 60, 25)}
 # ---- who has which door: Elowen's thatch and timber on one side, Ashkaar's brick and slate on the other, and the bathhouse is nobody's
-for n, x, y in (('sh_inn', 7, 5), ('cv_pc', 21, 9), ('th_al', 37, 7), ('gl_flat1', 31, 10), ('cv_customs', 55, 8), ('th_an', 2, 26), ('lb_l5b', 62, 38), ('th_k', 65, 21)): h.put(n, x, y)
+h.put('sh_inn', 7, 5)
+for n, x, y in (('ap_pcred', 24, 15), ('ap_tiled', 32, 15), ('ap_tiled', 38, 15),                       # the baths: theirs, and theirs
+                ('tk2', 59, 15), ('hg67', 66, 25), ('tk6', 64, 44),                                    # the hiring hall, with the recruiter's table under its awning; the soap-maker; whoever's out for the day
+                ('hg59', 4, 31)): h.house(n, x, y)
+h.knock = [(38, 15), (59, 15)]                                                                        # a plaque by a shut door
+DOORS = {(9, 14): (9, 14), (4, 31): (4, 31), (64, 44): (64, 44)}
 # ---- things, and why
-for n, x, y in (('pf_pcsign', 19, 14), ('pf_stonebench', 28, 16), ('hb_washline', 29, 12), ('hb_keg', 43, 14), ('hb_keg', 36, 15), ('hb_barrel2', 43, 15),                          # the bathhouse and its towels
+for n, x, y in (('pf_pcsign', 19, 14), ('pf_stonebench', 28, 16), ('hb_washline', 41, 12), ('hb_keg', 43, 14), ('hb_barrel2', 43, 15),                          # the bathhouse and its towels
                 ('wr_rack', 23, 19), ('wr_rack', 24, 19), ('wr_rack', 25, 19), ('wr_rack', 29, 19), ('wr_rack', 30, 19),                                                                    # steel stops here
                 ('pf_signpost', 28, 34), ('hb_washline', 29, 22), ('hb_keg', 27, 30), ('pf_stonebench', 45, 28), ('hb_keg', 33, 31), ('pf_stonebench', 34, 39), ('hb_keg', 43, 39), ('hb_washline', 51, 30),
                 ('wr_tent_w', 10, 35), ('wr_tent_b', 14, 36), ('wr_tent_w', 11, 39), ('fw_ban_e', 17, 35), ('fw_ban_e', 9, 37), ('sh_campfire', 14, 40), ('hb_boxes', 16, 34), ('hb_washline', 9, 42),          # Elowen's camp
                 ('pf_well', 9, 29), ('fw_wood', 1, 31), ('hb_keg', 9, 32), ('wr_tent_r', 58, 34), ('wr_tent_r', 62, 33), ('wr_ban_ash', 61, 34), ('wr_ban_ash', 57, 34), ('wr_firering', 61, 38), ('wr_supply', 58, 40), ('wr_rack', 65, 32), ('hb_crates4', 58, 43),   # the legion's
-                ('pf_stall0', 68, 26), ('pf_stall3', 57, 28), ('hb_boxes', 60, 28), ('gl_lamp', 62, 27), ('gl_lamp', 71, 27),                                                                 # soap, and eggs boiled in the spring
+                ('pf_stall0', 70, 25), ('pf_stall3', 57, 28), ('hb_boxes', 60, 28), ('gl_lamp', 62, 27), ('gl_lamp', 71, 27),                                                                 # soap, and eggs boiled in the spring
                 ('gl_lamp', 20, 36), ('gl_lamp', 26, 43), ('gl_lamp', 52, 43), ('gl_lamp', 12, 18), ('gl_lamp', 64, 18), ('pf_stonebench', 13, 47), ('pf_stonebench', 17, 47),                                                   # the lantern garden
                 ('pf_signpost', 19, 51), ('hb_boat2', 25, 52), ('hb_boat1', 26, 50), ('hb_posts2', 36, 47), ('hb_buoy', 36, 50), ('pf_shrine', 40, 48), ('pf_stonebench', 58, 50), ('hb_boat3', 50, 54), ('x_boulder_salt', 53, 24), ('x_boulder_salt', 21, 25), ('x_boulder_salt', 51, 35)): h.put(n, x, y)
-for n, x, y in (('nt_tree_red', 27, 12), ('nt_tree_red', 52, 12), ('nt_pine_red', 52, 17), ('nt_tree_red', 11, 43), ('nt_pine_red', 14, 43), ('nt_tree_red', 19, 43), ('nt_pine_red', 10, 48), ('nt_tree_red', 20, 47), ('nt_pine_red', 42, 49),
+for n, x, y in (('nt_tree_red', 52, 12), ('nt_pine_red', 52, 17), ('nt_tree_red', 11, 43), ('nt_pine_red', 14, 43), ('nt_tree_red', 19, 43), ('nt_pine_red', 10, 48), ('nt_tree_red', 20, 47), ('nt_pine_red', 42, 49),
                 ('nt_pine_a', 20, 16), ('nt_pine_b', 54, 46), ('nt_pine_a', 52, 50), ('nt_pine_b', 60, 48), ('nt_pine_a', 55, 43), ('nt_pine_b', 67, 35), ('nt_pine_a', 24, 48), ('nt_pine_b', 7, 41), ('nt_pine_a', 64, 12), ('nt_pine_b', 69, 13), ('nt_pine_a', 59, 24), ('nt_pine_b', 16, 25)): h.tree(n, x, y)
 for x, y in ((48, 10), (49, 12), (47, 13), (39, 20), (44, 20)): h.put('fw_smoke_w', x, y)                                                                                             # it boils here
 for x, y in ((31, 28), (40, 27), (35, 35), (43, 35)): h.put('lm_steam0', x, y)                                                                                                                # and only steams here

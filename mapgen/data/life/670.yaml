@@ -1,6 +1,6 @@
 # Who lives on map 670.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: PALOSSAND, at: [13, 8], does: stands, path: [], face: down, shy: 3, why: "has been one of the heaps since spring; the men have started stacking round it"}
-- {who: NUMEL, at: [9, 16], does: stands, path: [], face: right, shy: 3, why: "waiting for the cart to be weighed"}
+- {who: NUMEL, at: [16, 17], does: stands, path: [], face: left, shy: 3, why: "waiting for the cart to be weighed"}
 - {who: KANGASKHAN, at: [17, 8], does: stands, path: [], face: down, shy: 3, why: "came to help the Orphan-Keeper for a day"}
 - {who: CUBONE, at: [20, 7], does: sleeps, path: [], face: down, shy: 3, why: "sleeps better out here"}
 - {who: PHANPY, at: [23, 6], does: grazes, path: [], face: down, shy: 3, why: "one of the smaller ones"}
@@ -24,6 +24,6 @@
 - {who: RHYHORN, at: [64, 51], does: walks, path: [[58, 49]], face: left, shy: 3, why: "pulls what Onix cuts"}
 - {who: GOLETT, at: [71, 45], does: walks, path: [[62, 45]], face: left, shy: 3, why: "the second shift; there has only ever been one shift"}
 - {who: VIBRAVA, at: [30, 44], does: flies, path: [[8, 37], [20, 53], [44, 34]], face: down, shy: 3, why: "likes the noise its wings make over the glass"}
-- {who: TORKOAL, at: [7, 46], does: sleeps, path: [], face: down, shy: 3, why: "it lives here; it has not occurred to anybody that this may be why the fire went round"}
-- {who: MUDBRAY, at: [67, 26], does: stands, path: [], face: right, shy: 3, why: "in front of the supply wagon, ready since dawn"}
+- {who: TORKOAL, at: [8, 46], does: sleeps, path: [], face: down, shy: 3, why: "it lives here; it has not occurred to anybody that this may be why the fire went round"}
+- {who: MUDBRAY, at: [66, 26], does: stands, path: [], face: right, shy: 3, why: "in front of the supply wagon, ready since dawn"}
 - {who: GIBLE, at: [61, 50], does: stands, path: [], face: up, shy: 3, why: "has bitten the slab, and is thinking about it"}

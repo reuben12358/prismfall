@@ -401,7 +401,7 @@ events:
     - {script: 'pf_trial_talk(:TRIAL_OS_TOMB_FREIGHT)'}
 - type: event
   name: Copperdune Door (7,25)
-  at: [7, 25]
+  at: [6, 25]
   pages:
   - trigger: touch
     through: true

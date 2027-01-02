@@ -8,7 +8,9 @@ WHO            The legion's sweepers and what pulls for them; Falinks, who march
 SMALL PLACES   1. the west fort, that's losing: only the tops of its towers are out, and one tent   2. the field where Sirfetch'd is still on guard, both sides' banners still up
                3. the house that digs itself out every morning   4. the east fort, that's winning: the queue, the rank, the supplies   5. the caravan that didn't clear the cut in time
                6. the older road's temple, in up to its neck   7. the Cinderhorn's mouth
-0 the road and the hollows between the drifts, 1 to 3 the drifts, up to 6 the Cinderhorn."""
+0 the road and the hollows between the drifts, 1 to 3 the drifts, up to 6 the Cinderhorn.
+
+WHAT IT IS BUILT OF   Two forts, in the same tan stone as the gate at Cindervault, and they're the same fort: round towers and a wall between.  The east one you can walk round.  The west one you can walk over."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -71,8 +73,8 @@ def buried(name, x, y, rows):
             t = [int(S['layers'][z][j][i]) for z in (1, 2)]; t = [v for v in t if v]
             if t: h.raws.append((2, x + i, y + j, t[-1]))
 # ---- what's under the drifts, where it still shows
-buried('gt_tower', 41, 16, 4); buried('gt_tower', 38, 23, 3); buried('wr_ban_ash', 45, 11, 2); buried('nr_col', 48, 8, 1); buried('nr_col', 50, 5, 1)                                                  # the west fort
-buried('pf_wagon', 57, 47, 1); buried('pf_wagon', 53, 52, 1); buried('nr_col', 25, 45, 1); buried('nr_col', 22, 50, 1); buried('wr_telegraph', 86, 13, 1); buried('wr_telegraph', 80, 20, 1); buried('wr_telegraph', 92, 4, 1); buried('gt_tower', 8, 21, 2)
+buried('stt_tower_round', 41, 16, 4); buried('stt_tower_round', 38, 23, 3); buried('wr_ban_ash', 45, 11, 2); buried('nr_col', 48, 8, 1); buried('nr_col', 50, 5, 1)                                                  # the west fort
+buried('pf_wagon', 57, 47, 1); buried('pf_wagon', 53, 52, 1); buried('nr_col', 25, 45, 1); buried('nr_col', 22, 50, 1); buried('wr_telegraph', 86, 13, 1); buried('wr_telegraph', 80, 20, 1); buried('wr_telegraph', 92, 4, 1); buried('stt_tower_round', 8, 21, 2)
 # ---- the cuts: the legion holds the ash back with stakes, and that is as far as it goes
 for x0, x1, y in ((0, 7, 33), (34, 39, 33), (66, 72, 33), (101, 110, 33), (0, 3, 39), (25, 33, 39), (60, 68, 39)):
     for x in range(x0, x1 + 1): h.tile('wr_pal_h', (x, y))
@@ -80,7 +82,7 @@ for x0, x1, y in ((0, 7, 33), (34, 39, 33), (66, 72, 33), (101, 110, 33), (0, 3,
 for n, x, y in (('wr_wartent', 22, 27), ('wr_tent_bone', 28, 25), ('wr_supply', 19, 30), ('cv_tools', 30, 27), ('wr_ban_ash', 27, 29),                                   # the west fort, the part of it that's above ground
                 ('wr_treb_broken', 49, 27), ('wr_tower_wreck', 45, 31), ('wr_ban_ash_t', 47, 19), ('wr_ban_ise_t', 53, 23), ('wr_rack', 44, 27), ('wr_bones0', 48, 25), ('wr_bones1', 47, 29), ('hb_shed', 51, 20),   # the field
                 ('gl_cot', 68, 6), ('cv_tools', 68, 15), ('pf_well', 65, 9), ('hb_washline', 76, 8), ('hb_barrel', 75, 12),                                                   # the house
-                ('gt_tower', 78, 25), ('gt_tower', 87, 23), ('wr_wartent', 81, 25), ('wr_ban_ash', 81, 29), ('wr_ban_ash', 86, 28), ('hb_crates4', 87, 30), ('wr_rack', 91, 27), ('wr_rack', 92, 27), ('wr_supply', 83, 30),   # the east fort
+                ('stt_tower_round', 78, 25), ('stt_tower_round', 88, 23), ('wr_wartent', 81, 25), ('wr_ban_ash', 81, 29), ('wr_ban_ash', 86, 28), ('hb_crates4', 87, 30), ('wr_rack', 91, 28), ('wr_rack', 92, 28), ('wr_supply', 83, 30),   # the east fort
                 ('pf_wagon', 45, 41), ('hb_boxes', 43, 42), ('hb_crates4', 48, 43), ('hb_barrel', 50, 40), ('wr_bones0', 47, 45),                                                                   # the caravan
                 ('nr_col', 72, 47), ('nr_col', 76, 47), ('nr_col', 80, 46), ('nr_ruin', 77, 53), ('nr_colfall', 71, 52), ('nr_col', 83, 50),                                                          # the temple
                 ('pf_signpost', 89, 50), ('cv_lamp_on', 97, 48), ('wr_tent_w', 98, 50), ('wr_firering', 95, 53), ('x_boulder_basalt', 86, 51), ('x_boulder_basalt', 100, 53), ('x_boulder_basalt', 84, 43),   # the Cinderhorn's mouth
@@ -88,6 +90,7 @@ for n, x, y in (('wr_wartent', 22, 27), ('wr_tent_bone', 28, 25), ('wr_supply', 
                 ('pf_signpost', 64, 32), ('pf_signpost', 102, 10), ('pf_signpost', 110, 39), ('pf_roadstone', 105, 39), ('cv_tools', 74, 40)): h.put(n, x, y)
 for n, x, y in (('x_dead_ash', 18, 24), ('x_pine_ash', 20, 27), ('x_dead_ash', 13, 11), ('x_tree_ash', 51, 16), ('x_dead_ash', 64, 23), ('x_dead_ash', 86, 19), ('x_dead_ash', 8, 45), ('x_pine_ash', 6, 48), ('x_dead_ash', 40, 48), ('x_dead_ash', 43, 45), ('x_dead_ash', 57, 40) if 0 else  ('x_dead_ash', 73, 48) if 0 else ('x_dead_ash', 81, 44),
                 ('x_dead_char', 90, 54), ('x_dead_char', 83, 54), ('x_dead_char', 114, 39) if 0 else ('x_dead_ash', 99, 9), ('x_dead_ash', 109, 5), ('x_pine_ash', 24, 22), ('x_dead_ash', 79, 13), ('x_dead_ash', 42, 31)): h.tree(n, x, y)
+h.wall(90, 94, 26, 't', ends=(False, True))                                                            # they've got as far as this with the wall
 # ---- who lives here
 L = h.life
 L('CAMERUPT', 76, 36, 'walks', [(88, 36), (76, 36)], why='pulls the sweeping-board, there and back, all night'); L('NUMEL', 74, 37, 'walks', [(86, 37), (74, 37)], why='walks behind it, learning')

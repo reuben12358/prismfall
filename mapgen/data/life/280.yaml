@@ -21,8 +21,8 @@
 - {who: FURFROU, at: [85, 35], does: stands, path: [], face: down, shy: 3, why: "is being taken for a walk, as soon as somebody comes out"}
 - {who: FURFROU, at: [89, 36], does: stands, path: [], face: left, shy: 3, why: "has been clipped to match the hedge and is ashamed"}
 - {who: DELCATTY, at: [80, 39], does: sleeps, path: [], face: down, shy: 3, why: "has the sun here till four and does not intend to share it"}
-- {who: MUDSDALE, at: [21, 47], does: stands, path: [], face: up, shy: 3, why: "tied to the rail outside the stable while somebody has a drink"}
-- {who: RAPIDASH, at: [24, 46], does: stands, path: [], face: up, shy: 3, why: "tied to the rail, a little further from the hay"}
+- {who: MUDSDALE, at: [20, 47], does: stands, path: [], face: down, shy: 3, why: "tied to the rail across from the inn while somebody has a drink"}
+- {who: RAPIDASH, at: [23, 47], does: stands, path: [], face: down, shy: 3, why: "tied to the rail, as far from the other one as it goes"}
 - {who: YAMPER, at: [31, 47], does: walks, path: [[36, 46], [27, 46]], face: right, shy: 3, why: "sees everybody off the Bridleway and comes back"}
 - {who: SWANNA, at: [71, 51], does: swims, path: [[84, 53], [68, 51]], face: left, shy: 3, why: "takes them up as far as the bend and back, every day"}
 - {who: DUCKLETT, at: [74, 51], does: swims, path: [[87, 53], [70, 50]], face: left, shy: 3, why: "first"}
@@ -38,9 +38,9 @@
 - {who: MUDBRAY, at: [13, 77], does: stands, path: [], face: left, shy: 3, why: "brings the cuttings down from the footbridge in the cart"}
 - {who: TANGELA, at: [23, 77], does: stands, path: [], face: down, shy: 3, why: "has got in with the washing"}
 - {who: CHANSEY, at: [52, 58], does: stands, path: [], face: left, shy: 3, why: "hangs out the Center's sheets"}
-- {who: FIDOUGH, at: [81, 74], does: sleeps, path: [], face: down, shy: 3, why: "is proving on the baker's step"}
-- {who: SINISTEA, at: [82, 64], does: stands, path: [], face: down, shy: 3, why: "has been on the end of the potter's shelf since spring with a price on it"}
-- {who: GREEDENT, at: [86, 64], does: stands, path: [], face: up, shy: 3, why: "does the tables when people leave"}
-- {who: ESPURR, at: [91, 74], does: stands, path: [], face: down, shy: 3, why: "sits outside the herbalist's and looks at whoever goes past"}
+- {who: FIDOUGH, at: [78, 74], does: sleeps, path: [], face: down, shy: 3, why: "is proving on the baker's step"}
+- {who: SINISTEA, at: [81, 64], does: stands, path: [], face: down, shy: 3, why: "has been on the end of the planter outside the tea-merchant's since spring, with a price on it"}
+- {who: GREEDENT, at: [84, 75], does: stands, path: [], face: right, shy: 3, why: "does the tavern's tables when people leave"}
+- {who: ESPURR, at: [93, 74], does: stands, path: [], face: down, shy: 3, why: "sits outside the herbalist's and looks at whoever goes past"}
 - {who: SILCOON, at: [57, 77], does: stands, path: [], face: down, shy: 3, why: "has hung itself at the end of the row and hopes to be lit"}
 - {who: DUSTOX, at: [47, 74], does: flies, path: [[51, 77], [55, 74]], face: down, shy: 3, why: "goes round the lanterns"}

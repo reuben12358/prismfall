@@ -3,6 +3,8 @@ What it is: there was a theatre here first.  It's cut into the chalk, two rings 
 The big thing: the Spire.  It goes up off the top of the map.  You don't get to see the end of it.
 And the crowd: it isn't open, there's nothing on, and the seats are half full.  Word's got round about the Gauntlet.
 Who's here: the audience, who have opinions; the masons; an owl for the archive.
+What it's built of: one thing that isn't like anything else in the city, and one that's exactly like something else in it: the Archive's yard has the same red-brick house with the two books over the door (library) as the Archive's office
+down in the ministries.  They'd sooner you didn't have to ask.
 The small places: the masons' corner, with the crane; the Archive's yard, down under the bank, which gets the sun last; the turf seats at the end, where nobody can see and it's the best place for lunch.
 Heights: 0 the floor, 2 the seats, 4 the top, where the road comes in and the Spire stands."""
 import os, sys
@@ -29,7 +31,7 @@ for i in range(2): edge(h, 2 - i, (0, 24 + i), (6 - i, 23 + i), (10 - i, 22 + i)
 h.settle(); h.wild &= h.ht % 2 == 0
 for y in (17, 21): h.flight(16, y, 5, 2, 'chalk')
 # ---- the Spire, and two rows more of it, going up; the Archive
-h.house('lb_spire', 18, 14); part(h, 'lb_spire', 10, 0, [1, 2]); h.house('cv_customs', 10, 30); h.knock = [(10, 30)]
+h.house('lb_spire', 18, 14); part(h, 'lb_spire', 10, 0, [1, 2]); h.house('library', 10, 29); h.knock = [(10, 29)]; SIGNS = {'Spire Archive Annex': (10, 29)}
 def put(*t):
     for n, x, y in t: h.put(n, x, y)
 def tree(n, *at):
@@ -41,13 +43,13 @@ def bed(x0, y0, x1, y1, *t):
         for x in range(x0, x1 + 1): h.tile((4852 if x == x0 else 4854 if x == x1 else 4853) if y in (y0, y1) or x in (x0, x1) else t[(x - x0) % len(t)], (x, y))
 tree('nt_lime', (9, 1), (12, 0), (12, 3), (9, 5), (12, 6), (21, 1), (24, 0), (21, 4), (24, 3), (21, 6), (24, 6))
 # ---- the floor
-put(('lm_sun', 17, 26), ('pf_signpost', 14, 24), ('lm_bannerlamp', 15, 21), ('lm_bannerlamp_w', 21, 21), ('lm_bench', 17, 33), ('lm_bench', 20, 33), ('lm_topiary', 24, 31))
+put(('lm_sun', 17, 26), ('pf_signpost', 14, 24), ('lm_bannerlamp', 15, 21), ('lm_bannerlamp_w', 21, 21), ('pf_logbench', 17, 33), ('pf_logbench', 20, 33), ('topiary', 24, 30))
 # ---- the road in, with the Festival's cloth on it
-put(('lm_bannerlamp', 4, 14), ('lm_bannerlamp_w', 8, 13), ('lm_planter3', 0, 15), ('lm_bench', 5, 15)); bed(0, 21, 4, 21); tree('nt_lime', (0, 13))
+put(('lm_bannerlamp', 4, 14), ('lm_bannerlamp_w', 8, 13), ('lm_planter3', 0, 15), ('pf_logbench', 5, 15)); bed(0, 21, 4, 21); tree('nt_lime', (0, 13))
 # ---- the masons' corner.  The glass for the top floor went up on Tuesday
 put(('hb_crane', 28, 11), ('hb_crates4', 28, 10), ('cv_saltblocks', 32, 15), ('cv_saltblocks', 32, 13), ('lm_ladder', 26, 13), ('hb_plank', 28, 9), ('hb_boxes', 32, 11))
 # ---- the Archive's yard, under the bank
-put(('hb_barrel', 3, 29), ('lm_bench', 6, 31), ('lm_topiary', 4, 30), ('lm_planter', 12, 31), ('hb_boxes', 2, 25)); bed(3, 33, 6, 33)
+put(('hb_barrel', 3, 29), ('pf_logbench', 6, 31), ('topiary', 4, 29), ('lm_planter', 12, 31), ('hb_boxes', 2, 25)); bed(3, 33, 6, 33)
 # ---- the turf seats
 for t, p in zip((WHITE_, GOLD_, BLUE_, WHITE_, RED_, WHITE_, GOLD_), ((12, 20), (15, 20), (22, 20), (26, 23), (28, 25), (29, 28), (30, 30))): h.tile(t, p)
 # ---- who's here: the audience

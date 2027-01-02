@@ -6,7 +6,12 @@ THE BIG THING  The star of cracks.  The ward is a crust of old slag with the fir
 WHO            Whoever does the city's dirty work, and who works for them.  They're half packed: bundles on the steps, shutters down, a bowl of water left out for the dog.
 SMALL PLACES   1. the tap, all brass and yellow, the only new thing in the ward, and a Magnemite reading its gauge   2. the Hearthguild's step, with the one stair out   3. the broth cart, on a grate, no fire
                needed   4. the house that's gone up to the terraces, and the Houndour that hasn't   5. the salvage yard and what eats there   6. three doors up on the slag-brick terrace, bundles out
-0 the cart track to the gate, 2 the crust, 5 the Hearthguild's terrace and the slag-brick one, and the city's back wall over them."""
+0 the cart track to the gate, 2 the crust, 5 the Hearthguild's terrace and the slag-brick one, and the city's back wall over them.
+
+WHAT IT IS BUILT OF   What the Foundry threw away.  Slag bricks make a black house (the tenement, the shack in the west yard); the ones who did a bit better bought clay from the yards above, and that's tan, with a red
+               cloth up against the cinders.  Nobody lines up with anybody: each house stands on whatever piece of the crust hadn't split that year, and the cracks go round them, or don't.
+NOBODY ELSE HAS   The Hearthguild Hall: square, pale, battlements and bunting.  They whitewash it every spring, in a street where the air is soot, to show that it can be done.
+               And the narrow cottage on the terrace, one room on top of another, that was a gate tower before somebody put a door in it."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -26,7 +31,7 @@ G = lambda *p: d.area('r', *p, on='.'); G((2, 20), (5, 20), (4, 28), (2, 26)); G
 COVER = d.text(); KEY = dict(r='tg_red')
 EARTH4 = [[K.P1('E_f0'), K.P1('E_f1')], [K.P1('E_f2'), K.P1('E_f3')]]
 h = Sketch(44, 34, 61, rock('basalt'), "0-33| 0", COVER, KEY, wood=['x_dead_char', 'x_pine_char', 'x_dead_char'], water=('auto', 'Magma', 'pf'), roads=[('street', 'iron'), ('patch', 'L_floorpatch_')], steps='basalt', shade='e', hedge='char', ground=EARTH4)
-edge(h, 1, (0, 30), (11, 29), (17, 28), (26, 29), (27, 30), (29, 31), (32, 32)); edge(h, 2, (0, 29), (12, 28), (18, 27), (27, 28), (28, 29), (30, 30), (33, 31))
+edge(h, 1, (0, 30), (11, 29), (17, 28), (26, 29), (27, 31), (32, 32)); edge(h, 2, (0, 29), (12, 28), (18, 27), (27, 28), (28, 30), (33, 31))
 edge(h, 3, (0, 27), (3, 12), (19, 4), (24, 13), (41, 30)); edge(h, 4, (0, 26), (2, 11), (18, 3), (25, 12), (42, 29)); edge(h, 5, (0, 25), (1, 10), (17, 2), (26, 11), (43, 28))
 edge(h, 6, (0, 9), (3, 2), (8, 0), (16, 1), (41, 9)); edge(h, 7, (0, 8), (2, 1), (8, -1), (16, 0), (42, 8)); edge(h, 8, (0, 7), (1, 0), (8, -1), (43, 7))
 h.ridges = True; h.settle()
@@ -43,15 +48,26 @@ def grating(x0, y0, x1, y1):
     h.raws += [(z, x, y, t) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1) for z, t in ((0, K.P1('L_floorpatch_00')), (1, K.P1('lm_grate')), (2, 0))]; h.clear(x0, y0, x1, y1)
 grating(9, 15, 10, 18); grating(14, 19, 18, 20); grating(22, 23, 25, 26); grating(25, 14, 30, 15)
 # ---- who has which door
-for n, x, y in (('wh_e', 7, 0), ('lb_l6b', 27, 2), ('lb_l3a', 33, 3), ('gl_shed', 36, 3), ('lb_l5a', 26, 16), ('th_m', 31, 15), ('th_k', 5, 18), ('lb_l4a', 9, 20), ('wh_c', 32, 22)): h.put(n, x, y)
+for n, x, y in (('dp91', 10, 7),                                                                       # the Hearthguild, over the yard, at the head of its steps
+                ('tn3', 30, 8),                                                                        # Slag-Brick Tenement 4, shutters down under the blue
+                ('tk3', 28, 21), ('gl_shed', 33, 20),                                                  # the house with its stair outside, and the cheap smith's other shed hard up against the back of it
+                ('tn0', 6, 24), ('tk5', 11, 25),                                                       # the west yard: the warm chimney; the locked one
+                ('tk2', 34, 28)): h.house(n, x, y)                                                     # salvage, with its counter out in front
+h.knock = [(26, 22), (30, 22), (31, 22), (32, 22), (30, 8), (28, 21), (33, 20), (6, 24), (11, 25), (34, 28)]                                                     # a yard wall is a wall all the way along
+sq = lambda n, c, r: max(l[r][c] for l in K.STAMPS[n]['layers'])                                       # one square of a piece
+def towerhouse(x, y):
+    """a square tower somebody lives in: a flat clay roof inside the parapet, and a door in the foot of it"""
+    h.put('stt_tower_sq', x, y); h.raws += [(0, x + i, y + j, sq('td10', 1, 1)) for i in (0, 1, 2) for j in (0, 1, 2)]
+    h.last = getattr(h, 'last', []) + [(x + c, y + 3 + r_, sq('stt_wall_doors', c, r_)) for c in (0, 1, 2) for r_ in (0, 1)]
+towerhouse(33, 4)                                                                                      # the narrow cottage, between the tenement and the coal
 # ---- things, and why
 for n, x, y in (('eb_intake', 19, 9), ('lm_bollard', 18, 12), ('lm_bollard', 22, 12), ('lm_bollard', 19, 14), ('lm_bollard', 22, 14), ('lm_gen', 23, 10), ('lm_alarm_on', 22, 11),                      # Tap No. 7, and its gauge, that says fine
-                ('pf_barricade', 6, 3), ('fw_brazier', 9, 7), ('fw_brazier', 12, 7), ('wr_ban_ash', 6, 5), ('cv_cart', 15, 7), ('cv_tools', 3, 8),                    # the Hearthguild's step
-                ('hb_boxes', 26, 7), ('wr_sacks', 26, 9), ('hb_washline', 38, 9), ('hb_boxes', 40, 6), ('cv_cart', 40, 8), ('wr_sacks', 35, 9), ('wr_sacks', 32, 9),                                  # bundles out on the slag-brick terrace
+                ('pf_barricade', 6, 3), ('wr_ban_ash', 6, 5), ('wr_ban_ash', 14, 5), ('cv_cart', 16, 7), ('cv_tools', 3, 8),                    # the Hearthguild's step
+                ('wr_sacks', 26, 11), ('hb_washline', 39, 9), ('wr_sacks', 35, 9), ('wr_sacks', 32, 9), ('pf_stall4', 36, 6), ('x_boulder_basalt', 39, 6), ('cv_cart', 40, 8),                                  # bundles out on the slag-brick terrace
                 ('lm_noodles', 23, 17), ('pf_signpost', 25, 18), ('hb_keg', 21, 17), ('pf_logbench', 19, 17),                                                                                           # the broth cart
-                ('wr_sacks', 27, 22), ('wr_sacks', 26, 22), ('hb_washline', 28, 23), ('hb_keg', 31, 21),                                                                                                # the fire-escape house
-                ('hb_barrel2', 36, 16), ('cv_cart', 37, 17), ('x_boulder_rust', 40, 18),                                                                                                               # the cheap smith's coal
-                ('hb_barrel2', 3, 25), ('hb_crates4', 2, 27), ('hb_washline', 6, 26), ('hb_keg', 8, 25),                                                                             # two doors in the west yard; the bowl of water
+                ('wr_sacks', 27, 23), ('hb_washline', 33, 22), ('hb_keg', 36, 20),                                                                                                # the fire-escape house
+                ('hb_barrel2', 37, 16), ('cv_cart', 38, 17), ('x_boulder_rust', 40, 18),                                                                                                               # the cheap smith's coal
+                ('wr_sacks', 3, 23), ('cv_cart', 4, 23), ('hb_crates4', 2, 27), ('hb_washline', 6, 26), ('hb_keg', 8, 25),                                                                             # two doors in the west yard; the bowl of water
                 ('cv_lamp_on', 19, 20), ('cv_lamp_on', 11, 14), ('cv_lamp_on', 22, 28),                                                   # a lamp where you have to look down
                 ('lm_junk1', 18, 24), ('cv_tools', 17, 25), ('hb_boxes', 20, 25),                                                                                   # the smith who works outdoors
                 ('hb_crane', 38, 23), ('lm_junk2', 30, 27), ('lm_junk3', 28, 27), ('cv_cart', 40, 22), ('wr_rack', 40, 27),            # salvage
@@ -61,7 +77,7 @@ for x, y in ((13, 0), (7, 16), (35, 13), (18, 22), (12, 16), (27, 13), (29, 24),
 L = h.life
 L('MAGNEMITE', 19, 12, 'stands', face='up', why="the Directorate's: reads the gauge, writes down that it's fine"); L('HOUNDOUR', 10, 26, 'stands', face='up', why="lying by the bowl they left; it's waiting for the door to open")
 L('GOLETT', 11, 13, 'stands', face='right', why='mends the stair; has mended it since before there was a Hearthguild'); L('LITWICK', 8, 13, 'grazes', why='likes the warm steps'); L('LITWICK', 10, 13, 'stands', face='right', why='likes them too')
-L('SLUGMA', 4, 15, 'grazes', why='came up out of the crack to see'); L('SLUGMA', 30, 22, 'stands', face='left', why='came up out of another'); L('SLUGMA', 12, 19, 'grazes', why='has moved in')
+L('SLUGMA', 4, 15, 'grazes', why='came up out of the crack to see'); L('SLUGMA', 37, 21, 'stands', face='left', why='came up out of another'); L('SLUGMA', 12, 19, 'grazes', why='has moved in')
 L('KANGASKHAN', 33, 9, 'stands', face='left', why='packed, with the little one in the pouch; waiting for the word'); L('MACHOP', 36, 10, 'walks', [(29, 10), (29, 15)], why='carrying bundles down for the whole terrace'); L('TANDEMAUS', 37, 9, 'stands', face='left', why='has packed everything it owns, and is sitting on it')
 L('ROLYCOLY', 38, 8, 'stands', face='down', why='for sale as coal; mostly rock'); L('MEOWTH', 20, 19, 'stands', face='right', why='waiting for the broth seller to look away'); L('SNUBBULL', 22, 21, 'stands', face='left', why='watching the Meowth')
 L('GARBODOR', 40, 30, 'sleeps', why='the salvage yard was built round it'); L('TRUBBISH', 38, 30, 'grazes', why='sorting'); L('TRUBBISH', 36, 30, 'grazes', why='unsorting'); L('KOFFING', 24, 7, 'flies', [(18, 6), (21, 9), (26, 14)], why='rides up and down on the heat off the pool')

@@ -1,6 +1,6 @@
 # Who lives on map 296.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: EXCADRILL, at: [30, 20], does: stands, path: [], face: down, shy: 3, why: "digs with the digger, and has never seen a root win before"}
-- {who: DRILBUR, at: [27, 24], does: stands, path: [], face: right, shy: 3, why: "is allowed to do the edges"}
+- {who: DRILBUR, at: [28, 23], does: stands, path: [], face: right, shy: 3, why: "is allowed to do the edges"}
 - {who: MARILL, at: [13, 25], does: stands, path: [], face: right, shy: 3, why: "treads the sheets"}
 - {who: MARILL, at: [16, 24], does: stands, path: [], face: left, shy: 3, why: "treads the ones Marill's done"}
 - {who: MINCCINO, at: [19, 14], does: grazes, path: [], face: down, shy: 3, why: "sweeps the yellow off the bottom step, all day"}
@@ -8,7 +8,7 @@
 - {who: GRIMER, at: [4, 20], does: swims, path: [[7, 20]], face: right, shy: 3, why: "sits where the drain comes in; it's the only one that likes what comes down"}
 - {who: GRIMER, at: [17, 19], does: swims, path: [[21, 20]], face: left, shy: 3, why: "the same, further down"}
 - {who: CACNEA, at: [28, 17], does: stands, path: [], face: down, shy: 3, why: "is the only thing that has ever come up here by itself"}
-- {who: CACNEA, at: [42, 29], does: stands, path: [], face: down, shy: 3, why: "so is this one"}
+- {who: CACNEA, at: [41, 14], does: stands, path: [], face: down, shy: 3, why: "so is this one"}
 - {who: LITWICK, at: [23, 25], does: stands, path: [], face: left, shy: 3, why: "has taken the place of the candle that burnt out on the well"}
 - {who: CUBONE, at: [19, 27], does: stands, path: [], face: right, shy: 3, why: "comes and sits by the well; nobody asks"}
 - {who: CONKELDURR, at: [40, 20], does: stands, path: [], face: right, shy: 3, why: "has been told the lift will be ten minutes"}

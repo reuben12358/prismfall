@@ -28,7 +28,7 @@
 - {who: BOUNSWEET, at: [58, 50], does: walks, path: [[58, 52], [60, 52], [60, 50], [66, 50]], face: down, shy: 3, why: "looking for her, as far as the second corner"}
 - {who: DRIFLOON, at: [70, 53], does: flies, path: [[62, 56], [76, 51], [66, 51]], face: left, shy: 3, why: "can see the whole of it from up there, and thinks it kinder not to say"}
 - {who: MILTANK, at: [60, 41], does: stands, path: [], face: up, shy: 3, why: "outside the dairy, on time"}
-- {who: PIGNITE, at: [69, 39], does: stands, path: [], face: left, shy: 3, why: "is the oven"}
+- {who: PIGNITE, at: [69, 41], does: stands, path: [], face: left, shy: 3, why: "is the oven"}
 - {who: LECHONK, at: [67, 41], does: stands, path: [], face: up, shy: 3, why: "what the kitchen does with the peelings"}
 - {who: LECHONK, at: [65, 42], does: stands, path: [], face: right, shy: 3, why: "what the kitchen does with the rest of them"}
 - {who: MAUSHOLD, at: [73, 41], does: grazes, path: [], face: up, shy: 3, why: "the granary cat has been spoken to"}

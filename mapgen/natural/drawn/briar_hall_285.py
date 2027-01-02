@@ -5,7 +5,10 @@ THE BIG THING  The slide.  The west wing came down and the roses came out of whe
                south wall into the city, where Juniper's map has them coming down the hill.  What's left of the Hall stands to the right of it as if nothing had happened.
 SMALL PLACES   1. the west wing's furniture, carried out on to the lawn the night the roof went and never carried anywhere else   2. the gardener's round, and the blossom he looks after   3. the maze, and who
                went in   4. the petitioners, who were told the Queen would see them, and have dug a vegetable patch   5. the five dials, on the kitchen side, where there's work going on
-0 the lower garden, 2 the kitchen side, 5 the Hall."""
+0 the lower garden, 2 the kitchen side, 5 the Hall.
+BUILT OF (Briar, 2027-01-02)   The Hall itself is the first Thorne's, whole timber under a wood-tiled roof, with the tree he built it against still standing over it.  Everybody after him was embarrassed by it and put up white stone:
+               two wings with tall windows, a back court, a tower in rings on the east end.  The stone's what came down.  The timber hasn't moved.  Round the side, where visitors don't go, the kitchens are log huts.
+ITS OWN BUILDING   the great timber house between its white wings, one and a half of them."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -21,7 +24,7 @@ A('~', (7, 39), (14, 38), (18, 40), (17, 43), (13, 46), (8, 47), (5, 44))
 # ---- the gardener's round
 A('+', (15, 47), (21, 47), (23, 49), (23, 52), (20, 54), (15, 54), (13, 51), (13, 49))
 # ---- the road
-d.run('_', 6, (25, 64), (25, 56)); d.run('_', 4, (25, 57), (29, 54), (37, 51), (45, 47), (49, 43), (49, 35)); B('_', 42, 22, 53, 30); d.run('_', 3, (49, 47), (57, 49), (58, 49)); B('_', 57, 42, 59, 49); B('_', 57, 39, 78, 42); d.run('+', 2, (27, 52), (22, 51)); B('.', 0, 59, 83, 63)
+d.run('_', 6, (25, 64), (25, 56)); d.run('_', 4, (25, 57), (29, 54), (37, 51), (45, 47), (49, 43), (49, 35)); B('_', 42, 22, 53, 30); d.run('_', 3, (49, 47), (57, 49), (58, 49)); B('_', 57, 42, 59, 49); B('_', 57, 39, 78, 42); d.run('+', 2, (27, 52), (22, 51)); B('.', 0, 59, 83, 63); B('_', 22, 58, 27, 63); B('h', 0, 59, 8, 60); B('h', 31, 59, 83, 60)
 # ---- the maze, drawn on the back of a menu by the third of the Thornes
 MAZE = """h.hhhhhhhhhhhhhhhhhhhhh
 h.h.......h.....h.....h
@@ -46,36 +49,60 @@ up(5, (-2, -2), (86, -2), (86, 29), (78, 30), (70, 32), (62, 33), (54, 32), (40,
 up(2, (-2, -2), (86, -2), (86, 47), (74, 47), (66, 46), (56, 46), (54, 40), (54, 35), (40, 35), (31, 35), (25, 34), (19, 31), (12, 29), (6, 30), (-2, 30)); up(1, (-2, -2), (86, -2), (86, 48), (74, 48), (66, 47), (55, 47), (53, 40), (53, 36), (40, 36), (30, 36), (24, 35), (19, 32), (12, 30), (6, 31), (-2, 31))
 h.settle(); h.wet &= h.ht == 0
 h.flight(46, 31, 6, 5, 'chalk'); h.flight(57, 45, 3, 2, 'chalk')
-# ---- the Hall, in the city's own stone.  In front, the gate and what's left of the front; behind it another wall; and the tree the first of them built it round
-G6 = K.STAMPS['gt_gate6_l']['layers']; K.STAMPS['vt_tree'] = dict(K.STAMPS['gt_gate6_l'], w=3, layers=[[r[:3] for r in L] for L in G6])
+# ---- the Hall
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
-WALL, BEHIND = K.STAMPS['gt_wall_l']['layers'], lambda y, *xs: h.raws.extend((1 if j < 2 else 0, x, y + j, WALL[2 if j < 2 else 1][j][x % 4]) for x in xs for j in range(5))
-BEHIND(8, 37, *range(42, 54), 66); BEHIND(17, 37, 42, 53, 66)
-P(('pf_g_elder', 42, 1), ('gt_wall_l', 38, 8), ('gt_wall_l2', 54, 8), ('gt_wall_l', 58, 8), ('gt_wall_l', 62, 8), ('vt_tree', 66, 5), ('gt_post_l', 35, 5), ('th_r', 55, 10), ('th_ad', 61, 9))
-P(('gt_gate6_l', 42, 14), ('gt_wall_l2', 38, 17), ('gt_wall_l', 54, 17), ('gt_wall_l2', 58, 17), ('gt_wall_l', 62, 17), ('vt_tree', 66, 14), ('gt_post_l', 35, 14), ('vt_tree', 21, 14))
-# the west wing: this much of it
-for x, j0 in ((34, 1), (33, 2), (32, 2), (31, 3), (30, 4), (27, 4), (26, 3), (25, 3), (24, 2)): h.raws += [(1, x, 17 + j, WALL[2 if j < 2 else 1][j][x % 4]) for j in range(j0, 5)]; h.clear(x, 17 + j0, x, 21)
-# ---- the south wall, and the way down to the city
-P(('gt_gate6_l', 19, 56), *[('gt_wall_l2' if x in (0, 44, 60, 80) else 'gt_wall_l', x, 59) for x in (0, 4, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80)]); BEHIND(59, *range(8, 19), 31); h.clear(8, 59, 18, 63)
+def course(x0, x1, y, rows, tone='w'):
+    """a white wall: its rows from the coping down (0 the coping, 1 brick, 2 the foot)"""
+    for x in range(x0, x1 + 1):
+        for j, q in enumerate(rows): h.bit('stw_wall_m', 0, q, (x, y + j))
+    h.clear(x0, y, x1, y + len(rows) - 1)
+def light(x, y, c0, c1):
+    """a window in it: columns c0 to c1 of the windowed wall"""
+    for c in range(c0, c1 + 1):
+        for q in (0, 1): h.bit('stw_wall_windows', c, q, (x + c - c0, y + q))
+# behind: the back wall of the court, the tree, the one house of the court you can see over the front
+course(37, 66, 9, (0, 1, 1, 2)); P(('stw_tower_round', 35, 7), ('stw_tower_round', 65, 7), ('pf_g_elder', 42, 1)); h.house('mm20', 59, 14)
+# the east wing, whole: two storeys, the tall windows, the tower on the end
+course(53, 65, 16, (0, 1, 1, 1, 1, 2)); light(54, 18, 0, 2); light(58, 18, 3, 5); light(62, 18, 0, 2); P(('stw_tower_step', 65, 12), ('stw_wall_drain', 57, 19), ('stw_wall_drain', 61, 19))
+# the west wing: one window of it, then what's left, then the corner tower on its own
+course(38, 43, 16, (0, 1, 1, 1, 1, 2)); light(39, 18, 3, 5); P(('stw_wall_drain', 38, 19), ('stw_wall_drain', 42, 19))
+STUMP = set()
+def broken(x0, c0, c1, y, rows):
+    for c in range(c0, c1 + 1):
+        x = x0 + c - c0
+        for q in (0, 1): h.bit('stw_wall_ruin', c, q, (x, y + q)); STUMP.add((x, y + q))
+        for j, q in enumerate(rows): h.bit('stw_wall_m', 0, q, (x, y + 2 + j)); STUMP.add((x, y + 2 + j))
+    h.clear(x0, y, x0 + c1 - c0, 21)
+broken(31, 0, 6, 18, (1, 2)); broken(23, 1, 4, 19, (2,)); P(('stw_tower_round', 21, 16))
+h.house('mm17', 48, 21)
+# ---- the south wall, and the way down to the city: what the Market Terraces sees from the other side
+course(0, 20, 61, (0, 1, 2)); course(29, 83, 61, (0, 1, 2))
+for x, c in zip(range(21, 29), (0, 1, 2, 2, 2, 2, 3, 4)):
+    h.bit('stw_bridge_land', 0, 0, (x, 60))
+    for q in (0, 1, 2): h.bit('stw_arch_wide', c, q, (x, 61 + q))
+h.clear(21, 60, 28, 63); P(('stw_tower_round', 18, 58), ('stw_tower_round', 29, 58), ('stw_tower_round', 4, 58), ('stw_tower_round', 42, 58), ('stw_tower_round', 55, 58), ('stw_tower_round', 81, 58))
+WAIVE = ((48, 20),)                                                                     # the square behind the Hall's own front door: there's a house on it now
 # ---- the roses: a left end, a right end, thick in between; over a wall they hang, and that's the wall the city's looking at
-rose = (h.c == 'B') & ~h.wet; rose[59:61, 9:18] = True; rose[60, 9] = rose[60, 17] = False
-for x, y in ((24, 19), (24, 20), (24, 21), (25, 20), (25, 21), (26, 20), (26, 21), (27, 21), (30, 21), (31, 20), (31, 21), (32, 19), (32, 20), (32, 21), (33, 19), (33, 20), (33, 21), (34, 18), (34, 19), (34, 20), (34, 21)): rose[y, x] = False                                       # the bit that's still wall
+rose = (h.c == 'B') & ~h.wet; rose[59:61, 9:18] = True; rose[61, 10:17] = True; rose[62, 12:15] = True
+OVER = {(31, 20), (31, 21), (32, 21), (26, 20), (26, 21), (37, 20), (37, 21), (36, 21), (23, 21)}                                                                              # where it has got a hold of the wall that's left
+for x, y in STUMP - OVER: rose[y, x] = False
+for x in (21, 22): rose[16:22, x] = False
 lips = h.roles()
 for y, x in np.argwhere(rose):
     x, y = int(x), int(y); l, r = not rose[y, x - 1], not rose[y, x + 1]; ts = [5608] if l else [5611] if r else [5609, 5610]
-    if len(ts) == 2 and (x, y) not in lips and y < 59: h.raws.append((1, x, y, ts[0]))
+    if len(ts) == 2 and (x, y) not in lips and y < 61 and (x, y) not in STUMP: h.raws.append((1, x, y, ts[0]))
     h.raws.append((2, x, y, ts[-1]))
-    if not rose[y + 1, x] and ((x, y + 1) in lips or y > 58): h.raws.append((2, x, y + 1, 5617 + x % 2))
+    if not rose[y + 1, x] and (x, y + 1) in lips: h.raws.append((2, x, y + 1, 5617 + x % 2))
 F = {'r': (5630, 5642), 'm': (5638, 5650, 5646), 'p': (5639, 5651), 'b': (4939,), 'w': (4941,), 'v': (5658, 5646)}
 def bed(k, *cells):
     for x, y in cells: h.tile(F[k][(x + y) % len(F[k])], (x, y))
 # ---- the beds under the Hall: one to a colour, and the deer have had the middle out of two of them
 bed('w', (55, 24), (56, 24), (57, 24), (58, 24), (55, 25), (56, 25), (55, 26), (55, 27), (56, 27), (57, 27), (58, 27), (55, 28), (56, 28), (57, 28), (58, 28)); bed('b', (62, 24), (63, 24), (64, 24), (65, 24), (64, 25), (65, 25), (65, 26), (62, 28), (63, 28), (64, 28), (65, 28), (64, 27), (65, 27))
 bed('r', (39, 38), (40, 38), (41, 38), (42, 38), (43, 38), (39, 39), (43, 39), (39, 40), (40, 40), (42, 40), (43, 40))
-P(('pf_signpost', 44, 27), ('lm_topiary', 42, 21), ('lm_topiary', 53, 21), ('lm_topiary', 45, 29), ('lm_topiary', 52, 29), ('pf_wlamp', 44, 35), ('pf_wlamp', 52, 36), ('pf_wlamp', 28, 55), ('pf_wlamp', 56, 46), ('mn_bench', 42, 23), ('mn_bench', 52, 23), ('mn_fountain', 41, 41))
+P(('pf_signpost', 44, 27), ('topiary', 42, 21), ('topiary', 54, 20), ('topiary', 45, 28), ('topiary', 52, 28), ('pf_lantern', 44, 35), ('pf_lantern', 52, 36), ('pf_lantern', 29, 55), ('pf_lantern', 56, 45), ('pf_stonebench', 42, 25), ('pf_stonebench', 52, 25), ('mn_fountain', 41, 41))
 # ---- the kitchen side: dairy, kitchen, granary, and the one who grows for it
-h.house('th_an', 58, 38); h.house('th_m', 66, 38); h.house('wh_i', 72, 38); h.house('th_ak', 78, 38)
-P(('hb_barrel2', 63, 37), ('hb_boxes', 69, 37), ('hb_washline', 60, 43), ('pf_well', 77, 41), ('pf_hayrick', 74, 42), ('hb_barrel2', 55, 37), ('mn_bench', 70, 43))
+for n, x, y in (('gl_flat1', 60, 38), ('gl_cot', 66, 38), ('gl_flat2', 75, 38), ('gl_shed', 79, 38)): h.house(n, x, y)
+P(('hb_boxes', 70, 38), ('hb_washline', 60, 43), ('pf_well', 77, 41), ('pf_hayrick', 74, 42), ('hb_barrel2', 55, 37), ('mn_bench', 70, 43))
 # ---- the west wing's things, on the lawn, more or less where they were in the room
 for x, y, k in [(x, y, ('n' if y == 34 else 's' if y == 37 else '') + ('w' if x == 9 else 'e' if x == 14 else '') or 'c') for y in range(34, 38) for x in range(9, 15)]: h.raws.append((1, x, y, K.P1('mn_rugR_' + k)))
 h.clear(9, 34, 14, 37)
@@ -112,6 +139,6 @@ L('TAUROS', 50, 54, 'grazes', face='left', why="somebody's case: a question of g
 # the maze
 L('TSAREENA', 74, 57, 'stands', face='up', why='went in on Tuesday, and will not be helped'); L('BOUNSWEET', 58, 50, 'walks', [(58, 52), (60, 52), (60, 50), (66, 50)], face='down', why='looking for her, as far as the second corner'); L('DRIFLOON', 70, 53, 'flies', [(62, 56), (76, 51), (66, 51)], face='left', why='can see the whole of it from up there, and thinks it kinder not to say')
 # the kitchen side
-L('MILTANK', 60, 41, 'stands', face='up', why='outside the dairy, on time'); L('PIGNITE', 69, 39, 'stands', face='left', why='is the oven'); L('LECHONK', 67, 41, 'stands', face='up', why='what the kitchen does with the peelings'); L('LECHONK', 65, 42, 'stands', face='right', why='what the kitchen does with the rest of them')
+L('MILTANK', 60, 41, 'stands', face='up', why='outside the dairy, on time'); L('PIGNITE', 69, 41, 'stands', face='left', why='is the oven'); L('LECHONK', 67, 41, 'stands', face='up', why='what the kitchen does with the peelings'); L('LECHONK', 65, 42, 'stands', face='right', why='what the kitchen does with the rest of them')
 L('MAUSHOLD', 73, 41, 'grazes', face='up', why='the granary cat has been spoken to'); L('SUNKERN', 71, 42, 'stands', face='up', why='waits by the last dial for it to be noon'); L('SCOVILLAIN', 77, 39, 'stands', face='down', why='one end likes the gardener and the other end does not')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

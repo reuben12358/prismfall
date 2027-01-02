@@ -24,17 +24,17 @@ rubric: true
 events:
 - type: sign
   name: Caldera Crest Inn
-  at: [7, 10]
+  at: [3, 10]
   post: false
   text: CALDERA CREST INN — 'Soft pillows, warm broth, and quiet rooms overlooking the Market Ring.'
 - type: sign
   name: Crownhaven TM Scriptorium
-  at: [14, 10]
+  at: [9, 10]
   post: false
   text: THE IMPERIAL SCRIPTORIUM — Technical Machines, Field Seeds, and Concordance manuscripts.
 - type: sign
   name: Hall of Petitions
-  at: [25, 10]
+  at: [25, 9]
   post: false
   text: HALL OF PETITIONS — Crownhaven's civic Trial Hall. Check the Petitions Board or speak with Clerk-Superior Fenwright outside!
 - type: sign
@@ -44,32 +44,32 @@ events:
   text: GILDED LOOM COMPETITIVE OUTFITTERS — Championship Battle Items & Held Gear.
 - type: sign
   name: Crownhaven Imperial Emporium
-  at: [39, 10]
+  at: [42, 9]
   post: false
   text: CROWNHAVEN IMPERIAL EMPORIUM — Specialty Poké Balls & Endgame Field Supplies.
 - type: sign
   name: Sunburst Bakery
-  at: [5, 25]
+  at: [4, 25]
   post: false
   text: SUNBURST BAKERY & APOTHECARY — Fresh honey loaves, herbal tonics, and Full Restores for Festival challengers.
 - type: sign
   name: Accord Roastery
-  at: [6, 32]
+  at: [5, 32]
   post: false
   text: ACCORD ROASTERY & TEA HOUSE — Spiced kelp-free blends and quiet patio tables.
 - type: sign
   name: Masque & Incense Atelier
-  at: [15, 32]
+  at: [11, 32]
   post: false
   text: MASQUE & INCENSE ATELIER — Rare Incenses, festival masks, and exotic evolutionary curios.
 - type: sign
   name: Imperial Apothecary & Vitamins
-  at: [32, 32]
+  at: [35, 33]
   post: false
   text: IMPERIAL VITAMIN & MINT CHANDLERY — Stat Vitamins, Nature Mints, and Ability Capsules.
 - type: sign
   name: Crownhaven Stone Lapidary
-  at: [39, 32]
+  at: [42, 32]
   post: false
   text: CROWNHA VEN LAPIDARY — Evolution Stones and polished mineral relics from all seven kingdoms.
 - type: event

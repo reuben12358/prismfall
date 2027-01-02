@@ -378,7 +378,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Glasswake Door (24,39)
-  at: [24, 39]
+  at: [28, 39]
   pages:
   - trigger: touch
     through: true
@@ -393,7 +393,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Glasswake Door (30,39)
-  at: [30, 39]
+  at: [16, 38]
   pages:
   - trigger: touch
     through: true

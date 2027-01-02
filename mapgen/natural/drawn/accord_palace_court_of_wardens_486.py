@@ -1,6 +1,9 @@
 """The Accord Palace, the Court of Wardens (486).
 What it is: the palace stands round three sides of a chessboard.  Eight squares by eight, each of them big enough for a Rhyperior, and the eighteen Wardens sit down the two sides of it in stone-cold armchairs with no roof over them.
 The big thing: the board, and that there's a game on.  Black's king is a Kingambit.  White's is a Slowking, and it's Slowking's move, and has been since Tuesday.
+What it's built of: the Crown's blue slates and banners in the middle (townhall; the Chancery down the hill is the same office, and has the same roof on it so that you know), and everything else white.  The two wings are one
+drawing used twice, a tall block with a low one either side (mz2, mz5): the left one's got a throne in it and the right one's got the Plates, and from outside nobody will tell you which is which.
+Its one thing nobody else has: the two stepped towers (stw_tower_step).  You can see them from the sea.
 The seats: nine a side, in the Wardens' own order, down the left and then down the right, and each on a strip of its own colour, the same eighteen in the same order as the Basilica's window.
 Who's here: the pieces; the ones that have been taken; whoever's feet hurt.
 The ones that have been taken stand along the wall at the bottom.
@@ -30,18 +33,17 @@ for i in range(4): edge(h, 4 - i, (0, 20 + i))
 h.settle(); h.wet &= h.c == '~'; h.wild &= h.ht % 4 == 0
 for x, w in ((10, 3), (24, 7), (42, 3)): h.flight(x, 20, w, 4, 'chalk')
 def course(x0, x1, y, *rows):
-    for j, n in enumerate(rows):
-        for x in range(x0, x1 + 1): t = n + ('m' if x0 < x < x1 or x in (0, 53) else 'w' if x == x0 else 'e'); h.raws += [(0, x, y + j, PALE), (1, x, y + j, P1(t)), (2, x, y + j, 0)]
+    """real wall, row by row: 0 its coping, 1 its face, 2 its foot"""
+    for x in range(x0, x1 + 1):
+        for j, r in enumerate(rows): h.raws += [(0, x, y + j, PALE), (1, x, y + j, max(K.STAMPS['stw_wall_m']['layers'][z][r][0] for z in range(3))), (2, x, y + j, 0)]
     h.clear(x0, y, x1, y + len(rows) - 1)
-W4 = ('lmw_lip', 'lmw_face', 'lmw_face', 'lmw_base')
 # ---- the terrace's wall, the wall at the back, the wall at the front with the tops of the gate towers showing over it
-for a, b in ((0, 9), (13, 23), (31, 41), (45, 53)): course(a, b, 20, *W4)
-course(0, 17, 7, *W4); course(36, 53, 7, *W4); course(0, 23, 41, *W4[:3]); course(30, 53, 41, *W4[:3])
-for x in (21, 30): part(h, 'gt_tower_c', x, 41, [0, 1, 2])
-# ---- the palace: the hall, with a tower either side; the Throne Room; the Gallery, which has a glass roof for the Plates; the kitchens
-for x in (18, 33): h.clear(x, 0, x + 2, 10); part(h, 'gt_tower_c', x, 0, [0, 1, 2, 3, 4, 3, 4, 3, 4, 3, 5])
-for n, x, y in (('lb_council', 27, 10), ('lb_gate', 11, 17), ('lb_arcade', 43, 17), ('lb_t8a', 46, 32)): h.house(n, x, y)
-h.knock = [(46, 32)]
+for a, b in ((0, 9), (13, 23), (31, 41), (45, 53)): course(a, b, 20, 0, 1, 1, 2)
+course(0, 17, 7, 0, 1, 1, 2); course(37, 53, 7, 0, 1, 1, 2); course(0, 23, 41, 0, 1, 1); course(30, 53, 41, 0, 1, 1)
+for x in (22, 30): h.put('stw_tower_round', x, 41)
+# ---- the palace: the hall between its two towers; the Throne Room's wing, and the Gallery's; the kitchens
+for x in (17, 33): h.clear(x, 1, x + 4, 10); h.put('stw_tower_step', x, 1)
+for n, x, y in (('townhall', 27, 10), ('mz5', 6, 17), ('mz5', 16, 17), ('mz2', 11, 17), ('mz5', 38, 17), ('mz5', 48, 17), ('mz2', 43, 17), ('mz8', 46, 32)): h.house(n, x, y)
 # ---- cloth on the terrace's wall, one for every kingdom that's come
 def hang(name, x, y): S = K.STAMPS[name]['layers']; h.raws += [(2, x, y + j, int(max(S[z][j][0] for z in range(3)))) for j in (0, 1)]
 for n, x in (('lm_banner', 4), ('lm_banner_w', 15), ('cv_banner', 18), ('lm_banner', 21), ('lm_banner_w', 33), ('cv_banner', 36), ('lm_banner', 39), ('lm_banner_w', 49)): hang(n, x, 21)
@@ -64,20 +66,20 @@ DYE = dict(R=('red',), O=('red', 'yellow'), Y=('yellow',), G=('green',) if 'dye_
 for k, c in enumerate('ROYGBPROYGBPROYGBP'):
     y = 24 + k % 9 * 2; left = k < 9; put(('mn_chairR_right', 16, y) if left else ('mn_chairR_left', 37, y))
     for x in ((15, 16, 17) if left else (36, 37, 38)): h.raws += [(z, x, y, v) for z, v in enumerate([PALE] + [P1('dye_%s0' % n) for n in DYE[c]])]
-put(*(('lm_pillar', x, y) for x in (14, 39) for y in (24, 28, 32, 36)))
+put(*(('stw_post_round', x, y) for x in (14, 39) for y in (24, 28, 32, 36)))
 # ---- the terrace: a carpet down from the door, and gardens for looking at
 for y in range(11, 20):
     for x in (26, 27, 28): h.tile('lm_carpet_' + ('n' if y == 11 else 's' if y == 19 else '') + ('w' if x == 26 else 'e' if x == 28 else '' if y in (11, 19) else 'c'), (x, y))
 for a, b in ((4, 9), (13, 23), (31, 41), (45, 49)):
     for x in range(a, b + 1): h.tile('lm_railing_' + ('w' if x == a else 'e' if x == b else 'm'), (x, 19))
-bed(17, 12, 23, 14, WHITE_, BLUE_); bed(31, 12, 35, 14, BLUE_, WHITE_); put(('lm_statue', 23, 16), ('lm_statue', 30, 16), ('lm_topiary', 25, 11), ('lm_topiary', 29, 11), ('lm_bannerlamp', 17, 16), ('lm_bannerlamp_w', 36, 16))
-tree('nt_blossom', (4, 15)); bed(4, 11, 13, 12, WHITE_); bed(39, 11, 49, 12, WHITE_); put(('lm_planter3', 3, 17), ('lm_bench', 20, 17), ('lm_bench', 33, 17))
+bed(18, 13, 23, 15, WHITE_, BLUE_); bed(31, 13, 36, 15, BLUE_, WHITE_); put(('lm_statue', 23, 16), ('lm_statue', 30, 16), ('lm_bannerlamp', 18, 16), ('lm_bannerlamp_w', 35, 16))
+tree('nt_blossom', (2, 14), (50, 14)); put(('pf_logbench', 20, 17), ('pf_logbench', 33, 17))
 # ---- the Sovereign's garden.  There's one bench
-put(('lm_bench', 6, 35), ('nt_lily', 5, 28), ('nt_lily', 8, 31), ('lm_topiary', 3, 25), ('lm_topiary', 11, 25)); bed(3, 38, 9, 40, MAUVE_, WHITE_); put(('lm_statue', 2, 35), ('lm_topiary', 12, 28), ('lm_topiary', 12, 32), ('lm_topiary', 12, 39))
+put(('pf_logbench', 6, 35), ('nt_lily', 5, 28), ('nt_lily', 8, 31), ('topiary', 3, 24), ('topiary', 11, 24)); bed(3, 38, 9, 40, MAUVE_, WHITE_); put(('lm_statue', 2, 35), ('topiary', 12, 27), ('topiary', 12, 31), ('topiary', 12, 38))
 # ---- the kitchens' yard
-put(('hb_crates4', 42, 34), ('hb_barrels', 41, 26), ('hb_cask', 50, 33), ('hb_cask', 49, 33), ('pf_wagon', 47, 36), ('gl_tables', 42, 36), ('wr_sacks', 50, 36), ('wr_sacks', 50, 37), ('hb_boxes', 41, 33), ('lm_planter3', 46, 40))
+bed(41, 28, 43, 32, WHITE_, MAUVE_); put(('hb_crates4', 42, 34), ('hb_barrels', 41, 26), ('hb_cask', 51, 33), ('hb_barrel2', 50, 30), ('pf_wagon', 47, 36), ('gl_tables', 42, 36), ('wr_sacks', 50, 36), ('wr_sacks', 50, 37), ('hb_boxes', 41, 33), ('lm_planter3', 46, 40))
 # ---- signs
-put(('pf_signpost', 22, 39), ('lm_topiary', 18, 39), ('lm_topiary', 35, 39))
+put(('pf_signpost', 22, 39), ('topiary', 18, 38), ('topiary', 35, 38))
 # ---- who's here: the game
 L = h.life
 L('KINGAMBIT', 32, 25, 'stands', face='down', why='is the black king'); L('SALAZZLE', 34, 33, 'stands', face='down', why='is the black queen, and has just come all the way down the edge'); L('COPPERAJAH', 20, 25, 'stands', face='down', why='is a black rook, and has not been needed yet')
@@ -85,5 +87,5 @@ L('MUDSDALE', 24, 29, 'stands', face='down', why='is the black knight'); L('BISH
 L('SLOWKING', 32, 39, 'stands', face='up', why='is the white king, and it is its move'); L('NIDOQUEEN', 24, 37, 'stands', face='up', why='is the white queen, and is tired of waiting'); L('STONJOURNER', 30, 39, 'stands', face='up', why='is a white rook'); L('RAPIDASH', 30, 35, 'stands', face='up', why='is a white knight'); L('DELPHOX', 20, 35, 'stands', face='up', why='is a white bishop'); L('FALINKS', 32, 37, 'stands', face='up', why='is all the pawns')
 L('PAWNIARD', 20, 40, 'stands', face='up', why='was taken on Tuesday and is still going over it'); L('GALLADE', 33, 40, 'stands', face='up', why='was the other white knight, and has taken it better')
 # ---- and everybody else
-L('HITMONLEE', 16, 17, 'stands', face='left', why='has a foot that wants looking at'); L('MILOTIC', 7, 30, 'swims', path=((7, 33), (6, 27)), why='has the pool to itself'); L('SNORLAX', 48, 34, 'sleeps', why='heard there was a banquet'); L('DACHSBUN', 46, 35, 'stands', face='down', why='is in charge of the bread'); L('GREEDENT', 44, 38, 'stands', face='up', why='is in charge of whatever falls off the table')
+L('HITMONLEE', 24, 14, 'stands', face='left', why='has a foot that wants looking at'); L('MILOTIC', 7, 30, 'swims', path=((7, 33), (6, 27)), why='has the pool to itself'); L('SNORLAX', 48, 34, 'sleeps', why='heard there was a banquet'); L('DACHSBUN', 46, 35, 'stands', face='down', why='is in charge of the bread'); L('GREEDENT', 44, 38, 'stands', face='up', why='is in charge of whatever falls off the table')
 if __name__ == '__main__': h.paint(); print(len(h.alive), h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

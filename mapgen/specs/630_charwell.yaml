@@ -259,7 +259,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Charwell Door (50,15)
-  at: [50, 15]
+  at: [52, 15]
   pages:
   - trigger: touch
     through: true

@@ -6,13 +6,16 @@ THE BIG THING  The cliff under Old Cinder.  He's at the very top with his nose o
 WHO            Dragons, by age.  And the people who sweep up after them.
 SMALL PLACES   1. the training rail, along the bottom ledge, where nobody has to look down   2. the harness tent   3. the hatchery, round a crack where the heat comes up   4. the barn, which is for the straw;
                no dragon has ever been in it   5. the high roost: a cairn, a saddle nobody is to touch, and a view
-0 the lake, 2 the training ledge, 5 the roosts, 9 the high roost."""
+0 the lake, 2 the training ledge, 5 the roosts, 9 the high roost.
+
+WHAT IT IS BUILT OF   Rock and straw.  The barn is the only house up here, black clay like everything this near the top of the chimney, and its lean-to is patched with whatever a dragon hadn't sat on.
+NOBODY ELSE HAS   Old Cinder."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
 W, H = 36, 24
 d = Canvas(W, H, '.'); A = d.area; S = lambda w, *p: d.run('_', w, *p, on='.')
-A('~', (-1, 8), (3, 8), (3, 24), (-1, 24)); A('~', (21, 14), (36, 11), (36, 24), (21, 24)); A('~', (13, 4), (16, 4), (18, 6), (18, 8), (15, 8), (13, 7))
+A('~', (-1, 8), (3, 8), (3, 24), (-1, 24)); A('~', (21, 14), (36, 11), (36, 24), (21, 24)); d.g[4:7, 15:18] = '~'; d.g[5:8, 16:19] = '~'
 S(2, (4, 15), (6, 16)); S(3, (7, 16.5), (8, 17.5), (12.5, 18), (12.5, 22)); S(3, (14.5, 16), (12.5, 18)); S(3, (14.5, 13), (14.5, 11)); S(3, (25.5, 5), (25.5, 12)); S(2, (14, 12), (20, 12), (26, 12))
 COVER = d.text(); KEY = {}
 EARTH4 = [[K.P1('E_f0'), K.P1('E_f1')], [K.P1('E_f2'), K.P1('E_f3')]]
@@ -27,11 +30,12 @@ for y in range(12, 16): h.raws += [(z, x, y, t) for x in range(0, 4) for z, t in
 for y in (11, 16): h.raws += [(2, x, y, K.P1('qy_rail_' + ('e' if x == 3 else 'm'))) for x in range(0, 4)]
 h.raws += [(2, x, 21, K.P1('qy_rail_' + ('w' if x == 15 else 'e' if x == 19 else 'm'))) for x in range(15, 20)]                                                                                # the training rail
 # ---- things, and why
-for n, x, y in (('wh_i', 7, 2), ('hb_barrel2', 12, 11), ('cv_nest', 13, 8), ('cv_nest', 17, 9), ('cv_nest', 12, 9), ('wr_sacks', 11, 12),      # the barn, and the hatchery
+h.house('tn1', 8, 7)                                                                                   # the barn
+for n, x, y in (('pf_hayrick', 11, 7), ('hb_barrel2', 12, 11), ('cv_nest', 14, 8), ('cv_nest', 17, 9), ('cv_nest', 13, 9), ('wr_sacks', 11, 12),      # the barn, and the hatchery
                 ('wr_ban_ash', 22, 7), ('fw_brazier', 28, 11),                                                                                       # the grown ones
                 ('pf_roadstone', 27, 4), ('wr_ban_ash_t', 33, 2), ('wr_bones0', 30, 4), ('wr_bones1', 33, 5), ('pf_hayrick', 31, 4),                                                              # his
                 ('wr_tent_r', 5, 16), ('hb_washline', 8, 18), ('wr_rack', 4, 17), ('pf_hayrick', 4, 20), ('pf_signpost', 10, 18), ('hb_keg', 19, 16), ('wr_sacks', 9, 16)): h.put(n, x, y)
-for x, y in ((14, 3), (16, 5), (26, 19), (31, 17), (23, 21), (0, 18), (34, 20)): h.put('fw_smoke_a', x, y)
+for x, y in ((16, 3), (17, 5), (26, 19), (31, 17), (23, 21), (0, 18), (34, 20)): h.put('fw_smoke_a', x, y)
 # ---- who's on which ledge
 L = h.life
 L('CHANSEY', 15, 9, 'stands', face='down', why='on loan from the Center; sits on the ones whose mothers are flying'); L('SHELGON', 11, 11, 'stands', face='down', why='waiting; it is what Shelgon do'); L('HAXORUS', 24, 12, 'sleeps', why="the Axew's; one eye open")

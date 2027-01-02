@@ -1,7 +1,9 @@
 """Ebb Hollow (588): Holmsby, that was.  The idea: the river got up off its bed seven years ago and it's still up there.  The boats are on the bottom, the jetty's over nothing, and the fish are at head height.
 The big thing: the bed.  It comes down the west side, goes round the village and off to the east, and there isn't a drop in it; and over it, in the same bend, the river hangs in pieces, some the size of an egg and some the size of a house.
 Who's here: fish, still going downstream, in the order they were in.  A Bibarel still mending a dam.  A Slowpoke on the end of the jetty with its tail over the mud, who hasn't noticed.  Nobody else.  They all walked out.
-Small places: House 9, with its washing out.  The beans, that went up their poles and off the top and into the water.  The kitchen.  The eel-weir, with the last boundary stone by it.  The cottage with the cradle, that has the best view, and its roof gone to grass.
+Small places: House 9, with its washing out.  The beans, that went up their poles and off the top and into the water.  The kitchen.  The eel-weir, with the last boundary stone by it.  The cottage with the cradle, that has the best view, and its roof gone green.
+What it was built of: boards and not much else, by people who lived by the river and painted their roofs the two colours it has.  House 9's is the blue.  The cradle's is the green, and there's moss on it now and you can't tell where it stops.
+What nobody else has: a jetty over nothing.
 2 the village, 0 the bed."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -48,7 +50,7 @@ def aloft(name, x, y):                                                          
             t = S['layers'][2][j][i] or S['layers'][1][j][i]
             if t: h.raws += [(1, x + i, y + j, P1('gd_flood_%02d' % shapes(sky)[y + j, x + i])), (2, x + i, y + j, int(t))]
 aloft('hb_boat2', 28, 4); aloft('cv_kelp0', 5, 22); aloft('hb_glint0', 20, 7); aloft('hb_glint2', 30, 6); aloft('cv_kelp1', 5, 0); aloft('hb_glint1', 4, 21); aloft('hb_glint3', 32, 22); aloft('cv_kelp0', 21, 8); aloft('hb_buoy', 32, 21)
-h.house('th_ap', 14, 12); h.house('gl_flat1', 24, 12); h.house('th_ak', 15, 23); h.knock = [(14, 12), (24, 12), (15, 23)]
+h.house('dp35', 14, 12); h.house('gl_flat1', 24, 12); h.house('dp30', 15, 23); h.knock = [(14, 12), (24, 12), (15, 23)]
 # ---- the jetty, on its legs, over the mud
 h.planks(6, 13, 11, 14, 'pier'); h.raws += [(1, x, 15, P1('pr_leg1')) for x in (6, 7, 8)]
 put = lambda *q: [h.put(n, x, y) for n, x, y in q]
@@ -58,7 +60,7 @@ put(('hb_post1', 5, 12), ('hb_post1', 5, 13), ('hb_post1', 9, 11), ('hb_barrel',
      ('fw_stone', 17, 11), ('fw_stone', 26, 16), ('fw_stone', 10, 17),
     # the beans
     ('lm_planter', 19, 12), ('nt_reed1', 18, 10), ('nt_reed1', 19, 10), ('nt_reed1', 20, 10),
-    ('nt_shrub0', 17, 19), ('hb_barrel2', 17, 22),
+    ('nt_shrub0', 17, 19),
     # on the bottom
     ('hb_boat1', 5, 7), ('hb_boat3', 27, 26), ('hb_post1', 3, 18), ('hb_post1', 8, 17), ('pf_p_net', 8, 20), ('x_boulder_slate', 8, 3), ('x_boulder_slate', 21, 28), ('cv_drift', 9, 25), ('cv_drift', 30, 27),
     ('nt_log', 24, 23), ('nt_log', 23, 24), ('nt_log', 23, 25), ('nt_log', 24, 28))

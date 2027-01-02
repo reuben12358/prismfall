@@ -4,7 +4,9 @@ The big thing: the hills.  Eighteen or so, no two the same, shoulder to shoulder
 Who lives here: Greavard, that carry their own light; Wooloo, that roll down and can't get back up; Graveler on the ledges; and at the cairns, things that pass for candles.
 The small places: the notch in the Crownwall, stopped up with fallen chalk, with something shining behind it, and the one hill opposite whose fire is out; the coach the gentleman's waiting for, held up by its
 Mudsdale's lunch; the great candle cut in the turf, too big to make out from the road; the inn, and two very polite dogs outside it.
-0 the valleys, up to 6 the hills, up to 7 the Crownwall."""
+0 the valleys, up to 6 the hills, up to 7 the Crownwall.
+What it's built of: what there is, which is straw.  There are two roofs on the whole of Candle Down and they're both thatch, over white walls: the chalk they burn for the lime comes out of the hill behind.
+Nobody else has: the long house.  It's as long as a coach and four, and that's how they measured it."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -26,6 +28,7 @@ for y, x0, x1 in ((16, 26, 31), (15, 34, 36), (34, 9, 10), (52, 14, 18), (52, 10
         if d.g[y, x] == '.': d.g[y, x] = 'h'
 for x, y in ((12, 16), (11, 18), (12, 20), (17, 24), (9, 21), (35, 45), (40, 44), (56, 53), (59, 54), (47, 49), (81, 13), (80, 18), (79, 52), (33, 59), (45, 60), (61, 59), (75, 59), (79, 60), (94, 59), (103, 59), (8, 59), (18, 59), (101, 32), (56, 8), (59, 24)):
     if d.g[y, x] == '.': d.g[y, x] = ','
+d.g[21:23, 87:89] = '+'; d.g[20:23, 95:97] = '+'                                                     # worn to the chalk at both doors
 COVER = d.text()
 KEY = dict(p='tg_pink', g='tg_gold')
 h = Sketch(110, 64, 53, rock('chalk'), "0-63| 0", COVER, KEY, wood=['nt_olive'], water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'warm'), ('auto', 'DirtDark', 'rejuvenation'), ('patch', 'S_floorpatch_')], steps='chalk')
@@ -68,7 +71,7 @@ put(('pf_beacon', 14, 17), ('pf_stonebench', 16, 20), ('pf_shrine', 14, 11), ('x
 put(('pf_beacon', 24, 50), ('pf_beacon', 66, 50)); bloom(1, (23, 52), (68, 52)); bloom(0, (65, 52), (26, 51))
 put(('pf_signpost', 9, 51), ('pf_signpost', 100, 51), ('pf_signpost', 57, 13), ('pf_signpost', 80, 21))
 # ---- the inn, with the hill at its back
-h.house('sp_inn', 87, 20); h.house('wh_c', 95, 19); put(('wr_well', 83, 17), ('hb_barrel2', 91, 19), ('hb_barrel2', 92, 18), ('pf_hayrick', 99, 18), ('hb_washline', 91, 11), ('pf_wlamp', 84, 19), ('pf_wlamp', 78, 27), ('pf_logbench', 93, 20)); bloom(0, (89, 21), (90, 21)); bloom(1, (85, 21), (88, 21))
+h.house('dp80', 87, 20); h.house('dp45', 95, 19); put(('wr_well', 81, 16), ('hb_barrel2', 91, 19), ('hb_barrel2', 92, 18), ('pf_hayrick', 99, 18), ('hb_washline', 91, 11), ('pf_wlamp', 83, 20), ('pf_wlamp', 78, 27), ('pf_logbench', 93, 20)); bloom(0, (89, 21), (90, 21)); bloom(1, (85, 21), (88, 21))
 h.fence(101, 109, 27)
 # ---- the coach the gentleman is waiting for, forty minutes up the road from him, round the hill where he can't see it
 put(('pf_wagon', 82, 30))

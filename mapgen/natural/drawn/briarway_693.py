@@ -2,7 +2,9 @@
 the Kingsgate is still ruled and clipped.  A brook crosses it twice on the way down to the falls.  0 the foot, 3 the middle, 6 the top.
 A Linoone can only run in straight lines, so it lives at the top.
 Small places: the parterre under the gate and the nursery that feeds it; the tea-house, with its tables out; the arch the briars have taken, and what sleeps in them; and tea on the bank of the pond,
-where one of the cups is somebody."""
+where one of the cups is somebody.
+BUILT OF (Briar, 2027-01-02): at the top you come out from under the city's own wall, tan, four courses, with the low arch in it; after that there's the nursery, a green barrel roof like the ones in the Glasshouse Ward, because that's where
+everything in them starts; and the tea-house in log with its fence.  ITS OWN BUILDING is the nursery."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -19,7 +21,7 @@ d.area('~', (24, 89), (24, 97), (19, 102), (11, 104), (7, 99), (10, 92), (17, 89
 # ---- the road
 d.run('_', 4, (36, -3), (36, 11), off='~'); d.run('_', 3, (36, 11), (36, 20), off='~'); d.run('_', 4, (36, 20), (36, 36), off='~')
 d.run('_', 4, (36, 36), (34, 42), (31, 50), (31, 57), (33, 59), off='~'); d.run('_', 3, (35, 60), (35, 68), off='~'); d.run('_', 4, (36, 69), (38, 73), (38, 82), (37, 92), (39, 99), (38, 104), off='~'); d.run('_', 3, (37, 105), (37, 112), off='~'); d.run('_', 4, (37, 113), (36, 123), off='~'); d.run('_', 3, (-3, 56), (10, 56), (20, 54), (31, 54), off='~')
-d.run('_', 2, (36, 26), (46, 27), (54, 25), off='~'); d.run('_', 2, (36, 23), (26, 24), (14, 24), off='~'); d.run('_', 2, (37, 73), (28, 74), (17, 74), (17, 70), off='~'); d.run('_', 2, (38, 96), (46, 97), (54, 94), off='~'); d.run('_', 2, (37, 95), (34, 94), off='~')
+d.run('_', 2, (36, 26), (46, 27), (54, 25), (58, 25), off='~'); d.run('_', 2, (36, 23), (26, 24), (14, 24), off='~'); d.run('_', 2, (37, 73), (28, 74), (17, 74), (17, 70), off='~'); d.run('_', 2, (38, 96), (46, 97), (54, 94), off='~'); d.run('_', 2, (37, 95), (34, 94), off='~')
 # ---- where nobody clips
 d.area('p', (11, 19), (22, 18), (22, 22), (12, 22), on='.'); d.area('p', (10, 26), (24, 26), (30, 29), (28, 33), (14, 31), on='.'); d.area('v', (42, 29), (56, 28), (56, 31), (46, 33), (41, 33), on='.')
 d.area('v', (39, 38), (48, 37), (51, 43), (49, 52), (43, 50), (38, 44), on='.'); d.area('g', (24, 38), (31, 37), (29, 47), (23, 49), (17, 47), (17, 43), on='.'); d.area('"', (0, 50), (9, 46), (15, 48), (14, 52), (0, 53), on='.'); d.area('"', (0, 59), (14, 58), (24, 57), (27, 61), (14, 62), (0, 62), on='.')
@@ -36,7 +38,14 @@ mass(h, 6, 3, (-4, -4), (18, -4), (16, 6), (8, 12), (-4, 14)); mass(h, 6, 3, (60
 h.ridges = True; h.settle(); h.wet &= np.isin(h.c, ['~'])
 h.flight(34, 33, 4, 3, 'chalk'); h.flight(36, 79, 4, 3, 'chalk'); h.planks(34, 84, 40, 90, 'pier')
 # ---- the top, that's still clipped: hedges to a line, beds to a pattern, a statue to look at from each side
-h.put('gt_tower', 30, 0); h.put('gt_tower', 40, 0); h.put('pf_lacearch', 33, 13)
+# the Kingsgate from outside: the wall, two towers, and the arch you come out under
+for x in [*range(16, 33), *range(39, 63)]:
+    for j, q in enumerate((0, 1, 1, 2)): h.bit('stt_wall_m', 0, q, (x, j))
+for x, c in zip(range(33, 39), (0, 1, 2, 2, 3, 4)):
+    h.bit('stt_bridge_land', 0, 0, (x, 1))
+    for q in (0, 1): h.bit('stt_arch_flat', c, q, (x, 2 + q))
+h.clear(16, 0, 62, 3); h.put('stt_tower_round', 31, 0); h.put('stt_tower_round', 39, 0)
+h.put('pf_lacearch', 33, 13)
 for y in (3, 4, 5, 6, 7, 10, 11, 12, 18, 19, 20, 21, 28, 29, 30, 31):
     for x in (32, 33, 39, 40): h.tile(h.hedge[0 if x in (32, 39) else 2], (x, y))
 h.put('lm_statue', 28, 13); h.put('lm_statue', 43, 13); h.put('pf_stonebench', 25, 21); h.put('pf_stonebench', 46, 21)
@@ -45,7 +54,7 @@ for x0, y0, w, n, f in ((29, 7, 2, 3, 0), (42, 7, 2, 3, 0), (28, 17, 3, 1, 1), (
     for y in range(y0, y0 + n):
         for x in range(x0, x0 + w): h.tile(F[f], (x, y))
 # ---- the gardeners' house, and the nursery in front of it: thorn and may, in rows
-h.house('blue_cot', 57, 23)
+h.house('mm231', 57, 23)
 for x, y in ((49, 18), (51, 18), (53, 18), (49, 20), (51, 20)): h.put('nt_sapling', x, y)
 for n, x, y in (('nt_azalea0', 48, 23), ('nt_azalea1', 50, 22), ('pf_planter1', 60, 25), ('pf_planter2', 60, 27), ('hb_barrel2', 61, 22), ('pf_logbench', 55, 28)): h.put(n, x, y)
 # ---- the tea-house
@@ -67,7 +76,7 @@ h.life('LINOONE', 31, 28, 'walks', path=[(31, 18)], face='up', why='can only run
 h.life('FLOETTE', 28, 16, 'stands', face='down', why='has the left-hand beds')
 h.life('FLOETTE', 44, 16, 'stands', face='down', why='has the right-hand beds, and thinks they are better')
 h.life('KLEFKI', 39, 9, 'stands', face='up', why='hangs about under the Kingsgate, because of the key')
-h.life('ROSELIA', 53, 21, 'grazes', face='left', why='in the nursery, keeping the may from telling the thorn what to do')
+h.life('ROSELIA', 47, 19, 'grazes', face='left', why='in the nursery, keeping the may from telling the thorn what to do')
 h.life('SEVIPER', 41, 69, 'sleeps', face='left', why='in the briars by the arch; the reason nobody has cut them')
 h.life('LIEPARD', 22, 75, 'sleeps', face='left', why='outside the tea-house gate, where the trays go by')
 h.life('POLTEAGEIST', 30, 95, 'stands', face='down', why='pours')

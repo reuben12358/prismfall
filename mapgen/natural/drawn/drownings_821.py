@@ -1,6 +1,11 @@
 """The Drownings (821).  The idea: you can still see the street plan.  The stair comes down a sea cliff to a strip of beach and the street just goes on, out under the water: two rows of roofs, only
 the tops of them, with the buoys down the middle, bending the way the street bent.  The one hill the town had is an island now, and you get to it round the outside, by jetty and mudbank, because
-boats kept hitting chimneys.  0 the sea and what stands out of it, 4 the cliff."""
+boats kept hitting chimneys.
+What it was built of: small houses in every colour there is, one each, so that a boat coming home in a fog could find its own street and a man his own door.  The boats still steer by them: red to port, yellow to starboard.  They're the same
+houses in the same order as on the street itself, under the water (822).  The round towers are the old harbour wall's, and the Coastwatch has the
+last of them that's still dry.  What's been built since is all up on the cliff, out of reach: the lifeboat shed, the lookout, the cottage.
+What nobody else has: the roofs.
+  0 the sea and what stands out of it, 4 the cliff."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -25,7 +30,7 @@ for i in range(4): edge(h, 4 - i, *[(max(0, x + s * i), y + i) for x, y, s in ((
 h.wild &= h.ht % 4 == 0; h.settle(); h.wet &= h.ht == 0; h.sand &= h.ht == 0; h.flight(40, 10, 5, 4, 'sand')
 P = 'pier'
 for x0, y0, x1, y1 in ((20, 17, 23, 35), (14, 36, 20, 38), (25, 38, 28, 47), (53, 46, 62, 48), (29, 18, 33, 28), (10, 51, 12, 57) if 0 else (3, 33, 5, 37)): h.planks(x0, y0, x1, y1, P)
-h.clear(70, 25, 77, 43); h.put('lighthouse', 72, 26); h.lay(821, 65, 12, 76, 17, only=['lb_gate'])
+h.clear(70, 25, 77, 43); h.put('ap_light', 72, 26); h.put('stw_bastion_back', 69, 11); h.put('stw_bastion', 69, 13); h.put('stw_gate_low_door', 70, 16); h.bit('stw_wall_m', 0, 0, (71, 11))           # the Coastwatch: a round stone fort with one door, and the only one of the town's towers that's still dry
 def roof(n, x, y, k):
     """a house the sea's had: the first k rows of it, and the rest under water"""
     S = K.STAMPS[n]
@@ -33,14 +38,16 @@ def roof(n, x, y, k):
         for i in range(S['w']):
             t = [int(S['layers'][z][j][i]) for z in range(3)]; t = [v for v in t if v]
             if t and 0 <= x + i < 84 and 0 <= y + j < 68 and h.c[y + j, x + i] == '~': h.raws.append((2, x + i, y + j, t[-1]))
-W, E_ = ('th_ab', 'th_y', 'th_x', 'th_w', 'th_g'), ('th_x', 'th_ab', 'th_ac', 'th_an', 'th_j')           # the street: its west side and its east side, and how it bends
-for i, (c, y, k) in enumerate(((43, 22, 3), (44, 26, 3), (46, 30, 3), (48, 34, 3), (50, 38, 2))): roof(W[i], c - 2 - K.STAMPS[W[i]]['w'], y, k); roof(E_[i], c + 3, y - 1, k); h.put('hb_buoy', c, y + 1)
-for i, (c, y) in enumerate(((44, 58), (42, 62), (40, 65))): roof(W[4 - i], c - 2 - K.STAMPS[W[4 - i]]['w'], y, 2); roof(E_[4 - i] if i < 2 else 'th_al', c + 3, y - 1, 2); h.put('hb_buoy', c, y)
-for n, x, y, k in (('gt_tower', 12, 24, 4), ('th_p', 7, 27, 3), ('th_k', 14, 30, 2), ('gt_tower', 57, 23, 3), ('th_ae', 56, 31, 2), ('gt_tower', 33, 34, 3), ('th_h', 31, 38, 2), ('th_t', 1, 22, 2), ('gt_tower', 3, 60, 3), ('gt_tower', 62, 61, 3), ('th_ac', 70, 63, 2), ('th_y', 25, 60, 2), ('gt_tower', 79, 60, 4), ('th_aa', 9, 18, 3), ('gt_tower', 5, 14, 4), ('th_p', 0, 10, 2), ('th_x', 54, 63, 2), ('th_z', 14, 65, 2) if 'th_z' in K.STAMPS else ('th_h', 14, 65, 2)): roof(n, x, y, k)
-for n, x, y in (('wh_b', 27, 2), ('wh_c', 48, 3), ('pf_signpost', 45, 15), ('gt_tower', 35, 4), ('hb_lamp2', 38, 14), ('hb_barrels', 34, 14), ('hb_crane', 14, 42), ('hb_wheelhouse', 10, 37), ('hb_fish', 14, 46), ('hb_boat1', 49, 15), ('hb_boat2', 31, 53), ('hb_boat3', 26, 21), ('hb_boat4', 45, 33), ('hb_boat1', 10, 56), ('hb_boat2', 49, 51), ('hb_boat3', 42, 60), ('pf_anchor', 32, 50), ('nr_col', 47, 50), ('nr_col', 35, 43), ('nr_ruin', 48, 43), ('mn_piano', 38, 47), ('hb_washline', 2, 40), ('hb_boxes', 4, 48), ('hb_crates4', 62, 24), ('hb_boxes', 61, 38), ('hb_boat2', 62, 31), ('hb_boat4', 66, 55), ('hb_barrels', 25, 34), ('hb_boat1', 24, 15),
+W, E_ = ('dp44', 'hg50', 'dp80', 'dp65', 'mo17'), ('mo19', 'mo18', 'hg59', 'dp68', 'dp45')           # the street: its west side and its east side, and how it bends
+for i, (c, y, k, q) in enumerate(((43, 22, 3, 3), (44, 26, 4, 3), (46, 31, 2, 2), (48, 34, 3, 3), (50, 38, 2, 3))): roof(W[i], c - 2 - K.STAMPS[W[i]]['w'], y, k); roof(E_[i], c + 3, y - 1, q); h.put('hb_buoy', c, y + 1)
+for i, (c, y) in enumerate(((44, 58), (42, 62), (40, 65))): roof(W[4 - i], c - 2 - K.STAMPS[W[4 - i]]['w'], y, 2); roof(E_[4 - i] if i < 2 else 'dp34', c + 3, y - 1, 2); h.put('hb_buoy', c, y)
+for n, x, y, k in (('stw_tower_round', 12, 23, 4), ('dp29', 6, 26, 3), ('dp35', 14, 30, 2), ('stw_tower_round', 57, 22, 3), ('dp83', 56, 30, 3), ('stw_tower_round', 33, 34, 3), ('dp45', 31, 38, 2), ('mo20', 1, 21, 3), ('stw_tower_round', 3, 60, 3), ('stw_tower_round', 62, 61, 2),
+                   ('mo18', 70, 62, 3), ('dp80', 25, 60, 2), ('stw_tower_round', 79, 60, 4), ('dp64', 9, 18, 3), ('stw_tower_round', 5, 14, 4), ('dp34', 0, 10, 3), ('mo19', 54, 63, 2), ('dp44', 14, 65, 2)): roof(n, x, y, k)           # the rest of the town: the seamen's hall, the big green house, and the towers the harbour wall had
+for n, x, y in (('vb_blue', 28, 2), ('gl_cot', 48, 1), ('pf_signpost', 45, 15), ('stw_tower_round', 35, 4), ('hb_lamp2', 38, 14), ('hb_barrels', 34, 14), ('hb_crane', 14, 42), ('hb_wheelhouse', 10, 37), ('hb_fish', 14, 46), ('hb_boat1', 49, 15), ('hb_boat2', 31, 53), ('hb_boat3', 26, 21), ('hb_boat4', 45, 33), ('hb_boat1', 10, 56), ('hb_boat2', 49, 51), ('hb_boat3', 42, 60), ('pf_anchor', 32, 50), ('nr_col', 47, 50), ('nr_col', 35, 43), ('nr_ruin', 48, 43), ('mn_piano', 38, 47), ('hb_washline', 2, 40), ('hb_boxes', 4, 48), ('hb_crates4', 62, 24), ('hb_boxes', 61, 38), ('hb_boat2', 62, 31), ('hb_boat4', 66, 55), ('hb_barrels', 25, 34), ('hb_boat1', 24, 15),
                 ('hb_post1', 19, 24), ('hb_post1', 24, 24), ('hb_post1', 19, 29), ('hb_post1', 24, 29), ('hb_post1', 28, 25), ('hb_post1', 34, 25), ('hb_post1', 24, 42), ('hb_post1', 29, 41), ('nt_boulder', 60, 13), ('nt_boulder', 17, 15), ('nt_boulder', 63, 51), ('nt_boulder', 19, 60), ('nt_boulder', 79, 54), ('nt_boulder', 27, 36), ('nt_boulder', 51, 13), ('nt_boulder', 12, 52), ('nt_boulder', 44, 54), ('nt_stump', 78, 21), ('nt_shrub0', 65, 23), ('nt_shrub1', 70, 46), ('cs_shell0', 13, 54), ('cs_shell1', 16, 58), ('cs_kelp0', 9, 58), ('cs_shell0', 26, 18), ('cs_kelp1', 42, 17), ('cs_shell1', 38, 54), ('cs_kelp0', 63, 29), ('cs_shell0', 64, 43), ('nr_colfall', 12, 60), ('hb_buoy', 17, 56), ('nt_log', 78, 50), ('hb_lamp2', 39, 8), ('hb_lamp2', 45, 8)): h.put(n, x, y)
-for x, y in ((78, 28), (79, 38), (70, 50), (3, 50), (5, 38) if 0 else (7, 41), (57, 4), (54, 7), (34, 50), (77, 47), (68, 13)): h.tree('nt_teal_a', x, y)
-# ---- the three trenches, where you can dive: a yard round the green roof, the open water off the jetty's end, and the middle of the street.  What's under every square of them is open ground on 822
+for x, y in ((78, 28), (79, 38), (70, 50), (3, 50), (5, 38) if 0 else (7, 41), (57, 4), (54, 7), (34, 50), (77, 47), (76, 14)): h.tree('nt_teal_a', x, y)
+h.doorways = [(51, 8)]                                                                                   # the cottage's door, drawn and shut
+# ---- the three trenches, where you can dive: a yard round the little blue roof, the open water off the jetty's end, and the middle of the street.  What's under every square of them is open ground on 822
 deep = Canvas(84, 68, '.'); deep.area('x', (15, 27), (18, 27), (18, 28), (19, 28), (19, 30), (14, 30), (14, 32), (18, 32), (18, 33), (16, 33), (16, 34), (12, 34), (12, 33), (11, 33), (11, 30), (13, 30), (13, 28), (15, 28)); deep.area('x', (30, 29), (33, 29), (33, 30), (35, 30), (35, 32), (36, 32), (36, 34), (33, 34), (33, 36), (31, 36), (31, 37), (29, 37), (29, 34), (28, 34), (28, 31), (30, 31)); deep.area('x', (44, 25), (47, 25), (47, 28), (49, 28), (49, 31), (50, 31), (50, 33), (48, 33), (48, 32), (45, 32), (45, 28), (44, 28))
 black = h.two((deep.g == 'x') & h.wet); s3 = shapes(black)
 for y, x in np.argwhere(black): h.raws += [(0, int(x), int(y), RC.vauto('rejuvenation', 'Ocean', 0)), (1, int(x), int(y), RC.vauto('rejuvenation', 'Sea deep', 0) + int(s3[y, x]))]
@@ -50,7 +57,7 @@ h.life('WINGULL', 40, 26, 'flies', [(52, 23), (58, 34), (44, 38), (34, 30)], why
 h.life('PELIPPER', 30, 14, 'stands', face='down', why='waits by the medic for scraps, every day, same spot')
 h.life('KRABBY', 24, 18, 'grazes', why='the beach is theirs at low water'); h.life('KRABBY', 47, 17, 'bolts', why='sideways into the sea when you walk up'); h.life('KRABBY', 14, 58, 'grazes', why='digging at the end of the spit'); h.life('KINGLER', 17, 59, 'stands', face='left', why='big enough not to run')
 h.life('LAPRAS', 26, 57, 'swims', [(26, 63), (48, 64), (48, 57)], why='swims the length of the street and back, the way it did when it was a ferry stop')
-h.life('MANTYKE', 58, 22, 'swims', [(58, 28), (53, 28), (60, 24)], why='chasing the buoys'); h.life('WISHIWASHI', 10, 21, 'swims', [(16, 22), (17, 30), (11, 32)], why='a shoal in between the chimneys')
+h.life('MANTYKE', 55, 24, 'swims', [(55, 29), (58, 28)], why='chasing the buoys'); h.life('WISHIWASHI', 10, 21, 'swims', [(16, 22), (17, 30), (11, 32)], why='a shoal in between the chimneys')
 h.life('MACHOKE', 13, 47, 'walks', [(13, 51)], why='unloads the fish from the crane to the stall'); h.life('CRAMORANT', 33, 28, 'stands', face='down', why='fishes off the end of the dive jetty')
 h.life('LOUDRED', 41, 50, 'stands', face='left', why='listens to the piano; joins in') if 0 else h.life('CORPHISH', 40, 52, 'stands', face='up', why='sits under the piano when nobody is playing it')
 h.life('WOOLOO', 67, 30, 'grazes', why='the lighthouse keeper keeps three'); h.life('WOOLOO', 66, 40, 'grazes', why='the lighthouse keeper keeps three'); h.life('WOOLOO', 76, 48, 'sleeps', why='the third, asleep in the long grass')

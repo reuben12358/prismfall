@@ -14,7 +14,7 @@
 - {who: MAGBY, at: [40, 50], does: stands, path: [], face: left, shy: 3, why: "hasn't dared yet"}
 - {who: TURTONATOR, at: [46, 48], does: sleeps, path: [], face: down, shy: 3, why: "sleeps on the thin place, shell down, because it is warm underneath"}
 - {who: NUMEL, at: [20, 42], does: stands, path: [], face: down, shy: 3, why: "carries the medic's water, and is waiting to be unloaded"}
-- {who: SKARMORY, at: [62, 11], does: stands, path: [], face: left, shy: 3, why: "sharpens its wings on the beacon's rock, and nobody has ever told it not to"}
+- {who: SKARMORY, at: [63, 14], does: stands, path: [], face: left, shy: 3, why: "sharpens its wings on the beacon's rock, and nobody has ever told it not to"}
 - {who: DHELMISE, at: [59, 49], does: swims, path: [[61, 45], [68, 45], [72, 50], [70, 54], [59, 54]], face: right, shy: 3, why: "goes round the wreck.  It was her anchor"}
 - {who: WINGULL, at: [64, 49], does: stands, path: [], face: left, shy: 3, why: "has the best seat on the wreck"}
 - {who: WINGULL, at: [52, 21], does: flies, path: [[45, 15], [42, 22], [48, 26]], face: down, shy: 3, why: "round the steam the other way, and gets there second"}

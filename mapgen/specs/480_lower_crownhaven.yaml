@@ -32,12 +32,12 @@ events:
   text: CROWN CHANCERY OF THE ACCORD — Petitions for the Peace of Plates are sealed here daily before dusk.
 - type: sign
   name: Chancery Guest House
-  at: [29, 12]
+  at: [28, 12]
   post: false
   text: DELEGATES' QUARTERS — Occupied by visiting royal chroniclers from Elowen and Ossaria.
 - type: sign
   name: Concordance Spire Annex
-  at: [72, 15]
+  at: [72, 14]
   post: false
   text: CONCORDANCE ARCHIVE ANNEX — 'The main Battle Spire rises beyond the East Boulevard once the Festival concludes.'
 - type: door
@@ -48,7 +48,7 @@ events:
   fixed: true
 - type: sign
   name: Crownhaven PC Sign
-  at: [29, 32]
+  at: [26, 33]
   post: false
   text: CROWNHAVEN GRAND POKÉMON CENTER — Sovereign Marble Sanctuary & Delegation Recovery Hall.
 - type: sign
@@ -58,12 +58,12 @@ events:
   text: PRISM CHOIR CONSERVATORY — You hear eighteen voices warming up in a slow, shimmering chord inside.
 - type: sign
   name: Wardens Heraldry House
-  at: [14, 45]
+  at: [13, 46]
   post: false
   text: HERALDRY OFFICE — Fresh bolts of silk delivered from Briarwick for Weaver Tamsin's eighteen banners.
 - type: sign
   name: Grand Imperial Arcade
-  at: [46, 31]
+  at: [43, 32]
   post: false
   text: CROWN IMPERIAL ARCADE — Glass-roofed merchants' colonnade selling eighteen-colour Festival ribbons and gilded lanterns.
 - type: sign
@@ -83,22 +83,22 @@ events:
   text: PROFESSOR LARCH'S FIELD LODGING — The shutters are propped open with stacks of telemetry charts.
 - type: sign
   name: Pilgrims Hostel
-  at: [12, 56]
+  at: [9, 57]
   post: false
   text: THE EIGHTEEN BELLS HOSTEL — Every room is booked solid for Festival week.
 - type: sign
   name: Caldera Apothecary
-  at: [18, 56]
+  at: [15, 56]
   post: false
   text: CALDERA APOTHECARY — Selling kelp tea, throat lozenges for Choir cantors, and Hyper Potions.
 - type: sign
   name: Concert Envoys Pavilion
-  at: [74, 56]
+  at: [73, 56]
   post: false
   text: CONCERT OF NATIONS ENVOY LODGING — A grey coat hangs neatly behind the leaded window.
 - type: sign
   name: Gale Post Crownhaven Desk
-  at: [80, 57]
+  at: [78, 56]
   post: false
   text: GALE POST CROWNHAVEN — High-altitude airship dispatches bound for Skyreach and Lumen City.
 - type: sign

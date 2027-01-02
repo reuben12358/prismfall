@@ -67,7 +67,7 @@ events:
   text: BASILICA SQUARE STAGE — 'THE GILDED KING. A PLAY BY ANSEL CREWE. FIRST PERFORMANCE IN 248 YEARS. NIGHT OF MASQUES (DAY 5).'
 - type: sign
   name: Accord Palace Direction Sign
-  at: [14, 26]
+  at: [19, 29]
   post: false
   text: 'WEST GATE: ACCORD PALACE — COURT OF WARDENS, SOVEREIGN''S THRONE ROOM & GALLERY OF PLATES.'
 - type: sign

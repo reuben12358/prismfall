@@ -10,7 +10,7 @@ is taken away, and that's all.  No colour is changed (but for a flat grey that m
     python3 -I tools/art/real_kit.py --sheets    docs/real_kit/*.png: what there is, by country, with sizes and doors
 
 mapgen/data/real_kit.json, a piece: sheet (SHEETS below; "=" is our own sheet, where the whole buildings of the game our ground and trees are from already are, with that game's own walk flags), box [x, y, w, h] in dots of our grid (or `join`, several boxes side by side, where a wide building lies on its sheet in two halves), at [x, y] where its
-corner goes inside its tiles, size in tiles, door [column, row] or null, skip [[column, row]...] squares with a scrap of the next drawing in them, nowhite (true: what's pure white in it is paper), walk [a word a row] every square's own flag (see flags()) where the rule won't do, open [[column, row]...] squares you can walk through (a gap in a yard wall), land (whose architecture it is), what (a word or two), auto [path set, 0 to 47] in place of a box, onto (true: the picture goes on the numbers in ids, which a coded piece had), later (true: known, but not on the sheet yet; the sheet holds 32,767 tiles).
+corner goes inside its tiles, size in tiles, door [column, row] or null, skip [[column, row]...] squares with a scrap of the next drawing in them, nowhite (true: what's pure white in it is paper), walk [a word a row] every square's own flag (see flags()) where the rule won't do, open [[column, row]...] squares you can walk through (a gap in a yard wall), land (whose architecture it is), what (a word or two), shut [[column, row]...] squares that are wall all the same, above [...] squares over your head (on a building already on our sheet), shade (true: every dot of the sheet's flat shadow colour in it is shadow), clear [[r, g, b]...] paper showing under the drawing, auto [path set, 0 to 47] in place of a box (the path set by its file, or as [sheet, column, row of its nine squares, column, row of the four round a hole]), onto (true: the picture goes on the numbers in ids, which a coded piece had; null: that square stays), part [column, row, wide, high] only these squares of a drawing that is `full` in size, blank (true: nothing, where a coded speck was), over [number, across, down] what stands above a coded piece that was lower than the real one: natural/tall.py sets it down wherever that number lies, instead [number, across, down] and was [[number...]...] a coded piece that shared numbers with another gets these of its own there, later (true: known, but not on the sheet yet; the sheet holds 32,767 tiles).
 A number once given stays (`ids`).  After it: python3 -I mapgen/export_tilesets_rxdata.py.  Credits: docs/real_kit/CREDITS.md."""
 import json, os, re, sys
 import numpy as np
@@ -35,8 +35,57 @@ SHEETS = {
     'cc': ('da_magiscarf/Crystal Caves Tiles.png', 2, ((255, 255, 255), (229, 236, 232)), 'Magiscarf'), 'us': ('../../../graphics/Tilesets/PF Rejuv.png', 1, (), 'the game our ground and trees are from'),
     'em': ('da_phyromatical/DoT Day24 - Evolina Mountains - Full Set.png', 2, (), 'Phyromatical'), 'mc': ('da_phyromatical/DoT Day19 - Mixed Cave-Tileset.png', 2, (), 'Phyromatical'), 'at': ('../../../graphics/Autotiles', 1, (), 'the path sets of the game our ground is from'),
     'dr': ('da_phyromatical/DoT Day18 - Dark Ruins tileset.png', 2, (), 'Phyromatical'), 'wd': ('da_phyromatical/DoT Day4 - Water Dungeon Tileset.png', 2, (), 'Phyromatical'),
+    'af': ('da_aveontrainer/Fisherman_s Hut Tileset.png', 1, (), 'AveonTrainer'),
+    'as': ('da_aveontrainer/Sewer Tileset.png', 1, (), 'AveonTrainer'),
+    'cb': ('../../../art/tilesets/ekat_x2/Cable Car.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'ci': ('da_chaoticcherrycake/Public Indoor Tileset From Public Tiles.png', 2, (), 'ChaoticCherryCake, from public tiles'),
+    'cm': ('da_carchagui/Mine tiles.png', 2, ((231, 223, 211), (255, 255, 255)), 'Carchagui'),
+    'cp': ('da_chaoticcherrycake/Pokemon Tileset From Public Tiles 32x32.png', 2, (), 'ChaoticCherryCake, from public tiles'),
+    'e3': ('../../../art/tilesets/ekat_x2/Gen 3 Snow.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'e4': ('../../../art/tilesets/ekat_x2/Wild West.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'e6': ('../../../art/tilesets/ekat_x2/Cold Storage Interior.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'e7': ('../../../art/tilesets/ekat_x2/Gatehouse Interior.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'e9': ('../../../art/tilesets/ekat_x2/Dragonspiral Stuff.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'eb': ('../../../art/tilesets/ekat_x2/Basic Interior Collection.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'ec': ('../../../art/tilesets/ekat_x2/Brick Cafe.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'ef': ('../../../art/tilesets/ekat_x2/Pokémon Center - Fancy.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'eg': ('../../../art/tilesets/ekat_x2/Garden Objects.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'eh': ('../../../art/tilesets/ekat_x2/Game Corner Heist.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'ei': ('../../../art/tilesets/ekat_x2/Idilio Interiors Formatted.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'ej': ('../../../art/tilesets/ekat_x2/Brick City.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'ek': ('../../../art/tilesets/ekat_x2/Brick House Indoors.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'en': ('../../../art/tilesets/ekat_x2/Haunted Woods.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'eo': ('../../../art/tilesets/ekat_x2/Costal Cave.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'ep': ('../../../art/tilesets/ekat_x2/Patio Objects.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'er': ('../../../art/tilesets/ekat_x2/Fall Ruins.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'es': ('../../../art/tilesets/ekat_x2/Speakeasy.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'eu': ('../../../art/tilesets/ekat_x2/Idilio - Full City Sheet.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'ex': ('../../../art/tilesets/ekat_x2/Ship Interior.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'fc': ('da_phyromatical/DoT Day22 - Deep Ice Cave.png', 2, (), 'Phyromatical'),
+    'fh': ('da_phyromatical/DoT Day5 - Gen 4 Halloween.png', 2, (), 'Phyromatical'),
+    'fi': ('da_phyromatical/Tons of Tileset 8_10 - Ice Floe Tileset.png', 2, (), 'Phyromatical'),
+    'fs': ('da_phyromatical/Tons of Tileset 4_10 - Shipwreck interior.png', 2, (), 'Phyromatical'),
+    'gz': ('../../../art/tilesets/ekat_x2/Park Gazebo.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'jc': ('da_j-treecko252/Crystal Tiles.png', 1, (), 'J-Treecko252'),
+    'mb': ('da_magiscarf/Bunch o_ free tiles.png', 2, ((255, 255, 255), (231, 238, 234)), 'Magiscarf'),
+    'mi': ('da_magiscarf/Interiors.png', 2, ((255, 255, 255), (229, 236, 232)), 'Magiscarf'),
+    'mk': ('da_magiscarf/City Tiles.png', 2, ((255, 255, 255), (229, 236, 232)), 'Magiscarf'),
+    'nc': ('../../../art/tilesets/ekat_x2/Nuphar City.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'ns': ('../../../art/tilesets/ekat_x2/Nosepass Spring.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'pn': ('da_peekychew/Public Tileset Dump 1_4 - Snow.png', 2, ((192, 212, 253), (149, 172, 220)), 'PeekyChew'),
+    'pp': ('da_princess-phoenix/Pokeball Factory Tileset.png', 2, (), 'Princess-Phoenix'),
+    'pt': ('../../../art/tilesets/ekat_x2/Pointy Buildings.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'rj': ('../../../art/tilesets/ekat_x2/Rejuv Route 2.png', 1, (), 'Ekat (the ekat_x2 folder; names in its Credits.txt)'),
+    'sn': ('ee_sirmalo_hgss/sheets/NatureRMXP.png', 2, ((255, 245, 104), (240, 91, 161)), 'HeartGold and SoulSilver, SirMalo'),
+    'su': ('ee_sirmalo_hgss/sheets/UrbanRMXP.png', 2, ((255, 245, 104), (240, 91, 161)), 'HeartGold and SoulSilver, SirMalo'),
+    'tc': ('da_terriblejared/Campground And Bug Catching Contest Tiles.png', 2, (), 'TerribleJared'),
+    'tm': ('da_terriblejared/Machines and Power Plant Stuff.png', 2, (), 'TerribleJared'),
+    'tr': ('da_terriblejared/Ruin Maniac Stuff.png', 2, (), 'TerribleJared'),
+    'ts': ('da_terriblejared/Stantler Sleighs and Some Snowy Stuff.png', 2, (), 'TerribleJared'),
+    'tu': ('da_terriblejared/City Transportation _underground subway platform_.png', 2, (), 'TerribleJared'),
+    'tw': ('da_terriblejared/Sewer Tileset.png', 2, (), 'TerribleJared'),
     'in': ('da_akizakura16/4th gen Indoor Tileset.png', 1, (), 'HeartGold and SoulSilver style rooms, AkizaKura16'), 'ul': ('../../../art/tilesets/PF Landmarks.png', 2, (), 'Pokemon Uranium (our copy of it was at half size)'), 'jq': ('../../../art/tilesets/PF Houses.png', 1, (), 'community packs, docs/CREDITS.md'), 'tp': ('../../../art/tilesets/PF Town Props.png', 1, (), 'community packs, docs/CREDITS.md')}
-SHADOW = {'mm': (177, 191, 195), 'mz': (111, 117, 120), 'u1': (120, 120, 120), 'u2': (120, 120, 120), 'u3': (127, 127, 127)}
+SHADOW = {'mm': (177, 191, 195), 'mb': (177, 191, 195), 'mz': (111, 117, 120), 'u1': (120, 120, 120), 'u2': (120, 120, 120), 'u3': (127, 127, 127)}
 _C = {}
 
 
@@ -49,6 +98,8 @@ def sheet(k):
             for c in paper: m |= (a[..., :3] == c).all(2)
             lab, n = ND.label(m); size = ND.sum(m, lab, range(n + 1)); edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])).tolist())
             a[m & np.isin(lab, [i for i in range(1, n + 1) if i in edge or size[i] >= 120])] = 0                # a white window in a house is smaller than a square of the paper, and never touches the edge
+        if k in ('su', 'sn'):
+            for c in paper: a[(a[..., :3] == c).all(2)] = 0                                            # two pure colours no drawing of theirs has: every dot of them is paper
         if k in SHADOW:                                                                                 # three artists leave the shadow as one flat colour for whoever lays the tiles to see through; the others made theirs see-through already
             lab, n = ND.label((a[..., :3] == SHADOW[k]).all(2) & (a[..., 3] > 0)); size = ND.sum(lab > 0, lab, range(n + 1)); a[(lab > 0) & (size >= 24)[lab]] = (0, 0, 0, 72)
         a[a[..., 3] == 0] = 0; _C[k] = a.repeat(z, 0).repeat(z, 1) if z > 1 else a
@@ -62,7 +113,13 @@ def ours():
 
 def picture(p):
     """the drawing, in its tiles"""
+    if p.get('part'): c, r, w, h = p['part']; return whole(dict(p, size=p['full']))[r * 32:(r + h) * 32, c * 32:(c + w) * 32]
+    return whole(p)
+
+
+def whole(p):
     w, h = p['size']; out = np.zeros((h * 32, w * 32, 4), np.uint8); x, y = p['at']
+    if p.get('blank'): return out
     if p['sheet'] == '=':                                                                               # a whole building of the game our ground is from, already on the sheet
         for r, row in enumerate(p['ids']):
             for c, t in enumerate(row):
@@ -70,11 +127,17 @@ def picture(p):
         return out
     if p.get('auto'):                                                                                   # one of the 48 shapes of a real path set, unfolded the way the engine unfolds it
         sys.path.insert(0, os.path.join(ROOT, 'mapgen')); import render as RD
-        f, k = p['auto']; a = np.array(Image.open(next(q for q in (os.path.join(ROOT, *d, 'Autotiles', f + '.png') for d in (('maps_out', 'Graphics'), ('graphics',))) if os.path.exists(q))).convert('RGBA'))
+        f, k = p['auto']
+        if isinstance(f, list):                                                                         # [sheet, column, row, column, row]: a patch of ground on an ordinary sheet, its nine squares and the four round a hole in it, put in the order of a path set
+            s, bx, by, rx, ry = f; z = sheet(s); a = np.zeros((128, 96, 4), np.uint8); a[32:128, 0:96] = z[by * 32:by * 32 + 96, bx * 32:bx * 32 + 96]; n = z[ry * 32:ry * 32 + 64, rx * 32:rx * 32 + 64]
+            a[0:16, 64:80], a[0:16, 80:96], a[16:32, 64:80], a[16:32, 80:96] = n[32:48, 32:48], n[32:48, 16:32], n[16:32, 32:48], n[16:32, 16:32]
+        else: a = np.array(Image.open(next(q for q in (os.path.join(ROOT, *d, 'Autotiles', f + '.png') for d in (('maps_out', 'Graphics'), ('graphics',))) if os.path.exists(q))).convert('RGBA'))
         for i, q in enumerate(RD.AUTOTILE_PATTERNS[k >> 3][k & 7]): q -= 1; out[i // 2 * 16:i // 2 * 16 + 16, i % 2 * 16:i % 2 * 16 + 16] = a[q // 6 * 16:q // 6 * 16 + 16, q % 6 * 16:q % 6 * 16 + 16]
         return out
     for bx, by, bw, bh in p.get('join') or [p['box']]:
         c = sheet(p['sheet'])[by:by + bh, bx:bx + bw]; c = c[:out.shape[0] - y, :out.shape[1] - x]; out[y:y + c.shape[0], x:x + c.shape[1]] = c; x += bw
+    if p.get('shade'): out[(out[..., :3] == SHADOW[p['sheet']]).all(2) & (out[..., 3] > 0)] = (0, 0, 0, 72)   # slivers of that flat shadow too thin for sheet() to tell from a dot of the drawing
+    for q in p.get('clear') or (): out[(out[..., :3] == q).all(2)] = 0                                  # the sheet's second paper colour, showing under the drawing
     if p.get('nowhite'): out[(out[..., :3] == 255).all(2)] = 0                                          # paper the artist left shut in between two drawings
     for c, r in p.get('skip') or (): out[r * 32:r * 32 + 32, c * 32:c * 32 + 32] = 0                     # a scrap of the drawing next door
     return out
@@ -84,14 +147,14 @@ def flags(p, a):
     """layer, walk flags, height and terrain of every square, None where there's nothing.  A wall is where the drawing covers a third of the square or more.  A square with only the drawing's shadow on it, or the lip of its
     foundation, lies on the ground: you walk on it, and the ground under it still says whether it's grass or water (Neutral, 13)"""
     w, h = p['size']; out = []; on = a[..., 3] > 200; some = a[..., 3] > 0; cover = lambda r, c: on[r * 32:r * 32 + 32, c * 32:c * 32 + 32].mean(); opens = {tuple(q) for q in p.get('open') or ()}
-    foot = p['door'][1] if p.get('door') else max(r for r in range(h) if any(cover(r, c) >= .3 for c in range(w)))
+    foot = p['door'][1] if p.get('door') else max((r for r in range(h) if any(cover(r, c) >= .3 for c in range(w))), default=h - 1)
     WALK = {'#': [1, 15, 0, 0], '.': [1, 0, 0, 0], '^': [2, 0, 1, 0], '%': [2, 15, 1, 0], ',': [1, 0, 0, 13]}         # walk: said by hand.  # wall  . floor  ^ over your head  % wall that hides who stands behind it  , only its shadow
     for r in range(h):
         row = []
         for c in range(w):
             if not some[r * 32:r * 32 + 32, c * 32:c * 32 + 32].any(): row.append(None); continue
             if p.get('walk'): row.append(list(WALK[p['walk'][r][c]])); continue
-            k = cover(r, c); wall = (k >= (.3 if r <= foot else .5) or p.get('door') == [c, r]) and (c, r) not in opens; first = not any(cover(q, c) >= .3 for q in range(r))
+            k = cover(r, c); wall = (k >= (.3 if r <= foot else .5) or p.get('door') == [c, r] or [c, r] in (p.get('shut') or ())) and (c, r) not in opens; first = not any(cover(q, c) >= .3 for q in range(r))
             if p.get('door') == [c, r] or [c, r] in (p.get('doors') or ()): row.append([1, 0, 0, 0]); continue        # you step into a doorway; put.py shuts the ones with nothing behind them
             if not wall: row.append([2, 0, 1, 0] if k and r <= foot - 3 and (c, r) not in opens else [1, 0, 0, 13])
             elif first and r <= foot - 3: row.append([2, 0, 1, 0])
@@ -133,6 +196,8 @@ def main():
             if p.get('door') and p['door'][1] < p['size'][1]:                                                # the doorway opens, unless the sheet has it shut and a map already stands on that
                 c, r = p['door']; t = p['ids'][r][c]
                 if P[t] & 15 and t not in held: p['F'][r][c] = [1, 0, 0, 0]; own[t] = [0, 0, 0]
+            for v, L in (('#', p.get('shut') or ()), ('^', p.get('above') or ())):                         # said by hand where that game's own flags won't do here
+                for c, r in L: t = p['ids'][r][c]; f = [15, Q[t], T[t]] if v == '#' else [0, 1, 0]; p['F'][r][c] = [p['F'][r][c][0], *f]; own[t] = f
             if bare or p.get('bare'): p['bare'] = True; own.update({t: f[1:] for row, g in zip(p['ids'], G) for t, f in zip(row, g) if t})
             continue
         if p.get('onto'):                                                                              # a real picture on the number a coded one had: every map that has it changes, and its walk flags stay
@@ -142,6 +207,7 @@ def main():
             for c in range(w):
                 if F[r][c] is None: ids[r][c] = 0; continue
                 b = a[r * 32:r * 32 + 32, c * 32:c * 32 + 32]; k = (b.tobytes(), *F[r][c][1:])
+                if ids[r][c] and todo.get(ids[r][c], k) != k: print('  %s %d,%d: %d is another piece\'s as well, and they differ now: a number of its own' % (next(n for n, q in kit.items() if q is p), c, r, ids[r][c])); ids[r][c] = 0
                 if not ids[r][c]: ids[r][c] = have.get(k) or next(pool)
                 have.setdefault(k, ids[r][c]); assert todo.get(ids[r][c], k) == k, 'two pictures on %d' % ids[r][c]; todo[ids[r][c]] = k
         p['ids'] = ids
@@ -173,6 +239,7 @@ def check():
         a = picture(p)
         for r, row in enumerate(p.get('ids') or []):
             for c, t in enumerate(row):
+                if t is None: continue
                 b = a[r * 32:r * 32 + 32, c * 32:c * 32 + 32]; y, x = (t - 384) // 8 * 32, (t - 384) % 8 * 32
                 if t and (im[y:y + 32, x:x + 32] != b).any() or not t and b[..., 3].any(): bad += 1; print('  %s: square %d,%d is not what the artist drew' % (n, c, r)); break
     print('real_kit: %s (%d pieces, %d squares differ%s)' % ('ok' if not bad and same else 'FAIL', len(kit), bad, '' if same else '; the two copies of the sheet differ')); return not bad and same

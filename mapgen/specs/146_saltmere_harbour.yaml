@@ -62,7 +62,7 @@ events:
   text: 'SALTMERE HARBOUR OFFICE
 
     Ferries held during tidal anomalies. Dues payable within. Biscuits are not a bribe.'
-  at: [57, 22]
+  at: [51, 22]
   post: false
 - type: sign
   name: Breakwater sign
@@ -388,7 +388,7 @@ events:
   story: familiar_faces_anja
 - type: event
   name: Harbour Door (3,20)
-  at: [3, 20]
+  at: [55, 28]
   pages:
   - trigger: touch
     through: true
@@ -403,7 +403,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (8,20)
-  at: [8, 20]
+  at: [16, 19]
   pages:
   - trigger: touch
     through: true
@@ -418,7 +418,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (14,20)
-  at: [14, 20]
+  at: [25, 17]
   pages:
   - trigger: touch
     through: true
@@ -433,7 +433,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (22,20)
-  at: [22, 20]
+  at: [29, 20]
   pages:
   - trigger: touch
     through: true
@@ -448,7 +448,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (75,20)
-  at: [75, 20]
+  at: [3, 18]
   pages:
   - trigger: touch
     through: true
@@ -463,7 +463,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (82,20)
-  at: [82, 20]
+  at: [23, 32]
   pages:
   - trigger: touch
     through: true
@@ -478,7 +478,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (25,21)
-  at: [25, 21]
+  at: [36, 18]
   pages:
   - trigger: touch
     through: true
@@ -493,7 +493,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (28,21)
-  at: [28, 21]
+  at: [76, 18]
   pages:
   - trigger: touch
     through: true
@@ -508,7 +508,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (34,21)
-  at: [34, 21]
+  at: [75, 32]
   pages:
   - trigger: touch
     through: true
@@ -523,7 +523,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (38,21)
-  at: [38, 21]
+  at: [64, 20]
   pages:
   - trigger: touch
     through: true
@@ -538,7 +538,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (62,21)
-  at: [62, 21]
+  at: [1, 31]
   pages:
   - trigger: touch
     through: true
@@ -553,7 +553,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (66,21)
-  at: [66, 21]
+  at: [61, 20]
   pages:
   - trigger: touch
     through: true
@@ -568,7 +568,7 @@ events:
   story: act1_overhaul
 - type: event
   name: Harbour Door (9,32)
-  at: [9, 32]
+  at: [83, 20]
   pages:
   - trigger: touch
     through: true
@@ -582,23 +582,8 @@ events:
         wait: true
   story: act1_overhaul
 - type: event
-  name: Harbour Door (15,32)
-  at: [15, 32]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - 'A Harbour Guild seal hangs over the keyhole: ''WEIGHHOUSE ANNEX — STAFF ON QUAY DUTY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
   name: Harbour Door (23,32)
-  at: [23, 32]
+  at: [12, 15]
   pages:
   - trigger: touch
     through: true
@@ -612,23 +597,8 @@ events:
         wait: true
   story: act1_overhaul
 - type: event
-  name: Harbour Door (74,32)
-  at: [74, 32]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {script: 'pbSEPlay("Door exit", 55) rescue nil'}
-    - 'Locked. A tiny placard reads: ''TAILOR & COSTUMIER — FITTINGS BY APPOINTMENT.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: act1_overhaul
-- type: event
   name: Harbour Door (80,32)
-  at: [80, 32]
+  at: [33, 28]
   pages:
   - trigger: touch
     through: true

@@ -4,8 +4,11 @@ stair are out of the water that never used to be.  On the shelf above it to the 
 Where the water goes: a wheel lifts it out of the well over the rim into the canal, the canal goes under the lower bridge, a second wheel hands it on to the tea-house's mint.  What's left over does the garden in the corner, and there
 isn't enough left over: the bed by the water is green, the next has gone to straw, and the last is bare earth.
 Who's here: drovers' animals in the shade of the caravanserai, Skiddo at the mint, Pidove on the pavement, something in a teacup outside the tea-house, a Wooper that moved into a leak, Magnemite round the company's engine.
-Small places: the table in the bay of the wall with a carpet under it.  Drill Nine, its fence, its flag.  The garden.  The alley of washing with a sail over it.
-0 the lower street, 2 the pavement, 3 the rim and the drill's shelf, 4 the street of doors, 5 to 7 the rock."""
+Small places: the table in the bay of the wall with a carpet under it.  Drill Nine, its fence, its flag.  The garden.  The alley of washing, between the archive and the tea-house.
+0 the lower street, 2 the pavement, 3 the rim and the drill's shelf, 4 the street of doors, 5 to 7 the rock.
+What it's built of: this is the end of the city that had water, so it's the end that had lime, and the walls are pale.  The archive is ochre because the Well-Keeper's pigment was paid for by the year.  The tea-house is mud, and hides it
+behind the widest awning in Duneholt.
+Nobody else has: the caravanserai.  Fourteen rooms, all of them on the cool side."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -33,18 +36,19 @@ KEY = dict(l='tg_lime', w='tg_straw')
 h = Sketch(44, 36, 56, rock('sand'), '0-35| 0', COVER, KEY, water=('auto', 'Sea(Grass)', 'rejuvenation'), roads=[('street', 'warm')], steps='sand', shade='e', hedge='dry', ground=DIRT)
 h.ht = hts; h.settle(); h.rocky |= h.ht >= 5
 h.flight(12, 13, 3, 2, 'sand'); h.flight(26, 12, 2, 2, 'sand'); h.flight(36, 13, 3, 1, 'sand'); h.flight(24, 25, 2, 1, 'sand'); h.flight(7, 23, 2, 1, 'sand'); h.flight(18, 30, 4, 3, 'sand'); h.flight(34, 25, 3, 3, 'sand')
+h.roads[0][1][11, 24:31] = True                                                                     # the street goes past the tea-house's front, under the awning
 WAIVE = [(1, 0)]                                                                                    # The Deep-works' own clock: it has no place on the ground
 st = [K.P1('st_chalk%d' % k) for k in range(3)]                                                     # two rungs of the old stair are out of the water already.  Nobody walks on them
 h.raws += [q for y in (19, 20) for x in range(17, 23) for q in ((0, x, y, DIRT), (1, x, y, st[0 if x == 17 else 2 if x == 22 else 1]), (2, x, y, 505))]
 sb = lambda x: K.P1('sb_w' if x == 18 else 'sb_e' if x == 21 else 'sb_m')
 h.raws += [q for y in (27, 28) for x in range(18, 22) for q in ((1, x, y, sb(x)), (2, x, y, 0))]                                                                        # the lower stone bridge
 put = lambda *q: [h.put(n, x, y) for n, x, y in q]
-h.house('lb_gate', 7, 11); h.house('lb_t5a', 18, 10); h.house('sp_cafe', 28, 10); h.put('th_a', 32, -4); h.put('lb_t4b', 36, -4)                                          # the caravanserai, the archive, the tea-house; and the upper town, up on the rock
+h.house('dp100', 7, 11); h.house('hg88', 18, 10); h.house('td4', 28, 10); h.knock = [(7, 11), (18, 10), (28, 10)]; h.put('dp99', 32, -3); h.put('dp100', 37, -4)                                          # the caravanserai, the archive, the tea-house; and the upper town, up on the rock
 put(('eb_wheel0', 13, 23), ('eb_wheel1', 26, 24), ('pf_signpost', 5, 16), ('pf_signpost', 32, 27), ('fw_brazier', 16, 22), ('fw_brazier', 23, 22), ('pf_lantern', 15, 13), ('pf_lantern', 22, 31), ('mn_palm_big', 1, 10),
-    ('mn_palm_big', 25, 8), ('mn_palm_big', 32, 8), ('mn_tea', 25, 14), ('pf_p_awning', 23, 12),                                          # tea in the shade of the wall
-    ('hb_rugline', 21, 4), ('hb_washline', 24, 4), ('hb_boxes', 14, 11), ('hb_barrels', 2, 11),
+    ('mn_palm_big', 32, 8), ('mn_tea', 25, 14),                                           # tea in the shade of the wall
+    ('hb_rugline', 21, 4), ('hb_washline', 24, 3), ('hb_boxes', 14, 11), ('hb_barrels', 2, 11),
     ('cv_frame', 37, 17), ('cv_frame', 37, 19), ('lm_gen', 40, 18), ('cv_pump', 39, 23), ('wr_supply', 34, 16), ('hb_barrel2', 36, 23), ('pf_barricade', 32, 16), ('pf_barricade', 32, 19), ('pf_barricade', 32, 24), ('lm_bannerlamp_w', 33, 22),       # Drill Nine
-    ('cs_pool_b', 35, 7), ('wr_bonecart', 37, 9), ('wr_sacks', 34, 8), ('wr_sacks', 37, 7), ('hb_barrel2', 5, 21), ('hb_keg', 24, 26), ('pf_p_awning', 21, 7), ('pf_p_awning', 24, 7), ('pf_wagon', 4, 5), ('hb_keg', 7, 6), ('mn_palm_big', 22, 27), ('mn_palm_big', 27, 21), ('mn_palm_big', 16, 27), ('hb_crates4', 36, 31))
+    ('cs_pool_b', 35, 7), ('wr_bonecart', 37, 9), ('wr_sacks', 34, 8), ('wr_sacks', 37, 7), ('hb_barrel2', 5, 21), ('hb_keg', 24, 26), ('pf_wagon', 4, 5), ('hb_keg', 7, 6), ('mn_palm_big', 22, 27), ('mn_palm_big', 27, 21), ('mn_palm_big', 16, 27), ('hb_crates4', 36, 31))
 h.tile('cv_hole', (38, 21)); h.tile('cv_chain', (38, 18), (38, 19), (38, 20))
 for n, x, y in (('nt_olive', 10, 30), ('x_tree_dry', 6, 25), ('x_dead_bone', 1, 26), ('x_dead_bone', 2, 30), ('x_tree_dry', 38, 30)): h.tree(n, x, y)
 bed = np.zeros((36, 44), bool); bed[28:32, 4:8] = True; bs = shapes(bed, edge=False)                 # the last bed: turned over in the spring, and nothing came

@@ -28,6 +28,7 @@ def check(h, mid, moved=None, waive=(), a=None):
             t = int(L[z, y, x])
             if t == 0: continue
             if ts['terrain_tags'][t] in (5, 6, 7, 8, 9): return False
+            if ts['terrain_tags'][t] == 13: continue                                # a shadow: the game asks the square under it
             if ts['passages'][t] & 15 == 15: return False
             if ts['priorities'][t] == 0: return True
         return True

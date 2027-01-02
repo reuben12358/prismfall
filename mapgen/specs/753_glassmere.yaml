@@ -255,16 +255,6 @@ events:
     commands:
     - {script: 'pf_trial_talk(:TRIAL_AN_OTHER_HALF)'}
 - type: event
-  name: Glassmere Door (16,14)
-  at: [16, 14]
-  pages:
-  - trigger: action
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
-  story: acts2_5_overhaul
-- type: event
   name: Glassmere Door (19,14)
   at: [19, 14]
   pages:

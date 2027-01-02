@@ -4,7 +4,10 @@ house on the north side has its twin on the south, in case the lake should forge
 The big thing: the lake, the shape of an open eye, with the one long pier straight across it from the north stair to the south shore.
 Who lives here: everybody, and whoever is the same on the other side.  The cat on this step and the cat on that one.  Two Psyduck, one at each end of the pier, waiting for the other to come across.  One of the
 stars is a Staryu.  Three Clefairy that came down for the moon and can't make out what it's doing in there.  The moon's the only thing in Glassmere there's one of.
-The small places: the observatory, with its telescope, and the other observatory; the reading-pool up its own stair; the fisherman's yard; the flower garden between the apothecary and the Center; the
+WHAT IT'S BUILT OF (Briar, 2027-01-02): dark logs under slate, and round windows, every one of them, because what they look out at is round.  It's a glass village: they blow it, grind it and silver it, and the sand comes off the lake.
+ITS OWN BUILDING: the glass hall, a whole front of panes in a frame of tree trunks, where the mirrors are made.  There's another one on the south shore, and if you ask which is the real one they ask you which side you're standing on.
+Across from the Center, where its twin ought to be, there's a lodge nobody's seen open.
+The small places: the glass hall, with the morning's mirrors out to cool, and the other glass hall; the reading-pool up its own stair; the fisherman's yard; the flower garden between the apothecary and the Center; the
 fishing huts on the west shore.  0 the shore, 3 the terrace, 5 the reading-pool."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -39,13 +42,14 @@ h.flight(26, 17, 3, 3, 'grey'); h.flight(47, 17, 3, 3, 'grey'); h.flight(51, 15,
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 T = lambda n, *at: [h.tree(n, x, y) for x, y in at]
 # ---- the houses, and the houses.  Read down either side: they're the same
-h.house('cv_pc', 27, 15)
-for n, x, y0, y1 in (('sp_bake', 10, 14, 50), ('th_d', 16, 14, 50), ('th_t', 19, 14, 50), ('th_ad', 39, 14, 50), ('th_ak', 8, 22, 40), ('th_n', 45, 14, 50)): h.house(n, x, y0); h.house(n, x, y1)
-h.house('th_r', 27, 50)
+h.house('ap_pcred', 27, 15)
+for n, x, y0, y1 in (('tl0', 13, 14, 50), ('tl4', 19, 14, 50), ('tl6', 42, 14, 50), ('gl_shed', 7, 22, 40)): h.house(n, x, y0); h.house(n, x, y1)
+h.house('tl3', 27, 50)
+DOORS = {(19, 14): (19, 14), (27, 50): (27, 50)}
 # ---- the two gardens, the two barrels
-for y in (12, 13): h.tile(4939, (21, y), (23, y)); h.tile(4941, (22, y))
-for y in (48, 49): h.tile(4939, (23, y), (21, y)); h.tile(4941, (22, y))
-P(('pf_pcsign', 22, 14), ('hb_washline', 33, 12), ('hb_barrel2', 14, 15), ('hb_barrel2', 14, 51), ('pf_planter0', 41, 15), ('pf_planter0', 41, 51), ('pf_wlamp', 24, 20), ('pf_wlamp', 24, 42), ('pf_wlamp', 44, 20), ('pf_wlamp', 44, 42))
+for y in (12, 13): h.tile(4939, (23, y)); h.tile(4941, (24, y))
+for y in (48, 49): h.tile(4939, (23, y)); h.tile(4941, (24, y))
+P(('pf_pcsign', 22, 14), ('hb_washline', 33, 12), ('hb_barrel2', 11, 14), ('hb_barrel2', 11, 50), ('mn_mirror', 39, 15), ('mn_mirror', 39, 51), ('mn_mirror', 44, 15), ('mn_mirror', 44, 51), ('pf_wlamp', 24, 20), ('pf_wlamp', 24, 42), ('pf_wlamp', 44, 20), ('pf_wlamp', 44, 42))
 # ---- the reading-pool
 P(('lm_fountain', 50, 7), ('nr_col', 49, 12), ('pf_signpost', 56, 9), ('nr_col', 49, 6), ('nr_col', 57, 6), ('pf_stonebench', 54, 4))
 # ---- the fisherman's yard
@@ -63,12 +67,12 @@ for x, y in ((24, 28), (38, 28), (42, 26), (31, 36), (25, 33), (49, 37), (48, 28
 h.raws += [(2, 28, 26, falling), (2, 39, 34, falling)]
 # ---- shores
 P(('x_boulder_grey', 6, 36), ('x_boulder_grey', 56, 22), ('hb_boat3', 13, 35), ('hb_boat3', 13, 27), ('fw_rack', 5, 26), ('pf_logbench', 24, 40), ('pf_logbench', 24, 22), ('pf_logbench', 41, 41), ('pf_wlamp', 3, 27), ('pf_wlamp', 38, 53), ('pf_wlamp', 30, 53), ('nt_shrub0', 46, 49), ('pf_stonebench', 60, 34))
-T('nt_tree_pink', (22, 9), (22, 46), (35, 4), (45, 5), (36, 48), (48, 48)); T('tr_teal', (13, 20), (6, 30), (58, 24), (18, 44), (46, 43), (56, 37), (62, 33))
+T('nt_tree_pink', (31, 12), (31, 48), (35, 4), (45, 5), (36, 48)); T('tr_teal', (13, 20), (6, 30), (58, 24), (23, 45), (56, 37), (62, 33))
 L = h.life
-for y in (15, 51): L('GLAMEOW', 18, y, 'sleeps', face='left', why='on the apothecary step; there is one on the step over the water')
+for y in (15, 51): L('GLAMEOW', 18, y, 'sleeps', face='left', why='on the step in the sun; there is one on the step over the water')
 L('PSYDUCK', 35, 24, 'stands', face='down', why='waiting for the other one to come across'); L('PSYDUCK', 35, 39, 'stands', face='up', why='waiting for the other one to come across')
-L('HOOTHOOT', 38, 16, 'stands', face='right', why='outside the observatory, on its left leg'); L('HOOTHOOT', 38, 52, 'stands', face='right', why='outside the other observatory, on its right leg')
-L('ROSELIA', 23, 11, 'stands', face='left', why='in among the flowers'); L('ROSELIA', 24, 48, 'stands', face='left', why='in among the flowers, the other ones')
+L('HOOTHOOT', 38, 16, 'stands', face='right', why='outside the glass hall, on its left leg'); L('HOOTHOOT', 38, 52, 'stands', face='right', why='outside the other glass hall, on its right leg')
+L('ROSELIA', 23, 11, 'stands', face='left', why='in among the flowers'); L('ROSELIA', 31, 50, 'stands', face='left', why='the other one; its flower bed is half under the lodge, and it is waiting outside about that')
 L('STARYU', 45, 28, 'swims', [(45, 28), (45, 26)], why='one of the stars')
 L('CLEFAIRY', 43, 41, 'stands', face='up', why='came down for the moon'); L('CLEFAIRY', 45, 41, 'stands', face='up', why='came down for the moon, and it is in the lake'); L('CLEFAIRY', 47, 40, 'stands', face='left', why='is asking the other two what they do now')
 L('LANTURN', 23, 33, 'swims', [(23, 33), (29, 34), (28, 37)], why='nobody looking down could tell which light is it')

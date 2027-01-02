@@ -1,6 +1,6 @@
 # Who lives on map 245.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: BISHARP, at: [12, 10], does: stands, path: [], face: down, shy: 3, turns: false, why: "on guard; does not look round"}
-- {who: BISHARP, at: [19, 10], does: stands, path: [], face: down, shy: 3, turns: false, why: "on guard; does not look round either"}
+- {who: BISHARP, at: [13, 11], does: stands, path: [], face: down, shy: 3, turns: false, why: "on guard; does not look round"}
+- {who: BISHARP, at: [19, 11], does: stands, path: [], face: down, shy: 3, turns: false, why: "on guard; does not look round either"}
 - {who: GARCHOMP, at: [21, 10], does: sleeps, path: [], face: left, shy: 3, why: "out of the wind; the garrison walks round it"}
 - {who: SALAMENCE, at: [30, 18], does: flies, path: [[30, 9], [26, 5], [31, 12], [29, 22]], face: down, shy: 3, why: "under the bridge and up the other side"}
 - {who: GRAVELER, at: [5, 12], does: stands, path: [], face: left, shy: 3, why: "volunteered"}

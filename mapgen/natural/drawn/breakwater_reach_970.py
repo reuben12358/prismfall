@@ -3,6 +3,8 @@
 One sentence: they've been sawing up one shipwreck for a hundred years, from the middle outwards, and every plank of the town came out of her; each year there's a bit more town and a bit less ship.
 The big thing: what's left of her.  Her stern is still there in the west and the two halves of her bow in the east, and between them only her ribs stand out of the sand, with the town in them.  The street's the last of her deck.
 And the tide's out.  It goes out a very long way here: the boats have sat down, the pier stands on dry legs, and everybody who lives under the sea is waiting in a puddle.
+What it's built of: her.  Every wall here is her planking and every roof is her deck, so it's one brown from end to end, low, and a bit crooked; the only stone in town is two chimneys.
+What nobody else has: a house that is a ship, and the long house next to her ribs, where they mend the nets and all eat at one table.
 Heights: 0 the sea bed and the town; 3 the headland that keeps the weather off, with a stair in three pieces up the front of it."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -60,18 +62,19 @@ h.raws += [(2, x, 33, K.P1('pr_leg%d' % (0 if x == 18 or x - 1 in DOWN else 2 if
 for x in (22, 28, 38, 43): h.porch(x, 33, 2, 1, 'wood')
 h.planks(58, 29, 63, 33, 'pier'); h.planks(31, 33, 33, 47, 'pier')
 # ---- her ribs, where they haven't been wanted yet
-for x in (18, 20, 26, 30, 35, 44, 46): h.put('pf_whalebone', x, 23)
+for x in (18, 20, 26, 31, 33, 45, 50): h.put('pf_whalebone', x, 24)
 for x in (19, 20, 24, 26, 36, 37, 41, 43, 44, 47, 50): h.put('pf_whalebone', x, 36)
 # ---- the town
-for n, x, y in (('sp_tav', 8, 25), ('gl_tables', 14, 29), ('pf_sigpole', 16, 26), ('hb_cask', 7, 32), ('hb_rope', 14, 35),                                   # the stern: her cabin's a tavern now
-                ('wh_c', 20, 17), ('gl_shed', 26, 18), ('hb_plank', 19, 26), ('hb_plank', 20, 27), ('hb_plank', 19, 28), ('hb_boat3', 27, 27), ('hb_plank', 18, 35),                                   # the saw yard, against the end they're working on
-                ('wh_g', 36, 20), ('pf_p_net', 43, 20), ('pf_p_net', 45, 20), ('hb_fish', 43, 27), ('hb_barrel2', 34, 27),                                   # the net lofts
+for n, x, y in (('gl_emblem', 7, 26), ('gl_tables', 15, 29), ('pf_sigpole', 16, 26), ('hb_cask', 7, 33), ('hb_rope', 14, 35),                                   # the stern: her cabin's a tavern now
+                ('gl_flat2', 20, 18), ('gl_shed', 27, 18), ('hb_plank', 19, 26), ('hb_plank', 20, 27), ('hb_plank', 19, 28), ('hb_boat3', 27, 27), ('hb_plank', 18, 35),                                   # the saw yard, against the end they're working on
+                ('gl_ell', 35, 19), ('pf_p_net', 45, 20), ('pf_p_net', 47, 20), ('hb_fish', 46, 23), ('hb_barrel2', 34, 27),                                   # the net lofts
                 ('gl_flat1', 41, 12), ('hb_washline', 46, 17), ('cs_pool_b', 47, 14),                                   # the medic, out of the wind
                 ('gl_cot', 13, 9), ('cs_pool_c', 20, 11), ('wr_tripod', 12, 18), ('hb_boxes2', 21, 14),                                   # the annex
                 ('wr_tower_wreck', 47, 26), ('wr_treb_broken', 50, 22), ('lm_junk1', 51, 26), ('lm_junk3', 48, 25),                                   # the Directorate's cutter, that didn't believe in the reef
                 ('hb_wheelhouse', 34, 35), ('pf_beacon', 38, 34), ('pf_signpost', 28, 36), ('pf_stall1', 45, 34), ('hb_shed', 48, 34), ('hb_keg', 40, 36), ('hb_barrels', 29, 34), ('hb_dyeline', 24, 34),                                   # the quay
                 ('pf_wlamp', 54, 26), ('pf_wlamp', 54, 33), ('vb_bell', 28, 4), ('pf_beacon', 55, 18), ('cv_nest', 51, 11), ('cv_nest', 53, 13), ('cv_nest', 22, 7), ('cv_nest', 56, 14),                                   # the gate through her bow, and her bell, that's rung when the tide turns
                 ('hb_boat1', 24, 45), ('hb_boat2', 37, 40), ('hb_boat4', 34, 45), ('x_boulder_basalt', 5, 9), ('x_boulder_basalt', 3, 6), ('x_boulder_basalt', 61, 25)): h.put(n, x, y)
+h.doorways = [(11, 30), (24, 22), (28, 22), (37, 25), (44, 16), (16, 16)]                                  # their doors, drawn and shut: nobody stands in a doorway with nothing behind it
 h.trees('tr_pine', (36, 1), (38, 4))
 # ---- the line the last tide got to, and what it left there
 for n, x, y in (('cs_wrack0', 7, 25), ('cs_wrack2', 6, 27), ('cs_wrack1', 8, 23), ('cs_shell0', 9, 22), ('cs_wrack3', 17, 39), ('cs_wrack0', 20, 38), ('cs_shell1', 22, 39), ('cs_wrack1', 24, 38), ('cs_wrack2', 27, 38), ('cs_kelp0', 29, 38), ('cs_wrack0', 35, 39), ('cs_shell0', 36, 38), ('cs_wrack3', 39, 39), ('cs_wrack1', 42, 38), ('cs_wrack2', 47, 38), ('cs_shell1', 49, 39), ('cs_kelp1', 56, 37), ('cs_wrack0', 58, 36),
@@ -80,9 +83,9 @@ for i, (x, y) in enumerate(((2, 31), (3, 32), (1, 34), (2, 36), (5, 29), (9, 43)
 # ---- who lives here, and who's waiting for the water to come back
 L = h.life
 L('TIMBURR', 25, 29, 'walks', [(19, 29)], why='carries the boards to the shed, one at a time'); L('GURDURR', 24, 27, face='left', why='says how it should be stacked'); L('BIDOOF', 17, 28, face='right', why='has been told about the deck')
-L('GLAMEOW', 11, 33, 'sleeps', why='on the tavern step'); L('OCTILLERY', 45, 29, face='left', why='has its eye on the fish table'); L('YAMPER', 36, 39, 'walks', [(45, 38)], why='after the gulls')
+L('GLAMEOW', 11, 32, 'sleeps', why='on the tavern step'); L('OCTILLERY', 45, 29, face='left', why='has its eye on the fish table'); L('YAMPER', 36, 39, 'walks', [(45, 38)], why='after the gulls')
 L('MUDSDALE', 16, 40, 'walks', [(29, 41)], why='pulls the shrimp net at low water'); L('SANDYGAST', 29, 40, face='down', why='somebody built it this morning and it has stayed'); L('WIGLETT', 47, 40, 'bolts', why='down its hole'); L('WIGLETT', 49, 41, 'bolts', why='down its hole'); L('WIGLETT', 50, 40, 'bolts', why='down its hole')
 L('WIMPOD', 9, 40, 'bolts', why='lives under the stern'); L('WIMPOD', 11, 41, 'bolts', why='and so does this'); L('STARYU', 9, 16, 'swims', [(9, 18)], why='forgotten by the tide'); L('CLOYSTER', 52, 39, 'swims', [(53, 39)], why='shut until further notice'); L('CORSOLA', 43, 41, 'swims', [(44, 41)], why='in the best pool')
-L('DWEBBLE', 48, 22, face='left', why='wears a brass lamp off the cutter'); L('BINACLE', 51, 20, face='down', why='holds on'); L('KLAWF', 37, 14, face='down', why='walks up and down the cliff as if it were flat')
+L('DWEBBLE', 49, 21, face='left', why='wears a brass lamp off the cutter'); L('BINACLE', 51, 20, face='down', why='holds on'); L('KLAWF', 37, 14, face='down', why='walks up and down the cliff as if it were flat')
 L('WATTREL', 36, 7, face='right', why='waits for wind'); L('WATTREL', 56, 40, 'flies', [(61, 34), (59, 20), (53, 12)], why='has found some, and is taking a fish home'); L('SHARPEDO', 2, 12, 'swims', [(2, 23)], why='goes up and down, waiting for the tide')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

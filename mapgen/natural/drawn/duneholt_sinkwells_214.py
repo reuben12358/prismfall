@@ -5,7 +5,9 @@ Where the water is: at the bottom of the middle hole, going.
 Who's here: people who haven't gone yet, and their Pokemon.  A Mudsdale that still turns up to carry, Machop and Timburr shoring the lip, a Chansey at the shade-post with two who stood in the sun too long, a Mimikyu nobody has asked
 about in the house that went down, Trapinch, who think all this was done for them.
 Small places: the house at the bottom, with its lamp and its line of washing.  The dwelling two steps from the edge, propped with a mine frame.  The boarded one.  The shade-post.  The road closed on the far side.
-4 the streets as they were, 2 the floor of the tear, 0 the bottoms of the shafts, 5 and 6 the rock."""
+4 the streets as they were, 2 the floor of the tear, 0 the bottoms of the shafts, 5 and 6 the rock.
+What it's built of: whatever the last people left.  Lime on the one that leans, a yellow cloth nobody's come back for on the one that's boarded up, and a yard of hurdles round the carrier's shed.
+Nobody else has: the ochre house, two steps lower than it was built."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -34,10 +36,10 @@ h.flight(18, 13, 4, 2, 'red'); h.flight(26, 25, 2, 2, 'red')
 for y, x in np.argwhere(h.ht == 0):
     if not 14 < x < 26: h.raws.append((0, int(x), int(y), K.P1('E_floorpatch_00')))                 # the dry ones: mud, and then not even mud
 put = lambda *q: [h.put(n, x, y) for n, x, y in q]
-h.house('th_a', 7, 9); h.house('th_m', 29, 10); h.put('lb_t4b', 10, 13); h.put('lb_t5b', 11, 1)                                                                          # still above it; the carrier's shed; the one that went down; the one they've boarded up
+h.house('dp99', 7, 9); h.house('td0', 29, 10); h.house('hg85', 10, 18); h.house('td6', 12, 5); h.knock = [(7, 9), (29, 10)]                                                                          # still above it; the carrier's shed; the one that went down; the one they've boarded up
 put(('pf_signpost', 16, 5), ('wr_well', 15, 18), ('wr_well', 24, 18), ('wr_well', 5, 17),
-    ('cv_frame', 9, 7), ('cv_frame', 23, 12), ('cv_frame', 27, 12), ('nt_log', 24, 9), ('hb_crates4', 23, 5),                              # the mason's timbers
-    ('pf_barricade', 12, 7), ('hb_boxes', 14, 6), ('hb_boxes2', 4, 7), ('hb_barrels', 32, 8), ('hb_barrel', 26, 9), ('hb_barrels', 33, 9),
+    ('cv_frame', 10, 7), ('cv_frame', 23, 12), ('cv_frame', 27, 12), ('nt_log', 24, 9), ('hb_crates4', 23, 5),                              # the mason's timbers
+    ('pf_barricade', 13, 6), ('hb_boxes2', 4, 7), ('hb_barrel', 26, 9), ('hb_keg', 33, 9),
     ('hb_washline', 14, 15), ('mn_deadplant', 14, 19),                   # her line, her lamp, her plant
     ('wr_tent_w', 36, 1), ('pf_p_awning', 36, 6), ('hb_barrel2', 38, 6), ('pf_barricade', 33, 12), ('pf_barricade', 35, 12),
     ('pf_barricade', 18, 28), ('pf_barricade', 20, 28), ('pf_barricade', 35, 24), ('pf_lantern', 22, 26), ('pf_lantern', 17, 8), ('x_boulder_sandstone', 28, 20), ('x_boulder_sandstone', 34, 20),

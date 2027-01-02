@@ -1,12 +1,12 @@
 # Who lives on map 753.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: GLAMEOW, at: [18, 15], does: sleeps, path: [], face: left, shy: 3, why: "on the apothecary step; there is one on the step over the water"}
-- {who: GLAMEOW, at: [18, 51], does: sleeps, path: [], face: left, shy: 3, why: "on the apothecary step; there is one on the step over the water"}
+- {who: GLAMEOW, at: [18, 15], does: sleeps, path: [], face: left, shy: 3, why: "on the step in the sun; there is one on the step over the water"}
+- {who: GLAMEOW, at: [18, 51], does: sleeps, path: [], face: left, shy: 3, why: "on the step in the sun; there is one on the step over the water"}
 - {who: PSYDUCK, at: [35, 24], does: stands, path: [], face: down, shy: 3, why: "waiting for the other one to come across"}
 - {who: PSYDUCK, at: [35, 39], does: stands, path: [], face: up, shy: 3, why: "waiting for the other one to come across"}
-- {who: HOOTHOOT, at: [38, 16], does: stands, path: [], face: right, shy: 3, why: "outside the observatory, on its left leg"}
-- {who: HOOTHOOT, at: [38, 52], does: stands, path: [], face: right, shy: 3, why: "outside the other observatory, on its right leg"}
+- {who: HOOTHOOT, at: [38, 16], does: stands, path: [], face: right, shy: 3, why: "outside the glass hall, on its left leg"}
+- {who: HOOTHOOT, at: [38, 52], does: stands, path: [], face: right, shy: 3, why: "outside the other glass hall, on its right leg"}
 - {who: ROSELIA, at: [23, 11], does: stands, path: [], face: left, shy: 3, why: "in among the flowers"}
-- {who: ROSELIA, at: [24, 48], does: stands, path: [], face: left, shy: 3, why: "in among the flowers, the other ones"}
+- {who: ROSELIA, at: [31, 50], does: stands, path: [], face: left, shy: 3, why: "the other one; its flower bed is half under the lodge, and it is waiting outside about that"}
 - {who: STARYU, at: [45, 28], does: swims, path: [[45, 28], [45, 26]], face: down, shy: 3, why: "one of the stars"}
 - {who: CLEFAIRY, at: [43, 41], does: stands, path: [], face: up, shy: 3, why: "came down for the moon"}
 - {who: CLEFAIRY, at: [45, 41], does: stands, path: [], face: up, shy: 3, why: "came down for the moon, and it is in the lake"}

@@ -10,7 +10,7 @@
 - {who: DRILBUR, at: [23, 15], does: stands, path: [], face: up, shy: 3, why: "digs where she shows it.  Finds last year"}
 - {who: BEAUTIFLY, at: [27, 10], does: flies, path: [[31, 12], [33, 9], [29, 8]], face: down, shy: 3, why: "can't believe it"}
 - {who: BEAUTIFLY, at: [34, 6], does: flies, path: [[30, 4], [27, 6], [32, 8]], face: down, shy: 3, why: "can't believe it"}
-- {who: WATCHOG, at: [13, 17], does: flies, path: [[11, 17]], face: down, shy: 3, why: "up and down that bit of wall, eyes front.  It is all happening behind it"}
+- {who: WATCHOG, at: [13, 18], does: flies, path: [[11, 18]], face: down, shy: 3, why: "up and down that bit of wall, eyes front.  It is all happening behind it"}
 - {who: QUAGSIRE, at: [35, 19], does: swims, path: [[31, 22]], face: down, shy: 3, why: "waits under the wall for the petals, and is in no hurry about it"}
 - {who: DUCKLETT, at: [2, 17], does: swims, path: [[6, 20], [9, 22]], face: down, shy: 3, why: "going round the ditch.  It doesn't go all the way round, and they have never minded"}
 - {who: DUCKLETT, at: [1, 18], does: swims, path: [[6, 21], [8, 23]], face: down, shy: 3, why: "going round the ditch.  It doesn't go all the way round, and they have never minded"}

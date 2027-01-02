@@ -1,5 +1,5 @@
 # Who lives on map 963.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: GOLURK, at: [14, 40], does: stands, path: [], face: down, shy: 3, why: "guards this half of the gate"}
+- {who: GOLURK, at: [14, 42], does: stands, path: [], face: down, shy: 3, why: "guards this half of the gate"}
 - {who: GOLURK, at: [44, 42], does: stands, path: [], face: down, shy: 3, why: "guards that half of the gate.  It has noticed that it's further away than it was, and nobody has told it what to do about that"}
 - {who: FURFROU_7, at: [3, 14], does: stands, path: [], face: right, shy: 3, why: "was told to wait by the bench.  It is waiting.  It can see her from there, in the second row"}
 - {who: YAMASK, at: [7, 24], does: flies, path: [[9, 25], [11, 24], [12, 27], [9, 28], [6, 27]], face: down, shy: 3, why: "goes along the rows holding up its mask to every face, to see if it fits"}

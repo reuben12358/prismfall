@@ -27,4 +27,4 @@
 - {who: GOLDEEN, at: [51, 51], does: swims, path: [[52, 54], [50, 48]], face: down, shy: 3, why: "the first fish on the river"}
 - {who: LOTAD, at: [46, 41], does: swims, path: [[48, 41]], face: right, shy: 3, why: "sits right under the fall, because it comes out like glass"}
 - {who: DEERLING, at: [66, 46], does: stands, path: [], face: left, shy: 3, why: "at the edge of the wood, deciding about the river"}
-- {who: SKWOVET, at: [70, 34], does: bolts, path: [], face: left, shy: 3, why: "in Mara's kitchen bed"}
+- {who: SKWOVET, at: [67, 34], does: bolts, path: [], face: left, shy: 3, why: "in Mara's kitchen bed"}

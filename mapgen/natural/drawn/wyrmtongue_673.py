@@ -6,7 +6,10 @@ WHO            Whoever likes the fire, whoever likes the wind that comes up off 
 SMALL PLACES   1. the causeway medic's pitch, at the root      2. the fishermen by the boiling cleft, and the Pelipper that wait for the fish to come up done
                3. the lookout: the cave on the short tip, and the Rufflet learning to go off the edge      4. the beacon, on the highest piece of it
                5. what's on the rocks to the south-east, from the one night the beacon blinked      6. the far bank, that only the fire Pokemon use
-0 the sea and the fire, 1 the shore, 2 the tongue, 4 the beacon's knoll, 5 the lookout's crag."""
+0 the sea and the fire, 1 the shore, 2 the tongue, 4 the beacon's knoll, 5 the lookout's crag.
+
+WHAT IT IS BUILT OF   Only what the Warfort built: the wall across the top of the tongue with a gap in it for the road, and the light.  The legion's tan stone, brought out by cart; you can see it a long way off against the black.
+NOBODY ELSE HAS   The Beacon: one round tower, twice as tall as it needs to be, with the fire on the very top."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -57,11 +60,15 @@ for y in range(H):
 def iron(x0, y0, x1, y1): h.clear(x0, y0, x1, y1); h.raws.extend((z, x, y, K.P1('lm_grate') if z == 0 else 0) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1) for z in (0, 1, 2))
 iron(40, 33, 49, 35)
 h.mouth(13, 20)
+sq = lambda n, c, r: max(l[r][c] for l in K.STAMPS[n]['layers'])                                       # one square of a piece
+def stone(cells, z=2): h.raws += [(z, x, y, sq(*p)) for (x, y), p in cells.items() if sq(*p)]
+stone({(x, y): ('stt_wall_m', 0, r) for x in (26, 27, 38, 39, 40) for r, y in enumerate((3, 4, 5))})      # the wall across the top of the tongue
+stone({(58 + c, 9 + j): ('stt_tower_round', c, r) for j, r in enumerate((0, 1, 2, 3, 3, 3, 4, 4, 5)) for c in (0, 1, 2)}, 1)      # the Beacon
 for n, x, y in (('pf_signpost', 8, 48), ('pf_signpost', 36, 26), ('pf_signpost', 52, 37),
                 # the medic's pitch
                 ('wr_tent_w', 26, 36), ('hb_washline', 20, 38), ('wr_supply', 17, 40), ('hb_barrel2', 25, 38), ('hb_boxes2', 15, 40),
                 # the gate of the cape
-                ('gt_tower', 27, 0), ('gt_tower', 37, 0), ('wr_ban_ash', 29, 6), ('wr_ban_ash', 36, 6), ('wr_sandbags', 37, 7), ('wr_sandbags', 38, 7), ('wr_firering', 38, 10), ('pf_logbench', 37, 12),
+                ('stt_tower_round', 28, 0), ('stt_tower_round', 36, 0), ('wr_ban_ash', 29, 6), ('wr_ban_ash', 36, 6), ('wr_sandbags', 37, 7), ('wr_sandbags', 38, 7), ('wr_firering', 38, 10), ('pf_logbench', 37, 12),
                 ('pf_wagon', 36, 21), ('hb_boxes', 38, 19), ('hb_keg', 36, 23),                                                                                   # turned back, and waiting
                 # the fishermen, and what the cleft does for them
                 ('hb_fish', 50, 36), ('hb_keg', 54, 36), ('hb_barrel2', 49, 37), ('pf_logbench', 54, 33), ('wr_firering', 57, 34), ('hb_boat1', 47, 17), ('wr_picket', 39, 31), ('wr_picket', 50, 31),
@@ -70,7 +77,7 @@ for n, x, y in (('pf_signpost', 8, 48), ('pf_signpost', 36, 26), ('pf_signpost',
                 # the lookout
                 ('cv_nest', 13, 14), ('x_boulder_basalt', 17, 20), ('S_rock0', 11, 21), ('S_rubble1', 15, 21),
                 # the beacon
-                ('gt_tower', 57, 12), ('pf_beacon', 55, 15), ('pf_beacon', 61, 14), ('wr_ban_ash', 56, 19), ('wr_ban_ash', 60, 19), ('hb_crates4', 62, 20), ('nt_log', 63, 19), ('nt_log', 64, 18), ('wr_tent_r', 57, 8),
+                ('pf_beacon', 58, 7), ('pf_beacon', 55, 15), ('pf_beacon', 61, 14), ('wr_ban_ash', 56, 19), ('wr_ban_ash', 60, 19), ('hb_crates4', 62, 20), ('nt_log', 63, 19), ('nt_log', 64, 18), ('wr_tent_r', 61, 10),
                 # the night it blinked
                 ('wr_tower_wreck', 63, 50), ('cv_drift', 68, 53), ('cv_drift', 58, 51), ('cv_drift', 60, 46), ('hb_buoy', 57, 54), ('hb_buoy', 72, 47), ('hb_boxes', 66, 51), ('hb_barrel2', 62, 51), ('cv_drift', 71, 55),
                 # stones, in the sea and under the faces
@@ -93,7 +100,7 @@ L('MAGBY', 36, 51, face='up', why='has put its hand in, and is very pleased')
 L('MAGBY', 40, 50, face='left', why="hasn't dared yet")
 L('TURTONATOR', 46, 48, 'sleeps', why='sleeps on the thin place, shell down, because it is warm underneath')
 L('NUMEL', 20, 42, face='down', why="carries the medic's water, and is waiting to be unloaded")
-L('SKARMORY', 62, 11, face='left', why="sharpens its wings on the beacon's rock, and nobody has ever told it not to")
+L('SKARMORY', 63, 14, face='left', why="sharpens its wings on the beacon's rock, and nobody has ever told it not to")
 L('DHELMISE', 59, 49, 'swims', [(61, 45), (68, 45), (72, 50), (70, 54), (59, 54)], face='right', why="goes round the wreck.  It was her anchor")
 L('WINGULL', 64, 49, face='left', why="has the best seat on the wreck")
 L('WINGULL', 52, 21, 'flies', [(45, 15), (42, 22), (48, 26)], why='round the steam the other way, and gets there second')

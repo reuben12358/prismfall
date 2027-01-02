@@ -5,7 +5,7 @@
 - {who: LITWICK, at: [8, 13], does: grazes, path: [], face: down, shy: 3, why: "likes the warm steps"}
 - {who: LITWICK, at: [10, 13], does: stands, path: [], face: right, shy: 3, why: "likes them too"}
 - {who: SLUGMA, at: [4, 15], does: grazes, path: [], face: down, shy: 3, why: "came up out of the crack to see"}
-- {who: SLUGMA, at: [30, 22], does: stands, path: [], face: left, shy: 3, why: "came up out of another"}
+- {who: SLUGMA, at: [37, 21], does: stands, path: [], face: left, shy: 3, why: "came up out of another"}
 - {who: SLUGMA, at: [12, 19], does: grazes, path: [], face: down, shy: 3, why: "has moved in"}
 - {who: KANGASKHAN, at: [33, 9], does: stands, path: [], face: left, shy: 3, why: "packed, with the little one in the pouch; waiting for the word"}
 - {who: MACHOP, at: [36, 10], does: walks, path: [[29, 10], [29, 15]], face: down, shy: 3, why: "carrying bundles down for the whole terrace"}

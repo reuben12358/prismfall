@@ -299,6 +299,7 @@ def walk(L, tid, start, shut=()):
             t = int(L[z, y, x])
             if t == 0: continue
             if t < len(tg) and tg[t] in (5, 6, 7, 8, 9): return False                # any water
+            if t < len(tg) and tg[t] == 13: continue                                 # a shadow: the game asks the square under it
             p = ps[t]
             if p & bit or p & 0x0f == 0x0f: return False
             if pr[t] == 0: return True

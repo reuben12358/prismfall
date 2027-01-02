@@ -4,7 +4,9 @@ The big thing: that light.  Eighteen colours, opening out from the steps like a 
 And across one side of it, a band of darker stone where there isn't any light at all.  That's the way the glass went.
 Who's here: the Choir; the actors; the kings' own Pokemon, who don't mix; whoever cleans.
 The small places: the bee garden, round behind the Vestibule, for the candles; the stage, two nights off ready; the palace wall, with two lions; the plinth that nobody stands by; the end of the garden, where you can see right down over the city.
-Kept clear for what's coming: the Basilica, 16 by 15, its door at (36, 15); the Accord Palace, 8 by 8, its door at (11, 26).
+What it's built of: the same quarry as the ministries below, but with room round it.  The clergy live in two plain stone houses either side of the church, a planned pair (mz2); the petitions go in a tall green-roofed house like the
+ones in the civil servants' lane, because that's who works there; the palace shows the square nothing but a white wall and a gatehouse (dv6).
+Its one building: the Basilica (cathedral), with its dome and its clock.  And across the square the Kings' Gallery, which isn't a house at all: two great white arches with a balcony in each, for people who have to be seen looking.
 Heights: 0 the square, 3 the Basilica's terrace."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -45,12 +47,8 @@ h = Close(72, 56, 53, rock('chalk'), "0-55| 0", COVER, {}, wood=['nt_blossom'], 
 for i in range(3): edge(h, 3 - i, (0, 17 + i), (16 - i, 19 + i), (23 - i, 20 + i), (28 - i, 21 + i), (48 + i, 20 + i), (51 + i, 19 + i), (57 + i, 18 + i), (64 + i, 17 + i))
 h.settle(); h.wild &= h.ht % 3 == 0
 for x, y, w in ((33, 21, 7), (18, 19, 3), (52, 19, 3)): h.flight(x, y, w, 3, 'chalk')
-DOORS = []
-def known(*who):
-    for n, x, y in who: h.house(n, x, y); DOORS.append((x, y))
-h.house('lb_spire', 36, 15); h.house('lb_gate', 11, 26)
-known(('lb_council', 20, 12), ('lb_t7a', 51, 13), ('lb_t9a', 12, 39), ('lb_t10a', 59, 38))
-h.knock = DOORS
+for n, x, y in (('cathedral', 36, 15), ('dv6', 11, 26), ('mz2', 20, 12), ('mz2', 51, 13), ('dp82', 12, 39)): h.house(n, x, y)
+h.knock = [(20, 12), (51, 13), (12, 39)]                                                            # a door with only its plate to read is a shut door
 def put(*t):
     for n, x, y in t: h.put(n, x, y)
 def tree(n, *at):
@@ -62,30 +60,37 @@ def bed(x0, y0, x1, y1, *t):
         for x in range(x0, x1 + 1): h.tile((4852 if x == x0 else 4854 if x == x1 else 4853) if y in (y0, y1) or x in (x0, x1) else t[(x - x0) % len(t)], (x, y))
 # ---- the palace has a wall of its own, and a tower at either end of it
 def course(x0, x1, y, *rows):
-    for j, n in enumerate(rows):
-        for x in range(x0, x1 + 1): t = n + ('m' if x0 < x < x1 or x == 0 else 'w' if x == x0 else 'e'); h.raws += [(0, x, y + j, PALE), (1, x, y + j, P1(t)), (2, x, y + j, 0)]
+    """real wall, row by row: 0 its coping, 1 its face, 2 its foot"""
+    for x in range(x0, x1 + 1):
+        for j, r in enumerate(rows): h.raws += [(0, x, y + j, PALE), (1, x, y + j, max(K.STAMPS['stw_wall_m']['layers'][z][r][0] for z in range(3))), (2, x, y + j, 0)]
     h.clear(x0, y, x1, y + len(rows) - 1)
-course(0, 3, 23, 'lmw_lip', 'lmw_face', 'lmw_face', 'lmw_base'); h.clear(4, 20, 18, 26)
-put(('gt_tower_c', 4, 21), ('gt_tower_c', 15, 21), ('lm_topiary', 8, 27), ('lm_topiary', 14, 27), ('lm_bannerlamp', 7, 28), ('lm_bannerlamp_w', 15, 28))
+course(0, 7, 23, 0, 1, 1, 2); course(15, 18, 23, 0, 1, 1, 2); h.clear(4, 20, 18, 26)
+put(('stw_tower_round', 3, 21), ('stw_tower_round', 17, 21), ('topiary', 7, 26), ('topiary', 15, 26), ('lm_banner_w', 1, 24), ('lm_banner', 15, 24), ('gl_lamp', 6, 29), ('gl_lamp', 16, 29))
+# ---- the Kings' Gallery: a box each side of the middle, and steps up at the back where nobody sees who goes first
+for X in (55, 60):
+    h.put('stw_arch_great', X, 34); h.raws += [(0, x, y, PALE) for x in range(X, X + 5) for y in range(32, 39)] + [(1, x, y, 0) for x in range(X, X + 5) for y in range(32, 39)] + [(0, x, y, P1('lm_carpet_c')) for x in range(X + 1, X + 4) for y in (34, 35, 36)]; h.tile('mn_chairR_down', (X + 2, 35))
+for x in range(55, 65): h.bit('stw_wall_m', 0, 0, (x, 32)); h.bit('stw_wall_m', 0, 1, (x, 33))
+SIGNS = {'Accord Palace Direction Sign': (19, 29)}; put(('pf_signpost', 19, 28), ('topiary', 30, 11), ('topiary', 42, 11), ('nt_azalea0', 29, 9), ('nt_azalea1', 43, 9), ('stw_post_square', 65, 36), ('lm_banner_w', 57, 32), ('lm_banner', 62, 32))
 # ---- and where the glass took the front off the terrace, it's been put back in new stone
-course(44, 46, 21, 'lmw_lip', 'lmw_face', 'lmw_base')
+course(44, 46, 21, 0, 1, 2)
 # ---- signs, the bell in its frame, the plinth
 S = K.STAMPS['lm_statue']; K.STAMPS['ch_plinth'] = dict(w=2, h=1, layers=[[S['layers'][z][2]] for z in range(3)])
-put(('pf_signpost', 31, 49), ('pf_signpost', 30, 35), ('pf_signpost', 63, 25), ('vb_bell', 23, 14), ('ch_plinth', 61, 16), ('lm_bench', 57, 15)); bed(63, 15, 66, 17, WHITE_)
+put(('pf_signpost', 31, 49), ('pf_signpost', 30, 35), ('pf_signpost', 63, 25), ('vb_bell', 23, 14), ('ch_plinth', 61, 16), ('pf_logbench', 57, 15)); bed(63, 15, 66, 17, WHITE_)
 # ---- the terrace
-put(('lm_statue', 30, 16), ('lm_statue', 41, 16), ('lm_bannerlamp', 32, 18), ('lm_bannerlamp_w', 40, 18), ('lm_planter3', 29, 20), ('lm_planter3', 41, 20), ('lm_bench', 48, 15), ('lm_topiary', 56, 12), ('lm_topiary', 47, 12)); bed(57, 8, 68, 10, WHITE_, BLUE_)
+put(('lm_statue', 30, 16), ('lm_statue', 41, 16), ('lm_bannerlamp', 32, 18), ('lm_bannerlamp_w', 40, 18), ('lm_planter3', 29, 20), ('lm_planter3', 41, 20), ('pf_logbench', 48, 15), ('topiary', 56, 11), ('topiary', 47, 11)); bed(57, 8, 68, 10, WHITE_, BLUE_)
 # ---- the stage.  They've got the boards down and the curtains up
-h.planks(29, 31, 33, 34); put(('gw_drape0', 28, 29), ('gw_drape0', 33, 29), ('hb_crates4', 26, 35), ('hb_boxes', 27, 32), ('mn_chair_down', 32, 33), ('lm_bench', 29, 38), ('lm_bench', 32, 38), ('lm_bench', 27, 40), ('lm_bench', 30, 40))
+h.planks(29, 31, 33, 34); put(('gw_drape0', 28, 29), ('gw_drape0', 33, 29), ('hb_crates4', 26, 35), ('hb_boxes', 27, 32), ('mn_chair_down', 32, 33), ('pf_logbench', 29, 38), ('pf_logbench', 32, 38), ('pf_logbench', 27, 40), ('pf_logbench', 30, 40))
 # ---- the lawns: round the square, box and flowers; along the bottom, somewhere to sit and look down over the city
-bed(3, 32, 8, 34, BLUE_, WHITE_); bed(62, 31, 66, 34, WHITE_, BLUE_)
+bed(3, 32, 8, 34, BLUE_, WHITE_); bed(65, 32, 67, 34, WHITE_, BLUE_)
 for a, b in ((14, 30), (46, 60)):
     for x in range(a, b + 1): h.tile(4852 if x == a else 4854 if x == b else 4853, (x, 46)); h.tile((GOLD_, GOLD_, WHITE_)[(x - a) % 3], (x, 47))
 tree('nt_blossom', (9, 31), (20, 24), (55, 22), (60, 29), (7, 43), (12, 45), (63, 42), (61, 45))
-put(*(('lm_topiary', x, 51) for x in (11, 21, 31, 40, 50, 60)), ('lm_bench', 15, 51), ('lm_bench', 25, 51), ('lm_bench', 45, 51), ('lm_bench', 55, 51))
+put(*(('topiary', x, 50) for x in (11, 21, 50, 59)), ('pf_logbench', 15, 51), ('pf_logbench', 25, 51), ('pf_logbench', 45, 51), ('pf_logbench', 55, 51))
 for a, b in ((9, 31), (40, 61)):
-    for x in range(a, b + 1): h.tile('lm_railing_' + ('w' if x == a else 'e' if x == b else 'm'), (x, 52))
-    course(a, b, 53, 'lmw_lip', 'lmw_face', 'lmw_face')
-put(('lm_bench', 59, 43), ('lm_planter', 57, 40), ('lm_planter', 62, 39), ('lm_planter', 9, 40), ('lm_planter', 14, 40), ('lm_bannerlamp', 32, 46), ('lm_bannerlamp_w', 39, 45), ('lm_statue', 18, 41), ('lm_statue', 54, 42))
+    for x in range(a + 3 * (a == 40), b + 1 - 3 * (b == 31)): h.tile('lm_railing_m', (x, 52))
+    course(a, b, 53, 0, 1, 1)
+put(('stw_tower_round', 29, 50), ('stw_tower_round', 40, 50), ('stw_tower_round', 7, 50), ('stw_tower_round', 60, 50))      # the gate down to the Eighteen, and the two ends of the walk
+put(('pf_logbench', 59, 43), ('lm_planter', 57, 40), ('lm_planter', 9, 40), ('lm_planter', 14, 40), ('lm_bannerlamp', 32, 46), ('lm_bannerlamp_w', 39, 45), ('lm_statue', 18, 41), ('lm_statue', 54, 42))
 bed(3, 9, 6, 11, PINK_, MAUVE_); bed(9, 9, 11, 11, GOLD_, WHITE_); bed(3, 13, 6, 15, MAUVE_, BLUE_); put(('pf_well', 12, 11))
 # ---- who's here
 L = h.life

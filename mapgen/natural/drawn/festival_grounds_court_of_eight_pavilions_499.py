@@ -2,6 +2,10 @@
 What it is: every country was given a slice of the same field and told to make itself at home, and every one of them brought its own ground.  You can walk round the whole of Velmora here in a minute and a half.
 The big thing: the wheel.  A fountain at the hub, one white road round, and seven slices with a chalk line between each and the next: grass, snow, ash, brick, violet stone, sand-coloured flags, black glass; and the host's own terrace
 across the top, up some steps, because it's the host.  They brought their own trees as well.  Some of them brought a hill.
+What it's built of: eight towns.  Each of them sent the kind of house it lives in, and not its best one: Elowen's thatch (hg59), Isenmar's with the snow still on it (ms7), a war tent, a goat-hair tent, an arcade off a street in Lumen with
+the lamps going round (ap_arcade), two flat-topped blocks out of Lowlight that nobody's sure arrived empty (hg110, hg112), and a violet front with a black door (ap_nightclub).  The host's two halls are its own pale stone, one drawing used
+twice (mz2), because the host is being fair.
+Its one thing nobody else has: that they're all in one field.
 Who's here: whoever each of them thought would make a good impression.
 The small places: the chalk line on the west side, where a tent's come over it and two Pokemon are standing toe to toe about it; the ice, with somebody asleep on it; the band; the well nobody's allowed to say is dry.
 Heights: 0 the field, 3 the terrace, 2 the hills they brought."""
@@ -46,8 +50,9 @@ h.ridges = True; h.settle(); G.g[(h.ht > 0) & ~HILLS] = 'h'; h.flight(28, 12, 5,
 DOORS = []
 def known(*who):
     for n, x, y in who: h.house(n, x, y); DOORS.append((x, y))
-known(('lb_gate', 19, 8), ('lb_t10a', 41, 8), ('th_an', 8, 21), ('wb_smoke', 9, 31), ('wr_wartent', 10, 40), ('lb_gym', 50, 21), ('th_n', 50, 39), ('lb_l6b', 31, 39)); h.put('wr_tent_bone', 47, 27)
+known(('mz2', 19, 8), ('mz2', 42, 8), ('hg59', 8, 21), ('ms7', 9, 30), ('wr_wartent', 10, 40), ('ap_arcade', 50, 21), ('ap_nightclub', 49, 38), ('hg112', 31, 39), ('hg110', 25, 38)); h.put('wr_tent_bone', 47, 27)
 h.knock = DOORS
+SIGNS = {'Isenmar Pavilion': (9, 30), 'Crownhaven Host Pavilion E': (42, 8)}                                                                # Antumbra's plate is on the step, at (50, 39), where it was
 def put(*t):
     for n, x, y in t: h.put(n, x, y)
 def tree(n, *at):
@@ -60,17 +65,17 @@ RED_, BLUE_, WHITE_, PINK_, GOLD_, MAUVE_ = 4933, 4939, 4941, 5639, 5638, 5646
 SUN = K.STAMPS['lm_sun']['layers']; h.raws += [(0, 28 + i, 17 + j, int(max(SUN[z][j][i] for z in range(3)))) for j in range(5) for i in range(5)] + [(1, 28 + i, 17 + j, 0) for j in range(5) for i in range(5)]
 put(('pf_fountain', 28, 24), ('pf_signpost', 26, 22), ('lm_bannerlamp', 27, 13), ('lm_bannerlamp_w', 33, 13), ('lm_bannerlamp', 24, 27), ('lm_bannerlamp_w', 36, 27))
 # ---- the host: lawns, statues, everything in pairs
-put(('lm_statue', 24, 5), ('lm_statue', 34, 5), ('lm_topiary', 26, 8), ('lm_topiary', 33, 8), ('lm_planter3', 15, 10), ('lm_planter3', 22, 11), ('lm_planter3', 34, 11), ('lm_bench', 24, 8), ('lm_bench', 34, 8)); tree('nt_blossom', (24, 2), (34, 2), (15, 2), (45, 1))
+put(('lm_statue', 24, 5), ('lm_statue', 34, 5), ('topiary', 26, 7), ('topiary', 33, 7), ('lm_planter3', 15, 10), ('lm_planter3', 22, 11), ('lm_planter3', 34, 11), ('pf_logbench', 24, 8), ('pf_logbench', 34, 8)); tree('nt_blossom', (24, 2), (34, 2), (15, 2), (45, 1))
 h.tile(WHITE_, (24, 11), (25, 11), (37, 11), (38, 11), (39, 11)); h.tile(BLUE_, (26, 11), (18, 11), (19, 11), (40, 11), (41, 11), (42, 11)); h.tile(GOLD_, (20, 11), (21, 11), (33, 11))
 # ---- Elowen: two looms, a line of what came off them, the cider cart, half an orchard
-put(('pf_p_loom', 14, 17), ('pf_p_loom', 17, 17), ('hb_dyeline', 14, 14), ('gw_spool', 18, 14), ('pf_wagon', 3, 19), ('hb_cask', 6, 20), ('hb_cask', 5, 18), ('pf_stall0', 20, 18), ('fw_ban_e', 6, 24), ('fw_ban_e', 13, 15), ('hb_barrel2', 19, 18))
+put(('pf_p_loom', 14, 17), ('pf_p_loom', 17, 17), ('hb_dyeline', 14, 14), ('gw_spool', 18, 14), ('pf_wagon', 3, 19), ('hb_cask', 6, 20), ('pf_stall0', 20, 18), ('fw_ban_e', 6, 24), ('fw_ban_e', 13, 15), ('hb_barrel2', 19, 18))
 tree('nt_tree_red', (6, 13), (10, 12), (6, 16), (11, 15)); tree('tr_oak', (12, 10), (21, 15)); h.tile(RED_, (4, 12), (5, 12), (4, 13), (12, 13), (13, 13)); h.tile(PINK_, (5, 13), (18, 19), (17, 19), (16, 20), (15, 20), (24, 16), (25, 16)); h.tile(MAUVE_, (9, 11), (10, 11), (9, 14), (14, 20), (23, 17), (24, 17)); h.tile(4838, (7, 10), (7, 11), (8, 11), (9, 10), (5, 10), (5, 11), (6, 11), (6, 10))
 # ---- Isenmar: ice enough for a bout, snow-cream, somebody's catch, and an anchor, for size
 put(('pf_anchor', 20, 25), ('fw_stall_i', 15, 30), ('fw_wood', 7, 25), ('wr_ban_ise', 5, 30), ('fw_ban_i', 13, 24), ('fw_ban_i', 13, 30)); tree('x_pine_snow', (1, 28), (3, 30))
 # ---- Ashkaar: the war tent, the fires, the racks; and one tent peg, over the line
 put(('wr_tent_r', 4, 32), ('wr_tent_r', 5, 37), ('fw_brazier', 7, 39), ('fw_brazier', 13, 39), ('wr_ban_ash', 7, 34), ('wr_ban_ash', 14, 40), ('wr_rack', 9, 35), ('wr_rack', 8, 35), ('sh_campfire', 18, 37), ('wr_sacks', 11, 36), ('x_boulder_basalt', 3, 35)); h.tile('wr_ember0', (20, 35), (8, 36), (19, 39)); h.tile('wr_ember1', (21, 39), (6, 41), (17, 36)); tree('x_tree_char', (1, 38), (4, 41))
 # ---- Nadir: they brought the street.  And the lamps, and a drain
-h.house('lb_l3b', 25, 38); DOORS.append((25, 38)); put(('hb_crates4', 35, 39), ('cv_lamp_on', 27, 36), ('cv_lamp_on', 34, 36), ('hb_barrel2', 36, 37), ('mn_piano', 34, 34), ('hb_barrels', 23, 37)); h.tile('lm_grate', (34, 40), (28, 40)); [h.put('pf_lstring%d' % (x % 3), x, 33, base=90) for x in (27, 28, 33, 34)]
+put(('hb_crates4', 35, 39), ('cv_lamp_on', 27, 36), ('cv_lamp_on', 34, 36), ('hb_barrel2', 36, 37), ('mn_piano', 34, 34), ('hb_barrels', 23, 37)); h.tile('lm_grate', (34, 40), (28, 40)); [h.put('pf_lstring%d' % (x % 3), x, 33, base=90) for x in (27, 28, 33, 34)]
 # ---- Antumbra: a sheet of water to look at yourself in, and in case that isn't enough, three glasses
 put(('mn_mirror', 47, 35), ('mn_mirror', 53, 35), ('mn_mirror', 55, 36), ('mn_candelabra', 47, 38), ('mn_candelabra', 54, 39), ('pf_stonebench', 40, 39), ('mn_harp', 52, 36)); tree('x_pine_night', (47, 32), (40, 32), (57, 36), (58, 40)); put(('gd_shard0', 42, 34), ('gd_shard1', 39, 37))
 # ---- Ossaria: the camp, the carpets, the well

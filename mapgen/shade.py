@@ -21,6 +21,7 @@ def data():
             p = os.path.join(HERE, 'data', f); st.update(json.load(open(p))) if os.path.exists(p) else None
         p = os.path.join(HERE, 'data', 'house_shade.json'); sh = json.load(open(p)) if os.path.exists(p) else {}; D = {}
         for n, s in sh.items():
+            if n not in st: continue                                                                # a painted house that's gone for good
             g = np.array(st[n]['layers']); D[n] = (s['row'], [(c, int(t)) for c, t in enumerate(g[:, s['row']].max(0)) if t], s['cells'], set(g[g > 0].tolist()))
     return D
 

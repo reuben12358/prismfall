@@ -6,7 +6,10 @@ THE BIG THING  The fire: the map starts as lava and everything else stands in it
 WHO            The legion, and what serves with it: Pawniard drilling under a Bisharp, Magmar who feed the great pyres and never let one out, a Mudsdale that brings the charcoal.  And a Charcadet.
 SMALL PLACES   1. the border: the first great pyre, and the last cool ground across the road from it   2. the oath-pyre, between two falls of fire   3. the drill yard   4. the smith who works off the
                lake   5. the charcoal landing, and the pyre it feeds   6. the old pyre that is cold, and who stands in front of it
-0 the shore and the crust, 4 the oath-gate's terrace, 8 the Caldera's."""
+0 the shore and the crust, 4 the oath-gate's terrace, 8 the Caldera's.
+
+WHAT IT IS BUILT OF   Nothing out here is built but the gate, and the gate is stone: a wall you could put a house behind, a bronze door in it, and a great round drum at either end.
+NOBODY ELSE HAS   The drums with the fire coming out at the bottom.  They're full to the brim, and each has one low arch in its foot to let it go by."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -20,7 +23,7 @@ A('.', (14, 23), (15, 19), (22, 19), (30, 21), (48, 22), (60, 19), (68, 19), (73
 A('.', (12, 2), (24, 1), (27, 7), (25, 12), (21, 15), (13, 14), (10, 8)); A('.', (57, -1), (70, -1), (70, 11), (68, 15), (59, 15), (57, 8))
 # ---- the fire on it, coming down
 A('~', (29, -1), (57, -1), (58, 6), (56, 12), (50, 14), (45, 11), (38, 14), (32, 9)); A('.', (38, 3), (42, 2), (44, 4), (43, 7), (39, 6)); d.g[11:20, 51:55] = '~'; A('~', (49, 19), (56, 19), (58, 22), (55, 25), (51, 26), (47, 29), (42, 29), (43, 24)); d.g[27:42, 43:46] = '~'
-A('~', (30, 25), (36, 25), (36, 29), (34, 29), (34, 31), (31, 31)); d.g[27:42, 31:34] = '~'
+A('~', (31, 26), (36, 26), (36, 29), (34, 29), (34, 31), (31, 31)); d.g[27:42, 31:34] = '~'; d.g[21:25, 31:36] = '~'; d.g[21:25, 45:50] = '~'                              # the drums are full of it
 d.g[40:45, 40:46] = '~'; d.g[45, 40:44] = '~'                                                          # and out into the lake at the bottom
 # ---- burnt wood, and what grows after
 A('#', (-1, 50), (3, 50), (5, 54), (5, 57), (-1, 57)); A('#', (10, 19), (14, 19), (15, 23), (13, 28), (11, 27)); A('#', (69, 19), (74, 20), (74, 25), (71, 24)); A('#', (24, 1), (28, 1), (30, 9), (26, 13))
@@ -59,7 +62,18 @@ def pours(x, y, w, n):
     h.raws += [(z, a, b, t) for b in range(y, y + n + 1) for a in range(x, x + w) for z, t in ((0, G4[0][0]), (1, MAGMA + int(s[b, a])), (2, 0))]
 pours(51, 15, 4, 4); pours(43, 38, 3, 4); pours(31, 38, 3, 4)
 h.bridge(30, 29, 34, 32, 'stone') if 0 else h.bridge(31, 29, 33, 32, 'stone'); h.bridge(43, 29, 46, 32, 'stone')
-h.put('gt_gate6', 34, 20)
+# ---- the oath-gate: the wall, the bronze door, and a drum at each end with the fire let out of its foot
+sq = lambda n, c, r: max(l[r][c] for l in K.STAMPS[n]['layers'])                                       # one square of a piece
+def stone(cells, z=2): h.raws += [(z, x, y, sq(*p)) for (x, y), p in cells.items() if sq(*p)]
+M = 'stt_wall_m'; W_ = 'stt_wall_windows'
+stone({(x, y): (W_, c, y - 23) if c is not None and y in (23, 24) else (M, 0, r) for x, c in zip(range(36, 45), (3, 4, 5, 0, 1, 2, 3, 4, 5)) for y, r in ((21, 0), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 2))
+       if not (x in (39, 40, 41) and y > 24)}, 1)
+stone({(39 + c, 25 + r): ('stt_gate_door', c, r) for c in (0, 1, 2) for r in (0, 1, 2)}, 1)
+for x in (31, 45):
+    low = {(x + 1 + c, 26 + r): ('stt_gate_low', c, r) for c in (0, 1, 2) for r in (0, 1)}; drum = {(x + c, 23 + r): ('stt_bastion', c, r) for c in range(6) for r in range(5) if (x + c, 23 + r) != (36, 23 + r)}
+    drum.update({(x + c, 21 + r): ('stt_bastion_back', c, r) for c in range(5) for r in (0, 1)}); drum[x + 2, 21] = ('stt_bridge_land', 0, 0)
+    stone({k: p for k, p in drum.items() if k not in low}); stone({k: p for k, p in drum.items() if k in low and k[0] != x + 2}, 1); stone({k: p for k, p in low.items() if k[0] != x + 2})
+    h.raws += [(z, x + 2, y, t) for y in (26, 27) for z, t in ((0, MAGMA), (1, sq(*low[x + 2, y])), (2, 505))]
 # ---- what burns in them, and what's left in the one that doesn't
 for x, y in ((36, 33), (39, 33), (3, 37), (6, 37), (63, 43), (65, 44), (67, 43)): h.put('pf_beacon', x, y)
 for x, y in ((37, 31), (40, 31), (4, 35), (6, 35), (64, 41), (66, 42), (68, 41)): h.put('fw_smoke_a', x, y)
@@ -69,9 +83,9 @@ for n, x, y in (('fw_brazier', 17, 38), ('fw_brazier', 23, 38), ('fw_brazier', 5
                 ('pf_signpost', 7, 47), ('pf_roadstone', 11, 49), ('wr_tent_w', 5, 50), ('wr_firering', 12, 53), ('wr_sacks', 9, 52),                                         # the last cool ground
                 ('x_boulder_basalt', 30, 45), ('x_boulder_basalt', 47, 51), ('x_boulder_basalt', 26, 51), ('x_boulder_basalt', 75, 45), ('x_boulder_basalt', 4, 24), ('x_boulder_basalt', 34, 7), ('x_boulder_basalt', 51, 4),
                 ('wr_trebuchet', 19, 50), ('hb_boxes', 23, 50),                                                                                                              # the first bastion
-                ('wr_wartent', 22, 22), ('wr_rack', 28, 23), ('wr_rack', 29, 23), ('wr_ban_ash', 21, 23), ('wr_ban_ash', 48, 27),                                              # the drill yard
+                ('wr_wartent', 22, 22), ('wr_rack', 28, 23), ('wr_rack', 29, 23), ('wr_ban_ash', 21, 23), ('wr_ban_ash', 37, 26), ('wr_ban_ash', 43, 26),                                              # the drill yard
                 ('cv_tools', 60, 23), ('hb_barrel2', 58, 23), ('wr_rack', 57, 23), ('hb_boxes', 58, 25),                                                                       # the smith
-                ('gt_tower', 58, 2), ('wr_ban_ash', 61, 5), ('pf_signpost', 61, 10), ('nr_ruin', 40, 2), ('nr_col', 38, 3), ('nr_col', 43, 4), ('cv_nest', 41, 5),             # what the lake left of the first gate
+                ('stt_tower_round', 58, 1), ('wr_ban_ash', 61, 5), ('pf_signpost', 61, 10), ('nr_ruin', 40, 2), ('nr_col', 38, 3), ('nr_col', 43, 4), ('cv_nest', 41, 5),             # what the lake left of the first gate
                 ('wr_supply', 60, 38), ('hb_crates4', 57, 50), ('hb_boxes', 67, 50), ('hb_barrel', 56, 49)): h.put(n, x, y)                                                   # the charcoal landing
 for n, x, y in (('x_dead_char', 3, 55), ('x_dead_char', 24, 3), ('x_pine_char', 24, 10), ('x_dead_char', 69, 29), ('x_pine_char', 72, 27), ('x_dead_char', 50, 27), ('x_dead_char', 62, 54), ('x_dead_char', 57, 13), ('x_dead_char', 24, 33), ('x_pine_char', 37, 52), ('x_dead_char', 25, 43), ('x_dead_char', 48, 34)): h.tree(n, x, y)
 # ---- who lives here

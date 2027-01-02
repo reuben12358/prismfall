@@ -6,7 +6,10 @@ Who's here: caravans.  Mudsdale and Mudbray waiting to drink, a Camerupt that ha
 over the queue, because you never know.
 Small places: the two notices, one each side of the gate, each under its own flag: the Elector's, and the company's.  The basin.  The dig at the outer arch, with the sledge half loaded.  The waystation's oven side, where a Meowth is
 waiting for a date to fall off the tray.
-0 the yard, 1 to 4 the rock on one side and the dune on the other."""
+0 the yard, 1 to 4 the rock on one side and the dune on the other.
+What it's built of: the gate is stone, and it's the only stone the desert hasn't had yet.  The rest is mud: a fort for the guard, with walls as thick as a cart is long, and a waystation with a blue cloth out over the yard, so the
+animals get the shade before the people do.
+Nobody else has: the fort.  It's for counting cups."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -19,7 +22,7 @@ W('3', (-2, -2), (16, -2), (16, 3), (15, 5), (15, 9), (14, 9), (14, 6), (13, 3),
 W('4', (-2, -2), (15, -2), (15, 2), (1, 2), (-2, 4)); W('4', (26, -2), (26, 2), (42, 2), (42, -2))
 # ---- then the sand: what came over the arch in the last storm, and the old drift in the corner
 D = Canvas(40, 24, '0')
-D.area('1', (34, 6), (33, 10), (34, 14), (33, 18), (30, 19), (28, 21), (25, 21), (23, 23), (23, 26), (42, 26), (42, 6)); D.area('2', (36, 7), (35, 11), (36, 15), (34, 20), (31, 21), (28, 23), (26, 24), (25, 26), (42, 26), (42, 7)); D.area('3', (38, 9), (37, 13), (38, 17), (36, 21), (33, 22), (30, 26), (42, 26), (42, 9))
+D.area('1', (37, 6), (37, 11), (35, 14), (33, 18), (30, 19), (28, 21), (25, 21), (23, 23), (23, 26), (42, 26), (42, 6)); D.area('2', (38, 7), (38, 11), (36, 15), (34, 20), (31, 21), (28, 23), (26, 24), (25, 26), (42, 26), (42, 7)); D.area('3', (39, 9), (39, 13), (38, 17), (36, 21), (33, 22), (30, 26), (42, 26), (42, 9))
 D.area('1', (-2, 14), (1, 15), (1, 19), (3, 21), (8, 21), (12, 22), (16, 23), (16, 26), (-2, 26)); D.area('2', (-2, 18), (0, 19), (1, 22), (7, 22), (10, 24), (12, 26), (-2, 26))
 wall, sand = U.g.astype(int), D.g.astype(int)
 # ---- what lies on it
@@ -38,13 +41,15 @@ h.ht = np.maximum(wall, sand); h.ht[3, 25] -= 1; h.settle(); h.wet &= h.ht == 0;
 mud = np.zeros((24, 40), bool); mud[11:15, 9:15] = True; sm = shapes(mud, edge=False)                                                                    # the floor of the basin, bare to the coping
 h.raws += [(0, x, y, K.P1('E_floorpatch_%02d' % sm[y, x])) if h.c[y, x] == '~' else (1, x, y, K.P1('E_floorpatch_%02d' % sm[y, x])) for x in range(9, 15) for y in range(11, 15)]
 put = lambda *q: [h.put(n, x, y) for n, x, y in q]
-h.house('lb_t5b', 7, 10); h.house('th_q', 30, 10)
+h.house('td10', 7, 10); h.house('td1', 30, 10); h.knock = [(7, 10), (30, 10)]                            # the guard; the waystation
+for i, c in enumerate((0, 1, 2, 2, 3, 4)):                                                             # the Sandgate, across the mouth of the cleft
+    for y, p in ((6, ('stt_bridge_land', 0, 0)), (7, ('stt_arch_wide', c, 0)), (8, ('stt_arch_wide', c, 1)), (9, ('stt_arch_wide', c, 2))): h.raws.append((2, 17 + i, y, max(l[p[2]][p[1]] for l in K.STAMPS[p[0]]['layers'])))
 put(('pf_signpost', 16, 10), ('wr_ban_bone', 14, 8), ('pf_signpost', 23, 10), ('lm_bannerlamp_w', 25, 9), ('fw_brazier', 17, 10), ('fw_brazier', 22, 10),                 # two notices, two flags
-    ('pf_barricade', 9, 15), ('pf_barricade', 13, 14), ('hb_barrels', 9, 10), ('hb_barrel', 4, 10), ('pf_p_awning', 17, 2), ('pf_p_awning', 20, 2), ('pf_p_awning', 17, 6), ('pf_p_awning', 20, 6), ('lm_washline', 17, 4), ('lm_washline', 20, 4),                                                                     # the rope round the puddle; the guard's own barrels
+    ('pf_barricade', 9, 15), ('pf_barricade', 13, 14), ('hb_barrels', 12, 10), ('hb_barrel', 4, 11), ('pf_p_awning', 17, 1), ('pf_p_awning', 20, 1), ('lm_washline', 17, 3), ('lm_washline', 20, 3),                                                                     # the rope round the puddle; the guard's own barrels
     ('nr_col', 16, 20), ('nr_col', 23, 20), ('nr_colfall', 24, 18), ('pf_sledge', 25, 17), ('wr_sandbags', 27, 17), ('wr_sandbags', 28, 17),        # the outer arch, and the dig
-    ('pf_wagon', 28, 14), ('wr_supply', 31, 14), ('hb_rugline', 9, 17), ('wr_tent_bone', 5, 17), ('wr_firering', 9, 20), ('hb_boxes', 32, 9), ('hb_keg', 27, 11), ('wr_sacks', 32, 11),
+    ('pf_wagon', 28, 14), ('wr_supply', 31, 14), ('hb_rugline', 9, 17), ('wr_tent_bone', 5, 17), ('wr_firering', 9, 20), ('hb_keg', 27, 11), ('wr_sacks', 32, 11),
     ('x_boulder_sandstone', 26, 9), ('hb_barrel2', 32, 12), ('x_boulder_sandstone', 34, 13), ('wr_stakes', 2, 17), ('mn_tea', 13, 20))
-h.tree('x_tree_dry', 10, 8); h.tree('x_dead_bone', 34, 14); h.tree('x_dead_bone', 0, 16)
+h.tree('x_dead_bone', 34, 14); h.tree('x_dead_bone', 0, 16)
 for j, row in enumerate(('nw n ne', 'w c e', 'sw s se')): [h.tile('mn_rugR_' + k, (12 + i, 19 + j)) for i, k in enumerate(row.split())]                       # the caravan-mother's own carpet, put down on the sand with the tea on it
 for n, *at in (('wr_ripple0', (18, 18), (21, 20), (8, 20), (33, 21)), ('wr_ripple1', (20, 19), (18, 21), (36, 17), (7, 21)), ('wr_ripple2', (19, 20), (21, 18), (15, 22), (26, 21)), ('wr_rut0', (19, 21), (20, 21)), ('wr_rut1', (23, 18), (22, 18))): h.tile(n, *at)
 L = h.life

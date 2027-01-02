@@ -6,18 +6,22 @@ by the pottery, and at the bottom of the next step down a girl selling ice that'
 Who's here: everybody's.  A Persian on the best carpet, a Goldeen in the cistern, a Donphan in the shafts, Aipom after the dates, the baker's Dachsbun and her pup against the warm wall, a Leavanny pegging out the weaver's linen, Drilbur
 and one Cubone in the dig, and Lucario at the tombs, who isn't paid to stand there.
 Small places: the carpet step.  The puddle, and Spheal asleep in the last of the ice.  The dig, with somebody's ribs coming up in it, over the gym that's underneath.  The rock-cut tombs at the end of the top street.
-2 the lower street, level with the Sandgate; 3 the ice step; 4 the market; 5 the carpet step; 6 the top street; 8 the palace road; and rock up to A."""
+2 the lower street, level with the Sandgate; 3 the ice step; 4 the market; 5 the carpet step; 6 the top street; 8 the palace road; and rock up to A.
+
+What it's built of: mud, with something slung over it.  Nobody in Duneholt finishes a roof, because a roof is where you put the cloth: green with patches if you're a potter, red if you're the weaver, yellow over the spice.  The oven is
+the one that's fired right through, and it's gone the colour of the bread.  Up on the rock they can afford lime, and they're white.
+Nobody else has: Sahar's dome.  It was a bath-house for the third Elector.  It's the only round thing in a city of steps, so everybody gives directions by it."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
 # ---- how high.  2 the lower street, level with the Sandgate; 3 the ice-seller's step; 4 the market; 5 the carpet step; 6 the top street; 8 the palace road; and the rock the city's cut into, up to B
 U = Canvas(48, 44, '2')
 e = lambda k, *p: U.area(k, *p)
-e('3', (-2, -2), (50, -2), (50, 39), (43, 39), (43, 28), (37, 28), (37, 32), (32, 32), (32, 34), (29, 35), (27, 36), (20, 36), (20, 34), (16, 34), (14, 35), (13, 36), (13, 39), (-2, 39))
-e('4', (-2, -2), (50, -2), (50, 38), (44, 38), (44, 27), (36, 27), (36, 29), (23, 29), (23, 30), (20, 30), (20, 29), (16, 29), (16, 31), (14, 32), (12, 34), (12, 38), (-2, 38))
-e('5', (-2, -2), (50, -2), (50, 20), (45, 20), (44, 17), (43, 14), (39, 14), (38, 13), (34, 13), (34, 15), (28, 15), (28, 18), (21, 18), (21, 17), (15, 17), (15, 16), (4, 16), (3, 18), (2, 20), (-2, 20))
-e('6', (-2, -2), (50, -2), (50, 19), (45, 19), (44, 16), (43, 13), (39, 13), (38, 12), (20, 12), (20, 14), (16, 14), (16, 15), (4, 15), (3, 17), (2, 19), (-2, 19))
-e('5', (50, 26), (45, 26), (45, 37), (50, 37)); e('5', (-2, 24), (2, 24), (3, 27), (6, 28), (13, 28), (13, 31), (11, 33), (11, 37), (-2, 37))                             # the shoulder the Quarter's garden is on; the dig
+e('3', (-2, -2), (50, -2), (50, 39), (45, 39), (45, 28), (37, 28), (37, 32), (32, 32), (32, 34), (29, 35), (27, 36), (20, 36), (20, 34), (16, 34), (14, 35), (13, 36), (13, 39), (-2, 39))
+e('4', (-2, -2), (50, -2), (50, 38), (46, 38), (46, 27), (36, 27), (36, 29), (23, 29), (23, 30), (20, 30), (20, 29), (16, 29), (16, 31), (14, 32), (12, 34), (12, 38), (-2, 38))
+e('5', (-2, -2), (50, -2), (50, 20), (47, 20), (46, 17), (45, 14), (39, 14), (38, 13), (34, 13), (34, 15), (28, 15), (28, 18), (21, 18), (21, 17), (15, 17), (15, 16), (4, 16), (3, 18), (2, 20), (-2, 20))
+e('6', (-2, -2), (50, -2), (50, 19), (47, 19), (46, 16), (45, 13), (39, 13), (38, 12), (20, 12), (20, 14), (16, 14), (16, 15), (4, 15), (3, 17), (2, 19), (-2, 19))
+e('5', (50, 26), (47, 26), (47, 37), (50, 37)); e('5', (-2, 24), (2, 24), (3, 27), (6, 28), (13, 28), (13, 31), (11, 33), (11, 37), (-2, 37))                             # the shoulder the Quarter's garden is on; the dig
 e('6', (-2, 26), (1, 26), (2, 28), (3, 33), (2, 38), (-2, 46)); e('7', (-2, 27), (0, 27), (1, 30), (2, 33), (1, 38), (-2, 40))
 e('7', (-2, -2), (50, -2), (50, 7), (44, 7), (42, 8), (33, 8), (29, 6), (27, 4), (4, 4), (3, 13), (2, 16), (1, 18), (-2, 18)); e('8', (-2, -2), (50, -2), (50, 5), (44, 5), (42, 7), (34, 7), (30, 5), (28, 3), (3, 3), (2, 12), (1, 15), (0, 17), (-2, 17))
 e('9', (50, 4), (43, 4), (41, 6), (34, 6), (31, 4), (28.6, 2), (27, 1), (27, -2), (50, -2)); e('9', (-2, 16), (0, 14), (1, 11), (2, 3), (3, 1), (3, -2), (-2, -2)); e('A', (50, 3), (42, 3), (40, 5), (35, 5), (32, 3), (29, 1), (28, -2), (50, -2)); e('A', (-2, 12), (0, 11), (1, 3), (2, -2), (-2, -2))
@@ -44,8 +48,10 @@ def patch(kind, x0, y0, x1, y1):                                                
 def rug(c, x0, y0, w, n):
     for j in range(n):
         for i in range(w): h.tile('mn_rug%s_%s' % (c, (('n' if j == 0 else 's' if j == n - 1 else '') + ('w' if i == 0 else 'e' if i == w - 1 else '')) or 'c'), (x0 + i, y0 + j))
-h.house('lb_lab', 11, 11); h.house('lb_pc', 9, 21); h.house('blue_mart', 17, 21); h.house('lb_t6a', 31, 20); h.house('sp_pots', 39, 19); h.house('sp_bake', 33, 38); h.house('sp_cloth', 41, 35)
-h.put('pf_minemouth', 35, 5); h.put('pf_minemouth', 7, 36); h.put('th_c', 36, -4); h.put('lb_t5a', 43, -5); h.put('th_ag', 45, 26)                                        # the tombs, the Dig; and the people who live up on the rock
+for n, x, y in (('ga28', 11, 11), ('ap_pcred', 9, 21), ('gl_martblue', 17, 21),                        # Sahar's dome
+                ('td6', 31, 20), ('td0', 39, 19), ('hg85', 33, 38), ('td3', 41, 35)): h.house(n, x, y)  # the spice-broker; the potter, and the yard the jars stand in; the oven; the weaver
+h.knock = [(15, 21), (16, 21), (18, 21), (31, 20), (39, 19), (33, 38), (41, 35)]
+h.put('pf_minemouth', 35, 5); h.put('pf_minemouth', 7, 36); h.put('hg85', 36, -4); h.put('dp100', 41, -4)                                        # the tombs, the Dig; and the people who live up on the rock
 ch = [K.P1('st_chalk%d' % k) for k in range(3)]; h.raws += [q for x in range(23, 27) for q in ((0, x, 21, DIRT), (1, x, 21, ch[0 if x == 23 else 2 if x == 26 else 1]), (2, x, 21, 505))]      # the cistern has a rung showing too
 put(('pf_signpost', 20, 36), ('pf_signpost', 15, 10), ('pf_signpost', 21, 19), ('pf_signpost', 31, 8), ('pf_signpost', 39, 37),
     # the top street
@@ -55,12 +61,12 @@ put(('pf_signpost', 20, 36), ('pf_signpost', 15, 10), ('pf_signpost', 21, 19), (
     ('mn_tea', 19, 15), ('hb_rugline2', 31, 12), ('pf_p_awning', 17, 13), ('pf_p_awning', 28, 11), ('mn_tea', 28, 13),
     # the market.  Spice and silk at the water, then cloth, then pots, then whatever's left
     ('wr_sacks', 24, 18), ('hb_keg', 22, 18), ('pf_stall3', 27, 24), ('pf_stall0', 23, 25), ('hb_barrels', 29, 25), ('hb_barrel2', 28, 26), ('pf_stall4', 37, 24), ('hb_tables', 40, 24),
-    ('pf_p_awning', 34, 14), ('pf_p_awning', 37, 14), ('lm_washline', 34, 16), ('pf_p_awning', 34, 18), ('pf_p_awning', 37, 18), ('hb_barrel', 38, 18), ('hb_boxes', 43, 18),
-    ('pf_pcsign', 14, 20), ('pf_wagon', 10, 26), ('wr_supply', 14, 25), ('hb_boxes', 13, 26), ('fw_brazier', 3, 18), ('fw_brazier', 3, 24), ('hb_barrel2', 3, 25),
+    ('pf_p_awning', 35, 15), ('pf_p_awning', 35, 18), ('wr_sacks', 28, 19),
+    ('pf_pcsign', 14, 20), ('pf_p_awning', 12, 18), ('pf_wagon', 10, 26), ('wr_supply', 14, 25), ('hb_boxes', 13, 26), ('fw_brazier', 3, 18), ('fw_brazier', 3, 24), ('hb_barrel2', 3, 25),
     # the ice step
-    ('pf_stall1', 29, 30), ('hb_crates4', 24, 30), ('pf_sledge', 26, 31), ('hb_washline', 32, 29), ('pf_logbench', 21, 30), ('mn_palm_big', 46, 33), ('x_boulder_sandstone', 46, 25), ('pf_p_awning', 10, 23), ('pf_p_awning', 14, 23), ('lm_stall_c', 32, 24), ('x_boulder_sandstone', 33, 30),
+    ('pf_stall1', 29, 30), ('hb_crates4', 24, 30), ('pf_sledge', 26, 31), ('hb_washline', 32, 29), ('pf_logbench', 21, 30), ('hb_washline', 41, 28), ('hb_dyeline', 37, 28), ('mn_palm_big', 46, 33), ('x_boulder_sandstone', 46, 25), ('pf_p_awning', 10, 23), ('pf_p_awning', 14, 23), ('lm_stall_c', 32, 24), ('x_boulder_sandstone', 33, 30),
     # the lower street
-    ('hb_tables', 27, 37), ('hb_keg', 31, 36), ('hb_barrel', 32, 37), ('pf_lantern', 21, 37), ('pf_lantern', 26, 37), ('pf_lantern', 43, 35), ('wr_bonecart', 14, 36),
+    ('hb_tables', 27, 37), ('hb_keg', 31, 36), ('hb_barrel', 32, 37), ('pf_lantern', 21, 37), ('pf_lantern', 26, 37), ('pf_lantern', 37, 34), ('wr_bonecart', 14, 36),
     # the Dig
     ('cv_frame', 3, 29), ('fw_brazier', 5, 38), ('fw_brazier', 12, 38), ('pf_whalebone', 8, 32), ('pf_whalebone', 9, 32), ('pf_whalebone', 10, 32), ('cv_cart', 4, 40), ('x_boulder_sandstone', 3, 38))
 h.tile('cv_hole', (41, 38), (4, 30))
@@ -79,7 +85,7 @@ L('DONPHAN', 9, 27, 'stands', face='left', why='in the shafts since dawn, and th
 L('GOGOAT', 24, 38, 'walks', path=[(24, 33), (18, 30), (18, 26)], face='up', why='milk for the market, up from the lower street and down again')
 L('SPHEAL', 27, 33, 'sleeps', face='left', why='asleep where the ice used to be'); L('SWINUB', 30, 32, 'stands', face='down', why='standing in the puddle, looking at it')
 L('DACHSBUN', 35, 39, 'sleeps', face='left', why='against the bakery wall, because it\'s warm even before the embers are lit'); L('FIDOUGH', 34, 39, 'stands', face='up', why='hers, waiting for the first loaf')
-L('LEAVANNY', 38, 37, 'stands', face='right', why='pegs out the weaver\'s linen'); L('CUBONE', 7, 33, 'stands', face='right', why='sits by the ribs all day')
+L('LEAVANNY', 42, 37, 'stands', face='left', why='the weaver\'s; has just pegged out two lines of linen behind the house and is looking for the basket'); L('CUBONE', 7, 33, 'stands', face='right', why='sits by the ribs all day')
 L('DRILBUR', 9, 30, 'stands', face='down', why='Sahar\'s, digging to a string line'); L('DRILBUR', 5, 32, 'stands', face='down', why='Sahar\'s, and off the line')
 L('TAILLOW', 22, 16, 'flies', path=[(30, 14), (36, 20), (26, 25), (18, 24)], face='right', why='in and out under the sails'); L('TAILLOW', 38, 21, 'flies', path=[(30, 26), (20, 20), (30, 17)], face='left', why='after the other one')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

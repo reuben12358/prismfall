@@ -31,7 +31,7 @@ events:
     Banner: Silkwood Blossom & Emerald Leaf.'
 - type: sign
   name: Isenmar Pavilion
-  at: [9, 31]
+  at: [9, 30]
   post: false
   text: 'PAVILION II — KINGDOM OF ISENMAR (Rimeholt · Ebbmouth).
 
@@ -80,7 +80,7 @@ events:
     West Reception Hall: Grounds Ladder Registry & Sovereign''s Hospitality.'
 - type: sign
   name: Crownhaven Host Pavilion E
-  at: [41, 8]
+  at: [42, 8]
   post: false
   text: 'PAVILION VIII — GRAND CAPITAL OF CROWNHAVEN (ACCORD HOST).
 

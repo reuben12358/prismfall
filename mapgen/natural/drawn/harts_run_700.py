@@ -1,7 +1,8 @@
 """The Hart's Run (700).  The idea: a white hart cut into the hill, as long as the hill is, and the gallop goes past its feet in one long curve, out of the west and away to Verdance.  Below
 that the downs drop to the river, and the river goes nearly all the way round a meadow before it remembers where it was going.  0 the river, 4 the run, 8 the hart's hill.
 Small places: the chalk being whitened, by a Smeargle with a heap of it at the hart's back foot; the keeper's kennel under the bank; the last straight of the gallop, with a rail each side and a post to
-finish at; and the dam, where the river's been made to wait."""
+finish at; and the dam, where the river's been made to wait.
+BUILT OF (Briar, 2027-01-02): next to nothing, it's a racecourse.  The keeper's hut is log.  ITS OWN BUILDING is the pair of white pavilions, one at each end of the hill, where the Court comes up to watch the hunt without getting its feet wet."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -36,7 +37,7 @@ d.area('.', (10, 57), (18, 54), (30, 52), (44, 50), (66, 50), (84, 51), (98, 54)
 d.run('~', 5, (103, 74), (98, 69), (91, 64), (86, 58), (78, 55), (71, 53), (63, 55), (55, 53), (49, 55), (44, 58), (40, 64), (36, 74), off='')
 # ---- the gallop, and the ways up and down off it
 d.run('_', 4, (-4, 34), (12, 34), (24, 36), (42, 38), (60, 39), (76, 38), (90, 35), (104, 33), (118, 33), (144, 34), off='~')
-d.run('_', 3, (44, 38), (44, 20), off='~'); d.run('_', 2, (44, 21), (41, 21), off='~'); d.run('_', 3, (97, 35), (97, 18), off='~'); d.run('_', 2, (97, 18), (101, 17), off='~'); d.run('_', 3, (117, 34), (117, 58), off='~')
+d.run('_', 3, (44, 38), (44, 20), off='~'); d.run('_', 2, (44, 21), (41, 21), (41, 20), off='~'); d.run('_', 3, (97, 35), (97, 18), off='~'); d.run('_', 2, (97, 18), (101, 17), (101, 16), off='~'); d.run('_', 3, (117, 34), (117, 58), off='~')
 d.run('_', 3, (16, 74), (16, 64), (20, 60), (30, 59), (62, 60), (84, 61), (100, 59), (117, 58), (118, 66), (118, 74), off='~')
 # ---- long grass, cut away wherever the horses go
 d.area('v', (0, 37), (10, 38), (22, 40), (34, 42), (36, 45), (22, 45), (10, 42), (0, 40), on='.'); d.area('v', (9, 29), (20, 30), (31, 30), (30, 33), (24, 33), (14, 31), on='.'); d.area('"', (47, 30), (61, 30), (59, 33), (54, 35), (49, 34), on='.'); d.area('"', (77, 31), (86, 30), (93, 30), (90, 32), (84, 33), on='.')
@@ -59,7 +60,7 @@ h.settle(); h.flight(43, 25, 3, 4, 'chalk'); h.flight(96, 25, 3, 4, 'chalk'); h.
 h.planks(39, 58, 49, 60, 'pier'); h.planks(82, 60, 94, 62, 'pier')
 for x, y in ((56, 33), (108, 42), (128, 41), (8, 38), (72, 66), (54, 67), (92, 10), (106, 19), (36, 22), (26, 55), (106, 62), (124, 58), (84, 43)): h.tree('nt_blossom', x, y)
 # ---- the hunt's two stands, one at each end of the hill, and somewhere to sit between them with your back to the hart
-for n, x, y in (('gt_tower', 39, 14), ('gt_tower', 100, 10), ('pf_stonebench', 62, 23), ('pf_stonebench', 74, 23)): h.put(n, x, y)
+for n, x, y in (('gazebo', 38, 11), ('gazebo', 98, 7), ('pf_stonebench', 62, 23), ('pf_stonebench', 74, 23)): h.put(n, x, y)
 # ---- whitening the hart: fresh chalk from the pit, a sledge to bring it on, a tub to mix it in
 for n, x, y in (('hb_salt0', 85, 19), ('hb_salt1', 87, 21), ('pf_sledge', 85, 22), ('hb_barrel2', 84, 17)): h.put(n, x, y)
 # ---- the hunt-keeper's kennel, its back in the bank

@@ -3,6 +3,9 @@
 One sentence: one enormous tree came ashore here, and a capital city moved into it.
 The big thing: the tree, lying where it stopped.  Its roots are in the west, and you come in from the Atoll underneath them.  Its trunk is the city wall and the high street.  One limb still points north and that's the way to the Observatory; the rest of its crown is out in the sea in the east, and it's in leaf.
 Everything else washed up against it afterwards: the sand, the soil, the logs, the people.
+What it's built of: the tree.  They cut their boards out of the limb that broke, so the two best houses are the colour of the trunk they stand under; the people who came later made do with bark, dark boards and thatch.  Nobody has ever
+carried a stone here but the one the anchor stands on.
+What nobody else has: the Prism Pavilion, on top of the trunk, on legs, because a tree isn't flat.
 Heights: 0 the lower town, in its lee; 4 the top of the trunk; 2 the limbs."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -52,19 +55,19 @@ def footing(x0, y0, x1, y1): h.raws.extend([(z, x, y, t) for y in range(y0, y1 +
 footing(18, 5, 28, 15); footing(41, 8, 47, 13)
 # ---- the high street, along the top of the trunk
 for n, x, y in (('sh_big', 18, 5), ('pf_signpost', 29, 19), ('pf_planter1', 30, 17), ('pf_planter2', 18, 18),                                   # the Prism Pavilion
-                ('pf_logbench', 43, 15), ('pf_logbench', 48, 15), ('hb_lamp2', 42, 15), ('hb_lamp2', 51, 15), ('sh_cot', 40, 7), ('th_ak', 10, 12), ('pf_well', 16, 14), ('hb_washline', 13, 17),                                   # the Director's court
+                ('pf_logbench', 43, 15), ('pf_logbench', 48, 15), ('hb_lamp2', 42, 15), ('hb_lamp2', 51, 15), ('sh_cot', 40, 7), ('hg56', 9, 12), ('pf_well', 16, 14), ('hb_washline', 13, 17),                                   # the Director's court
                 ('pf_g_tree6', 54, 5),                                   # the one shoot that came up again
                 ('pf_wlamp', 33, 2), ('pf_wlamp', 38, 2), ('pf_wlamp', 33, 19), ('pf_wlamp', 38, 19),
                 # the lower town
-                ('pf_pcsign', 18, 41), ('cu_mart', 54, 30), ('sp_inn', 25, 26), ('sp_chand', 41, 26), ('th_ap', 48, 27), ('wh_d', 43, 37), ('sh_small', 25, 40), ('cu_cot', 60, 34),
+                ('gl_martblue', 54, 32), ('mm18', 23, 25), ('mm20', 41, 25), ('gl_flat1', 47, 28), ('gl_cot', 43, 37), ('sh_small', 25, 40), ('hg59', 60, 34),
                 ('pf_anchor', 35, 30), ('pf_stall3', 31, 36), ('pf_stall1', 40, 36), ('pf_signpost', 31, 44), ('pf_minemouth', 30, 24),
                 ('hb_crane', 38, 43), ('pf_beacon', 15, 49), ('pf_beacon', 21, 49), ('pf_beacon', 50, 49), ('pf_beacon', 56, 49), ('cv_drift', 9, 48), ('nt_log', 65, 45), ('hb_boat1', 28, 50), ('hb_boat3', 45, 51), ('x_boulder_basalt', 0, 33), ('x_boulder_basalt', 0, 40)): h.put(n, x, y)
-h.house('red_cot', 14, 42); h.planks(35, 46, 36, 53, 'pier'); h.planks(17, 18, 33, 20, 'pier'); h.planks(34, 0, 37, 21, 'pier'); h.planks(38, 18, 42, 20, 'pier'); h.planks(43, 17, 51, 20, 'pier')
+h.house('ap_pcred', 14, 42); h.doorways += [(26, 13), (43, 13), (11, 16), (56, 35), (27, 32), (43, 32), (50, 32), (46, 44), (63, 38)]; h.planks(35, 46, 36, 53, 'pier'); h.planks(17, 18, 33, 20, 'pier'); h.planks(34, 0, 37, 21, 'pier'); h.planks(38, 18, 42, 20, 'pier'); h.planks(43, 17, 51, 20, 'pier')
 # ---- the crown, out in the sea, in leaf
 h.trees('tr_oak2', (62, 9), (68, 3), (65, 14), (71, 14), (69, 17), (60, 21), (66, 26)); h.trees('nt_teal_b', (65, 6), (71, 0), (66, 9), (68, 14), (66, 18), (63, 24), (68, 29), (64, 28))
 # ---- what grows on a fallen trunk grows in a line
 h.trees('tr_pine', (48, 10), (50, 10), (52, 11), (14, 13), (30, 12), (8, 15)); h.trees('nt_teal_b', (30, 15),)
-h.trees('tr_oak2', (3, 41), (8, 44), (63, 45), (50, 45)); h.trees('nt_teal_b', (23, 34), (8, 34))
+h.trees('tr_oak2', (59, 30), (3, 41), (8, 44), (63, 45), (50, 45)); h.trees('nt_teal_b', (23, 34), (8, 34))
 # ---- the harbour's full of logs
 for x, y in ((27, 52), (29, 53), (31, 51), (32, 54), (26, 54), (38, 52), (40, 53), (42, 54), (39, 54), (41, 51), (43, 52), (30, 55), (45, 54), (37, 51), (2, 50), (5, 52), (8, 54), (10, 52), (3, 54), (62, 52), (65, 50), (67, 53), (63, 54), (69, 47), (70, 42), (17, 3), (21, 5), (24, 2), (12, 6), (47, 3), (51, 5), (45, 6), (54, 2), (1, 15)): h.put('nt_log', x, y)
 # ---- the palisade
@@ -73,7 +76,7 @@ for y, x0, x1 in ((46, 5, 10), (47, 11, 15), (46, 23, 33), (46, 41, 42), (46, 57
 h.raws += [(1, 2, 19, sea), (1, 66, 21, sea)] + [(2, x, y, K.P1('cv_window')) for x, y in ((24, 23), (26, 24), (41, 24), (43, 23), (47, 24), (49, 23), (52, 24), (18, 24))]
 # ---- the wood yard, the kitchen gardens, and round the doors
 for n, x, y in (('nt_log', 19, 36), ('nt_log', 21, 36), ('nt_log', 20, 37), ('nt_log', 22, 37), ('pf_sledge', 24, 38), ('hb_plank', 18, 39), ('nt_stump', 26, 36),
-                ('pf_planter0', 50, 33), ('pf_planter3', 26, 34), ('hb_barrels', 47, 31), ('hb_boxes2', 58, 36), ('nt_bush1', 12, 43), ('nt_bush1', 17, 42), ('pf_logbench', 33, 35), ('pf_logbench', 38, 35),
+                ('pf_planter0', 50, 33), ('pf_planter3', 28, 34), ('hb_washline', 18, 28), ('hb_barrel2', 21, 30), ('hb_cask', 21, 28), ('pf_hayrick', 14, 30), ('hb_dyeline', 54, 28), ('hb_barrel2', 53, 30), ('hb_barrels', 47, 31), ('hb_boxes2', 58, 36), ('nt_bush1', 12, 43), ('nt_bush1', 17, 42), ('pf_logbench', 33, 35), ('pf_logbench', 38, 35),
                 ('cv_fung0', 12, 21), ('cv_fung1', 10, 23), ('cv_fung0', 13, 27), ('cv_fung1', 17, 26), ('cv_fung0', 54, 25), ('nt_fern0', 9, 21), ('nt_fern1', 14, 19), ('nt_fern0', 57, 17), ('nt_fern1', 60, 16), ('nt_fern0', 40, 15), ('nt_fern0', 31, 27), ('nt_fern1', 24, 27)): h.put(n, x, y) if K.STAMPS[n]['w'] * K.STAMPS[n]['h'] > 1 else h.tile(n, (x, y))
 h.tile('tg_lime', *[(x, 42) for x in range(56, 62)], *[(x, 44) for x in range(56, 62)]); h.tile('tg_gold', *[(x, 43) for x in range(57, 61)])
 for i, (x, y) in enumerate(((49, 34), (50, 34), (51, 34), (52, 34), (11, 44), (12, 44), (10, 44), (16, 44), (61, 42 - 1), (62, 41), (63, 41), (41, 33), (42, 34), (24, 35), (25, 35), (33, 28), (39, 28), (33, 29), (39, 29))): h.tile((5638, 5650, 5646)[i % 3], (x, y))

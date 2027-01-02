@@ -33,7 +33,7 @@ def furnish(mid, doors, signs):
             k = (int(m[1]), int(m[2])); to = doors.get(k)
             if to is None: continue
         elif b.startswith('- type: sign') and n in left: to = left.pop(n)
-        out.append(re.sub(r'(?m)^  at: *\[ *\d+, *\d+ *\]', '  at: [%d, %d]' % to, b, count=1) if to else b)
+        out.append(re.sub(r'(?m)^  at: *(?:\[ *\d+, *\d+ *\]|\n  *- *\d+\n  *- *\d+$)', '  at: [%d, %d]' % to, b, count=1) if to else b)
     if left: raise SystemExit('no such sign on %d: %s' % (mid, ', '.join(left)))
     E = []; beside = dict(((tuple(q), nb) for q, nb in a['beside'])); must = a['must']
     for x, y, kind, n, g in a['events']:
@@ -50,7 +50,9 @@ def shut_doorways(h, out, events):
     for x, y in getattr(h, 'doorways', ()):
         if (x, y) not in live and 0 <= x < out.shape[2] and 0 <= y < out.shape[1]:
             for L in {id(h.out): h.out, id(out): out}.values():
-                if L[2, y, x] != 505: L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505
+                if L[2, y, x] != 505:
+                    if L[2, y, x] and L[1, y, x]: L[0, y, x] = L[1, y, x]                     # a door two sheets deep: the lower one goes under, or the grass shows through
+                    L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505
 
 
 def painted(h):
@@ -62,6 +64,7 @@ def painted(h):
 
 def put(mid, force=False):
     f = glob.glob(os.path.join(_M, 'natural', 'drawn', '*_%d.py' % mid))[0]; m = importlib.import_module(os.path.basename(f)[:-3]); h = m.h; out = h.paint(); import house_swap; out = house_swap.at_home(out, mid)
+    import rooms, tall; out = tall.raise_(rooms.dress(out, mid))                                  # a room's real walls and floors; what stands higher than the coded thing it took the place of
     mv, new = getattr(m, 'MOVED', None), getattr(m, 'NAME', None)
     if (mv or new) and '_oa_' not in ''.join(spec(mid)): raise SystemExit('%d moves or renames things, and only the side caves may (their specs are ours, no story layer reads them)' % mid)
     doors, signs = getattr(m, 'DOORS', None), getattr(m, 'SIGNS', None); text, a = furnish(mid, doors, signs) if doors is not None or signs else (None, None)

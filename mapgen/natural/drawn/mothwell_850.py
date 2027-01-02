@@ -1,12 +1,15 @@
 """Mothwell (850).
 What you'd tell a friend: it's a well.  The roof of the underground river fell in once, and there's a town at the bottom of the hole; grass grows in one round patch, where the light gets down, and at dusk the moths come down it.
 The one big thing: the hole.  Rock all the way round, five lines of it, and black beyond; the river comes in out of the dark on one side, goes wide in the middle, and leaves under the trees on the other.
-What they live on: silk.  It's wound on the top ledge, dyed on the next, sold in the Guild with the coloured front, and shipped to Nadir from the quay for ore and fish.
+What they live on: silk.  It's wound on the top ledge, dyed on the next, sold in the Guildhall with the great window, and shipped to Nadir from the quay for ore and fish.
 What they hang out to dry: that.  Red, blue and yellow along the brink, where you see it from the river.
 Where everyone passes: the big lamp at the head of the middle bridge, and so do the moths.
 What's behind the houses: the wall of the well, with cocoons up it.
 Where the town gives up: the river's end on the left.  Two lamps nobody goes to light any more, and then the dark.
 Small places: the hay barn, and a dent in the hay with a Munchlax in one corner of it; the lantern pool and its ring of Morelull; the boatyard under the cliff; the gardener's turnips; strings of lanterns from bridge to bridge.
+BUILT OF (Briar, 2027-01-02): timber, every stick of it floated down the river, because nothing grows here to cut: pale logs for the people who came from Elowen, black frames for the ones who came up from Nadir.  Every window's lit,
+all day, and that's half of why the moths come.
+ITS OWN BUILDING: the Silk Guildhall (gl_hall), dead above the middle bridge, with its back up the wall of the well and a window in it three floors high, so the weavers get what light there is.
 Heights: 0 the river and its banks, 3 the ledge with the houses, 6 the spinner's.  Tileset 57 instead of 53, for the Blindwater's own water (the next map up the river has it)."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -21,12 +24,12 @@ d.run('~', 3, (20.5, -2), (20.5, 27), off=''); d.area('~', (58, 45), (62, 45), (
 # ---- where people walk
 S = lambda w, *p: d.run('_', w, *p, on='.')
 S(2, (62, 17), (59, 17)); S(3, (-2, 23.5), (12, 23), (30, 22.5), (33, 23.5), (43, 23.5), (47, 22.5), (60, 23.5), (76, 23.5)); S(2, (12, 17), (30, 17), (36, 17.5), (44, 17), (61, 17)); S(5, (37.5, 24), (37.5, 40)); S(4, (37.5, 38), (37, 57)); S(3, (15.5, 24), (15.5, 38)); S(3, (58.5, 24), (58.5, 38))
-S(3, (12, 38), (24, 38), (36, 37.5), (50, 38), (60, 38)); S(2, (15, 38), (18, 43), (18, 49), (13, 49)); S(2, (36, 49), (31, 49)); S(2, (38, 50), (45, 50)); S(2, (58, 38), (56, 42), (56, 46)); S(2, (53, 10), (53, 17)); d.area('_', (31, 36), (44, 36), (46, 39), (43, 42), (32, 42), (29, 39), on='.')
+S(3, (12, 38), (24, 38), (36, 37.5), (50, 38), (60, 38)); S(2, (15, 38), (18, 43), (18, 49), (13, 49)); S(2, (36, 52), (28, 52)); S(2, (38, 50), (45, 50)); S(2, (58, 38), (56, 42), (56, 46)); S(2, (53, 10), (53, 17)); d.area('_', (31, 36), (44, 36), (46, 39), (43, 42), (32, 42), (29, 39), on='.')
 G = lambda k, *p: d.area(k, *p, on='.')
-G('y', (19, 41), (23, 39.5), (28, 41), (29, 45), (27, 49), (22, 51), (19, 49)); G('y', (8, 42), (10, 40), (11, 43), (11, 47), (9, 46)); G('l', (50, 47), (54, 47), (57, 48), (59, 51), (56, 52), (51, 51)); G('l', (62, 39), (66, 38), (68, 41), (66, 46), (64, 45), (63, 42)); G('l', (47, 41), (52, 39.5), (54, 41), (52, 44), (49, 43)); G('v', (68, 32), (75, 31), (75, 33), (71, 35), (68, 37)); G('l', (24, 35), (31, 35), (30, 36), (24, 36))
+G('y', (19, 41), (22, 39.5), (25, 41), (25.5, 45), (25, 49), (22, 51), (19, 49)); G('y', (8, 42), (10, 40), (11, 43), (11, 47), (9, 46)); G('l', (50, 47), (54, 47), (57, 48), (59, 51), (56, 52), (51, 51)); G('l', (62, 39), (66, 38), (68, 41), (66, 46), (64, 45), (63, 42)); G('l', (47, 41), (52, 39.5), (54, 41), (52, 44), (49, 43)); G('v', (68, 32), (75, 31), (75, 33), (71, 35), (68, 37)); G('l', (24, 35), (31, 35), (30, 36), (24, 36))
 COVER = d.text()
 KEY = dict(y='tg_gold', l='tg_lime', v='tg_violet')
-h = Sketch(74, 56, 57, rock('moss'), "0-55| 0", COVER, KEY, water=('auto', 'Cave Pool', 'pf'), roads=[('patch', 'E_floorpatch_'), ('patch', 'L_floorpatch_')], steps='moss')
+h = Sketch(74, 56, 57, rock('moss'), "0-55| 0", COVER, KEY, water=('auto', 'Cave Pool', 'pf'), roads=[('street', 'slate'), ('patch', 'L_floorpatch_')], steps='moss')
 # ---- heights.  0 the river and its banks, 3 the ledge with the houses, 6 the spinner's; then the wall, from wherever you're standing, and the dark
 g = h.c != 'X'; g[:9, 19:22] = False
 for i in range(3): edge(h, 3 - i, (0, 17 + i), (11 + i, 18 + i), (30 - i, 19 + i), (43 + i, 18 + i), (62 + i, 10 + i))
@@ -42,9 +45,12 @@ for b in ((14, 25, 16, 33), (35, 25, 39, 35), (57, 25, 59, 33), (18, 21, 22, 24)
 h.raws += [(0, int(x), int(y), K.P1('L_floorpatch_00')) for y, x in np.argwhere((far == 1) & ~DAY & (h.c != '~'))]                      # and under the foot of the wall
 DECK = np.zeros((56, 74), bool)
 for a, b, c, e, _ in h.boards: DECK[b:e + 1, a:c + 1] = True
-h.road(('patch', 'L_floorpatch_'), np.isin(h.c, list('.yl')) & ~DAY & g); h.raws += [(0, int(x), int(y), K.P1('L_floorpatch_00')) for y, x in np.argwhere(g & ~DECK & ~DAY & (h.c != '~') & ~ND.binary_dilation(DAY & np.isin(h.c, list('.ylv')), np.ones((3, 3))))]
+h.road(('patch', 'L_floorpatch_'), np.isin(h.c, list('.yl')) & ~DAY & g & ~h.box(30, 8, 38, 12)); h.raws += [(0, int(x), int(y), K.P1('L_floorpatch_00')) for y, x in np.argwhere(g & ~DECK & ~DAY & (h.c != '~') & ~ND.binary_dilation(DAY & np.isin(h.c, list('.ylv')), np.ones((3, 3))))]
 # ---- houses
-for q in (('red_care', 26, 15), ('th_ak', 15, 15), ('th_an', 32, 15), ('sp_cloth', 47, 14), ('th_q', 59, 15), ('wh_i', 13, 47), ('sp_bake', 31, 47), ('th_aj', 45, 48)): h.house(*q)
+for q in (('ap_pcred', 26, 15), ('gl_flat1', 14, 15), ('gl_hall', 35, 14), ('sh_cot', 59, 15), ('tl2', 13, 47), ('gl_ell', 28, 47), ('sh_cot', 46, 48)): h.house(*q)
+DOORS = {(15, 15): (14, 15), (32, 15): (35, 14), (47, 14): (59, 15), (13, 47): (13, 47), (31, 47): (28, 47), (45, 48): (46, 48)}
+h.raws = [t for t in h.raws if not (t[0] == 0 and 31 <= t[1] <= 37 and 8 <= t[2] <= 12)]                                     # the Guildhall's own floorboards, not the river's
+WAIVE = ((31, 48),)                                                               # the old bakery's doorstep: it's the tea-table now
 P = K.P1; T = lambda n, *q: [h.tile(n, p) for p in q]
 def put(*q):
     for n, x, y in q: h.put(n, x, y)
@@ -61,20 +67,20 @@ for a, b, y in ((17, 34, 28), (40, 56, 30)):
 # ---- the lamp they all come to
 put(('pf_beacon', 38, 21))
 # ---- silk.  It's wound at the top, dyed on the ledge, and hung out along the brink
-put(('pf_p_loom', 61, 1), ('gw_spool', 64, 5), ('gw_spool', 46, 3), ('gw_rack', 48, 1), ('gw_rack', 55, 1), ('gw_rack', 49, 12), ('gw_rack', 54, 11), ('gw_rack', 54, 13), ('gw_spool', 50, 14), ('hb_dyeline', 37, 13))
-T('pf_p_vat_r', (38, 11)); T('pf_p_vat_b', (40, 12)); T('pf_p_vat_y', (41, 14))
+put(('pf_p_loom', 61, 1), ('gw_spool', 64, 5), ('gw_spool', 46, 3), ('gw_rack', 48, 1), ('gw_rack', 55, 1), ('gw_rack', 49, 12), ('gw_rack', 54, 11), ('gw_rack', 54, 13), ('gw_spool', 50, 14), ('hb_dyeline', 42, 11))
+T('pf_p_vat_r', (43, 14)); T('pf_p_vat_b', (45, 14)); T('pf_p_vat_y', (47, 14))
 for x, c in zip(range(31, 43), ('post', 'r0', 'r1', 'b0', 'b1', 'post', 'y0', 'y1', 'r0', 'b1', 'y0', 'post')): h.tile('dl_' + (c if c == 'post' else 'cloth_' + c), (x, 18))
-for x, y in ((25, 5), (28, 4), (32, 6), (36, 4), (39, 6), (43, 5), (12, 7), (16, 6), (62, 8), (58, 8)):                                 # cocoons, up the wall, where it's warm and nobody can reach
+for x, y in ((25, 5), (28, 4), (43, 5), (12, 7), (16, 6), (62, 8), (58, 8)):                                 # cocoons, up the wall, where it's warm and nobody can reach
     S_ = K.STAMPS['gw_cocoons']; h.raws += [(2, x, y + j, max(int(S_['layers'][z][j][0]) for z in range(3))) for j in (0, 1)]
 h.raws += [(2, x, y, P('cv_shelf')) for x, y in ((9, 12), (13, 8), (7, 15), (30, 7), (47, 8), (66, 12), (4, 18))]
 # ---- the hay barn, the ricks, and the dent
-put(('pf_hayrick', 19, 43), ('pf_hayrick', 23, 41), ('pf_hayrick', 24, 45), ('pf_hayrick', 22, 47), ('pf_hayrick', 26, 43), ('hb_barrel', 17, 40))
+put(('pf_hayrick', 19, 43), ('pf_hayrick', 23, 41), ('pf_hayrick', 24, 45), ('pf_hayrick', 22, 47), ('pf_hayrick', 20, 48), ('hb_barrel', 17, 40))
 # ---- the gardener's turnips
 T('mn_trough_l', (25, 39), (28, 39)); T('mn_trough_r', (26, 39), (29, 39)); T('mn_soil', (27, 39)); T('gr_clover0', (23, 38), (30, 41)); T('gr_clover1', (24, 37), (28, 36))
 # ---- the square
-put(('pf_signpost', 33, 39), ('pf_signpost', 21, 15), ('pf_logbench', 41, 37), ('pf_logbench', 36, 42), ('pf_well', 43, 39), ('wr_sacks', 35, 46), ('hb_crates4', 31, 49), ('hb_barrel', 30, 46), ('hb_washline', 47, 45), ('fw_wood', 47, 47), ('hb_barrel2', 43, 46), ('pf_planter0', 48, 49))
+put(('pf_signpost', 33, 39), ('pf_signpost', 21, 15), ('pf_logbench', 41, 37), ('pf_logbench', 36, 42), ('pf_well', 43, 39), ('wr_sacks', 25, 51), ('hb_washline', 51, 45), ('nt_log', 51, 48), ('hb_barrel2', 42, 47), ('pf_planter0', 48, 49))
 # ---- the quay: what goes down to Nadir and what comes back
-put(('hb_fish', 47, 21), ('hb_barrel2', 45, 20), ('hb_boxes', 30, 23), ('hb_boat1', 27, 26), ('hb_boat3', 48, 26), ('hb_boat4', 65, 16), ('hb_boat2', 66, 13), ('hb_boat2', 68, 28), ('hb_shed', 64, 11), ('fw_wood', 67, 19), ('hb_post1', 26, 24), ('hb_post1', 64, 27))
+put(('hb_fish', 47, 21), ('hb_barrel2', 45, 20), ('hb_boxes', 30, 23), ('hb_boat1', 27, 26), ('hb_boat3', 48, 26), ('hb_boat4', 65, 16), ('hb_boat2', 66, 13), ('hb_boat2', 68, 28), ('hb_shed', 64, 11), ('nt_log', 67, 19), ('hb_post1', 26, 24), ('hb_post1', 64, 27))
 # ---- the lantern pool
 h.raws += [(2, x + i, y + j, K.STAMPS['pf_glow']['layers'][2][j][i]) for x, y in ((59, 46), (61, 47), (60, 45), (62, 46)) for i in (0, 1) for j in (0, 1)]
 T('cv_fung1', (56, 44), (57, 43), (63, 43), (65, 45), (56, 48), (58, 50), (62, 50), (64, 49)); T('cv_fung0', (55, 46), (60, 43), (65, 47), (60, 50)); put(('pf_stonebench', 61, 43))
@@ -94,7 +100,7 @@ L('WURMPLE', 60, 5, 'walks', [(54, 5)], face='left', why='next year\'s, going ro
 L('LEAVANNY', 56, 15, 'stands', face='left', why='does the hems. The Guild would shut without her')
 L('ARIADOS', 52, 13, 'stands', face='left', why='spins as well, by the yard, and isn\'t in the Guild. There have been words')
 L('LILLIPUP', 40, 38, 'stands', face='up', why='has barked at every one of them so far tonight. There have been nine hundred')
-L('FIDOUGH', 33, 50, 'stands', face='down', why='the baker\'s. It is not for sale and people keep asking')
+L('FIDOUGH', 30, 51, 'stands', face='down', why='the baker\'s. It is not for sale and people keep asking')
 L('MUNCHLAX', 22, 45, 'sleeps', face='left', why='has moved into one corner of the dent'); L('BURMY', 19, 45, 'stands', why='in hay'); L('BURMY', 49, 15, 'stands', face='down', why='in somebody\'s best silk')
 L('BUNNELBY', 27, 40, 'bolts', face='up', why='it wasn\'t a turnip')
 L('SHIINOTIC', 65, 44, 'stands', face='left', why='lit when the pool is, and nobody has worked out which of them starts it'); L('MORELULL', 55, 47, 'stands', face='right', why='round the pool, facing in'); L('MORELULL', 59, 50, 'stands', face='up', why='round the pool, facing in'); L('MORELULL', 57, 49, 'stands', face='left', why='round the pool, facing in')

@@ -2,6 +2,7 @@
 1. What it is: a wall right across a valley, three hundred years old, with one gate in it.  You see the wall for the whole length of the road before you get to the gate, and there's a queue.
 2. The one big thing: the wall.  It comes up out of the west cliff, crosses the valley on the edge of a bank and climbs the east side a bay at a time, a tower at every step.  Under it the
    ground is Ashkaar's and red.  Behind it the ground is Elowen's and green.  The brook is the only thing that goes through without stopping.
+   What it's built of: the Dominar's stone, which is the brown of the country it looks out on (stt_), and not one pale block in it: you've been able to tell for a mile whose wall it is.  Square towers, because round ones are for show.
 3. Who lives here: everybody's beasts, standing in line; the Legion's own, asleep, because nothing's ever got past; and two who have never paid.
 4. Small places: the queue, and the one at the back of it; the pilgrims' fire, and one bedroll a long way off from it; the ledger table with the chest; the gap in the wall that somebody sat down in; the
    landing ground up on the spur, and the edge the little ones jump off.
@@ -31,9 +32,6 @@ G('"', (10, 24), (16, 25), (14, 28), (10, 28)); G('"', (33, 29), (41, 31), (39, 
 G('"', (0, 18), (10, 18), (16, 20), (14, 22), (7, 22), (4, 20)); G('"', (28, 11), (38, 13), (40, 16), (30, 16)); G('"', (45, 14), (56, 14), (60, 16), (52, 17), (46, 16)); G('"', (32, 20), (46, 19), (52, 20), (47, 21), (33, 22)); G('"', (70, 12), (80, 13), (80, 15), (71, 16))
 d.area('+', (61, 14), (66, 14), (69, 16), (67, 18), (61, 18), (59, 16)); COVER = d.text()
 KEY = dict(r='tg_rust', c='wf_e00')
-# a yard of the wall, in the Dominar's stone, like the gate.  Four high: battlements, the row they stand on, the face, the foot.  And four yards of it with an iron grille at the bottom, for the brook
-OK = K.STAMPS['gt_wall_e']['layers']; SL = K.STAMPS['gt_sluice_e']['layers']
-for i in range(4): K.STAMPS['ok_wall%d' % i] = dict(w=1, h=4, layers=[[[L[r][i]] for r in (0, 1, 3, 4)] for L in OK]); K.STAMPS['ok_sluice%d' % i] = dict(w=1, h=4, layers=[[[L[r][i] if r < 3 else 0] for r in range(4)] for L in SL])
 h = Sketch(W, H, 53, rock('grey'), "0-61| 0", COVER, KEY, wood=['nt_dark_sh', 'nt_dpine_sh'], wood2={'&': ['x_tree_rust', 'x_pine_rust']}, water=('auto', 'Still water', 'rejuvenation'), roads=[('auto', 'DirtDark', 'rejuvenation'), ('street', 'slate'), ('patch', 'wf_e')], steps='grey', ease=False)
 A = lambda *p: Canvas(W, H, '.').area('#', *p)
 edge(h, 1, (0, 23), (26, 42), (39, 44), (58, 39), (69, 35), (83, 32), (85, 44)); edge(h, 2, (0, 23), (25, 41), (40, 43), (57, 38), (68, 34), (82, 31), (86, 43)); edge(h, 3, (0, 23), (24, 40), (41, 42), (56, 37), (67, 33), (81, 30), (87, 42))
@@ -46,14 +44,30 @@ edge(h, 10, (0, 4), (12, 3), (30, 4), (44, 5), (58, 4), (70, 3), (88, 5), (93, 1
 h.settle(); h.rocky |= h.ht >= 9; h.wild &= h.ht < 9; h.wet &= h.c == '~'
 h.flight(45, 42, 6, 3, 'grey'); h.flight(25, 22, 4, 3, 'grey')
 h.planks(17, 13, 24, 16, 'pier'); h.planks(16, 28, 20, 30, 'pier'); h.planks(14, 50, 28, 52, 'pier')
-# ---- the wall, a bay at a time, a tower wherever it takes a step
-for x0, x1, base in ((9, 21, 41), (25, 38, 39), (57, 66, 36), (69, 73, 32), (76, 78, 32), (81, 87, 29)):
-    for x in range(x0, x1 + 1): h.put('ok_wall%d' % (x % 4) if not (x0 == 9 and 16 < x < 21) else 'ok_sluice%d' % (x - 17), x, base - 3)
-h.raws += [(z, x, 41, t) for x, w in ((17, 16), (18, 0), (19, 0), (20, 24)) for z, t in ((0, h.water + w), (1, SL[1][3][x - 17]), (2, 505))]                 # the grille goes down to the bed: nobody swims under the toll
-h.put('gt_gate6', 42, 29)
-for x, y in ((22, 36), (39, 34), (54, 32), (66, 31), (78, 27)): h.put('gt_tower', x, y)
-for x, base, top in ((22, 41, 36), (24, 39, 36), (39, 39, 34), (56, 36, 32), (66, 36, 31), (68, 32, 31), (78, 32, 27), (80, 29, 27)):                                    # the wall goes on behind the edge of a tower
-    h.raws += [(z, x, y, OK[2 if j < 2 else 1][(0, 1, 3, 4)[j]][x % 4]) for j in range(4) for y in (base - 3 + j,) for z in ((2 if y - top < 1 else 1 if y - top < 3 else 0),)]
+# ---- the wall, a bay at a time, four courses high, a square tower wherever it takes a step
+def stone(n, c, r, x, y):
+    t = max(K.STAMPS[n]['layers'][z][r][c] for z in range(3)); t and h.raws.extend([(1, x, y, t), (2, x, y, 0)])
+for x0, x1, base in ((9, 21, 41), (25, 38, 39), (57, 65, 36), (69, 73, 32), (76, 77, 32), (81, 87, 29)):
+    h.clear(x0, base - 3, x1, base)
+    for x in range(x0, x1 + 1):
+        for j, r in enumerate((0, 1, 1, 2)): stone('stt_wall_w' if x == 76 else 'stt_wall_e' if x == 73 else 'stt_wall_m', 0, r, x, base - 3 + j)          # it has an end either side of the gap
+def tower(x, y, rows):
+    """a square tower as many courses high as it's told"""
+    h.clear(x, y, x + 2, y + len(rows) - 1)
+    h.raws += [(z, x + c, y + j, themes.TINT['street_slate'][0] if z == 0 else 0) for c in range(3) for j in range(len(rows)) for z in (0, 1)]
+    for j, r in enumerate(rows):
+        for c in range(3): stone('stt_tower_sq', c, r, x + c, y + j)
+for x, y in ((22, 36), (39, 34), (54, 32), (66, 31), (78, 27)): tower(x, y, (0, 1, 2, 3, 3, 4))
+# the brook goes under in a low arch, and there's a grille in it down to the bed: nobody swims under the toll
+for x, c in zip(range(16, 22), (0, 1, 2, 2, 3, 4)):
+    for r in (0, 1): h.raws += [(2 if 0 < x - 16 < 5 else 1, x, 40 + r, max(K.STAMPS['stt_arch_flat']['layers'][z][r][c] for z in range(3)))]
+h.raws += [(z, x, y, t) for x in range(17, 21) for y in (40, 41) for z, t in ((0, h.water), (1, K.P1('lm_grate') if y == 41 else 0))] + [(2, x, 41, 505) for x in range(17, 21)]
+# the gate: two towers eight courses high and a flat arch between them, six wide, the way the road comes
+for x in (42, 51): tower(x, 29, (0, 1, 2, 3, 3, 3, 3, 4))
+for x, c in zip(range(45, 51), (1, 2, 2, 2, 2, 3)):
+    h.bit('stt_bridge_land', 0, 0, (x, 32))
+    for r in (0, 1): h.bit('stt_arch_flat', c, r, (x, 33 + r))
+for x, y in ((73, 34), (75, 34), (72, 33)): h.put('stt_rubble', x, y)                               # what fell out of the gap
 for n, x, y in (('pf_signpost', 8, 15), ('pf_signpost', 43, 46), ('hb_tables', 21, 30), ('mn_trunk_open', 21, 32), ('mn_trunk', 22, 32), ('wr_wartent', 25, 27), ('pf_signpost', 28, 30), ('hb_barrel2', 15, 28), ('wr_ban_ash', 31, 28),       # where it's counted
                 ('fw_brazier', 44, 40), ('fw_brazier', 51, 40), ('wr_ban_ash', 42, 38), ('wr_ban_ash', 55, 38), ('hb_posts3', 51, 44), ('hb_posts3', 53, 45), ('hb_posts3', 57, 46),                              # the gate, and the rope you wait behind
                 ('wr_tent_r', 58, 24), ('wr_tent_r', 62, 23), ('wr_rack', 65, 25), ('wr_rack', 66, 25), ('wr_firering', 63, 27), ('mn_dummy', 70, 25), ('mn_dummy', 72, 26), ('wr_supply', 68, 23), ('hb_barrel2', 57, 26),      # the garrison

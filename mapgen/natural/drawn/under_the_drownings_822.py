@@ -4,6 +4,8 @@ The one big thing: the street itself, with everything still where it was: the su
     untied them.  Aurelia's own wall, white with a gold line, holds the quay up; past the last house there's only rock and the dark.
 What made the hole: the town did.  Every wall of it is a house's back, a quay's face or the cliff the town was built against; the only loose end is at the bottom of the street, where the hill came down.
 Who's here: the neighbours.  Nobody's told them it's shut.
+What it's built of: small houses, and every one a different colour, because this was a fishing street and a man had to be able to find his own door from the water in a fog.  It still works.  It's the only colour down here.
+What nobody else has: the sun gate, and the sun it's named for, in the pavement in front of the Customs House.
 Small places: the barge, jammed across a lane where the wave let go of it, and its cargo all the way down to the quay; the fishmonger's, run by the fish; the back gardens, still in rows; the harbour floor, with the boats on it, tied up;
     the shrine behind the gate; the bottom of the street, where it goes on under the hill.
 Heights: 0 the harbour floor, 2 the quay and every street, 4 the Customs House and the gate.
@@ -57,13 +59,24 @@ for x0, x1, y in ((3, 25, 34), (26, 35, 39), (25, 39, 16), (42, 56, 18)):
 T = lambda n, *q: [h.tile(n, p) for p in q]
 def put(*q):
     for n, x, y in q: h.put(n, x, y)
-# ---- the houses.  The windows are lit because a Chinchou or two has moved into every front room
-S = K.STAMPS['hb_boat2']['layers']; n = (0,) + (1,) * 6 + (2,); K.STAMPS['hz_barge'] = dict(w=8, h=2, layers=[[[S[z][j][i] for i in n] for j in (0, 1)] for z in range(3)])
-put(('cv_customs', 27, 1), ('gt_gate4_c', 43, 10))
-for n, x, y in (('th_p', 6, 26), ('th_k', 19, 26), ('th_ab', 24, 26), ('th_aa', 6, 15), ('th_t', 18, 15), ('th_ao', 40, 26), ('th_x', 39, 39), ('th_f', 46, 42), ('th_j', 54, 28), ('th_ac', 57, 38), ('th_an', 59, 46)): h.house(n, x, y)
-h.knock = [(6, 26), (19, 26), (24, 26), (6, 15), (18, 15), (40, 26), (39, 39), (46, 42), (54, 28), (57, 38), (59, 46), (32, 8)]; put(('gt_tower_c', 23, 34)); K.STAMPS['hz_half'] = dict(w=3, h=4, layers=[l[:4] for l in K.STAMPS['th_h']['layers']]); h.put('hz_half', 52, 43)
+# ---- the houses.  Nobody's broken a window; a Chinchou or two has moved into most of the front rooms
+# the Customs House with its tower; the sun gate, two round towers and a flat arch as wide as the stair up to it
+def drum(x, y, rows):
+    for j, r in enumerate(rows):
+        for c in range(3):
+            if any(K.STAMPS['stw_tower_round']['layers'][z][r][c] for z in range(3)): h.bit('stw_tower_round', c, r, (x + c, y + j))
+for x, c in zip(range(45, 51), (0, 1, 2, 2, 3, 4)):
+    h.bit('stw_bridge_land', 0, 0, (x, 14))
+    for r in range(3): h.bit('stw_arch_wide', c, r, (x, 15 + r))
+drum(43, 10, (0, 1, 2, 3, 2, 3, 4, 5)); drum(51, 10, (0, 1, 2, 3, 2, 3, 4, 5)); h.put('stw_tower_round', 23, 34)
+for n, x, y in (('dp38', 32, 8), ('dp64', 6, 15), ('dp45', 18, 15), ('dp29', 6, 26), ('dp35', 19, 26), ('dp44', 24, 26), ('hg50', 40, 26), ('dp80', 39, 39), ('dp65', 46, 42), ('mo19', 54, 28), ('mo18', 57, 38), ('hg59', 59, 46)): h.house(n, x, y)
+h.knock = [(6, 26), (19, 26), (24, 26), (6, 15), (18, 15), (40, 26), (39, 39), (46, 42), (54, 28), (57, 38), (59, 46), (32, 8)]
+for r in range(4):                                                                                  # the last house but one, as far down as you can still see it
+    for c in range(1, 5): h.bit('mo17', c - 1, r, (51 + c, 43 + r)) if any(K.STAMPS['mo17']['layers'][z][r][c - 1] for z in range(3)) else None
 # ---- the barge, and its cargo down the lane, over the quay and into the harbour
-put(('hz_barge', 9, 12), ('hb_crates4', 14, 16), ('hb_barrels', 12, 16), ('hb_boxes', 13, 20), ('hb_barrel2', 16, 22), ('hb_cask', 12, 24), ('hb_barrel', 10, 25), ('hb_barrel2', 12, 39), ('hb_cask', 11, 36)); C4 = K.STAMPS['hb_crates4']['layers']; h.raws += [(2, 11 + i, 12, max(C4[z][0][i] for z in range(3))) for i in range(4)]
+for i, c in enumerate((0, 1, 1, 1, 1, 1, 1, 2)):
+    for r in (0, 1): h.bit('hb_boat2', c, r, (9 + i, 12 + r))
+put(('hb_crates4', 14, 16), ('hb_barrels', 12, 16), ('hb_boxes', 13, 20), ('hb_barrel2', 16, 22), ('hb_cask', 12, 24), ('hb_barrel', 10, 25), ('hb_barrel2', 12, 39), ('hb_cask', 11, 36)); C4 = K.STAMPS['hb_crates4']['layers']; h.raws += [(2, 11 + i, 12, max(C4[z][0][i] for z in range(3))) for i in range(4)]
 T('hb_keg', (14, 23), (11, 28), (10, 38)); T('cv_chain', (11, 14), (10, 15))
 # ---- the quay
 put(('hb_crane', 33, 34), ('hb_boat1', 12, 38), ('hb_boat3', 16, 39), ('hb_boat1', 20, 38), ('hb_boat2', 4, 37)); T('hb_bollard0', (5, 33), (17, 33), (21, 33), (23, 33)); T('hb_bollard1', (11, 33), (27, 38)); T('hb_rope', (12, 37), (17, 38), (21, 37))
@@ -71,7 +84,7 @@ put(('hb_lamp2', 19, 28), ('hb_lamp2', 4, 28), ('hb_lamp2', 27, 34), ('nr_col', 
 # ---- the avenue and the court
 put(('hb_lamp2', 28, 19), ('hb_lamp2', 35, 19), ('pf_stall1', 33, 22), ('lm_statue', 37, 9), ('nr_ruin', 25, 10), ('nr_col', 26, 13), ('nr_col', 38, 13), ('nr_colfall', 35, 13))
 # ---- behind the gate
-put(('pf_shrine', 53, 9), ('nr_col', 51, 9), ('nr_col', 57, 8), ('nr_col', 46, 8))
+put(('pf_shrine', 53, 9), ('nr_col', 49, 7), ('nr_col', 57, 8), ('nr_col', 46, 8))
 # ---- the street
 put(('hb_lamp2', 50, 23), ('hb_lamp2', 43, 27), ('hb_lamp2', 50, 33), ('hb_lamp2', 53, 40), ('hb_washline', 37, 42), ('pf_well', 41, 42))
 # ---- the hill
@@ -79,7 +92,7 @@ put(('ck_boulder', 50, 45), ('ck_boulder', 47, 44))
 SUN = K.STAMPS['lm_sun']['layers']; h.raws += [(1, 30 + i, 10 + j, max(SUN[z][j][i] for z in range(3))) for i in range(5) for j in range(5)]
 # ---- daylight, straight down, and what the lamps make of the pavement
 h.raws += [(2, x, y, P('lm_veil%d' % ((x + y) % 3))) for x, y in ((30, 31), (31, 31), (32, 31), (31, 32), (32, 32), (33, 32), (32, 33), (33, 33), (30, 30), (31, 30))]
-T('cs_shell0', (5, 30), (24, 31), (43, 24), (52, 36), (57, 13), (28, 45)); T('cs_shell1', (13, 25), (37, 29), (48, 38), (27, 13), (19, 44)); T('cs_wrack0', (8, 32), (20, 25), (36, 30), (52, 30), (45, 14), (39, 44)); T('cs_wrack1', (27, 32), (17, 26), (47, 34), (36, 15), (56, 16)); T('cs_wrack2', (9, 17), (26, 21), (54, 32), (34, 44)); T('cs_wrack3', (16, 32), (47, 36), (31, 27), (51, 42)); T('cs_kelp0', (3, 30), (44, 22), (59, 41), (27, 37), (18, 25), (25, 9)); T('cs_kelp1', (10, 27), (36, 28), (51, 31), (54, 6), (15, 18), (40, 44))
+T('cs_shell0', (5, 30), (24, 31), (52, 36), (57, 13), (28, 45)); T('cs_shell1', (13, 25), (37, 29), (48, 38), (27, 13), (19, 44)); T('cs_wrack0', (8, 32), (20, 25), (36, 30), (52, 30), (39, 44)); T('cs_wrack1', (27, 32), (17, 26), (47, 34), (36, 15), (56, 16)); T('cs_wrack2', (9, 17), (26, 21), (54, 32), (34, 44)); T('cs_wrack3', (16, 32), (47, 36), (31, 27), (51, 42)); T('cs_kelp0', (3, 30), (44, 22), (59, 41), (27, 37), (18, 25), (25, 9)); T('cs_kelp1', (10, 27), (36, 28), (51, 31), (54, 6), (15, 18), (40, 44))
 # ---- who lives here
 L = h.life
 L('RELICANTH', 38, 29, 'walks', [(52, 29)], face='right', why='in at one door and out at the next, all the way down the street. It lived here before there was a street')

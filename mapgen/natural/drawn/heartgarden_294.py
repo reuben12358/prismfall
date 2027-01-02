@@ -7,7 +7,9 @@
 4. Small places: the bed; the potting shed, with what he was growing still coming up in the frames; the prayer rope, with more ribbon on it than rope; the east wall, where the roses have come in again, as he told her
    they would; the post-box by the gate.
 What happens on the terrace (story_ch9, story_ch10): the Queen, the Sovereign, Meridian and a crowd stand along row 8 from the stairhead to the chapel, and Tamsin runs the length of it.  So it's bare.
-0 the garden, 3 the terrace."""
+0 the garden, 3 the terrace.
+BUILT OF (Briar, 2027-01-02): two wooden houses and no more.  The chapel's in the same sawn boards and wood tiles as the market, tall and narrow with a round door, so that it looks like a house somebody prays in; the potting
+shed's four squares of log.  ITS OWN BUILDING is the tree: nobody's been allowed to build anything here that you'd look at first."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -48,9 +50,9 @@ h.tile('mn_petals', (18, 21), (20, 21), (21, 20), (17, 24), (20, 24), (22, 21), 
 # ---- where the halves meet: stones, one person at a time
 h.tile('pf_stepstone0', (19, 27), (20, 28), (19, 29), (20, 30), (19, 31)); h.tile('pf_stepstone1', (20, 27), (19, 28), (20, 29), (19, 30), (20, 31))
 # ---- the potting shed: his frames, his pots, his water-butt
-P(('th_ak', 7, 1), ('hb_barrel2', 11, 5), ('pf_planter0', 4, 6), ('pf_planter1', 4, 4), ('hb_boxes', 12, 4)); h.tile('mn_trough_l', (12, 7), (4, 7)); h.tile('mn_trough_r', (13, 7), (5, 7)); h.tile('hb_keg', (10, 6)); h.tile('mn_orchid', (6, 6))
+P(('gl_shed', 7, 2), ('hb_barrel2', 11, 5), ('pf_planter0', 4, 6), ('pf_planter1', 4, 4), ('hb_boxes', 12, 4)); h.tile('mn_trough_l', (12, 7), (4, 7)); h.tile('mn_trough_r', (13, 7), (5, 7)); h.tile('hb_keg', (10, 6)); h.tile('mn_orchid', (6, 6))
 # ---- the chapel, up its steps; and the bench across from it
-P(('th_b', 29, -1), ('nt_azalea0', 27, 5), ('nt_azalea2', 32, 5), ('nt_azalea1', 34, 4), ('pf_stonebench', 24, 6), ('lm_statue', 16, 5), ('pf_wlamp', 22, 4), ('pf_wlamp', 28, 4))
+P(('mm20', 28, -1), ('nt_azalea0', 26, 4), ('nt_azalea2', 32, 5), ('nt_azalea1', 34, 4), ('pf_stonebench', 24, 6), ('lm_statue', 16, 5), ('pf_wlamp', 22, 4), ('pf_wlamp', 28, 4))
 h.porch(29, 7, 3, 1, 'chalk')
 # ---- the prayer rope: posts, and what's been tied to it since the spring
 P(('pf_shrine', 32, 12)); h.tile('dl_post', (30, 12), (35, 12)); h.tile('dl_cloth_y0', (31, 12), (34, 12))

@@ -6,6 +6,8 @@
 3. Who lives here: whoever came.  At the feet of each sovereign, somebody who has a reason to be there; at the bottom, on the green, everything that carried somebody this far, because nothing's allowed to carry
    them any further.
 4. Small places: the mounts' green, and the carriage nobody came back for; the lantern court; the bridge over the mere; the eighteen bells being tuned; the veiled one with the ribbon; the thirteenth plinth, which is warm.
+What's built here, and of what: nothing but the wall, and it's the same wall (stw).  This is the outside of Lower Crownhaven's south gate: two round towers and a flat arch, and over the top of it, in the right order, the roofs of the
+carters' street and the washers', and the crowns of the pink trees round the basin.  If you've been in there you can pick them out.
 Heights: 0 the court and the gardens, 2 the first terrace, 7 the crest."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -48,25 +50,32 @@ for n, p in ((1, [(-2, 22), (28, 22), (28, 23), (37, 23), (39, 26), (40, 33), (6
              (7, [(-2, 10), (34, 10), (34, 17), (46, 17), (58, 17), (71, 16), (73, 12), (78, 8), (90, 9), (106, 8)])): h.raise_(n, A((-2, -2), *p, (106, -2)))
 h.settle(); h.wet &= h.c == '~'
 h.flight(48, 16, 8, 5, 'chalk'); h.flight(48, 31, 8, 2, 'chalk')
-# ---- the wall.  A course at a time: balustrade, the brass line, the arcade; two gatehouses a row taller
-P1 = K.P1; PALE_ = themes.TINT['street_pale'][0]
+# ---- the wall, as it is from inside (480): four courses, a tower each side of the road, the arch; and the low one across the lantern court, with one way through it
+P1 = K.P1; PALE_, WARM_ = themes.TINT['street_pale'][0], themes.TINT['street_warm'][0]
+def stone(n, c, r, x, y): h.raws += [(0, x, y, PALE_), (1, x, y, max(K.STAMPS[n]['layers'][z][r][c] for z in range(3))), (2, x, y, 0)]
 def course(x0, x1, y, *rows):
-    for j, n in enumerate(rows):
-        for x in range(x0, x1 + 1): t = n + ('m' if '_N' in n or x0 < x < x1 else 'w' if x == x0 else 'e'); h.raws += [(0, x, y + j, PALE_), (1, x, y + j, P1(t)), (2, x, y + j, 0)]
-course(0, 43, 3, 'lmw_lip', 'lmw_face', 'lmw_face', 'lmw_base'); course(60, 103, 3, 'lmw_lip', 'lmw_face', 'lmw_face', 'lmw_base')
-for x in (44, 55): course(x, x + 4, 0, 'lmw_N', 'lmw_N', 'lmw_lip', 'lmw_face', 'lmw_face', 'lmw_face', 'lmw_base'); h.raws += [(1, x + 2, 4, P1('lmw_facem1'))]
-course(36, 50, 39, 'lmw_lip', 'lmw_base'); course(52, 67, 39, 'lmw_lip', 'lmw_base'); h.raws += [(0, 51, y, PALE_) for y in (38, 39, 40)]
-def roof(name, x, x0, x1, y0):
-    """as much of the city as you can see over the wall"""
+    """real wall, row by row: 0 its coping, 1 its face, 2 its foot"""
+    for x in range(x0, x1 + 1):
+        for j, r in enumerate(rows): stone('stw_wall_m', 0, r, x, y + j)
+course(0, 47, 3, 0, 1, 1, 2); course(56, 103, 3, 0, 1, 1, 2)
+course(36, 50, 39, 0, 2); course(52, 67, 39, 0, 2); h.raws += [(0, 51, y, PALE_) for y in (38, 39, 40)]
+def over(name, x, y0=0, n=3):
+    """as much of it as you can see over the wall: three rows, from row y0 of it down"""
     S = K.STAMPS[name]
-    for j in range(3):
-        for i in range(x0, x1 + 1):
+    for j in range(n):
+        for i in range(S['w']):
             t = [v for v in (int(S['layers'][z][y0 + j][i]) for z in range(3)) if v]
-            if t: h.raws += [(1, x + i - x0, j, t[-2] if len(t) > 1 else 0), (2, x + i - x0, j, t[-1])]
-h.clear(2, 0, 42, 2); h.clear(61, 0, 98, 2)
-roof('lb_t9a', 3, 0, 8, 0); roof('lb_council', 14, 0, 11, 0); roof('lb_lab', 28, 0, 6, 0); roof('lb_t5a', 37, 0, 4, 0); roof('lb_gate', 63, 0, 7, 0); roof('lb_t8a', 72, 0, 7, 0); roof('lb_spire', 82, 5, 10, 3); roof('lb_t9a', 90, 0, 8, 0)
-h.clear(0, 3, 43, 6); h.clear(60, 3, 103, 6); h.clear(44, 0, 48, 6); h.clear(55, 0, 59, 6); h.clear(36, 39, 67, 40)
-for x in (18, 21, 24, 27, 30, 33, 36, 39, 42, 61, 64, 67, 70, 73, 76, 79, 82, 85): S = K.STAMPS['lm_banner' if (x // 3) % 2 else 'lm_banner_w']['layers']; h.raws += [(2, x, 4 + j, int(max(S[z][j][0] for z in range(3)))) for j in (0, 1)]      # eighteen
+            if t and 0 <= x + i < W: h.raws += [(1, x + i, 3 - n + j, t[-2] if len(t) > 1 else 0), (2, x + i, 3 - n + j, t[-1])]
+h.clear(0, 0, 47, 6); h.clear(56, 0, 103, 6); h.clear(48, 0, 55, 6); h.clear(36, 39, 67, 40)
+h.raws += [(0, x, y, WARM_) for x in (*range(0, 47), *range(57, 104)) for y in range(3)]; h.raws += [(0, x, y, PALE_) for x in (47, 48, 55, 56) for y in range(7)]
+for n, x in (('dp57', 0), ('mz3', 6), ('dp88', 13), ('nt_tree_pink', 20), ('nt_tree_pink', 24), ('nt_tree_pink', 27), ('nt_tree_pink', 31), ('nt_tree_pink', 35), ('dp68', 39), ('dp88', 61), ('mz8', 73), ('mz5', 80), ('dp63', 87), ('mz0', 94)): over(n, x)
+for x, c in zip(range(48, 56), (0, 1, 2, 2, 2, 2, 3, 4)):
+    h.bit('stw_bridge_land', 0, 0, (x, 2))
+    for r in (0, 1): h.bit('stw_arch_flat', c, r, (x, 3 + r))
+for x in (48, 55): h.bit('stw_wall_m', 0, 1, (x, 5)); h.bit('stw_wall_m', 0, 2, (x, 6))
+for x in (45, 56): h.put('stw_tower_round', x, 0)
+for x in (8, 69, 92): h.put('stw_tower_round', x, 1)                                                # and the three you passed inside
+for x in (18, 21, 24, 27, 30, 33, 36, 39, 42, 61, 64, 67, 73, 76, 79, 82, 85, 88): S = K.STAMPS['lm_banner' if (x // 3) % 2 else 'lm_banner_w']['layers']; h.raws += [(2, x, 4 + j, int(max(S[z][j][0] for z in range(3)))) for j in (0, 1)]      # eighteen
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]; T = lambda n, *at: [h.tree(n, x, y) for x, y in at]
 S = K.STAMPS['lm_statue']; K.STAMPS['ok_plinth'] = dict(w=2, h=1, layers=[[S['layers'][z][2]] for z in range(3)])
 # ---- everyone who ever ruled, in order: up the left and then up the right.  The same plinth, every one, and the thirteenth's the same as the rest
@@ -84,7 +93,7 @@ P(('pf_stonebench', 58, 34), ('nt_azalea2', 61, 29), ('nt_azalea0', 58, 30), ('h
 P(('gw_drape0', 61, 10)); h.tile('mn_petals', (60, 13), (62, 13), (63, 12))
 h.tile('lm_railing_w', (60, 15), (36, 15)); h.tile('lm_railing_m', *[(x, 15) for x in (*range(61, 68), *range(37, 43))]); h.tile('lm_railing_e', (68, 15), (43, 15))
 # ---- a lamp at the head and the foot of every stair
-P(('lm_bannerlamp_w', 47, 13), ('lm_bannerlamp', 56, 13), ('lm_bannerlamp_w', 46, 19), ('lm_bannerlamp', 57, 19), ('lm_bannerlamp_w', 46, 32), ('lm_bannerlamp', 57, 32), ('lm_pillar', 50, 38), ('lm_pillar', 52, 38), ('pf_signpost', 47, 8), ('pf_signpost', 48, 48))
+P(('lm_bannerlamp_w', 47, 13), ('lm_bannerlamp', 56, 13), ('lm_bannerlamp_w', 46, 19), ('lm_bannerlamp', 57, 19), ('lm_bannerlamp_w', 46, 32), ('lm_bannerlamp', 57, 32), ('stw_post_square', 50, 38), ('stw_post_square', 52, 38), ('pf_signpost', 47, 8), ('pf_signpost', 48, 48))
 T('nt_blossom', (32, 9), (38, 8), (43, 7), (63, 8), (70, 9), (38, 32), (64, 32))
 # ---- the pools
 P(('pf_stonebench', 22, 34), ('pf_stonebench', 29, 34), ('wr_tent_w', 13, 22), ('hb_barrel2', 16, 24), ('hb_boxes', 9, 24)); T('nt_blossom', (15, 31), (35, 22), (26, 38), (10, 36)); h.tile('mn_petals', (22, 26), (24, 25), (29, 28), (26, 30), (19, 29), (31, 25), (14, 16), (17, 15), (24, 12), (28, 19), (18, 20))

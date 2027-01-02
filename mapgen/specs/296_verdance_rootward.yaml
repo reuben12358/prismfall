@@ -197,48 +197,8 @@ events:
     commands:
     - {script: 'pf_trial_talk(:TRIAL_EL_ROOTWARD_WAKE)'}
 - type: event
-  name: Verdance Door (6,12)
-  at: [6, 12]
-  pages:
-  - trigger: action
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - The timbered door is bolted. Warm scents of crushed mint, wax, and blooming Roselia hang in the air.
-  story: acts2_5_overhaul
-- type: event
-  name: Verdance Door (8,12)
-  at: [8, 12]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
-  name: Verdance Door (14,13)
-  at: [14, 13]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
   name: Verdance Door (17,13)
-  at: [17, 13]
+  at: [34, 13]
   pages:
   - trigger: touch
     through: true
@@ -253,7 +213,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (26,13)
-  at: [26, 13]
+  at: [27, 12]
   pages:
   - trigger: touch
     through: true
@@ -268,7 +228,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (31,13)
-  at: [31, 13]
+  at: [16, 13]
   pages:
   - trigger: touch
     through: true
@@ -283,7 +243,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (37,13)
-  at: [37, 13]
+  at: [8, 12]
   pages:
   - trigger: touch
     through: true
@@ -298,7 +258,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Verdance Door (6,27)
-  at: [6, 27]
+  at: [28, 28]
   pages:
   - trigger: touch
     through: true
@@ -306,21 +266,6 @@ events:
     commands:
     - {se: GUI sel buzzer}
     - 'Locked tight. A brass guild crest on the door reads: ''VERDANCE FLORICULTURE & APOTHECARY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
-  name: Verdance Door (36,28)
-  at: [36, 28]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - The shuttered townhouse is quiet. Painted vines twist neatly around the carved oak frame.
     - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]

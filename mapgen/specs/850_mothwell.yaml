@@ -426,7 +426,7 @@ events:
   hidden: true
 - type: event
   name: Mothwell Door (47,14)
-  at: [47, 14]
+  at: [59, 15]
   pages:
   - trigger: touch
     through: true
@@ -441,7 +441,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Mothwell Door (15,15)
-  at: [15, 15]
+  at: [14, 15]
   pages:
   - trigger: touch
     through: true
@@ -456,7 +456,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Mothwell Door (32,15)
-  at: [32, 15]
+  at: [35, 14]
   pages:
   - trigger: touch
     through: true
@@ -464,21 +464,6 @@ events:
     commands:
     - {se: GUI sel buzzer}
     - Bolted from inside. Warm amber lanternlight filters through the stained leaf-glass windows.
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
-  name: Mothwell Door (59,15)
-  at: [59, 15]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - The bough-carved cottage door is latched. Soft chimes of silverleaf ring gently overhead.
     - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
@@ -501,7 +486,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Mothwell Door (31,47)
-  at: [31, 47]
+  at: [28, 47]
   pages:
   - trigger: touch
     through: true
@@ -516,7 +501,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Mothwell Door (45,48)
-  at: [45, 48]
+  at: [46, 48]
   pages:
   - trigger: touch
     through: true

@@ -6,7 +6,7 @@
 - {who: GOLURK, at: [38, 44], does: stands, path: [], face: down, shy: 3, turns: false, why: "guards that half of the gate"}
 - {who: GALLADE, at: [28, 5], does: stands, path: [], face: down, shy: 3, why: "one side of the top gate"}
 - {who: GALLADE, at: [35, 5], does: stands, path: [], face: down, shy: 3, why: "the other side"}
-- {who: CARBINK, at: [25, 5], does: stands, path: [], face: right, shy: 3, why: "has come to be near the eighteen stones over the gate, and would like to know if there is room for one more"}
+- {who: CARBINK, at: [25, 5], does: stands, path: [], face: right, shy: 3, why: "has come to be near the eighteen lamps over the gate, and would like to know if there is room for one more"}
 - {who: CHINGLING, at: [38, 29], does: stands, path: [], face: up, shy: 3, why: "is in the Choir, and can count to eighteen, but not every time"}
 - {who: CHINGLING, at: [39, 29], does: stands, path: [], face: up, shy: 3, why: "is in the Choir, and can count to eighteen, but not every time"}
 - {who: CHINGLING, at: [40, 29], does: stands, path: [], face: up, shy: 3, why: "is in the Choir, and can count to eighteen, but not every time"}

@@ -27,6 +27,13 @@ def before(i):
         open(f, 'wb').write(d)
     return M.load_file(f)
 
+def tiles_then():
+    """the tilesets as they were then: a number a painted house gave back is a real one's now, and its walk flags with it"""
+    import json
+    T = dict(RD.tilesets()); d = json.loads(subprocess.run(['git', '-C', ROOT, 'show', BEFORE + ':maps_out/tilesets_prismfall.json'], capture_output=True).stdout)
+    for t in d: T[t['id']] = t
+    return T
+
 def flood(L, ts, start, shut, surf):
     P, R, T = ts['passages'], ts['priorities'], ts['terrain_tags']; H, W = L.shape[1:]
     def ok(x, y, bit):
@@ -65,7 +72,7 @@ def edges(L, ts, sides='NSWE'):                                                 
                 run = []
     return out
 
-def look(i, T=RD.tilesets()):
+def look(i, T=RD.tilesets(), THEN=tiles_then()):
     a, b = before(i), M.load_file(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % i))
     if a is None or a.data.data.shape != b.data.data.shape: return []
     ev = [(e.x, e.y, str(e.name)) for e in a.events.values()]; here = {(e.x, e.y) for e in b.events.values() if not str(e.name).startswith('Life:')}; ev = [e for e in ev if (e[0], e[1]) in here]
@@ -73,7 +80,7 @@ def look(i, T=RD.tilesets()):
     for s in warps(a):
         s = (int(s[0]), int(s[1]))
         if not any(abs(s[0] - q[0]) + abs(s[1] - q[1]) == 1 for q in starts): starts.append(s)
-    LA, LB, TA, TB = a.data.data, b.data.data, T[a.tileset_id], T[b.tileset_id]
+    LA, LB, TA, TB = a.data.data, b.data.data, THEN[a.tileset_id], T[b.tileset_id]
     if CONN.get(i): starts += [q for q in edges(LA, TA, CONN[i]) if q in set(edges(LB, TB, CONN[i])) or len(flood(LB, TB, q, set(), 0)) > 40]
     fa, fb = folk(a), folk(b)
     near = lambda g: {(x, y, n) for x, y, n in ev if any((x + p, y + q) in g for p, q in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0)))}
@@ -99,7 +106,7 @@ def across(ids):
         for get in (before, lambda i: RD.load_map(i) if hasattr(RD, 'load_map') else M.load_file(os.path.join(ROOT, 'maps_out', 'Data', 'Map%03d.rxdata' % i))):
             with contextlib.redirect_stdout(io.StringIO()): A, B = get(a), get(b)
             if A is None or B is None: n = []; break
-            T = RD.tilesets(); c = 0; seen = {}
+            T = tiles_then() if get is before else RD.tilesets(); c = 0; seen = {}
             wide = A.width if s in 'NS' else A.height; other = B.width if t in 'NS' else B.height
             for k in range(wide):
                 r = k - o + q

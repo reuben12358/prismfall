@@ -3,7 +3,7 @@
 - {who: FLOETTE, at: [28, 16], does: stands, path: [], face: down, shy: 3, why: "has the left-hand beds"}
 - {who: FLOETTE, at: [44, 16], does: stands, path: [], face: down, shy: 3, why: "has the right-hand beds, and thinks they are better"}
 - {who: KLEFKI, at: [39, 9], does: stands, path: [], face: up, shy: 3, why: "hangs about under the Kingsgate, because of the key"}
-- {who: ROSELIA, at: [53, 21], does: grazes, path: [], face: left, shy: 3, why: "in the nursery, keeping the may from telling the thorn what to do"}
+- {who: ROSELIA, at: [47, 19], does: grazes, path: [], face: left, shy: 3, why: "in the nursery, keeping the may from telling the thorn what to do"}
 - {who: SEVIPER, at: [41, 69], does: sleeps, path: [], face: left, shy: 3, why: "in the briars by the arch; the reason nobody has cut them"}
 - {who: LIEPARD, at: [22, 75], does: sleeps, path: [], face: left, shy: 3, why: "outside the tea-house gate, where the trays go by"}
 - {who: POLTEAGEIST, at: [30, 95], does: stands, path: [], face: down, shy: 3, why: "pours"}

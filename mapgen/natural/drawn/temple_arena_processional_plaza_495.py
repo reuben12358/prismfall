@@ -5,6 +5,9 @@ The big thing: the horseshoe, and the red carpet coming up the middle of it from
 Who's here: under eleven of the eighteen banners there's a Pokemon of that banner's type, sitting there as if it had been asked to.  Nobody asked them.  The others have somewhere to be: Fire is
 two Rapidash at the front of the parade, Grass is the Ludicolo behind them, Flying's overhead, Fighting and Water are up on the banks, Normal is a Snorlax that came early for a place at the front, and
 nobody's seen Dark (it's one of the people in the crowd).
+What it's built of: the Arena is a wall.  It's as long as the plaza is wide, white, as high as three people, with windows in it (stw_wall_windows) and a door at each end (stw_gate_door) for people who have a seat; and in the middle, where
+the ring would have had its gate, they built a church on the front of it (dp66), because it was a temple before it was an arena and the priests wouldn't move.
+Its one building: that.  Blue dome, two white towers, nothing either side of it but the wall.
 The small places: the eighteen banners, each one the colours of its own country; the steps, kept clear, and the bench at the side of them; the stalls behind the banks; rugs on the grass, one with somebody else's Teddiursa on it;
 strings of lanterns from one side to the other for when it gets dark; the sun let into the floor.  0 the floor, 1 and 2 the banks, 3 the terrace."""
 import os, sys
@@ -26,8 +29,24 @@ h.flight(23, 18, 5, 3, 'chalk')
 for x, y in ((7, 34), (43, 34), (5, 31), (45, 31)): h.flight(x, y, 2, 1, 'chalk')
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 T = lambda n, *at: [h.tree(n, x, y) for x, y in at]
-# ---- the Arena, and a gallery either side of it, both shut till the bell
-P(('gt_tower', 16, 7), ('gt_tower', 31, 7)); h.house('cv_lantern', 25, 13); h.house('lb_council', 11, 13); h.house('lb_gate', 39, 13); h.raws += [(2, 11, 13, 505), (2, 39, 13, 505)]
+# ---- the Arena: the long wall, six courses; the windows of the gallery behind it; a door for the Wardens at one end and for the crowned heads at the other, both shut till the bell; the temple in the middle between its towers
+def wall(x0, x1):
+    h.clear(x0, 8, x1, 13)
+    for x in range(x0, x1 + 1):
+        for y, r in ((8, 0), (9, 1), (10, 1), (11, 1), (12, 1), (13, 2)): h.raws += [(1, x, y, max(K.STAMPS['stw_wall_m']['layers'][z][r][0] for z in range(3))), (2, x, y, 0)]
+def set_in(n, cols, x, y):
+    """a window, a door, a buttress, let into the wall"""
+    L_ = K.STAMPS[n]['layers']
+    for i, c in enumerate(cols):
+        for r in range(K.STAMPS[n]['h']): h.raws.append((1, x + i, y + r, max(L_[z][r][c] for z in range(3))))
+wall(5, 20); wall(30, 45)
+WIN, TWIN = ('stw_wall_windows', (0, 1, 2)), ('stw_wall_windows', (3, 4, 5))
+for (n, c), x in ((WIN, 6), (TWIN, 14), (WIN, 17), (WIN, 31), (TWIN, 34), (WIN, 42)): set_in(n, c, x, 10)
+for x in (9, 13, 37, 41): set_in('stw_wall_drain', (0,), x, 11)
+for x in (10, 38): set_in('stw_gate_door', (0, 1, 2), x, 11)
+for x in (20, 29): h.put('stw_tower_round', x, 8)
+for x in (4, 45): h.put('stw_tower_round', x, 9)
+h.clear(21, 8, 29, 13); h.house('dp66', 25, 13); h.knock = [(11, 13), (39, 13)]
 # ---- the carpet, from the gate to the door, and the sun let into the floor half way along it
 C = lambda k, *at: h.tile('lm_carpet_' + k, *at)
 for y0, y1 in ((21, 25), (31, 37), (14, 17)):
@@ -44,7 +63,7 @@ for y in (24, 32):
     for x in range(19, 32): h.tile('pf_lstring%d' % ((x + y) % 3), (x, y))
 P(('dl_post', 18, 24), ('dl_post', 32, 24), ('dl_post', 18, 32), ('dl_post', 32, 32))
 # ---- the steps, and the bench at the side of them
-P(('lm_statue', 20, 21), ('lm_statue', 29, 21), ('pf_stonebench', 29, 17), ('fw_brazier', 22, 15), ('fw_brazier', 28, 13), ('lm_topiary', 13, 13), ('lm_topiary', 9, 13), ('lm_topiary', 37, 13), ('lm_topiary', 41, 13))
+P(('lm_statue', 20, 21), ('lm_statue', 29, 21), ('pf_stonebench', 29, 17), ('fw_brazier', 22, 15), ('fw_brazier', 28, 13), ('topiary', 13, 12), ('topiary', 9, 12), ('topiary', 37, 12), ('topiary', 41, 12))
 P(('pf_morris', 20, 29), ('pf_signpost', 6, 18), ('lm_planter3', 9, 17), ('lm_planter3', 19, 17), ('lm_planter3', 36, 17))
 # ---- rugs on the grass, for whoever isn't lucky enough to be a banner
 def rug(k, x, y, w=3):

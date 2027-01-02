@@ -75,7 +75,7 @@ sun = K.STAMPS['lm_sun']['layers']; h.raws += [(1, 27 + i, 8 + j, sun[z][j][i]) 
 # ---- the shrine: red on one hand, blue on the other
 for n, x, y in (('pf_shrine', 28, 7), ('lm_statue', 25, 7), ('lm_statue', 32, 7), ('cr_red_t', 26, 11), ('cr_red_c', 27, 13), ('cr_blue_t', 32, 11), ('cr_blue_c', 31, 13), ('nr_col', 26, 16), ('nr_col', 32, 16), ('nr_colfall', 20, 15), ('nr_col', 22, 13),
                 # the mole: the buoys that were the line, in rows; the tents; the watch
-                ('gt_tower', 9, 34), ('pf_beacon', 17, 40), ('wr_tent_w', 11, 41), ('hb_shed', 20, 40), ('hb_barrels', 22, 41), ('pf_barricade', 15, 50), ('pf_barricade', 17, 50), ('sh_crates', 19, 48), ('hb_bollard0', 23, 49), ('hb_rope', 22, 43), ('pf_logbench', 9, 44),
+                ('stw_tower_round', 9, 34), ('pf_beacon', 17, 40), ('wr_tent_w', 11, 41), ('hb_shed', 20, 40), ('hb_barrels', 22, 41), ('pf_barricade', 15, 50), ('pf_barricade', 17, 50), ('sh_crates', 19, 48), ('hb_bollard0', 23, 49), ('hb_rope', 22, 43), ('pf_logbench', 9, 44),
                 # the sloop
                 ('hb_boxes', 30, 44), ('hb_barrel2', 36, 44), ('hb_rope', 32, 48),
                 # the first lighter: whoever fishes the trench sells it here

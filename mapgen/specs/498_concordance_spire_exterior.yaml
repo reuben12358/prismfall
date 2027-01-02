@@ -30,7 +30,7 @@ events:
   se: Door enter
 - type: sign
   name: Spire Archive Annex
-  at: [10, 30]
+  at: [10, 29]
   post: false
   text: CONCORDANCE ARCHIVE ANNEX — Preserving three centuries of Festival ledgers and Professor Larch's field-survey notes.
 - type: sign

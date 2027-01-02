@@ -193,6 +193,7 @@ class Sketch(Land):
     def brush(self, L, ts):
         """a bush wherever the wood has no trunk: what you can't walk on is never blank"""
         for x, y in getattr(self, 'knock', ()):
+            if L[2, y, x] != 505 and L[2, y, x] and L[1, y, x]: L[0, y, x] = L[1, y, x]       # a door two sheets deep: the lower one goes under
             if L[2, y, x] != 505: L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505     # h.knock = [(x, y)...]: doors with nothing behind them, drawn and shut, so nobody stands in them (Fern)
         P = ts['passages']; solid = lambda y, x: any(0 < t < len(P) and P[t] & 15 == 15 for t in (int(L[z, y, x]) for z in range(3)))
         b = np.array([[self.wild[y, x] and not solid(y, x) and not self.wet[y, x] and not self.fell[y, x] for x in range(self.W)] for y in range(self.H)])

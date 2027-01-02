@@ -14,7 +14,7 @@
 - {who: FALINKS, at: [32, 37], does: stands, path: [], face: up, shy: 3, why: "is all the pawns"}
 - {who: PAWNIARD, at: [20, 40], does: stands, path: [], face: up, shy: 3, why: "was taken on Tuesday and is still going over it"}
 - {who: GALLADE, at: [33, 40], does: stands, path: [], face: up, shy: 3, why: "was the other white knight, and has taken it better"}
-- {who: HITMONLEE, at: [16, 17], does: stands, path: [], face: left, shy: 3, why: "has a foot that wants looking at"}
+- {who: HITMONLEE, at: [24, 14], does: stands, path: [], face: left, shy: 3, why: "has a foot that wants looking at"}
 - {who: MILOTIC, at: [7, 30], does: swims, path: [[7, 33], [6, 27]], face: down, shy: 3, why: "has the pool to itself"}
 - {who: SNORLAX, at: [48, 34], does: sleeps, path: [], face: down, shy: 3, why: "heard there was a banquet"}
 - {who: DACHSBUN, at: [46, 35], does: stands, path: [], face: down, shy: 3, why: "is in charge of the bread"}

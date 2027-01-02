@@ -6,10 +6,15 @@ THE BIG THING  The wake.  It comes out of the hills still red, meets the weir, a
                market stands, and away west, where it goes round one small house on both sides and into Ossaria's sand.
 WHO            Whoever has a use for glass, or for fire, or likes to look at itself.
 SMALL PLACES   1. the weir, red on one side and black on the other   2. the sand yard, where one of the heaps has been there longer than the others   3. the orphans' garden, behind the Center
-               4. Furnace Row, four chimneys and one smoke, since the levy   5. the Black-Mirror Market, out on the glass   6. the Vein, where they cut it, bench by bench   7. the house the fire went round
-STREETS        The Kiln's terrace, from the sand yard to the guild and over the glass between.  The Bank, a cone kiln, a bottle kiln and a glazier, with their backs to the road and their doors to the glass.
+               4. Furnace Row, two stacks and one smoke, since the levy   5. the Black-Mirror Market, out on the glass   6. the Vein, where they cut it, bench by bench   7. the house the fire went round
+STREETS        The Kiln's terrace, from the sand yard to the guild and over the glass between.  The Bank, a glazier, a potter and the bottle kiln they share, with their backs to the road and their doors to the glass.
                The war road, west to the camp and east to the spit, that has to cross the glass like everybody else.
-0 the glass and everything on its level, 1 the Bank and the island, 3 the Kiln's terrace; the Vein is 1, 2 and 4."""
+0 the glass and everything on its level, 1 the Bank and the island, 3 the Kiln's terrace; the Vein is 1, 2 and 4.
+
+WHAT IT IS BUILT OF   Black clay and black stone, Ashkaar's, because the fire was here first.  The one house that isn't is the weigh-house in the sand yard, which is pale mud with a yellow cloth out: that one belongs to the
+               Prince-Elector of Duneholt, and so does the man in it, and so does every grain he weighs.
+NOBODY ELSE HAS   The Grand Kiln: three drums of stone one on top of another, with a mouth at the bottom you can see the fire through.  And across the glass from it the Guild, with two great dishes on its roof, which are
+               the biggest mirrors anybody here ever got away with."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -62,38 +67,48 @@ h.ht[d.area('?', (3, 40), (8, 40), (10, 42), (10, 47), (8, 50), (3, 50), (2, 47)
 m = d.area('?', (57, 47), (57, 38), (59, 36), (61, 34), (65, 33), (68, 31), (76, 31), (76, 47)); far = ND.distance_transform_cdt(np.pad(m, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]
 cap = np.array([4 if y < 39 else 3 if y < 40 else 2 if y < 43 else 1 for y in range(H)])[:, None]; h.ht[m] = np.minimum(far, cap)[m]; h.ht[34:43, :63] = np.minimum(h.ht[34:43, :63], 2); h.ht[34:43, :66] = np.minimum(h.ht[34:43, :66], 3)
 # sand: what's been delivered, and what comes by itself
-for b in ((8, 9, 10, 11), (15, 10, 17, 12)): SAND |= h.box(*b); h.ht[h.box(*b)] = 4
+for b in ((7, 9, 9, 11), (15, 10, 17, 12)): SAND |= h.box(*b); h.ht[h.box(*b)] = 4
 for p in (((2, 23), (6, 21), (11, 22), (13, 24), (9, 26), (3, 25)), ((12, 51), (18, 50), (22, 52), (20, 55), (13, 55))): m = d.area('?', *p); SAND |= m; h.ht[m] = np.maximum(h.ht[m], 1)
 h.dyed = [(SAND, 'sand')]; h.rocky |= SAND; h.wild &= ~SAND
 h.settle()
 for x, y, w, n in ((21, 18, 3, 3), (37, 20, 3, 3), (71, 19, 3, 3), (27, 42, 3, 1), (21, 32, 2, 1), (4, 49, 3, 1), (59, 46, 3, 1), (72, 42, 2, 1)): h.flight(x, y, w, n, 'night')
 h.bridge(45, 5, 52, 8, 'stone')
-for n, x, y in (('sp_salt', 11, 10), ('cv_pc', 19, 9), ('cv_lantern', 32, 7), ('th_ad', 58, 8), ('th_y', 56, 21), ('wh_f', 15, 31), ('sp_pots', 24, 34), ('th_r', 29, 33), ('th_ak', 4, 42)): h.put(n, x, y)
+for n, x, y in (('td6', 11, 15), ('ap_pcred', 22, 15), ('tn1', 31, 15), ('ap_lab2', 58, 15),           # the weigh-house; the blowing shop, next the Kiln; the Guild
+                ('tn2', 58, 26),                                                                       # Furnace Row, what's left of it
+                ('tk3', 16, 38), ('tn0', 28, 39), ('hg64', 5, 47)): h.house(n, x, y)                    # the Bank: the glazier, the potter; and the house the fire went round
+h.put('stt_tower_round', 32, 34); h.put('pillar_black', 64, 18); h.put('pillar_black', 66, 18)         # the bottle kiln; the two stacks
+DOORS = {(11, 15): (11, 15), (24, 39): (28, 39), (30, 39): (16, 38), (5, 47): (5, 47)}
+sq = lambda n, c, r: max(l[r][c] for l in K.STAMPS[n]['layers'])                                       # one square of a piece
+# the Grand Kiln: a stepped tower, and a round-topped mouth in the foot of it with the fire behind
+MOUTH = {(38 + c, 14 + r): sq('stt_gate_low', c, r) for c in (0, 1, 2) for r in (0, 1)}; FIRE = RC.vauto('pf', 'Magma', 0)
+h.raws += [(1, 37 + c, 6 + r, sq('stt_tower_step', c, r)) for c in range(5) for r in range(10) if sq('stt_tower_step', c, r) and (37 + c, 6 + r) not in ((39, 14), (39, 15))]
+h.raws += [(2, x, y, t) for (x, y), t in MOUTH.items() if x != 39] + [(z, 39, y, t) for y in (14, 15) for z, t in ((0, FIRE), (1, MOUTH[39, y]), (2, 505))]
+h.knock = [(58, 15)]
 # ---- things, and why
-for n, x, y in (('wr_bonecart', 9, 13), ('hb_boxes', 14, 16), ('pf_pcsign', 18, 14),                                                                                    # the sand yard: carted in, weighed, tipped
+for n, x, y in (('wr_bonecart', 7, 13), ('hb_boxes', 16, 13), ('pf_pcsign', 18, 14),                                                                                    # the sand yard: carted in, weighed, tipped
                 ('mn_rocking', 16, 6), ('hb_washline', 19, 4), ('pf_planter0', 14, 5), ('pf_planter2', 25, 7),                                    # the orphans' garden
-                ('cr_teal_c', 28, 13), ('cr_clear_c', 29, 13), ('cr_clear_t', 29, 10), ('cr_teal_e', 28, 12), ('cr_clear_c', 27, 14), ('cr_teal_c', 30, 14), ('cr_clear_e', 30, 12), ('gd_shard2', 29, 14),      # the cullet: everything that came out wrong
-                ('fw_brazier', 36, 15), ('fw_brazier', 41, 15), ('lm_window', 44, 14), ('lm_window', 45, 14), ('hb_crates4', 32, 18), ('cv_cart', 42, 19), ('cv_tools', 41, 18),                                      # the Kiln's step
-                ('lm_viewer', 54, 14), ('lm_viewer', 56, 13), ('mn_mirror', 63, 14), ('mn_mirror', 65, 14), ('pf_stonebench', 54, 11), ('wr_ban_bone', 57, 13), ('hb_boxes', 67, 14),                                 # the guild tries things out before it buys them
+                ('cr_teal_c', 27, 13), ('cr_clear_c', 28, 13), ('cr_clear_t', 28, 10), ('cr_teal_e', 27, 12), ('cr_clear_c', 26, 14), ('cr_teal_c', 29, 14), ('cr_clear_e', 29, 11), ('gd_shard2', 28, 14),      # the cullet: everything that came out wrong
+                ('hb_boxes', 42, 14), ('lm_window', 44, 14), ('lm_window', 45, 14), ('hb_crates4', 32, 18), ('cv_cart', 42, 19), ('cv_tools', 41, 18),                                      # the Kiln's step
+                ('lm_viewer', 53, 13), ('lm_viewer', 62, 12), ('mn_mirror', 63, 14), ('mn_mirror', 65, 14), ('pf_stonebench', 63, 11), ('hb_boxes', 67, 14),                                 # the guild tries things out before it buys them
                 ('hb_crane', 70, 9), ('x_boulder_violet', 67, 9), ('x_boulder_violet', 74, 10), ('cv_cart', 70, 15), ('cr_grey_t', 73, 11), ('cr_grey_e', 69, 13),                                                 # the quarryman's yard
                 ('pf_wagon', 10, 24), ('wr_tent_bone', 16, 22), ('hb_rugline', 13, 26), ('wr_firering', 15, 25), ('hb_boxes', 19, 22), ('hb_keg', 14, 23),                                                         # the caravan from Ossaria, waiting to be weighed
                 ('pf_beacon', 28, 22), ('pf_logbench', 26, 25), ('pf_logbench', 29, 25), ('pf_logbench', 31, 23), ('cv_tools', 30, 23), ('hb_barrel2', 27, 23), ('lm_window', 34, 24), ('lm_window', 35, 24),           # where six people used to blow glass
-                ('hb_washline', 62, 24), ('hb_keg', 55, 26), ('pf_logbench', 57, 27), ('hb_boxes', 64, 25),                                                                                                      # Furnace Row
-                ('wr_ban_ash', 69, 24), ('wr_ban_ash', 75, 23), ('fw_brazier', 70, 25), ('hb_keg', 74, 24), ('wr_sandbags', 66, 30), ('wr_sandbags', 67, 30), ('wr_supply', 65, 24),                                                  # the gate for the spit
+                ('hb_keg', 55, 26), ('pf_logbench', 59, 27),                                                                                                      # Furnace Row
+                ('wr_ban_ash', 69, 24), ('wr_ban_ash', 75, 23), ('fw_brazier', 70, 25), ('hb_keg', 74, 24), ('wr_sandbags', 66, 30), ('wr_sandbags', 67, 30), ('wr_supply', 67, 24),                                                  # the gate for the spit
                 ('wr_ban_ash', 5, 26), ('fw_brazier', 4, 31), ('wr_sandbags', 8, 31), ('wr_sandbags', 9, 31),                                                                                                                           # the gate for the camp
-                ('pf_signpost', 34, 32), ('hb_washline', 13, 35), ('hb_keg', 20, 38), ('hb_boxes', 13, 38), ('hb_keg', 28, 39), ('pf_lantern', 23, 37), ('pf_lantern', 34, 38), ('pf_planter3', 32, 40),                # the Bank
+                ('pf_signpost', 34, 32), ('hb_barrel2', 13, 37), ('hb_washline', 24, 32), ('pf_lantern', 23, 37), ('pf_lantern', 34, 38), ('hb_keg', 31, 39),                # the Bank
                 ('pf_stall4', 46, 42), ('pf_stall1', 51, 40), ('lm_stall_c', 41, 40), ('mn_mirror', 44, 42), ('mn_mirror', 45, 42), ('mn_mirror', 49, 42), ('hb_rugline2', 50, 46), ('hb_boxes', 43, 41), ('lm_viewer', 54, 41), ('pf_signpost', 41, 49), ('pf_lantern', 44, 48), ('pf_lantern', 40, 45),    # the market
                 ('lm_window', 53, 22), ('lm_window', 54, 22), ('lm_window', 55, 23), ('hb_barrel2', 53, 25),                                                                                                     # the annealing rack, and who keeps it warm
                 ('hb_crane', 66, 47), ('cr_grey_t', 62, 48), ('cr_grey_t', 63, 48), ('cr_grey_e', 64, 49), ('cv_cart', 60, 48), ('cv_cart', 61, 44), ('cv_tools', 67, 44), ('lm_ladder', 68, 38), ('gd_spire', 73, 38), ('gd_shard0', 62, 39), ('gd_shard1', 69, 43), ('gd_shard2', 66, 40), ('gd_shard2', 64, 44), ('gd_shard0', 58, 42), ('x_boulder_violet', 71, 48),    # the Vein
-                ('hb_washline', 6, 41), ('pf_planter1', 7, 48)): h.put(n, x, y)
+                ('hb_washline', 6, 41), ('pf_planter1', 7, 48), ('hb_keg', 3, 47)): h.put(n, x, y)
 for n, x, y in (('x_tree_glass', 42, 23), ('x_pine_glass', 53, 11), ('x_tree_glass', 54, 32), ('x_pine_glass', 44, 11), ('x_pine_glass', 56, 35), ('x_tree_glass', 55, 47), ('x_pine_glass', 32, 51), ('x_tree_glass', 28, 52), ('x_pine_glass', 10, 34), ('x_tree_glass', 12, 34), ('x_pine_glass', 23, 51),
                 ('x_tree_glass', 66, 35), ('x_pine_glass', 70, 35), ('x_tree_glass', 73, 35), ('x_dead_char', 26, 9), ('x_pine_char', 62, 5), ('x_dead_char', 66, 11), ('x_dead_char', 60, 31), ('x_dead_char', 25, 22), ('x_dead_char', 28, 7), ('x_pine_char', 72, 31)): h.tree(n, x, y)
-for x, y in ((21, 8), (39, 5), (42, 5), (19, 30), (27, 33), (57, 19)): h.put('fw_smoke_a', x, y)                                                                                                      # one chimney on Furnace Row; there should be four
+for x, y in ((39, 4), (40, 2), (32, 32), (64, 16)): h.put('fw_smoke_a', x, y)                           # one smoke on Furnace Row; there should be two
 for n, x, y in (('gd_spill0', 7, 27), ('gd_spill1', 11, 27), ('gd_spill0', 4, 30), ('gd_spill1', 16, 25), ('gd_spill0', 17, 49), ('gd_spill1', 21, 49), ('gd_spill1', 11, 50), ('gd_spill0', 22, 51), ('gd_spill0', 13, 10), ('gd_spill1', 11, 9), ('gd_spill1', 14, 12), ('gd_spill0', 1, 37), ('gd_spill1', 0, 42), ('gd_spill0', 1, 48), ('gd_spill1', 3, 53),
                 ('gd_crack0', 48, 9), ('gd_crack1', 49, 10), ('gd_crack0', 47, 11), ('gd_rope0', 50, 13), ('gd_rope1', 47, 15), ('gd_rope2', 49, 17), ('gd_rope1', 48, 24), ('gd_rope0', 46, 30), ('gd_rope2', 49, 35), ('gd_sheen0', 47, 27), ('gd_sheen1', 44, 36), ('gd_sheen2', 51, 33), ('gd_sheen3', 38, 47), ('gd_sheen0', 30, 47), ('gd_sheen2', 24, 46), ('gd_sheen1', 18, 47), ('gd_sheen3', 14, 42), ('gd_sheen2', 48, 48), ('gd_sheen0', 7, 36), ('gd_crack0', 66, 41), ('gd_crack1', 64, 41)): h.put(n, x, y)
 # ---- who lives here
 L = h.life
-L('PALOSSAND', 13, 8, 'stands', face='down', why='has been one of the heaps since spring; the men have started stacking round it'); L('NUMEL', 9, 16, 'stands', face='right', why='waiting for the cart to be weighed')
+L('PALOSSAND', 13, 8, 'stands', face='down', why='has been one of the heaps since spring; the men have started stacking round it'); L('NUMEL', 16, 17, 'stands', face='left', why='waiting for the cart to be weighed')
 L('KANGASKHAN', 17, 8, 'stands', face='down', why='came to help the Orphan-Keeper for a day'); L('CUBONE', 20, 7, 'sleeps', why='sleeps better out here'); L('PHANPY', 23, 6, 'grazes', why='one of the smaller ones'); L('MAGBY', 15, 8, 'stands', face='up', why='wants a go on the horse')
 L('CARBINK', 29, 15, 'stands', face='down', why='sitting in the broken glass, being valuable, waiting for somebody to notice'); L('CARKOL', 33, 17, 'walks', [(26, 17)], face='left', why='fuel; brings itself')
 L('SLUGMA', 48, 7, 'stands', face='down', why='on the weir, looking at the black side, where its grandmother went'); L('ELGYEM', 64, 12, 'stands', face='up', why='is what they saw through the telescope last Tuesday; it came to see who was looking')
@@ -103,6 +118,6 @@ L('ROLYCOLY', 30, 24, 'stands', face='up', why='next to the cold furnace, ready'
 L('MRMIME', 38, 46, 'walks', [(33, 47)], face='right', why='carrying a big pane, very carefully; there is no pane'); L('SUDOWOODO', 44, 45, 'stands', face='up', why='has never seen a tree that good-looking'); L('ESPURR', 50, 44, 'stands', face='left', why='has been staring at the same mirror since they opened, and the mirror is going to blink first')
 L('BRONZOR', 48, 44, 'stands', face='down', why='one of the mirrors is not a mirror')
 L('ONIX', 73, 44, 'stands', face='left', why='does the first cut'); L('RHYHORN', 64, 51, 'walks', [(58, 49)], face='left', why='pulls what Onix cuts'); L('GOLETT', 71, 45, 'walks', [(62, 45)], face='left', why='the second shift; there has only ever been one shift')
-L('VIBRAVA', 30, 44, 'flies', [(8, 37), (20, 53), (44, 34)], why='likes the noise its wings make over the glass'); L('TORKOAL', 7, 46, 'sleeps', face='down', why='it lives here; it has not occurred to anybody that this may be why the fire went round')
-L('MUDBRAY', 67, 26, 'stands', face='right', why='in front of the supply wagon, ready since dawn'); L('GIBLE', 61, 50, 'stands', face='up', why='has bitten the slab, and is thinking about it')
+L('VIBRAVA', 30, 44, 'flies', [(8, 37), (20, 53), (44, 34)], why='likes the noise its wings make over the glass'); L('TORKOAL', 8, 46, 'sleeps', face='down', why='it lives here; it has not occurred to anybody that this may be why the fire went round')
+L('MUDBRAY', 66, 26, 'stands', face='right', why='in front of the supply wagon, ready since dawn'); L('GIBLE', 61, 50, 'stands', face='up', why='has bitten the slab, and is thinking about it')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

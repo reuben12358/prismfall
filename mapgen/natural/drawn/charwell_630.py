@@ -6,7 +6,10 @@ Who's here: everything that works is black.  A Coalossal that carries, Carkol on
 the third weir.  Below it there's a whole family of Marill, and Ducklett that won't go a yard further up.
 Small places: the bone heap, that you see from the road before you see the town.  The kiln, and the heap of what's been used.  The square, with the well in the middle of it that the town's named after.  The kitchen on the bank, where the
 bed-gangs eat.  Mara's, at the wrong end of the cart track.  The old clamp in the meadow, burnt black, from before there was a kiln.  The sump, with somebody's filter bags on the line.
-6 the gorge, 4 the kiln street, 2 the square, 0 the low end, and the canyon up to 9."""
+6 the gorge, 4 the kiln street, 2 the square, 0 the low end, and the canyon up to 9.
+What it's built of: mud, like the rest of Ossaria, but you only see it by daylight; everything within a shout of the kiln's gone the colour of the kiln.  The herbwife limes hers twice a year and scrubs it in between.  Down at the low end
+they built with the same mud, further on.
+Nobody else has: the kiln.  One ochre house you could walk past, and behind it two round stone flues as high as the canyon, that you couldn't."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -67,7 +70,7 @@ for (a, b, c, f), nm in ((BONES, 'bone'), (SPENT, 'basalt')):                   
     F = rock(nm)['rock']; h.raws += [(1, x, y, F[k]) for (x, y), k in ro.items() if a <= x < c and b <= y < f and pile[y, x]] + [(0, x, y, F['c']) for y in range(b, f) for x in range(a, c) if pile[y, x] and not ((x, y) in ro and up_[y, x] == 1)]
 # ---- the beds: two rows of burnt bone over every fall
 for a, b, c, f in FALLS[:3]:
-    m = np.zeros((56, 74), bool); m[b - 2:b, a:c] = True; q = shapes(m, edge=False); h.raws += [v for y in (b - 2, b - 1) for x in range(a, c) for v in ((1, x, y, P1('L_floorpatch_%02d' % q[y, x])), (2, x, y, 505), (0, x, y, RC.vauto('rejuvenation', 'Still water', 0)))]
+    m = np.zeros((56, 74), bool); m[b - 2:b, a:c] = True; q = shapes(m, edge=False); h.raws += [v for y in (b - 2, b - 1) for x in range(a, c) for v in ((1, x, y, P1('L_f%d' % (y % 2 * 2 + x % 2))), (2, x, y, 505), (0, x, y, RC.vauto('rejuvenation', 'Still water', 0)))]
 # ---- the colours: red out at the first, yellow at the second, blue at the third.  The scrapings go down the ditch
 def band(w, *p): m = Canvas(74, 56, '.'); m.run('x', w, *p); return m.g == 'x'
 T = lambda *b: h.box(*b)
@@ -77,13 +80,15 @@ h.dyes = dict(r=(band(2, (11, -2), (11, 4)) | T(15, 11, 17, 13) | band(3, (14, 4
 # ---- the cart track: bones along the street to the kiln, char back along it to the second weir, and down the incline to the third
 Hz, V = 'cv_rail_h', 'cv_rail_v'
 h.tile(Hz, *[(x, 18) for x in range(23, 58)]); h.tile('cv_rail_sw', (58, 18)); h.tile(V, *[(58, y) for y in (19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33)]); h.raws += [(1, 58, y, P1('st_rust1')) for y in (22, 23)] + [(2, 58, y, P1(V)) for y in (22, 23)]
-h.tile('cv_points', (58, 34)); h.tile(Hz, *[(x, 34) for x in (52, 53, 54, 55, 56, 57, 59)]); h.tile('cv_rail_end', (61, 34))
+h.tile('cv_points', (58, 34)); h.tile(Hz, *[(x, 34) for x in (52, 53, 54, 55, 56, 57, 59)])
 put = lambda *q: [h.put(n, x, y) for n, x, y in q]
-C = K.STAMPS['sp_pots']; K.STAMPS['cw_oven'] = dict(w=2, h=4, layers=[[r[2:4] for r in l[0:4]] for l in C['layers']])
-put(('cw_oven', 48, 4), ('cw_oven', 51, 4)); h.house('wh_e', 50, 15); h.house('cv_pc', 22, 15); h.house('th_an', 29, 13); h.house('gl_shed', 64, 12); h.house('th_ap', 63, 33); h.house('new_shed', 15, 39); h.house('th_m', 10, 40)
+put(('stt_tower_round', 50, 6), ('stt_tower_round', 53, 6), ('fw_smoke_a', 50, 4), ('fw_smoke_a', 54, 4))      # the flues
+for n, x, y in (('hg88', 52, 15), ('ap_pcred', 22, 15), ('td3', 29, 13), ('dp99', 64, 12),            # the kiln-house; the Center; whoever's gone; the herbwife
+                ('td0', 63, 33), ('td6', 15, 39), ('hg85', 10, 40)): h.house(n, x, y)                  # Mara's; the low end
+DOORS = {(29, 13): (29, 13), (50, 15): (52, 15), (63, 33): (63, 33), (15, 39): (15, 39), (10, 40): (10, 40)}
 put(('pf_signpost', 33, 4), ('pf_signpost', 33, 51), ('pf_pcsign', 26, 15), ('pf_well', 36, 38), ('wr_tally', 31, 36), ('cv_cart', 60, 34),
     # the bone heap and the kiln
-    ('pf_whalebone', 43, 7), ('pf_whalebone', 45, 8), ('pf_whalebone', 42, 9), ('fw_skull', 43, 10), ('cv_cart_salt', 44, 18), ('cv_cart_salt', 45, 18), ('wr_bonecart', 41, 14), ('hb_boxes', 55, 14), ('cv_tools', 56, 15), ('cv_cart', 54, 18), ('cv_cart', 28, 18), ('cv_cart', 29, 18), ('pf_sigpole', 40, 15), ('hb_barrel2', 55, 12),
+    ('pf_whalebone', 43, 7), ('pf_whalebone', 45, 8), ('pf_whalebone', 42, 9), ('fw_skull', 43, 10), ('cv_cart_salt', 44, 18), ('cv_cart_salt', 45, 18), ('wr_bonecart', 41, 14), ('hb_boxes', 57, 13), ('cv_tools', 56, 15), ('cv_cart', 54, 18), ('cv_cart', 28, 18), ('cv_cart', 29, 18), ('pf_sigpole', 40, 15), ('hb_barrel2', 48, 14),
     # the weirs
     ('cv_pump', 21, 18), ('cv_pump', 52, 32), ('cv_tools', 14, 12), ('cv_sluice', 52, 35), ('hb_barrel', 13, 10),
     # the kitchen
@@ -93,13 +98,13 @@ put(('pf_signpost', 33, 4), ('pf_signpost', 33, 51), ('pf_pcsign', 26, 15), ('pf
     # the river trade, below
     ('hb_boat1', 46, 48), ('hb_crates4', 42, 48), ('hb_barrel', 41, 49), ('pf_lantern', 45, 49),
     # the low end
-    ('hb_washline', 22, 38), ('hb_barrels', 13, 37), ('wr_sacks', 18, 38), ('wr_sacks', 18, 37), ('hb_barrel', 7, 40), ('nt_log', 9, 47), ('hb_boxes2', 5, 42), ('pf_lantern', 21, 36),
-    ('hb_washline', 66, 32), ('wr_sacks', 61, 36), ('wr_sacks', 60, 36), ('hb_barrel2', 60, 32))
+    ('hb_washline', 22, 38), ('wr_sacks', 8, 39), ('wr_sacks', 21, 38), ('hb_barrel', 7, 40), ('nt_log', 9, 47), ('hb_boxes2', 5, 42), ('pf_lantern', 21, 36),
+    ('hb_washline', 69, 33), ('wr_sacks', 65, 34), ('wr_sacks', 64, 35), ('hb_barrel2', 60, 32))
 h.tile('pf_p_vat_r', (12, 42)); h.tile('pf_p_vat_y', (8, 43)); h.tile('pf_p_vat_b', (9, 42)); h.tile('wr_bones0', (40, 13), (48, 12), (42, 16)); h.tile('wr_bones1', (46, 14), (40, 9))
 for t, x, y in (('nt_olive', 54, 44), ('nt_olive', 57, 47), ('nt_olive', 68, 38), ('nt_lime', 31, 50), ('x_dead_char', 11, 22), ('x_dead_char', 5, 44), ('x_dead_char', 11, 48), ('x_dead_char', 26, 45), ('x_tree_rust', 33, 8), ('x_pine_rust', 27, 7), ('x_tree_char', 60, 9), ('x_tree_rust', 25, 22), ('nt_olive', 55, 24)): h.tree(t, x, y)
 for y in (33, 45): h.tile('pf_lstring0', *[(x, y) for x in range(32, 42)]) if y == 33 else h.tile('pf_lstring1', *[(x, y) for x in range(35, 40)])           # the lanterns
 m = np.zeros((56, 74), bool); m[43:46, 61:64] = True; q = shapes(m, edge=False); h.raws += [(1, x, y, P1('L_floorpatch_%02d' % q[y, x])) for y in range(43, 46) for x in range(61, 64)]      # an old clamp: how they burnt it before the kiln, a log heap under turf
-put(('nt_log', 60, 46), ('nt_log', 64, 43))
+put(('nt_log', 60, 46), ('nt_log', 64, 43), ('wr_ember0', 61, 44), ('wr_ember1', 62, 45))
 L = h.life
 L('COALOSSAL', 33, 17, 'walks', path=[(43, 17)], face='right', why='carries to the second bed what the carts can\'t'); L('CARKOL', 57, 26, 'walks', path=[(57, 33)], face='down', why='brakes the carts down the incline, backwards'); L('ROLYCOLY', 55, 11, 'grazes', face='down', why='under the kiln wall, where it\'s warm')
 L('TORKOAL', 53, 16, 'sleeps', face='left', why='second shift, supposedly'); L('MANDIBUZZ', 46, 5, 'flies', path=[(41, 9), (45, 12), (50, 7)], face='left', why='keeps finding the heap and then remembering there\'s nothing on them'); L('HOUNDOUR', 43, 15, 'stands', face='up', why='choosing one'); L('HOUNDOUR', 45, 15, 'stands', face='left', why='has chosen one')
@@ -111,5 +116,5 @@ L('TRUBBISH', 11, 45, 'grazes', face='right', why='doing very well down here'); 
 
 L('MARILL', 53, 41, 'grazes', face='left', why='as far up as she\'ll let them come'); L('AZURILL', 54, 42, 'grazes', face='left', why='hers'); L('AZURILL', 55, 41, 'grazes', face='left', why='hers too')
 L('DUCKLETT', 50, 43, 'swims', path=[(47, 44), (50, 47)], face='up', why='won\'t go a yard further up than this'); L('DUCKLETT', 49, 46, 'swims', path=[(52, 49), (48, 45)], face='up', why='behind the other one'); L('GOLDEEN', 51, 51, 'swims', path=[(52, 54), (50, 48)], face='down', why='the first fish on the river'); L('LOTAD', 46, 41, 'swims', path=[(48, 41)], face='right', why='sits right under the fall, because it comes out like glass')
-L('DEERLING', 66, 46, 'stands', face='left', why='at the edge of the wood, deciding about the river'); L('SKWOVET', 70, 34, 'bolts', face='left', why='in Mara\'s kitchen bed')
+L('DEERLING', 66, 46, 'stands', face='left', why='at the edge of the wood, deciding about the river'); L('SKWOVET', 67, 34, 'bolts', face='left', why='in Mara\'s kitchen bed')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

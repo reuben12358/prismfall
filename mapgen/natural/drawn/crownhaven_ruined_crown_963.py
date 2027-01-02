@@ -6,6 +6,8 @@ WHO            What the King collected, and what looks after it.  None of it has
 SMALL PLACES   1. the gate, in two halves, a guard still on each      2. the court, in glass, and who's looking for a face in it      3. the southern pylon and the Chain
                4. the King's garden, torn off with the lawn still mown, and his collection stood out on it      5. the ring
                6. the eighteen pylons: count them.  Seven where they were, the rest on their way down
+WHAT IT'S BUILT OF   the capital: the gate is the same white arch between two round towers as the one you came in by down the hill (stw_), only it's been pulled in half and the halves have drifted; and the tower that went over the edge
+               is one of the palace's own two (stw_tower_step), so you can see where you are, and how much of it has gone.
 The heights are only for the ink: each piece has a rim on three sides and hangs down in the dark on the fourth."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -58,8 +60,12 @@ def ink():
             elif WALK[y, x]: h.raws += [(0, x, y, top), (1, x, y, themes.TINT['street_warm'][0] + int(s2[y, x]))]
             else: h.raws.append((0, x, y, top))
 ink()
-GATE = K.STAMPS['gt_gate4']
-for name, a, b in (('gate_left', 0, 5), ('gate_right', 5, 10)): K.STAMPS[name] = dict(GATE, w=5, layers=[[r[a:b] for r in l] for l in GATE['layers']])
+def half(cols, x, y):
+    """as much of the arch as is left on this side: its parapet, its curve, and then nothing"""
+    for i, c in enumerate(cols):
+        h.bit('stw_bridge_land', 0, 0, (x + i, y))
+        for r in (0, 1): h.bit('stw_arch_flat', c, r, (x + i, y + 1 + r))
+half((0, 1), 19, 38); half((3, 4), 39, 39)
 for n, x, y in (# the ring, the glass he came through, and the pylons that are still where they were
                 ('lm_sun', 21, 11), ('lm_core', 22, 6), ('mn_mirror', 20, 8), ('mn_mirror', 26, 8), ('lm_pylon', 14, 13), ('lm_pylon', 11, 8), ('lm_pylon', 17, 4), ('lm_pylon', 26, 3), ('lm_pylon', 30, 9), ('lm_pylon_off', 34, 11), ('lm_pylon_off', 30, 13),
                 ('lm_pylon_off', 36, 0), ('lm_pylon_off', 39, 1), ('lm_pylon', 3, 10), ('lm_pylon', 17, 22), ('lm_pylon_off', 41, 29),
@@ -72,18 +78,18 @@ for n, x, y in (# the ring, the glass he came through, and the pylons that are s
                 ('lm_fixed2', 8, 23), ('lm_fixed0', 10, 23), ('lm_fixed3', 12, 23), ('lm_fixed2', 14, 23), ('lm_fixed4', 6, 25), ('lm_fixed1', 8, 26), ('lm_fixed7', 10, 26), ('lm_fixed5', 13, 24), ('lm_fixed3', 5, 27), ('lm_fixed0', 27, 22), ('lm_fixed4', 27, 25),
                 ('fw_brazier', 20, 27),
                 # the gate, and the half of it that has stayed
-                ('gate_left', 16, 35), ('gate_right', 38, 36), ('nr_ruin', 26, 37), ('nr_col', 34, 37), ('nr_colfall', 12, 38), ('mn_shards', 27, 40), ('mn_shards', 15, 42),
+                ('stw_tower_round', 17, 36), ('stw_tower_round', 41, 37), ('stw_wall_ruin', 10, 39), ('stw_rubble', 20, 41), ('stw_rubble', 27, 37), ('stw_rubble', 38, 42), ('nr_ruin', 26, 38), ('nr_col', 34, 37), ('mn_shards', 27, 40), ('mn_shards', 15, 42),
                 # the garden: the fountain has stopped in the air, and the hedges are still square
                 ('lm_fountain', 37, 24), ('lm_topiary', 31, 27), ('lm_topiary', 31, 30), ('lm_topiary', 36, 29), ('lm_topiary', 36, 32), ('lm_topiary', 34, 24), ('lm_topiary', 44, 24), ('lm_planter3', 38, 31), ('nt_azalea0', 43, 27), ('nt_azalea1', 43, 29), ('lm_bench', 34, 34), ('nt_azalea0', 32, 35),
                 # the bits
-                ('gt_tower', 2, 36), ('lm_tree', 43, 11), ('lm_bench', 4, 15), ('mn_statue', 1, 13), ('mn_shards', 40, 3),
+                ('stw_tower_step', 1, 32), ('lm_tree', 43, 11), ('lm_bench', 4, 15), ('mn_statue', 1, 13), ('mn_shards', 40, 3),
                 # the crack, where it has got into the stone
                 *[('gd_crack%d' % k, x, y) for k, x, y in ((0, 26, 18), (1, 28, 16), (0, 33, 14), (1, 36, 11), (1, 20, 18), (1, 26, 24), (0, 27, 27), (1, 19, 29), (0, 16, 28), (1, 7, 28), (0, 4, 27), (0, 27, 35), (1, 30, 36), (0, 14, 39), (1, 13, 41), (0, 30, 29), (1, 33, 32), (0, 42, 41), (1, 37, 3), (0, 26, 42), (1, 20, 25), (1, 24, 9))],
                 *[('lm_bleed%d' % k, x, y) for k, x, y in ((0, 21, 10), (1, 25, 9), (2, 24, 10), (0, 20, 10), (1, 26, 11), (2, 18, 9), (0, 28, 6), (1, 16, 11))]): h.put(n, x, y)
 # ---- and what has gone over: six more pylons, four of the court, a lamp, a chair for somebody important
-for n, x, y in (('lm_pylon_off', 39, 17), ('lm_pylon_off', 45, 5), ('lm_pylon', 10, 0), ('lm_pylon_off', 31, 1), ('lm_pylon', 15, 32), ('lm_pylon_off', 0, 34), ('lm_pylon_off', 44, 36), ('lm_fixed6', 28, 31), ('lm_fixed5', 12, 36), ('lm_fixed2', 3, 33), ('lm_fixed7', 39, 9), ('nr_colfall', 5, 7), ('lm_junk0', 27, 33), ('mn_chandelier', 23, 1), ('mn_plinth', 47, 34), ('nr_col', 8, 42)): adrift(h, n, x, y)
+for n, x, y in (('lm_pylon_off', 39, 17), ('lm_pylon_off', 45, 5), ('lm_pylon', 10, 0), ('lm_pylon_off', 31, 1), ('lm_pylon', 15, 32), ('lm_pylon_off', 45, 18), ('lm_pylon_off', 44, 36), ('lm_fixed6', 28, 31), ('lm_fixed5', 12, 36), ('lm_fixed2', 7, 38), ('lm_fixed7', 39, 9), ('nr_colfall', 5, 7), ('lm_junk0', 27, 33), ('mn_chandelier', 23, 1), ('mn_plinth', 47, 34), ('nr_col', 8, 42)): adrift(h, n, x, y)
 L = h.life
-L('GOLURK', 14, 40, face='down', why='guards this half of the gate')
+L('GOLURK', 14, 42, face='down', why='guards this half of the gate')
 L('GOLURK', 44, 42, face='down', why="guards that half of the gate.  It has noticed that it's further away than it was, and nobody has told it what to do about that")
 L('FURFROU_7', 3, 14, face='right', why='was told to wait by the bench.  It is waiting.  It can see her from there, in the second row')
 L('YAMASK', 7, 24, 'flies', [(9, 25), (11, 24), (12, 27), (9, 28), (6, 27)], why='goes along the rows holding up its mask to every face, to see if it fits')

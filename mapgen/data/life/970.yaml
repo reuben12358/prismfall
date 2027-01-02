@@ -2,7 +2,7 @@
 - {who: TIMBURR, at: [25, 29], does: walks, path: [[19, 29]], face: down, shy: 3, why: "carries the boards to the shed, one at a time"}
 - {who: GURDURR, at: [24, 27], does: stands, path: [], face: left, shy: 3, why: "says how it should be stacked"}
 - {who: BIDOOF, at: [17, 28], does: stands, path: [], face: right, shy: 3, why: "has been told about the deck"}
-- {who: GLAMEOW, at: [11, 33], does: sleeps, path: [], face: down, shy: 3, why: "on the tavern step"}
+- {who: GLAMEOW, at: [11, 32], does: sleeps, path: [], face: down, shy: 3, why: "on the tavern step"}
 - {who: OCTILLERY, at: [45, 29], does: stands, path: [], face: left, shy: 3, why: "has its eye on the fish table"}
 - {who: YAMPER, at: [36, 39], does: walks, path: [[45, 38]], face: down, shy: 3, why: "after the gulls"}
 - {who: MUDSDALE, at: [16, 40], does: walks, path: [[29, 41]], face: down, shy: 3, why: "pulls the shrimp net at low water"}
@@ -15,7 +15,7 @@
 - {who: STARYU, at: [9, 16], does: swims, path: [[9, 18]], face: down, shy: 3, why: "forgotten by the tide"}
 - {who: CLOYSTER, at: [52, 39], does: swims, path: [[53, 39]], face: down, shy: 3, why: "shut until further notice"}
 - {who: CORSOLA, at: [43, 41], does: swims, path: [[44, 41]], face: down, shy: 3, why: "in the best pool"}
-- {who: DWEBBLE, at: [48, 22], does: stands, path: [], face: left, shy: 3, why: "wears a brass lamp off the cutter"}
+- {who: DWEBBLE, at: [49, 21], does: stands, path: [], face: left, shy: 3, why: "wears a brass lamp off the cutter"}
 - {who: BINACLE, at: [51, 20], does: stands, path: [], face: down, shy: 3, why: "holds on"}
 - {who: KLAWF, at: [37, 14], does: stands, path: [], face: down, shy: 3, why: "walks up and down the cliff as if it were flat"}
 - {who: WATTREL, at: [36, 7], does: stands, path: [], face: right, shy: 3, why: "waits for wind"}

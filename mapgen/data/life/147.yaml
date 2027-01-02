@@ -1,38 +1,36 @@
 # Who lives on map 147.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: STOUTLAND, at: [46, 15], does: sleeps, path: [], face: down, shy: 3, why: "under the gate; everybody steps over it"}
-- {who: LITLEO, at: [4, 17], does: stands, path: [], face: up, shy: 3, why: "belongs to the child, does as it likes"}
-- {who: DELCATTY, at: [14, 15], does: stands, path: [], face: down, shy: 3, why: "has the blossom to itself"}
-- {who: GLAMEOW, at: [57, 15], does: sleeps, path: [], face: down, shy: 3, why: "on the step in the sun"}
-- {who: CUBONE, at: [7, 25], does: stands, path: [], face: left, shy: 3, why: "sits with one of the graves"}
-- {who: PHANTUMP, at: [6, 28], does: stands, path: [], face: up, shy: 3, why: "the churchyard has a tree and this came with it"}
-- {who: MISDREAVUS, at: [5, 23], does: flies, path: [[2, 26], [8, 28]], face: down, shy: 3, why: "was in the chorus"}
-- {who: SUDOWOODO, at: [17, 25], does: stands, path: [], face: down, shy: 3, why: "stands with the scenery and has never been found out"}
-- {who: PANCHAM, at: [15, 28], does: stands, path: [], face: right, shy: 3, why: "scene shifter"}
-- {who: AIPOM, at: [15, 24], does: grazes, path: [], face: down, shy: 3, why: "has the paint"}
-- {who: ZIGZAGOON, at: [10, 24], does: grazes, path: [], face: down, shy: 3, why: "works the lane"}
-- {who: DEERLING, at: [58, 27], does: grazes, path: [], face: down, shy: 3, why: "in the blossom, the colour of it"}
-- {who: DEERLING, at: [54, 27], does: grazes, path: [], face: down, shy: 3, why: "the other one"}
-- {who: FLABEBE, at: [55, 21], does: flies, path: [[61, 24], [53, 26]], face: down, shy: 3, why: "from tree to tree"}
-- {who: FLABEBE, at: [62, 22], does: flies, path: [[56, 28], [60, 21]], face: down, shy: 3, why: "from tree to tree"}
-- {who: CHERRIM, at: [59, 23], does: sleeps, path: [], face: down, shy: 3, why: "shut, until the sun gets round"}
-- {who: MRMIME, at: [77, 30], does: stands, path: [], face: right, shy: 3, why: "rehearsing a wall"}
-- {who: HITMONTOP, at: [81, 30], does: stands, path: [], face: left, shy: 3, why: "rehearsing"}
-- {who: LUDICOLO, at: [79, 27], does: stands, path: [], face: down, shy: 3, why: "rehearsing, or just happy"}
-- {who: PONYTA, at: [83, 31], does: grazes, path: [], face: down, shy: 3, why: "pulls the players' wagon"}
-- {who: PONYTA, at: [86, 31], does: grazes, path: [], face: down, shy: 3, why: "pulls the other"}
-- {who: SPOINK, at: [75, 28], does: stands, path: [], face: right, shy: 3, why: "cannot stop"}
+- {who: STOUTLAND, at: [44, 12], does: sleeps, path: [], face: down, shy: 3, why: "under the gate; everybody steps over it"}
+- {who: LITLEO, at: [6, 15], does: stands, path: [], face: left, shy: 3, why: "belongs to the child, does as it likes"}
+- {who: DELCATTY, at: [14, 14], does: stands, path: [], face: down, shy: 3, why: "has the blossom to itself"}
+- {who: GLAMEOW, at: [52, 14], does: sleeps, path: [], face: down, shy: 3, why: "on the step in the sun"}
+- {who: CUBONE, at: [3, 25], does: stands, path: [], face: up, shy: 3, why: "sits with one of the graves"}
+- {who: PHANTUMP, at: [7, 24], does: stands, path: [], face: left, shy: 3, why: "the churchyard has a tree and this came with it"}
+- {who: MISDREAVUS, at: [5, 25], does: flies, path: [[2, 22], [7, 23]], face: down, shy: 3, why: "was in the chorus"}
+- {who: SUDOWOODO, at: [32, 26], does: stands, path: [], face: down, shy: 3, why: "stands with the scenery in the hall's court and has never been found out"}
+- {who: ZIGZAGOON, at: [10, 24], does: grazes, path: [], face: down, shy: 3, why: "works the steps"}
+- {who: DEERLING, at: [55, 23], does: grazes, path: [], face: down, shy: 3, why: "in the blossom, the colour of it"}
+- {who: DEERLING, at: [57, 25], does: grazes, path: [], face: down, shy: 3, why: "the other one"}
+- {who: FLABEBE, at: [55, 22], does: flies, path: [[61, 24], [53, 26]], face: down, shy: 3, why: "from tree to tree"}
+- {who: CHERRIM, at: [54, 25], does: sleeps, path: [], face: down, shy: 3, why: "shut, until the sun gets round"}
+- {who: MRMIME, at: [78, 26], does: stands, path: [], face: right, shy: 3, why: "rehearsing a wall"}
+- {who: HITMONTOP, at: [85, 26], does: stands, path: [], face: left, shy: 3, why: "rehearsing"}
+- {who: LUDICOLO, at: [81, 22], does: stands, path: [], face: down, shy: 3, why: "rehearsing, or just happy"}
+- {who: PONYTA, at: [76, 26], does: grazes, path: [], face: down, shy: 3, why: "pulls the players' wagon"}
 - {who: JIGGLYPUFF, at: [38, 48], does: stands, path: [], face: down, shy: 3, why: "giving a recital"}
 - {who: LICKITUNG, at: [36, 48], does: sleeps, path: [], face: down, shy: 3, why: "was listening"}
-- {who: GROWLITHE, at: [40, 49], does: sleeps, path: [], face: down, shy: 3, why: "was listening"}
+- {who: GROWLITHE, at: [38, 50], does: sleeps, path: [], face: down, shy: 3, why: "was listening"}
 - {who: SNUBBULL, at: [38, 46], does: stands, path: [], face: down, shy: 3, why: "is not going to"}
 - {who: CHATOT, at: [23, 46], does: stands, path: [], face: right, shy: 3, why: "in the front row, one line ahead"}
 - {who: PACHIRISU, at: [53, 48], does: stands, path: [], face: up, shy: 3, why: "outside the baker's"}
 - {who: STARLY, at: [45, 49], does: bolts, path: [], face: down, shy: 3, why: "three after the crumbs"}
 - {who: STARLY, at: [47, 49], does: bolts, path: [], face: left, shy: 3, why: "the second"}
-- {who: STARLY, at: [48, 41], does: bolts, path: [], face: left, shy: 3, why: "the third"}
-- {who: LAMPENT, at: [63, 37], does: stands, path: [], face: down, shy: 3, why: "hangs about outside the Little Lantern, and nobody has said anything"}
-- {who: HATENNA, at: [7, 43], does: bolts, path: [], face: down, shy: 3, why: "on the step of the pointed house, and doesn't like company"}
-- {who: FURFROU, at: [76, 59], does: stands, path: [], face: down, shy: 3, why: "being seen"}
+- {who: STARLY, at: [48, 42], does: bolts, path: [], face: left, shy: 3, why: "the third"}
+- {who: LAMPENT, at: [62, 37], does: stands, path: [], face: down, shy: 3, why: "hangs about outside the Little Lantern, and nobody has said anything"}
+- {who: HATENNA, at: [8, 47], does: bolts, path: [], face: down, shy: 3, why: "at the top of the long stair, and doesn't like company"}
+- {who: FURFROU, at: [76, 58], does: stands, path: [], face: down, shy: 3, why: "being seen"}
+- {who: PANCHAM, at: [79, 36], does: stands, path: [], face: right, shy: 3, why: "carries for the costumier"}
+- {who: SPINARAK, at: [69, 48], does: stands, path: [], face: right, shy: 3, why: "at the loom, not on it"}
+- {who: LEAVANNY, at: [84, 47], does: stands, path: [], face: left, shy: 3, why: "measures whoever walks past"}
 - {who: MACHOKE, at: [8, 58], does: walks, path: [[20, 58]], face: down, shy: 3, why: "carries the new rope down to the landing"}
 - {who: MACHOKE, at: [49, 59], does: stands, path: [], face: left, shy: 3, why: "waits for the other end of it"}
 - {who: WINGULL, at: [67, 58], does: bolts, path: [], face: down, shy: 3, why: "two for the fish"}

@@ -6,11 +6,11 @@
 - {who: TINKATINK, at: [13, 12], does: stands, path: [], face: left, shy: 3, why: "has had the lamp off Car Nine already and is looking at the bumper"}
 - {who: ROLYCOLY, at: [16, 11], does: grazes, path: [], face: right, shy: 3, why: "out of the depot coal, both of them"}
 - {who: ROLYCOLY, at: [17, 12], does: grazes, path: [], face: up, shy: 3, why: "follows the other one"}
-- {who: MACHOKE, at: [22, 26], does: stands, path: [], face: left, shy: 3, why: "lifting the south line, a length a day"}
+- {who: MACHOKE, at: [20, 27], does: stands, path: [], face: right, shy: 3, why: "lifting the south line, a length a day"}
 - {who: MAGBY, at: [25, 32], does: stands, path: [], face: up, shy: 3, why: "keeps the kiln in"}
-- {who: MUDSDALE, at: [30, 32], does: stands, path: [], face: left, shy: 3, why: "just in off the Rib Road, waiting for the ostler"}
-- {who: NUMEL, at: [34, 32], does: sleeps, path: [], face: left, shy: 3, why: "in off the salt, and not going back today"}
-- {who: NUMEL, at: [35, 32], does: grazes, path: [], face: left, shy: 3, why: "in off the salt"}
+- {who: MUDSDALE, at: [29, 33], does: stands, path: [], face: left, shy: 3, why: "just in off the Rib Road, waiting for the ostler"}
+- {who: NUMEL, at: [34, 33], does: sleeps, path: [], face: left, shy: 3, why: "in off the salt, and not going back today"}
+- {who: NUMEL, at: [36, 33], does: grazes, path: [], face: left, shy: 3, why: "in off the salt"}
 - {who: CUTIEFLY, at: [34, 16], does: flies, path: [[38, 15], [36, 17], [33, 13]], face: right, shy: 3, why: "raiding the marigolds, as usual"}
 - {who: CROAGUNK, at: [11, 27], does: sleeps, path: [], face: down, shy: 3, why: "in the only wet grass for a day in any direction"}
 - {who: GOLDEEN, at: [15, 26], does: swims, path: [[14, 24], [16, 25]], face: left, shy: 3, why: "nobody knows how she got here either"}

@@ -15,7 +15,7 @@
 - {who: SWINUB, at: [30, 32], does: stands, path: [], face: down, shy: 3, why: "standing in the puddle, looking at it"}
 - {who: DACHSBUN, at: [35, 39], does: sleeps, path: [], face: left, shy: 3, why: "against the bakery wall, because it's warm even before the embers are lit"}
 - {who: FIDOUGH, at: [34, 39], does: stands, path: [], face: up, shy: 3, why: "hers, waiting for the first loaf"}
-- {who: LEAVANNY, at: [38, 37], does: stands, path: [], face: right, shy: 3, why: "pegs out the weaver's linen"}
+- {who: LEAVANNY, at: [42, 37], does: stands, path: [], face: left, shy: 3, why: "the weaver's; has just pegged out two lines of linen behind the house and is looking for the basket"}
 - {who: CUBONE, at: [7, 33], does: stands, path: [], face: right, shy: 3, why: "sits by the ribs all day"}
 - {who: DRILBUR, at: [9, 30], does: stands, path: [], face: down, shy: 3, why: "Sahar's, digging to a string line"}
 - {who: DRILBUR, at: [5, 32], does: stands, path: [], face: down, shy: 3, why: "Sahar's, and off the line"}

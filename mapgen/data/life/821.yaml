@@ -7,7 +7,7 @@
 - {who: KRABBY, at: [14, 58], does: grazes, path: [], face: down, shy: 3, why: "digging at the end of the spit"}
 - {who: KINGLER, at: [17, 59], does: stands, path: [], face: left, shy: 3, why: "big enough not to run"}
 - {who: LAPRAS, at: [26, 57], does: swims, path: [[26, 63], [48, 64], [48, 57]], face: down, shy: 3, why: "swims the length of the street and back, the way it did when it was a ferry stop"}
-- {who: MANTYKE, at: [58, 22], does: swims, path: [[58, 28], [53, 28], [60, 24]], face: down, shy: 3, why: "chasing the buoys"}
+- {who: MANTYKE, at: [55, 24], does: swims, path: [[55, 29], [58, 28]], face: down, shy: 3, why: "chasing the buoys"}
 - {who: WISHIWASHI, at: [10, 21], does: swims, path: [[16, 22], [17, 30], [11, 32]], face: down, shy: 3, why: "a shoal in between the chimneys"}
 - {who: MACHOKE, at: [13, 47], does: walks, path: [[13, 51]], face: down, shy: 3, why: "unloads the fish from the crane to the stall"}
 - {who: CRAMORANT, at: [33, 28], does: stands, path: [], face: down, shy: 3, why: "fishes off the end of the dive jetty"}

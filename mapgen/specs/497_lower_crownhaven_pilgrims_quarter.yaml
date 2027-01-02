@@ -16,17 +16,17 @@ rubric: true
 events:
 - type: sign
   name: Pilgrim Boarding House
-  at: [6, 9]
+  at: [7, 9]
   post: false
   text: OLD STONE BOARDING HOUSE — Families from Ebbmouth and Mirefen share warm rooms here during Festival week.
 - type: sign
   name: Lantern-Mender Flat
-  at: [11, 9]
+  at: [13, 9]
   post: false
   text: LANTERN-MENDER'S FLAT — 'Paper lanterns repaired free for anyone keeping vigil for a Fixed relative.'
 - type: sign
   name: Pilgrim Shelter and Soup Kitchen
-  at: [17, 9]
+  at: [18, 9]
   post: false
   text: THE HEARTH OF SMALL MERCIES — Lantern-lit soup kitchen & pilgrim shelter. Speak with the Hearth Keeper outside for hot broth and rest!
 - type: sign
@@ -36,12 +36,12 @@ events:
   text: OLD MASONS' ROW — Built from leftover caldera blocks when Crownhaven's curtain wall was raised.
 - type: sign
   name: Weaver Lodging
-  at: [29, 9]
+  at: [31, 9]
   post: false
   text: WEAVER'S LODGING — Ribbons and patched cloaks dry on lines along the sill.
 - type: sign
   name: Pilgrim Aid House
-  at: [34, 9]
+  at: [37, 9]
   post: false
   text: PILGRIM AID HOUSE — Volunteers distribute blankets and clean water to travellers coming off the Sovereign's Ascent.
 - type: sign
@@ -51,12 +51,12 @@ events:
   text: A neat stone townhouse. A single paper star hangs in the window for someone still waiting in Mirefen's Quiet Ward.
 - type: sign
   name: Cobbler Cottage
-  at: [10, 22]
+  at: [11, 22]
   post: false
   text: OLD QUARTER COBBLER — 'Walking boots resoled half-price for pilgrims off the Ascent.'
 - type: sign
   name: Pilgrim Hostel E
-  at: [34, 22]
+  at: [33, 26]
   post: false
   text: EAST ARCH HOSTEL — Clean bunks and warm kettle water for travellers arriving from Lower Crownhaven.
 - type: sign
@@ -71,7 +71,7 @@ events:
   text: COMMUNITY WASHHOUSE & DRYING YARD — Neighbours share tubs, firewood, and news from every kingdom.
 - type: sign
   name: Lantern Hall Annex
-  at: [32, 29]
+  at: [41, 28]
   post: false
   text: SHELTER ANNEX — Extra cots set out whenever the mountain wind turns sharp.
 - type: event

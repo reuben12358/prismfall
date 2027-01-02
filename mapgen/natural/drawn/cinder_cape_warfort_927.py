@@ -5,7 +5,11 @@ THE BIG THING  The run.  A burnt strip from the lairs in the west to the two iro
 WHO            Dragons, whoever feeds dragons, whoever wants to be a dragon, and whoever eats what dragons leave.
 SMALL PLACES   1. the lairs, and what's outside each door      2. the crossing      3. the little ramp, where the Bagon practise      4. the smithy yard and the bonfire
                5. the gate and the fire ditch, with its sluice      6. the signal terrace      7. the two iron ramps
-0 the sea and the ditch, 1 the signal terrace, 2 the run and the yards, 4 the keep's hill, up to 8 the crag behind it."""
+0 the sea and the ditch, 1 the signal terrace, 2 the run and the yards, 4 the keep's hill, up to 8 the crag behind it.
+
+WHAT IT IS BUILT OF   Stone where it's meant to stay, canvas where it isn't.  The wall at the south gate goes from one edge of the rock to the other now; it used to be a palisade.
+NOBODY ELSE HAS   The Citadel Keep: a stone box with a walk round the roof, a square tower at each corner of its front, and a black dragon on top of it that isn't one of theirs.  Nobody put it there.  The box was built
+               round it."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -58,9 +62,23 @@ ink()
 for y0 in (22, 32): h.raws += [(2, x, y0, K.P1('pr_leg%d' % (1 if x % 3 else 0))) for x in range(66, 75)]
 h.raws += [(2, x, y, 505) for x in range(64, 76) for y in (17, 27) if lv[y, x] == 0] + [(2, 75, y, 505) for y in (*range(17, 23), *range(27, 33))] + [(2, x, y, 505) for x, y in ((64, 22), (65, 22), (64, 32), (65, 32), (66, 22), (66, 32)) if lv[y, x] == 0]
 h.raws.append((2, 61, 39, 505))
+sq = lambda n, c, r: max(l[r][c] for l in K.STAMPS[n]['layers'])                                       # one square of a piece
+def stone(cells, z=1): h.raws += [(z, x, y, sq(*p)) for (x, y), p in cells.items() if sq(*p)]
+M, W_, C_ = 'stt_wall_m', 'stt_wall_windows', 'stt_wall_corners'
+# the Keep: the walk round its roof, the roof, and the front of it with the way in
+keep = {(26, 4): (C_, 2, 2), (35, 4): (C_, 1, 2)}; keep.update({(x, 4): (C_, 3, 2) for x in range(27, 35)})
+for y in (5, 6, 7): keep.update({(26, y): ('stt_wall_v2', 0, 0), (35, y): ('stt_wall_v', 0, 0)}); keep.update({(x, y): ('td10', 1, 1) for x in range(27, 35)})
+for y, r in ((8, 0), (9, 1), (10, 1), (11, 1), (12, 1), (13, 2)): keep.update({(x, y): ('stt_wall_w' if x == 26 else 'stt_wall_e' if x == 35 else M, 0, r) for x in range(26, 36)})
+keep.update({(x0 + c, 9 + r): (W_, k + c, r) for x0, k in ((27, 3), (32, 3)) for c in (0, 1, 2) for r in (0, 1)})
+way = {(29 + i, 11 + r): ('stt_arch_wide', c, r) for i, c in enumerate((0, 1, 3, 4)) for r in (0, 1, 2)}
+stone({k: p for k, p in keep.items() if k not in way}); stone(way, 2)
+h.raws += [(z, x, y, t) for x in (29, 30, 31, 32) for y in (11, 12, 13) for z, t in ((0, sq('gl_tower', 2, 4)), (1, 505 if x in (30, 31) else 0))]      # you can see into it as far as the dark
+# the south gate, as wide as the road, and the wall either side of it
+stone({(x, y): (M, 0, r) for x in (*range(14, 19), *range(31, 36)) for y, r in ((49, 0), (50, 1), (51, 1), (52, 2))}, 2)
+stone({(21 + i, y): p for i, c in enumerate((0, 1, 2, 2, 2, 2, 3, 4)) for y, p in ((49, ('stt_bridge_land', 0, 0)), (50, ('stt_arch_wide', c, 0)), (51, ('stt_arch_wide', c, 1)), (52, ('stt_arch_wide', c, 2)))}, 2)
 for n, x, y in (# the keep, the guard round it and the Quartermaster's pile
-                ('cv_lantern', 25, 5), ('gt_tower', 22, 7), ('gt_tower', 37, 7), ('wr_ban_ash', 27, 14), ('wr_ban_ash', 34, 14), ('wr_wartent', 13, 8), ('fw_brazier', 18, 10), ('fw_brazier', 12, 10), ('wr_tally', 18, 13),
-                ('wr_supply', 36, 14), ('hb_boxes2', 38, 13), ('hb_crates4', 35, 17), ('hb_barrel2', 43, 14), ('wr_sacks', 40, 16), ('wr_sacks', 41, 16),
+                ('stt_tower_sq', 23, 9), ('stt_tower_sq', 36, 9), ('dragon_black', 29, 2), ('wr_ban_ash', 27, 14), ('wr_ban_ash', 34, 14), ('wr_wartent', 13, 8), ('fw_brazier', 18, 10), ('fw_brazier', 12, 10), ('wr_tally', 18, 13),
+                ('wr_supply', 36, 14), ('hb_boxes2', 39, 12), ('hb_crates4', 35, 17), ('hb_barrel2', 43, 14), ('wr_sacks', 40, 16), ('wr_sacks', 41, 16),
                 # the barracks: two ranks of two, because it's an army
                 ('wr_tent_r', 41, 5), ('wr_tent_r', 45, 5), ('wr_tent_r', 41, 10), ('wr_tent_r', 45, 10), ('wr_rack', 44, 6), ('wr_rack', 44, 11),
                 # the lairs
@@ -77,8 +95,8 @@ for n, x, y in (# the keep, the guard round it and the Quartermaster's pile
                 ('wr_tent_w', 21, 31), ('wr_tent_bone', 16, 31), ('hb_tables', 12, 33), ('hb_washline', 8, 32), ('wr_tripod', 15, 36), ('hb_barrel2', 11, 36), ('hb_keg', 11, 34),
                 # the ditch
                 *[('wr_stakes', x, 37) for x in (6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19, 20, 21, 22, 28, 29, 30, 31, 32, 33, 34)], ('cv_sluice', 14, 37), ('cv_sluice', 16, 37), ('wr_picket', 22, 35), ('wr_picket', 27, 36),
-                # the gate, and the palisade that ties it to the rock
-                ('gt_gate6', 19, 47), *[('wr_pal_h', x, 53) for x in (15, 16, 17, 18, 31, 32, 33, 34)], ('pf_signpost', 28, 46), ('wr_sandbags', 19, 46), ('wr_sandbags', 20, 46), ('hb_boxes', 32, 47), ('wr_rack', 17, 47),
+                # the gate
+                ('stt_tower_round', 19, 47), ('stt_tower_round', 29, 47), ('pf_signpost', 28, 46), ('wr_sandbags', 19, 46), ('wr_sandbags', 20, 46), ('hb_boxes', 32, 47), ('wr_rack', 17, 47),
                 ('pf_wagon', 28, 57), ('hb_boxes', 31, 57), ('wr_supply', 18, 57), ('fw_brazier', 21, 55), ('fw_brazier', 28, 54),
                 # the signal terrace
                 ('wr_dial', 54, 42), ('hb_keg', 55, 42), ('wr_telegraph', 48, 40), ('wr_telegraph', 57, 40), ('wr_telegraph', 60, 38), ('hb_shed', 50, 43), ('lm_gen', 56, 45), ('pf_stonebench', 58, 45), ('cv_lamp_on', 50, 37), ('cv_lamp_on', 55, 37),

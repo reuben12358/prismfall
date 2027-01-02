@@ -5,7 +5,11 @@ THE BIG THING  The shaft, with the cage hanging in it.  The road comes in at the
 WHO            Whoever works on the haul, whoever eats what falls off it, and whoever likes it dark.
 SMALL PLACES   1. the winding yard and the gate      2. the burglar's side of the first ring      3. the pit-fighters' ring, by the adit with the handprint on it
                4. the stoker's fire, half way: the last place anybody sits down      5. the lamps that aren't lamps      6. the sump at the bottom, and what comes to it
-15 the rim, then 12, 9, 6 and 3 the rings, 0 the foot."""
+15 the rim, then 12, 9, 6 and 3 the rings, 0 the foot.
+
+WHAT IT IS BUILT OF   The winding yard is Ironreach's, a hundred and thirty rows early: black clay, out of the hole, the same as the houses at the bottom of it.  Halfway down there's one plank shed, because nobody was going to
+               carry clay to it.
+NOBODY ELSE HAS   The shaft."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -61,10 +65,11 @@ def ground_down():
             if k and (x, y) not in st: h.raws.append((1, x, y, STRATA[n]['grass'][k]))
 ground_down()
 hang(37, 29, 37); hang(32, 48, 54); hang(35, 73, 80)
+h.knock = getattr(h, 'knock', []) + [(20, 11), (45, 11)]                                                # shut: the winding house, and the haulers' store
 cage = K.STAMPS['lm_lift']; adrift(h, 'lm_lift', 31, 58)                                              # hung just under the gantry, so you walk over the top of it
 for n, x, y in (('lm_pylon', 27, 15), ('lm_pylon', 36, 15), ('pf_barricade', 25, 18), ('pf_barricade', 38, 18), ('pf_signpost', 35, 7),                                        # the gate: the Directorate's two scanners
-                ('wh_a', 17, 3), ('hb_crane', 22, 13), ('cv_pump', 13, 9), ('cv_pump', 15, 10), ('cv_cart', 12, 12), ('cv_cart', 14, 13), ('hb_crates4', 23, 11), ('hb_barrel2', 23, 9),                          # the winding house, and its wheels
-                ('wh_c', 43, 5), ('hb_crates4', 48, 13), ('hb_boxes', 50, 11), ('hb_barrel2', 49, 10), ('pf_logbench', 43, 13), ('wr_supply', 51, 14), ('pf_wlamp', 28, 4), ('pf_wlamp', 36, 11),
+                ('tn0', 16, 5), ('hb_crane', 22, 13), ('cv_pump', 13, 9), ('cv_pump', 11, 9), ('cv_cart', 12, 12), ('cv_cart', 14, 13), ('hb_crates4', 24, 11), ('hb_barrel2', 24, 9), ('wr_sacks', 17, 10),                          # the winding house, and its wheels
+                ('tn1', 43, 6), ('hb_crates4', 48, 13), ('hb_boxes', 51, 10), ('cv_cart', 49, 10), ('pf_logbench', 43, 13), ('wr_supply', 51, 14), ('pf_wlamp', 28, 4), ('pf_wlamp', 36, 11),
                 ('pf_wlamp', 27, 26), ('pf_wlamp', 14, 33), ('pf_wlamp', 22, 41),
                 ('hb_boxes2', 21, 37), ('wr_sacks', 23, 38), ('wr_sacks', 22, 40), ('hb_keg', 15, 41), ('x_boulder_slate', 24, 28), ('x_boulder_slate', 51, 25),
                 ('pf_minemouth', 9, 55), ('wr_sandbags', 14, 61), ('wr_sandbags', 18, 61), ('wr_sandbags', 14, 65), ('wr_sandbags', 18, 65), ('hb_keg', 20, 63), ('cv_cart', 14, 58), ('cv_tools', 12, 56), ('cv_lamp_on', 22, 53), ('cv_lamp_on', 41, 53), ('cv_lamp_on', 42, 64), ('cv_post', 24, 58), ('cv_post', 40, 58),
