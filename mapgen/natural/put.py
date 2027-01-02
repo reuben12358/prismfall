@@ -44,16 +44,28 @@ def furnish(mid, doors, signs):
     a['events'] = E; a['beside'] = list(beside.items()); return ''.join(out), a
 
 
+def shut_doorways(h, out, events):
+    """a doorway with no door event in it is drawn and shut, or you could stand in it"""
+    live = {(e[0], e[1]) for e in events}
+    for x, y in getattr(h, 'doorways', ()):
+        if (x, y) not in live and 0 <= x < out.shape[2] and 0 <= y < out.shape[1]:
+            for L in {id(h.out): h.out, id(out): out}.values():
+                if L[2, y, x] != 505: L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505
+
+
+def painted(h):
+    """the buildings on a drawing that code painted: none, once a town is re-housed"""
+    import json
+    J = json.load(open(os.path.join(_M, 'data', 'art_inventory.json'))); bad = {o['name'] for o in J['pieces'] if o['cls'] in ('houses', 'roofs')} - {'vb_bell', 'vb_rack'}
+    return sorted({i[3] for i in h.items if len(i) > 3 and i[3] in bad})
+
+
 def put(mid, force=False):
     f = glob.glob(os.path.join(_M, 'natural', 'drawn', '*_%d.py' % mid))[0]; m = importlib.import_module(os.path.basename(f)[:-3]); h = m.h; out = h.paint(); import house_swap; out = house_swap.at_home(out, mid)
     mv, new = getattr(m, 'MOVED', None), getattr(m, 'NAME', None)
     if (mv or new) and '_oa_' not in ''.join(spec(mid)): raise SystemExit('%d moves or renames things, and only the side caves may (their specs are ours, no story layer reads them)' % mid)
     doors, signs = getattr(m, 'DOORS', None), getattr(m, 'SIGNS', None); text, a = furnish(mid, doors, signs) if doors is not None or signs else (None, None)
-    live = {(e[0], e[1]) for e in (a or anchor(mid))['events']}
-    for x, y in getattr(h, 'doorways', ()):                                                        # a doorway with no door event in it is drawn and shut, or you could stand in it
-        if (x, y) not in live and 0 <= x < out.shape[2] and 0 <= y < out.shape[1]:
-            for L in {id(h.out): h.out, id(out): out}.values():
-                if L[2, y, x] != 505: L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505
+    shut_doorways(h, out, (a or anchor(mid))['events'])
     msg, _ = check(h, mid, mv, getattr(m, 'WAIVE', ()), a); say = [l for l in msg if not l.startswith(('SHUT 0', 'CUT OFF 0'))]; bad = [l for l in say if not l.startswith('NOTHING TO SEE')]
     for l in say: print(mid, l)
     if bad and not force: print(mid, 'NOT put in'); return False

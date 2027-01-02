@@ -72,5 +72,8 @@ def people(h, mid, moved=None):
 
 if __name__ == '__main__':
     m = importlib.import_module(sys.argv[1]); mid = int(sys.argv[2]); h = m.h; h.paint(); mv = getattr(m, 'MOVED', None)
-    for l in check(h, mid, mv, getattr(m, 'WAIVE', ()))[0]: print(l)
+    from natural import put as PUT; doors, signs = getattr(m, 'DOORS', None), getattr(m, 'SIGNS', None); a = PUT.furnish(mid, doors, signs)[1] if doors is not None or signs else None
+    PUT.shut_doorways(h, h.out, (a or anchor(mid))['events'])
+    for l in check(h, mid, mv, getattr(m, 'WAIVE', ()), a)[0]: print(l)
+    print('PAINTED BY CODE:', ' '.join(PUT.painted(h)) or 'no building')
     if len(sys.argv) > 3: h.people = []; people(h, mid, mv); print(h.picture(sys.argv[3], float(sys.argv[4]) if len(sys.argv) > 4 else 0.7))
