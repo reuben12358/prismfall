@@ -13,7 +13,7 @@ metadata:
   BattleBack: city1
 biome: city
 raw: data/raw/955.npy
-tileset: 55
+tileset: 53
 events:
 - type: event
   name: Chapel door

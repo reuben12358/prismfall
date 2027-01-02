@@ -1,7 +1,8 @@
 """Kingsmead (756).  The idea: hay.  It's the biggest field in the country and nobody's cut it but where people walk, so you go about in lanes mown through grass as high as your chest,
 between the brook and the foot of the Crownwall; the horses have the short bit up by the forge.  0 the meadow, 2 the stud's shelf, the Crownwall 7 and up.
 It's fair day and it's haymaking.  Everything here either eats hay, cuts it, or has come to be sold.
-Small places: the field that's half cut, with a Scyther going along the edge of what's standing; the ring where they trot what's for sale; the forge, with somebody waiting for a shoe; the scar where the
+Small places: the field that's half cut, with a Scyther going along the edge of what's standing; the ring where they trot what's for sale; the forge, a log house with the shoeing floor in the lean-to, and
+somebody waiting for a shoe (the house is Marl's); the scar where the
 glass came down, where no hay grows; and a flock on its way to the fair that has stopped to eat in the gap."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -49,8 +50,8 @@ F = [4939, 4941, 5639]
 h.rail(22, 13, 28, 21, ((28, 17), (28, 18), (28, 19))); h.rail(35, 14, 48, 21, ((35, 17), (35, 18), (35, 19)))
 for n, x, y in (('pf_hayrick', 38, 15), ('hb_barrel2', 36, 14), ('hb_barrel2', 23, 13)): h.put(n, x, y)
 # ---- the forge: its back to the wood, the fire outside in summer
-h.house('red_cot', 17, 16)
-for n, x, y in (('fw_brazier', 21, 15), ('hb_barrel2', 20, 16), ('wr_rack', 13, 15), ('nt_log', 12, 18), ('nt_log', 13, 19)): h.put(n, x, y)
+h.house('tl2', 17, 16)
+for n, x, y in (('fw_brazier', 14, 16), ('hb_barrel2', 21, 16), ('wr_rack', 12, 15), ('nt_log', 12, 18), ('nt_log', 13, 19)): h.put(n, x, y)
 for x, y in ((15, 17), (15, 18), (19, 17)): h.tile(F[y % 3], (x, y))
 # ---- the half-cut field: ricks where the Scyther has been, and the cart that comes for them
 for n, x, y in (('pf_hayrick', 14, 35), ('pf_hayrick', 17, 37), ('pf_hayrick', 22, 33), ('wr_supply', 22, 36), ('nt_log', 16, 33)): h.put(n, x, y)

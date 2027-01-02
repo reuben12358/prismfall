@@ -1,10 +1,12 @@
-"""Spinners' Rise (566), drawn by Aster.
+"""Spinners' Rise (566), drawn by Aster; the hamlet's houses by Marl.
 
 WHAT IT IS.  The drove road out of the wood, and it loses its sides as you climb.  At the bottom five hundred years of sheep have worn it into the chalk, and you walk in a white trench deeper
 than a house with the wood leaning over you.  Then it's a lane between two field walls.  Then it's a pale line in the grass, and then there's nothing either side of you but sky.
 THE BIG THING.  The hill: one long chalk down, with the road cut into its foot and its top falling away on both sides to the wood you came out of.  Every bank there are fewer trees than below
 it; by the cross there's one, and above that none.
 WHO LIVES HERE.  Whoever has wool.  The sheep have right of way and know it.  Drilbur dig the tailors' chalk.  Swablu nest where there's nothing to nest in.  Snom at the first snow, eating it.
+WHAT THE HAMLET'S BUILT OF.  What the hill gives: straw off the stubble fields above it, and a plank barn for the shearing.  The long house is where they spin; the third one has a chimney at each
+end because whoever the fell catches out sleeps there.
 SMALL PLACES.  The road stone, that stands in the middle of the lane because the lane was always there.  The tailors' chalk pit.  The sheep-wash, and the mother outside it who can't find her lamb.
 The last tree.  The ring on the top, with an old Gogoat asleep in the middle of it who is the only one that remembers what it was for.
 3 the wood and the hamlet (the lane is cut down to 0 in it), 5 the wash, 7 the ridge and the cross, 10 the fell, 11 the ring."""
@@ -30,7 +32,7 @@ R((40, -1), (52, -1), (52, 1), (55, 2.5), (57, 4), (58, 8), (64, 12), (73, 15), 
 d.run('~', 4, (18, 44), (18, 56)); d.area('~', (15, 43), (17, 41), (21, 42), (22, 45), (20, 48), (16, 48)); d.area('~', (15, 55), (20, 55), (20, 61), (16, 61), (15, 60)); d.run('~', 3, (17.5, 60), (17, 65), (13, 69), (6, 71), (-3, 72))
 # ---- the road
 d.run('_', 3, (40.5, 121), (40.5, 108), (43, 106), (48, 103), (49.5, 100), (49.5, 97), (46, 94), (40.5, 92), (40.5, 90), (39.5, 87), (39.5, 84), off='~'); d.area('_', (38, 118), (38, 114), (40, 112), (42, 112), (43, 114), (43, 118))
-d.run('_', 2, (40, 88), (47, 89), (53, 89), (60, 90), (71, 91.5), off='~'); d.run('_', 2, (39, 89), (34, 87.5), (32, 85), (25, 85), off='~:')
+d.run('_', 2, (40, 88), (47, 89), (53, 89), (60, 90), (71, 91.5), off='~'); d.run('_', 2, (60, 88), (60, 90), off='~'); d.run('_', 2, (39, 89), (34, 87.5), (32, 85), (25, 85), off='~:')
 d.run('_', 3, (39.5, 75), (46, 76), (56, 76), (59.5, 74), (59.5, 69), (57, 65), (52, 61), (48, 56), (45.5, 52), (45.5, 44), (48, 39), (51, 35), (54, 30), (57, 26), (58.5, 24), (58.5, 19), (56, 15), (51, 10), (47, 6), (44.5, 2), (44.5, -3), off='~')
 d.run('_', 2, (47, 57), (38, 58), (30, 57), (21, 58), off='~')
 d.run('_', 2, (48, 35), (41, 36.5), (33, 37), (27, 39), (23, 43), off='~')                                          # the flocks' own way from the cross to the water
@@ -76,14 +78,14 @@ for w in WALLS:
             for y in range(min(y0, y1), max(y0, y1) + 1):
                 if not any(b == (x0, y) for b in w[1:-1]): h.tile('nr_wall_v', (x0, y))
 # ---- the hamlet
-h.house('turn_cot', 71, 90); h.house('turn_flat', 58, 88); h.house('gl_flat1', 50, 87)
+h.house('hg61', 71, 90); h.house('hg63', 60, 86); h.house('gl_flat1', 50, 87)
 for x in range(15, 20): h.tile('pf_stepstone%d' % (x % 2), (x, 59))
 # ---- the lane: the stone it goes round, the last of the wood's silk over it
 for n, x, y in (('pf_roadstone', 40, 115), ('pf_signpost', 42, 111), ('pf_p_web', 34, 116), ('pf_p_web1', 46, 114), ('gw_cocoons', 47, 116), ('ak_fern', 36, 116), ('ck_boulder', 50, 103), ('nt_log', 47, 107),
 # ---- the tailors' chalk pit
                 ('ck_rock_big', 15, 88), ('ck_boulder', 19, 87), ('ck_boulder', 27, 88), ('ck_boulder', 18, 93), ('ck_boulder', 12, 91), ('cv_cart_salt', 22, 88), ('cv_cart', 21, 91), ('cv_tools', 18, 90), ('hb_boxes2', 28, 82), ('wr_supply', 34, 84), ('hb_keg', 27, 83),
 # ---- the hamlet: a well, a fold, a row of beans, what's been spun hanging out to dry
-                ('pf_well', 64, 87), ('fw_wood', 54, 88), ('hb_barrel2', 62, 87), ('hb_rugline', 53, 82), ('hb_washline', 64, 83), ('nt_shrub1', 67, 89), ('nt_shrub1', 75, 89), ('pf_logbench', 67, 91), ('hb_barrel2', 47, 85), ('pf_p_loom', 61, 85), ('fw_rack', 46, 86) if 0 else ('hb_keg', 53, 88),
+                ('pf_well', 64, 87), ('fw_wood', 66, 88), ('hb_barrel2', 63, 86), ('hb_rugline', 53, 82), ('hb_washline', 65, 83), ('pf_hayrick', 73, 83), ('nt_shrub1', 67, 89), ('nt_shrub1', 74, 89), ('pf_logbench', 67, 91), ('hb_barrel2', 47, 85), ('pf_p_loom', 55, 85), ('fw_rack', 46, 86) if 0 else ('hb_keg', 53, 88),
 # ---- the wash
                 ('fw_brazier', 27, 59) if 0 else ('hb_rugline2', 28, 53), ('hb_rugline', 32, 53), ('pf_hayrick', 34, 61), ('pf_hayrick', 38, 62), ('pf_hayrick', 41, 64), ('pf_wagon', 36, 65), ('hb_barrel2', 22, 55), ('x_boulder_grey', 21, 53), ('ck_boulder', 11, 61),
 # ---- the fair ground and the cross

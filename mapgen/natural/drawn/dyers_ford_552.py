@@ -3,6 +3,7 @@ The big thing: the river, coming in clean from the east and leaving by the south
 the last one further out.  You wade through all of it on the stones.  It turns the mill, goes over the weir below the madder bed and on down to the Saltings.  The fourth stream is the white one.  It comes up out of the ground in the bleachfield, and nobody dyes it.
 Who lives here: Ducklett, in a line, on the clean water, with a Swanna on the islet.  Bidoof at the culvert.  Mareep and Wooloo in the fold; one has been in the woad.  Skiddo carry the cloth.  Machoke works at the mill,
 which isn't working.  The road is Briarwick's: cloth comes down it, wool and salt go up.
+The houses: one family of dyers in three, red, blue and yellow, built by the same carpenter, each over its own gutter and roofed in its own colour, so nobody ever tips a vat in the wrong one (houses and yard by Marl).
 Small places: the three drying lines over the road at the top of the steps, that you walk under.  The silk merchant's wagon, webbed to the spot.  The ribbon cross on the white water, with white flowers round it.  The fold,
 its wash pool and the fleece rack.  Smeargle's pots by the boundary stone.  Madder, woad and weld, each by its own sign.
 0 the last fields, 2 the river's floor, 5 the works."""
@@ -64,7 +65,8 @@ def line(x0, y, cloth):                                                         
     h.tile('dl_post', (x0, y), (x0 + len(cloth) + 1, y))
     for i, c in enumerate(cloth): c in 'rby' and h.tile('dl_cloth_%s%d' % (c, i % 2), (x0 + 1 + i, y))
 line(34, 7, 'rrr.bb.y'); line(28, 17, 'rr.rrr.r'); line(29, 19, 'bbb.bbb'); line(28, 21, 'y.yyyy.y'); line(18, 14, 'yy.yyy'); line(18, 16, 'bbb.bb'); line(36, 47, 'r.bbb.yy')
-for n, x, y in (('red_shed', 47, 3), ('blue_shed', 52, 5), ('new_shed', 57, 6), ('pf_p_vat_r', 45, 19), ('pf_p_vat_r', 46, 19), ('pf_p_vat_r', 50, 10), ('pf_p_vat_b', 51, 20) if 0 else ('pf_p_vat_b', 52, 19), ('pf_p_vat_b', 56, 12), ('pf_p_vat_y', 57, 19), ('pf_p_vat_y', 58, 19), ('pf_p_vat_y', 61, 12),
+for n, x, y in (('dp44', 48, 7), ('dp35', 53, 9), ('dp45', 58, 10)): h.house(n, x, y)
+for n, x, y in (('pf_p_vat_r', 45, 19), ('pf_p_vat_r', 46, 19), ('pf_p_vat_r', 50, 10), ('pf_p_vat_b', 51, 20) if 0 else ('pf_p_vat_b', 52, 19), ('pf_p_vat_b', 56, 12), ('pf_p_vat_y', 57, 19), ('pf_p_vat_y', 58, 19), ('pf_p_vat_y', 61, 12),
                 ('hb_rugline', 43, 8), ('hb_barrels', 51, 8), ('hb_crates4', 54, 14), ('pf_p_loom', 45, 10), ('hb_keg', 55, 11), ('pf_well', 35, 10), ('hb_salt0', 57, 15), ('pf_sigpole', 41, 8), ('pf_sigpole', 42, 2), ('pf_sigpole', 41, 26),
                 ('pf_shrine', 60, 24), ('pf_fleececross', 64, 24), ('pf_wagon', 42, 29), ('pf_p_web1', 42, 30), ('hb_crates4', 35, 28) if 0 else ('hb_boxes', 36, 28), ('hb_dyeline', 48, 30), ('hb_washline', 54, 30), ('hb_boat1', 75, 29), ('hb_boxes', 71, 29), ('hb_barrel', 73, 23) if 0 else ('hb_barrel2', 70, 25),
                 # the mill, the ferryhand's, the fold

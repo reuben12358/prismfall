@@ -9,7 +9,7 @@
 - {who: MACHOP, at: [36, 8], does: walks, path: [[33, 9], [28, 11], [23, 11]], face: down, shy: 3, why: "carries clean water down to the town, two trips a day"}
 - {who: GOLDEEN, at: [50, 25], does: swims, path: [[51, 29], [49, 24]], face: down, shy: 3, why: "keeps to the stripe that's still clear.  It was wider last year"}
 - {who: PALPITOAD, at: [34, 40], does: swims, path: [[38, 41], [42, 38], [38, 36]], face: down, shy: 3, why: "has gone blue and doesn't mind"}
-- {who: PURRLOIN, at: [28, 25], does: stands, path: [], face: right, shy: 3, why: "watches the Goldeen from the shelf and waits for the stripe to get narrower"}
+- {who: PURRLOIN, at: [31, 23], does: stands, path: [], face: right, shy: 3, why: "watches the Goldeen from the shelf and waits for the stripe to get narrower"}
 - {who: CHATOT, at: [27, 31], does: stands, path: [], face: right, shy: 3, why: "says 'Down's a copper, up's a silver' to everybody who comes off the stairs"}
 - {who: LITWICK, at: [45, 53], does: stands, path: [], face: up, shy: 3, why: "sits with the lanterns by the falls.  It's the only one of them that lights itself"}
 - {who: TINKATINK, at: [25, 61], does: stands, path: [], face: left, shy: 3, why: "sorts what comes over the falls: copper, brass, and hers"}

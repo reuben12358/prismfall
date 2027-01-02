@@ -52,5 +52,5 @@ L('SUNFLORA', 23, 21, 'stands', face='left', why='keeping an eye on the sun, sec
 L('NINETALES', 6, 24, 'sleeps', face='right', why='under the blossom.  Came with the house, and nobody knows how long ago'); L('ROSELIA', 35, 23, 'stands', face='left', why='counting what\'s left')
 L('CUTIEFLY', 33, 18, 'flies', path=[(35, 22), (25, 29), (31, 24)], face='down', why='there are fewer roses than there were'); L('TROPIUS', 29, 29, 'grazes', face='right', why='shades the grove, and eats it')
 L('MUDBRAY', 10, 32, 'stands', face='right', why='two empty barrels, every morning, and every morning the answer\'s no')
-h.put('th_c', 32, 30); h.put('lb_t5a', 39, 29); h.tree('nt_olive', 30, 28)
+h.put('hg85', 32, 30); h.put('dp100', 37, 30); h.tree('nt_olive', 30, 28)                        # the roofs of the two houses up on the rock: the Terrace Bazaar (200) has the rest of them, from its top row down, at (36, -4) and (41, -4).  Move one and you move the other (Marl)
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

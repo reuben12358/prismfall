@@ -80,9 +80,10 @@ def spoil():
             low = ROCK[col[b, a]]['rock']['c'] if h.ht[b, a] else E4[(y % 2) * 2 + x % 2] if bare[b, a] else int(K.SH_GRASS[y % 2][x % 2])
             h.raws += [(0, x, y, low), (1, x, y, ROCK[col[y, x]]['rock'][r])]
 spoil()
-# ---- the engine house: they tipped on it until it was gone, all but the roof
-top = dict(K.STAMPS['wh_e']); top['h'] = 5; top['layers'] = [l[:5] for l in top['layers']]; K.STAMPS['wh_eaves'] = top
-h.put('wh_eaves', 14, 6); h.raws.append((1, 18, 13, ROCK['moss']['door']))
+# ---- the engine house: they tipped on it until it was gone, all but the roof.  A long low boiler-house with its two flues, and the engine bay standing up at the end of it with the brass wheel over the door, and the door's under the
+# heap (Marl: a real one; the wall is cut off at the sills, where the ground is)
+top = dict(K.STAMPS['dp38']); top['h'] = 5; top['layers'] = [l[:5] for l in top['layers']]; top.pop('door', None); K.STAMPS['ta_eaves'] = top
+h.put('ta_eaves', 14, 6); h.raws.append((1, 18, 13, ROCK['moss']['door']))
 h.put('pf_minemouth', 48, 59); h.raws += [(1, 49, 61, 22778), (2, 49, 61, 0)]
 # ---- rails: the one out of the quarry, and the old one along the top of the tip.  It stops where the tip stops
 def rail(z, k, *at): h.raws.extend((z, x, y, K.P1('cv_rail_' + k)) for x, y in at)
@@ -99,7 +100,7 @@ for n, x, y in (('fw_smoke_a', 71, 47), ('fw_smoke_a', 70, 45), ('fw_smoke_a', 7
                 # the end of the tip line
                 ('cv_cart', 43, 41), ('hb_crane', 47, 51), ('x_boulder_earth', 42, 39), ('S_rubble0', 44, 41),
                 # the engine house, and who looks after it
-                ('x_boulder_moss', 23, 12), ('pf_sigpole', 60, 7), ('x_boulder_slate', 54, 66), ('x_boulder_basalt', 63, 58), ('x_boulder_basalt', 76, 56), ('x_boulder_moss', 13, 9), ('nt_shrub0', 20, 10), ('nt_shrub1', 15, 14), ('hb_boxes', 21, 14), ('lm_junk0', 20, 16),
+                ('x_boulder_moss', 23, 12), ('pf_sigpole', 60, 7), ('x_boulder_slate', 54, 66), ('x_boulder_basalt', 63, 58), ('x_boulder_basalt', 76, 56), ('x_boulder_moss', 13, 9), ('nt_shrub0', 21, 10), ('nt_shrub1', 15, 14), ('nt_dark_sh', 13, 5), ('nt_shrub0', 16, 6), ('nt_shrub1', 18, 5), ('hb_boxes', 21, 14), ('lm_junk0', 20, 16),
                 # the old pond
                 ('pf_stonebench', 22, 31), ('nt_reed1', 14, 35), ('nt_reed1', 15, 34), ('nt_reed1', 13, 36), ('nt_reed1', 31, 43), ('nt_reed1', 32, 42), ('nt_reed1', 30, 46), ('nt_reed1', 20, 47), ('nt_reed1', 19, 47), ('nt_shrub1', 24, 30), ('nt_shrub0', 11, 42), ('nt_log', 16, 48), ('cv_cart', 13, 27), ('nt_lily', 13, 25), ('nt_azalea1', 14, 26),
                 ('x_boulder_moss', 16, 30), ('x_boulder_moss', 29, 54), ('nt_stump', 6, 28), ('nt_shrub0', 32, 23), ('nt_shrub1', 27, 34),

@@ -5,6 +5,8 @@
 3. Who lives here: one family all the way down.  The Tympole hatch in the clean river, Palpitoad sits in the blue pool, Seismitoad lies in the sump and has never felt better.  Beside them the ones that
    can't: a Swanna who keeps her young above the footbridge, a Goldeen in the stripe that's still clear.
 4. The small places: the Bibarel's dam across Zenith's canal; the two houses on the shelf, whose roofs went green first; the scrap somebody sorts under the net; the lanterns behind the falls; the lift.
+5. What the town is built of (Marl): the two houses by the stairs are boards, because nobody down there had anything else.  Further in they're stone with a copper roof, paid for by the first good year of
+   Zenith's canal, and you can tell how long a house has stood in the spray by its colour: brown, and then, on the ledge and over the pool, green.
 Heights: 10 the rim, 6 ladder-town, 3 the sluices, 0 the sump."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -57,7 +59,7 @@ h.green[70:] = True; h.dyes = {k: q[k].g == k for k in 'bry'}
 h.keep(633, (47, 51, 55, 59))
 # ---- steps and bridges
 h.flight(19, 18, 4, 4, 'moss'); h.flight(51, 44, 4, 3, 'moss'); h.flight(18, 67, 4, 3, 'moss')
-h.planks(19, 13, 22, 17, 'pier'); h.planks(42, 5, 50, 7, 'pier'); h.planks(29, 33, 53, 35, 'pier'); h.planks(29, 56, 43, 58, 'pier'); h.planks(35, 28, 42, 32, 'pier'); h.planks(18, 82, 32, 84, 'pier'); h.planks(49, 83, 57, 84, 'pier'); h.planks(36, 90, 44, 94, 'pier')
+h.planks(19, 13, 22, 17, 'pier'); h.planks(42, 5, 50, 7, 'pier'); h.planks(29, 33, 53, 35, 'pier'); h.planks(29, 56, 43, 58, 'pier'); h.planks(35, 26, 42, 32, 'pier'); h.planks(18, 82, 32, 84, 'pier'); h.planks(49, 83, 57, 84, 'pier'); h.planks(36, 90, 44, 94, 'pier')
 # ---- the ground dies on the way down: grass, then earth, then cinders; and what grows on it with it
 GRASS = {t for r_ in K.SH_GRASS for t in r_}
 def under(L):
@@ -78,9 +80,9 @@ for y in (13, 17): h.raws += [(0, x, y, K.P1('lm_pave0' if x % 5 else 'lm_pave2'
 for x, y in ((28, 14), (29, 15), (28, 16), (30, 14), (31, 16)): P('nt_log', x, y)
 P('nt_log', 25, 9); P('nt_log', 32, 12)
 # ---- ladder-town.  The roofs are copper, and the nearer the falls the longer they've been wet: brown, turning, green
-h.house('gl_shed', 15, 30); P('turn_flat', 18, 35); P('turn_shed', 26, 19); P('cu_shed', 31, 19); P('cu_flat', 36, 25); P('turn_shed', 56, 25)
+h.house('gl_shed', 15, 30); P('gl_flat1', 18, 35); h.house('dp79', 27, 24); h.house('dp30', 33, 24); h.house('dp29', 38, 30); h.house('dp79', 57, 29)
 h.raws += [(2, 30, y, K.P1('cv_ladder_q')) for y in (26, 27)]             # (there was one at 34, 44 to 46 too: it went straight past the Bog Steps)
-P('hb_washline', 25, 28); h.tile('dl_post', (45, 42), (49, 42)); h.tile('dl_cloth_b0', (46, 42), (48, 42)); h.tile('dl_cloth_b1', (47, 42)); P('hb_barrel2', 25, 40); P('hb_barrels', 60, 29); P('hb_barrel2', 19, 29); P('fw_brazier', 20, 33); P('fw_brazier', 24, 32); P('hb_boat1', 43, 30); P('hb_boat3', 33, 37)
+P('hb_washline', 25, 28); h.tile('dl_post', (45, 42), (49, 42)); h.tile('dl_cloth_b0', (46, 42), (48, 42)); h.tile('dl_cloth_b1', (47, 42)); P('hb_barrel2', 25, 40); P('hb_barrels', 60, 29); P('hb_barrel2', 19, 29); P('fw_brazier', 20, 33); P('fw_brazier', 24, 32); P('hb_boat1', 43, 30); P('hb_keg', 36, 31); P('hb_barrel2', 36, 28); P('hb_boat3', 33, 37)
 # ---- the sluices
 for x in (31, 34, 37, 40): h.tile('cv_sluice_hi', (x, 56))
 h.raws += [(2, x, 59, K.P1('cv_race%d' % (x % 2))) for x in (31, 32, 34, 35, 37, 38, 40, 41)]
@@ -109,7 +111,7 @@ L('BIDOOF', 34, 15, 'swims', [(36, 15), (33, 15)], face='left', why='holds the o
 L('MACHOP', 36, 8, 'walks', [(33, 9), (28, 11), (23, 11)], why='carries clean water down to the town, two trips a day')
 L('GOLDEEN', 50, 25, 'swims', [(51, 29), (49, 24)], why="keeps to the stripe that's still clear.  It was wider last year")
 L('PALPITOAD', 34, 40, 'swims', [(38, 41), (42, 38), (38, 36)], why="has gone blue and doesn't mind")
-L('PURRLOIN', 28, 25, 'stands', face='right', why='watches the Goldeen from the shelf and waits for the stripe to get narrower')
+L('PURRLOIN', 31, 23, 'stands', face='right', why='watches the Goldeen from the shelf and waits for the stripe to get narrower')
 L('CHATOT', 27, 31, 'stands', face='right', why="says 'Down's a copper, up's a silver' to everybody who comes off the stairs")
 L('LITWICK', 45, 53, 'stands', face='up', why="sits with the lanterns by the falls.  It's the only one of them that lights itself")
 L('TINKATINK', 25, 61, 'stands', face='left', why='sorts what comes over the falls: copper, brass, and hers')

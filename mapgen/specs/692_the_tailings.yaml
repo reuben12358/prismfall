@@ -32,7 +32,7 @@ events:
   - 33
   to:
     map: 260
-    x: 2
+    x: 1
     y: 21
     dir: right
   se: Door exit
@@ -43,7 +43,7 @@ events:
   - 34
   to:
     map: 260
-    x: 2
+    x: 1
     y: 21
     dir: right
   se: Door exit
@@ -54,7 +54,7 @@ events:
   - 35
   to:
     map: 260
-    x: 2
+    x: 1
     y: 21
     dir: right
   se: Door exit
@@ -65,7 +65,7 @@ events:
   - 36
   to:
     map: 260
-    x: 2
+    x: 1
     y: 21
     dir: right
   se: Door exit
@@ -76,7 +76,7 @@ events:
   - 37
   to:
     map: 260
-    x: 2
+    x: 1
     y: 21
     dir: right
   se: Door exit

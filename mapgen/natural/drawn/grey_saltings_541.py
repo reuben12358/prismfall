@@ -3,7 +3,8 @@ The big thing: one creek, drawn like a tree lying on its side.  The mouth is in 
 Everything you can stand on is what the water left.  The road only gets through because somebody planked it.
 Who lives here: Nacli, that cross the road in a string between the pans and the chalk.  Flamigo in the pans nobody works any more.  Stunfisk in the mud.  Squawkabilly, in four colours, on the rise with the hide.  Salt
 goes south on carts, wool comes in off the marsh, and children build castles that aren't always castles.
-Small places: the barge HONEST WEIGHT, with her salt still in a heap and an anchor set up for her.  The Brinewife's Rest, fleece on the rack and a boat at the back.  The boiling-house, its pans and its smoke.  The
+Small places: the barge HONEST WEIGHT, with her salt still in a heap and an anchor set up for her.  The Brinewife's Rest, fleece on the rack and a boat at the back: two gables of
+the free port's blue tiles and a fire at both ends, because she built it out of what came down the road from Saltmere and off wrecks, and wet people have to be able to see it across the marsh (house and yard redone by Marl).  The boiling-house, its pans and its smoke.  The
 Drowned Lane: ruts that go straight into the water, posts to show where it went, and a bell for when it comes back.  The crab ring.  And three boardwalks with a board missing, that aren't missing it at night.
 Purple is sea lavender, red is samphire.  0 the marsh, 2 a ledge, 4 and 6 Brinecut."""
 import os, sys
@@ -33,7 +34,7 @@ d.area('.', (0, 80), (6, 79), (10, 82), (10, 86), (5, 88), (0, 87)); d.area('+',
 P = lambda *p: d.area('#', *p, on='.')
 P((62, 17), (72, 14), (72, 112), (62, 112), (58, 104), (54, 107), (42, 108), (42, 112), (56, 112), (64, 100), (66, 92), (66, 84), (64, 78), (66, 70), (66, 50), (66, 41), (64, 38)); P((38, 107), (72, 107), (72, 112), (38, 112)); P((14, 106), (27, 106), (28, 112), (14, 112)); P((56, -2), (72, -2), (72, 16), (66, 14), (64, 6)); P((8, -2), (31, -2), (28, 3), (20, 2), (12, 4), (10, 2), (8, 1.6)); P((-2, -2), (1, -2), (1, 1), (-2, 2)); P((41, -2), (72, -2), (72, 9), (66, 8), (61, 6), (55, 5), (52, 2), (49, 1), (45, 3), (41, 3)); P((-2, 3), (0, 4), (0, 10), (-2, 12))
 R = lambda w, *p: d.run('_', w, *p, on='.#+')
-R(3, (36, -2), (36, 5), (34, 11), (35, 19), (37, 25), (36, 33), (36, 52), (34, 58), (34, 72), (33, 84), (36, 92), (33, 99), (33, 112)); R(3, (37, 36), (44, 38), (52, 37), (52, 36)); R(2, (52, 38), (60, 38), (60, 36)); R(2, (34, 60), (24, 60)); R(2, (26, 61), (20, 61)); R(2, (22, 60), (13, 60)); R(2, (34, 91), (28, 91)); R(2, (29, 91), (29, 89)); R(2, (57, 20), (57, 18)); R(2, (45, 97), (36, 95))
+R(3, (36, -2), (36, 5), (34, 11), (35, 19), (37, 25), (36, 33), (36, 52), (34, 58), (34, 72), (33, 84), (36, 92), (33, 99), (33, 112)); R(3, (37, 36), (44, 38), (52, 37), (52, 36)); R(2, (52, 38), (60, 38), (60, 36)); R(2, (34, 60), (24, 60)); R(2, (26, 61), (20, 61)); R(2, (22, 60), (18, 60), (17, 61), (13, 61)); R(2, (13, 59), (13, 61)); R(2, (34, 91), (28, 91)); R(2, (29, 91), (29, 89)); R(2, (57, 20), (57, 18)); R(2, (45, 97), (36, 95))
 # ---- what grows on it: sea lavender on the lobes the tide only reaches in spring, samphire red along the wettest edges, grass where it's dry
 A = lambda k, *p: d.area(k, *p, on='.+')
 A('"', (22, 2), (31, 2), (33, 7), (24, 7), (21, 6)); A('"', (27, 9), (33, 10), (33, 15), (28, 14)); A('"', (38, 0), (42, 0), (41, 7), (38, 6)); A('"', (37, 12), (41, 11), (39, 18), (37, 17)); A('"', (51, 20), (56, 21), (62, 20), (62, 29), (56, 31), (52, 27)); A('"', (52, 1), (58, 1), (63, 7), (63, 11), (58, 10), (53, 6))
@@ -46,7 +47,7 @@ KEY = dict(v='tg_violet', r='tg_rust')
 h = Sketch(70, 110, 56, rock('chalk'), '0-109| 0', COVER, KEY, wood=['nt_olive'], water=('auto', 'Sea(Grass)', 'rejuvenation'), roads=[('auto', 'Gravel Spring', 'pf'), ('auto', 'DirtDark', 'rejuvenation'), ('patch', 'cs_wet_')], steps='chalk', sand='Sand shore')
 h.ht = hts; h.settle(); h.wet &= h.ht == 0; h.rocky |= np.isin(h.ht, (1, 2, 3)) & ~h.box(47, 0, 69, 9); h.wild &= np.isin(h.ht, (0, 4, 6)) | h.box(47, 0, 69, 9)
 h.flight(59, 32, 2, 4, 'chalk'); h.flight(56, 16, 2, 2, 'chalk')
-h.keep(541, (13, 92, 29, 104)); h.lay(541, 10, 16, 33, 21, skip={4852, 4853, 4854, 4838}); h.house('turn_cot', 12, 58); h.house('gl_shed', 28, 88); h.put('pf_minemouth', 51, 33)
+h.keep(541, (13, 92, 29, 104)); h.lay(541, 10, 16, 33, 21, skip={4852, 4853, 4854, 4838}); h.house('mo19', 12, 58); h.house('gl_shed', 28, 88); h.put('pf_minemouth', 51, 33)
 h.planks(35, 45, 37, 50, 'pier'); h.planks(33, 74, 35, 81, 'pier')
 for b in ((16, 33, 21, 33), (25, 35, 25, 41), (25, 45, 31, 45), (44, 73, 44, 78), (14, 47, 14, 51), (52, 62, 58, 62)): h.bridge(*b, 'v' if b[0] == b[2] else 'jetty')
 h.gaps = [(25, 38), (27, 45), (44, 77)]                                                               # the boards the rakers only lay at low water
@@ -55,7 +56,7 @@ def pan(k, x0, y0, x1, y1):                                                     
         for x in range(x0, x1 + 1): h.tile('%s_%s' % (k, (('n' if y == y0 else 's' if y == y1 else '') + ('w' if x == x0 else 'e' if x == x1 else '')) or 'c'), (x, y))
 pan('brp', 17, 88, 21, 90); pan('brine', 23, 89, 26, 91); pan('brg', 53, 102, 58, 104); pan('brg', 54, 98, 57, 100)
 for n, x, y in (('pf_roadstone', 38, 5), ('pf_signpost', 36, 103), ('hb_salt2', 24, 18), ('hb_salt1', 26, 20), ('hb_barrel', 9, 22),                          # HONEST WEIGHT and what's left of her cargo
-                ('gw_rack', 16, 56), ('hb_barrels', 8, 57), ('hb_washline', 17, 53), ('hb_boat1', 9, 48), ('pf_well', 24, 56), ('hb_boxes', 15, 71), ('hb_keg', 17, 69), ('hb_keg', 19, 75),
+                ('gw_rack', 18, 56), ('hb_barrels', 9, 57), ('hb_washline', 17, 53), ('pf_logbench', 8, 61), ('hb_boxes', 9, 54), ('hb_boat1', 9, 48), ('pf_well', 24, 56), ('hb_boxes', 15, 71), ('hb_keg', 17, 69), ('hb_keg', 19, 75),
                 ('hb_salt0', 49, 39), ('wr_bonecart', 51, 39), ('hb_salt1', 54, 39), ('hb_crane', 61, 36), ('hb_crates4', 55, 36), ('hb_shed', 42, 64), ('pf_logbench', 41, 100), ('hb_barrel2', 42, 97), ('hb_keg', 50, 99),
                 ('fw_smoke_a', 29, 81), ('hb_salt0', 24, 86), ('hb_salt2', 21, 85), ('hb_barrels', 31, 87), ('nt_log', 25, 88), ('hb_boat3', 36, 83), ('pf_bellpost', 19, 80), ('hb_boat2', 5, 86), ('hb_barrel', 7, 80),
                 ('hb_post1', 11, 81), ('hb_post1', 14, 81), ('hb_post1', 11, 85), ('hb_post1', 14, 85), ('hb_post2', 36, 73), ('hb_post2', 32, 74), ('ck_boulder', 39, 27), ('ck_boulder', 45, 34), ('ck_boulder', 41, 9), ('pf_anchor', 27, 13)): h.put(n, x, y)

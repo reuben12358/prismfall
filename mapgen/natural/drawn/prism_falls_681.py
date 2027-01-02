@@ -1,6 +1,7 @@
 """Prism Falls (681).  The idea: the river falls twice, and you cross it between.  It comes over the first edge in three, and the road goes from bank to bank between the two rows of falls;
 and the rainbow's planted: every bank grows its own colour, red to violet, west to east.  0 the lower lake, 4 the road, 8 the upper lake.
-Small places: the one-tree island in the upper lake, and what goes round it; the herbalist's garden, with a hole in the fence that a Farfetch'd made; Iris's easel, set up where she can see all three falls
+Small places: the one-tree island in the upper lake, and what goes round it; the herbalist's garden, with a hole in the fence that a Farfetch'd made, and her tea cottage
+beside it under a green barrel roof, the kind they build in Verdance, with the beds carried on along the window sill (the cottage is Marl's); Iris's easel, set up where she can see all three falls
 at once; and the lamp-shrine at the end of the lower path, by the jetty that stops short of the grotto."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -45,14 +46,14 @@ h.settle(); h.wet &= h.ht % 4 == 0; h.wet |= np.isin(h.c, ['~'])
 h.flight(35, 23, 4, 4, 'chalk'); h.flight(100, 26, 2, 4, 'chalk'); h.flight(20, 50, 2, 4, 'chalk'); h.flight(110, 49, 2, 4, 'chalk')
 h.planks(40, 39, 49, 41, 'pier'); h.planks(58, 39, 68, 41, 'pier'); h.planks(70, 39, 80, 41, 'pier'); h.planks(79, 62, 86, 64, 'pier'); h.planks(59, 68, 63, 71, 'pier')                         # the jetty stops short of the grotto's rock: you swim the rest
 m = mass(h, 0, 2, (58, 56), (66, 56), (66, 60), (58, 60)); h.wild &= ~m; h.wet &= ~m; h.settle(); h.put('pf_minemouth', 61, 57); h.raws += [(1, 62, 59, 22778), (2, 62, 59, 0)]
-h.put('pf_lacearch', 33, 5); h.house('cu_cot', 17, 34)
+h.put('pf_lacearch', 33, 5); h.house('mm231', 17, 34)
 for x, y in ((4, 33), (32, 48), (12, 45), (53, 33), (70, 47), (92, 47), (108, 33), (119, 32), (110, 18), (30, 17), (119, 57), (25, 61), (14, 57), (60, 75), (40, 9), (65, 13)): h.tree('nt_blossom', x, y)
 F = [4939, 4941, 5639]
 # ---- the herbalist's: four beds, one to a colour of the falls, a line to dry them on and a well to water them from
 h.fence(23, 25, 29); h.fence(27, 31, 29); h.fence(23, 31, 34)
 for x, y, t in [(x, y, F[0] if y < 32 else F[1]) for y in (30, 32) for x in (24, 25, 26)] + [(x, y, F[2] if y < 32 else F[0]) for y in (30, 32) for x in (28, 29, 30)]: h.tile(t, (x, y))
 for n, x, y in (('pf_well', 26, 35), ('hb_barrel', 22, 31), ('gw_rack', 28, 35)): h.put(n, x, y)
-h.tile(F[0], (14, 35), (15, 35)); h.tile(F[1], (19, 35))
+h.tile(F[0], (13, 36), (14, 36)); h.tile(F[1], (19, 36)); h.put('gl_tables', 23, 35); h.tile('pf_stepstone0', (17, 35), (17, 37)); h.tile('pf_stepstone1', (17, 36), (17, 38)); h.put('pf_logbench', 31, 37)
 # ---- Iris's pitch
 h.put('wr_tripod', 39, 35); h.tile('pf_p_vat_r', (40, 37)); h.tile('pf_p_vat_y', (38, 37)); h.tile('pf_p_vat_b', (40, 38))
 # ---- the shrine at the end of the lower path

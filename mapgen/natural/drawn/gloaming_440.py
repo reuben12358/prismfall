@@ -55,7 +55,7 @@ for n, x, y in (('pf_g_tree4p', -1, 1), ('pf_g_tree2', 5, -2), ('pf_g_tree4p', 8
                 ('pf_g_tree2', 34, -2), ('pf_g_tree4p', 38, -1), ('pf_g_tree2', 44, -3), ('pf_g_tree4p', 47, 0)): h.put(n, x, y)
 h.house('pf_g_elder', 23, 16); h.house('pf_g_tree4', 11, 13); h.house('pf_g_tree4', 38, 35); h.house('pf_g_tree4', 52, 35); h.house('pf_g_tree6', 69, 36)
 h.house('sh_help', 13, 36); h.house('gl_mart', 27, 35); h.put('sh_inn', 44, 47); h.knock = [(46, 56)]
-h.keep(440); h.lay(440, 55, 4, 66, 14)
+h.keep(440); h.house('ap_nightrose', 61, 14)                                     # the cloister: the one rose-coloured house in a violet wood, and its garden goes all the way round
 # ---- where the light falls: along the lit way, and a pool of it wherever somebody keeps a lamp
 lit = Canvas(84, 68, '#'); B = lambda *p: lit.area('.', *p)
 lit.run('.', 8, (-3, 39.5), (6, 39.5), (12, 40), (18, 40), (22, 38), (24, 33), (24, 15)); B((9, 37), (12, 34), (21, 32), (29, 35), (32, 40), (32, 45), (16, 45)); lit.run('.', 7, (24, 18), (36, 17.5), (44, 18), (52, 19), (60, 19)); B((55, 14), (67, 14), (68, 19), (66, 24), (56, 24)); B((39, 10), (43, 8), (48, 8), (52, 10), (51, 15), (47, 17), (42, 17), (39, 15))
@@ -85,9 +85,11 @@ for n, x, y in (
                 ('sh_small', 33, 50), ('pf_well', 35, 56), ('fw_brazier', 37, 54), ('gl_tables', 42, 49), ('pf_wagon', 22, 49),
 # ---- forty years of roses.  The oldest is the one she's looking at; the bare bed is this year's
                 ('nt_azalea2', 20, 58), ('nt_azalea0', 12, 58), ('nt_azalea1', 14, 59), ('nt_azalea0', 24, 58), ('nt_azalea1', 26, 59), ('nt_azalea0', 24, 62), ('nt_azalea1', 27, 62), ('nt_azalea1', 13, 63), ('nt_azalea0', 16, 64), ('nt_azalea1', 19, 64), ('nt_azalea0', 22, 64),
-                ('nt_sapling', 16, 60), ('pf_stonebench', 23, 61)): h.put(n, x, y)
+                ('nt_sapling', 16, 60), ('pf_stonebench', 23, 61),
+# ---- and the cloister's own roses, either side of the door
+                ('nt_azalea2', 55, 11), ('nt_azalea1', 56, 13), ('nt_azalea0', 57, 9), ('nt_azalea1', 66, 9), ('nt_azalea0', 66, 12), ('pf_stonebench', 65, 14)): h.put(n, x, y)
 for t, *at in (('gr_clover0', (29, 19), (31, 19), (32, 20), (28, 20), (33, 19)), ('gr_clover1', (30, 19), (32, 19), (29, 20), (34, 20), (28, 18))): h.tile(t, *at)
-for n, x, y in (('nt_blossom', 57, 29), ('nt_tree_purp', 75, 31), ('nt_blossom', 51, 59), ('nt_tree_purp', 9, 50), ('nt_tree_pink', 76, 49)): h.tree(n, x, y)
+for n, x, y in (('nt_blossom', 55, 8), ('nt_blossom', 57, 29), ('nt_tree_purp', 75, 31), ('nt_blossom', 51, 59), ('nt_tree_purp', 9, 50), ('nt_tree_pink', 76, 49)): h.tree(n, x, y)
 # ---- who lives here
 for who, x, y, does, path, face, why in (
     ('NOCTOWL', 34, 14, 'flies', ((48, 21), (62, 30), (52, 41), (30, 41), (22, 30), (24, 19)), 'right', 'goes round the lit way once an hour, to see that it is still there'),

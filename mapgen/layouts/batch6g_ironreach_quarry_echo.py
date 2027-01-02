@@ -891,7 +891,7 @@ def build_692():
     # --- 3. Events: Live Warps (260, 680, 684, 688!), Ch10 Sledging Boy & Mandate Ramp, Secret S823 & 3 PBS Trainers ---
     E = []
     # LIVE East Exit -> `260 Ironreach (2, 21, 'right')` (260 transfers to 692 `(98, 35, left)`)!
-    P6A._warp_strip(E, 'East Exit to Ironreach', [(99, y) for y in range(33, 38)], 260, 2, 21, 'right', se='Door exit')
+    P6A._warp_strip(E, 'East Exit to Ironreach', [(99, y) for y in range(33, 38)], 260, 1, 21, 'right', se='Door exit')
     # LIVE West Exit -> `680 The Rootdeep (69, 98, 'left')`!
     P6A._warp_strip(E, 'West Road to The Rootdeep', [(0, y) for y in range(22, 27)], 680, 69, 98, 'left', se='Door enter')
     # LIVE South-Center Quarry Entrance -> `684 Grudgestone Quarry (27, 46, 'up')`!

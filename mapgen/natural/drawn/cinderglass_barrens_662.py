@@ -79,9 +79,16 @@ def glaze():
         else: h.raws.append((0, x, y, G[(x * 3 + y * 5) % 7]))
 glaze()
 h.put('pf_minemouth', 104, 20); h.raws += [(1, 105, 22, 22778), (2, 105, 22, 0)]
-# ---- the gate towers of the war road.  The wave came down on them; what's left out of it is the roof and the battlements
-top = dict(K.STAMPS['gt_tower']); top['h'] = 4; top['layers'] = [l[:4] for l in top['layers']]; K.STAMPS['gt_drowned'] = top
-for n, x, y in (('gt_drowned', 59, 37), ('gt_drowned', 70, 34), ('wr_ban_ash_t', 69, 29), ('wr_ban_ash_t', 62, 45), ('pf_barricade', 63, 45), ('pf_barricade', 67, 45), ('pf_barricade', 64, 32),      # the road, shut at both ends
+# ---- the gate towers of the war road.  The wave came down on them and set: two square towers in Ashkaar's tan stone, open at the top the way the legion builds them, and the one has glass in it to the brim.  The west one
+# is under to the coping; the east one stood nearer the front of it and still has a bit of wall (Marl: real ones, for the two with blue caps a script painted)
+def sunk(x, y, rows):
+    for j, q in enumerate(rows):
+        for i in range(3):
+            t = max(l[q][i] for l in K.STAMPS['stt_tower_sq']['layers'])
+            if t: h.raws += [(0, x + i, y + j, K.P1('gd_g%d' % (0, 2, 3, 1)[(i + j * 3) % 4])), (1, x + i, y + j, t), (2, x + i, y + j, 0)]
+            elif i < 3: h.raws += [(0, x + i, y + j, K.P1('gd_g%d' % (0, 2, 3, 1)[(i + j * 3) % 4])), (1, x + i, y + j, 0), (2, x + i, y + j, 505)]
+sunk(59, 38, (0, 1, 2)); sunk(70, 34, (0, 1, 2, 3)); h.put('stt_rubble', 73, 38)
+for n, x, y in (('wr_ban_ash_t', 69, 29), ('wr_ban_ash_t', 62, 45), ('pf_barricade', 63, 45), ('pf_barricade', 67, 45), ('pf_barricade', 64, 32),      # the road, shut at both ends
                 ('pf_signpost', 61, 45), ('wr_picket', 70, 44), ('wr_picket', 89, 30), ('wr_picket', 73, 51),
                 # the camp: its back to the great wave
                 ('wr_wartent', 37, 30), ('wr_tent_r', 43, 28), ('wr_tent_w', 41, 38), ('wr_rack', 35, 31), ('wr_rack', 36, 32), ('wr_supply', 47, 30), ('hb_boxes2', 45, 31), ('wr_ban_ash', 49, 32), ('wr_ban_ash', 49, 37),

@@ -2,9 +2,15 @@
 # Standing about in the redrawn maps (mapgen/natural), in the real engine (dev tool, Claude 2026-12-27; PF-72).
 #   RUN=/home/claude/run_real2 DISPLAY_NUM=178 bash tools/harness/visual/intro/run_intro.sh \
 #     --capture "$PWD/tools/harness/visual/places/011_MapSightsCapture.rb" --plan sights
-# MS_SPOTS="480,46,38,2 420,30,30,2 ..." (map,x,y,direction). Frames: $RUN/frames/intro_sights/<map>_<x>_<y>.png; RESULT lines in demo.log.
+# MS_SPOTS="480,46,38,2 420,30,30,2 ..." (map,x,y,direction), MS_HOUR=11 for the light. Frames: $RUN/frames/intro_sights/<map>_<x>_<y>.png; RESULT lines in demo.log.
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s == "sights"
+  if ENV["MS_HOUR"]                                                       # by daylight, whatever the clock says
+    def pbGetTimeNow
+      t = Time.now
+      return Time.new(t.year, t.month, t.day, ENV["MS_HOUR"].to_i, 30, 0)
+    end
+  end
   class << DemoRun
     MS_DIR = "#{DemoRun::ROOT}/intro_sights"
 

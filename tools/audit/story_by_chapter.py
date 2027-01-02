@@ -29,7 +29,7 @@ CHAPTERS = range(1, 21)
 FLOOR = {'lines': 80, 'scenes': 6, 'people': 6}
 # reboot_chN is chapter N; these are placed on the chapter their map belongs to
 LAYERS = {'who_you_become', 'early_faces', 'reboot_gyms', 'reboot_gyms45', 'tipping_point', 'new_story_lines', 'drift', 'reboot_roads',
-          'rival_memory', 'sightings'}
+          'rival_memory', 'sightings', 'sakuga'}
 FRIENDS = ['Tessa', 'Reid', 'Mila', 'Roman', 'Juno']
 WATCHED = FRIENDS + ['Ilana']          # not one of the five, but Route III needs you to know her by Chapter 9 (Gemini, PF-77 section 9)
 SAID = re.compile(r'^(?:\\pf\[[^\]]*\])?\s*([A-Z][\w.\'’ -]{0,30}|\?\?\?): (.+)', re.S)

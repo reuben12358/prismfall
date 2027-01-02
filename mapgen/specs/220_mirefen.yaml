@@ -38,7 +38,7 @@ events:
   fixed: true
 - type: sign
   name: Apothecary Cottage
-  at: [21, 13]
+  at: [21, 14]
   post: false
   text: 'A timber stilt-cottage smelling of boiled wormwood and carbolic soap. A tin sign on the latch reads: ''OUT GATHERING LEECHES — BACK AT BELLS.'''
 - type: door
@@ -1461,7 +1461,7 @@ events:
   story: ch8_noodle_supper
 - type: event
   name: Mirefen Door (19,13)
-  at: [19, 13]
+  at: [9, 9]
   pages:
   - trigger: action
     move: fixed
@@ -1470,18 +1470,8 @@ events:
     - The cypress-plank door is swollen shut with marsh mist. Faint notes of boiled reed-tea drift from within.
   story: acts2_5_overhaul
 - type: event
-  name: Mirefen Door (31,29)
-  at: [31, 29]
-  pages:
-  - trigger: action
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - Latched tight from the inside. A carved wooden bog-lantern hangs dry beside the lintel.
-  story: acts2_5_overhaul
-- type: event
   name: Mirefen Door (36,29)
-  at: [36, 29]
+  at: [2, 12]
   pages:
   - trigger: action
     move: fixed

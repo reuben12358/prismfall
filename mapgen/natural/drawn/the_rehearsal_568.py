@@ -47,12 +47,11 @@ take(10, 8, 'nt_blossom', 'pf_wagon'); take(15, 13, 'nt_blossom', 'pf_wagon'); t
 h.tile('wr_sacks', (10, 10), (12, 10), (15, 15), (17, 15), (20, 20)); h.tile('cr_pink_c', (9, 6), (14, 11), (19, 16), (24, 21))
 for n, *at in (('wr_rut0', (13, 11), (12, 13), (18, 16), (16, 6)), ('wr_rut1', (12, 14), (17, 16), (16, 3)), ('bl_veil0', (15, 1), (17, 2)), ('bl_veil1', (16, 1), (15, 2))): h.tile(n, *at)
 put = lambda *q: [h.put(n, x, y) for n, x, y in q]
-C = K.STAMPS['th_an']; K.STAMPS['rh_cot'] = dict(w=7, h=4, layers=[l[0:4] for l in C['layers']]); C = K.STAMPS['gl_flat2']; K.STAMPS['rh_lit'] = dict(w=7, h=4, layers=[l[0:4] for l in C['layers']])
 put(('pf_signpost', 19, 3),
     # the audience's logs, in rows
     ('nt_log', 6, 11), ('nt_log', 6, 6), ('pf_logbench', 8, 12),
-    # the village the sea took: up to the sills, and a row of pilings where the street was
-    ('rh_cot', 7, 22), ('rh_lit', 16, 22), ('hb_post1', 1, 21), ('hb_post1', 1, 23), ('hb_post1', 7, 20), ('hb_post1', 14, 21), ('hb_buoy2', 30, 22),
+    # the village the sea took: a straw roof and a board one, up to the sills (the map's edge is the water line), and a row of pilings where the street was (the straw one is Marl's: a real one for the painted one)
+    ('hg63', 8, 22), ('gl_flat2', 16, 22), ('hb_post1', 1, 21), ('hb_post1', 1, 23), ('hb_post1', 7, 20), ('hb_post1', 14, 21), ('hb_buoy2', 30, 22),
     # backstage: six of the same barrel, four of the same sapling, a spare wagon
     ('hb_barrel', 27, 5), ('hb_barrel', 28, 5), ('hb_barrel', 29, 5), ('hb_barrel', 27, 7), ('hb_barrel', 28, 7), ('hb_barrel', 29, 7), ('pf_wagon', 28, 11), ('nt_sapling', 28, 14), ('nt_sapling', 30, 14), ('nt_sapling', 32, 14),
     ('hb_salt1', 21, 7), ('hb_salt0', 20, 12), ('hb_salt2', 24, 4), ('cr_pink_t', 24, 11), ('cr_pink_e', 25, 12))

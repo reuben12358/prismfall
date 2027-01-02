@@ -1,7 +1,8 @@
 """The Royal Chase (682).  The idea: the bank was built to keep them in.  It's a king's deer park: a great ring of turfed bank with a fence on it, all the way round, and it fell in at six places before
 anybody living was born, and nothing's ever left.
 THE BIG THING  The pale: the ring itself, from the bridleway round to the water and back, with the wood on both sides of it, and the stew pond in the middle.
-Small places: the lodge, half of it down, so that the hearth's out of doors; six hutches at the keeper's gate with all their doors open; the pond and the island in it; and the warm stones on the knoll.
+Small places: the lodge, half of it down, so that the hearth's out of doors; the keeper's own house, squared logs and a slate roof like everything
+the crown built in this wood, and six hutches beside it with all their doors open (the house is Marl's); the pond and the island in it; and the warm stones on the knoll.
 0 the park, 1 the bank, 2 the lodge's terrace and the knoll."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -51,10 +52,10 @@ h.tile('nt_rocks_s0', (14, 22)); h.tile('nt_rocks_s2', (18, 22)); h.put('pf_ston
 F = [4939, 4941, 5639]
 h.tile(F[0], (25, 20), (26, 20), (25, 21), (26, 21)); h.tile(F[1], (25, 22), (26, 22)); h.tile(F[0], (14, 25), (15, 25)); h.tile(F[1], (16, 25))
 # ---- the keeper's: the cottage, its back to the bank, and six hutches with the doors open
-h.house('turn_cot', 72, 28)
+h.house('tl4', 72, 28)
 for x, y in ((65, 25), (66, 25), (67, 25), (65, 27), (66, 27), (67, 27)): h.tile('lm_junk0', (x, y))
 h.fence(65, 67, 24); h.fence(65, 67, 26)
-for n, x, y in (('hb_barrel2', 65, 28), ('hb_barrel', 77, 27), ('pf_hounds', 45, 20)): h.put(n, x, y)
+for n, x, y in (('hb_barrel2', 65, 28), ('hb_barrel', 76, 28), ('hb_barrel', 68, 28), ('pf_hounds', 45, 20)): h.put(n, x, y)
 # ---- the hay by the back fence
 for n, x, y in (('pf_hayrick', 69, 13), ('pf_hayrick', 77, 12)): h.put(n, x, y)
 h.tile(RAIL['w'], (80, 11), (80, 12), (80, 13), (80, 19), (80, 20), (80, 21))
