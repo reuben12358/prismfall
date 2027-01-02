@@ -6,6 +6,7 @@
 # scene, make room for its actors, live through a save, and clear off on the Ruin Route.
 #===============================================================================
 load File.join(__dir__, "boot.rb")
+load File.expand_path("../../maps_out/Plugins/Prismfall Maps/011_Caves.rb", __dir__) if !respond_to?(:pfm_tide_tick, true)      # Gullcry Caves (564) counts your steps
 $fails = []; $n = 0
 def check(name, ok, detail = "")
   $n += 1
