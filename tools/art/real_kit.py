@@ -10,7 +10,7 @@ is taken away, and that's all.  No colour is changed (but for a flat grey that m
     python3 -I tools/art/real_kit.py --sheets    docs/real_kit/*.png: what there is, by country, with sizes and doors
 
 mapgen/data/real_kit.json, a piece: sheet (SHEETS below; "=" is our own sheet, where the whole buildings of the game our ground and trees are from already are, with that game's own walk flags), box [x, y, w, h] in dots of our grid (or `join`, several boxes side by side, where a wide building lies on its sheet in two halves), at [x, y] where its
-corner goes inside its tiles, size in tiles, door [column, row] or null, skip [[column, row]...] squares with a scrap of the next drawing in them, nowhite (true: what's pure white in it is paper), walk [a word a row] every square's own flag (see flags()) where the rule won't do, open [[column, row]...] squares you can walk through (a gap in a yard wall), land (whose architecture it is), what (a word or two), later (true: known, but not on the sheet yet; the sheet holds 32,767 tiles).
+corner goes inside its tiles, size in tiles, door [column, row] or null, skip [[column, row]...] squares with a scrap of the next drawing in them, nowhite (true: what's pure white in it is paper), walk [a word a row] every square's own flag (see flags()) where the rule won't do, open [[column, row]...] squares you can walk through (a gap in a yard wall), land (whose architecture it is), what (a word or two), auto [path set, 0 to 47] in place of a box, onto (true: the picture goes on the numbers in ids, which a coded piece had), later (true: known, but not on the sheet yet; the sheet holds 32,767 tiles).
 A number once given stays (`ids`).  After it: python3 -I mapgen/export_tilesets_rxdata.py.  Credits: docs/real_kit/CREDITS.md."""
 import json, os, re, sys
 import numpy as np
@@ -32,7 +32,9 @@ SHEETS = {
     'a6': ('da_pkmnalexandrite/Hotel Tile.png', 1, (), 'PkmnAlexandrite'), 'a7': ('da_pkmnalexandrite/Library Tile.png', 1, (), 'PkmnAlexandrite'), 'a8': ('da_pkmnalexandrite/Neocity Tiles.png', 2, ((200, 200, 200), (220, 220, 220)), 'PkmnAlexandrite'),
     'u1': ('da_ultimospriter/Black City Tiles.png', 2, ((111, 49, 152), (255, 255, 255)), 'UltimoSpriter'), 'u2': ('da_ultimospriter/Driftveil City Tileset.png', 2, ((111, 49, 152), (255, 255, 255)), 'UltimoSpriter'), 'u3': ('da_ultimospriter/Virbank City Tileset.png', 2, ((111, 49, 152), (255, 255, 255)), 'UltimoSpriter'),
     'pc': ('da_peekychew/Medieval Castle.png', 2, (), 'PeekyChew'), 'ph': ('da_phyromatical/DoT Day9 - BW2 Houses edites.png', 2, (), 'Phyromatical'),
-    'ul': ('../../../art/tilesets/PF Landmarks.png', 2, (), 'Pokemon Uranium (our copy of it was at half size)'), 'jq': ('../../../art/tilesets/PF Houses.png', 1, (), 'community packs, docs/CREDITS.md'), 'tp': ('../../../art/tilesets/PF Town Props.png', 1, (), 'community packs, docs/CREDITS.md')}
+    'cc': ('da_magiscarf/Crystal Caves Tiles.png', 2, ((255, 255, 255), (229, 236, 232)), 'Magiscarf'), 'us': ('../../../graphics/Tilesets/PF Rejuv.png', 1, (), 'the game our ground and trees are from'),
+    'em': ('da_phyromatical/DoT Day24 - Evolina Mountains - Full Set.png', 2, (), 'Phyromatical'), 'mc': ('da_phyromatical/DoT Day19 - Mixed Cave-Tileset.png', 2, (), 'Phyromatical'), 'at': ('../../../graphics/Autotiles', 1, (), 'the path sets of the game our ground is from'),
+    'in': ('da_akizakura16/4th gen Indoor Tileset.png', 1, (), 'HeartGold and SoulSilver style rooms, AkizaKura16'), 'ul': ('../../../art/tilesets/PF Landmarks.png', 2, (), 'Pokemon Uranium (our copy of it was at half size)'), 'jq': ('../../../art/tilesets/PF Houses.png', 1, (), 'community packs, docs/CREDITS.md'), 'tp': ('../../../art/tilesets/PF Town Props.png', 1, (), 'community packs, docs/CREDITS.md')}
 SHADOW = {'mm': (177, 191, 195), 'mz': (111, 117, 120), 'u1': (120, 120, 120), 'u2': (120, 120, 120), 'u3': (127, 127, 127)}
 _C = {}
 
@@ -65,6 +67,11 @@ def picture(p):
             for c, t in enumerate(row):
                 if t: out[r * 32:r * 32 + 32, c * 32:c * 32 + 32] = ours()[(t - 384) // 8 * 32:(t - 384) // 8 * 32 + 32, (t - 384) % 8 * 32:(t - 384) % 8 * 32 + 32]
         return out
+    if p.get('auto'):                                                                                   # one of the 48 shapes of a real path set, unfolded the way the engine unfolds it
+        sys.path.insert(0, os.path.join(ROOT, 'mapgen')); import render as RD
+        f, k = p['auto']; a = np.array(Image.open(next(q for q in (os.path.join(ROOT, *d, 'Autotiles', f + '.png') for d in (('maps_out', 'Graphics'), ('graphics',))) if os.path.exists(q))).convert('RGBA'))
+        for i, q in enumerate(RD.AUTOTILE_PATTERNS[k >> 3][k & 7]): q -= 1; out[i // 2 * 16:i // 2 * 16 + 16, i % 2 * 16:i % 2 * 16 + 16] = a[q // 6 * 16:q // 6 * 16 + 16, q % 6 * 16:q % 6 * 16 + 16]
+        return out
     for bx, by, bw, bh in p.get('join') or [p['box']]:
         c = sheet(p['sheet'])[by:by + bh, bx:bx + bw]; c = c[:out.shape[0] - y, :out.shape[1] - x]; out[y:y + c.shape[0], x:x + c.shape[1]] = c; x += bw
     if p.get('nowhite'): out[(out[..., :3] == 255).all(2)] = 0                                          # paper the artist left shut in between two drawings
@@ -86,7 +93,6 @@ def flags(p, a):
             k = cover(r, c); wall = (k >= (.3 if r <= foot else .5) or p.get('door') == [c, r]) and (c, r) not in opens; first = not any(cover(q, c) >= .3 for q in range(r))
             if p.get('door') == [c, r] or [c, r] in (p.get('doors') or ()): row.append([1, 0, 0, 0]); continue        # you step into a doorway; put.py shuts the ones with nothing behind them
             if not wall: row.append([2, 0, 1, 0] if k and r <= foot - 3 and (c, r) not in opens else [1, 0, 0, 13])
-            elif p.get('over') and r in p['over']: row.append([2, 0, 1, 0])
             elif first and r <= foot - 3: row.append([2, 0, 1, 0])
             else: row.append([2, 15, 1, 0] if r <= foot - 4 else [1, 15, 0, 0])
         out.append(row)
@@ -117,7 +123,7 @@ def numbers(kit):
 
 def main():
     kit = json.load(open(KIT, encoding='utf-8')); reg = json.load(open(REG)); sets = [t for t in reg if t['tileset_name'] == 'PF Rejuv']; im = np.array(Image.open(OURS[0]).convert('RGBA')); stamps = json.load(open(os.path.join(D, 'stamps_rjc.json')))
-    held = {int(t) for f in os.listdir(os.path.join(D, 'raw')) if f.endswith('.npy') for t in np.unique(np.load(os.path.join(D, 'raw', f)))}; have = {}; pool = numbers(kit); todo = {}; own = {}                                                           # the same square with the same walk flags is one tile, whoever's house it's on
+    held = {int(t) for f in os.listdir(os.path.join(D, 'raw')) if f.endswith('.npy') for t in np.unique(np.load(os.path.join(D, 'raw', f)))}; have = {}; pool = numbers(kit); todo = {}; own = {}; over = {}                                                           # the same square with the same walk flags is one tile, whoever's house it's on
     for n in [n for n, s in stamps.items() if isinstance(s, dict) and (s.get('src') or [''])[0] == 'real' and n not in kit]: del stamps[n]
     for p in sorted(kit.values(), key=lambda p: not p.get('ids')):
         if p.get('later'): continue
@@ -128,6 +134,8 @@ def main():
                 if P[t] & 15 and t not in held: p['F'][r][c] = [1, 0, 0, 0]; own[t] = [0, 0, 0]
             if bare or p.get('bare'): p['bare'] = True; own.update({t: f[1:] for row, g in zip(p['ids'], G) for t, f in zip(row, g) if t})
             continue
+        if p.get('onto'):                                                                              # a real picture on the number a coded one had: every map that has it changes, and its walk flags stay
+            a = picture(p); [over.__setitem__(t, a[r * 32:r * 32 + 32, c * 32:c * 32 + 32]) for r, row in enumerate(p['ids']) for c, t in enumerate(row) if t]; continue
         a = picture(p); F = p['F'] = flags(p, a); w, h = p['size']; ids = p.get('ids') or [[0] * w for _ in range(h)]
         for r in range(h):
             for c in range(w):
@@ -138,6 +146,7 @@ def main():
         p['ids'] = ids
     for n, p in kit.items():
         if p.get('later'): stamps.pop(n, None); p.pop('ids', None); continue
+        if p.get('onto'): continue
         F = p.pop('F'); ids = p['ids']; w, h = p['size']; L = [[[ids[r][c] if F[r][c] and F[r][c][0] == z else 0 for c in range(w)] for r in range(h)] for z in range(3)]
         stamps[n] = dict(w=w, h=h, layers=L, door=p.get('door'), soft=[[c, r] for r in range(h) for c in range(w) if F[r][c] and F[r][c][3] == 13], src=['real', p['sheet'], p['what']])
     N = max(len(im) // 32 * 8 + 384, max(todo) // 8 * 8 + 8); im = np.concatenate([im, np.zeros(((N - 384) // 8 * 32 - len(im), 256, 4), np.uint8)])
@@ -147,9 +156,11 @@ def main():
     for t, (b, *f) in todo.items():
         y, x = (t - 384) // 8 * 32, (t - 384) % 8 * 32; im[y:y + 32, x:x + 32] = np.frombuffer(b, np.uint8).reshape(32, 32, 4)
         for s in sets: s['passages'][t], s['priorities'][t], s['terrain_tags'][t] = f
+    for t, b in over.items(): y, x = (t - 384) // 8 * 32, (t - 384) % 8 * 32; im[y:y + 32, x:x + 32] = b
     for t, f in own.items():
         for s in sets: s['passages'][t], s['priorities'][t], s['terrain_tags'][t] = f
-    o = Image.fromarray(im); [o.save(f) for f in OURS]; json.dump(reg, open(REG, 'w')); json.dump(stamps, open(os.path.join(D, 'stamps_rjc.json'), 'w'))
+    o = Image.fromarray(im); [(o.save(f + '.new', 'PNG'), os.replace(f + '.new', f)) for f in OURS]                              # the old file stands till the new one is whole: others are reading
+    for f, text in ((REG, json.dumps(reg)), (os.path.join(D, 'stamps_rjc.json'), json.dumps(stamps))): open(f + '.new', 'w').write(text); os.replace(f + '.new', f)
     with open(KIT, 'w', encoding='utf-8') as f: f.write('{\n' + ',\n'.join('%s: %s' % (json.dumps(n), json.dumps(p, separators=(',', ':'), ensure_ascii=False)) for n, p in kit.items()) + '\n}\n')
     print('%d real pieces (%d more wait for room) on %d tiles; the sheet ends at %d, %d numbers left' % (sum(not p.get('later') for p in kit.values()), sum(bool(p.get('later')) for p in kit.values()), len(todo), N, sum(1 for _ in pool)))
 

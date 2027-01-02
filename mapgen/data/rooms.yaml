@@ -1,0 +1,123 @@
+# Which real walls and floors each indoor place is dressed in (mapgen/natural/rooms.py, Claude 2027-01-02).  Chosen one building at a time, by what the place is.
+# The walls are AkizaKura16's HeartGold/SoulSilver rooms, one set a name; the floors too (pieces wl_NAME and fl_NAME of real_kit.json).
+# ID: {trim: the wall whose edge runs round the whole map, walls: {old family: wall}, floors: {old family: floor}}.  '*' is any family not named.
+places:
+  # the sea and Saltmere
+  109: {trim: saddle, walls: {N: saddle, Q: steel, H: saddle}, floors: {N: oak}}                                  # the Dovetail's deck
+  733: {trim: saddle, walls: {N: saddle, Q: slate}, floors: {N: mauve}}                                           # the Windcutter's
+  170-174: {trim: mint, walls: {T: mint}, floors: {T: seatile}}                                                   # Tidelock Gym, tiled like a bath
+  900: {trim: saddle, floors: {N: mauve}}
+  808: {trim: saddle, floors: {N: plank}}
+  # the Free Coast
+  111: {trim: parchment, walls: {T: parchment, B: parchment}, floors: {T: cream, H: parquet, N: plank}}
+  133: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: taupe, H: parquet, N: plank}}                     # the Spindle
+  # Lumen
+  185: {trim: regency, walls: {Y: regency}, floors: {Z: lattice}}
+  186: {trim: laurel, walls: {Y: laurel}, floors: {Z: lattice}}
+  187: {trim: check, walls: {Y: check}, floors: {Y: seatile, Q: tread, H: oak}}                                   # Glide Cycles
+  190-192: {trim: engine, walls: {Z: engine}, floors: {Z: tread}}                                                 # Circuit Gym
+  193: {trim: engine, walls: {Z: engine}, floors: {Z: lattice}}
+  197: {trim: regency, walls: {Y: regency}}
+  198: {trim: mahogany, walls: {Z: mahogany}, floors: {Z: navy}}
+  199: {trim: engine, walls: {Z: engine, Q: engine}, floors: {Z: lattice}}
+  951: {trim: steel, walls: {Z: steel, Q: steel}, floors: {Z: tread}}
+  952: {trim: slate, walls: {Z: slate}, floors: {Z: tread}}
+  983: {trim: mahogany, walls: {Z: mahogany}, floors: {H: navy, Z: lattice}}                                      # the Director's office
+  582: {trim: parchment, walls: {Y: parchment}, floors: {Z: lattice}}
+  # Ossaria
+  206: {trim: harvest, walls: {H: harvest, B: harvest}, floors: {H: clay, G: sunset}}                             # the Elector's Palace
+  207: {trim: harvest, walls: {H: harvest}, floors: {H: clay, G: sunset}}
+  211-212: {floors: {G: sunset}}
+  606: {floors: {G: yellow}}
+  # Mirefen
+  220: {floors: {N: mauve}}
+  230-233: {trim: moss, walls: {F: moss, T: moss, Q: moss}, floors: {T: flag, Q: grey, N: plank}}
+  # Ashkaar
+  244: {trim: saddle, walls: {H: saddle}, floors: {T: taupe, N: plank}}
+  246-247: {trim: mahogany, walls: {H: mahogany}, floors: {T: taupe, H: brick, N: plank, Q: grey}}                # Pyre Keep
+  254: {trim: mahogany, floors: {T: crypt, Q: grey}}
+  250-253: {trim: amber, walls: {H: amber, Q: slate}, floors: {T: brick, Q: tread}}                               # Cindervault Gym
+  255: {trim: slate, walls: {Q: slate}, floors: {Q: tread}}
+  260: {floors: {Q: tread, T: taupe}}
+  270-274: {floors: {T: taupe, Q: tread, N: plank}}
+  # Verdance
+  286-287: {trim: laurel, walls: {H: laurel, Y: laurel, B: laurel}, floors: {H: parquet}}                         # Briar Hall
+  288: {trim: laurel, walls: {H: ivy}, floors: {H: parquet}}
+  289: {trim: laurel, floors: {T: crypt}}
+  290-293: {trim: ivy, walls: {F: moss, P: ivy}}
+  295: {trim: olive, walls: {F: olive, N: olive, B: olive}, floors: {A: mauve}}                                   # the Cathedral of the Evergreen
+  # Isenmar
+  306: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: grey, N: plank}}                                 # the Mead Hall
+  307: {trim: frost, walls: {T: frost, B: frost}, floors: {T: grey, N: plank}}
+  308: {floors: {T: grey}}
+  318: {floors: {T: grey}}
+  310-313: {trim: frost, walls: {T: frost, B: frost}, floors: {T: seatile, N: plank}}                             # Rimeholt Gym
+  315: {trim: frost, walls: {T: frost}, floors: {T: seatile, N: plank}}
+  923: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: grey, H: parquet, N: plank}}
+  # Skyreach
+  325: {trim: parlour, walls: {Y: parlour}, floors: {N: oak, Y: diamond}}                                         # the Gale Post
+  330-333: {trim: stripe, walls: {Q: stripe}, floors: {N: oak, T: diamond, Q: grey}}
+  744-745: {trim: slate, walls: {Q: slate}, floors: {Q: tread, T: grey}}
+  # Lucent
+  344: {trim: regency, walls: {Y: regency, G: regency, H: mahogany, B: regency}, floors: {H: parquet}}            # the Athenaeum
+  345: {trim: regency, walls: {Y: regency, H: mahogany, B: regency}, floors: {H: plank, Q: grey}}
+  348: {trim: glass, walls: {Y: glass}, floors: {Y: diamond, Z: lattice}}                                         # the Palace of Glass
+  349: {trim: glass, walls: {Y: glass}, floors: {Y: diamond}}
+  355: {trim: glass, floors: {T: crypt, Z: lattice}}
+  350-354: {trim: velvet, walls: {Z: tent, Y: velvet}, floors: {Z: amethyst}}                                     # Lucent Gym
+  953: {trim: glass, walls: {Y: glass}, floors: {T: grey, Z: lattice, Y: diamond}}
+  954: {trim: slate, walls: {Z: slate}, floors: {T: grey, Z: lattice}}
+  # Cragholm
+  370-374: {floors: {Z: umber, Q: taupe}}
+  # Gravenmoor
+  383: {trim: night, walls: {H: night, B: night, N: slate, P: parchment, F: slate}, floors: {H: plank, N: dark, T: crypt, P: mauve}}   # Vane Hall
+  384: {trim: taupewall, walls: {F: taupewall, H: taupewall}, floors: {H: mauve, N: plank}}                       # the Hospice
+  390-394: {trim: night, walls: {N: night, G: night}, floors: {T: crypt, F: flag, H: dark, N: plank, Z: crypt}}   # the Hollow Cathedral
+  # Cogsworth
+  403-404: {trim: slate, walls: {Q: slate}, floors: {Q: tread, Z: grey, T: taupe}}                                # Strade Works
+  405: {trim: saddle, walls: {T: saddle}, floors: {H: oak, T: taupe, Z: grey}}
+  406: {trim: slate, walls: {Q: slate}, floors: {Z: lattice, Q: tread, T: taupe}}
+  407: {trim: check, walls: {H: check}, floors: {T: grey, N: mauve, H: oak, Z: grey}}                              # the canteen
+  408: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: taupe, N: plank}}
+  409: {floors: {T: grey}}
+  410-413: {trim: steel, walls: {Q: steel}, floors: {Q: tread, T: grey}}                                          # Cogsworth Gym
+  584: {trim: steel, walls: {Q: steel}, floors: {Z: grey}}                                                        # the Sluiceworks
+  585: {trim: steel, walls: {Q: steel}, floors: {Z: lattice}}
+  596: {trim: saddle, walls: {H: saddle}, floors: {H: oak, T: taupe, Z: grey}}
+  # Underveil
+  426: {trim: night, walls: {Z: night}, floors: {T: crypt, Z: dark}}
+  427: {trim: velvet, walls: {F: velvet, B: velvet}, floors: {F: amethyst, H: dark, N: plank, T: crypt}}          # Nyx's Hall
+  429: {trim: slate, walls: {F: slate, B: slate}, floors: {T: sage, F: flag}}                                     # the Drowned Cathedral
+  430-433: {trim: night, walls: {Z: night}, floors: {Z: dark, T: crypt}}
+  434: {trim: slate, walls: {Z: slate}, floors: {Z: dark}}
+  633: {trim: slate, walls: {Z: slate}}
+  # Gloaming
+  450-454: {trim: ivy, walls: {P: ivy, F: tent, G: parlour}, floors: {F: rose, H: parquet, P: pink, N: plank}}
+  # Wyrmrest
+  470-474: {trim: mahogany, walls: {H: mahogany}, floors: {T: taupe, A: mauve}}
+  # Crownhaven
+  484: {trim: cream, walls: {Y: cream, H: cream}, floors: {H: cream}}                                             # the Basilica
+  485: {trim: slate, walls: {Y: slate}, floors: {T: crypt, F: flag}}
+  487: {trim: regency, walls: {H: velvet, Y: regency}, floors: {T: cream, H: carpet, Y: tancheck}}                # the Sovereign's throne
+  488: {trim: regency, walls: {Y: regency}, floors: {T: cream, H: carpet}}
+  492: {trim: regency, walls: {Y: regency, B: regency, H: velvet}, floors: {Y: tancheck, H: carpet}}
+  490-491: {trim: cream, walls: {Y: cream, G: cream}, floors: {Y: tancheck}}
+  493: {trim: steel, walls: {Y: steel}, floors: {Y: diamond}}
+  494: {trim: engine, walls: {Z: engine}, floors: {T: lattice}}
+  499: {floors: {Z: lattice}}
+  838: {trim: parchment, walls: {T: parchment}, floors: {T: taupe}}
+  955: {floors: {T: grey}}
+  956: {trim: drape, walls: {Y: drape}, floors: {T: grey, Y: lattice, H: mauve, Z: lattice}}                       # a chapel in somebody's head
+  # Aurelia, and what's under things
+  825: {trim: gold, walls: {Y: gold}, floors: {Y: yellow, T: cream}}
+  826: {trim: gold, walls: {Y: gold}, floors: {T: cream}}
+  804-805: {trim: night, floors: {T: crypt, N: plank, A: mauve}}
+  960: {trim: parchment, walls: {Z: parchment}, floors: {T: flag}}
+  961: {trim: slate, walls: {Z: slate}, floors: {T: flag}}
+  699: {trim: steel, walls: {Q: steel}, floors: {Q: grey}}
+  976: {trim: slate, walls: {Q: slate}, floors: {Q: tread}}
+  910: {trim: night, walls: {Z: night}, floors: {Z: crypt}}
+  848: {floors: {Q: tread}}
+  # the manor in the Gloamwood: every room its own paper
+  546: {trim: frost, walls: {H: velvet, F: olive, N: frost, P: ivy, G: parlour, B: olive}, floors: {H: parquet, N: mauve, P: oak, G: sunset}}
+  547: {trim: saddle, walls: {A: saddle}, floors: {A: mauve, H: parquet, N: plank}}
