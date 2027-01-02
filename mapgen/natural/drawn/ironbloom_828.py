@@ -3,7 +3,9 @@
 2. The one big thing: the shape it is.  The road in is the stem, the works stands on one leaf and the conservatory on the other, and the iron flower everyone's come to see is the ground they're standing on.
 3. Who lives here: steel, doing what a garden does.  Something to plant, something to pollinate, something to eat the leaves, and a worm.
 4. Small places: the nursery, where lamp-posts are coming up, smallest at the front; the vegetable bed, which is Ferroseed; the rails that ran out of the works and went to seed; the petal that's come off.
-Heights: 10 the ground.  The petals are thin, two lines; the stem and the leaves have more under them."""
+Heights: 10 the ground.  The petals are thin, two lines; the stem and the leaves have more under them.
+WHAT IT IS BUILT OF (Flint, 2027-01-02).  Cogsworth's works, off Cogsworth's drawing, brick and a barrel roof; except that the stack's gone out and come into flower.  The conservatory was glass.  It's all gone copper now, ribs, panes
+and everything, one great rust-coloured back with a window left in it, and behind the window there are still flowers.  Nobody else has either, like that."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -34,13 +36,13 @@ body(8, (28, 21), (33, 15), (32, 19), (30, 22), (28, 24)); body(9, (27, 21), (35
 ground((17, 25), (15, 18), (17, 12), (23, 8), (30, 7), (35, 9), (36, 12), (34, 16), (30, 20), (27, 25)); ground((-1, 24), (14, 24), (26, 23), (31, 24), (31, 29), (24, 30), (-1, 31)); ground((4, 29), (26, 29), (28, 33), (27, 39), (23, 44), (17, 48), (12, 47), (7, 42), (3, 37), (3, 32))
 # ================ the ways: the stem, and a vein down the middle of every leaf and petal
 r = lambda ch, w, *p: d.run(ch, w, *p, on='.')
-r('_', 5, (-3, 27.5), (8, 27.5)); r('_', 4, (8, 27), (22, 27), (32, 27)); r('_', 3, (21, 26), (22, 20), (26, 14), (32, 10)); r('_', 2, (27, 14), (33, 15)); r('_', 3, (20, 28), (19, 34), (15, 40), (14, 45)); r('_', 2, (19, 35.5), (7, 35.5)); r('_', 2, (18, 36), (26, 37)); r('_', 2, (15, 41), (9, 41))
+r('_', 5, (-3, 27.5), (8, 27.5)); r('_', 4, (8, 27), (22, 27), (32, 27)); r('_', 3, (21, 26), (22, 20), (26, 14), (32, 10)); r('_', 2, (27, 14), (33, 15)); r('_', 3, (20, 28), (19, 34), (15, 40), (14, 45)); r('_', 2, (18, 36), (14, 37.5)); r('_', 2, (16, 39), (7, 39)); r('_', 2, (18, 36), (26, 37)); None
 d.area('~', (17, 39), (21, 38), (22, 40), (21, 42), (18, 43), (16, 41))                                     # the quench tank, which has lilies
 r('=', 2, (46, 20), (45, 11)); r('=', 2, (51, 22), (55, 17), (60, 12)); r('=', 2, (52, 27), (62, 27)); r('=', 2, (51, 31), (55, 36), (59, 41)); r('=', 2, (46, 31), (46, 38), (45, 44)); r('=', 2, (42, 30), (37, 35), (32, 39)); r('=', 4, (39, 27), (43, 27))
 G = lambda k, *p: d.area(k, *p, on='.')
 G('r', (40, 11), (45, 10), (45, 15), (44, 20), (41, 17)); G('r', (47, 14), (50, 13), (50, 21), (48, 22)); G('g', (47, 10), (50, 13), (47, 13)); G('r', (52, 16), (55, 12), (58, 11), (55, 16), (52, 20)); G('g', (58, 16), (63, 12), (61, 18), (57, 21)); G('r', (55, 24), (60, 22), (63, 24), (63, 26), (55, 26)); G('g', (56, 29), (63, 28), (61, 30), (57, 31))
 G('r', (56, 32), (60, 37), (61, 40), (58, 37), (54, 32)); G('g', (51, 34), (53, 39), (56, 42), (54, 42), (51, 38)); G('r', (41, 37), (43, 33), (45, 34), (44, 42), (41, 41)); G('g', (47, 35), (49, 35), (49, 39), (47, 44)); G('g', (32, 33), (37, 29), (38, 31), (34, 36), (31, 37)); G('r', (36, 38), (40, 34), (43, 32), (40, 36), (36, 40))
-G('#', (22, 7), (33, 7), (30, 10), (27, 9), (26, 12)); G('#', (15, 16), (17, 17), (18, 24), (16, 25)); G('v', (26, 18), (33, 16), (30, 20), (26, 23)); G('#', (5, 39), (8, 40), (10, 43), (13, 48), (9, 46)); G('#', (26, 29), (28, 31), (28, 35), (26, 33)); G('v', (24, 38), (28, 38), (24, 43), (22, 43)); G('v', (3, 35), (5, 35), (6, 39), (4, 38)); G('v', (17, 18), (20, 18), (20, 24), (18, 24)); G('v', (33, 9), (36, 11), (34, 15), (32, 14))
+G('#', (22, 7), (33, 7), (30, 10), (27, 9), (26, 12)); G('#', (15, 16), (17, 17), (18, 24), (16, 25)); G('v', (26, 18), (33, 16), (30, 20), (26, 23)); G('#', (26, 29), (28, 31), (28, 35), (26, 33)); G('v', (24, 38), (28, 38), (24, 43), (22, 43)); G('v', (3, 35), (5, 35), (6, 39), (4, 38)); G('v', (17, 18), (20, 18), (20, 24), (18, 24)); G('v', (33, 9), (36, 11), (34, 15), (32, 14))
 COVER = d.text().replace(":*", "'*")
 KEY = dict(r='tg_rust', g='tg_gold', v='tg_violet')
 G4 = [[K.P1('L_f1'), K.P1('L_f3')], [K.P1('L_f0'), K.P1('L_f2')]]
@@ -57,20 +59,23 @@ h.put('lm_sun', 44, 24)
 for x, y in ((43, 23), (46, 22), (50, 23), (50, 29), (46, 30), (43, 30)): h.put('cr_orange_t', x, y - 1)                                                          # and round the eye of it
 for x, y in ((44, 22), (48, 22), (51, 25), (51, 28), (48, 30), (42, 24)): h.put('cr_orange_c', x, y)
 # ================ the works, and the rails that ran out of it and went to seed
-h.house('wh_e', 21, 15)
+h.house('hg77', 23, 15)
+for j, q in enumerate((0, 1, 2, 3, 4, 5)):                                                               # the stack.  Somebody lit it on the day, and this is what came out
+    for c in (0, 1): h.bit('stt_tower_round', c, q, (27 + c, 8 + j))
+h.put('nt_azalea2', 27, 7, 99); h.tile(5646, (29, 13), (18, 14)); h.tile(5639, (30, 12), (19, 13)); h.tile(5650, (29, 11), (17, 15)); h.tile(5639, (14, 33), (16, 34)); h.tile(5650, (15, 34), (13, 32)); h.tile(5646, (14, 31), (17, 33))
 for n, x, y in (('v', 19, 16), ('v', 19, 17), ('v', 19, 18), ('v', 19, 19), ('v', 19, 20), ('v', 19, 21), ('ne', 19, 22), ('h', 20, 22), ('h', 21, 22), ('nw', 22, 22), ('v', 22, 21), ('v', 22, 20), ('sw', 22, 19), ('se', 21, 19), ('end', 21, 20)): h.tile('cv_rail_' + n, (x, y))
-for n, x, y in (('hb_barrel2', 26, 14), ('lm_gearbox', 26, 16), ('lm_arclamp', 24, 21), ('hb_boxes', 17, 14)): h.put(n, x, y)
+for n, x, y in (('hb_barrel2', 19, 11), ('lm_gearbox', 26, 16), ('lm_arclamp', 24, 21), ('hb_boxes', 16, 17)): h.put(n, x, y)
 # ================ the conservatory
-h.house('lb_arcade', 11, 34)
-soil = np.zeros((H, W), bool); soil[37:40, 7:13] = True; q = shapes(soil); h.raws += [(1, int(x), int(y), P1('E_floorpatch_%02d' % q[y, x])) for y, x in np.argwhere(soil)]
-for n, x, y in (('pf_signpost', 11, 24), ('lm_topiary', 4, 33), ('lm_topiary', 17, 31), ('hb_barrel2', 13, 36), ('cv_tools', 6, 39), ('lm_arclamp', 22, 23), ('lm_arclamp', 4, 23),
+h.house('mm232', 9, 37)
+soil = np.zeros((H, W), bool); soil[41:44, 8:13] = True; q = shapes(soil); h.raws += [(1, int(x), int(y), P1('E_floorpatch_%02d' % q[y, x])) for y, x in np.argwhere(soil)]
+for n, x, y in (('pf_signpost', 11, 24), ('lm_topiary', 4, 33), ('lm_topiary', 15, 31), ('hb_barrel2', 13, 35), ('cv_tools', 13, 44), ('lm_arclamp', 22, 23), ('lm_arclamp', 4, 23),
                 ('lm_arclamp', 21, 30), ('lm_arclamp', 23, 30), ('pf_wlamp', 22, 32), ('pf_wlamp', 24, 32), ('gl_lamp', 23, 35), ('gl_lamp', 25, 34), ('lm_bollard', 24, 39), ('lm_bollard', 23, 38), ('lm_bollard', 25, 38)): h.put(n, x, y)
 # ================ the petals
 for n, x, y in (('cv_nest', 60, 13), ('cv_nest', 59, 14), ('x_boulder_rust', 41, 12), ('x_boulder_rust', 60, 24), ('nr_colfall', 33, 37), ('cr_orange_e', 45, 41), ('cr_orange_c', 57, 38), ('cr_orange_c', 42, 15), ('cr_orange_c', 58, 24), ('cr_orange_e', 35, 32)): h.put(n, x, y)
-for x, y in ((27, 8), (30, 8), (16, 18), (10, 44), (8, 41), (16, 22), (27, 22)): h.tree('x_tree_rust', x, y)
+for x, y in ((31, 8), (20, 10) if 0 else (33, 9), (16, 18), (11, 46), (16, 22), (27, 22)): h.tree('x_tree_rust', x, y)
 L = h.life
-L('FERROSEED', 7, 37, face='down', why='planted'); L('FERROSEED', 9, 37, face='down', why='planted'); L('FERROSEED', 11, 37, face='down', why='planted, and coming up'); L('FERROSEED', 8, 39, face='down', why='planted late'); L('COPPERAJAH', 14, 38, face='left', why="waters the bed, with oil")
-L('SCIZOR', 6, 36, face='left', why='does the topiary'); L('KLEFKI', 19, 25, face='down', why='hung up by the gate with the other one'); L('KLEFKI', 21, 25, face='down', why="hung up by the gate; neither of them opens it")
+L('FERROSEED', 9, 41, face='down', why='planted'); L('FERROSEED', 11, 41, face='down', why='planted'); L('FERROSEED', 12, 43, face='down', why='planted, and coming up'); L('FERROSEED', 10, 43, face='down', why='planted late'); L('COPPERAJAH', 15, 43, face='left', why="waters the bed, with oil")
+L('SCIZOR', 4, 36, face='left', why='does the topiary'); L('KLEFKI', 19, 25, face='down', why='hung up by the gate with the other one'); L('KLEFKI', 21, 25, face='down', why="hung up by the gate; neither of them opens it")
 L('KLINK', 40, 15, 'flies', [(46, 12), (49, 18), (46, 24), (42, 19)], why='goes from flower to flower, like anything small in a garden'); L('KLINK', 55, 15, 'flies', [(60, 14), (56, 20), (50, 25), (52, 18)], why='does the next petal'); L('KLANG', 58, 27, 'flies', [(62, 25), (54, 29), (48, 27), (55, 25)], why='the bumblebee')
 L('BRONZOR', 19, 39, 'swims', [(20, 39), (20, 40)], why='a lily pad'); L('BRONZOR', 18, 41, 'swims', [(19, 41)], why='another')
 L('ARON', 20, 20, face='right', why="eats the rails, which somebody has to, or they'd be everywhere"); L('ARON', 23, 19, face='left', why='starts from the other end'); L('AGGRON', 25, 21, 'sleeps', why='their mother, full')
@@ -78,5 +83,5 @@ L('SKARMORY', 58, 14, face='left', why='sits'); L('SKARMORY', 55, 9, 'flies', [(
 L('STEELIX', 43, 40, 'sleeps', why='the worm'); L('EXCADRILL', 59, 39, face='left', why='turns the soil over; it is iron, and it takes him all day')
 L('MAWILE', 56, 35, face='down', why='stands among the flowers with its back to you, and waits'); L('BISHARP', 34, 36, face='down', why="the scarecrow"); L('MURKROW', 34, 34, 'grazes', why="isn't scared of it")
 L('METANG', 37, 23, 'flies', [(34, 24), (32, 20), (36, 16), (39, 20)], why="keeps hold of the petal that came off, in case anybody wants to put it back"); L('MAGNEZONE', 30, 12, face='down', why='likes it here and has never asked itself why')
-h.knock = ((21, 15), (11, 34))
+h.knock = ((23, 15), (9, 37))
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

@@ -4,6 +4,9 @@ THE BIG THING  The break.  The piece of the mirror city that came off in the Fau
                and starts again, half a fountain faces the other half, and half a house has the rest of its windows on the next stone.  Somebody's laid iron grates where the road is cut.
 WHO            Things that were in pairs, with a gap between them now, and things that have moved in because there's nobody to mind.
 SMALL PLACES   1. the glass court's reflection, and its benches   2. the fountain in halves   3. the observatory that floated off by itself   4. the astrolabe at the top
+BUILT OF       The same pale stone as Lucent, because it is Lucent: what the Speculum showed when it cracked.  The Glass Court under its blue dome; the houses with the arched windows; one round tower of the old
+               wall, with nothing round it to be a wall of.  Nobody built any of it, so nobody's mended it.
+ITS OWN        The house that's in two, with half a front door on each side of the crack.
 0 the sky; 8 the plate, 14 the pinnacle.  Drawn whole first, and broken afterwards."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -90,21 +93,21 @@ P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 sun = K.STAMPS['lm_sun']['layers'][0]
 def medal(x0, y0): h.raws += [(z, x0 + x, y0 + y, t if z == 0 else 0) for y, row in enumerate(sun) for x, t in enumerate(row) for z in (0, 1)]
 # ================================ the glass court, and the benches that are still full
-h.house('lb_lab', 18, 12); P(('mn_bench', 12, 15), ('mn_bench', 21, 15), ('mn_bench', 12, 13), ('mn_bench', 22, 13), ('lm_arclamp', 11, 12), ('lm_arclamp_off', 24, 12), ('mn_shards', 17, 14), ('mn_shards', 21, 17), ('mn_shards', 14, 16))
+h.house('dp66', 18, 12); P(('mn_bench', 12, 15), ('mn_bench', 21, 15), ('mn_bench', 12, 13), ('lm_arclamp', 11, 12), ('lm_arclamp_off', 24, 13), ('mn_shards', 14, 13), ('mn_shards', 21, 17), ('mn_shards', 14, 16))
 h.tree('x_tree_glass', 9, 12); h.tree('x_pine_glass', 6, 17); h.tree('x_pine_glass', 21, 5); h.tree('x_tree_glass', 16, 5); hedge((12, 10), (13, 9), (13, 11), (23, 11), (24, 10), (10, 17), (11, 18), (25, 12), (7, 14))
 # ================================ half a house, and the other half
-part('lb_t10a', 23, 5, 0, 4); part('lb_t10a', 31, 5, 5, 9)
+part('mz2', 24, 4, 0, 3); part('mz2', 31, 4, 3, 6)
 P(('lm_arclamp', 34, 13), ('nr_colfall', 33, 12), ('mn_shards', 32, 11), ('mn_shards', 25, 11))
 # ================================ the way in: what's left of the colonnade
 for x, y in ((16, 34), (20, 33), (20, 36)): h.put('lm_pillar', x, y)
 P(('nr_colfall', 21, 39), ('nr_colfall', 12, 41), ('hb_banner', 16, 30), ('nr_col', 24, 43), ('mn_shards', 21, 41), ('mn_shards', 15, 37), ('lm_arclamp', 21, 25), ('lm_arclamp_off', 15, 25))
-h.house('lb_t6a', 10, 31)
+h.house('mz0', 9, 31)
 h.tree('x_tree_glass', 24, 40); h.tree('x_pine_glass', 5, 30); h.tree('x_pine_glass', 25, 28); hedge((6, 28), (6, 29), (14, 30), (14, 31), (15, 40), (13, 35), (27, 40)); h.tile(F[2], (14, 28), (21, 33)); h.tile(F[0], (13, 32), (7, 32))
 # ================================ half a fountain, and the other half
 part('lm_fountain', 26, 40, 0, 2); part('lm_fountain', 35, 40, 3, 5)
 # ================================ the street on the far side: nobody's in
-h.house('lb_t4b', 40, 32); h.house('th_af', 44, 32)
-P(('lm_arclamp', 36, 32), ('lm_arclamp_off', 47, 33), ('pf_stonebench', 42, 37), ('nr_colfall', 46, 44), ('nr_ruin', 47, 27), ('mn_shards', 38, 34), ('mn_shards', 48, 31)); h.tree('x_tree_glass', 37, 29); h.tree('x_pine_glass', 45, 42); h.tree('x_tree_glass', 51, 43); hedge((36, 38), (39, 38), (47, 36), (48, 35), (50, 32), (43, 45), (38, 46), (40, 27), (41, 28)); h.tile(F[2], (47, 37), (44, 34)); h.tile(F[0], (39, 34), (38, 41))
+h.house('mz3', 40, 32); h.wall(43, 44, 30, ends=(False, False)); h.put('stw_tower_round', 45, 28); h.put('stw_rubble', 47, 27)
+P(('lm_arclamp', 36, 32), ('lm_arclamp_off', 47, 33), ('pf_stonebench', 42, 37), ('nr_colfall', 46, 44), ('mn_shards', 38, 34), ('mn_shards', 48, 31)); h.tree('x_tree_glass', 37, 29); h.tree('x_pine_glass', 45, 42); h.tree('x_tree_glass', 51, 43); hedge((36, 38), (39, 38), (47, 36), (48, 35), (50, 32), (43, 45), (38, 46), (40, 27), (41, 28)); h.tile(F[2], (47, 37), (44, 34)); h.tile(F[0], (39, 34), (38, 41))
 # ================================ the observatory that floated off
 medal(55, 30); P(('mn_globe', 60, 30), ('lm_viewer', 61, 32), ('nr_col', 59, 27), ('nr_col', 63, 29), ('nr_colfall', 57, 28), ('wr_tripod', 59, 35), ('cr_purple_c', 60, 37)); h.tree('x_pine_glass', 62, 34)
 # ================================ the pinnacle: the sky's own clock, and it's stopped

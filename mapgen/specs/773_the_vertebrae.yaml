@@ -311,4 +311,26 @@ events:
     cond:
       var: [STORY_CHAPTER, 13]
   story: optional_areas
+- type: trainer
+  name: RB Road Varek
+  at: [32, 84]
+  sprite: trainer_ENGINEER
+  dir: right
+  sight: 3
+  trainer: [ENGINEER, Varek]
+  intro: Spire Deep-Works maintenance shift! Clear the cable deck or battle for right of way!
+  after: Half these relay struts hum louder every week since the drills started.
+  field: MOUNTAIN
+  story: story_reboot_ch13_road
+- type: trainer
+  name: RB Road Ronan
+  at: [27, 63]
+  sprite: trainer_COOLTRAINER_M
+  dir: up
+  sight: 3
+  trainer: [COOLTRAINER_M, Ronan]
+  intro: Every ridge from Cragholm to the Barrows meets right here. Show me your climb.
+  after: Heal up before Gravenmoor; Ysolde doesn't waste a single turn.
+  field: MOUNTAIN
+  story: story_reboot_ch13_road
 raw: data/raw/773.npy

@@ -1,13 +1,13 @@
 # 643: Miasma Caverns Soot Cellar - BESPOKE flagship optional side cave off map 644 (mapgen/layouts/gen_optional_areas.py;
 # Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (15,29)).
 id: 643
-name: Miasma Caverns Soot Cellar
+name: The Soot Cellar
 parent: 644
 bgm: Dungeon - Deep
 map_audio: {bgm: Dungeon - Deep, bgs: Drip - Nadir}
 field: SWAMP
 tone: [-14, 4, -8, 12]
-metadata: {Name: Miasma Caverns Soot Cellar, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
+metadata: {Name: "The Soot Cellar", Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
 fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}
@@ -30,14 +30,14 @@ events:
   post: true
   text: 'MIASMA SOOT CELLAR — Old Nadir sump note: ''When the upper stacks belch black, the glow-caps down here bloom twice as bright.'''
 - type: item
-  at: [16, 6]
+  at: [20, 25]
   item: EXPCANDYM
   name: OA item 1
 - type: item
-  at: [20, 9]
+  at: [15, 9]
   item: HEARTSCALE
   name: OA item 2
 - type: item
-  at: [23, 13]
+  at: [22, 19]
   item: SHINYSTONE
   name: OA item 3

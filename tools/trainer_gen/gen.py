@@ -2038,7 +2038,7 @@ S("Ch18 - Thornguard Captain Rowe, \"by royal order\" (field :FAIRY_TALE; single
 
 # --- Ch19 "The Last Gate": the lines (story/38_SCRIPT_CH19.md), the Thornwatch duel, the Dominar's Toll -----------------
 # The script's lines: a gauntlet through the side you did NOT back, then a partner double.
-#   :back_ashkaar  -> 920 Isenmar's trench-lines: Trenchers Ulfa and Bersi (singles, Lv 83), then PC + Sigrun vs the
+#   :back_ashkaar  -> 920 Isenmar's trench-lines: Trenchers Ulfa and Skarde (singles, Lv 83), then PC + Sigrun vs the
 #                     Thane's Hirdmen Hjalmar + Torunn on :FROZEN_LAKE (the frozen sand), Lv 84.
 #   :back_isenmar  -> 924 the Siege Camp's earthworks: Soldiers Garrok and Senna (singles, Lv 83), then PC + Marisol vs
 #                     the Ember-Riders Vharn + Ashild on :DESERT, Lv 84.
@@ -2069,7 +2069,7 @@ trencher("Ulfa", "Dig in, they said. I dug. You walked round.", [
       casual={"moves": "AVALANCHE,LIQUIDATION,ICESHARD,BODYSLAM"}),
 ], "Isenmar Trencher Ulfa, first trench (map 920 the Rimed Sands, :FROZEN_LAKE; also the Isenmar side of the "
    "Steamline, 925 :BLEED, on :stand_between). Slush Rush without hail; Rapid Spin x1.5.")
-trencher("Bersi", "The sand was warm when we got here. We fixed that. Didn't help.", [
+trencher("Skarde", "The sand was warm when we got here. We fixed that. Didn't help.", [
     P("BARBARACLE", 82, "TOUGHCLAWS", "SITRUSBERRY", "ADAMANT", "RAZORSHELL,STONEEDGE,CROSSCHOP,POISONJAB", "A",
       only="nocasual", hard={"item": "WHITEHERB", "moves": "RAZORSHELL,STONEEDGE,CROSSCHOP,SHELLSMASH"}),
     # Aqua Jet is a priority strike: it slides (+1 Speed). Rock Slide freezes into ice boulders (also Ice).
@@ -2079,7 +2079,7 @@ trencher("Bersi", "The sand was warm when we got here. We fixed that. Didn't hel
     # Snow Warning: hail lasts 3 turns longer here and Blizzard cannot miss in it.
     P("ABOMASNOW", 83, "SNOWWARNING", "ICYROCK", "QUIET", "BLIZZARD,WOODHAMMER,ICESHARD,EARTHPOWER", "HS",
       casual={"ab": "SOUNDPROOF", "item": "SITRUSBERRY", "moves": "ICEBEAM,WOODHAMMER,ICESHARD,EARTHPOWER"}),
-], "Isenmar Trencher Bersi, second trench (map 920, :FROZEN_LAKE). Snow Warning hail (+3 turns) for Blizzard and "
+], "Isenmar Trencher Skarde, second trench (map 920, :FROZEN_LAKE). Snow Warning hail (+3 turns) for Blizzard and "
    "Slush Rush.")
 def hirdman(nm, lose, mons, note):
     S("Ch19 the lines - " + note, "ISENMAR_HIRDMAN", nm, 0, 85, lose, mons, nobag=True)

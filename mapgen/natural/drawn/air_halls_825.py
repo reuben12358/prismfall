@@ -5,7 +5,11 @@
 4. Small places: the cloakroom, where they left their umbrellas before a walk along the bottom of the sea; the cracked pane, and what's sitting on it; the bath, with the water lying over to one side; the east hall, which hasn't
    got an east any more, and the band's things down at the water's edge where they slid; the Calloways' iron door, and what goes up their stair one spoon at a time.
 Which way it fell: over to the right, the same as the Spires.  So whatever wasn't screwed down is against a right-hand wall, the water lies to the right of its basin, and on the left there are only the marks.
-The left is the cliff.  The Calloways' stair comes down inside it."""
+The left is the cliff.  The Calloways' stair comes down inside it.
+BUILT OF       The same white stone as the Spires, and glass wherever there was something to look at: the great window, the long passage, the panes at the ends of the little ones.  A wall here is a white kerb round a lit
+               room, with the dark on the other side of it.  The ballroom's wall has gone in four pieces, and you can see what it was made of.
+OUTSIDE        Further down, the lower town: two of its round towers, whole, and an arch and a half.  They're the towers you'll have swum past on your way in.
+(Ford, 2027-01-02: the three painted towers are off, and the grey walls and light strips a script had put round the rooms are white stone now.  The light's only in the glass.  Every square's as open or as shut as it was.)"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -48,18 +52,28 @@ def up(name, x, y, z=None):
                 t = int(S['layers'][l][j][i])
                 if t: h.iron.append((l if z is None else z, x + i, y + j, t))
 def shut(x, y): h.iron.append((2, x, y, 505))
-def side(x, y0, y1, gone=()):
+def st(name, c, r, x, y, z=1, shut_=True):
+    """one square of the white stone, standing in the sea"""
+    t = max(K.STAMPS[name]['layers'][q][r][c] for q in range(3)); h.iron.append((z, x, y, t)); shut_ and z < 2 and shut(x, y)
+def glass(x, y0, y1):
     """a pane end on: gold, light, gold"""
-    for y in range(y0, y1 + 1):
-        if y not in gone: up('lm_strip_v_on', x, y); shut(x, y)
-def front(x0, x1, y, deep=2):
-    """the near side of a room: the pane end on, and under it the outside of the wall going down into the dark"""
+    for y in range(y0, y1 + 1): up('lm_strip_v_on', x, y); shut(x, y)
+def side(x, y0, y1, to='e', foot=False):
+    """a wall running away from you, white, hard up against the room: to says which side of it the room is on.  foot: where it ends in the open and you see its face"""
+    n = 'stw_wall_v2' if to == 'e' else 'stw_wall_v'
+    for y in range(y0, y1 + 1): st(n, 0, 0 if not foot or y < y1 - 1 else 1 if y == y1 - 1 else 2, x, y)
+def front(x0, x1, y, deep=2, on='lm_plaza0', turn='we'):
+    """the near side of a room, from outside: the top of the wall, and its face going down into the dark.  on: the floor that runs up to it; turn: the ends where it turns the corner into a wall running away"""
     for x in range(x0, x1 + 1):
-        k = 'w' if x == x0 else 'e' if x == x1 else 'm'; up('lm_strip_h_on', x, y); shut(x, y); up('lmw_face' + k, x, y + 1)
-        if deep > 1: up('lmw_base' + k, x, y + 2)
+        h.iron.append((0, x, y, P1(on))); st('stw_wall_m', 0, 0, x, y)
+        for j in range(1, deep + 1): st('stw_wall_w' if x == x0 and 'w' not in turn else 'stw_wall_e' if x == x1 and 'e' not in turn else 'stw_wall_m', 0, 2 if j == deep else 1, x, y + j)
+    for k, x, c, n in (('w', x0 - 1, 2, 'stw_wall_v2'), ('e', x1 + 1, 1, 'stw_wall_v')):
+        if k in turn:
+            st(n, 0, 1, x, y); st('stw_wall_corners', c, 1, x, y, 2)                                                                # the corner of the coping, and the face of the wall under it
+            for j in range(1, deep + 1): st(n, 0, 2 if j == deep else 1, x, y + j)
 def pane(x0, x1, y, n, posts=()):
     """the far side of a room, which is the one you can see through: a gold rail, n rows of sea, and the sill at y"""
-    for x in range(x0, x1 + 1): up('lm_strip_h_on', x, y - n - 1); shut(x, y - n - 1); up('lmw_base' + ('w' if x == x0 else 'e' if x == x1 else 'm'), x, y)
+    for x in range(x0, x1 + 1): up('lm_strip_h_on', x, y - n - 1); shut(x, y - n - 1); st('stw_wall_m', 0, 0, x, y)
     for x in posts: up('lm_pillar', x, y - 2)
 def gold(x0, x1, y, n=1):
     """a wall that's only a wall"""
@@ -78,7 +92,7 @@ def carpet(x0, y0, x1, y1, open_=''):
             k = ('n' if y == y0 and 'n' not in open_ else 's' if y == y1 and 's' not in open_ else '') + ('w' if x == x0 else 'e' if x == x1 else ''); h.raws.append((1, x, y, P1('lm_carpet_' + (k or 'c'))))
 def basin(x0, y0, x1, y1, dry):
     """a kerb, the far side of it going down, and the lining where the water's run off it; dry: the last column with no water in"""
-    for x in range(x0, x1 + 1): F(x, y0 - 1, 'lm_kerbS'); F(x, y1 + 1, 'lm_kerbN'); h.raws.append((1, x, y0, P1('lmw_basem'))); h.raws.append((2, x, y0, 505))
+    for x in range(x0, x1 + 1): F(x, y0 - 1, 'lm_kerbS'); F(x, y1 + 1, 'lm_kerbN'); h.raws.append((1, x, y0, max(K.STAMPS['stw_wall_m']['layers'][z][2][0] for z in range(3)))); h.raws.append((2, x, y0, 505))
     for y in range(y0, y1 + 1): F(x0 - 1, y, 'lm_kerbE'); F(x1 + 1, y, 'lm_kerbW')
     for y in range(y0, y1 + 1):
         for x in range(x0, dry + 1): F(x, y, 'T_f1'); h.raws.append((2, x, y, 505))
@@ -87,14 +101,14 @@ put = h.put
 lay(10, 7, 42, 14, 'lm_plaza0', 'lm_plaza1'); lay(18, 18, 31, 36, 'lm_plaza0', 'lm_plaza1'); lay(36, 21, 45, 27, 'lm_plaza0', 'lm_plaza1'); lay(3, 21, 12, 38, 'Y_f0', 'Y_f1', 'Y_f2')
 for x, y in ((20, 38), (27, 44), (22, 50), (30, 52), (15, 22), (33, 23)): F(x, y, 'lm_pave3')
 # ================ the lobby
-gold(10, 21, 8, 2); gold(22, 26, 6, 2); pane(27, 42, 7, 5, (29, 32, 38, 41)); side(43, 1, 14); front(10, 21, 15); front(27, 42, 15); side(9, 9, 14)
+gold(10, 21, 8, 2); gold(22, 26, 6, 2); pane(27, 42, 7, 5, (29, 32, 38, 41)); glass(43, 1, 14); front(10, 21, 15, turn='w'); front(27, 42, 15, turn='e'); side(9, 9, 14)
 up('lm_vault', 23, 4)
 for y in range(15, 18):
     for x in range(22, 27): h.iron += [(0, x, y, P1('lm_plaza0')), (1, x, y, P1('mn_stair_' + ('l' if x == 22 else 'r' if x == 26 else 'm'))), (2, x, y, 0)]
 carpet(23, 8, 25, 14, 's')
 # ================ the middle hall, the long glass, and the way in
-side(17, 18, 20); side(17, 24, 31); side(17, 34, 36); side(32, 18, 20); side(32, 24, 36); side(17, 37, 44); side(31, 37, 44); front(18, 18, 45); front(30, 30, 45)
-side(19, 45, 48); side(29, 45, 48); gold(16, 18, 48, 0); gold(30, 33, 48, 1); side(15, 47, 53); side(34, 46, 53); front(16, 33, 54, 1)
+side(17, 18, 20); side(17, 24, 31); side(17, 34, 36); side(32, 18, 20, 'w'); side(32, 24, 36, 'w'); glass(17, 37, 44); glass(31, 37, 44); front(18, 18, 45, on='lm_pave0', turn='w'); front(30, 30, 45, on='lm_pave0', turn='e')
+side(19, 45, 48); side(29, 45, 48, 'w'); gold(16, 18, 48, 0); gold(30, 33, 48, 1); side(15, 47, 53); side(34, 46, 53, 'w'); front(16, 33, 54, 1, 'lm_pave0')
 basin(21, 27, 27, 31, 22); h.put('lm_sun', 22, 32)
 for y in range(41, 54): F(22, y, 'lm_inlay_v'); F(26, y, 'lm_inlay_v')
 for x in range(23, 26): F(x, 40, 'lm_inlay_h')
@@ -103,10 +117,10 @@ lay(23, 18, 25, 24, 'lm_pave5', 'lm_pave6', 'lm_pave7'); carpet(28, 18, 30, 24)
 for x, y in ((14, 9), (15, 9), (18, 9), (19, 9), (20, 9), (31, 13), (32, 13), (38, 11), (39, 11), (40, 9), (40, 13), (19, 28), (18, 28), (18, 35)): F(x, y, 'lm_pave5')         # and where other things were
 #                           # where the hall's carpet was, and where it is
 # ================ the bath
-gold(3, 12, 20, 1); pane(13, 17, 20, 1); front(13, 17, 24); pane(13, 17, 31, 1); front(13, 17, 34); side(13, 25, 28); side(13, 35, 38); front(3, 12, 39); side(2, 18, 38)
+gold(3, 12, 20, 1); pane(13, 17, 20, 1); front(13, 17, 24, on='lm_pave0', turn=''); pane(13, 17, 31, 1); front(13, 17, 34, on='lm_pave0', turn=''); side(13, 25, 28, 'w'); side(13, 35, 38, 'w'); front(3, 12, 39, on='fl_yellow'); side(2, 18, 38)
 basin(5, 24, 11, 30, 7)
 # ================ the ballroom
-pane(32, 35, 20, 1); front(32, 35, 24); gold(36, 45, 20, 1); side(46, 18, 24); side(35, 25, 31)
+pane(32, 35, 20, 1); front(32, 35, 24, on='lm_pave0', turn=''); gold(36, 45, 20, 1); side(46, 18, 24, 'w'); side(35, 25, 31, 'e')
 # ================ what works: the wheels
 for x, y in ((7, 23), (24, 26), (41, 23)): put('cv_sluice', x, y)
 put('mn_plinth', 20, 42)
@@ -131,18 +145,27 @@ for i, (x, y) in enumerate(((13, 11), (17, 10), (19, 12), (15, 13), (28, 12), (2
 put('mn_piano', 38, 24); put('mn_harp', 44, 22); put('mn_gramophone', 36, 26); put('mn_chairR_left', 43, 24)
 h.raws += [q for n, x, y in (('mn_chairR_down', 40, 28), ('mn_chairR_right', 43, 27), ('mn_trunk', 38, 29)) for q in ((1, x, y, int(K.STAMPS[n]['layers'][1][0][0])), (2, x, y, 505))]
 for x, y in ((39, 31), (44, 29)): put('nr_col', x, y - 1)
-for x in range(40, 44): h.iron += [(0, x, 33, P1('lm_plaza%d' % (x % 2))), (1, x, 33, 0), (2, x, 33, 0), (2, x, 34, 505), (1, x, 34, P1('lmw_base' + ('w' if x == 40 else 'e' if x == 43 else 'm')))]
-for x, y in ((46, 26), (46, 27), (46, 30), (35, 33)): up('lm_strip_v_on', x, y); shut(x, y)
+for x in range(40, 44): h.iron += [(0, x, 33, P1('lm_plaza%d' % (x % 2))), (1, x, 33, 0), (2, x, 33, 0), (2, x, 34, 505), (1, x, 34, max(K.STAMPS['stw_wall_' + ('w' if x == 40 else 'e' if x == 43 else 'm')]['layers'][z][2][0] for z in range(3)))]
+side(46, 26, 28, 'w', True); side(46, 30, 31, 'w', True); side(35, 33, 34, 'e', True)                # what's left of its walls
 # ================ the crack, and what gets in round the edges of what's on it
 for n, x, y in (('fw_crack1', 31, 40), ('fw_crack0', 31, 41), ('fw_crack2', 31, 42)): h.iron += [(0, x, y, P1('lm_strip_v_on')), (1, x, y, P1(n)), (2, x, y, 505)]
 for n, x, y in (('hb_glint0', 29, 41), ('hb_glint3', 30, 43), ('hb_glint1', 29, 42), ('hb_glint2', 37, 26), ('hb_glint0', 41, 25), ('hb_glint1', 39, 25)): put(n, x, y)
 # ================ light on the glass
 for i, (x, y) in enumerate(((28, 3), (31, 5), (34, 2), (37, 4), (40, 3), (42, 5), (30, 2), (39, 6), (14, 19), (16, 19), (33, 19), (15, 30))): up('gd_sheen%d' % (i % 2), x, y, 1)
 # ================ and out there, further down, the town
-n_ = len(h.raws); part(h, 'gt_tower_c', 38, 42, [0, 1, 2, 3, 4]); part(h, 'gt_tower_c', 43, 48, [0, 1, 2, 3]); part(h, 'gt_tower_c', 36, 51, [0, 1, 2]); h.iron += h.raws[n_:]; del h.raws[n_:]
+def drum(x, y, rows):
+    """a round tower of the Spires, as many courses of it as are left"""
+    for j, r in enumerate(rows):
+        for c in (0, 1): st('stw_tower_round', c, r, x + c, y + j)
+        if j > len(rows) - 3: st('stw_tower_round', 2, r, x + 2, y + j, 2)
+drum(37, 39, (0, 1, 2, 3, 4, 3, 4, 5)); drum(44, 45, (0, 1, 2, 3, 4, 5))
+for i, c in enumerate((1, 2, 3, 0, 1, 2, 3)):                                                     # and a bit of the lower town's arcade
+    for j in (0, 1, 2): st('stw_bridge_land', c, j, 36 + i, 50 + j)
+for x in (36, 40):
+    for c in (0, 1): st('stw_tower_round', c, 5, x + c, 53)
 HEAD = int(K.STAMPS['lm_arclamp']['layers'][2][0][0])
 for x, y in ((35, 48), (37, 49), (40, 49), (42, 51), (45, 53), (42, 54), (46, 46)): h.iron += [(1, x, y, HEAD), (2, x, y, 505)]
-for i, (x, y) in enumerate(((36, 40), (41, 40), (45, 43), (35, 43), (42, 46), (47, 50), (40, 53), (14, 43), (11, 46), (13, 51), (8, 44), (6, 6), (44, 9), (46, 14), (45, 38))): up('gd_sheen%d' % (2 + i % 2), x, y, 1)
+for i, (x, y) in enumerate(((36, 40), (41, 40), (45, 43), (35, 43), (42, 46), (47, 50), (14, 43), (11, 46), (13, 51), (8, 44), (6, 6), (44, 9), (46, 14), (45, 38))): up('gd_sheen%d' % (2 + i % 2), x, y, 1)
 # ================ the way out
 for x in range(23, 26): h.iron += [(0, x, 54, P1('lm_pave0')), (1, x, 54, P1('lm_stair_' + 'lmr'[x - 23])), (2, x, 54, 505)]
 L = h.life

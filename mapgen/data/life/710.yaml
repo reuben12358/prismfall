@@ -5,13 +5,13 @@
 - {who: TEDDIURSA, at: [44, 30], does: stands, path: [], face: up, shy: 3, why: "doing its back now"}
 - {who: MACHOKE, at: [21, 35], does: walks, path: [[22, 45], [25, 48], [34, 52], [44, 53], [54, 51], [59, 44], [60, 34], [66, 31]], face: down, shy: 3, why: "from the woodyard to the gate, so that there's always something to carry in"}
 - {who: BIBAREL, at: [9, 36], does: stands, path: [], face: right, shy: 3, why: "saws. It doesn't need a saw"}
-- {who: SKWOVET, at: [14, 25], does: bolts, path: [], face: left, shy: 3, why: "there was a nut in that one"}
+- {who: SKWOVET, at: [11, 28], does: bolts, path: [], face: left, shy: 3, why: "there was a nut in that one"}
 - {who: EISCUE, at: [36, 47], does: stands, path: [], face: right, shy: 3, why: "in goal"}
 - {who: SPHEAL, at: [41, 47], does: walks, path: [[46, 47], [43, 45]], face: right, shy: 3, why: "the puck. It volunteered"}
 - {who: CUBCHOO, at: [47, 46], does: stands, path: [], face: left, shy: 3, why: "has been told it can't use its nose"}
 - {who: SNOVER, at: [24, 47], does: stands, path: [], face: left, shy: 3, why: "the Abomasnow's eldest"}
 - {who: SNOVER, at: [21, 50], does: grazes, path: [], face: down, shy: 3, why: "and the other one"}
-- {who: MIGHTYENA, at: [15, 49], does: sleeps, path: [], face: right, shy: 3, why: "the trapper's, across his doorstep"}
+- {who: MIGHTYENA, at: [16, 49], does: sleeps, path: [], face: right, shy: 3, why: "the trapper's, across his doorstep"}
 - {who: GOGOAT, at: [61, 44], does: stands, path: [], face: right, shy: 3, why: "at the hay"}
 - {who: SKIDDO, at: [60, 44], does: stands, path: [], face: right, shy: 3, why: "waiting for it to finish with the hay"}
 - {who: FURFROU, at: [52, 18], does: sleeps, path: [], face: right, shy: 3, why: "on duty at the king's lodge. Nobody's come since its grandmother's time, and she had the same step"}

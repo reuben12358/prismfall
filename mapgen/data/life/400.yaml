@@ -2,8 +2,8 @@
 - {who: KLINK, at: [25, 17], does: stands, path: [], face: down, shy: 3, why: "in for repair: the tinker is counting its teeth"}
 - {who: KLINK, at: [27, 17], does: stands, path: [], face: down, shy: 3, why: "waiting for its friend, with one of the teeth"}
 - {who: CHARCADET, at: [14, 18], does: stands, path: [], face: up, shy: 3, why: "wants to be a welder.  Has its own mask"}
-- {who: METANG, at: [43, 19], does: stands, path: [], face: down, shy: 3, why: "on the Citadel door.  Clocks everybody in, and has never once been early"}
-- {who: METANG, at: [49, 18], does: stands, path: [], face: down, shy: 3, why: "on the Citadel door.  Clocks everybody in, and has never once been early"}
+- {who: METANG, at: [34, 17], does: stands, path: [], face: down, shy: 3, why: "on a furnace, one each.  Takes the other one's reading as well, and they never agree"}
+- {who: METANG, at: [57, 18], does: stands, path: [], face: down, shy: 3, why: "on a furnace, one each.  Takes the other one's reading as well, and they never agree"}
 - {who: GOLURK, at: [73, 13], does: stands, path: [], face: right, shy: 3, why: "holds the ship.  There is a mooring mast, but the Sallows had it before they had the mast"}
 - {who: SWANNA, at: [68, 13], does: sleeps, path: [], face: down, shy: 3, why: "the Councillor's, up before dawn because she is"}
 - {who: SNORLAX, at: [9, 35], does: sleeps, path: [], face: down, shy: 3, why: "against the canteen wall, where the kitchen flue comes out"}

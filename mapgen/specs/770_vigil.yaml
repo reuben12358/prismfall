@@ -716,23 +716,8 @@ events:
         wait: true
   story: acts2_5_overhaul
 - type: event
-  name: Vigil Door (24,45)
-  at: [24, 45]
-  pages:
-  - trigger: touch
-    through: true
-    move: fixed
-    commands:
-    - {se: GUI sel buzzer}
-    - 'The heavy oak door won''t budge. A small brass plaque reads: ''ABBEY ARCHIVES — BY SEXTON''S KEY.'''
-    - move:
-        who: player
-        route: [dir_fix_on, backward, dir_fix_off]
-        wait: true
-  story: acts2_5_overhaul
-- type: event
   name: Vigil Door (29,45)
-  at: [29, 45]
+  at: [30, 45]
   pages:
   - trigger: touch
     through: true

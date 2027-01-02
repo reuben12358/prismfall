@@ -1,0 +1,8 @@
+# Who lives on map 865.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SALAMENCE, at: [11, 22], does: stands, path: [], face: right, shy: 3, why: "the oldest of them.  Hasn't moved since you came in, and has watched you the whole way"}
+- {who: HAXORUS, at: [10, 25], does: stands, path: [], face: right, shy: 3, why: "sits with one tusk shorter than the other.  It's the short one it turns to strangers"}
+- {who: DRUDDIGON, at: [12, 28], does: sleeps, path: [], face: right, shy: 3, why: "asleep with its eyes open.  They all know, and they all let it"}
+- {who: GARCHOMP, at: [27, 22], does: stands, path: [], face: left, shy: 3, why: "leans in when somebody stands on the worn place.  It likes to hear what they swear"}
+- {who: GOODRA, at: [28, 25], does: stands, path: [], face: left, shy: 3, why: "cries at most of them"}
+- {who: TURTONATOR, at: [26, 28], does: stands, path: [], face: left, shy: 3, why: "keeps the count, one scale a promise"}
+- {who: DRATINI, at: [2, 25], does: sleeps, path: [], face: right, shy: 3, why: "in the blister that held.  Nobody's told it this is a court"}

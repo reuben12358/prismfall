@@ -1,0 +1,4 @@
+# Who lives on map 803.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SNEASEL, at: [17, 21], does: stands, path: [], face: down, shy: 3, why: "minds it, while the other one is up on the graves"}
+- {who: SNEASEL, at: [14, 21], does: walks, path: [[17, 19]], face: down, shy: 3, why: "has just come down with something, and is taking it to the last empty shelf"}
+- {who: LITWICK, at: [18, 16], does: stands, path: [], face: left, shy: 3, turns: false, why: "the only candle in here that is lit"}

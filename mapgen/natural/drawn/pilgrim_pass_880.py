@@ -66,12 +66,15 @@ h.rocky |= h.ice | (h.ht >= 7) & ~h.box(8, 0, 32, 9); h.wild &= ~h.rocky; h.wet 
 h.keep(880, (58, 24, 66, 34), (89, 4, 99, 13))
 h.flight(78, 45, 4, 3, 'grey'); h.flight(47, 46, 3, 3, 'grey'); h.flight(29, 27, 3, 3, 'grey'); h.flight(19, 8, 3, 3, 'grey')
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]; T = lambda n, *at: [h.tree(n, x, y) for x, y in at]
-# ---- the bridge that seven kingdoms built: a stone deck, a wall either side of it, and its feet in the water
+# ---- the bridge that seven kingdoms built: a stone deck, a wall either side of it, and its feet in the water.  Two lots of masons, by the look of it: the ends are yellow stone and the middle's white, and they met
+LEACH = RC.vauto('reborn', 'Still water snow', 0); SPAN = ((64, 0, 't'), (65, 1, 't'), (66, 2, 't'), (67, 3, 't'), (68, 0, 'w'), (69, 1, 'w'), (70, 2, 'w'), (71, 3, 'w'), (72, 0, 't'), (73, 1, 't'), (74, 2, 't'), (75, 3, 't'))
+def st(n, c, r, x, y, under, shut=0): h.raws.extend([(0, x, y, under), (1, x, y, max(K.STAMPS[n]['layers'][z][r][c] for z in range(3))), (2, x, y, shut)])
 for x in range(64, 76):
     for y in (52, 53, 54): h.raws += [(0, x, y, themes.TINT['street_warm'][0]), (1, x, y, 0), (2, x, y, 0)]
-    h.raws += [(1, x, y, K.P1('nr_wall_m')) for y in (51, 55)]
-    if x in (65, 66, 69, 70, 73, 74): h.raws += [(1, x, 56, K.P1('cw_face')), (1, x, 57, K.P1('cw_base'))]
 h.clear(64, 51, 75, 55)
+for x, c, t in SPAN:
+    st('st%s_wall_m' % t, 0, 0, x, 51, themes.TINT['street_warm'][0] if x in (64, 75) else LEACH); st('st%s_bridge_land' % t, c, 0, x, 55, themes.TINT['street_warm'][0], 505); x in (64, 75) or st('st%s_bridge_land' % t, c, 1, x, 56, LEACH)
+    if c in (1, 2): x > 66 and st('st%s_tower_round' % t, c - 1, 4, x, 57, LEACH); st('st%s_tower_round' % t, c - 1, 5, x, 57 if x < 67 else 58, LEACH)          # the near one stands on the bank
 # 1, the Flame.  There's been a fire here three hundred years and the snow's never lain on it.  Everybody brings a log
 h.road(('patch', 'L_floorpatch_'), A((97, 47), (104, 47), (105, 50), (104, 52), (98, 52), (96, 50)))
 P(('pf_beacon', 100, 48), ('fw_wood', 97, 48), ('fw_wood', 98, 47), ('fw_wood', 102, 47)); h.tile('wr_ember0', (99, 50), (103, 50)); h.tile('wr_ember1', (98, 51), (102, 51))
@@ -122,7 +125,7 @@ P(('sh_campfire', 50, 41), ('lm_junk1', 52, 41), ('wr_tent_r', 41, 42), ('wr_ten
   ('fw_sled', 103, 26), ('wr_supply', 105, 24), ('hb_boxes', 106, 27), ('wr_sacks', 102, 27),
   ('pf_signpost', 104, 51), ('pf_signpost', 76, 54), ('pf_signpost', 5, 13), ('pf_roadstone', 83, 11), ('pf_roadstone', 87, 18), ('pf_roadstone', 107, 28), ('pf_roadstone', 97, 16), ('x_boulder_ice', 57, 43))
 P(('x_boulder_ice', 38, 4), ('pf_whalebone', 41, 9), ('pf_whalebone', 51, 10), ('pf_whalebone', 52, 9), ('x_boulder_ice', 57, 12)); h.tile('fw_drift1', (51, 11), (41, 6)); h.tile('fw_crack0', (69, 3), (66, 12), (57, 47), (66, 45)); h.tile('fw_crack1', (72, 6), (64, 9), (69, 46), (57, 60)); h.tile('fw_crack2', (68, 9), (76, 11), (62, 46), (57, 54))
-h.tile('fw_tracks1', (41, 9), (43, 7), (50, 8), (52, 10), (53, 9)); h.tile('fw_floe0', (68, 50), (72, 49), (70, 59)); h.tile('fw_floe1', (66, 49), (74, 58))
+h.tile('fw_tracks1', (41, 9), (43, 7), (50, 8), (52, 10), (53, 9)); h.tile('fw_floe0', (68, 50), (72, 49), (70, 59)); h.tile('fw_floe1', (66, 49), (75, 61))
 # ---- who comes
 L = h.life
 L('NINETALES', 103, 52, 'sleeps', face='left', why="1.  Lies by the fire.  There's one in the oldest drawing of it, and nobody likes to say it's the same one"); L('VULPIX', 98, 53, face='right', why="1.  hers")

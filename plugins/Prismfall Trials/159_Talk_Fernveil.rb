@@ -12,7 +12,7 @@ tr::TALK.merge!({
     [:FV_SCROLL, "quest_state(:SELF) == :available", :offer],
     [:FV_SCROLL, "quest_done(:SELF)", :after],
     [:FV_ACADEMY, "quest_done(:SELF)", :after]],
-    :idle => "Master Renzo: Welcome to Fernveil Academy, \\PN. Every shinobi who walks under these ferns starts with three spars—Kai, Nori, and Taro." },
+    :idle => "Master Renzo: Welcome to Fernveil, \\PN. Everybody starts with three spars: Kai, Nori and Taro." },
   :FV_MEI => { :rows => [
     [:FV_CANOPY, "quest_state(:SELF) == :available", :offer],
     [:FV_CANOPY, "quest_active(:SELF)", :gate],
@@ -29,7 +29,7 @@ tr::TALK.merge!({
     [:FV_CROWN, "quest_active(:SELF)", :duel],
     [:FV_CROWN, "quest_done(:SELF)", :after],
     [:FV_STONE, "quest_done(:SELF)", :after]],
-    :idle => "Chief Haru: Use Fernveil as your home on the road, \\PN. Take jobs from Hana, bank your coin with Bram, and stop by Master Renzo's courtyard between Acts." },
+    :idle => "Chief Haru: Use Fernveil as a home on the road, \\PN. Hana has jobs, and Bram minds your coin." },
   :FV_DOCKHAND => { :rows => [[:FV_SCROLL, "quest_step(:SELF) == :ebbmouth", :ebbmouth]] },
   :FV_KAGE_ROAD => { :rows => [[:FV_SCROLL, "quest_step(:SELF) == :whalebone", :whalebone]] },
   :FV_KAGE_QUAY => { :rows => [[:FV_SCROLL, "quest_step(:SELF) == :quay", :quay]] }

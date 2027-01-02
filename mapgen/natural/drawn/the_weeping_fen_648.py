@@ -4,7 +4,7 @@ fen was there's mud, and boats lying on it, and a jetty to nowhere.
 The big thing: the hill with the lake on it, full to the brim and held in by nothing, and the dry bed going all the way round.  You walk round the bottom of a lake to get up to it.
 Who lives here: people with nowhere else, on straw, on what's still above water of a chapel floor; and whatever else is waiting or climbing.  Wooper going up the steps to where the pond went.  A Palpitoad
 that won't leave the last pool.  One of the candles in the chapel nobody lit.
-The small places: the chapel, one tower standing; the ferry stage with its boats on the mud; the peat fire in the lee of the hill; the bell at the last pool; the boat that went up with the rain and came down
+The small places: the chapel, one tower standing, in the Choir's yellow stone, with the lake where its great window was (Ford, 2027-01-02: real stone; it was grey bricks by a script, under a painted tower); the ferry stage with its boats on the mud; the peat fire in the lee of the hill; the bell at the last pool; the boat that went up with the rain and came down
 in a tree.  0 the bed, 2 the bank, 4 the water."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -42,14 +42,34 @@ h.raise_(3, shape((32, 15), (44, 14), (49, 16), (53, 20), (52, 26), (54, 33), (5
 h.raise_(4, top); h.settle()
 h.flight(19, 10, 3, 2, 'grey'); h.flight(53, 9, 3, 2, 'grey'); h.flight(35, 47, 5, 4, 'grey')
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
-# ---- the chapel: the back wall with its window out, the side walls as far as they still go, the west tower whole and the east one not
-for x in (31, 32, 33, 34, 35, 39, 40, 41, 42, 43): h.tile('cw_face', (x, 24))
-for x in (31, 32, 33, 34, 40, 41, 42, 43): h.tile('cw_top', (x, 23))
-for x in range(31, 44): h.tile('cw_base', (x, 25))
-for y in (26, 27, 28, 29, 30, 33, 34, 35, 36, 37, 38): h.tile('cw_w', (31, y))
-for y in (26, 27, 28, 32, 33, 36, 37, 38, 39): h.tile('cw_e', (43, y))
-for x in (34, 35, 39, 40): h.tile('cw_top', (x, 42)); h.tile('cw_face', (x, 43)); h.tile('cw_base', (x, 44))
-P(('gt_tower', 31, 39), ('nr_ruin', 41, 43), ('lm_statue', 36, 26), ('mn_candelabra', 35, 28), ('mn_candelabra', 39, 28), ('nr_col', 34, 30), ('nr_col', 40, 30), ('nr_col', 40, 35), ('nr_colfall', 45, 41), ('pf_stonebench', 34, 38), ('wr_sacks', 40, 38))
+# ---- the chapel, in the yellow stone the Choir built everything in: the back wall with its great window out, and the lake in the window; the side walls as far as they still go; the door, that held; the west
+# tower whole and the east one not
+POOL = RC.vauto('pf', 'Cave Pool', 0); wet_ = h.two(h.wet)
+def st(name, c, r, x, y, z=1, shut=False):
+    """one square of the yellow stone, standing in the water or out of it"""
+    t = max(K.STAMPS[name]['layers'][q][r][c] for q in range(3))
+    if z == 1: h.raws += ([(0, x, y, POOL)] if wet_[y, x] else []) + [(1, x, y, t), (2, x, y, 505 if shut else 0)]
+    else: h.raws.append((z, x, y, t))
+def away(x, y0, y1, side):
+    """a wall running away from you, and its face where it's broken off"""
+    for y in range(y0, y1 + 1): st('stt_wall_v2' if side == 'w' else 'stt_wall_v', 0, 0 if y < y1 - 1 else 1 if y == y1 - 1 else 2, x, y)
+for i in range(5):                                                                                   # the window: five across and as high as the wall ever was
+    for r in range(3): (i in (0, 4) or r == 0) and st('stt_arch_wide', i, r, 35 + i, 22 + r, shut=True)
+for x, c in ((31, 0), (32, 1), (33, 2), (34, 3)): st('stt_wall_ruin', c, 0, x, 23); st('stt_wall_ruin', c, 1, x, 24)
+for x, c in ((40, 4), (41, 5), (42, 2), (43, 6)): st('stt_wall_ruin', c, 0, x, 23); st('stt_wall_ruin', c, 1, x, 24)
+for x in range(31, 44): st('stt_wall_m', 0, 2, x, 25)
+away(31, 26, 30, 'w'); away(31, 33, 36, 'w'); away(43, 26, 28, 'e'); away(43, 31, 33, 'e'); away(43, 36, 39, 'e')
+for j, r in enumerate((0, 1, 2, 3, 4, 3, 4, 5)):                                                       # the west tower
+    for c in (0, 1): st('stt_tower_round', c, r, 31 + c, 37 + j)
+for x in (33, 34, 40):
+    for r in range(3): st('stt_wall_m', 0, r, x, 42 + r)
+for i in range(5):                                                                                     # the door
+    for r in range(3): st('stt_arch_wide', i, r, 35 + i, 42 + r, 1 if i in (0, 4) else 2, i in (0, 4))
+for c in (0, 1): st('stt_wall_ruin', c + 1, 0, 41 + c, 42); st('stt_tower_round', c, 4, 41 + c, 43); st('stt_tower_round', c, 5, 41 + c, 44)      # the east tower, what there is
+for r, x, y in ((1, 44, 43), (0, 45, 44), (1, 43, 41)): st('stt_rubble', 0, r, x, y)
+st('stt_rubble', 0, 0, 32, 31, 2)
+for x in range(35, 40): st('stt_bridge_land', 9, 0, x, 21, shut=True); st('stt_bridge_land', 9, 0, x, 41, 2)          # what runs along the top of both
+P(('lm_statue', 36, 26), ('mn_candelabra', 35, 28), ('mn_candelabra', 39, 28), ('nr_col', 34, 30), ('nr_col', 40, 30), ('nr_col', 40, 35), ('nr_colfall', 45, 41), ('pf_stonebench', 34, 38), ('wr_sacks', 40, 38))
 h.tile('tg_straw', (33, 33), (34, 33), (40, 33), (41, 33), (33, 37), (34, 37))
 # ---- the way in
 h.planks(36, 44, 38, 46, 'pier')

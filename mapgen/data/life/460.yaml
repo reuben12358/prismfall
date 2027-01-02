@@ -1,6 +1,6 @@
 # Who lives on map 460.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: DRUDDIGON, at: [32, 27], does: sleeps, path: [], face: left, shy: 3, why: "lit.  Forty years old and says it'll go when they ask it properly"}
-- {who: TURTONATOR, at: [42, 27], does: sleeps, path: [], face: right, shy: 3, why: "lit.  They did ask that one.  It didn't wake up"}
+- {who: TURTONATOR, at: [45, 27], does: sleeps, path: [], face: left, shy: 3, why: "lit.  They did ask that one.  It didn't wake up"}
 - {who: GIBLE, at: [48, 28], does: sleeps, path: [], face: right, shy: 3, why: "the Dominar's own place, the biggest in the Face, and it's been empty three weeks"}
 - {who: GIBLE, at: [49, 28], does: sleeps, path: [], face: left, shy: 3, why: "so they've moved in"}
 - {who: GIBLE, at: [51, 29], does: stands, path: [], face: down, shy: 3, why: "this one's on guard"}
@@ -8,9 +8,9 @@
 - {who: KANGASKHAN, at: [19, 24], does: stands, path: [], face: left, shy: 3, why: "nobody asked her to mind everyone's eggs.  She was going past"}
 - {who: TORKOAL, at: [14, 22], does: sleeps, path: [], face: right, shy: 3, why: "lit.  Sits between the nests, being warm.  It's the best job it's ever had"}
 - {who: NOIBAT, at: [35, 26], does: flies, path: [[39, 26], [55, 27], [65, 22], [39, 26]], face: right, shy: 3, why: "goes round the dark ones, one after another, and looks in"}
-- {who: MABOSTIFF, at: [51, 50], does: stands, path: [], face: up, shy: 3, why: "the candles are for his rider.  Word came on Tuesday"}
+- {who: MABOSTIFF, at: [52, 50], does: stands, path: [], face: up, shy: 3, why: "the candles are for his rider.  Word came on Tuesday"}
 - {who: GROWLITHE, at: [42, 65], does: stands, path: [], face: down, shy: 3, why: "hers said he'd be back by the thaw"}
-- {who: DRAMPA, at: [34, 22], does: stands, path: [], face: left, shy: 3, why: "looks west over the wall.  It's seen a good many wings go that way"}
+- {who: DRAMPA, at: [29, 21], does: stands, path: [], face: left, shy: 3, why: "looks west over the wall.  It's seen a good many wings go that way"}
 - {who: DRAGONITE, at: [37, 35], does: stands, path: [], face: down, shy: 3, why: "too old for the front and not too old for the post.  Somebody has to bring them"}
 - {who: CHARMELEON, at: [41, 40], does: stands, path: [], face: up, shy: 3, why: "keeps the fire in, while the one who does it's away"}
 - {who: FUECOCO, at: [54, 39], does: stands, path: [], face: left, shy: 3, why: "smelled today's"}

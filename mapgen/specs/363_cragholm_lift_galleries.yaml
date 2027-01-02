@@ -2199,7 +2199,7 @@ events:
             who: RB Bastian (Lifts)
             route: [turn_up]
             wait: true
-        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, young ''un! Left ear stayed down in Seam Four when I was your age!'
         - move:
             who: RB Refugee Lad (Lifts)
             route: [face_player]
@@ -2508,7 +2508,7 @@ events:
             who: RB Bastian (Lifts)
             route: [turn_up]
             wait: true
-        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, young ''un! Left ear stayed down in Seam Four when I was your age!'
         - move:
             who: RB Refugee Lad (Lifts)
             route: [face_player]
@@ -2795,7 +2795,7 @@ events:
             who: RB Bastian (Lifts)
             route: [turn_up]
             wait: true
-        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, young ''un! Left ear stayed down in Seam Four when I was your age!'
         - move:
             who: RB Refugee Lad (Lifts)
             route: [face_player]
@@ -3082,7 +3082,7 @@ events:
             who: RB Bastian (Lifts)
             route: [turn_up]
             wait: true
-        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!'
+        - '\pf[BASTIAN,neutral]Bastian: Eh? Speak to my right side, young ''un! Left ear stayed down in Seam Four when I was your age!'
         - move:
             who: RB Refugee Lad (Lifts)
             route: [face_player]

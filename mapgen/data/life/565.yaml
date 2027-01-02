@@ -1,0 +1,13 @@
+# Who lives on map 565.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KINGLER, at: [14, 20], does: swims, path: [[14, 20]], face: right, shy: 3, why: "plays.  There's one note it can reach, and by now the whole cave's in tune with it"}
+- {who: DHELMISE, at: [21, 19], does: swims, path: [[21, 19]], face: down, shy: 3, why: "everybody takes it for the anchor on the boom.  The boom never had one"}
+- {who: BUIZEL, at: [10, 19], does: swims, path: [[10, 19], [12, 19], [11, 18], [9, 18]], face: right, shy: 3, why: "brings things off the boom to the rock.  It's paid in fish and has never been short-changed twice"}
+- {who: SPHEAL, at: [5, 12], does: flies, path: [[5, 12], [9, 12], [9, 7], [5, 7]], face: right, shy: 3, why: "up the little one and down the big one, all day.  Nobody's told it you can't go up them"}
+- {who: DEWGONG, at: [20, 14], does: swims, path: [[20, 14], [19, 13], [21, 13]], face: left, shy: 3, why: "comes to the rock whenever somebody lands on it and looks at the pearl, and then at them.  It was a friend's"}
+- {who: WIMPOD, at: [26, 14], does: bolts, path: [], face: down, shy: 3, why: "was eating the barnacles off the wall, and you're the worst thing that's ever happened"}
+- {who: SHELLDER, at: [25, 25], does: stands, path: [], face: down, shy: 3, why: "the shells that ring: when the draught comes up they shut one after another.  This is the low note"}
+- {who: SHELLDER, at: [27, 24], does: stands, path: [], face: down, shy: 3, why: "the middle one, which comes in late"}
+- {who: SHELLDER, at: [29, 25], does: stands, path: [], face: left, shy: 3, why: "the top one"}
+- {who: CLAMPERL, at: [25, 27], does: stands, path: [], face: right, shy: 3, why: "has put her pearl down for a minute, just there, and is watching you not find it"}
+- {who: BERGMITE, at: [27, 19], does: stands, path: [], face: left, shy: 3, why: "came out of the cold hole to see what warm was like.  It's going back in"}
+- {who: WIGLETT, at: [4, 18], does: stands, path: [], face: down, shy: 3, why: "wants to be a Wugtrio, and is two short.  They make it stand over there"}

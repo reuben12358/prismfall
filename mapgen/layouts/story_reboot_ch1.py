@@ -555,8 +555,8 @@ def cave():
 def oldtown():
     wren = [IF('!pfm?(:octave_1_done)', [
         N('Wren', 'Shh—hear how calm she is? People think Mimikyu only rattle when nobody\'s looking.'),
-        N('Wren', "I'm Wren—first voice of the Travelling Octave. Eight specialists, seven kingdoms, one harmony."),
-        N('Wren', "You've got a good ear for a rookie. I'll bank a Leaf Stone on your Octave tally right now."),
+        N('Wren', "I'm Wren—first voice of the Travelling Choir. Eight specialists, seven kingdoms, one harmony."),
+        N('Wren', "You've got a good ear for a rookie. I'll bank a Leaf Stone on your Choir tally right now."),
         N('Wren', 'Meet my seven peers across Velmora—in Antumbra, our sixth voice will entrust you with an Eevee!'),
         S('Prismfall::Reboot.octave_bank(1, :LEAFSTONE)'), S('pfm_set(:octave_1_done)')],
         [N('Wren', 'Listen to her. Not a rattle.')])]                                                    # filler

@@ -6,7 +6,11 @@
    What hangs out to dry: harness, and nobody's taken it in.
    Off the south edge there's nothing: that's Wyrmrest's sky (Core 037), with the first wyrm's spine lying across it.
 4. Where everybody passes: the fire in front of the mead-hall.  Where the town gives up: the south edge, where it just drops away, and the row of perches out on the end with nobody on them.
-Heights: 0 the air, 3 the gate yard and the tarn, 6 the street, 9 the shelves, 12 the wall, 15 the Hall, the peak above that."""
+Heights: 0 the air, 3 the gate yard and the tarn, 6 the street, 9 the shelves, 12 the wall, 15 the Hall, the peak above that.
+WHAT IT'S BUILT OF.  Two towns, one on top of the other.  The old one is the riders': tile and lacquer, blue and violet, hauled up here when there were kings who'd pay for it, so there are only three of those: the Weighing Hall,
+   the mead-hall with its red lanterns, and the riders' long hall on the wall.  The other one is everybody else's, and it's the mountain: black clay, flat on top with a blind over it, thick as it's wide, because the heat comes up
+   through the floor and the trick is to keep it.  No roof has snow on it.  And black pillars with drakes sitting on them, at every way in, older than either.
+The one building nobody else has: the Weighing Hall, violet to the sky with a gold spire, against the peak.  It's the last door in the game, and you see it from the Last Gate, over everything."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -58,51 +62,76 @@ def roost(x, y, w, n, fire=None, floor=1):
         for i in range(w):
             f = j >= n - floor; near = fire is not None and abs(i - fire) < 2 and j >= n - 2; h.raws += [(0, x + i, y + j, FLOOR if f else DARK), (1, x + i, y + j, GLOW if near and (i + j) % 2 == (fire + n - 1) % 2 else 0), (2, x + i, y + j, 0 if f else 505)]
     if fire is not None: h.raws += [(1, x + fire, y + n - 2, FIRE[0]), (1, x + fire, y + n - 1, 0), (2, x + fire, y + n - 1, FIRE[1])]
-roost(30, 25, 3, 3, 0); roost(34, 25, 3, 3); roost(38, 25, 3, 3); roost(42, 25, 3, 3, 2); roost(47, 26, 5, 4, None, 2); roost(54, 26, 2, 2)
+roost(30, 25, 3, 3, 0); roost(34, 25, 3, 3); roost(44, 25, 2, 3, 0); roost(47, 26, 5, 4, None, 2); roost(54, 26, 2, 2)
 roost(14, 20, 4, 3, 3, 1); roost(19, 21, 2, 2); roost(64, 21, 3, 2)
-roost(24, 46, 3, 2, 0); roost(42, 47, 3, 2); roost(49, 47, 3, 2); roost(14, 47, 2, 2); roost(72, 47, 3, 2)
+roost(24, 46, 3, 2, 0); roost(42, 47, 3, 2); roost(14, 47, 2, 2); roost(72, 47, 3, 2)
 # ---- the wall
-B = K.STAMPS['gt_wall_e']['layers']
-def wall(x0, x1, y): h.raws += [t for x in range(x0, x1 + 1) for t in ((2, x, y - 1, B[2][0][x % 4]), (1, x, y, B[1][4][x % 4]))]
+STT = lambda n, q, c: max(K.STAMPS['stt_' + n]['layers'][z][q][c] for z in range(3))
+def stone(n, q, x, y, *cs, z=2): h.raws.extend((z, x + i, y, STT(n, q, c)) for i, c in enumerate(cs) if c is not None)     # squares of one real piece, row q of it, set down one after another from (x, y)
+def wall(x0, x1, y): stone('wall_m', 0, x0, y - 1, *[0] * (x1 - x0 + 1)); stone('wall_m', 2, x0, y, *[0] * (x1 - x0 + 1))                # a parapet: two courses, to lean on
 wall(6, 13, 19); wall(25, 27, 19); wall(29, 42, 23); wall(47, 53, 23); wall(66, 74, 19)
-P(('cv_lantern', 38, 7), ('wb_long', 6, 8), ('wb_hut', 21, 9), ('wb_gate', 13, 3), ('wb_pc', 11, 29), ('wb_short', 24, 29), ('wb_inn', 34, 28), ('wb_short', 56, 29), ('wb_long3', 66, 30), ('wb_hut', 70, 39), ('gt_gate6', 36, 54), ('wb_hut', 7, 51), ('fw_fall', 21, 64))
-P(('pf_signpost', 56, 14), ('pf_signpost', 20, 34), ('pf_signpost', 36, 15), ('pf_signpost', 59, 17), ('pf_roadstone', 35, 61))
+# ---- what the riders built: the Weighing Hall, the long hall on the wall, the mead-hall
+h.house('hg75', 44, 15); h.house('hg72', 10, 13); h.house('hg73', 40, 33)
+# ---- and what everybody else did
+h.house('tn0', 23, 13); h.house('ap_pcred', 15, 34); h.house('gl_martblue', 27, 34); h.house('tn2', 56, 34); h.house('tn3', 73, 35); h.house('tn1', 72, 43); h.house('ap_tiled', 9, 55); P(('fw_fall', 21, 64))
+DOORS = {(10, 13): (10, 13), (23, 13): (23, 13), (40, 33): (40, 33), (59, 34): (56, 34), (73, 35): (73, 35), (72, 43): (72, 43), (9, 55): (9, 55)}
+WAIVE = ((59, 35), (43, 16), (45, 16))                                                                               # (a doorstep that was there: that house has moved three paces west, off the stair; and the two ends of the Hall's own plinth, either side of its steps)
+# ---- the pillars, each with its drake: two at the Last Gate, one at the Rift.  Over the road to the Scar there's only an arch
+P(('pillar_black', 36, 56), ('pillar_black', 46, 56), ('pillar_black', 79, 7), ('pillar_black', 38, 10), ('pillar_black', 49, 10))
+def drake(x, y):
+    """a drake sitting on the pillar whose top is at (x, y)"""
+    top = lambda n, q, c: max(K.STAMPS[n]['layers'][z][q][c] for z in range(3))
+    h.raws += [(2, x + i, y - 3 + q, top('dragon_sit', q, i)) for q in range(5) for i in (0, 1)] + [(1, x + i, y + q, top('pillar_black', q, i)) for q in (0, 1) for i in (0, 1)]
+drake(36, 56); drake(46, 56); drake(79, 7); h.clear(78, 4, 81, 7)
+# the arch to the Scar: as wide as the road and no wider
+stone('bridge_land', 0, 13, 3, *[0] * 5)
+for q in (0, 1): stone('arch_flat', q, 13, 4 + q, 0, 1, 2, 3, 4)
+for x, n in ((11, 2), (18, 3)):
+    for q in (0, 1, 2): stone('wall_m', q, x, 3 + q, *[0] * n)
+# the Last Gate itself: a flat arch over the whole road, and a low wall from the pillars to the rock on the one side and the tarn on the other
+stone('bridge_land', 0, 38, 59, *[0] * 8)
+for q in (0, 1): stone('arch_flat', q, 38, 60 + q, 0, 1, 2, 2, 2, 2, 3, 4)
+for x, n in ((31, 5), (48, 3)):
+    for q in (0, 1, 2): stone('wall_m', q, x, 59 + q, *[0] * n)
+# ---- a bell for the ones who don't come back, on the way out; and the stone wyrm on the last rock, folded up in its wings with its back to the town
+P(('ap_bell', 50, 45), ('dragon_rust', 71, 56), ('dragon_clay', 19, 40))
+P(('pf_signpost', 29, 33), ('pf_signpost', 56, 14), ('pf_signpost', 20, 34), ('pf_signpost', 36, 15), ('pf_signpost', 59, 17), ('pf_roadstone', 35, 61))
 # ---- the old one's skull, by the gate, with its mouth to the south
 BONE = rock('bone')['rock']; g = [[None, 'nw', 'n', 'n', 'n', 'n', 'n', 'ne', None], ['nw', 'c', 'c', 'c', 'c', 'c', 'c', 'c', 'ne'], ['w', 0, 0, 'c', 'c', 'c', 0, 0, 'e'], ['sw', 'isw', 0, 'c', 'c', 'c', 0, 'ise', 'se'], [None, 'w', 'c', 'c', 'c', 'c', 'c', 'e', None], [None, 'sw', 'isw', 0, 'c', 0, 'ise', 'se', None], [None, None, 'sw', 's', 's', 's', 'se', None, None]]
 K.STAMPS['ok_skull'] = dict(w=9, h=7, layers=[[[DARK if v == 0 else 0 for v in r] for r in g], [[BONE[v] if v else 0 for v in r] for r in g], [[505 if v == 0 else 0 for v in r] for r in g]])
 P(('ok_skull', 56, 51), ('pf_whalebone', 55, 50), ('pf_whalebone', 65, 50), ('pf_whalebone', 54, 51), ('pf_whalebone', 66, 51), ('pf_whalebone', 57, 57), ('pf_whalebone', 63, 57), ('wr_ban_ash', 53, 54), ('wr_ban_ash', 67, 54))
 # ---- the gate, in a gap between two crags
-P(('fw_brazier', 38, 64), ('fw_brazier', 45, 64), ('wr_ban_ash', 34, 60), ('wr_ban_ash', 48, 60), ('x_boulder_basalt', 33, 63), ('x_boulder_basalt', 49, 62))
+P(('fw_brazier', 38, 64), ('fw_brazier', 45, 64), ('wr_ban_ash', 34, 62), ('wr_ban_ash', 48, 62), ('x_boulder_basalt', 32, 63), ('x_boulder_basalt', 49, 62))
 # ---- the bathhouse: towels, wood that's never needed, and the steam
 P(('hb_washline', 5, 57), ('hb_barrel2', 12, 53), ('fw_wood', 4, 55), ('pf_logbench', 15, 55), ('x_boulder_basalt', 19, 58), ('x_boulder_basalt', 28, 56), ('x_boulder_basalt', 30, 60), ('lm_steam0', 17, 57), ('lm_steam1', 22, 55), ('lm_steam0', 26, 58), ('lm_steam1', 21, 59), ('lm_steam0', 29, 57), ('lm_steam1', 14, 59))
 # ---- the street: the fire, the well, the two honest stalls, mutton on the hooks, and what the mutton comes off
 P(('sh_campfire', 39, 38), ('lm_junk1', 41, 38), ('pf_well', 30, 37), ('fw_stall_e', 47, 36), ('fw_stall_i', 51, 36), ('wr_rack', 46, 37), ('mn_trunk_open', 50, 38), ('hb_barrel2', 54, 37), ('fw_rack', 32, 30), ('fw_rack', 30, 33), ('hb_barrel2', 46, 32),
-  ('fw_wood', 9, 33), ('fw_wood', 9, 32), ('hb_boxes', 30, 35), ('hb_barrel2', 23, 33), ('pf_wagon', 74, 36), ('fw_wood', 77, 40), ('hb_rugline', 66, 36), ('fw_smoke_a', 37, 26), ('fw_smoke_a', 23, 7), ('fw_smoke_w', 59, 27))
+  ('hb_boxes', 30, 35), ('hb_barrel2', 23, 33), ('pf_wagon', 66, 43), ('hb_rugline', 66, 36), ('fw_wood', 35, 33))
 h.rail(9, 39, 17, 44, gaps=((13, 39), (14, 39))); P(('pf_hayrick', 10, 40), ('pf_sledge', 18, 45))
 # ---- harness, that nobody's taken in.  One set for every rider on the roll
-P(('wr_rack', 50, 30), ('mn_dummy', 46, 30), ('mn_dummy', 53, 30), ('hb_rugline', 25, 5), ('fw_rack', 28, 12), ('mn_dummy', 19, 13), ('wr_rack', 4 + 1, 14), ('fw_wood', 15, 12), ('fw_wood', 26, 12), ('hb_boxes', 26, 9))
+P(('wr_rack', 50, 30), ('mn_dummy', 46, 30), ('mn_dummy', 53, 30), ('hb_rugline', 25, 5), ('fw_rack', 28, 12), ('mn_dummy', 18, 12), ('wr_rack', 5, 14), ('fw_wood', 15, 12), ('hb_boxes', 28, 9))
 # ---- the wall's own: a tower by the Rift gate (it stood on the wall's end, across the only way to the gate), a light at the head of each stair, and the Hall's banners
-P(('gt_tower', 79, 7), ('fw_brazier', 21, 18), ('fw_brazier', 57, 18), ('fw_brazier', 42, 21), ('fw_brazier', 47, 21), ('wr_ban_ash', 35, 12), ('wr_ban_ash', 50, 13), ('fw_brazier', 12, 1), ('fw_brazier', 18, 1), ('fw_brazier', 82, 12), ('fw_brazier', 31, 43), ('fw_brazier', 61, 45))
+P(('fw_brazier', 21, 18), ('fw_brazier', 57, 18), ('fw_brazier', 42, 21), ('fw_brazier', 47, 21), ('fw_brazier', 13, 6), ('fw_brazier', 17, 6), ('fw_brazier', 82, 12), ('fw_brazier', 31, 43), ('fw_brazier', 61, 45))
 # ---- the Proving Ground: a ring of standing rock, and benches for the legions to watch from
-P(('L_stal', 60, 9), ('L_stal', 64, 8), ('L_stal', 69, 8), ('L_stal', 73, 10), ('L_stal', 73, 15), ('L_stal', 71, 16), ('L_stal', 65, 16), ('L_stal', 60, 16), ('pf_logbench', 57, 10), ('pf_logbench', 58, 8), ('pf_logbench', 71, 7), ('wr_ban_ash', 62, 6), ('wr_ban_ash', 74, 7), ('cr_grey_c', 62, 15), ('cr_grey_c', 70, 11))
+P(('stt_post_round', 60, 8), ('stt_post_round', 64, 7), ('stt_post_round', 69, 7), ('stt_post_round', 73, 9), ('stt_rubble', 73, 15), ('stt_post_round', 71, 15), ('stt_post_round', 65, 15), ('stt_post_round', 60, 15), ('pf_logbench', 57, 10), ('pf_logbench', 71, 7), ('wr_ban_ash', 62, 6), ('wr_ban_ash', 74, 7), ('cr_grey_c', 62, 15), ('cr_grey_c', 70, 11))
 # ---- the only garden: a bed over a crack where it's warm, and nothing up yet
 h.tile('gr_tuft1', (68, 6)); h.tile('mn_soil', (66, 4), (67, 4), (69, 4), (70, 4), (66, 6), (67, 6), (69, 6), (70, 6)); P(('hb_barrel2', 71, 3), ('lm_steam0', 64, 5))
 # ---- the hatchery, on the warm shelf behind the Center's chimney
 h.tile('cv_nest', (14, 24), (16, 24), (18, 24), (17, 25)); P(('hb_boxes', 24, 23))
 # ---- out on the end: somewhere for forty wings to sit
-P(('cv_frame', 70, 58), ('cv_frame', 74, 57), ('cv_frame', 70, 61), ('cv_frame', 74, 61), ('cv_frame', 65, 58), ('wr_picket', 69, 60), ('mn_candelabra', 49, 49), ('mn_candelabra', 52, 49)); h.tile('mn_petals', (50, 49), (51, 49), (50, 50)); h.tile('fw_drift1', (71, 60), (75, 59), (72, 63), (67, 58)); h.tile('fw_drift0', (35, 27), (39, 27), (65, 22), (43, 48), (73, 48))
-T('x_pine_snow', (31, 34), (8, 42), (28, 44), (55, 44), (69, 44), (48, 44), (4, 52), (34, 53), (52, 63), (31, 7), (30, 9), (77, 11))
+P(('cv_frame', 67, 56), ('cv_frame', 74, 62), ('cv_frame', 70, 61), ('wr_picket', 66, 57), ('mn_candelabra', 49, 48), ('mn_candelabra', 53, 48)); h.tile('mn_petals', (50, 50), (52, 50)); h.tile('fw_drift1', (71, 60), (75, 59), (72, 63), (67, 58)); h.tile('fw_drift0', (35, 27), (39, 27), (65, 22), (43, 48), (73, 48))
+T('x_pine_snow', (31, 34), (8, 42), (28, 44), (55, 44), (48, 44), (34, 53), (52, 63), (31, 7), (30, 9), (77, 11))
 # ---- who's home
 L = h.life
 L('DRUDDIGON', 32, 27, 'sleeps', face='left', why="lit.  Forty years old and says it'll go when they ask it properly")
-L('TURTONATOR', 42, 27, 'sleeps', face='right', why="lit.  They did ask that one.  It didn't wake up")
+L('TURTONATOR', 45, 27, 'sleeps', face='left', why="lit.  They did ask that one.  It didn't wake up")
 L('GIBLE', 48, 28, 'sleeps', face='right', why="the Dominar's own place, the biggest in the Face, and it's been empty three weeks"); L('GIBLE', 49, 28, 'sleeps', face='left', why="so they've moved in"); L('GIBLE', 51, 29, face='down', why="this one's on guard")
 L('HYDREIGON', 26, 47, 'sleeps', face='left', why="lit.  Two heads asleep and one not, by turns")
 L('KANGASKHAN', 19, 24, face='left', why="nobody asked her to mind everyone's eggs.  She was going past"); L('TORKOAL', 14, 22, 'sleeps', face='right', why="lit.  Sits between the nests, being warm.  It's the best job it's ever had")
 L('NOIBAT', 35, 26, 'flies', [(39, 26), (55, 27), (65, 22), (39, 26)], face='right', why="goes round the dark ones, one after another, and looks in")
-L('MABOSTIFF', 51, 50, face='up', why="the candles are for his rider.  Word came on Tuesday")
+L('MABOSTIFF', 52, 50, face='up', why="the candles are for his rider.  Word came on Tuesday")
 L('GROWLITHE', 42, 65, face='down', why="hers said he'd be back by the thaw")
-L('DRAMPA', 34, 22, face='left', why="looks west over the wall.  It's seen a good many wings go that way")
+L('DRAMPA', 29, 21, face='left', why="looks west over the wall.  It's seen a good many wings go that way")
 L('DRAGONITE', 37, 35, face='down', why="too old for the front and not too old for the post.  Somebody has to bring them")
 L('CHARMELEON', 41, 40, face='up', why="keeps the fire in, while the one who does it's away"); L('FUECOCO', 54, 39, face='left', why="smelled today's"); L('TINKATINK', 46, 39, face='up', why="has looked at every sword twice.  Agrees they're adequate")
 L('WOOLOO', 12, 42, 'grazes', face='left', why="mutton, but nobody's told it"); L('WOOLOO', 14, 41, 'grazes', face='right', why="mutton, but nobody's told it"); L('DUBWOOL', 15, 42, face='right', why="has an idea"); L('DEINO', 18, 42, face='left', why="can't see them.  Can hear them.  Has the fence in its teeth")

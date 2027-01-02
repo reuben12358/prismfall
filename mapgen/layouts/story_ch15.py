@@ -636,8 +636,8 @@ RETEXT = {
     804: [("Revenant Lord Faraday: Three centuries", "Barrow Steward: Three centuries")]}
 YSO = 'Warden Ysolde Ashgrave'
 YSO_WIN = [
-    # (LoseText, PBS: "The candles are still lit. ...Morwen would have liked you.")
-    P('YSOLDE', 'neutral', "There. Morwen's room has a new name in it.", '', YSO),
+    # (LoseText, PBS: "The candles are still lit. ...Althea would have liked you.")
+    P('YSOLDE', 'neutral', "There. Althea's room has a new name in it.", '', YSO),
     S('Prismfall.award_badge(%s)' % GYM14),
     "\\PN received the KNELL BADGE.",
     S('pbReceiveItem(:TM30)'),
@@ -649,7 +649,7 @@ YSO_WIN = [
     {'selfswitch': ['A', True]},
     S('pfm_fade_out(16)'), to(391, 14, 10, 'up')]
 YSO_PAGES = [
-    page([P('YSOLDE', 'neutral', "Morwen taught me in this room. She'd stand there, where you are.", '', YSO),
+    page([P('YSOLDE', 'neutral', "Althea taught me in this room. She'd stand there, where you are.", '', YSO),
           N('Ysolde', "She said the dead fight beside the living here, so you'd better be worth fighting beside."),
           P('YSOLDE', 'sad', "I'm going to fight you, and then he's going to do something I can't stop.", '', YSO),
           N('Ysolde', "I want you to know I tried. Win, please. It'll be easier for you after."),

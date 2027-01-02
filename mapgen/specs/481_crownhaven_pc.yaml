@@ -2212,8 +2212,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Healer: If you''ve helped all seven road singers of the Eevee Octave, look for Carol and Vesper in the Glassfall Memorial Garden east of Basilica
-        Close!']
+    commands: ['Healer: If the crowds get too much, try the Glassfall Memorial Garden, east of Basilica Close. Nobody shouts in there.']
 take_events:
 - template: pokecenter
   name: Nurse

@@ -108,7 +108,7 @@ def lift_galleries():
         SE('Elevator moving'), MV(LAD, [{'speed': 4}, 'down', 'left', 'down', 'turn_left']),
         N('Refugee', "Warden, the east cage is creaking—and someone's coming down the Spinefall stairs!"),
         {'wait': 10}, BUBBLE(BAS, 4), {'wait': 14}, TURN(BAS, 'up'),
-        P('BASTIAN', 'neutral', "Eh? Speak to my right side, lad! Left ear stayed down in Seam Four when I was your age!"),
+        P('BASTIAN', 'neutral', "Eh? Speak to my right side, young 'un! Left ear stayed down in Seam Four when I was your age!"),
         TURN(LAD, 'face_player', wait=False), TURN(BAS, 'face_player'),
         P('BASTIAN', 'happy', "Hah! \\PN! Heard Orin plastered fugitive notices across Zenith with your face on 'em."),
         N('Bastian', "Good! They spelled my name wrong on the last safety citation, too. Might frame yours beside it."),

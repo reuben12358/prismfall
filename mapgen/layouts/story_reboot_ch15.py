@@ -200,7 +200,7 @@ def drafting_vault():
         P('ORIN', 'neutral', "Careful, Warden. Strade Works already signed the Mandate charter."),
         P('MAGNUS', 'smug', "And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded."),
         N('Magnus', "Good luck guessing which secondary breaker I 'accidentally' cross-wire when the real test comes."),
-        P('MAGNUS', 'serious', "Thank you, boy. Keep walking straight—you've got sharper eyes than half my foremen."),
+        P('MAGNUS', 'serious', "Thank you, kid. Keep walking straight—you've got sharper eyes than half my foremen."),
         # he goes back the way he came, and the dark has him before he gets to the door
         MV(VAULT_ORIN, ['turn_up', 'up', 'up', {'opacity': 190}, 'up', {'opacity': 110}, 'up', {'opacity': 40}, 'up', {'opacity': 0}]), SE('Door slide'), {'wait': 10},
     ]
@@ -252,7 +252,7 @@ def drafting_vault():
                P('MAGNUS', 'angry', "Four millimeters! Your friend's last match put a four-millimeter bow in my walkway rail!"),
                P('ROMAN', 'deadpan', "Send the invoice to Orin, Warden. Consider it a durability test."),
                {'wait': 6}, MV('self', ['turn_right']),
-           ], [P('MAGNUS', 'serious', "Touch my calipers without asking, boy, and I'll weld your boots down. These are my relays—speak plainly.")])],
+           ], [P('MAGNUS', 'serious', "Touch my calipers without asking, kid, and I'll weld your boots down. These are my relays—speak plainly.")])],
                 'MAGNUS', 'right', cond=INTER9),
            page(HIDE, cond=AT(2))),
         # all three on the table at (13,9), a little to the right, where Roman's head isn't in the way: the sheet, the folder under

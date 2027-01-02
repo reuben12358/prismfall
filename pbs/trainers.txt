@@ -1676,7 +1676,7 @@ Pokemon = GIGALITH,67
 #-------------------------------
 [LEADER_YSOLDE,Ysolde]
 Items = MEGARING,FULLRESTORE,FULLRESTORE
-LoseText = The candles are still lit. ...Morwen would have liked you.
+LoseText = The candles are still lit. ...Althea would have liked you.
 Pokemon = SABLEYE,76
     Moves = WILLOWISP,FOULPLAY,RECOVER,KNOCKOFF
     Ability = PRANKSTER
@@ -1723,7 +1723,7 @@ Pokemon = CHANDELURE,81
 #-------------------------------
 [LEADER_YSOLDE,Ysolde,100]
 Items = MEGARING,FULLRESTORE,FULLRESTORE,FULLRESTORE
-LoseText = The candles are still lit. ...Morwen would have liked you.
+LoseText = The candles are still lit. ...Althea would have liked you.
 Pokemon = SABLEYE,78
     Moves = WILLOWISP,ENCORE,TAUNT,FOULPLAY
     Ability = PRANKSTER
@@ -1770,7 +1770,7 @@ Pokemon = CHANDELURE,82
 #-------------------------------
 [LEADER_YSOLDE,Ysolde,200]
 Items = MEGARING,HYPERPOTION
-LoseText = The candles are still lit. ...Morwen would have liked you.
+LoseText = The candles are still lit. ...Althea would have liked you.
 Pokemon = SABLEYE,72
     Moves = WILLOWISP,FOULPLAY,RECOVER,SHADOWSNEAK
     Ability = PRANKSTER
@@ -29214,7 +29214,7 @@ Pokemon = CHANDELURE,75
 # Map 392 Gravenmoor Gym - Dead Nave
 #-------------------------------
 [LANTERN_ACOLYTE,Edric]
-LoseText = Both crypts, and you never lost your bearings. Go on to the Requiem.
+LoseText = Steady wick through both halves of the nave. Go on down to the Requiem Crypt.
 Pokemon = TREVENANT,75
     Ability = FRISK
     Nature = ADAMANT
@@ -29229,7 +29229,7 @@ Pokemon = SKELEDIRGE,77
     IV = 8
 #-------------------------------
 [LANTERN_ACOLYTE,Edric,100]
-LoseText = Both crypts, and you never lost your bearings. Go on to the Requiem.
+LoseText = Steady wick through both halves of the nave. Go on down to the Requiem Crypt.
 Pokemon = TREVENANT,76
     Ability = FRISK
     Nature = ADAMANT
@@ -29244,7 +29244,7 @@ Pokemon = SKELEDIRGE,78
     IV = 20
 #-------------------------------
 [LANTERN_ACOLYTE,Edric,200]
-LoseText = Both crypts, and you never lost your bearings. Go on to the Requiem.
+LoseText = Steady wick through both halves of the nave. Go on down to the Requiem Crypt.
 Pokemon = TREVENANT,74
     Ability = FRISK
     Nature = ADAMANT
@@ -29324,7 +29324,7 @@ Pokemon = GARBODOR,78
     EV = 0
 # Map 801 The Slag Mesa
 #-------------------------------
-[ROCKER,Vex]
+[ROCKER,Rigg]
 LoseText = Three chords and the truth. You had four.
 Pokemon = SCOLIPEDE,76
     Ability = SWARM
@@ -29345,7 +29345,7 @@ Pokemon = TOXTRICITY,79
     Nature = MODEST
     IV = 8
 #-------------------------------
-[ROCKER,Vex,100]
+[ROCKER,Rigg,100]
 LoseText = Three chords and the truth. You had four.
 Pokemon = SCOLIPEDE,77
     Ability = SWARM
@@ -29366,7 +29366,7 @@ Pokemon = TOXTRICITY,80
     Nature = MODEST
     IV = 20
 #-------------------------------
-[ROCKER,Vex,200]
+[ROCKER,Rigg,200]
 LoseText = Three chords and the truth. You had four.
 Pokemon = SCOLIPEDE,75
     Ability = SWARM
@@ -32526,7 +32526,7 @@ Pokemon = HYDREIGON,92
 # Gym 18's house trainers (2026-12-26). They fought with the road's blocks; in the Weighing Hall they have Dragon teams of
 # their own. The lose lines are stand-ins for Gemini.
 [COOLTRAINER_F,Isolde,83]
-LoseText = That footing will do. Mind the tide on the way over.
+LoseText = Sure boots on wet basalt. Watch the lava ebb when you cross the spine.
 Pokemon = NOIVERN,88
     Moves = DRAGONPULSE,AIRSLASH,FLAMETHROWER,BOOMBURST
     Ability = INFILTRATOR
@@ -32547,7 +32547,7 @@ Pokemon = HYDREIGON,88
     IV = 31
 #-------------------------------
 [COOLTRAINER_F,Isolde,183]
-LoseText = That footing will do. Mind the tide on the way over.
+LoseText = Sure boots on wet basalt. Watch the lava ebb when you cross the spine.
 Pokemon = NOIVERN,88
     Moves = DRAGONPULSE,AIRSLASH,FLAMETHROWER,BOOMBURST
     Ability = INFILTRATOR
@@ -32571,7 +32571,7 @@ Pokemon = HYDREIGON,89
     EV = 4,0,0,252,252,0
 #-------------------------------
 [COOLTRAINER_F,Isolde,283]
-LoseText = That footing will do. Mind the tide on the way over.
+LoseText = Sure boots on wet basalt. Watch the lava ebb when you cross the spine.
 Pokemon = NOIVERN,87
     Moves = DRAGONPULSE,AIRSLASH,FLAMETHROWER,ROOST
     Ability = INFILTRATOR
@@ -36105,7 +36105,7 @@ Pokemon = GARCHOMP,88
 # Ch19 war - the Glass Dunes, Ashkaar line (map 926, Desert; partner double with Captain 1)
 #-------------------------------
 [ASHKAAR_SOLDIER_M,Soldier,2]
-LoseText = Sand in my teeth. Glass in my boots. Worth it.
+LoseText = Ash in my boots and bruised pride. Go on, Marshal's road is ahead.
 Pokemon = CHARIZARD,88
     Moves = FLAMETHROWER,AIRSLASH,ANCIENTPOWER,FOCUSBLAST
     Ability = BLAZE
@@ -36120,7 +36120,7 @@ Pokemon = HAXORUS,89
     IV = 31
 #-------------------------------
 [ASHKAAR_SOLDIER_M,Soldier,102]
-LoseText = Sand in my teeth. Glass in my boots. Worth it.
+LoseText = Ash in my boots and bruised pride. Go on, Marshal's road is ahead.
 Pokemon = CHARIZARD,89
     Moves = FLAMETHROWER,AIRSLASH,ANCIENTPOWER,FOCUSBLAST
     Ability = BLAZE
@@ -36144,7 +36144,7 @@ Pokemon = NINETALES,89
     EV = 4,0,0,252,252,0
 #-------------------------------
 [ASHKAAR_SOLDIER_M,Soldier,202]
-LoseText = Sand in my teeth. Glass in my boots. Worth it.
+LoseText = Ash in my boots and bruised pride. Go on, Marshal's road is ahead.
 Pokemon = CHARIZARD,87
     Moves = FLAMETHROWER,AIRSLASH,ANCIENTPOWER,PROTECT
     Ability = BLAZE
@@ -37508,7 +37508,7 @@ Pokemon = CETITAN,88
     EV = 0
 # Ch19 the lines - Isenmar Trencher Bersi, second trench (map 920, :FROZEN_LAKE). Snow Warning hail (+3 turns) for Blizzard and Slush Rush.
 #-------------------------------
-[ISENMAR_TRENCHER,Bersi]
+[ISENMAR_TRENCHER,Skarde]
 LoseText = The sand was warm when we got here. We fixed that. Didn't help.
 Pokemon = BARBARACLE,89
     Moves = RAZORSHELL,STONEEDGE,CROSSCHOP,POISONJAB
@@ -37529,7 +37529,7 @@ Pokemon = ABOMASNOW,89
     Nature = QUIET
     IV = 31
 #-------------------------------
-[ISENMAR_TRENCHER,Bersi,100]
+[ISENMAR_TRENCHER,Skarde,100]
 LoseText = The sand was warm when we got here. We fixed that. Didn't help.
 Pokemon = BARBARACLE,89
     Moves = RAZORSHELL,STONEEDGE,CROSSCHOP,SHELLSMASH
@@ -37560,7 +37560,7 @@ Pokemon = ABOMASNOW,90
     IV = 31
     EV = 252,0,0,4,252,0
 #-------------------------------
-[ISENMAR_TRENCHER,Bersi,200]
+[ISENMAR_TRENCHER,Skarde,200]
 LoseText = The sand was warm when we got here. We fixed that. Didn't help.
 Pokemon = BEARTIC,87
     Moves = ICICLECRASH,SUPERPOWER,AQUAJET,ROCKSLIDE
@@ -38064,7 +38064,7 @@ Pokemon = ARMAROUGE,91
 # Ch19 the lines - Ember-Rider Vharn, tag DOUBLE with Ashild vs the PC + Marisol (map 924, :DESERT). Tyranitar's sandstorm bakes Marisol's Superbloom dry.
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Vharn]
-LoseText = She brought the sea to a desert. ...And it stayed.
+LoseText = Heat like that holds a ridge against anything. Pass through.
 Pokemon = CYCLIZAR,89
     Moves = DOUBLEEDGE,DRAGONCLAW,KNOCKOFF,PROTECT
     Ability = REGENERATOR
@@ -38085,7 +38085,7 @@ Pokemon = TYRANITAR,90
     IV = 31
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Vharn,100]
-LoseText = She brought the sea to a desert. ...And it stayed.
+LoseText = Heat like that holds a ridge against anything. Pass through.
 Pokemon = CYCLIZAR,90
     Moves = DOUBLEEDGE,DRAGONCLAW,KNOCKOFF,TAUNT
     Ability = REGENERATOR
@@ -38116,7 +38116,7 @@ Pokemon = TYRANITAR,90
     EV = 252,252,0,0,0,4
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Vharn,200]
-LoseText = She brought the sea to a desert. ...And it stayed.
+LoseText = Heat like that holds a ridge against anything. Pass through.
 Pokemon = CYCLIZAR,88
     Moves = BODYSLAM,DRAGONCLAW,KNOCKOFF,PROTECT
     Ability = SHEDSKIN
@@ -38205,7 +38205,7 @@ Pokemon = TYRANITAR,91
 # Ch19 the lines - Ember-Rider Ashild, Vharn's tag partner (map 924, :DESERT). The engine: Sand Rush Dracozolt's Bolt Beak.
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Vharn,83]
-LoseText = You've got the heat for the climb. Go on up.
+LoseText = Took our full thermal draft and didn't buckle. Climb on up.
 Pokemon = CYCLIZAR,89
     Moves = DOUBLEEDGE,DRAGONCLAW,KNOCKOFF,UTURN
     Ability = REGENERATOR
@@ -38226,7 +38226,7 @@ Pokemon = TYRANTRUM,90
     IV = 31
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Vharn,183]
-LoseText = You've got the heat for the climb. Go on up.
+LoseText = Took our full thermal draft and didn't buckle. Climb on up.
 Pokemon = CYCLIZAR,90
     Moves = DOUBLEEDGE,DRAGONCLAW,KNOCKOFF,TAUNT
     Ability = REGENERATOR
@@ -38257,7 +38257,7 @@ Pokemon = TYRANTRUM,90
     EV = 4,252,0,252,0,0
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Vharn,283]
-LoseText = You've got the heat for the climb. Go on up.
+LoseText = Took our full thermal draft and didn't buckle. Climb on up.
 Pokemon = CYCLIZAR,88
     Moves = BODYSLAM,DRAGONCLAW,KNOCKOFF,UTURN
     Ability = SHEDSKIN
@@ -38421,7 +38421,7 @@ Pokemon = ARCANINE,91
 # Ch19 the lines - Ember-Rider Kessa, the mixed pair: Hirdman Styr's tag partner on the Steamline (map 925, :BLEED; :stand_between).
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Ashild,83]
-LoseText = A clear head after all. The chains are waiting for you.
+LoseText = Cool head under chained fire. Go try your luck with Ingrid's statues.
 Pokemon = DRACOZOLT,89
     Moves = BOLTBEAK,DRAGONCLAW,FIREFANG,EARTHQUAKE
     Ability = HUSTLE
@@ -38442,7 +38442,7 @@ Pokemon = GARCHOMP,90
     IV = 31
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Ashild,183]
-LoseText = A clear head after all. The chains are waiting for you.
+LoseText = Cool head under chained fire. Go try your luck with Ingrid's statues.
 Pokemon = DRACOZOLT,90
     Moves = BOLTBEAK,DRAGONCLAW,FIREFANG,EARTHQUAKE
     Ability = HUSTLE
@@ -38473,7 +38473,7 @@ Pokemon = GARCHOMP,90
     EV = 4,252,0,252,0,0
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Ashild,283]
-LoseText = A clear head after all. The chains are waiting for you.
+LoseText = Cool head under chained fire. Go try your luck with Ingrid's statues.
 Pokemon = DRACOZOLT,88
     Moves = THUNDERPUNCH,DRAGONCLAW,FIREFANG,STOMP
     Ability = VOLTABSORB
@@ -38490,7 +38490,7 @@ Pokemon = GARCHOMP,88
     EV = 0
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Kessa]
-LoseText = You stood between. So we both had something to aim at.
+LoseText = Good wings, sharper timing. The summit's earned its next challenger.
 Pokemon = RAPIDASH,89
     Moves = FLAREBLITZ,DRILLRUN,WILDCHARGE,PROTECT
     Ability = FLASHFIRE
@@ -38511,7 +38511,7 @@ Pokemon = GOODRA,90
     IV = 31
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Kessa,100]
-LoseText = You stood between. So we both had something to aim at.
+LoseText = Good wings, sharper timing. The summit's earned its next challenger.
 Pokemon = RAPIDASH,90
     Moves = FLAREBLITZ,HIGHHORSEPOWER,WILDCHARGE,PROTECT
     Ability = FLASHFIRE
@@ -38542,7 +38542,7 @@ Pokemon = GOODRA,90
     EV = 252,0,4,0,252,0
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Kessa,200]
-LoseText = You stood between. So we both had something to aim at.
+LoseText = Good wings, sharper timing. The summit's earned its next challenger.
 Pokemon = RAPIDASH,88
     Moves = FLAMEWHEEL,DRILLRUN,WILDCHARGE,PROTECT
     Ability = FLASHFIRE
@@ -38631,7 +38631,7 @@ Pokemon = GOODRA,91
 # Ch19 - the Dominar's Toll, the pass-guard (map 892; single). Ashkaar's colours: Fire, Dragon, Rock, and the Dominar's steel.
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Kessa,83]
-LoseText = Different enough. The statues can add you to their count.
+LoseText = Alright, you earned the ridge. Let the stone dragons weigh you next.
 Pokemon = ALTARIA,89
     Moves = DRAGONPULSE,DAZZLINGGLEAM,FLAMETHROWER,ROOST
     Ability = NATURALCURE
@@ -38652,7 +38652,7 @@ Pokemon = GOODRA,90
     IV = 31
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Kessa,183]
-LoseText = Different enough. The statues can add you to their count.
+LoseText = Alright, you earned the ridge. Let the stone dragons weigh you next.
 Pokemon = ALTARIA,90
     Moves = DRAGONPULSE,DAZZLINGGLEAM,FLAMETHROWER,ROOST
     Ability = CLOUDNINE
@@ -38683,7 +38683,7 @@ Pokemon = GOODRA,90
     EV = 252,0,4,0,252,0
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Kessa,283]
-LoseText = Different enough. The statues can add you to their count.
+LoseText = Alright, you earned the ridge. Let the stone dragons weigh you next.
 Pokemon = ALTARIA,88
     Moves = DRAGONPULSE,DAZZLINGGLEAM,FLAMETHROWER,ROOST
     Ability = NATURALCURE
@@ -38700,7 +38700,7 @@ Pokemon = GOODRA,88
     EV = 0
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Valdr]
-LoseText = Ashkaar's fire, and you walked through it. Scale A is yours.
+LoseText = Walked clean across Ashkaar's furnace without flinching. Scale A is yours.
 Pokemon = FLYGON,88
     Moves = EARTHQUAKE,DRAGONCLAW,FIREPUNCH,UTURN
     Ability = LEVITATE
@@ -38716,7 +38716,7 @@ Pokemon = GOODRA,89
     IV = 31
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Valdr,100]
-LoseText = Ashkaar's fire, and you walked through it. Scale A is yours.
+LoseText = Walked clean across Ashkaar's furnace without flinching. Scale A is yours.
 Pokemon = FLYGON,89
     Moves = EARTHQUAKE,DRAGONCLAW,FIREPUNCH,UTURN
     Ability = LEVITATE
@@ -38742,7 +38742,7 @@ Pokemon = GOODRA,89
     EV = 252,0,4,0,252,0
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Valdr,200]
-LoseText = Ashkaar's fire, and you walked through it. Scale A is yours.
+LoseText = Walked clean across Ashkaar's furnace without flinching. Scale A is yours.
 Pokemon = FLYGON,87
     Moves = EARTHQUAKE,DRAGONCLAW,ROCKSLIDE,UTURN
     Ability = LEVITATE
@@ -38753,7 +38753,7 @@ Pokemon = FLYGON,87
 #-------------------------------
 # Thornwatch's bell-ringer (2026-12-26): he fought as an Ashkaar Soldier with the road's block. The lose line is a stand-in.
 [GENTLEMAN,Peal]
-LoseText = That rang true. I felt it in my teeth.
+LoseText = Clear bronze right to the rim! My Bronzong hasn't rung like that in years.
 Pokemon = CHIMECHO,87
     Moves = PSYCHIC,HYPERVOICE,SHADOWBALL,HEALBELL
     Ability = LEVITATE
@@ -38774,7 +38774,7 @@ Pokemon = BRONZONG,88
     IV = 31
 #-------------------------------
 [GENTLEMAN,Peal,100]
-LoseText = That rang true. I felt it in my teeth.
+LoseText = Clear bronze right to the rim! My Bronzong hasn't rung like that in years.
 Pokemon = CHIMECHO,88
     Moves = PSYCHIC,HYPERVOICE,SHADOWBALL,HEALBELL
     Ability = LEVITATE
@@ -38805,7 +38805,7 @@ Pokemon = BRONZONG,89
     EV = 252,252,4,0,0,0
 #-------------------------------
 [GENTLEMAN,Peal,200]
-LoseText = That rang true. I felt it in my teeth.
+LoseText = Clear bronze right to the rim! My Bronzong hasn't rung like that in years.
 Pokemon = EXPLOUD,87
     Moves = HYPERVOICE,FIREBLAST,FOCUSBLAST,ICEBEAM
     Ability = SCRAPPY
@@ -53415,7 +53415,7 @@ Pokemon = CLAYDOL,74
 # Map 355 Palace of Glass - Undercroft of Echoes
 #-------------------------------
 [ENGINEER,Brace,81]
-LoseText = Held under pressure. Clip off and go on.
+LoseText = Gauge never even redlined on your end. Unclip and head up the gantry.
 Pokemon = COPPERAJAH,75
     Ability = SHEERFORCE
     Nature = ADAMANT
@@ -53434,7 +53434,7 @@ Pokemon = AGGRON,78
     IV = 8
 #-------------------------------
 [ENGINEER,Brace,181]
-LoseText = Held under pressure. Clip off and go on.
+LoseText = Gauge never even redlined on your end. Unclip and head up the gantry.
 Pokemon = COPPERAJAH,76
     Ability = SHEERFORCE
     Nature = ADAMANT
@@ -53453,7 +53453,7 @@ Pokemon = AGGRON,79
     IV = 20
 #-------------------------------
 [ENGINEER,Brace,281]
-LoseText = Held under pressure. Clip off and go on.
+LoseText = Gauge never even redlined on your end. Unclip and head up the gantry.
 Pokemon = COPPERAJAH,74
     Ability = SHEERFORCE
     Nature = ADAMANT
@@ -53539,7 +53539,7 @@ Pokemon = AGGRON,70
 # Map 732 The Tetherline
 #-------------------------------
 [SUPERNERD,Garrod,81]
-LoseText = You crossed on A and B together. I'd have taken longer.
+LoseText = Two switches synced on the first pass? Okay, fine, you read the schematic better.
 Pokemon = BISHARP,75
     Ability = DEFIANT
     Nature = ADAMANT
@@ -53558,7 +53558,7 @@ Pokemon = REVAVROOM,78
     IV = 8
 #-------------------------------
 [SUPERNERD,Garrod,181]
-LoseText = You crossed on A and B together. I'd have taken longer.
+LoseText = Two switches synced on the first pass? Okay, fine, you read the schematic better.
 Pokemon = BISHARP,76
     Ability = DEFIANT
     Nature = ADAMANT
@@ -53577,7 +53577,7 @@ Pokemon = REVAVROOM,79
     IV = 20
 #-------------------------------
 [SUPERNERD,Garrod,281]
-LoseText = You crossed on A and B together. I'd have taken longer.
+LoseText = Two switches synced on the first pass? Okay, fine, you read the schematic better.
 Pokemon = BISHARP,74
     Ability = DEFIANT
     Nature = ADAMANT
@@ -53601,7 +53601,7 @@ Pokemon = REVAVROOM,77
 # Map 692 The Tailings
 #-------------------------------
 [SCIENTIST,Thora,81]
-LoseText = The harmonics held. My team didn't.
+LoseText = The coils stayed in phase. My squad's the part that blew a fuse.
 Pokemon = TOGEDEMARU,75
     Ability = LIGHTNINGROD
     Nature = JOLLY
@@ -53621,7 +53621,7 @@ Pokemon = MAGNEZONE,78
     IV = 8
 #-------------------------------
 [SCIENTIST,Thora,181]
-LoseText = The harmonics held. My team didn't.
+LoseText = The coils stayed in phase. My squad's the part that blew a fuse.
 Pokemon = TOGEDEMARU,76
     Ability = LIGHTNINGROD
     Nature = JOLLY
@@ -53641,7 +53641,7 @@ Pokemon = MAGNEZONE,79
     IV = 20
 #-------------------------------
 [SCIENTIST,Thora,281]
-LoseText = The harmonics held. My team didn't.
+LoseText = The coils stayed in phase. My squad's the part that blew a fuse.
 Pokemon = TOGEDEMARU,74
     Ability = LIGHTNINGROD
     Nature = JOLLY
@@ -53666,7 +53666,7 @@ Pokemon = MAGNEZONE,77
 # Map 728 Stillwater
 #-------------------------------
 [SUPERNERD,Nim,81]
-LoseText = Output's fine. I'm the part that tripped.
+LoseText = Breaker tripped before my Ace even warmed up. Magnus is gonna roast my logs.
 Pokemon = PERRSERKER,75
     Ability = TOUGHCLAWS
     Nature = ADAMANT
@@ -53685,7 +53685,7 @@ Pokemon = LUCARIO,78
     IV = 8
 #-------------------------------
 [SUPERNERD,Nim,181]
-LoseText = Output's fine. I'm the part that tripped.
+LoseText = Breaker tripped before my Ace even warmed up. Magnus is gonna roast my logs.
 Pokemon = PERRSERKER,76
     Ability = TOUGHCLAWS
     Nature = ADAMANT
@@ -53704,7 +53704,7 @@ Pokemon = LUCARIO,79
     IV = 20
 #-------------------------------
 [SUPERNERD,Nim,281]
-LoseText = Output's fine. I'm the part that tripped.
+LoseText = Breaker tripped before my Ace even warmed up. Magnus is gonna roast my logs.
 Pokemon = PERRSERKER,74
     Ability = TOUGHCLAWS
     Nature = ADAMANT
@@ -53728,7 +53728,7 @@ Pokemon = LUCARIO,77
 # Map 699 Meridian Black Site (the Glitch field; tools/trainer_field_sets.py)
 #-------------------------------
 [COOLTRAINER_M,Galen,81]
-LoseText = Mid-floor inspection: passed. Sign yourself through.
+LoseText = Floor check cleared. Stamp your own slip; I've got repairs to write up.
 Pokemon = SKARMORY,76
     Ability = STURDY
     Nature = IMPISH
@@ -53747,7 +53747,7 @@ Pokemon = ARCHALUDON,78
     IV = 8
 #-------------------------------
 [COOLTRAINER_M,Galen,181]
-LoseText = Mid-floor inspection: passed. Sign yourself through.
+LoseText = Floor check cleared. Stamp your own slip; I've got repairs to write up.
 Pokemon = SKARMORY,77
     Ability = STURDY
     Nature = IMPISH
@@ -53766,7 +53766,7 @@ Pokemon = ARCHALUDON,79
     IV = 20
 #-------------------------------
 [COOLTRAINER_M,Galen,281]
-LoseText = Mid-floor inspection: passed. Sign yourself through.
+LoseText = Floor check cleared. Stamp your own slip; I've got repairs to write up.
 Pokemon = SKARMORY,75
     Ability = STURDY
     Nature = IMPISH
@@ -53901,7 +53901,7 @@ Pokemon = MALAMAR,81
 # Map 645 Miasma Caverns B1F
 #-------------------------------
 [BURGLAR,Tully,81]
-LoseText = Slippery as smoke. Go on, then.
+LoseText = Clean hands, quick feet. Didn't even leave me a pocket to pick.
 Pokemon = LIEPARD,78
     Ability = LIMBER
     Nature = ADAMANT
@@ -53920,7 +53920,7 @@ Pokemon = OVERQWIL,81
     IV = 8
 #-------------------------------
 [BURGLAR,Tully,181]
-LoseText = Slippery as smoke. Go on, then.
+LoseText = Clean hands, quick feet. Didn't even leave me a pocket to pick.
 Pokemon = LIEPARD,79
     Ability = LIMBER
     Nature = ADAMANT
@@ -53939,7 +53939,7 @@ Pokemon = OVERQWIL,82
     IV = 20
 #-------------------------------
 [BURGLAR,Tully,281]
-LoseText = Slippery as smoke. Go on, then.
+LoseText = Clean hands, quick feet. Didn't even leave me a pocket to pick.
 Pokemon = LIEPARD,77
     Ability = LIMBER
     Nature = ADAMANT
@@ -53963,7 +53963,7 @@ Pokemon = OVERQWIL,80
 # Map 692 The Tailings
 #-------------------------------
 [BURGLAR,Latch,81]
-LoseText = Toll's paid. The lantern's yours.
+LoseText = Fair knock, fair toll. Take the lantern and leave my lockpicks alone.
 Pokemon = SABLEYE,79
     Moves = FOULPLAY,WILLOWISP,SHADOWSNEAK,KNOCKOFF
     Ability = PRANKSTER
@@ -53981,7 +53981,7 @@ Pokemon = DRAPION,81
     IV = 8
 #-------------------------------
 [BURGLAR,Latch,181]
-LoseText = Toll's paid. The lantern's yours.
+LoseText = Fair knock, fair toll. Take the lantern and leave my lockpicks alone.
 Pokemon = SABLEYE,80
     Moves = FOULPLAY,WILLOWISP,SHADOWSNEAK,KNOCKOFF
     Ability = PRANKSTER
@@ -53999,7 +53999,7 @@ Pokemon = DRAPION,82
     IV = 20
 #-------------------------------
 [BURGLAR,Latch,281]
-LoseText = Toll's paid. The lantern's yours.
+LoseText = Fair knock, fair toll. Take the lantern and leave my lockpicks alone.
 Pokemon = SABLEYE,78
     Moves = FOULPLAY,WILLOWISP,SHADOWSNEAK,KNOCKOFF
     Ability = PRANKSTER
@@ -54021,7 +54021,7 @@ Pokemon = DRAPION,80
 # Map 672 The Long Drop
 #-------------------------------
 [GAMBLER,Jeb,81]
-LoseText = Five to one, and I lost. Douse Lantern 2 anyway.
+LoseText = Five-to-one against a surface kid and I still ate dirt. Douse Lantern Two.
 Pokemon = MIGHTYENA,78
     Ability = INTIMIDATE
     Nature = MODEST
@@ -54040,7 +54040,7 @@ Pokemon = HOUNDOOM,81
     IV = 8
 #-------------------------------
 [GAMBLER,Jeb,181]
-LoseText = Five to one, and I lost. Douse Lantern 2 anyway.
+LoseText = Five-to-one against a surface kid and I still ate dirt. Douse Lantern Two.
 Pokemon = MIGHTYENA,79
     Ability = INTIMIDATE
     Nature = MODEST
@@ -54059,7 +54059,7 @@ Pokemon = HOUNDOOM,82
     IV = 20
 #-------------------------------
 [GAMBLER,Jeb,281]
-LoseText = Five to one, and I lost. Douse Lantern 2 anyway.
+LoseText = Five-to-one against a surface kid and I still ate dirt. Douse Lantern Two.
 Pokemon = MIGHTYENA,77
     Ability = INTIMIDATE
     Nature = MODEST
@@ -54083,7 +54083,7 @@ Pokemon = HOUNDOOM,80
 # Map 756 Kingsmead
 #-------------------------------
 [ROCKER,Bragi,81]
-LoseText = That tempo. I never kept up.
+LoseText = Lost the downbeat halfway through bar two. Your set, kid.
 Pokemon = SCRAFTY,78
     Ability = INTIMIDATE
     Nature = ADAMANT
@@ -54102,7 +54102,7 @@ Pokemon = MANDIBUZZ,81
     IV = 8
 #-------------------------------
 [ROCKER,Bragi,181]
-LoseText = That tempo. I never kept up.
+LoseText = Lost the downbeat halfway through bar two. Your set, kid.
 Pokemon = SCRAFTY,79
     Ability = INTIMIDATE
     Nature = ADAMANT
@@ -54121,7 +54121,7 @@ Pokemon = MANDIBUZZ,82
     IV = 20
 #-------------------------------
 [ROCKER,Bragi,281]
-LoseText = That tempo. I never kept up.
+LoseText = Lost the downbeat halfway through bar two. Your set, kid.
 Pokemon = SCRAFTY,77
     Ability = INTIMIDATE
     Nature = ADAMANT
@@ -54145,7 +54145,7 @@ Pokemon = MANDIBUZZ,80
 # Map 712 The Whalebone Road
 #-------------------------------
 [LADY,Rosamund,81]
-LoseText = Appraised. You cost more than I have.
+LoseText = Genuine cut, zero paste. I cannot afford another round with you.
 Pokemon = PERSIAN,78
     Form = 1
     Ability = FURCOAT
@@ -54169,7 +54169,7 @@ Pokemon = CACTURNE,81
     IV = 8
 #-------------------------------
 [LADY,Rosamund,181]
-LoseText = Appraised. You cost more than I have.
+LoseText = Genuine cut, zero paste. I cannot afford another round with you.
 Pokemon = PERSIAN,79
     Form = 1
     Ability = FURCOAT
@@ -54193,7 +54193,7 @@ Pokemon = CACTURNE,82
     IV = 20
 #-------------------------------
 [LADY,Rosamund,281]
-LoseText = Appraised. You cost more than I have.
+LoseText = Genuine cut, zero paste. I cannot afford another round with you.
 Pokemon = PERSIAN,77
     Form = 1
     Ability = FURCOAT
@@ -54301,7 +54301,7 @@ Pokemon = TINKATON,83
 # Map 693 The Briarway
 #-------------------------------
 [COOLTRAINER_F,Lucasta,81]
-LoseText = You saw through it. Nyx will like you.
+LoseText = You didn't blink at the sleight once. Nyx is going to enjoy this.
 Pokemon = HYDREIGON,78
     Ability = LEVITATE
     Nature = ADAMANT
@@ -54320,7 +54320,7 @@ Pokemon = TYRANITAR,81
     IV = 8
 #-------------------------------
 [COOLTRAINER_F,Lucasta,181]
-LoseText = You saw through it. Nyx will like you.
+LoseText = You didn't blink at the sleight once. Nyx is going to enjoy this.
 Pokemon = HYDREIGON,79
     Ability = LEVITATE
     Nature = ADAMANT
@@ -54339,7 +54339,7 @@ Pokemon = TYRANITAR,82
     IV = 20
 #-------------------------------
 [COOLTRAINER_F,Lucasta,281]
-LoseText = You saw through it. Nyx will like you.
+LoseText = You didn't blink at the sleight once. Nyx is going to enjoy this.
 Pokemon = HYDREIGON,77
     Ability = LEVITATE
     Nature = ADAMANT
@@ -63397,7 +63397,7 @@ Pokemon = ELECTIVIRE,79
 #-------------------------------
 [ASHKAAR_SOLDIER_M,Deserter Rask,56]
 Items = HYPERPOTION,HYPERPOTION
-LoseText = Crazy dog. Keep the tin, the pair of you.
+LoseText = Mutt bites harder than my old sergeant. Take the rations and choke on 'em.
 Pokemon = TORKOAL,54
     Moves = LAVAPLUME,BODYPRESS,STEALTHROCK,YAWN
     Ability = DROUGHT
@@ -63425,7 +63425,7 @@ Pokemon = SALAZZLE,56
 #-------------------------------
 [ASHKAAR_SOLDIER_M,Deserter Rask,156]
 Items = HYPERPOTION,HYPERPOTION
-LoseText = Crazy dog. Keep the tin, the pair of you.
+LoseText = Mutt bites harder than my old sergeant. Take the rations and choke on 'em.
 Pokemon = TORKOAL,55
     Moves = LAVAPLUME,BODYPRESS,STEALTHROCK,YAWN
     Ability = DROUGHT
@@ -63457,7 +63457,7 @@ Pokemon = SALAZZLE,57
 #-------------------------------
 [ASHKAAR_SOLDIER_M,Deserter Rask,256]
 Items = HYPERPOTION
-LoseText = Crazy dog. Keep the tin, the pair of you.
+LoseText = Mutt bites harder than my old sergeant. Take the rations and choke on 'em.
 Pokemon = TORKOAL,52
     Moves = LAVAPLUME,BODYPRESS,STEALTHROCK,YAWN
     Ability = DROUGHT
@@ -63489,7 +63489,7 @@ Pokemon = SALAZZLE,54
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Poacher Krell,57]
 Items = HYPERPOTION,HYPERPOTION
-LoseText = An egg that's already picked its roost is worth nothing to me.
+LoseText = Tch. A clutch that imprints on a stranger won't fetch copper in Duneholt anyway.
 Pokemon = WEAVILE,69
     Moves = ICICLECRASH,KNOCKOFF,LOWKICK,ICESHARD
     Ability = PICKPOCKET
@@ -63517,7 +63517,7 @@ Pokemon = DRUDDIGON,71
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Poacher Krell,157]
 Items = HYPERPOTION,HYPERPOTION
-LoseText = An egg that's already picked its roost is worth nothing to me.
+LoseText = Tch. A clutch that imprints on a stranger won't fetch copper in Duneholt anyway.
 Pokemon = WEAVILE,70
     Moves = ICICLECRASH,KNOCKOFF,LOWKICK,ICESHARD
     Ability = PICKPOCKET
@@ -63549,7 +63549,7 @@ Pokemon = DRUDDIGON,72
 #-------------------------------
 [ASHKAAR_EMBER_RIDER,Poacher Krell,257]
 Items = HYPERPOTION
-LoseText = An egg that's already picked its roost is worth nothing to me.
+LoseText = Tch. A clutch that imprints on a stranger won't fetch copper in Duneholt anyway.
 Pokemon = WEAVILE,67
     Moves = ICICLECRASH,KNOCKOFF,LOWKICK,ICESHARD
     Ability = PICKPOCKET
@@ -85317,3 +85317,620 @@ Pokemon = LUCARIO,92
     IV = 16
     EV = 0
 # === end of the post-game story trainers ===
+#-------------------------------
+# 2027-01-02: Chapter 13 had two trainers on four roads; these are the eight Gemini wrote for it (REVIEW 96, PROPOSAL 5.2; mapgen/layouts/story_reboot_ch13_road.py).
+# Hard: one level up and better IVs.  Casual: one down, no items.
+# Map 760 The Obsidian Barrows
+#-------------------------------
+[CHANNELER,Marenne]
+LoseText = You stepped clean over the ash-line. Even the lamps bowed.
+Pokemon = CURSOLA,68
+    Moves = SHADOWBALL,POWERGEM,STRENGTHSAP,WILLOWISP
+    Ability = PERISHBODY
+    Nature = BOLD
+    IV = 15
+Pokemon = RUNERIGUS,69
+    Moves = EARTHQUAKE,SHADOWCLAW,BODYPRESS,WILLOWISP
+    Ability = WANDERINGSPIRIT
+    Nature = IMPISH
+    IV = 15
+Pokemon = MISMAGIUS,70
+    Moves = SHADOWBALL,MYSTICALFIRE,DAZZLINGGLEAM,THUNDERBOLT
+    Ability = LEVITATE
+    Nature = TIMID
+    IV = 15
+Pokemon = CHANDELURE,71
+    Moves = SHADOWBALL,FIREBLAST,ENERGYBALL,PSYCHIC
+    Ability = INFILTRATOR
+    Item = LIFEORB
+    Nature = MODEST
+    IV = 15
+#-------------------------------
+[CHANNELER,Marenne,100]
+LoseText = You stepped clean over the ash-line. Even the lamps bowed.
+Pokemon = CURSOLA,69
+    Moves = SHADOWBALL,POWERGEM,STRENGTHSAP,WILLOWISP
+    Ability = PERISHBODY
+    Nature = BOLD
+    IV = 31
+Pokemon = RUNERIGUS,70
+    Moves = EARTHQUAKE,SHADOWCLAW,BODYPRESS,WILLOWISP
+    Ability = WANDERINGSPIRIT
+    Nature = IMPISH
+    IV = 31
+Pokemon = MISMAGIUS,71
+    Moves = SHADOWBALL,MYSTICALFIRE,DAZZLINGGLEAM,THUNDERBOLT
+    Ability = LEVITATE
+    Nature = TIMID
+    IV = 31
+Pokemon = CHANDELURE,72
+    Moves = SHADOWBALL,FIREBLAST,ENERGYBALL,PSYCHIC
+    Ability = INFILTRATOR
+    Item = LIFEORB
+    Nature = MODEST
+    IV = 31
+#-------------------------------
+[CHANNELER,Marenne,200]
+LoseText = You stepped clean over the ash-line. Even the lamps bowed.
+Pokemon = CURSOLA,67
+    Moves = SHADOWBALL,POWERGEM,STRENGTHSAP,WILLOWISP
+    Ability = PERISHBODY
+    Nature = BOLD
+    IV = 0
+    EV = 0
+Pokemon = RUNERIGUS,68
+    Moves = EARTHQUAKE,SHADOWCLAW,BODYPRESS,WILLOWISP
+    Ability = WANDERINGSPIRIT
+    Nature = IMPISH
+    IV = 0
+    EV = 0
+Pokemon = MISMAGIUS,69
+    Moves = SHADOWBALL,MYSTICALFIRE,DAZZLINGGLEAM,THUNDERBOLT
+    Ability = LEVITATE
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = CHANDELURE,70
+    Moves = SHADOWBALL,FIREBLAST,ENERGYBALL,PSYCHIC
+    Ability = INFILTRATOR
+    Nature = MODEST
+    IV = 0
+    EV = 0
+#-------------------------------
+[HIKER,Torben]
+LoseText = Solid stance! Better traction than half the survey crews.
+Pokemon = COALOSSAL,68
+    Moves = FIREBLAST,STONEEDGE,EARTHQUAKE,STEALTHROCK
+    Ability = STEAMENGINE
+    Nature = QUIET
+    IV = 15
+Pokemon = CLAYDOL,69
+    Moves = EARTHPOWER,PSYCHIC,ICEBEAM,RAPIDSPIN
+    Ability = LEVITATE
+    Nature = MODEST
+    IV = 15
+Pokemon = GIGALITH,70
+    Moves = STONEEDGE,EARTHQUAKE,BODYPRESS,EXPLOSION
+    Ability = SANDSTREAM
+    Nature = ADAMANT
+    IV = 15
+Pokemon = GARGANACL,71
+    Moves = SALTCURE,BODYPRESS,RECOVER,IRONDEFENSE
+    Ability = PURIFYINGSALT
+    Item = LEFTOVERS
+    Nature = IMPISH
+    IV = 15
+#-------------------------------
+[HIKER,Torben,100]
+LoseText = Solid stance! Better traction than half the survey crews.
+Pokemon = COALOSSAL,69
+    Moves = FIREBLAST,STONEEDGE,EARTHQUAKE,STEALTHROCK
+    Ability = STEAMENGINE
+    Nature = QUIET
+    IV = 31
+Pokemon = CLAYDOL,70
+    Moves = EARTHPOWER,PSYCHIC,ICEBEAM,RAPIDSPIN
+    Ability = LEVITATE
+    Nature = MODEST
+    IV = 31
+Pokemon = GIGALITH,71
+    Moves = STONEEDGE,EARTHQUAKE,BODYPRESS,EXPLOSION
+    Ability = SANDSTREAM
+    Nature = ADAMANT
+    IV = 31
+Pokemon = GARGANACL,72
+    Moves = SALTCURE,BODYPRESS,RECOVER,IRONDEFENSE
+    Ability = PURIFYINGSALT
+    Item = LEFTOVERS
+    Nature = IMPISH
+    IV = 31
+#-------------------------------
+[HIKER,Torben,200]
+LoseText = Solid stance! Better traction than half the survey crews.
+Pokemon = COALOSSAL,67
+    Moves = FIREBLAST,STONEEDGE,EARTHQUAKE,STEALTHROCK
+    Ability = STEAMENGINE
+    Nature = QUIET
+    IV = 0
+    EV = 0
+Pokemon = CLAYDOL,68
+    Moves = EARTHPOWER,PSYCHIC,ICEBEAM,RAPIDSPIN
+    Ability = LEVITATE
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = GIGALITH,69
+    Moves = STONEEDGE,EARTHQUAKE,BODYPRESS,EXPLOSION
+    Ability = SANDSTREAM
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = GARGANACL,70
+    Moves = SALTCURE,BODYPRESS,RECOVER,IRONDEFENSE
+    Ability = PURIFYINGSALT
+    Nature = IMPISH
+    IV = 0
+    EV = 0
+#-------------------------------
+[HEXMANIAC,Hettie]
+LoseText = Oh, lovely. You didn't even flinch when the shadow shifted.
+Pokemon = GOTHITELLE,68
+    Moves = PSYCHIC,THUNDERBOLT,SHADOWBALL,CALMMIND
+    Ability = SHADOWTAG
+    Nature = MODEST
+    IV = 15
+Pokemon = POLTEAGEIST,69
+    Moves = SHADOWBALL,GIGADRAIN,STRENGTHSAP,SHELLSMASH
+    Ability = CURSEDBODY
+    Nature = MODEST
+    IV = 15
+Pokemon = ZOROARK,70
+    Form = 1
+    Moves = BITTERMALICE,HYPERVOICE,FLAMETHROWER,NASTYPLOT
+    Ability = ILLUSION
+    Nature = TIMID
+    IV = 15
+Pokemon = MIMIKYU,71
+    Moves = PLAYROUGH,SHADOWCLAW,SHADOWSNEAK,SWORDSDANCE
+    Ability = DISGUISE
+    Item = LIFEORB
+    Nature = ADAMANT
+    IV = 15
+#-------------------------------
+[HEXMANIAC,Hettie,100]
+LoseText = Oh, lovely. You didn't even flinch when the shadow shifted.
+Pokemon = GOTHITELLE,69
+    Moves = PSYCHIC,THUNDERBOLT,SHADOWBALL,CALMMIND
+    Ability = SHADOWTAG
+    Nature = MODEST
+    IV = 31
+Pokemon = POLTEAGEIST,70
+    Moves = SHADOWBALL,GIGADRAIN,STRENGTHSAP,SHELLSMASH
+    Ability = CURSEDBODY
+    Nature = MODEST
+    IV = 31
+Pokemon = ZOROARK,71
+    Form = 1
+    Moves = BITTERMALICE,HYPERVOICE,FLAMETHROWER,NASTYPLOT
+    Ability = ILLUSION
+    Nature = TIMID
+    IV = 31
+Pokemon = MIMIKYU,72
+    Moves = PLAYROUGH,SHADOWCLAW,SHADOWSNEAK,SWORDSDANCE
+    Ability = DISGUISE
+    Item = LIFEORB
+    Nature = ADAMANT
+    IV = 31
+#-------------------------------
+[HEXMANIAC,Hettie,200]
+LoseText = Oh, lovely. You didn't even flinch when the shadow shifted.
+Pokemon = GOTHITELLE,67
+    Moves = PSYCHIC,THUNDERBOLT,SHADOWBALL,CALMMIND
+    Ability = SHADOWTAG
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = POLTEAGEIST,68
+    Moves = SHADOWBALL,GIGADRAIN,STRENGTHSAP,SHELLSMASH
+    Ability = CURSEDBODY
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = ZOROARK,69
+    Form = 1
+    Moves = BITTERMALICE,HYPERVOICE,FLAMETHROWER,NASTYPLOT
+    Ability = ILLUSION
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = MIMIKYU,70
+    Moves = PLAYROUGH,SHADOWCLAW,SHADOWSNEAK,SWORDSDANCE
+    Ability = DISGUISE
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+# Map 761 Spinefall Gorge
+#-------------------------------
+[BLACKBELT,Halrik]
+LoseText = Hah! Now that's heat worth climbing a gorge for!
+Pokemon = HARIYAMA,68
+    Moves = CLOSECOMBAT,FACADE,KNOCKOFF,BULLETPUNCH
+    Ability = GUTS
+    Item = FLAMEORB
+    Nature = ADAMANT
+    IV = 15
+Pokemon = FALINKS,69
+    Moves = CLOSECOMBAT,MEGAHORN,ROCKSLIDE,NORETREAT
+    Ability = DEFIANT
+    Nature = ADAMANT
+    IV = 15
+Pokemon = LUCARIO,70
+    Moves = CLOSECOMBAT,METEORMASH,EXTREMESPEED,SWORDSDANCE
+    Ability = JUSTIFIED
+    Nature = JOLLY
+    IV = 15
+Pokemon = ANNIHILAPE,71
+    Moves = RAGEFIST,DRAINPUNCH,ICEPUNCH,BULKUP
+    Ability = DEFIANT
+    Item = LEFTOVERS
+    Nature = JOLLY
+    IV = 15
+#-------------------------------
+[BLACKBELT,Halrik,100]
+LoseText = Hah! Now that's heat worth climbing a gorge for!
+Pokemon = HARIYAMA,69
+    Moves = CLOSECOMBAT,FACADE,KNOCKOFF,BULLETPUNCH
+    Ability = GUTS
+    Item = FLAMEORB
+    Nature = ADAMANT
+    IV = 31
+Pokemon = FALINKS,70
+    Moves = CLOSECOMBAT,MEGAHORN,ROCKSLIDE,NORETREAT
+    Ability = DEFIANT
+    Nature = ADAMANT
+    IV = 31
+Pokemon = LUCARIO,71
+    Moves = CLOSECOMBAT,METEORMASH,EXTREMESPEED,SWORDSDANCE
+    Ability = JUSTIFIED
+    Nature = JOLLY
+    IV = 31
+Pokemon = ANNIHILAPE,72
+    Moves = RAGEFIST,DRAINPUNCH,ICEPUNCH,BULKUP
+    Ability = DEFIANT
+    Item = LEFTOVERS
+    Nature = JOLLY
+    IV = 31
+#-------------------------------
+[BLACKBELT,Halrik,200]
+LoseText = Hah! Now that's heat worth climbing a gorge for!
+Pokemon = HARIYAMA,67
+    Moves = CLOSECOMBAT,FACADE,KNOCKOFF,BULLETPUNCH
+    Ability = GUTS
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = FALINKS,68
+    Moves = CLOSECOMBAT,MEGAHORN,ROCKSLIDE,NORETREAT
+    Ability = DEFIANT
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = LUCARIO,69
+    Moves = CLOSECOMBAT,METEORMASH,EXTREMESPEED,SWORDSDANCE
+    Ability = JUSTIFIED
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+Pokemon = ANNIHILAPE,70
+    Moves = RAGEFIST,DRAINPUNCH,ICEPUNCH,BULKUP
+    Ability = DEFIANT
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+#-------------------------------
+[POKEMONRANGER_F,Maelle]
+LoseText = Clear pass. Your squad reads the wind faster than mine.
+Pokemon = KILOWATTREL,68
+    Moves = THUNDERBOLT,AIRSLASH,UTURN,ROOST
+    Ability = VOLTABSORB
+    Nature = TIMID
+    IV = 15
+Pokemon = GLISCOR,69
+    Moves = EARTHQUAKE,KNOCKOFF,ROOST,PROTECT
+    Ability = POISONHEAL
+    Item = TOXICORB
+    Nature = IMPISH
+    IV = 15
+Pokemon = MUDSDALE,70
+    Moves = EARTHQUAKE,HEAVYSLAM,BODYPRESS,ROCKSLIDE
+    Ability = STAMINA
+    Nature = ADAMANT
+    IV = 15
+Pokemon = FLYGON,71
+    Moves = EARTHQUAKE,OUTRAGE,FIREPUNCH,DRAGONDANCE
+    Ability = LEVITATE
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 15
+#-------------------------------
+[POKEMONRANGER_F,Maelle,100]
+LoseText = Clear pass. Your squad reads the wind faster than mine.
+Pokemon = KILOWATTREL,69
+    Moves = THUNDERBOLT,AIRSLASH,UTURN,ROOST
+    Ability = VOLTABSORB
+    Nature = TIMID
+    IV = 31
+Pokemon = GLISCOR,70
+    Moves = EARTHQUAKE,KNOCKOFF,ROOST,PROTECT
+    Ability = POISONHEAL
+    Item = TOXICORB
+    Nature = IMPISH
+    IV = 31
+Pokemon = MUDSDALE,71
+    Moves = EARTHQUAKE,HEAVYSLAM,BODYPRESS,ROCKSLIDE
+    Ability = STAMINA
+    Nature = ADAMANT
+    IV = 31
+Pokemon = FLYGON,72
+    Moves = EARTHQUAKE,OUTRAGE,FIREPUNCH,DRAGONDANCE
+    Ability = LEVITATE
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 31
+#-------------------------------
+[POKEMONRANGER_F,Maelle,200]
+LoseText = Clear pass. Your squad reads the wind faster than mine.
+Pokemon = KILOWATTREL,67
+    Moves = THUNDERBOLT,AIRSLASH,UTURN,ROOST
+    Ability = VOLTABSORB
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = GLISCOR,68
+    Moves = EARTHQUAKE,KNOCKOFF,ROOST,PROTECT
+    Ability = POISONHEAL
+    Nature = IMPISH
+    IV = 0
+    EV = 0
+Pokemon = MUDSDALE,69
+    Moves = EARTHQUAKE,HEAVYSLAM,BODYPRESS,ROCKSLIDE
+    Ability = STAMINA
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = FLYGON,70
+    Moves = EARTHQUAKE,OUTRAGE,FIREPUNCH,DRAGONDANCE
+    Ability = LEVITATE
+    Nature = JOLLY
+    IV = 0
+    EV = 0
+#-------------------------------
+[RUINMANIAC,Ewart]
+LoseText = Cracked right down the seam! What a clean strike.
+Pokemon = BASTIODON,68
+    Moves = METALBURST,BODYPRESS,ROCKSLIDE,STEALTHROCK
+    Ability = STURDY
+    Nature = RELAXED
+    IV = 15
+Pokemon = SIGILYPH,69
+    Moves = PSYCHIC,AIRSLASH,ICEBEAM,HEATWAVE
+    Ability = MAGICGUARD
+    Item = LIFEORB
+    Nature = TIMID
+    IV = 15
+Pokemon = GOLURK,70
+    Moves = DYNAMICPUNCH,EARTHQUAKE,SHADOWPUNCH,ICEPUNCH
+    Ability = NOGUARD
+    Nature = ADAMANT
+    IV = 15
+Pokemon = BRONZONG,71
+    Moves = GYROBALL,PSYCHIC,EARTHQUAKE,HYPNOSIS
+    Ability = LEVITATE
+    Item = LEFTOVERS
+    Nature = RELAXED
+    IV = 15
+#-------------------------------
+[RUINMANIAC,Ewart,100]
+LoseText = Cracked right down the seam! What a clean strike.
+Pokemon = BASTIODON,69
+    Moves = METALBURST,BODYPRESS,ROCKSLIDE,STEALTHROCK
+    Ability = STURDY
+    Nature = RELAXED
+    IV = 31
+Pokemon = SIGILYPH,70
+    Moves = PSYCHIC,AIRSLASH,ICEBEAM,HEATWAVE
+    Ability = MAGICGUARD
+    Item = LIFEORB
+    Nature = TIMID
+    IV = 31
+Pokemon = GOLURK,71
+    Moves = DYNAMICPUNCH,EARTHQUAKE,SHADOWPUNCH,ICEPUNCH
+    Ability = NOGUARD
+    Nature = ADAMANT
+    IV = 31
+Pokemon = BRONZONG,72
+    Moves = GYROBALL,PSYCHIC,EARTHQUAKE,HYPNOSIS
+    Ability = LEVITATE
+    Item = LEFTOVERS
+    Nature = RELAXED
+    IV = 31
+#-------------------------------
+[RUINMANIAC,Ewart,200]
+LoseText = Cracked right down the seam! What a clean strike.
+Pokemon = BASTIODON,67
+    Moves = METALBURST,BODYPRESS,ROCKSLIDE,STEALTHROCK
+    Ability = STURDY
+    Nature = RELAXED
+    IV = 0
+    EV = 0
+Pokemon = SIGILYPH,68
+    Moves = PSYCHIC,AIRSLASH,ICEBEAM,HEATWAVE
+    Ability = MAGICGUARD
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = GOLURK,69
+    Moves = DYNAMICPUNCH,EARTHQUAKE,SHADOWPUNCH,ICEPUNCH
+    Ability = NOGUARD
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = BRONZONG,70
+    Moves = GYROBALL,PSYCHIC,EARTHQUAKE,HYPNOSIS
+    Ability = LEVITATE
+    Nature = RELAXED
+    IV = 0
+    EV = 0
+# Map 773 The Vertebrae
+#-------------------------------
+[ENGINEER,Varek]
+LoseText = Cable's clear, line's yours. Don't trip the tension winch.
+Pokemon = DURALUDON,68
+    Moves = FLASHCANNON,DRAGONPULSE,THUNDERBOLT,BODYPRESS
+    Ability = STALWART
+    Nature = MODEST
+    IV = 15
+Pokemon = KLINGKLANG,69
+    Moves = GEARGRIND,WILDCHARGE,THUNDERWAVE,SHIFTGEAR
+    Ability = CLEARBODY
+    Nature = ADAMANT
+    IV = 15
+Pokemon = MAGNEZONE,70
+    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,THUNDERWAVE
+    Ability = STURDY
+    Nature = MODEST
+    IV = 15
+Pokemon = REVAVROOM,71
+    Moves = GUNKSHOT,IRONHEAD,HIGHHORSEPOWER,SHIFTGEAR
+    Ability = FILTER
+    Item = AIRBALLOON
+    Nature = ADAMANT
+    IV = 15
+#-------------------------------
+[ENGINEER,Varek,100]
+LoseText = Cable's clear, line's yours. Don't trip the tension winch.
+Pokemon = DURALUDON,69
+    Moves = FLASHCANNON,DRAGONPULSE,THUNDERBOLT,BODYPRESS
+    Ability = STALWART
+    Nature = MODEST
+    IV = 31
+Pokemon = KLINGKLANG,70
+    Moves = GEARGRIND,WILDCHARGE,THUNDERWAVE,SHIFTGEAR
+    Ability = CLEARBODY
+    Nature = ADAMANT
+    IV = 31
+Pokemon = MAGNEZONE,71
+    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,THUNDERWAVE
+    Ability = STURDY
+    Nature = MODEST
+    IV = 31
+Pokemon = REVAVROOM,72
+    Moves = GUNKSHOT,IRONHEAD,HIGHHORSEPOWER,SHIFTGEAR
+    Ability = FILTER
+    Item = AIRBALLOON
+    Nature = ADAMANT
+    IV = 31
+#-------------------------------
+[ENGINEER,Varek,200]
+LoseText = Cable's clear, line's yours. Don't trip the tension winch.
+Pokemon = DURALUDON,67
+    Moves = FLASHCANNON,DRAGONPULSE,THUNDERBOLT,BODYPRESS
+    Ability = STALWART
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = KLINGKLANG,68
+    Moves = GEARGRIND,WILDCHARGE,THUNDERWAVE,SHIFTGEAR
+    Ability = CLEARBODY
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = MAGNEZONE,69
+    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,THUNDERWAVE
+    Ability = STURDY
+    Nature = MODEST
+    IV = 0
+    EV = 0
+Pokemon = REVAVROOM,70
+    Moves = GUNKSHOT,IRONHEAD,HIGHHORSEPOWER,SHIFTGEAR
+    Ability = FILTER
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+#-------------------------------
+[COOLTRAINER_M,Ronan]
+LoseText = Sharp pace. You'll take Antumbra's crypts in stride.
+Pokemon = TYRANITAR,69
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = LUMBERRY
+    Nature = ADAMANT
+    IV = 15
+Pokemon = NOIVERN,69
+    Moves = BOOMBURST,DRAGONPULSE,FLAMETHROWER,HURRICANE
+    Ability = INFILTRATOR
+    Nature = TIMID
+    IV = 15
+Pokemon = CONKELDURR,70
+    Moves = DRAINPUNCH,MACHPUNCH,KNOCKOFF,FACADE
+    Ability = GUTS
+    Item = FLAMEORB
+    Nature = ADAMANT
+    IV = 15
+Pokemon = EXCADRILL,71
+    Moves = EARTHQUAKE,IRONHEAD,ROCKSLIDE,SWORDSDANCE
+    Ability = SANDRUSH
+    Nature = ADAMANT
+    IV = 15
+#-------------------------------
+[COOLTRAINER_M,Ronan,100]
+LoseText = Sharp pace. You'll take Antumbra's crypts in stride.
+Pokemon = TYRANITAR,70
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = LUMBERRY
+    Nature = ADAMANT
+    IV = 31
+Pokemon = NOIVERN,70
+    Moves = BOOMBURST,DRAGONPULSE,FLAMETHROWER,HURRICANE
+    Ability = INFILTRATOR
+    Nature = TIMID
+    IV = 31
+Pokemon = CONKELDURR,71
+    Moves = DRAINPUNCH,MACHPUNCH,KNOCKOFF,FACADE
+    Ability = GUTS
+    Item = FLAMEORB
+    Nature = ADAMANT
+    IV = 31
+Pokemon = EXCADRILL,72
+    Moves = EARTHQUAKE,IRONHEAD,ROCKSLIDE,SWORDSDANCE
+    Ability = SANDRUSH
+    Nature = ADAMANT
+    IV = 31
+#-------------------------------
+[COOLTRAINER_M,Ronan,200]
+LoseText = Sharp pace. You'll take Antumbra's crypts in stride.
+Pokemon = TYRANITAR,68
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = NOIVERN,68
+    Moves = BOOMBURST,DRAGONPULSE,FLAMETHROWER,HURRICANE
+    Ability = INFILTRATOR
+    Nature = TIMID
+    IV = 0
+    EV = 0
+Pokemon = CONKELDURR,69
+    Moves = DRAINPUNCH,MACHPUNCH,KNOCKOFF,FACADE
+    Ability = GUTS
+    Nature = ADAMANT
+    IV = 0
+    EV = 0
+Pokemon = EXCADRILL,70
+    Moves = EARTHQUAKE,IRONHEAD,ROCKSLIDE,SWORDSDANCE
+    Ability = SANDRUSH
+    Nature = ADAMANT
+    IV = 0
+    EV = 0

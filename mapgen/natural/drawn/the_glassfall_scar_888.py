@@ -5,6 +5,9 @@ One stone in the dark is clean.  There are eight people round it, and that's all
 Who's here: very little, and it keeps its voice down.  A Drifloon that somebody tied to a table for a minute.
 Small places: the hollow behind the wave, where Edda's people keep what they carry; the basin, half of it gone the colour of the glass; the choir's stand; the bell; the street out, shut; and the roofs of the next street down, where
 they've got the washing out.
+What it's built of: it's a street of Lower Crownhaven, and it was nobody's in particular.  The same pale stone houses with arched windows as the rest of the lower town, two of them with the curtains still as they were; a garden wall
+that the wave went through; and over the edge of the square the roofs of the street below, purple and slate and stone, where they've had ten years to get used to it.
+Its own building: the house that isn't there.
 0 the square; the wall 5, the wave 3 and 6 where it came over."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -49,8 +52,10 @@ put = lambda *q: [h.put(n, x, y) for n, x, y in q]
 put(('lm_fixed0', 17, 20), ('lm_fixed1', 21, 20), ('lm_fixed2', 15, 22), ('lm_fixed3', 23, 22), ('lm_fixed4', 18, 24), ('lm_fixed5', 21, 24), ('lm_fixed6', 13, 23), ('lm_fixed7', 26, 23))
 h.tile('lm_pave0', (19, 21))
 # ---- shut up for ten years; and the roofs of the next street down
-h.house('lb_l4a_d', 33, 13); h.house('lb_l3a_d', 36, 13); h.knock = [(33, 13), (36, 13)]
-put(('lb_l5d_d', 9, 35), ('lb_l5c_d', 14, 35), ('lb_l6b_d', 19, 35), ('lb_l3b_d', 25, 35), ('lb_l5a_d', 31, 35), ('lb_l4b_d', 36, 35), ('pf_barricade', 28, 35), ('hb_post1', 30, 34))
+h.house('mz3', 31, 13); h.house('mz5', 36, 13); h.knock = [(31, 13), (36, 13)]
+put(('mz0', 9, 35), ('dp63', 16, 35), ('dp88', 21, 35), ('mz2', 31, 35), ('mz5', 37, 35), ('pf_barricade', 28, 35), ('hb_post1', 30, 34), ('hb_washline', 27, 36))
+h.raws += [(0, x, y, PALE_) for x, y in [(x, y) for x in (33, 34, 35) for y in range(8, 14)] + [(x, y) for x in range(9, 40) for y in (35, 36, 37) if h.c[y, x] == '=']]      # the paving goes on under the eaves
+h.knock += [(x, 35) for x in range(9, 40) if x not in (28, 29)]                                       # and nobody climbs down onto them
 # ---- the Festival, on the side it didn't reach
 put(('vb_bell', 31, 28), ('hb_lamp2', 18, 28), ('hb_lamp2', 25, 28), ('pf_p_laundry', 19, 28), ('pf_p_laundry', 22, 28), ('hb_tables', 20, 30), ('pf_p_awning', 20, 30), ('hb_fishstall', 24, 30), ('gl_tables', 35, 28), ('hb_dyeline', 15, 32), ('hb_banner', 30, 31))
 h.tile('pf_bill0', (24, 24), (28, 28)); h.tile('pf_bill1', (25, 26))                                   # what the usher was holding; some of it got away
@@ -58,12 +63,12 @@ put(('nt_sapling', 37, 14), ('nt_sapling', 22, 33), ('nt_sapling', 32, 33), ('nt
 # ---- the choir's stand, what there is of it
 h.planks(14, 24, 16, 25); h.tile('nt_rocks_s0', (17, 24), (13, 26)); h.tile('nt_rocks_s2', (16, 26))
 # ---- a house that was in the way
-for x, y, n in ((16, 6, 'cw_top'), (16, 7, 'cw_face'), (16, 8, 'cw_base'), (17, 7, 'cw_top'), (17, 8, 'cw_base'), (18, 8, 'cw_base'), (21, 7, 'cw_top'), (21, 8, 'cw_base')): h.tile(n, (x, y))
+put(('stw_wall_ruin', 15, 7), ('stw_rubble', 23, 8))
 h.tile('nt_rocks_s1', (19, 8), (20, 9)); h.tile('nt_rocks_s2', (18, 9))
 # ---- what Edda's people keep behind the wave, where nobody at the gate can see it
 put(('hb_crates4', 6, 10), ('hb_barrel', 4, 12), ('pf_lantern', 12, 9), ('hb_boxes', 9, 15), ('hb_keg', 10, 14), ('sh_crates', 36, 22), ('hb_keg', 35, 22))
 # ---- lumps of it that were thrown out ahead; and what's left of the corner house, where it went on down into the town
-put(('gd_spire_rose', 27, 19), ('gd_spire_rose', 30, 23), ('gd_spire_rose', 7, 15), ('ak_boulder', 0, 28), ('ak_rock2', 0, 33), ('ak_rock2', 5, 35))
+put(('cr_purple_t', 27, 19), ('cr_pink_t', 28, 20), ('cr_pink_c', 27, 21), ('cr_pink_t', 30, 24), ('cr_purple_t', 31, 23), ('cr_purple_c', 31, 25), ('cr_purple_t', 7, 15), ('cr_pink_e', 8, 16), ('cr_purple_c', 7, 17), ('ak_boulder', 0, 28), ('ak_rock2', 0, 33), ('ak_rock2', 5, 35))
 put(('pf_signpost', 33, 18))
 L = h.life
 L('DRIFLOON', 21, 32, 'stands', face='down', turns=False, why='somebody tied it to the table for a minute and went to look at the lights')

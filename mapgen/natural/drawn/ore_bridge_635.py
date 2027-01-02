@@ -41,7 +41,14 @@ for x in range(10, 39):
     h.raws += [(1, x, 14, TIES)]
     if not 20 <= x <= 26: h.raws += [(2, x, 12, TRUSS)] + ([] if x in (29, 30) else [(2, x, 18, TRUSS)])
 for x in range(20, 27):
-    h.raws += [(0, x, 12, PAVE), (1, x, 12, 0), (2, x, 12, 0), (2, x, 11, T('qy_rail_m')), (0, x, 18, PAVE), (1, x, 18, 0), (2, x, 18, T('cw_top')), (0, x, 19, T('cw_face')), (1, x, 19, 0), (0, x, 20, T('cw_face')), (1, x, 20, 0), (2, x, 21, T('cw_base'))]
+    h.raws += [(0, x, 12, PAVE), (1, x, 12, 0), (2, x, 12, 0), (0, x, 18, PAVE)]
+# the pier itself, in white stone, rounded on the side the river leaves by, and a parapet on the side it comes at
+def st(n, c, r, x, y, under=None, z=1): h.raws.extend(([] if under is None else [(0, x, y, under)]) + ([(1, x, y, max(K.STAMPS[n]['layers'][q][r][c] for q in range(3))), (2, x, y, 505)] if z == 1 else [(2, x, y, max(K.STAMPS[n]['layers'][q][r][c] for q in range(3)))]))
+RIVER = RC.vauto('rejuvenation', 'Still water', 0)
+for x, c in zip(range(20, 27), (0, 1, 2, 2, 2, 3, 4)):
+    st('stw_wall_m', 0, 0, x, 11, RIVER)
+    for j in (1, 2, 3, 4): st('stw_bastion', c, j, x, 17 + j, PAVE if j == 1 else RIVER)
+for j in (2, 3, 4): st('stw_bastion', 5, j, 27, 17 + j, z=2)
 # ---- the line: over the deck, across the end of the road and into the buffers.  This is as far as iron goes
 for x in range(39, 48): h.raws.append((2, x, 14, TIES))
 h.raws += [(2, 9, 14, T('cv_rail_se')), (2, 9, 15, T('cv_rail_v')), (2, 9, 16, T('cv_rail_v')), (2, 9, 17, T('cv_rail_v'))]; h.tile('cv_cart', (9, 18)); h.tile('cv_rail_end', (9, 19))

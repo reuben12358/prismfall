@@ -243,7 +243,17 @@ module Prismfall
       return WORDS[who][w[:deed]] || WORDS[who][:hello] if !w[:via]
       foe = (TIES[who][w[:via]] || 0) < 0
       lines = HEARSAY[who][foe ? "foe_#{w[:tone]}".to_sym : w[:tone]] || HEARSAY[who][:respect]
-      return lines.map { |t| t.gsub("{1}", short(w[:via])).gsub("{2}", HEARD[w[:deed]]) }
+      return lines.map { |t| t.gsub("{1}", short(w[:via])).gsub("{2}", told_by(w[:via], HEARD[w[:deed]])) }
+    end
+
+    # Somebody passing on what you did to them doesn't say their own name ("Reid told me you covered for him").
+    HE  = %i[REID VEX HOLLIS KAITO HARLAN ROMAN ORIN MAGNUS BASTIAN].freeze
+    SHE = %i[ILANA JUNO ASTRID ANJA MILA TAMSIN MAREN SIGRUN].freeze
+    def told_by(via, text)
+      sub, obj, own = HE.include?(via) ? %w[he him his] : SHE.include?(via) ? %w[she her her] : nil
+      return text if !sub
+      me = Regexp.escape(short(via))
+      return text.sub(/\A#{me}\b(?!')/, sub).gsub(/\b#{me}'s\b/, own).sub(/\byou and #{me}\b/, "you and #{sub}").gsub(/\b#{me}\b/, obj)
     end
 
     def short(who); return PEOPLE[who][:says].sub(/\A(Captain|Prof\.|Champion|Ember-Marshal|Flood-Marshal) /, ""); end

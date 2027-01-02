@@ -314,7 +314,7 @@
 555	552	Dyers' Ford Den
 556	566	Spinners' Rise Fernhole
 557	561	Gullcry Cliffs Ice Hole
-558	565	Gullcry Caves Ice Hole
+558	565	The Standing Wave
 559	562	Rimewood Burrow
 560	0	Frostflat Causeway
 561	0	Gullcry Cliffs
@@ -323,7 +323,7 @@
 564	561	Gullcry Caves
 565	564	Gullcry Caves B1F
 566	0	Spinners' Rise
-567	564	Gullcry Caves Icefall
+567	564	Gullcry Icefall
 568	560	The Rehearsal
 569	570	Frostwick Storm Waystation
 570	0	Frostwick
@@ -365,24 +365,24 @@
 606	613	Temple of the Noon Sun
 607	581	Icefall Locks Den
 608	180	The Lowlight (Shattered)
-609	601	Rib Road Dune Grotto
+609	601	The Dry Lantern
 610	0	Copperdune
 611	610	Copperdune Pokémon Center
 612	0	The Crownland Mainline
 613	0	Sunbleach Flats
 614	605	Static Tunnels Rootway
-615	604	Static Tunnels Grotto
-616	600	Brass Dunes Rootway
-617	601	Rib Road Sunken Cellar
+615	604	First Class
+616	600	Lost Property
+617	601	The Gizzard
 618	605	Static Tunnels Den
-619	604	Static Tunnels Hollow
+619	604	The Sandglass
 620	0	The Marrow Road
 621	630	The Leach Canyons
 622	620	Marrow Road Sunken Cellar
 623	621	Leach Canyons Burrow
 624	620	Ossuary of Dunes
 625	624	Ossuary of Dunes - Script Vault
-626	624	Ossuary of Dunes Glyph Hollow
+626	624	The Spoiled Letters
 627	620	Marrow Road Bone Hole
 628	620	Sinkfield
 629	621	Leach Canyons Rootway
@@ -395,21 +395,21 @@
 636	624	Ossuary of Dunes Dune Grotto
 637	620	Marrow Road Sand Den
 638	621	Leach Canyons Fernhole
-639	640	Leechman's Walk Sump
+639	640	The Cutters' Sump
 640	220	Leechman's Walk
 641	650	Lake Sallow
 642	641	Lake Sallow Burrow
-643	644	Miasma Caverns Soot Cellar
+643	644	The Soot Cellar
 644	640	Miasma Caverns
 645	644	Miasma Caverns B1F
 646	645	Miasma Caverns Rust Hollow
 647	641	Lake Sallow Den
 648	220	The Weeping Fen
-649	644	Miasma Caverns Sump
+649	644	The Swallet
 650	240	Scaldwater
 651	650	Scaldwater Pokémon Center
 652	243	The Pyre Road
-653	640	Leechman's Walk Rat Run
+653	640	The Coil
 654	645	Miasma Caverns Gutter Hole
 655	641	Lake Sallow Grotto
 656	661	Ironway Grotto
@@ -433,7 +433,7 @@
 674	662	Cinderglass Barrens Dune Grotto
 675	660	Ashmarch Brand Den
 676	665	Cinderhorn Brand Den
-677	682	Royal Chase Rootway
+677	682	The Lick
 678	681	Prism Falls Hollow
 679	680	Rootdeep Hollow
 680	690	The Rootdeep
@@ -463,14 +463,14 @@
 704	701	Frostfang Pass
 705	704	Frostfang Pass 2F
 706	705	Frostfang Pass Icefall
-707	704	Frostfang Pass Ice Hole
+707	704	The Marble
 708	294	The Bride Grove
-709	705	Frostfang Pass Drift Hollow
+709	705	Top Step
 710	701	Snowbriar
 711	710	Snowbriar Pokémon Center
 712	303	The Whalebone Road
-713	704	Frostfang Pass Rime Grotto
-714	705	Frostfang Pass Frost Den
+713	704	The Ballroom
+714	705	The Whistle
 719	772	Back Shortly
 720	304	The Thane's Sled-Road
 721	720	The Mast Glacier
@@ -548,14 +548,14 @@
 793	780	Jawbone Ridge Glyph Hollow
 794	783	Duneholt Undersands Glyph Hollow
 795	785	Darkglass Mine Glyph Hollow
-796	781	Hindmoor Gloam Cut
+796	781	The Shepherd's Howff
 797	784	Darkglass Mine Bone Hole 2
 798	780	Jawbone Ridge Dune Grotto
 799	783	Duneholt Undersands Sunken Cellar
 800	380	The Noonless Road
 801	400	The Slag Mesa
 802	785	Darkglass Mine Sand Den 2
-803	781	Hindmoor Dusk Hole
+803	781	The Waiting House
 804	380	Barrow of the Wardens
 805	804	Barrow Sanctum
 806	805	Giratina's Reverse Depths
@@ -566,12 +566,12 @@
 811	400	The Smokestack Parade
 812	783	Duneholt Undersands Dune Grotto
 813	785	Darkglass Mine Glyph Hollow 3
-814	781	Hindmoor Wraith Den
+814	781	Under the Planks
 815	784	Darkglass Mine Sunken Cellar 2
 816	806	Giratina's Reverse Dusk Hole
 817	801	Slag Mesa Burrow
 818	805	Barrow Sanctum Veil Hollow
-819	804	Barrow of the Wardens Shade Grotto
+819	804	The Tide Stair
 820	832	The Hanging Stair
 821	820	The Drownings
 822	821	Under the Drownings

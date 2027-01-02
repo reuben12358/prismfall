@@ -318,7 +318,7 @@ module PrismfallMaps
     555 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Dyers' Ford Den
     556 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Spinners' Rise Fernhole
     557 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Gullcry Cliffs Ice Hole
-    558 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Gullcry Caves Ice Hole
+    558 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # The Standing Wave
     559 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Rimewood Burrow
     560 => { :bgm => "Route - Borderlands", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # Frostflat Causeway
     561 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # Gullcry Cliffs
@@ -327,7 +327,7 @@ module PrismfallMaps
     564 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 65 },   # Gullcry Caves
     565 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 70 },   # Gullcry Caves B1F
     566 => { :bgm => "Route - Elowen", :bgs => "" },   # Spinners' Rise
-    567 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Gullcry Caves Icefall
+    567 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Gullcry Icefall
     568 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Rehearsal
     569 => { :bgm => "Town - Isenmar", :bgs => "" },   # Frostwick Storm Waystation
     570 => { :bgm => "Town - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 50, :rain => true },   # Frostwick
@@ -369,24 +369,24 @@ module PrismfallMaps
     606 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Temple of the Noon Sun
     607 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Icefall Locks Den
     608 => { :bgm => "Route - Antumbra", :bgs => "Glassfall Bleed", :bgs_volume => 75, :rain => true },   # The Lowlight (Shattered)
-    609 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Rib Road Dune Grotto
+    609 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # The Dry Lantern
     610 => { :bgm => "Town - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 35 },   # Copperdune
     611 => { :bgs => "" },   # Copperdune Pokémon Center
     612 => { :bgm => "Route - Borderlands", :bgs => "Machinery - Zenith", :bgs_volume => 45 },   # The Crownland Mainline
     613 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 50 },   # Sunbleach Flats
     614 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Static Tunnels Rootway
-    615 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Static Tunnels Grotto
-    616 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Brass Dunes Rootway
-    617 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Rib Road Sunken Cellar
+    615 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # First Class
+    616 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Lost Property
+    617 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # The Gizzard
     618 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Static Tunnels Den
-    619 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Static Tunnels Hollow
+    619 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # The Sandglass
     620 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 55 },   # The Marrow Road
     621 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # The Leach Canyons
     622 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Marrow Road Sunken Cellar
     623 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Leach Canyons Burrow
     624 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 40 },   # Ossuary of Dunes
     625 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Ossuary of Dunes - Script Vault
-    626 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Ossuary of Dunes Glyph Hollow
+    626 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # The Spoiled Letters
     627 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Marrow Road Bone Hole
     628 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70 },   # Sinkfield
     629 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Leach Canyons Rootway
@@ -399,21 +399,21 @@ module PrismfallMaps
     636 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Ossuary of Dunes Dune Grotto
     637 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Marrow Road Sand Den
     638 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Leach Canyons Fernhole
-    639 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Leechman's Walk Sump
+    639 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # The Cutters' Sump
     640 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 50, :rain => true },   # Leechman's Walk
     641 => { :bgm => "Route - Borderlands", :bgs => "" },   # Lake Sallow
     642 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Lake Sallow Burrow
-    643 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Miasma Caverns Soot Cellar
+    643 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # The Soot Cellar
     644 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Miasma Caverns
     645 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Miasma Caverns B1F
     646 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Miasma Caverns Rust Hollow
     647 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Lake Sallow Den
     648 => { :bgm => "Mood - Mystery", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # The Weeping Fen
-    649 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Miasma Caverns Sump
+    649 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # The Swallet
     650 => { :bgm => "Town - Ashkaar", :bgs => "" },   # Scaldwater
     651 => { :bgs => "" },   # Scaldwater Pokémon Center
     652 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Pyre Road
-    653 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Leechman's Walk Rat Run
+    653 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # The Coil
     654 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Miasma Caverns Gutter Hole
     655 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Lake Sallow Grotto
     656 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Ironway Grotto
@@ -437,7 +437,7 @@ module PrismfallMaps
     674 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Cinderglass Barrens Dune Grotto
     675 => { :bgm => "Dungeon - Deep", :bgs => "Lava - Ashkaar", :bgs_volume => 80, :rain => true },   # Ashmarch Brand Den
     676 => { :bgm => "Dungeon - Deep", :bgs => "Lava - Ashkaar", :bgs_volume => 80, :rain => true },   # Cinderhorn Brand Den
-    677 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Royal Chase Rootway
+    677 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # The Lick
     678 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Prism Falls Hollow
     679 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Rootdeep Hollow
     680 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # The Rootdeep
@@ -467,14 +467,14 @@ module PrismfallMaps
     704 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Frostfang Pass
     705 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Frostfang Pass 2F
     706 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Frostfang Pass Icefall
-    707 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Frostfang Pass Ice Hole
+    707 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # The Marble
     708 => { :bgm => "Mood - Mystery", :bgs => "Gossamer Deepwood", :bgs_volume => 45, :rain => true },   # The Bride Grove
-    709 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Frostfang Pass Drift Hollow
+    709 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Top Step
     710 => { :bgm => "Town - Isenmar", :bgs => "" },   # Snowbriar
     711 => { :bgs => "" },   # Snowbriar Pokémon Center
     712 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # The Whalebone Road
-    713 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Frostfang Pass Rime Grotto
-    714 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Frostfang Pass Frost Den
+    713 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # The Ballroom
+    714 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # The Whistle
     719 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Back Shortly
     720 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # The Thane's Sled-Road
     721 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 60, :rain => true },   # The Mast Glacier
@@ -552,14 +552,14 @@ module PrismfallMaps
     793 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Jawbone Ridge Glyph Hollow
     794 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Duneholt Undersands Glyph Hollow
     795 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Darkglass Mine Glyph Hollow
-    796 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Hindmoor Gloam Cut
+    796 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # The Shepherd's Howff
     797 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Darkglass Mine Bone Hole 2
     798 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Jawbone Ridge Dune Grotto
     799 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Duneholt Undersands Sunken Cellar
     800 => { :bgm => "Route - Antumbra", :bgs => "Wind - Isenmar", :bgs_volume => 50, :rain => true },   # The Noonless Road
     801 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # The Slag Mesa
     802 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Darkglass Mine Sand Den 2
-    803 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Hindmoor Dusk Hole
+    803 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # The Waiting House
     804 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Barrow of the Wardens
     805 => { :bgm => "Dungeon - Ruins", :bgs => "Glassfall Bleed", :bgs_volume => 60 },   # Barrow Sanctum
     806 => { :bgm => "Route - Antumbra", :bgs => "Glassfall Bleed", :bgs_volume => 75 },   # Giratina's Reverse Depths
@@ -570,12 +570,12 @@ module PrismfallMaps
     811 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # The Smokestack Parade
     812 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Duneholt Undersands Dune Grotto
     813 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Darkglass Mine Glyph Hollow 3
-    814 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Hindmoor Wraith Den
+    814 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Under the Planks
     815 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Darkglass Mine Sunken Cellar 2
     816 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Giratina's Reverse Dusk Hole
     817 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Slag Mesa Burrow
     818 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Barrow Sanctum Veil Hollow
-    819 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Barrow of the Wardens Shade Grotto
+    819 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # The Tide Stair
     820 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 60 },   # The Hanging Stair
     821 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 70 },   # The Drownings
     822 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 75 },   # Under the Drownings

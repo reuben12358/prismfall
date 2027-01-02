@@ -1,0 +1,7 @@
+# Who lives on map 567.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CUBCHOO, at: [19, 22], does: stands, path: [], face: up, shy: 3, why: "by the door, licking the wall.  It's watched the Snom and thinks that's how it's done"}
+- {who: SNOM, at: [5, 19], does: sleeps, path: [], face: left, shy: 3, why: "ate this far, found something in the ice that wasn't ice, and went to sleep beside it full"}
+- {who: SNOM, at: [13, 15], does: stands, path: [], face: down, shy: 3, why: "eating south.  There's about one bite of ice left between it and the next one, and neither of them knows"}
+- {who: SNOM, at: [13, 17], does: stands, path: [], face: up, shy: 3, why: "eating north, towards it"}
+- {who: SNOM, at: [27, 17], does: stands, path: [], face: down, shy: 3, why: "the one that keeps the east side open, on its own, and is behind"}
+- {who: FROSMOTH, at: [17, 5], does: flies, path: [[17, 5], [19, 5], [18, 4], [15, 5]], face: down, shy: 3, why: "ate the first way through, years back.  She can't eat it now she's got wings, so she goes round under the vents and watches the young ones do it wrong"}

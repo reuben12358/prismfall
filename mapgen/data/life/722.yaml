@@ -1,0 +1,7 @@
+# Who lives on map 722.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SWELLOW, at: [15, 11], does: stands, path: [], face: down, shy: 3, turns: false, why: "on the nest she built on top of the counterweight.  She's been up and down the mountain with it forty times a day since the spring"}
+- {who: TAILLOW, at: [13, 12], does: stands, path: [], face: right, shy: 3, why: "hatched on the weight: it's never known the floor to keep still"}
+- {who: TAILLOW, at: [15, 12], does: stands, path: [], face: up, shy: 3, why: "the other one"}
+- {who: SWELLOW, at: [15, 20], does: flies, path: [[15, 20], [15, 16], [16, 12]], face: down, shy: 3, why: "the other parent, in at the door and over the rail with something for them"}
+- {who: NOIBAT, at: [20, 20], does: flies, path: [[20, 20], [21, 21], [19, 21]], face: down, shy: 3, why: "round and round over the sump, listening to it drip"}
+- {who: MINIOR, at: [10, 20], does: sleeps, path: [], face: down, shy: 3, why: "came in through the roof one night.  Nobody's reported that either"}

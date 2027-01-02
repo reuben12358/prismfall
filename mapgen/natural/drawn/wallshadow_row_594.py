@@ -5,6 +5,9 @@ comes: on the wall's side the strips are lavender and flax and clover, that can 
 Who lives here: whatever pulls, follows a plough, robs a barn or sleeps in one.  Skiddo have the ledges of the wall, where nobody can tithe them.
 The small places: the inn at the Four Ways; the tithe barn, with its queue; ten ricks in a line and the tenth on a wagon; the strip nobody works any more, gone to poppies, with a stone in it; the way in
 that somebody bricked up.
+What it's built of: the Crown's two buildings are stone, the white of the wall itself: the gate, with a flat arch over the road, and the stones it's bricked the old way up with.  Everything else is timber and
+tile and belongs to whoever owes the Crown for it: a tithe barn bigger than the chapel, a tall granary with a long shed by it, the inn, and a barley farmer under a roof the colour of his barley.
+Its own building: the tithe barn.  It's the biggest thing on the Row, and it's for other people's corn.
 0 the farms, 1 to 7 the Crownwall."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -69,25 +72,28 @@ def bloom(k, *at): h.tile((4939, 4941, 5639)[k], *at)
 def tree(n, *at):
     for x, y in at: h.tree(n, x, y)
 # ---- the gate in the wall
-put(('gt_tower', 37, 11), ('gt_tower', 48, 11), ('pf_barricade', 40, 8), ('pf_barricade', 46, 8))
+put(('stw_tower_round', 38, 12), ('stw_tower_round', 48, 12), ('pf_barricade', 40, 8), ('pf_barricade', 46, 8))
+A_ = [max(l[r][c] for l in K.STAMPS['stw_arch_flat']['layers']) for r in (0, 1) for c in (0, 1, 2, 2, 2, 2, 3, 4)]                # the arch over the road, tower to tower, as wide as the road and its two verges
+h.raws += [(2, 40 + i % 8, 12 + i // 8, t) for i, t in enumerate(A_)]
 # ---- the Four Ways: the inn, its stable yard, the well at the crossing, the signpost with one arm too many
 h.house('sh_inn', 13, 38); put(('pf_signpost', 26, 44), ('pf_well', 28, 33), ('wr_supply', 6, 37), ('hb_barrels', 22, 36), ('hb_barrel2', 9, 37), ('pf_wlamp', 22, 38), ('pf_hayrick', 6, 34)); bloom(0, (18, 39), (20, 39)); bloom(2, (21, 39))
 # ---- the tithe barn, and the queue at it
-h.house('wh_b', 53, 32); put(('pf_wagon', 57, 33), ('wr_supply', 60, 36), ('wr_sacks', 50, 33), ('wr_sacks', 51, 33), ('wr_sacks', 50, 34), ('wr_tally', 57, 30), ('hb_crates4', 46, 31)); tree('tr_oak', (49, 26), (57, 21))
+h.house('mm18', 53, 32); put(('pf_wagon', 58, 33), ('wr_supply', 60, 36), ('wr_sacks', 50, 33), ('wr_sacks', 51, 33), ('wr_sacks', 50, 34), ('wr_tally', 58, 30), ('hb_crates4', 46, 31)); tree('tr_oak', (49, 26), (57, 21))
 # ---- the other one, which is full, and the field across the road where ten ricks stood: nine do, and the tenth's on its way over
-h.house('wh_d', 86, 33); h.house('wh_c', 93, 33); put(('sh_crates', 97, 32), ('wr_sacks', 84, 34), ('wr_sacks', 83, 34), ('hb_barrel2', 90, 32), ('pf_wagon', 83, 45))
+h.house('mm20', 86, 33); h.house('dp80', 94, 32); put(('sh_crates', 98, 32), ('wr_sacks', 84, 34), ('wr_sacks', 83, 34), ('hb_barrel2', 90, 33), ('pf_wagon', 83, 45))
 put(*(('pf_hayrick', x, y) for x, y in ((87, 49), (88, 51), (90, 53), (91, 55), (92, 57), (94, 59), (95, 61), (97, 63), (98, 65))))
 # ---- the barley farmer's
-h.house('new_cot', 72, 49); put(('pf_well', 66, 48), ('hb_washline', 64, 51), ('hb_barrel', 76, 49), ('nt_log', 77, 52), ('hb_cask', 68, 50)); bloom(1, (70, 50), (74, 50)); bloom(2, (69, 50), (75, 50))
+h.house('dp45', 72, 49); put(('pf_well', 66, 48), ('hb_washline', 64, 51), ('hb_barrel', 76, 49), ('nt_log', 77, 52), ('hb_cask', 68, 50)); bloom(1, (70, 50), (74, 50)); bloom(2, (69, 50), (75, 50))
 tree('tr_oak', (79, 55), (72, 68), (71, 61)); put(('nt_reed1', 61, 57), ('nt_reed1', 70, 58), ('nt_reed1', 69, 59), ('x_boulder_grey', 67, 69))
 # ---- the strip nobody works, and the stone in it
 put(('pf_roadstone', 99, 53)); bloom(1, (98, 54), (100, 54)); bloom(0, (98, 55), (99, 55), (100, 55))
-# ---- the chapel at Southgate: two yews, a bell in a frame, four headstones
-h.house('lb_gate', 108, 55); put(('vb_bell', 104, 60), ('pf_shrine', 113, 53), ('pf_stonebench', 109, 60)); tree('tr_pine2', (102, 54), (112, 51))
-for x, k in ((104, 0), (106, 1), (108, 1), (111, 0)): h.tile((673, 672)[k], (x, 48)); h.tile((681, 680)[k], (x, 49))
-bloom(0, (107, 49), (110, 49)); bloom(2, (105, 49))
+# ---- the chapel at Southgate: two yews, a bell in a frame, and the churchyard with four in it, on the side the sun gets to
+h.house('dp64', 108, 55); SIGNS = {'Southgate Chapel Window': (109, 55)}                  # the window's next to the door now
+put(('vb_bell', 104, 60), ('pf_shrine', 113, 53), ('pf_stonebench', 109, 60)); tree('tr_pine2', (102, 54), (112, 51))
+for x, y, k in ((104, 50, 0), (106, 50, 1), (104, 53, 1), (106, 53, 0)): h.tile((673, 672)[k], (x, y)); h.tile((681, 680)[k], (x, y + 1))
+bloom(0, (105, 51), (103, 54)); bloom(2, (105, 54))
 # ---- the way in, bricked up
-put(('pf_minemouth', 73, 14)); h.last = [(74, 15, K.P1('cw_face')), (74, 16, K.P1('cw_face'))]; h.tile('nt_rocks_s1', (72, 17)); h.tile('nt_rocks_s2', (77, 17))
+put(('pf_minemouth', 73, 14)); h.last = [(74, 15 + r, max(l[1 + r][0] for l in K.STAMPS['stw_wall_m']['layers'])) for r in (0, 1)]; h.tile('nt_rocks_s1', (72, 17)); h.tile('nt_rocks_s2', (77, 17))
 # ---- back in a month: the heap of stone has been there since spring, and so has what lives in it
 put(('pf_barricade', 145, 21), ('pf_barricade', 144, 24), ('wr_supply', 146, 25), ('nt_rocks_s0', 141, 21), ('nt_rocks_s2', 142, 21), ('nt_rocks_s1', 140, 21), ('wr_sandbags', 143, 21)); bloom(0, (145, 23), (141, 24)); bloom(1, (147, 22))
 # ---- the road's own things

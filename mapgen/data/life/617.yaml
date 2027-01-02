@@ -1,0 +1,5 @@
+# Who lives on map 617.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SANDSHREW, at: [8, 18], does: sleeps, path: [], face: down, shy: 3, why: "curled up in the corner of the heap, passing for one of them.  It has been for a long time"}
+- {who: KLAWF, at: [12, 14], does: stands, path: [], face: down, shy: 3, turns: false, why: "knows one of these is good to eat, and is trying them in order"}
+- {who: ROCKRUFF, at: [9, 12], does: walks, path: [[12, 12]], face: right, shy: 3, why: "buried something under one of them and has forgotten which colour"}
+- {who: BALTOY, at: [17, 16], does: stands, path: [], face: left, shy: 3, why: "looking down at the only other things in the desert that are round all the way.  Has not got up the nerve"}

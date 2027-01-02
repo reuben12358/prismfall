@@ -886,7 +886,7 @@ events:
         who: Nyx
         route: [turn_left, wait 6, turn_down]
         wait: true
-    - '\pf[NYX,smug,,Nyx]Nyx: Oh, I''m not on the table, darling. I''m in the gallery.'
+    - '\pf[NYX,smug,,Nyx]Nyx: Oh, I''m not on the table. I''m in the gallery.'
     - 'Nyx: Underveil isn''t seated. It just attends.'
     - 'Hollis: Gloaming.'
     - '\pf[CELESTINE,happy,,Celestine]Celestine: Present. I''m always present. That''s rather the problem with me.'

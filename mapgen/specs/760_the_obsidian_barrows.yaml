@@ -358,4 +358,37 @@ events:
     cond:
       var: [STORY_CHAPTER, 13]
   story: optional_areas
+- type: trainer
+  name: RB Road Marenne
+  at: [39, 29]
+  sprite: trainer_CHANNELER
+  dir: up
+  sight: 3
+  trainer: [CHANNELER, Marenne]
+  intro: Walk softly between the barrow stones. The embers here answer every footstep.
+  after: Keep to the basalt ridge south if you're bound for Spinefall.
+  field: INVERSE
+  story: story_reboot_ch13_road
+- type: trainer
+  name: RB Road Torben
+  at: [34, 50]
+  sprite: trainer_HIKER
+  dir: right
+  sight: 3
+  trainer: [HIKER, Torben]
+  intro: Barrow slate cuts boots to ribbons! Let's see if your team holds better leather.
+  after: My pack-donkey won't go past Yesterday's Road. Smart beast.
+  field: INVERSE
+  story: story_reboot_ch13_road
+- type: trainer
+  name: RB Road Hettie
+  at: [45, 38]
+  sprite: trainer_HEXMANIAC
+  dir: up
+  sight: 3
+  trainer: [HEXMANIAC, Hettie]
+  intro: Did you hear the bell ring before you crossed the stile? It wasn't the cathedral.
+  after: Antumbra keeps its echoes stacked neat, if you don't kick the cairns.
+  field: INVERSE
+  story: story_reboot_ch13_road
 raw: data/raw/760.npy

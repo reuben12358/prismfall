@@ -275,12 +275,27 @@ replaced or cleared with their authors before any release.
 
 ---
 
-## Original CC0 Sound Effects, OST & Voice Blips (`audio/gemini_cc0/`)
+## Original CC0 Sound Effects, Field-Audio BGS, OST & Voice Blips (`audio/gemini_cc0/`)
 - **Prismfall Original OST (CC0 1.0):** `Battle - Kestrel Unbound.ogg` (v13 8-movement non-repetitive 3:12 / 190 BPM F minor → G minor epic built on real `MuseScore_General_Full.sf3` stems + live GM Power Drum Kit; `SEAM QA: ALL OK`) and `Mood - Kestrel Dawn.ogg`.
-- **Rival Kestrel Official Theme (K1–K4, Fan Remix Credit):** `Battle - Kestrel.ogg` — *Pokémon Gold/Silver/Crystal: Rival Silver (v.II) Remix* by **GlitchxCity** (non-commercial Pokémon fangame tribute; mastered to `-13.6 LUFS` / `-4.2 dBTP` seamless OGG; all original composition credit to Junichi Masuda / Game Freak and remix credit to GlitchxCity).
-- **Prismfall Synthesized CC0 SFX & Jingles** (Public Domain / CC0 1.0): `PF_Badge_Chord_18`, `PF_Foundry_Bell`, `PF_K5_Memory_Fracture`, `Festival highlight start/hit/result`, 8 Character Voice Blips, and 3 re-looped BGS ambiences (`audio/manifest.tsv`).
-- **Curated Iconic Anime Sound Design Pack (`PF_SFX_*`, 25 SEs):** Fangame tribute sound-effect library curated from MyInstants community SFX buttons (Fire Force / JoJo / JJK / Bleach / DBZ / One Piece / AoT / Naruto / Katana style hits; zero spoken text except approved comedy Easter-egg clips `PF_SFX_MudaMuda` & `PF_SFX_OraOra`; silence-trimmed & mastered to `44.1 kHz Stereo Ogg q6`, `-1.5 dBTP`; non-commercial Pokémon fangame use, all original anime sound design credit to Yasumasa Koyama, Sound Garden, David Production, MAPPA, Studio Pierrot, Toei Animation, and respective studios).
+- **Rival Theme (`Battle - Kestrel.ogg`, active as Rival Reid's battle theme via `031_AudioCues.rb`, Fan Remix Credit):** *Pokémon Gold/Silver/Crystal: Rival Silver (v.II) Remix* by **GlitchxCity** (non-commercial Pokémon fangame tribute; mastered to `44.1 kHz` stereo Ogg q6, `-13.5 LUFS` / `-3.0 dBTP`, bar-aligned seamless loop `LOOPSTART=3512760`, `LOOPLENGTH=6016168`; original composition © Junichi Masuda / Game Freak, remix by GlitchxCity).
+- **Prismfall Synthesized CC0 SFX, Jingles & Voice Blips (Public Domain / CC0 1.0):** Original in-project synthesized effects and jingles (`audio/manifest.tsv`): 6 ME jingles (`Festival highlight start/hit/result`, `Prismfall game over`, `Trial Rank Up`, `Warden Badge Get`), 36 character dialogue voice blips (`Voice - *.ogg`), 37 custom battle/cutscene/move SEs (`PF_Badge_Chord_18`, `PF_Foundry_Bell`, `PF_Bell_Break`, `PF_Mask_Crack`, `PF_K5_Memory_Fracture`, `PF_Eclipse_Toll`, `PF_Eclipse_Blind`, `Anim/Flash`, `Anim/Flash3`, `Anim/Heal4`, `Anim/Ice7`, `Anim/ZPower`, `Drop_Heavy`, `clap`, `Explosion1`, and the v4.3 cutscene/field SEs — loudness-tiered per category at `-15 / -19 / -23 LUFS`, `<= -2.0 dBTP`, `44.1 kHz` stereo Ogg q6).
+- **Curated Iconic Anime Sound Design Pack (`PF_SFX_*`, 25 SEs):** Fangame tribute sound-effect library curated from MyInstants community SFX buttons (Fire Force / JoJo / JJK / Bleach / DBZ / One Piece / AoT / Naruto / Katana style hits; zero spoken text except approved comedy Easter-egg clips `PF_SFX_MudaMuda` & `PF_SFX_OraOra`; silence-trimmed & mastered to `44.1 kHz` Stereo Ogg q6, loudness-tiered `-15 / -19 / -23 LUFS`, `<= -2.5 dBTP`; non-commercial Pokémon fangame use, all original anime sound design credit to Yasumasa Koyama, Sound Garden, David Production, MAPPA, Studio Pierrot, Toei Animation, and respective studios).
 - **Web Playable Browser Port (`reuben12358/prismfall-play`):** Powered by `white-axe/mkxp-z-libretro-emscripten` (Unlicense / Public Domain), `Nostalgist.js` (MIT), `coi-serviceworker` (MIT), and `Dexie.js` (Apache-2.0) running CRuby 3.3.10 + OpenGL ES WebGL + AudioWorklet + IndexedDB (`IDBFS`) persistent saves directly in modern browsers.
+
+### Field-Audio BGS Loops (`audio/gemini_cc0/BGS/*.ogg`, v5.1 — 9 Seamless `20.000 s` Loops)
+All nine map ambience loops (`44.1 kHz` stereo Ogg Vorbis q6, `882,000` samples, `LOOPSTART=0` / `LOOPLENGTH=882000`, `-19.5 ± 0.2 LUFS`, `<= -2.1 dBTP`) are layered, filtered, and seamlessly looped from CC0 1.0 Universal and Public Domain field recordings (plus original in-project CC0 acoustics). Attribution is not legally required under CC0 / Public Domain, and is given here in full for provenance and gratitude:
+
+| BGS Loop | Source Recordings | Authors | Licence |
+|---|---|---|---|
+| `Rain.ogg` | Wikimedia Commons `File:Rain (1).ogg` (pdsounds #682), `File:Rain against the window.ogg` (pdsounds #600), `File:Rain and thunder (1).ogg` (pdsounds #683); OpenGameArt *Rain in the Gutter Loop* (`opengameart.org/content/rain-gutter-loop`) | ezwa, cori (Cori Samuel), Ogrebane | Public Domain & CC0 1.0 |
+| `Machinery - Zenith.ogg` | Wikimedia Commons `File:Steam engine.ogg` (pdsounds #632); OpenGameArt *Underwater or Space Engine Rumble* (`opengameart.org/content/underwater-or-space-engine-rumble`), *Generator (loop)* | aradlaw (Dave Lawrence), gmason, OpenGameArt contributor (CC0) | Public Domain & CC0 1.0 |
+| `Saltmere Harbor.ogg` | Wikimedia Commons `File:Ocean Waves on a Tropical Beach.ogg`; xeno-canto `XC707075` / Wikimedia Commons `File:XC707075 - European Herring Gull - Larus argentatus.mp3` | Jarrod Stanley (J.D. Savanyu), Sonothèque ADVL | CC0 1.0 |
+| `Gossamer Deepwood.ogg` | Wikimedia Commons `File:Gentle breeze and birds singing.ogg` (pdsounds #129); OpenGameArt `wind1.wav` (`opengameart.org/content/wind1`) | ezwa, Luke.RUSTLTD | Public Domain & CC0 1.0 |
+| `Drip - Nadir.ogg` | OpenGameArt *Dripping water loop* (`atmosbasement.flac`), *Loopable Dungeon Ambience* (`opengameart.org/content/loopable-dungeon-ambience`) | Independent.nu (submitted by qubodup), JaggedStone | CC0 1.0 |
+| `Wind - Isenmar.ogg` | OpenGameArt `wind1.wav` (`opengameart.org/content/wind1`) & companion `wind2.wav` | Luke.RUSTLTD (& OpenGameArt CC0 contributor) | CC0 1.0 |
+| `Lava - Ashkaar.ogg` | OpenGameArt *Fireplace Sound loop* (`opengameart.org/content/fireplace-sound-loop`), *Underwater or Space Engine Rumble* (`opengameart.org/content/underwater-or-space-engine-rumble`); original Prismfall CC0 magma-bubble acoustics | PagDev, gmason, Prismfall | CC0 1.0 |
+| `War - Distant Battle.ogg` | OpenGameArt *Muffled Distant Explosion* (`opengameart.org/content/muffled-distant-explosion`), *Battle at Sea* (`opengameart.org/content/battle-at-sea`), `wind1.wav` (`opengameart.org/content/wind1`); Wikimedia Commons `File:Rain and thunder (1).ogg` (pdsounds #683) | NenadSimic, Thimras, Luke.RUSTLTD, ezwa | CC0 1.0 & Public Domain |
+| `Glassfall Bleed.ogg` | Original Prismfall CC0 singing-glass harmonics; OpenGameArt *Loopable Dungeon Ambience* (`opengameart.org/content/loopable-dungeon-ambience`) | Prismfall, JaggedStone | CC0 1.0 |
 
 ## The roll (what the game shows after the epilogue)
 
@@ -333,6 +348,9 @@ The Pokémon Reborn Animation Squad
 # Music
 Dedrum, NMM (lequietriot), GlitchxCity, nico, Celia Dawn, Kasen, ShinyDragonHunter, camgotay, Specker
 Arranged from the work of Junichi Masuda and the composers of the Pokémon games
+
+# Field audio
+ezwa, Cori Samuel, Dave Lawrence, Jarrod Stanley, Sonothèque ADVL, Ogrebane, gmason, Independent.nu, qubodup, JaggedStone, Luke.RUSTLTD, PagDev, NenadSimic, Thimras
 
 # Thank you
 Team Aqua's Hideout, for the open asset library

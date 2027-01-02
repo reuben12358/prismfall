@@ -11,6 +11,7 @@
 module Prismfall
   module Reboot
     OLD_STORY = {
+      [140, "Vesper (Saltmere)"] => "SCENE",
       [140, "Woman from the ferry"] => "SCENE",
       [166, "Bereaved Courier"] => "FIGHT HOLLOW_GRUNT_F",
       [166, "Bereaved Lookout"] => "FIGHT HOLLOW_GRUNT_M",
@@ -25,6 +26,7 @@ module Prismfall
       [263, "Quest: Two Lucarios"] => "SCENE",
       [284, "Thornguard Sergeant"] => "SCENE",
       [306, "Thane Eirik (Mead Hall)"] => "CAST EIRIK",
+      [340, "Vesper (Lucent)"] => "SCENE",
       [349, "Archseer Imre Dask"] => "CAST DASK",
       [360, "Bastian Ore (Top Lift)"] => "CAST BASTIAN",
       [363, "Doctor Corvin"] => "CAST CORVIN",
@@ -118,7 +120,9 @@ module Prismfall
       [487, "Accord Chamberlain"] => "POSTGAME Valen",
       [487, "Sanctum Window Sill"] => "STEPS",
       [487, "Sovereign Valen"] => "CAST VALEN",
+      [489, "Carol"] => "SCENE",
       [489, "Juno"] => "CAST JUNO",
+      [489, "Vesper"] => "SCENE",
       [490, "Edda"] => "CAST EDDA",
       [490, "Professor Larch"] => "CAST LARCH",
       [495, "Choir Singer"] => "NAME",

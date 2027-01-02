@@ -120,17 +120,17 @@ events:
   text: 'GLASS COURT ORDER OF BUSINESS: 1. A boundary wall. 2. The same wall, reflected. 3. Lunch.'
 - type: sign
   name: Chancery Wing Plaque
-  at: [13, 10]
+  at: [15, 10]
   post: false
   text: ACCORD CHANCERY — Records of the Eighteen Wardens & The Directorate's Seal.
 - type: sign
   name: Synod Archives Plaque
-  at: [29, 10]
+  at: [27, 10]
   post: false
   text: VEILED SYNOD LIAISON OFFICE — By appointment of Archseer Imre Dask.
 - type: sign
   name: Press Bureau Plaque
-  at: [36, 18]
+  at: [35, 18]
   post: false
   text: VELMORA TRIBUNAL PRESS CORPS — Broadsheets dispatched hourly by Gale Post.
 - type: event

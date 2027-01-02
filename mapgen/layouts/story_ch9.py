@@ -265,7 +265,7 @@ ROLLCALL = [
     N('Magnus', "I have the Mandate's technical annex in front of me, Chancellor, and I've corrected the arithmetic on page nine."),
     N('Hollis', "Underveil."),
     MV('Nyx', ['turn_left', 'wait 6', 'turn_down']),
-    P('NYX', 'smug', "Oh, I'm not on the table, darling. I'm in the gallery.", '', 'Nyx'),
+    P('NYX', 'smug', "Oh, I'm not on the table. I'm in the gallery.", '', 'Nyx'),
     N('Nyx', "Underveil isn't seated. It just attends."),
     N('Hollis', "Gloaming."),
     P('CELESTINE', 'happy', "Present. I'm always present. That's rather the problem with me.", '', 'Celestine'),

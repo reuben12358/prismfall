@@ -1,0 +1,6 @@
+# Who lives on map 639.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TOEDSCOOL, at: [12, 11], does: stands, path: [], face: right, shy: 3, turns: false, why: "in the ring; does not look round, it would have to start again"}
+- {who: TOEDSCOOL, at: [18, 11], does: stands, path: [], face: left, shy: 3, turns: false, why: "in the ring"}
+- {who: TOEDSCOOL, at: [12, 14], does: stands, path: [], face: right, shy: 3, turns: false, why: "in the ring"}
+- {who: TOEDSCOOL, at: [18, 14], does: stands, path: [], face: left, shy: 3, turns: false, why: "in the ring; there is one place left, at the bottom, and it is the one you walk in by"}
+- {who: TOEDSCOOL, at: [17, 23], does: stands, path: [], face: up, shy: 3, why: "late.  It cannot swim and it has seen the plank"}

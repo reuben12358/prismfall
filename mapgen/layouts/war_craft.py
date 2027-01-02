@@ -764,7 +764,7 @@ def build_920():
         gauntlet((19, 14), 'ISENMAR_TRENCHER', 'Ulfa', 0, 'WAR_SIDE_ASH',
                  'You came with the dragons. You leave without them.', 'Dig in, they said. I dug. You walked round.',
                  d='left', sprite='trainer_POKEMONRANGER_F', field='FROZEN_LAKE'),
-        gauntlet((33, 15), 'ISENMAR_TRENCHER', 'Bersi', 0, 'WAR_SIDE_ASH',
+        gauntlet((33, 15), 'ISENMAR_TRENCHER', 'Skarde', 0, 'WAR_SIDE_ASH',
                  "The Thane said the sand would never be cold. Ask the sand.", 'Go, then. Tell them the Rimed Sands were held.',
                  d='left', field='FROZEN_LAKE'),
         lines_pair((47, 14), 'WAR_SIDE_ASH', 'Sigrun', ':ISENMAR_HIRDMAN, "Hjalmar", 0, :ISENMAR_HIRDMAN, "Torunn", 0',

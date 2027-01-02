@@ -16,7 +16,7 @@ Strictly adheres to the Prismfall v2 Grand Map Architecture Standard:
         leading west to guarded 721 The Mast Glacier!
       * Central Skalds' Fire hosting canon **Bersi Gullsong** & **Lapras "Saga"** (`IS_SAGA_OF_THE_ICE` lore hook),
         Field Medic (free full heal), scorched eastern dragonfire turret (`wr_tower_wreck`, `wr_ember`), and
-        optional garrison sparring duel (`[ISENMAR_TRENCHER, Bersi]`)!
+        optional garrison sparring duel (`[ISENMAR_TRENCHER, Skarde]`)!
   - 922 Skaldfast - Rime Keep (68x54, TS 52 PF Rejuv Snow, Outdoor, :FROZEN_LAKE):
       Skaldfast's inner frozen citadel built directly over a deep glacial spring fissure:
       * Mathematically centered (`cx = 34`) grand elevated Bastion Bridge spanning a deep 14-row glacial fissure
@@ -770,8 +770,8 @@ def build_921():
 
     # Optional Garrison Sparring Battle (verified PBS trainer with +100/+200!)
     E.append(_optional_spar_npc(
-        'Trencher Bersi Spar', [48, 34], 'trainer_ISENMAR_SOLDIER_M', 'left',
-        'ISENMAR_TRENCHER', 'Bersi',
+        'Trencher Skarde Spar', [48, 34], 'trainer_ISENMAR_SOLDIER_M', 'left',
+        'ISENMAR_TRENCHER', 'Skarde',
         'Hird-Trencher: East wall\'s holding, but the recruits are stiff from the cold! Care to sharpen your team on a real Skaldfast winter drill?',
         'Hird-Trencher: Now THAT melts the rime off a shield! The Thane\'s lucky you\'re walking these walls.',
         'Hird-Trencher: Keep your cloak dry — dragonfire runs don\'t wait for anyone.'

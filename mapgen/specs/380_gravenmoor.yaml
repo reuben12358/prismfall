@@ -897,7 +897,7 @@ events:
   at: [43, 33]
 - type: event
   name: Gravenmoor Door (64,23)
-  at: [64, 23]
+  at: [61, 23]
   pages:
   - trigger: action
     move: fixed
@@ -1021,25 +1021,25 @@ events:
     move: fixed
   - commands:
     - if: pfm?(:rb_octave6_done)
-      then: ['Octave Singer (Frost): Six voices sung in harmony, and six stones paid in full!', 'Octave Singer (Frost): Raise that Eevee boldly, \PN—the final two
-          Octaves wait in Underveil and the Gloamwood.']
+      then: ['Chorister (Frost): Six voices sung in harmony, and five banked stones paid in full!', 'Chorister (Frost): Raise that Eevee boldly, \PN—the last two
+          voices wait in Underveil and the Gloamwood.']
       else:
-      - 'Octave Singer (Frost): Meadow, marsh, cinder, tide, gale... five chords carried across Velmora to this frosty stone.'
-      - 'Octave Singer (Frost): Snow on a graveyard sings the clearest note of all. Can your team keep time with my Glaceon?'
+      - 'Chorister (Frost): Meadow, marsh, cinder, tide, gale... five chords carried across Velmora to this frosty stone.'
+      - 'Chorister (Frost): Snow on a graveyard sings the clearest note of all. Can your team keep time with my Glaceon?'
       - choices: [Accept the Frost test., Not yet.]
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:GLACEON, 77, 0]], :SNOWY_MOUNTAIN)
             then:
             - {se: Item get}
-            - 'Octave Singer (Frost): Magnificent! A flawless frost-tempo—even the moor-fog hushed to hear that cadence!'
-            - 'Octave Singer (Frost): The Travelling Octave''s sixth voice keeps its oldest promise. Hold out your hands, \PN—'
-            - 'Octave Singer (Frost): This Eevee has waited across six kingdoms for a trainer who truly listens!'
+            - 'Chorister (Frost): Magnificent! A flawless frost-tempo—even the moor-fog hushed to hear that cadence!'
+            - 'Chorister (Frost): The Travelling Choir''s sixth voice keeps its oldest promise. Hold out your hands, \PN—'
+            - 'Chorister (Frost): This Eevee has waited across six kingdoms for a trainer who truly listens!'
             - {script: 'Prismfall::Reboot.octave_payoff!'}
-            - 'Octave Singer (Frost): And every single Evolution Stone our singers banked along your journey pours into your pack at once!'
-            - 'Octave Singer (Frost): Give it a stone, walk it under moonlight, or let it choose its own sky. You earned every note!'
+            - 'Chorister (Frost): And every single Evolution Stone our singers banked along your journey pours into your pack at once!'
+            - 'Chorister (Frost): Give it a stone, walk it under moonlight, or let it choose its own sky. You earned every note!'
             - {script: 'pfm_set(:rb_octave6_done)'}
-            else: ['Octave Singer (Frost): The frost outlasted your rhythm. Warm your hands by a lantern and try again.']
-        - ['Octave Singer (Frost): No rush. The snow holds its note until you''re ready.']
+            else: ['Chorister (Frost): The frost outlasted your rhythm. Warm your hands by a lantern and try again.']
+        - ['Chorister (Frost): No rush. The snow holds its note until you''re ready.']
         cancel: 2
     trigger: action
     move: fixed

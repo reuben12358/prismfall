@@ -7,12 +7,14 @@ After it, events lay water, two boats and a sunken roof exactly where they say; 
 3. Who lives here: the ones who are helping (a Machoke carrying people's things up the steps, a Timburr adding a board to the bridge, a Floatzel on duty by the bell), the ones who've come in with the water (a
    Wailmer, a Frillish that comes up the crack after dark), and a Snorlax, asleep where the ice is thinnest.
 4. The small places: the bell; somebody's clock and armchair out on the ice; the house between the two breaks that nobody can get to; the first house that went, with its roof still showing; a boat at every door.
-Heights: 0 the quarter, 3 the city's ice in the north-west, 2 and 1 the shelves it has torn into towards the east."""
+Heights: 0 the quarter, 3 the city's ice in the north-west, 2 and 1 the shelves it has torn into towards the east.
+WHAT IT'S BUILT OF.  The same logs and black stone as the harbour, and the same snow on top, but no two of these houses stand at one height any more: that's what you see.  Up on the city's ice they're level and dry; the
+   next one's on a shelf by itself with no way down; the two at the bottom have water at the gable; and off the south shore there's a ridge, a chimney and no house.  That last one is the one building nobody else has."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
 z = Canvas(40, 32, '0'); Z = z.area
-Z('1', (-1, -1), (41, -1), (41, 9), (37, 9), (35, 11), (29, 11), (27, 12), (13, 12), (12, 11), (3, 11), (1, 9), (-1, 8)); Z('2', (-1, -1), (37, -1), (37, 5), (35, 8), (28, 8), (26, 11), (24, 11), (-1, 11)); Z('3', (-1, -1), (26, -1), (26, 3), (28, 5), (25, 9), (24, 12), (13, 12), (12, 11), (3, 11), (1, 8), (-1, 7))
+Z('1', (-1, -1), (41, -1), (41, 9), (37, 9), (35, 11), (29, 11), (27, 12), (13, 12), (12, 11), (3, 11), (1, 9), (-1, 8)); Z('2', (-1, -1), (37, -1), (37, 6), (36, 9), (28, 9), (27, 11), (24, 11), (-1, 11)); Z('3', (-1, -1), (26, -1), (26, 3), (28, 5), (25, 9), (24, 12), (13, 12), (12, 11), (3, 11), (1, 8), (-1, 7))
 d = Canvas(40, 32, 'i'); A = d.area; R = d.run
 d.g[z.g != '0'] = '.'
 # ---- the black water: a crack under the west bridge, a street's width at the bell, and out into the lake
@@ -37,23 +39,24 @@ h.under = under
 h.flight(19, 9, 3, 3, 'ice')
 h.planks(12, 19, 14, 22, 'pier'); h.planks(29, 19, 30, 23, 'pier'); h.planks(16, 22, 17, 24, 'pier')
 P = h.put
-h.house('wb_smoke', 6, 16); h.house('wb_hut', 33, 23); h.house('wb_hut', 6, 25); h.house('wb_short', 3, 6)
+h.house('ca1', 6, 16); h.house('kf_flat', 33, 23); h.house('dp86', 6, 25); h.house('dp86', 3, 6)
+DOORS = {(6, 16): (6, 16), (33, 23): (33, 23), (6, 25): (6, 25)}
 P('lm_pylon', 12, 12); P('lm_pylon', 28, 12); P('vb_bell', 22, 12)
 P('pf_signpost', 36, 12); P('pf_signpost', 17, 13); P('pf_signpost', 17, 4)
-P('wb_long2', 28, 1)                                                              # the one between the two breaks.  Its steps went, and nobody has built it new ones
+h.house('ca0', 31, 7)                                                           # the one between the two breaks.  Its steps went, and nobody has built it new ones
 # ---- where the lake let go of the city: the line goes on from the bridge to the west shore, and from the tower's feet to the water
 h.tile('fw_crack0', (11, 19), (8, 20), (4, 19), (27, 18), (30, 18)); h.tile('fw_crack1', (10, 20), (7, 19), (28, 17), (26, 19), (16, 19), (23, 18), (25, 16)); h.tile('fw_crack2', (9, 19), (5, 20), (29, 18), (22, 19), (24, 19), (10, 16))
 P('fw_floe1', 15, 21); h.tile('fw_crack0', (27, 20), (22, 24)); h.tile('fw_crack1', (26, 20), (21, 24))              # the three slabs: one adrift by the bridge, and two corners of the bank that are about to be
-P('fw_floe0', 19, 21); P('fw_floe0', 27, 26); P('fw_floe1', 24, 30); P('fw_floe0', 38, 22); P('fw_floe1', 1, 24); P('fw_floe0', 33, 29)
+P('fw_floe0', 19, 21); P('fw_floe0', 27, 26); P('fw_floe1', 12, 30); P('fw_floe0', 38, 22); P('fw_floe1', 1, 24); P('fw_floe0', 33, 29)
 # ---- a boat on every doorstep
 P('fw_boat', 3, 18); P('fw_boat_over', 8, 27); P('fw_boat', 34, 24); P('hb_rope', 6, 18)
 # ---- the new steps, and what's waiting at the foot of them to be carried up
 P('fw_brazier', 17, 7); P('fw_brazier', 22, 7); P('mn_clock', 26, 12); P('mn_trunk', 26, 14); P('mn_chairR_down', 27, 13); P('fw_sled', 15, 12)
 # ---- up on the good ice
-P('fw_wood', 6, 6); P('fw_rack', 7, 3); P('pf_wlamp', 23, 1); P('hb_crates4', 8, 6); P('hb_barrel2', 27, 6)
+P('fw_wood', 7, 6); P('fw_rack', 8, 2); P('pf_wlamp', 23, 1); P('hb_crates4', 8, 4); P('hb_barrel2', 27, 6)
 # ---- the lower houses
-P('hb_barrel2', 9, 22); P('pf_p_net', 14, 24); P('fw_rack', 24, 26); P('hb_fish', 22, 26); P('hb_post1', 17, 27); P('fw_boat', 21, 29); P('hb_keg', 31, 25); P('pf_wlamp', 30, 16)
-P('wr_tower_wreck', 10, 30)                                                                                          # the first one that went, in the spring
+P('hb_barrel2', 9, 22); P('pf_p_net', 14, 24); P('fw_rack', 24, 26); P('hb_fish', 22, 26); P('hb_post1', 17, 27); P('fw_boat', 21, 29); P('hb_keg', 31, 25); P('pf_wlamp', 31, 15)
+part(h, 'ca0', 24, 28, [0, 1, 2]); P('fw_floe1', 23, 31); P('fw_floe0', 31, 30); P('fw_floe1', 27, 31)                                                                                          # the first one that went, in the spring
 # ---- the water steams
 for x, y in ((11, 14), (14, 14), (30, 14), (18, 20), (20, 21), (24, 22), (31, 20)): P('lm_steam0', x, y)
 # ------------------------------------------------ who lives here

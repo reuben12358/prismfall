@@ -3,7 +3,8 @@ a thing that's asleep bends; the only way up is between two of them.  South's th
 
 Who lives here: dragons, at every age.
 The small places: the jump, a gap in the back-bones where Bagon go off the edge one after another because one of these days it'll work; the roost by the gate, with its poles, its saddles on the
-rail and a keeper's house; the drill ground on the west crest; the springs, with the towels out; and the mother's cave, in the ribs."""
+rail and a keeper's house; the drill ground on the west crest; the springs, with the towels out; and the mother's cave, in the ribs.
+Built of (Flint, 2027-01-02): what Wyrmrest's built of, because this is its front step: two black pillars with nothing on top of them, and the roost-keeper's house in black clay, with a hide over the roof and another over the yard, where the saddles dry."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -42,9 +43,9 @@ h.flight(37, 20, 2, 4, 'basalt'); h.flight(73, 20, 4, 4, 'basalt'); h.flight(65,
 m = mass(h, 0, 3, (85, 40), (94, 40), (94, 44), (85, 44)); h.wild &= ~m; h.settle(); h.put('pf_minemouth', 88, 41); h.raws += [(1, 89, 43, 22778), (2, 89, 43, 0)]
 # ---- fire at the gate and at the head and foot of every stair; nowhere else
 for x, y in ((71, 9), (78, 9), (72, 19), (77, 19), (72, 25), (77, 25), (36, 19), (39, 19), (39, 25), (64, 36), (69, 36), (64, 42), (69, 42), (86, 45), (92, 45)): h.put('fw_brazier', x, y - 1)
-for n, x, y in (('gt_tower', 70, 0), ('gt_tower', 80, 0), ('pf_signpost', 71, 6), ('pf_signpost', 9, 46), ('pf_signpost', 41, 45), ('wr_ban_ash', 73, 5), ('wr_ban_ash', 78, 5)): h.put(n, x, y)
+for n, x, y in (('pillar_black', 70, 0), ('pillar_black', 80, 0), ('pf_signpost', 71, 6), ('pf_signpost', 9, 46), ('pf_signpost', 41, 45), ('wr_ban_ash', 73, 5), ('wr_ban_ash', 78, 5)): h.put(n, x, y)
 # ---- the roost: the keeper's house, the poles, the saddles, something for them to eat
-for n, x, y in (('wb_hut', 84, 6), ('cv_frame', 80, 12), ('cv_frame', 84, 13), ('cv_frame', 88, 12), ('mn_rail', 90, 9), ('fw_rack', 93, 10), ('fw_wood', 82, 10), ('cv_frame', 64, 11), ('cv_frame', 68, 13), ('pf_sigpole', 67, 8)): h.put(n, x, y)
+for n, x, y in (('tn2', 83, 4), ('cv_frame', 80, 12), ('cv_frame', 84, 13), ('cv_frame', 88, 12), ('mn_rail', 91, 9), ('fw_rack', 93, 10), ('fw_wood', 82, 10), ('cv_frame', 64, 11), ('cv_frame', 68, 13), ('pf_sigpole', 67, 8)): h.put(n, x, y)
 # ---- the drill ground on the west crest: a flat bit of snow between four pegs, and the old roost
 h.tile('fw_peg', (22, 12), (31, 12), (22, 17), (31, 17)); h.tile('fw_tracks1', (25, 16), (27, 16), (29, 16), (26, 13), (28, 13)); h.put('cv_frame', 40, 14); h.put('fw_wood', 41, 17)
 # ---- the roost-keeper's camp on the back, out of the wind behind a bone

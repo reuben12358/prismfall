@@ -1,10 +1,10 @@
 # Who lives on map 828.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: FERROSEED, at: [7, 37], does: stands, path: [], face: down, shy: 3, why: "planted"}
-- {who: FERROSEED, at: [9, 37], does: stands, path: [], face: down, shy: 3, why: "planted"}
-- {who: FERROSEED, at: [11, 37], does: stands, path: [], face: down, shy: 3, why: "planted, and coming up"}
-- {who: FERROSEED, at: [8, 39], does: stands, path: [], face: down, shy: 3, why: "planted late"}
-- {who: COPPERAJAH, at: [14, 38], does: stands, path: [], face: left, shy: 3, why: "waters the bed, with oil"}
-- {who: SCIZOR, at: [6, 36], does: stands, path: [], face: left, shy: 3, why: "does the topiary"}
+- {who: FERROSEED, at: [9, 41], does: stands, path: [], face: down, shy: 3, why: "planted"}
+- {who: FERROSEED, at: [11, 41], does: stands, path: [], face: down, shy: 3, why: "planted"}
+- {who: FERROSEED, at: [12, 43], does: stands, path: [], face: down, shy: 3, why: "planted, and coming up"}
+- {who: FERROSEED, at: [10, 43], does: stands, path: [], face: down, shy: 3, why: "planted late"}
+- {who: COPPERAJAH, at: [15, 43], does: stands, path: [], face: left, shy: 3, why: "waters the bed, with oil"}
+- {who: SCIZOR, at: [4, 36], does: stands, path: [], face: left, shy: 3, why: "does the topiary"}
 - {who: KLEFKI, at: [19, 25], does: stands, path: [], face: down, shy: 3, why: "hung up by the gate with the other one"}
 - {who: KLEFKI, at: [21, 25], does: stands, path: [], face: down, shy: 3, why: "hung up by the gate; neither of them opens it"}
 - {who: KLINK, at: [40, 15], does: flies, path: [[46, 12], [49, 18], [46, 24], [42, 19]], face: down, shy: 3, why: "goes from flower to flower, like anything small in a garden"}

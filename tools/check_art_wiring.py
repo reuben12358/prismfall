@@ -32,6 +32,8 @@ NO_FRONT_OK = {
     "ASHKAAR_SOLDIER": "genderless base class; trainers use _M/_F",
     "ISENMAR_SOLDIER": "genderless base class; trainers use _M/_F",
 }
+# a class with no overworld sheet, on purpose
+NO_OW_OK = {"SOMEBODY": "the dark alley in Chapter 6: you never see who it is"}
 EXPRESSIONS = "neutral happy angry sad surprised smug shocked panic blush crying deadpan".split()
 
 
@@ -127,7 +129,7 @@ def main():
     for t in types:
         if t.startswith("PLAYER_") and not have("Trainers", t + "_back"):
             errors.append("player type %s has no back sprite" % t)
-        if not have("Characters", "trainer_" + t) and t not in NO_FRONT_OK:
+        if not have("Characters", "trainer_" + t) and t not in NO_FRONT_OK and t not in NO_OW_OK:
             ow_missing.append(t)
     if ow_missing:
         gaps.append("no overworld sheet graphics/Characters/trainer_<TYPE>.png (maps use a stand-in) for %d type(s): %s"

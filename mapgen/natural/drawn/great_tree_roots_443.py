@@ -52,7 +52,7 @@ h.late = late; h.raws += [(2, int(x), int(y), 505) for y, x in np.argwhere(~floo
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 one = lambda n, *at: h.tile(n, *at)
 # ---- the visitors' corner: the stone, the lamp, the table.  Nothing grows in it
-one('cw_top', (5, 20)); one('cw_base', (5, 21)); P(('gl_lamp', 4, 20), ('gl_lamp', 13, 22))
+P(('fw_stone', 5, 20), ('gl_lamp', 4, 20), ('gl_lamp', 13, 22))
 h.raws += [(1, 11, 22, 1032), (1, 12, 22, 1041), (1, 11, 23, 1040), (1, 12, 23, 1041)]                                    # one table off the sheet's pair
 # ---- the chapel.  Candles: two at the altar, and a few where the choirs stand
 one('cv_fung1', (17, 7), (22, 7), (9, 10), (30, 8)); one('cv_fung0', (14, 12), (25, 12), (10, 7)); one('nt_fern1', (9, 8), (13, 6), (26, 6), (30, 11), (16, 12), (24, 7)); one('nt_bush1', (12, 6), (28, 5))

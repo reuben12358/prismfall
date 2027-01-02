@@ -1018,7 +1018,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -1162,7 +1162,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -1316,7 +1316,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -1713,7 +1713,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -1857,7 +1857,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -2011,7 +2011,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -2065,21 +2065,21 @@ events:
     move: fixed
   - commands:
     - if: pfm?(:rb_octave7_done)
-      then: ['Octave Singer (Moon): Seven voices sung beneath the stone. Only the final Octave remains—where the Gloamwood thins.']
+      then: ['Chorister (Moon): Seven voices sung beneath the stone. Only the last voice remains—where the Gloamwood thins.']
       else:
-      - 'Octave Singer (Moon): Down here beneath the cliffs, the moon never rises—yet Umbreon''s rings still keep perfect time.'
-      - 'Octave Singer (Moon): Can your squad match our seventh chord in the dark?'
+      - 'Chorister (Moon): Down here beneath the cliffs, the moon never rises—yet Umbreon''s rings still keep perfect time.'
+      - 'Chorister (Moon): Can your squad match our seventh chord in the dark?'
       - choices: [Accept the Moon test., Not yet.]
         branches:
         - - if: Prismfall::Reboot.wild_pair([[:UMBREON, 84, 0]], :NEW_MOON)
             then:
-            - 'Octave Singer (Moon): A luminous, moonlit tempo! The Octave''s seventh voice owes you its Moon Stone.'
+            - 'Chorister (Moon): A luminous, moonlit tempo! The Choir''s seventh voice owes you its Moon Stone.'
             - {script: 'PrismfallMaps.flags[:octave_eevee_awarded] ? pbReceiveItem(:MOONSTONE) : Prismfall::Reboot.octave_bank(7, :MOONSTONE)'}
             - if: '!PrismfallMaps.flags[:octave_eevee_awarded]'
-              then: ['Octave Singer (Moon): I''ve banked it with the Frost singer in Gravenmoor. Finish the sixth voice and it''s yours.']
+              then: ['Chorister (Moon): I''ve banked it with the Frost singer in Gravenmoor. Finish the sixth voice and it''s yours.']
             - {script: 'pfm_set(:rb_octave7_done)'}
-            else: ['Octave Singer (Moon): The shadows outlasted your cadence. Rest beneath the lanterns and try again.']
-        - ['Octave Singer (Moon): The dark is patient. Return when you wish to sing.']
+            else: ['Chorister (Moon): The shadows outlasted your cadence. Rest beneath the lanterns and try again.']
+        - ['Chorister (Moon): The dark is patient. Return when you wish to sing.']
         cancel: 2
     trigger: action
     move: fixed
@@ -2439,7 +2439,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -2583,7 +2583,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -2737,7 +2737,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -3135,7 +3135,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -3279,7 +3279,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -3433,7 +3433,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -3831,7 +3831,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -3975,7 +3975,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -4129,7 +4129,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -4527,7 +4527,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -4671,7 +4671,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -4825,7 +4825,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -5343,7 +5343,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -5487,7 +5487,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -5641,7 +5641,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -6038,7 +6038,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -6182,7 +6182,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -6336,7 +6336,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -6874,7 +6874,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -7018,7 +7018,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -7172,7 +7172,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -7569,7 +7569,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -7713,7 +7713,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -7867,7 +7867,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -8264,7 +8264,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -8408,7 +8408,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -8562,7 +8562,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'
@@ -8959,7 +8959,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -9103,7 +9103,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -9257,7 +9257,7 @@ events:
             who: player
             route: [turn_right]
             wait: true
-        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral.'
+        - '\pf[NYX,neutral]Nyx: Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral.'
         - '\pf[NYX,angry]Nyx: Vex severed ties with Orin''s Directorate an hour ago. Turns out even rats can smell a sinking airship.'
         - '\pf[NYX,serious]Nyx: He''s cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea.'
         - 'Nyx: Head east to the Drowned Cathedral, \PN. I''ll lock the south arch—let''s end his little tour tonight.'

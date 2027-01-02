@@ -42,9 +42,7 @@ T = lambda n, *q: [h.tile(n, p) for p in q]
 def put(*q):
     for n, x, y in q: h.put(n, x, y)
 # ---- the stones
-S3 = K.STAMPS['sk_rock_big']['layers']; big = lambda cols, rows: dict(w=len(cols), h=len(rows), layers=[[[S3[z][j][i] for i in cols] for j in rows] for z in range(3)])
-K.STAMPS['eg_stone4'] = big((0, 1, 1, 2), (0, 1, 1, 2))
-put(('eg_stone4', 32, 6), ('sk_rock_big', 38, 32), ('sk_boulder', 11, 33)); put(('sk_pebbles', 19, 33), ('sk_pebbles', 10, 29), ('sk_pebbles', 6, 33)); T('nt_rocks_s1', (17, 30), (13, 38), (7, 37), (18, 37)); put(('sk_boulder', 8, 2), ('sk_boulder', 4, 7), ('sk_boulder', 5, 14))
+put(('ak_rock2', 32, 6), ('nt_rock_big', 38, 32), ('nt_boulder', 11, 33)); put(('nt_pebbles', 19, 33), ('nt_pebbles', 10, 29), ('nt_pebbles', 6, 33)); T('nt_rocks_s1', (17, 30), (13, 38), (7, 37), (18, 37)); put(('nt_boulder', 8, 2), ('nt_boulder', 4, 7), ('nt_boulder', 5, 14))
 # ---- the landing
 put(('hb_boat4', 28, 42), ('hb_post1', 29, 39), ('fw_brazier', 21, 38), ('pf_signpost', 21, 41), ('pf_logbench', 22, 40), ('hb_barrel', 26, 40)); T('hb_rope', (27, 41)); T('hb_bollard0', (27, 44))
 # ---- the Guild's: a gauge on each side of a weir, and what they pulled out of the run

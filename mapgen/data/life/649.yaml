@@ -1,0 +1,5 @@
+# Who lives on map 649.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TRUBBISH, at: [9, 16], does: stands, path: [], face: up, shy: 3, turns: false, why: "dropped something in, and is waiting to hear it land.  It does not look round; it might miss it"}
+- {who: ARIADOS, at: [23, 18], does: stands, path: [], face: up, shy: 3, why: "has a line down it, as far as line goes.  Nothing yet"}
+- {who: GRIMER, at: [10, 7], does: stands, path: [], face: down, shy: 3, why: "got to the edge a year ago, and is still going over, a little at a time"}
+- {who: GOLBAT, at: [7, 12], does: flies, path: [[24, 14], [12, 13], [28, 13]], face: down, shy: 3, why: "the only one who has been down.  It does not go down any more, it only goes across"}

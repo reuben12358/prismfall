@@ -1,0 +1,7 @@
+# Who lives on map 713.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MRMIME_1, at: [14, 12], does: walks, path: [[14, 12], [17, 12], [17, 14], [14, 14]], face: down, shy: 3, why: "tap-dancing.  It made the floor, and it keeps it"}
+- {who: JYNX, at: [12, 14], does: grazes, path: [], face: right, shy: 3, why: "dancing, to some other tune that only she's got"}
+- {who: MIMEJR, at: [10, 16], does: grazes, path: [], face: up, shy: 3, why: "at the edge of the floor, a step behind, doing what the Mr. Mime does"}
+- {who: SMOOCHUM, at: [15, 6], does: stands, path: [], face: down, shy: 3, why: "up on the shelf, watching the Jynx: it's what she'll be"}
+- {who: SMOOCHUM, at: [17, 6], does: stands, path: [], face: down, shy: 3, why: "watching the Jynx"}
+- {who: EISCUE, at: [7, 11], does: stands, path: [], face: up, shy: 3, turns: false, why: "came in to see what the noise was, and is standing very still in case it's asked"}

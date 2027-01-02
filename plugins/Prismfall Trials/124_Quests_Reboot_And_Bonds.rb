@@ -1121,7 +1121,7 @@ pg_boss_chain.call(:PG_ARCEUS,
     pf_cry.call(:LUCARIO),
     [:KAITO, :neutral, "Look around the Ring, \\PN. All eighteen of us, one to a pylon, and empty-handed. Lucario's standing steady beside my knee, no iron gate between us."],
     pf_cry.call(:TSAREENA),
-    [:JUNO, :happy, "Sweetpea's petals finally caught the autumn breeze right on the flagstones! And look at Dorian's Meloetta humming the opening pitch — the exact note the Octave tune to!"],
+    [:JUNO, :happy, "Sweetpea's petals finally caught the autumn breeze right on the flagstones! And look at Dorian's Meloetta humming the opening pitch — the exact note the Choir tune to!"],
     [:CORVIN, :neutral, "Wenlow is at the rail with his bandage tin, in case anybody faints. It'll be him. Go on, \\PN. Show the sky what this country grew into."],
     [:CELESTINE, :happy, "Eighteen chords ring free without a single chain or lie. Step onto the Ring, Champion. Arceus is listening."]
   ],

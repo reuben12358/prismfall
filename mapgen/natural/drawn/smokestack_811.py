@@ -4,7 +4,11 @@ ruler, and the road out has to cross it on a grating.  The ninth chimney's off a
 
 Who lives here: it's the change of shift.  One gang comes off down the middle stair as the kettle's put on at the tea hut by the grating.
 The small places: the fifth stack, where the Weezing breathes out and the only garden in the district has come up; the allotments behind the parade, on ground the race keeps warm; the loading yard,
-the one gap in the front where you can see somebody working; and the end of the money, where the parade stops in a heap of its own paving under a chimney with swallows in it."""
+the one gap in the front where you can see somebody working; and the end of the money, where the parade stops in a heap of its own paving under a chimney with swallows in it.
+
+WHAT IT IS BUILT OF (Flint, 2027-01-02).  Cogsworth's people built it, so nothing on it was drawn for it.  Patent I worked, and Two and Three are Patent I again, brick for brick, barrel roof and all.  Four needed a store and got two.
+Six and Seven are the canteen from town with the tables taken out.  Eight's One again, for luck.  The stacks are what they were proud of: round, brick, each a different height, and the Fifth is the only one you can walk round.
+NOBODY ELSE HAS the row of them: nine stacks, eight smoking, over one long front.  And the arch at the town end, which is two more stacks with a lintel on, and was never lit."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -35,26 +39,40 @@ h.wild &= (h.ht % 4 == 0) | (h.ht == 7) | (h.ht == 3); h.ridges = True; h.settle
 for x, y in ((18, 22), (56, 20), (94, 22)): h.flight(x, y, 4, 4, 'grey')
 grate(h, 57, 63, 42, 48)
 # ---- the works, shoulder to shoulder in threes and twos, each with its stack behind the roof
-for n, x, sx, sy in (('th_k', 12, 13, 6), ('wh_e', 16, 21, 5), ('wh_a', 24, 25, 4), ('wh_h', 38, 39, 4), ('th_ac', 44, 46, 3), ('th_al', 61, 63, 3), ('wh_h', 67, 71, 4), ('wh_e', 92, 97, 5)):
-    h.put('lm_mast', sx, sy); h.put('lm_steam0', sx, sy - 1, 9); h.put('lm_steam1', sx, sy - 3, 9); h.put(n, x, 16 - K.STAMPS[n]['h'])
+def stack(x, y, rows, smoke=True):
+    """a chimney: the mouth of it, as many courses as it's tall, and its foot where you can see it"""
+    h.clear(x, y, x + 1, 12)
+    for j, q in enumerate(rows):
+        for c in (0, 1): h.bit('stt_tower_round', c, q, (x + c, y + j))
+    if smoke: h.put('lm_steam0', x, y - 1, 9); h.put('lm_steam1', x, y - 3, 9); h.put('lm_steam0', x + 1, y - 2, 9)
+for x, y in ((15, 6), (21, 5), (27, 7), (42, 6), (64, 6), (71, 5), (97, 6)): stack(x, y, (0, 1, 2, 3, 2, 3)[:11 - y + 1])
+for n, x in (('hg77', 13), ('hg77', 19), ('hg77', 25), ('hg77', 92), ('hg77', 98)): h.put(n, x, 9)       # One, Two and Three; Eight, which takes two to keep it in coal
+for x in (38, 43): h.put('vb_blue', x, 8)                                                                # Four, and the other half of Four
+for x in (61, 68): h.put('ga20', x, 9)                                                                   # Six and Seven
+h.knock = [(x + K.STAMPS[n]['door'][0], y + K.STAMPS[n]['door'][1]) for n, x, y in (('hg77', 13, 9), ('hg77', 19, 9), ('hg77', 25, 9), ('hg77', 92, 9), ('hg77', 98, 9), ('ga20', 61, 9), ('ga20', 68, 9))]
 # ---- the fifth stack stands out in its own yard, and it's the only one that gives clean air: so there's a garden round it, that nobody planted
-h.put('lm_mast', 54, 5); h.shades.append(Canvas(120, 64, '.').area('#', (52, 6), (57, 5), (61, 8), (61, 13), (59, 15), (52, 15), (50, 12), (50, 8)))
-h.tree('tr_pink', 58, 7); h.tree('tr_oak', 50, 13); h.put('nt_shrub1', 52, 6); h.put('nt_azalea2', 59, 10); h.put('lm_bench', 54, 12)
-for t, x, y in ((5638, 56, 8), (5650, 57, 8), (5646, 56, 9), (4939, 52, 9), (4941, 53, 10), (4939, 54, 10), (5639, 55, 10), (5630, 53, 14), (5642, 54, 14), (4838, 51, 9), (4838, 51, 10), (4838, 52, 10), (4838, 52, 8), (4838, 53, 8), (4838, 60, 13), (4838, 60, 12), (4838, 59, 12), (4838, 56, 6), (4838, 57, 6), (4838, 57, 7), (4838, 56, 7)): h.tile(t, (x, y))
+stack(54, 5, (0, 1, 2, 3, 2, 3, 4, 5), smoke=False); h.shades.append(Canvas(120, 64, '.').area('#', (52, 6), (57, 5), (61, 8), (61, 13), (59, 15), (52, 15), (50, 12), (50, 8)))
+h.tree('tr_pink', 58, 7); h.tree('tr_oak', 50, 13); h.put('nt_shrub1', 52, 6); h.put('nt_azalea2', 59, 10); h.put('lm_bench', 53, 14)
+for t, x, y in ((5638, 56, 8), (5650, 57, 8), (5646, 56, 9), (4939, 52, 9), (4941, 53, 10), (4939, 53, 12), (5639, 56, 11), (5630, 56, 13), (5642, 57, 13), (4838, 51, 9), (4838, 51, 10), (4838, 52, 10), (4838, 52, 8), (4838, 53, 8), (4838, 60, 13), (4838, 60, 12), (4838, 59, 12), (4838, 56, 6), (4838, 57, 6), (4838, 57, 7), (4838, 56, 7)): h.tile(t, (x, y))
 h.put('lm_news', 56, 15); h.put('lm_news', 12, 15)                                                       # the founders' plaques, one to a yard gate and one to a door
 # ---- the coal yard, between the third works and the fourth: one heap against the wood, and what's been got out of it
-for n, x, y in (('x_boulder_basalt', 31, 7), ('x_boulder_basalt', 33, 7), ('x_boulder_basalt', 35, 7), ('x_boulder_basalt', 32, 8), ('x_boulder_basalt', 34, 8), ('x_boulder_basalt', 36, 9), ('x_boulder_basalt', 30, 9), ('cv_cart', 30, 13), ('cv_cart', 31, 13), ('cv_tools', 37, 12), ('hb_barrel2', 37, 13), ('lm_vent', 46, 36), ('lm_ladder', 54, 7)): h.put(n, x, y)
+for n, x, y in (('x_boulder_basalt', 31, 7), ('x_boulder_basalt', 33, 7), ('x_boulder_basalt', 35, 7), ('x_boulder_basalt', 32, 8), ('x_boulder_basalt', 34, 8), ('x_boulder_basalt', 36, 9), ('x_boulder_basalt', 30, 9), ('cv_cart', 30, 13), ('cv_cart', 31, 13), ('cv_tools', 37, 12), ('hb_barrel2', 37, 13), ('lm_vent', 46, 36), ('lm_ladder', 54, 8)): h.put(n, x, y)
 # ---- the loading yard, between the seventh and the eighth: rails from one door to the other and a crane over them
-for x in range(73, 92): h.raws.append((1, x, 14, K.P1('cv_rail_h')))
-for n, x, y in (('hb_crane', 80, 9), ('cv_cart', 82, 14), ('cv_cart', 83, 14), ('cv_cart', 90, 14), ('sh_crates', 84, 9), ('hb_crates4', 85, 12), ('hb_shed', 73, 9), ('cv_tools', 75, 11), ('hb_boxes', 87, 9), ('lm_gen', 90, 11), ('hb_barrel2', 89, 11)): h.put(n, x, y)
+for x in range(75, 92): h.raws.append((1, x, 14, K.P1('cv_rail_h')))
+for n, x, y in (('hb_crane', 80, 9), ('cv_cart', 82, 14), ('cv_cart', 83, 14), ('cv_cart', 90, 14), ('sh_crates', 84, 9), ('hb_crates4', 85, 12), ('hb_shed', 76, 9), ('cv_tools', 78, 11), ('hb_boxes', 87, 9), ('lm_gen', 90, 11), ('hb_barrel2', 89, 11)): h.put(n, x, y)
 # ---- the ninth: no smoke, no works, no fire under it.  The paving on the parade below stops short of it too
-h.put('lm_mast', 108, 6)
+stack(108, 3, (0, 1, 2, 3, 2, 3, 4, 5), smoke=False)
 for n, x, y in (('pf_barricade', 113, 32), ('wr_sacks', 112, 34), ('wr_sacks', 113, 34), ('wr_sacks', 113, 33), ('wr_sandbags', 114, 30), ('wr_sandbags', 115, 30), ('wr_sandbags', 114, 31), ('wr_sandbags', 115, 31), ('hb_boxes', 116, 31), ('lm_arclamp_off', 115, 27), ('lm_arclamp_off', 111, 34), ('cv_cart', 116, 33)): h.put(n, x, y)
 # ---- the parade: a pair of banners at the foot of each stair and a clock beside it, two founders on the square, fire at the four corners of the grating, lamps at the two ends
 for x in (17, 22, 55, 60, 93, 98): h.put('lm_bannerlamp', x, 26)
 for n, x, y in (('lm_clock', 24, 26), ('lm_clock', 61, 26), ('lm_clock', 92, 26), ('lm_arclamp', 4, 27), ('lm_arclamp', 4, 33), ('lm_arclamp', 50, 33), ('lm_arclamp', 70, 33), ('lm_statue', 53, 34), ('lm_statue', 66, 34), 
-                ('lm_bannerlamp_w', 56, 38), ('lm_bannerlamp_w', 64, 38), ('fw_brazier', 56, 40), ('fw_brazier', 64, 40), ('fw_brazier', 56, 48), ('fw_brazier', 64, 48), ('gt_tower', 54, 57), ('gt_tower', 65, 57), ('pf_signpost', 8, 30), ('pf_signpost', 58, 30), ('pf_signpost', 57, 59),
+                ('lm_bannerlamp_w', 56, 38), ('lm_bannerlamp_w', 64, 38), ('fw_brazier', 56, 40), ('fw_brazier', 64, 40), ('fw_brazier', 56, 48), ('fw_brazier', 64, 48), ('pf_signpost', 8, 30), ('pf_signpost', 58, 30), ('pf_signpost', 57, 59),
                 ('lm_bench', 32, 20), ('lm_bench', 35, 20), ('lm_bench', 88, 21)): h.put(n, x, y)
+# ---- the archway into town
+for x, c in zip(range(57, 64), (0, 1, 2, 2, 2, 3, 4)):
+    h.bit('stt_bridge_land', 0, 0, (x, 54))
+    for q in (0, 1, 2): h.bit('stt_arch_wide', c, q, (x, 55 + q))
+for x in (55, 64): h.put('stt_tower_round', x, 53)
 # ---- the allotments: three plots on the ground the race keeps warm, each with its fence, its shed and its own idea of a row
 h.rail(19, 36, 25, 43, gaps=[(22, 43)]); h.rail(27, 38, 34, 46, gaps=[(30, 38)]); 
 for n, x, y in (('hb_shed', 20, 37), ('hb_barrel2', 24, 37), ('hb_shed', 32, 39), ('hb_washline', 28, 35), ('cv_tools', 28, 39), ('hb_keg', 31, 41)): h.put(n, x, y)

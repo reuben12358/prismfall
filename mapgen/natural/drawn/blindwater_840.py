@@ -2,6 +2,8 @@
 1. What it is: one black lake with the wood on the other side of its ceiling.  You go round the edge of it by lamplight and nobody has ever seen the far side from the near one.
 2. The one big thing: the lake, and the roots in it, thick as houses.  One comes out of the west wall and goes right across to the dark in the east; the island in the middle is only where it touches bottom.
    It dives under every path and comes up again the other side, and the boats go through the gaps.  In the south-east the lake runs in among the piers Lumen stands on: square, white, in rows, not from here.
+   They're real white stone now (Ford, 2027-01-02), the same as the city they came from, hollow down the middle, and each has had its own three hundred years: a root's found two, one has holes in it, one has a
+   boat door, and Piling IV has the box on it between two buttresses.
 3. Who lives here: things that don't need eyes.  Deino who find the wall by walking into it, a choir of Poliwag, lights that swim.  And the boat people: a net-mender, a boatwright, a woman who sings to the walls.
 4. Small places: the Politoed's rock and the choir in the water under it; the boatwright's yard, with one hauled out; the mushroom garden on Mothwell dock; the lantern on the dry island; Piling IV.
 Heights: 0 the floor, three lines of slate up to the dark, two more where a root lies on it."""
@@ -52,11 +54,23 @@ h.root = lies | hangs; h.over = hangs; h.flat = np.minimum(far(hangs), 2); h.ht 
 h.raws += [(0, int(x), int(y), K.P1('L_m%d%s' % (min(3, max(0, (stone[y, x] - 2) // 2)), 'ab'[int((x * 3 + y * 5) % 7 < 3)]))) for y, x in np.argwhere((stone > 0) & ~(h.flat > 1))]      # the rock goes off into the dark
 h.raws += [(0, x, y, K.P1('L_m3a')) for x in range(34, 38) for y in range(2, 5)]
 h.planks(9, 17, 12, 22, 'pier'); h.planks(15, 47, 24, 49, 'pier'); h.planks(15, 27, 20, 28, 'pier'); h.planks(58, 23, 61, 31, 'pier'); h.planks(53, 29, 57, 30, 'pier')
-def piling(x, y, rows):
-    """one of the piers Lumen stands on: a white cap, a band of brass with Zenith's sun on it, and black wet stone from there down"""
-    for j, n in enumerate(['lmw_N?', 'lmw_N?', 'lmw_face?'] + ['cw_face'] * (rows - 4) + ['cw_base']):
-        for i in range(5): h.put('lmw_facem1' if j == 2 and i == 2 else n.replace('?', 'w' if i == 0 else 'e' if i == 4 else 'm'), x + i, y + j)
-piling(57, 44, 7); piling(67, 45, 7); piling(47, 45, 7); piling(47, 57, 7); piling(57, 58, 7); piling(67, 57, 7)
+POOL = RC.vauto('pf', 'Cave Pool', 0)
+def piling(x, y, *marks, dry=False):
+    """one of the piers Lumen stands on: white stone, square, five across, and the shaft down the middle of it where the chains hang.  marks: what three hundred years have done to this one, (piece, column, row, x, y)"""
+    at = lambda n, c, r, X, Y: h.raws.extend([(1, X, Y, max(K.STAMPS[n]['layers'][z][r][c] for z in range(3))), (2, X, Y, 0)])
+    for i in range(5):
+        c = 0 if i == 0 else 2 if i == 4 else 1
+        for j, r in enumerate((0, 1, 2, 3, 3, 3, 4)):
+            if j < 3 or r == 4 and not dry: h.raws.append((0, x + i, y + j, K.P1('L_m3a') if j < 3 else POOL))
+            if r == 1 and c == 1: h.raws += [(1, x + i, y + j, 0), (2, x + i, y + j, 505)]
+            else: at('stw_tower_sq', c, r, x + i, y + j)
+            if j == 0: h.raws.append((2, x + i, y, 505))
+    for n, c, r, X, Y in marks: at(n, c, r, X, Y)
+piling(47, 45, ('stw_wall_windows', 7, 0, 50, 48), ('stw_wall_windows', 7, 1, 50, 49))                                                                          # a root's found it, and has started up
+piling(57, 44, ('stw_wall_drain', 0, 0, 58, 48), ('stw_wall_drain', 0, 1, 58, 49), ('stw_wall_drain', 0, 2, 58, 50), ('stw_wall_drain', 0, 0, 60, 48), ('stw_wall_drain', 0, 1, 60, 49), ('stw_wall_drain', 0, 2, 60, 50), dry=True)      # Piling IV, the only one with ground to stand on, buttressed, and the box on it
+piling(67, 45, ('stw_wall_ruin', 1, 1, 68, 49), ('stw_wall_ruin', 4, 1, 70, 48))                                                                                # the one with holes in it
+piling(47, 57, *[('stw_gate_open', c, r, 48 + c, 61 + r) for c in range(3) for r in range(3)]); h.raws += [(0, 49, 61, K.P1('L_m3a')), (0, 49, 62, K.P1('L_m3a'))] + [(2, 49, y, 505) for y in (61, 62, 63)]                                                                                                         # a way in for boats, when there were any
+piling(57, 58); piling(67, 57, ('stw_wall_windows', 7, 0, 68, 60), ('stw_wall_windows', 7, 1, 68, 61), ('stw_wall_windows', 7, 0, 70, 61), ('stw_wall_windows', 7, 1, 70, 62))
 for n, x, y in (('pf_signpost', 8, 22), ('pf_signpost', 31, 13), ('pf_signpost', 65, 22), ('pf_signpost', 19, 53), ('lm_junction', 59, 50), ('fw_brazier', 36, 31),
                 ('hb_boat2', 18, 25), ('hb_bollard1', 15, 27), ('cv_lamp_on', 14, 25), ('cv_lamp_on', 8, 16), ('cv_lamp_on', 13, 22), ('hb_keg', 4, 29), ('hb_rope', 5, 30), ('hb_barrel2', 2, 28), ('hb_crates4', 4, 27), ('hb_boxes', 7, 28), ('wr_sacks', 8, 27),             # the west landing
                 ('pf_p_net', 28, 8), ('pf_p_net', 25, 10), ('hb_barrel2', 29, 11), ('hb_fish', 20, 16),                                                                                              # nets drying, and what they caught

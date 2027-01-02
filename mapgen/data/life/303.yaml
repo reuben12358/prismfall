@@ -1,13 +1,13 @@
 # Who lives on map 303.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: GRANBULL, at: [14, 11], does: stands, path: [], face: right, shy: 3, why: "used to be the one who looked at people as they came in, and was never wrong"}
-- {who: MAGNEMITE, at: [13, 18], does: stands, path: [], face: right, shy: 3, why: "has been stuck to the scanner since they put it up.  It gets counted as a guest every time it moves"}
-- {who: GLALIE, at: [11, 2], does: stands, path: [], face: down, shy: 3, why: "is the watch on the Wall, and has not blinked since the autumn"}
-- {who: SNORUNT, at: [4, 1], does: stands, path: [], face: down, shy: 3, why: "is learning to be the watch, and can't see over"}
-- {who: PERRSERKER, at: [10, 15], does: sleeps, path: [], face: down, shy: 3, why: "is on the watch's books as a guard"}
+- {who: MAGNEMITE, at: [14, 17], does: stands, path: [], face: right, shy: 3, why: "has been stuck to the scanner since they put it up.  It gets counted as a guest every time it moves"}
+- {who: GLALIE, at: [12, 4], does: stands, path: [], face: down, shy: 3, why: "is the watch on the Wall, and has not blinked since the autumn"}
+- {who: SNORUNT, at: [3, 0], does: stands, path: [], face: down, shy: 3, why: "is learning to be the watch, and can't see over"}
+- {who: PERRSERKER, at: [6, 8], does: sleeps, path: [], face: down, shy: 3, why: "is on the watch's books as a guard"}
 - {who: CETITAN, at: [12, 19], does: stands, path: [], face: right, shy: 3, why: "is harnessed to the sled that got turned back, and would like to know which way is forward"}
 - {who: CETODDLE, at: [13, 16], does: grazes, path: [], face: down, shy: 3, why: "goes with the big one"}
-- {who: EEVEE, at: [10, 17], does: stands, path: [], face: right, shy: 3, why: "has got into the trunk twice.  They are leaving it till last"}
-- {who: SNEASEL, at: [30, 11], does: bolts, path: [], face: down, shy: 3, why: "pulls the pegs out as fast as they're knocked in"}
+- {who: EEVEE, at: [9, 18], does: stands, path: [], face: left, shy: 3, why: "has got into the trunk twice.  They are leaving it till last"}
+- {who: SNEASEL, at: [30, 11], does: bolts, path: [], face: down, shy: 3, why: "blows the lantern out every time it's lit"}
 - {who: BERGMITE, at: [36, 14], does: stands, path: [], face: right, shy: 3, why: "is eating the foot of the Wall.  It has got about a yard in"}
 - {who: JOLTIK, at: [30, 14], does: stands, path: [], face: right, shy: 3, why: "lives off the tower and hums the same note it does"}
 - {who: BARBOACH, at: [25, 19], does: swims, path: [[25, 18], [24, 18]], face: down, shy: 3, why: "keeps coming up to see if anybody's fishing yet"}

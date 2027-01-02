@@ -1,13 +1,13 @@
 # 567: Gullcry Caves Icefall - BESPOKE flagship optional side cave off map 564 (mapgen/layouts/gen_optional_areas.py;
 # Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (17,25)).
 id: 567
-name: Gullcry Caves Icefall
+name: Gullcry Icefall
 parent: 564
 bgm: Dungeon - Cave
 map_audio: {bgm: Dungeon - Cave, bgs: Wind - Isenmar}
 field: FROZEN_LAKE
 tone: [-16, -6, 16, 8]
-metadata: {Name: Gullcry Caves Icefall, Outdoor: false, ShowArea: true, BattleBack: ice, SnapEdges: true}
+metadata: {Name: "Gullcry Icefall", Outdoor: false, ShowArea: true, BattleBack: ice, SnapEdges: true}
 biome: cave
 encounter_step: 25
 fog: {name: prismfall_seamist, opacity: 20, blend: 1, zoom: 160, sx: -1, sy: 0}
@@ -30,14 +30,14 @@ events:
   post: true
   text: GULLCRY ICEFALL — Sea-cliff meltwater freezes here in layered salt-glass curtains; the coastal gale hums through the upper vents.
 - type: item
-  at: [20, 7]
+  at: [21, 5]
   item: EXPCANDYS
   name: OA item 1
 - type: item
-  at: [12, 6]
+  at: [4, 19]
   item: ETHER
   name: OA item 2
 - type: item
-  at: [17, 11]
+  at: [26, 17]
   item: SOFTSAND
   name: OA item 3

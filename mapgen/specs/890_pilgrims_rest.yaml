@@ -270,7 +270,7 @@ events:
     move: fixed
     graphic: {sprite: NPC 18, dir: down}
     cond:
-      var: [STORY_CHAPTER, 17]
+      var: [STORY_CHAPTER, 19]
   story: reboot_trio_keepers
 - type: event
   name: RB Keeper Mira (Emotion)
@@ -321,7 +321,7 @@ events:
     move: fixed
     graphic: {sprite: NPC 13, dir: down}
     cond:
-      var: [STORY_CHAPTER, 17]
+      var: [STORY_CHAPTER, 19]
   story: reboot_trio_keepers
 - type: event
   name: RB Keeper Orson (Willpower)
@@ -373,6 +373,6 @@ events:
     move: fixed
     graphic: {sprite: NPC 19, dir: down}
     cond:
-      var: [STORY_CHAPTER, 17]
+      var: [STORY_CHAPTER, 19]
   story: reboot_trio_keepers
 raw: data/raw/890.npy

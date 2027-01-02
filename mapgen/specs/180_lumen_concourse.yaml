@@ -70,77 +70,77 @@ events:
   link: LC_FOSSIL
 - type: sign
   name: Door plate 0
-  at: [5, 6]
+  at: [38, 6]
   post: false
   text: 'A brass plate: LATTICE ENGINEERS'' GUILD, LUMEN CHAPTER.'
 - type: sign
   name: Door plate 1
-  at: [15, 6]
+  at: [39, 6]
   post: false
   text: Locked. Somebody inside is practising the trumpet. Badly. With feeling.
 - type: sign
   name: Door plate 2
-  at: [23, 6]
+  at: [59, 6]
   post: false
   text: 'A brass plate: CHANDLER & SONS, LAMP-MAKERS SINCE BEFORE.'
 - type: sign
   name: Door plate 3
-  at: [28, 6]
+  at: [39, 56]
   post: false
   text: Locked. The doorbell plays four notes of the anniversary song.
 - type: sign
   name: Door plate 4
-  at: [39, 6]
+  at: [2, 6]
   post: false
   text: 'A brass plate: PRIVATE RESIDENCE. A smaller plate under it: NO HAWKERS. A smaller one under that: NO, REALLY.'
 - type: sign
   name: Door plate 5
-  at: [57, 6]
+  at: [7, 6]
   post: false
   text: Locked. Through the glass, a hallway lit like noon.
 - type: sign
   name: Door plate 6
-  at: [67, 6]
+  at: [55, 6]
   post: false
   text: 'A brass plate: OFFICES OF THE SALLOW LINE. Closed for the anniversary.'
 - type: sign
   name: Door plate 7
-  at: [3, 15]
+  at: [67, 6]
   post: false
   text: 'Locked. A note in the door: GONE TO THE GALA (STANDING OUTSIDE IT).'
 - type: sign
   name: Door plate 8
-  at: [11, 15]
+  at: [55, 56]
   post: false
   text: 'A brass plate: LATTICE ENGINEERS'' GUILD, LUMEN CHAPTER.'
 - type: sign
   name: Door plate 9
-  at: [21, 15]
+  at: [22, 30]
   post: false
   text: Locked. Somebody inside is practising the trumpet. Badly. With feeling.
 - type: sign
   name: Door plate 10
-  at: [3, 22]
+  at: [24, 22]
   post: false
   text: 'A brass plate: CHANDLER & SONS, LAMP-MAKERS SINCE BEFORE.'
 - type: sign
   name: Door plate 11
-  at: [21, 22]
+  at: [5, 22]
   post: false
   text: Locked. The doorbell plays four notes of the anniversary song.
 - type: sign
   name: Door plate 12
-  at: [25, 22]
+  at: [69, 31]
   post: false
   text: 'A brass plate: PRIVATE RESIDENCE. A smaller plate under it: NO HAWKERS. A smaller one under that: NO, REALLY.'
 - type: sign
   name: Door plate 13
-  at: [3, 31]
+  at: [20, 22]
   post: false
   text: Locked. Through the glass, a hallway lit like noon.
 - type: sign
   name: Door plate 14
-  at: [23, 31]
+  at: [19, 22]
   post: false
   text: 'A brass plate: OFFICES OF THE SALLOW LINE. Closed for the anniversary.'
 - type: sign
@@ -150,52 +150,52 @@ events:
   text: 'Locked. A note in the door: GONE TO THE GALA (STANDING OUTSIDE IT).'
 - type: sign
   name: Door plate 16
-  at: [69, 31]
+  at: [6, 6]
   post: false
   text: 'A brass plate: LATTICE ENGINEERS'' GUILD, LUMEN CHAPTER.'
 - type: sign
   name: Door plate 17
-  at: [2, 45]
+  at: [20, 45]
   post: false
   text: Locked. Somebody inside is practising the trumpet. Badly. With feeling.
 - type: sign
   name: Door plate 18
-  at: [9, 45]
+  at: [3, 45]
   post: false
   text: 'A brass plate: CHANDLER & SONS, LAMP-MAKERS SINCE BEFORE.'
 - type: sign
   name: Door plate 19
-  at: [32, 45]
+  at: [9, 45]
   post: false
   text: Locked. The doorbell plays four notes of the anniversary song.
 - type: sign
   name: Door plate 20
-  at: [48, 45]
+  at: [14, 45]
   post: false
   text: 'A brass plate: PRIVATE RESIDENCE. A smaller plate under it: NO HAWKERS. A smaller one under that: NO, REALLY.'
 - type: sign
   name: Door plate 21
-  at: [59, 45]
+  at: [70, 31]
   post: false
   text: Locked. Through the glass, a hallway lit like noon.
 - type: sign
   name: Door plate 22
-  at: [70, 45]
+  at: [58, 45]
   post: false
   text: 'A brass plate: OFFICES OF THE SALLOW LINE. Closed for the anniversary.'
 - type: sign
   name: Door plate 23
-  at: [79, 45]
+  at: [32, 45]
   post: false
   text: 'Locked. A note in the door: GONE TO THE GALA (STANDING OUTSIDE IT).'
 - type: sign
   name: Door plate 24
-  at: [12, 56]
+  at: [38, 56]
   post: false
   text: 'A brass plate: LATTICE ENGINEERS'' GUILD, LUMEN CHAPTER.'
 - type: sign
   name: Door plate 25
-  at: [47, 56]
+  at: [59, 45]
   post: false
   text: Locked. Somebody inside is practising the trumpet. Badly. With feeling.
 - type: sign
@@ -205,17 +205,17 @@ events:
   text: 'A brass plate: CHANDLER & SONS, LAMP-MAKERS SINCE BEFORE.'
 - type: sign
   name: Door plate 27
-  at: [40, 56]
+  at: [69, 45]
   post: false
   text: Locked. The doorbell plays four notes of the anniversary song.
 - type: sign
   name: Door plate 28
-  at: [55, 56]
+  at: [69, 56]
   post: false
   text: 'A brass plate: PRIVATE RESIDENCE. A smaller plate under it: NO HAWKERS. A smaller one under that: NO, REALLY.'
 - type: sign
   name: Door plate 29
-  at: [68, 56]
+  at: [76, 56]
   post: false
   text: Locked. Through the glass, a hallway lit like noon.
 - type: sign
@@ -225,7 +225,7 @@ events:
   text: 'A brass plate: OFFICES OF THE SALLOW LINE. Closed for the anniversary.'
 - type: sign
   name: Door plate 31
-  at: [82, 56]
+  at: [81, 56]
   post: false
   text: 'Locked. A note in the door: GONE TO THE GALA (STANDING OUTSIDE IT).'
 - type: event

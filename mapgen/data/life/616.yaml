@@ -1,0 +1,4 @@
+# Who lives on map 616.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SILICOBRA, at: [6, 22], does: stands, path: [], face: up, shy: 3, turns: false, why: "has brought something for the row.  It's a stone.  Nobody has told it"}
+- {who: BALTOY, at: [7, 19], does: stands, path: [], face: up, shy: 3, why: "at the gramophone, waiting for it to go first"}
+- {who: TRAPINCH, at: [23, 7], does: stands, path: [], face: up, shy: 3, turns: false, why: "under where the sand comes in, with its mouth open"}

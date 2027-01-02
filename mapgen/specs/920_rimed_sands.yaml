@@ -67,7 +67,7 @@ events:
   sight: 4
   dir: left
   sprite: trainer_POKEMONRANGER_M
-  trainer: [ISENMAR_TRENCHER, Bersi, 0]
+  trainer: [ISENMAR_TRENCHER, Skarde, 0]
   intro: The Thane said the sand would never be cold. Ask the sand.
   after: Go, then. Tell them the Rimed Sands were held.
   cond: {switch: WAR_SIDE_ASH}

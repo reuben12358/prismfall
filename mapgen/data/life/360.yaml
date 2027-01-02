@@ -2,45 +2,45 @@
 - {who: TIMBURR, at: [19, 9], does: stands, path: [], face: right, shy: 3, why: "is first in the queue for the cage.  Nobody goes down before the bell"}
 - {who: DRILBUR, at: [18, 9], does: stands, path: [], face: right, shy: 3, why: "is second in the queue, and could have dug it by now"}
 - {who: DRILBUR, at: [17, 10], does: sleeps, path: [], face: down, shy: 3, why: "is third, and has lain down"}
-- {who: MACHOKE, at: [34, 12], does: walks, path: [[34, 19], [38, 20], [53, 20], [58, 20]], face: down, shy: 3, why: "pushes the tubs over the trestle and walks back for the next"}
-- {who: GURDURR, at: [64, 20], does: stands, path: [], face: left, shy: 3, why: "has the brake of the upper crane.  When he sneezes the whole square looks up"}
+- {who: MACHOKE, at: [36, 12], does: walks, path: [[36, 19], [53, 19], [58, 19]], face: down, shy: 3, why: "walks the tubs over the bridge and comes back for the next"}
+- {who: GURDURR, at: [65, 20], does: stands, path: [], face: left, shy: 3, why: "has the brake of the upper crane.  When he sneezes the whole square looks up"}
 - {who: ARON, at: [62, 28], does: stands, path: [], face: left, shy: 3, why: "has eaten the last two yards of the rail and is starting on the next"}
 - {who: ARON, at: [63, 27], does: sleeps, path: [], face: down, shy: 3, why: "has had enough rail for today"}
-- {who: LAIRON, at: [54, 43], does: stands, path: [], face: right, shy: 3, why: "is the counterweight on the lower crane.  It's a good job: you sit"}
-- {who: MAGNEMITE, at: [60, 54], does: stands, path: [], face: right, shy: 3, why: "has stuck itself to the tubs and rides in with them"}
-- {who: COALOSSAL, at: [72, 55], does: stands, path: [], face: down, shy: 3, why: "stands where the foundry's coal bunker should be, because he is the coal bunker"}
-- {who: ROLYCOLY, at: [61, 53], does: grazes, path: [], face: down, shy: 3, why: "plays in the heap"}
-- {who: ROLYCOLY, at: [66, 51], does: grazes, path: [], face: down, shy: 3, why: "plays in the heap"}
+- {who: LAIRON, at: [56, 43], does: stands, path: [], face: left, shy: 3, why: "is the counterweight on the lower crane.  It's a good job: you sit"}
+- {who: MAGNEMITE, at: [59, 55], does: stands, path: [], face: right, shy: 3, why: "has stuck itself to the tub and rides in with it"}
+- {who: COALOSSAL, at: [72, 58], does: stands, path: [], face: down, shy: 3, why: "stands where the foundry's coal bunker should be, because he is the coal bunker"}
+- {who: ROLYCOLY, at: [62, 54], does: grazes, path: [], face: down, shy: 3, why: "plays in the heap"}
+- {who: ROLYCOLY, at: [73, 55], does: grazes, path: [], face: down, shy: 3, why: "plays in the heap"}
 - {who: MAGCARGO, at: [65, 62], does: stands, path: [], face: up, shy: 3, why: "keeps the foundry door warm so that it opens easily"}
-- {who: COPPERAJAH, at: [60, 61], does: walks, path: [[52, 61], [46, 64], [44, 67]], face: left, shy: 3, why: "carries the bars to the head of the stair, where the wagons are"}
-- {who: CUFANT, at: [63, 65], does: stands, path: [], face: left, shy: 3, why: "has one bar, and is very careful with it"}
+- {who: COPPERAJAH, at: [60, 62], does: walks, path: [[54, 62], [48, 64], [45, 66]], face: left, shy: 3, why: "carries the bars to the head of the stair, where the wagons are"}
+- {who: CUFANT, at: [64, 65], does: stands, path: [], face: left, shy: 3, why: "has one bar, and is very careful with it"}
 - {who: SKITTY, at: [46, 34], does: stands, path: [], face: left, shy: 3, why: "sits under the date-bread stall with her mouth open"}
 - {who: PIDOVE, at: [47, 32], does: bolts, path: [], face: down, shy: 3, why: "lives under the bell and has never got used to it"}
 - {who: PIDOVE, at: [48, 33], does: bolts, path: [], face: down, shy: 3, why: "lives under the bell and has never got used to it"}
-- {who: LAMPENT, at: [56, 36], does: stands, path: [], face: down, shy: 3, why: "hangs with the lamps outside the lamp-house.  It's on no shift's tally"}
-- {who: LITWICK, at: [58, 36], does: stands, path: [], face: left, shy: 3, why: "is with it"}
+- {who: LAMPENT, at: [59, 37], does: stands, path: [], face: down, shy: 3, why: "hangs with the lamps outside the lamp-house.  It's on no shift's tally"}
+- {who: LITWICK, at: [57, 37], does: stands, path: [], face: right, shy: 3, why: "is with it"}
 - {who: GROWLITHE, at: [40, 36], does: stands, path: [], face: right, shy: 3, why: "waits for somebody who went down on the early shift"}
-- {who: YAMPER, at: [76, 38], does: sleeps, path: [], face: down, shy: 3, why: "lies on the step of the locked office.  'Back after lift inspection' was on Tuesday"}
+- {who: YAMPER, at: [76, 39], does: sleeps, path: [], face: down, shy: 3, why: "lies on the step of the locked office.  'Back after lift inspection' was on Tuesday"}
 - {who: MACHOP, at: [48, 38], does: stands, path: [], face: right, shy: 3, why: "is arm-wrestling for the last ginger biscuit"}
 - {who: MACHOP, at: [50, 38], does: stands, path: [], face: left, shy: 3, why: "is winning"}
+- {who: MUNCHLAX, at: [48, 44], does: stands, path: [], face: right, shy: 3, why: "comes with the tables"}
 - {who: AUDINO, at: [23, 36], does: stands, path: [], face: left, shy: 3, why: "knows who has been underground by the cough, and has a word with them before they reach the door"}
-- {who: BUIZEL, at: [46, 26], does: swims, path: [[48, 24], [46, 28]], face: down, shy: 3, why: "rides the falls down to the pool and walks back up"}
-- {who: PANPOUR, at: [24, 40], does: stands, path: [], face: right, shy: 3, why: "is minding the washing for the miner's wife"}
-- {who: CHINCHOU, at: [14, 55], does: swims, path: [[18, 57], [12, 58]], face: down, shy: 3, why: "lights the cistern from underneath.  The keeper pays it in berries"}
-- {who: CHINCHOU, at: [17, 54], does: swims, path: [[20, 56], [13, 54]], face: down, shy: 3, why: "is learning to"}
-- {who: KLINK, at: [23, 65], does: stands, path: [], face: left, shy: 3, why: "is the third wheel on the hoist.  It only has two"}
-- {who: MINCCINO, at: [19, 24], does: stands, path: [], face: down, shy: 3, why: "sweeps the dust off the edge.  It lands on the watch-house"}
-- {who: CUBONE, at: [46, 50], does: stands, path: [], face: down, shy: 3, why: "sits with its feet over the drop"}
-- {who: GLAMEOW, at: [77, 23], does: sleeps, path: [], face: down, shy: 3, why: "has the warmest ledge in Cragholm"}
+- {who: BUIZEL, at: [46, 26], does: swims, path: [[48, 25], [46, 28]], face: down, shy: 3, why: "rides the falls down to the pool and walks back up"}
+- {who: PANPOUR, at: [24, 41], does: stands, path: [], face: down, shy: 3, why: "is minding the washing for the miner's wife"}
+- {who: CHINCHOU, at: [14, 57], does: swims, path: [[18, 58], [12, 59]], face: down, shy: 3, why: "lights the cistern from underneath.  The keeper pays it in berries"}
+- {who: CHINCHOU, at: [17, 56], does: swims, path: [[20, 57], [13, 56]], face: down, shy: 3, why: "is learning to"}
+- {who: KLINK, at: [25, 64], does: stands, path: [], face: left, shy: 3, why: "is the third wheel on the hoist.  It only has two"}
+- {who: MINCCINO, at: [18, 27], does: stands, path: [], face: down, shy: 3, why: "sweeps the step.  The mountain puts it back"}
+- {who: SABLEYE, at: [33, 26], does: stands, path: [], face: left, shy: 3, why: "does the gem-cutter's stock-taking, and his stock"}
+- {who: CUBONE, at: [14, 46], does: stands, path: [], face: down, shy: 3, why: "sits with its feet over the drop"}
+- {who: GLAMEOW, at: [80, 25], does: sleeps, path: [], face: down, shy: 3, why: "has the warmest ledge in Cragholm"}
 - {who: ONIX, at: [44, 14], does: sleeps, path: [], face: down, shy: 3, why: "was here before the town.  They dug round him in the second year and he has slept through it since"}
 - {who: SKARMORY, at: [62, 24], does: flies, path: [[49, 16], [36, 10], [47, 5], [70, 12]], face: down, shy: 3, why: "goes round the two horns looking for loose metal"}
-- {who: CONKELDURR, at: [55, 58], does: stands, path: [], face: left, shy: 3, why: "is thinking about where to hit it"}
-- {who: SABLEYE, at: [46, 60], does: stands, path: [], face: up, shy: 3, why: "catches the chips that fly off the cutter's stone"}
-- {who: ROGGENROLA, at: [42, 60], does: sleeps, path: [], face: down, shy: 3, why: "has been stacked with the cut stone twice"}
-- {who: ROGGENROLA, at: [43, 60], does: sleeps, path: [], face: down, shy: 3, why: "has been stacked with the cut stone twice"}
-- {who: NUMEL, at: [34, 67], does: sleeps, path: [], face: down, shy: 3, why: "starts at midnight"}
-- {who: NUMEL, at: [37, 68], does: grazes, path: [], face: down, shy: 3, why: "starts at midnight"}
-- {who: DONPHAN, at: [31, 63], does: stands, path: [], face: right, shy: 3, why: "won't have a harness on until the lamps are lit"}
-- {who: PHANPY, at: [33, 63], does: grazes, path: [], face: down, shy: 3, why: "rolls down the yard and has to be fetched"}
-- {who: DIGLETT, at: [80, 54], does: bolts, path: [], face: down, shy: 3, why: "comes up in the dry grass, where the ground is soft"}
-- {who: SANDSHREW, at: [13, 67], does: bolts, path: [], face: down, shy: 3, why: "lives under the hoist house"}
+- {who: CONKELDURR, at: [54, 60], does: stands, path: [], face: left, shy: 3, why: "is thinking about where to hit it"}
+- {who: ROGGENROLA, at: [40, 60], does: sleeps, path: [], face: down, shy: 3, why: "has been stacked with the cut stone twice"}
+- {who: ROGGENROLA, at: [39, 60], does: sleeps, path: [], face: down, shy: 3, why: "has been stacked with the cut stone twice"}
+- {who: NUMEL, at: [28, 55], does: sleeps, path: [], face: down, shy: 3, why: "starts at midnight"}
+- {who: NUMEL, at: [27, 57], does: grazes, path: [], face: down, shy: 3, why: "starts at midnight"}
+- {who: DONPHAN, at: [30, 62], does: stands, path: [], face: right, shy: 3, why: "won't have a harness on until the lamps are lit"}
+- {who: PHANPY, at: [32, 62], does: grazes, path: [], face: down, shy: 3, why: "rolls down the yard and has to be fetched"}
+- {who: DIGLETT, at: [80, 66], does: bolts, path: [], face: down, shy: 3, why: "comes up in the dry grass, where the ground is soft"}

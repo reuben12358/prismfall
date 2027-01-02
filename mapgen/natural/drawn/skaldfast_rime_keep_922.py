@@ -7,7 +7,10 @@ Where everyone passes: the bridge, and they walk on it as if somebody were aslee
 What's behind the houses: ice, all the way up.
 Where it gives up: on the floor.  The seals have the whole of the spring to lie on, and they lie at the ends.
 Small places: the benches on the brink, and the stones of the ones who sang there; the tower with a prince in it, and his Trapinch; the scholar's hut; the winch; the stores.
-Heights: 0 the spring, 5 the courts, then glacier."""
+Heights: 0 the spring, 5 the courts, then glacier.
+WHAT IT'S BUILT OF.  The same yellow stone as the outer wall, but this is the part that was never meant to be seen by anybody with a catapult, so it has balconies.  The hall isn't a house: it's the glacier, hollowed out, with a front
+   put on it three floors high from ice to ice, and two great open arches where the watch sits with a fire and its feet up, looking down at the spring.  That front is the one building nobody else has.
+   The wall you came in by is the same wall from behind: no coping worth the name, and the doors people really use.  The houses are for what doesn't like living in ice: seed-grain, animals, and the cook."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -17,7 +20,7 @@ d = Canvas(68, 54, '.')
 # ---- the floor of it, seventy feet down: ice, and the hole that never froze
 d.area('=', (-2, 26), (70, 24), (70, 36), (44, 36), (30, 42), (10, 46), (-2, 44)); d.area('~', (15, 34), (18, 31.5), (24, 30.5), (39, 30.5), (43, 31), (42, 33), (30, 34), (27, 36), (20, 37), (16, 36))
 # ---- flagstones: the hall's own court and the way over; the gate's court
-d.area('_', (28, 11), (40, 11), (41, 15), (40, 21), (38, 24), (29, 24), (27, 20), (27, 14)); d.area('_', (29, 39), (39, 39), (43, 41), (43, 47), (39, 49), (38, 55), (30, 55), (29, 49), (26, 47), (27, 42))
+d.area('_', (31, 8), (37, 8), (37, 12), (31, 12)); d.area('_', (28, 11), (40, 11), (41, 15), (40, 21), (38, 24), (29, 24), (27, 20), (27, 14)); d.area('_', (29, 39), (39, 39), (43, 41), (43, 47), (39, 49), (38, 55), (30, 55), (29, 49), (26, 47), (27, 42))
 S = lambda w, *p: d.run('_', w, *p, on='.')
 S(2, (28, 17), (20, 17), (15, 20), (14, 23)); S(2, (40, 13), (46, 16), (55, 17)); S(2, (39, 20), (47, 21), (50, 22)); S(2, (42, 41), (50, 41), (54, 47)); S(2, (27, 48), (17, 48), (11, 47))
 COVER = d.text()
@@ -37,12 +40,41 @@ def put(*q):
 def over(name, x, y):
     S_ = K.STAMPS[name]; h.raws += [(2, x + i, y + j, t) for j in range(S_['h']) for i in range(S_['w']) for t in [max(int(S_['layers'][z][j][i]) for z in range(3))] if t]
 # ---- the hall, the gate, and what's under the ice either side
-put(('gt_gate6', 28, 3), ('gt_tower', 27, 48), ('gt_tower', 38, 48), ('fw_brazier', 28, 12), ('fw_brazier', 39, 12), ('fw_brazier', 29, 22), ('fw_brazier', 38, 22), ('fw_brazier', 29, 40), ('fw_brazier', 38, 40), ('wr_ban_ise', 26, 12), ('wr_ban_ise', 41, 12), ('wr_ban_ise', 41, 47))
-for q in (('wb_long2', 17, 15), ('wb_smoke', 55, 15), ('kf_flat', 55, 21), ('wb_long2', 11, 46), ('wb_long', 55, 46)): h.house(*q)
+def stone(n, r, x, y, *cs, z=2):
+    """squares of one real piece, row r of it, columns cs, set down one after another from (x, y); None leaves one out"""
+    for i, c in enumerate(cs):
+        if c is None: continue
+        t = max(K.STAMPS['stt_' + n]['layers'][q][r][c] for q in range(3)); assert t, (n, r, c)
+        if n == 'wall_doors' and r == 1 and c == 4: h.raws += [(1, x + i, y, t), (2, x + i, y, 505)]                  # the arches are somebody's, and nobody walks in
+        else: h.raws.append((z, x + i, y, t))
+N = None
+# the hall's front, from the top: the lamp-room; a floor of windows; the loggia on the east with a fire in it; stairs' windows, the kitchen door, and the way in.  Every Thane knocked a hole in it where he wanted one
+stone('wall_m', 0, 31, 0, *[0] * 8); stone('wall_m', 0, 25, 3, *[0] * 18); stone('wall_m', 1, 31, 3, *[0] * 8, z=1)
+for y in (1, 2): stone('wall_m', 1, 31, y, *[0] * 8)
+for y in (4, 5, 6, 7, 8): stone('wall_m', 1, 25, y, *[0] * 18)
+for y, q in ((9, 1), (10, 2)): stone('wall_m', q, 25, y, *[0] * 5); stone('wall_m', q, 38, y, *[0] * 5)
+for q in (0, 1):
+    stone('wall_windows', q, 32, 1 + q, 3, 4, 5, N, 6); stone('wall_windows', q, 26, 4 + q, 0, 1, 2, N, N, 3, 4, 5, N, 6); stone('wall_windows', q, 28, 7 + q, 6)
+    stone('wall_doors', q, 25, 9 + q, 0, 1, 2, N, 6); stone('wall_windows', q, 32, 7 + q, 3, 4, 5); stone('arch_flat', q, 30, 9 + q, 0, 1, 2, 2, 2, 2, 3, 4)
+h.raws += [(1, x, y, 7973) for x in range(38, 43) for y in (5, 6, 7, 8)]                                               # boards to sit on, in out of the wind
+for q in range(5): stone('arch_great', q, 38, 5 + q, *[i if max(K.STAMPS['stt_arch_great']['layers'][z][q][i] for z in range(3)) else None for i in range(5)])
+h.raws += [(0, 40, 6, 7973), (1, 40, 6, max(K.STAMPS['stt_arch_great']['layers'][z][1][2] for z in range(3))), (2, 40, 6, max(K.STAMPS['fw_brazier']['layers'][z][0][0] for z in range(3)))]
+# a low wall on either side of it, and a post where it stops
+stone('wall_m', 0, 21, 8, 0, 0, 0, 0); stone('wall_m', 0, 43, 8, 0, 0, 0)
+for q in (1, 2): stone('wall_m', q, 21, 8 + q, 0, 0, 0, 0); stone('wall_m', q, 43, 8 + q, 0, 0, 0)
+put(('stt_post_square', 46, 8))
+# the wall you came in by, from behind
+for x, n in ((21, 9), (38, 10)):
+    stone('wall_m', 0, x, 50, *[0] * n)
+    for y, q in ((51, 1), (52, 1), (53, 2)): stone('wall_m', q, x, y, *[0] * n)
+stone('bridge_land', 0, 30, 51, *[0] * 8)
+for q in (0, 1): stone('arch_flat', q, 30, 52 + q, 0, 1, 2, 2, 2, 2, 3, 4); stone('wall_doors', q, 24, 52 + q, 0, 1, 2, N, 6); stone('wall_doors', q, 40, 52 + q, 3, 4, 5, N, N, 6)
+put(('fw_brazier', 29, 12), ('fw_brazier', 38, 12), ('fw_brazier', 29, 22), ('fw_brazier', 38, 22), ('fw_brazier', 29, 40), ('fw_brazier', 38, 40), ('wr_ban_ise', 26, 11), ('wr_ban_ise', 41, 11), ('wr_ban_ise', 41, 46))
+for q in (('ca0', 17, 15), ('ms7', 55, 15), ('kf_flat', 55, 21), ('ca1', 11, 46), ('ms32', 55, 46)): h.house(*q)     # the hird's house; the cookhouse with its great flue; the scholar's hut; the stable; the grain loft
 # ---- a spring that did freeze, on its way down
 over('fw_fall', 42, 23)
 # ---- the tower with the prince in it: a good fire, an iron latch, and one square of outdoors
-put(('gt_tower', 10, 16), ('fw_wood', 13, 19)); T('wr_pal_h', (9, 22), (10, 22))
+put(('stt_tower_round', 10, 16), ('fw_wood', 13, 19)); T('wr_pal_h', (9, 22), (10, 22))
 # ---- the benches, and the ones who sat on them
 put(('pf_stonebench', 17, 21), ('pf_stonebench', 20, 20), ('pf_stonebench', 23, 20), ('fw_stone', 18, 18), ('fw_stone', 21, 18), ('fw_stone', 24, 18), ('fw_brazier', 26, 21))
 # ---- the scholar's things, left the way Anja left them

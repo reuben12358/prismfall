@@ -235,7 +235,7 @@ events:
   sprite: trainer_ROCKER
   dir: right
   sight: 3
-  trainer: [ROCKER, Vex]
+  trainer: [ROCKER, Rigg]
   intro: Hear that hum? That's the glass. I'm louder.
   after: '...Okay. The glass is louder.'
   field: WASTELAND

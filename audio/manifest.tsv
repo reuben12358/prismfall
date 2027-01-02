@@ -71,15 +71,15 @@ Game over	ME	Prismfall game over	(stock base project) ME: Voltorb Flip game over
 Ending: Good / Grey (hopeful)	BGM	Ending - Homecoming	dedrum_tectonic/Tectonic_Casaba_Villa_Remix.ogg	GlitchxCity - Ending / Hall of Fame remix	https://www.youtube.com/@GlitchxCity	U
 Ending: Bad / Ruin	BGM	Ending - Ruin	team_aquas_misc/ShinyDragonHunter/mus_rg_sevii_dungeon.mid	GlitchxCity - Lavender Town remix (pitch 85)	https://www.youtube.com/@GlitchxCity	U
 Credits	BGM	Credits	(stock base project)	keep stock name (Scene_Credits::BGM)		-
-Drip - Nadir (ambience loop)	BGS	Drip - Nadir	gemini_cc0/BGS/Drip - Nadir.ogg	(Gemini CC0 v4.3)		-
-Glassfall Bleed (ambience loop)	BGS	Glassfall Bleed	gemini_cc0/BGS/Glassfall Bleed.ogg	(Gemini CC0 v4.3)		-
-Gossamer Deepwood (ambience loop)	BGS	Gossamer Deepwood	gemini_cc0/BGS/Gossamer Deepwood.ogg	(Gemini CC0 v4.3)		-
-Lava - Ashkaar (ambience loop)	BGS	Lava - Ashkaar	gemini_cc0/BGS/Lava - Ashkaar.ogg	(Gemini CC0 v4.3)		-
-Machinery - Zenith (ambience loop)	BGS	Machinery - Zenith	gemini_cc0/BGS/Machinery - Zenith.ogg	(Gemini CC0 v4.3)		-
-Rain (ambience loop)	BGS	Rain	gemini_cc0/BGS/Rain.ogg	(Gemini CC0 v4.3)		-
-Saltmere Harbor (ambience loop)	BGS	Saltmere Harbor	gemini_cc0/BGS/Saltmere Harbor.ogg	(Gemini CC0 v4.3)		-
-War - Distant Battle (ambience loop)	BGS	War - Distant Battle	gemini_cc0/BGS/War - Distant Battle.ogg	(Gemini CC0 v4.3)		-
-Wind - Isenmar (ambience loop)	BGS	Wind - Isenmar	gemini_cc0/BGS/Wind - Isenmar.ogg	(Gemini CC0 v4.3)		-
+Drip - Nadir (ambience loop)	BGS	Drip - Nadir	gemini_cc0/BGS/Drip - Nadir.ogg	(Gemini CC0 v5.1)		-
+Glassfall Bleed (ambience loop)	BGS	Glassfall Bleed	gemini_cc0/BGS/Glassfall Bleed.ogg	(Gemini CC0 v5.1)		-
+Gossamer Deepwood (ambience loop)	BGS	Gossamer Deepwood	gemini_cc0/BGS/Gossamer Deepwood.ogg	(Gemini CC0 v5.1)		-
+Lava - Ashkaar (ambience loop)	BGS	Lava - Ashkaar	gemini_cc0/BGS/Lava - Ashkaar.ogg	(Gemini CC0 v5.1)		-
+Machinery - Zenith (ambience loop)	BGS	Machinery - Zenith	gemini_cc0/BGS/Machinery - Zenith.ogg	(Gemini CC0 v5.1)		-
+Rain (ambience loop)	BGS	Rain	gemini_cc0/BGS/Rain.ogg	(Gemini CC0 v5.1)		-
+Saltmere Harbor (ambience loop)	BGS	Saltmere Harbor	gemini_cc0/BGS/Saltmere Harbor.ogg	(Gemini CC0 v5.1)		-
+War - Distant Battle (ambience loop)	BGS	War - Distant Battle	gemini_cc0/BGS/War - Distant Battle.ogg	(Gemini CC0 v5.1)		-
+Wind - Isenmar (ambience loop)	BGS	Wind - Isenmar	gemini_cc0/BGS/Wind - Isenmar.ogg	(Gemini CC0 v5.1)		-
 Festival highlight hit (jingle)	ME	Festival highlight hit	gemini_cc0/ME/Festival highlight hit.ogg	(Gemini CC0 v4.3)		-
 Festival highlight result (jingle)	ME	Festival highlight result	gemini_cc0/ME/Festival highlight result.ogg	(Gemini CC0 v4.3)		-
 Festival highlight start (jingle)	ME	Festival highlight start	gemini_cc0/ME/Festival highlight start.ogg	(Gemini CC0 v4.3)		-

@@ -6,6 +6,7 @@ THE BIG THING  The lake.  It fills the middle of the ward, the Orrery stands out
 WHO            The Houses, who don't call on each other; their gardeners, who do.  Everything here is somebody's, and has been brushed.
 SMALL PLACES   1. the Orrery, and the bronze hour it gives   2. a tea laid on the lawn for people who are still in session   3. two families' Furfrou, out at the same time and not looking at each other
                4. behind the last hedge: the pumps
+BUILT OF       What the rest of Lumen's built of (Lantern's Concourse): glass and steel, blocks, flat roofs, and the pillared front that means the Council.  Each House has built what its motto says.  (Ford, 2027-01-02)
 8 the Hall, 5 the lake, 3 the gate, and the city below it."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -42,12 +43,20 @@ def ink(z, t, *at):
     for x, y in at: h.raws.append((z, x, y, K.P1(t) if isinstance(t, str) else t))
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 for y in range(40): ink(0, 'lm_deep%d' % ((y * 5) % 6), (0, y)); ink(1, 505, (0, y)); ink(2, 0, (0, y))
-for n, x, y in (('lb_council', 24, 8), ('lb_t8b', 10, 8), ('lb_t6a', 33, 8), ('lb_t8b', 41, 8), ('lb_t7a', 9, 23), ('lb_t6b', 38, 23), ('lb_t5a', 45, 23), ('lb_t4b', 39, 32), ('lb_t5a', 45, 32)): h.house(n, x, y)
+# ---- the Hall: a lit front with a lodge on each hand, the pair of the two at the foot of the stair, and the offices going up behind it in glass
+h.clear(21, 0, 27, 4); S_ = K.STAMPS['glass_tower']['layers']; h.raws += [(1, 22 + i, j, max(S_[z][q][i] for z in range(3))) for j, q in enumerate((0, 1, 5, 6, 7)) for i in range(5)]
+h.raws += [(0, 22 + i, 4, K.SH_GRASS[0][i % 2]) for i in range(5)]
+for n, x, y in (('ap_club', 18, 8), ('ap_bluehall', 24, 8), ('ap_club', 29, 8),
+                ('dp67', 35, 8), ('hg97', 41, 8),                                                      # Halcyon, with breakfast on the roof, to have the first light; Calder's offices
+                ('ap_capsule', 9, 23), ('ap_club', 38, 23), ('ap_club', 45, 32)): h.house(n, x, y)     # Calder again, the low white one by the water; Vance; Sallow
+part(h, 'glass_tower', 8, 1, [0, 1, 5, 6, 7, 13, 14, 15]); part(h, 'glass_tower', 43, 15, [0, 1, 5, 6, 7, 8, 13, 14, 15])      # Strade, in steel; and the one with its curtains drawn
+h.put('ap_stallhouse', 38, 27)                                                                         # one room wide, where a House wouldn't go
+SIGNS = {'House plaque 2_0': (35, 8)}; h.knock = [(35, 8), (41, 8), (9, 23), (38, 23), (45, 32)]          # the plates are on the doors, and the doors are locked
 # ---- the outflow goes under the walk
 def deck(t, x0, y0, x1, y1):
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1): h.raws += [(0, x, y, h.water if d.g[y, x] == '~' else K.SH_GRASS[y % 2][x % 2]), (1, x, y, K.P1(t)), (2, x, y, 0)]; h.clear(x, y, x, y)
-deck('sb_m', 33, 31, 37, 33); ink(2, 'lm_railing_m', (34, 30), (35, 30), (36, 30), (38, 37), (39, 37), (40, 37))
+deck('sb_m', 33, 31, 36, 33); ink(2, 'lm_railing_m', (34, 30), (35, 30), (36, 30), (38, 37), (39, 37), (40, 37))
 # ---- the Orrery: a brass wheel five yards across, let into the ground, and the Founder in the middle of it telling it when
 S = K.STAMPS['lm_sun']['layers'][0]
 for j in range(5):
@@ -56,7 +65,7 @@ P(('lm_statue', 23, 25)); h.tile('lm_bollard', (21, 23), (27, 23), (21, 29), (27
 for y in range(9, 14):
     for x, k in ((23, 'w'), (24, 'c'), (25, 'e')): ink(1, 'lm_carpet_' + ({'w': 'nw', 'c': 'n', 'e': 'ne'}[k] if y == 9 and x != 24 else {'w': 'sw', 'c': 's', 'e': 'se'}[k] if y == 13 else k), (x, y))
 # ---- trees: a big one where a House wants not to see another
-for n, x, y in (('tr_oak2', 4, 6), ('tr_oak', 4, 3), ('tr_oak2', 15, 6), ('tr_oak', 14, 3), ('tr_oak2', 45, 6), ('tr_oak', 45, 3), ('tr_oak2', 45, 11), ('tr_oak', 6, 29), ('tr_oak2', 4, 31), ('tr_oak', 8, 32), ('tr_oak2', 38, 28), ('tr_oak2', 5, 35), ('tr_oak', 9, 35), ('tr_oak2', 13, 35), ('tr_oak', 17, 35), ('tr_oak2', 29, 35), ('tr_oak', 32, 35), ('tr_pink', 37, 18), ('tr_pink', 30, 21), ('tr_pink', 16, 32)):
+for n, x, y in (('tr_oak2', 4, 6), ('tr_oak', 4, 3), ('tr_oak2', 15, 6), ('tr_oak', 14, 3), ('tr_oak2', 45, 6), ('tr_oak', 45, 3), ('tr_oak2', 45, 11), ('tr_oak', 6, 29), ('tr_oak2', 4, 31), ('tr_oak', 8, 32), ('tr_oak2', 5, 35), ('tr_oak', 9, 35), ('tr_oak2', 13, 35), ('tr_oak', 17, 35), ('tr_oak2', 29, 35), ('tr_oak', 32, 35), ('tr_pink', 30, 21), ('tr_pink', 16, 32)):
     if (n, x, y) not in (('tr_oak2', 4, 6), ('tr_pink', 30, 21), ('tr_pink', 16, 32)): h.tree(n, x, y)
 # ---- hedges: where one House stops
 def hedge(x0, y0, x1, y1):

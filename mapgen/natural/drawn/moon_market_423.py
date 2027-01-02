@@ -6,6 +6,9 @@
 4. Small places: the stall with nothing on it; the stall that burned; the kennel, with somebody waiting outside; the Kecleon's stall and, next to it, the Kecleon; the astronomer, who had the bright idea of moving
    here for the dark and has one hole to look through.
 There isn't one lamp-post.  A trader has a rug, a candle, and the light turned down.
+5. What it's built of: cloth.  There are only three houses in it, and they're here because they don't need to be seen: a tavern that was a lamp store, a mask shop that was the front of somebody's theatre, and the boarded-up
+   brick box the astronomer rents.  The rest of what you see over the stalls is the backs of the tiers: nobody's front door's in here, and nobody would say so if it was.
+6. Its own building: the mask shop, a violet front with pillars and nothing at all behind it.
 Heights: 0 the market, 4 the terrace.  The water's the cathedral's, on its way under the street to the lake."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -35,16 +38,17 @@ h.raws += [(0, int(x), int(y), K.P1('L_m%d%s' % (min(3, max(0, (far[y, x] - 1) /
 h.flight(20, 15, 8, 4, 'night'); h.flight(6, 15, 3, 4, 'night'); h.flight(40, 15, 2, 4, 'night')
 h.planks(22, 25, 25, 30, 'pier'); h.planks(34, 27, 35, 31, 'pier'); h.raws += [(1, x, y, K.P1('bw_h')) for y in range(25, 29) for x in range(22, 26) if h.lit[y, x]]          # it falls on the planks as well
 P1 = K.P1
-for n, x, y in (('sp_tav', 9, 11), ('th_ad', 37, 11), ('sp_masks', 15, 21)): h.house(n, x, y)
+for n, x, y in (('gl_cottage', 9, 11), ('ap_brickb', 37, 11)): h.house(n, x, y)
+for n, x, y in (('ap_nightclub', 12, 15), ('hg112', 18, 1), ('ap_brickv', 28, 0), ('hg110', 23, 1)): h.put(n, x, y)
 def rug(kind, x0, y0, x1, y1):
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
             k = ('n' if y == y0 else 's' if y == y1 else '') + ('w' if x == x0 else 'e' if x == x1 else ''); h.raws.append((2, x, y, P1('mn_rug%s_%s' % (kind, k or 'c'))))
 # ================ the pitches: a rug, a candle, and what there is
 rug('R', 16, 23, 18, 24); rug('G', 29, 23, 31, 24); rug('B', 35, 22, 38, 23); rug('R', 16, 30, 18, 31); rug('B', 13, 33, 16, 34); rug('G', 38, 33, 41, 34)
-for n, x, y in (('pf_stall0', 16, 21), ('lm_junk1', 19, 21), ('lm_stall_c', 29, 21), ('hb_lamp2', 32, 20), ('hb_lamp2', 28, 20), ('lm_junk1', 33, 20), ('pf_stall4', 35, 20), ('hb_boxes', 38, 20), ('lm_junk1', 34, 21),
-                ('hb_boxes', 14, 30), ('lm_junk1', 19, 30), ('lm_cobbler', 16, 29), ('hb_tables', 27, 30), ('lm_junk1', 30, 31), ('mn_bust', 12, 33), ('mn_globe', 13, 32), ('mn_mirror', 17, 32), ('lm_junk1', 14, 32), ('pf_stall2', 38, 31), ('lm_junk1', 41, 32), ('pf_signpost', 20, 33),
-                ('pf_stall1', 18, 6), ('lm_junk1', 21, 7), ('lm_stall_a', 24, 6), ('lm_junk1', 27, 7), ('hb_barrel2', 13, 10), ('hb_barrel2', 7, 9)): h.put(n, x, y)
+for n, x, y in (('pf_stall0', 16, 21), ('mn_dt_cand', 19, 21), ('lm_stall_c', 29, 21), ('hb_lamp2', 32, 20), ('hb_lamp2', 28, 20), ('mn_dt_cand', 33, 20), ('pf_stall4', 35, 20), ('hb_boxes', 38, 20), ('mn_dt_cand', 34, 21),
+                ('hb_boxes', 14, 30), ('mn_dt_cand', 19, 30), ('lm_cobbler', 16, 29), ('hb_tables', 27, 30), ('mn_dt_cand', 30, 31), ('mn_bust', 12, 33), ('mn_globe', 13, 32), ('mn_mirror', 17, 32), ('mn_dt_cand', 14, 32), ('pf_stall2', 38, 31), ('mn_dt_cand', 41, 32), ('pf_signpost', 20, 33),
+                ('pf_stall1', 18, 6), ('mn_dt_cand', 21, 7), ('lm_stall_a', 24, 6), ('mn_dt_cand', 27, 7), ('hb_barrel2', 13, 10), ('hb_barrel2', 7, 9)): h.put(n, x, y)
 # ================ the stall with no goods, and the one that burned
 h.raws += [(2, 14 + i, 7, int(K.STAMPS['pf_p_awning']['layers'][1][0][i] or K.STAMPS['pf_p_awning']['layers'][2][0][i])) for i in range(3)]; h.put('dl_post', 14, 8); h.put('dl_post', 16, 8)
 for n, x, y in (('dl_post', 32, 8), ('fw_smoke_a', 33, 6), ('lm_junk0', 33, 8), ('L_rubble1', 35, 8), ('x_boulder_basalt', 31, 9)): h.put(n, x, y)
@@ -67,5 +71,5 @@ L('MURKROW', 31, 11, 'grazes', why='waits for the scraps from the noodles that a
 L('GIMMIGHOUL', 20, 31, face='down', why='in with the stock; there is a price on it'); L('MEOWTH_1', 29, 33, face='up', why='can see all the hands at the table'); L('PURRLOIN', 18, 33, 'bolts', why="has a hand in the rumour man's boxes")
 L('HOOTHOOT', 35, 10, face='down', why="the astronomer's; it's the only clock down here that doesn't need winding"); L('SCRAFTY', 26, 35, face='left', why='on the door, to say who may come in; says nothing'); L('TRUBBISH', 13, 12, 'sleeps', why='behind the tavern, full')
 L('SKUNTANK', 33, 35, 'sleeps', why='nobody has asked it to move'); L('CHINCHOU', 44, 23, 'swims', [(44, 25), (42, 28), (38, 29)], why='carries its own'); L('BARBOACH', 10, 31, 'swims', [(5, 32), (3, 32)], why='on its way under the wall')
-h.knock = ((9, 11), (37, 11), (15, 21))
+h.knock = ((9, 11), (37, 11), (13, 20))
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

@@ -52,13 +52,13 @@ events:
   at: [12, 7]
   pages:
   - commands:
-    - '\pf[YSOLDE,neutral,,Warden Ysolde Ashgrave]Ysolde: Morwen taught me in this room. She''d stand there, where you are.'
+    - '\pf[YSOLDE,neutral,,Warden Ysolde Ashgrave]Ysolde: Althea taught me in this room. She''d stand there, where you are.'
     - 'Ysolde: She said the dead fight beside the living here, so you''d better be worth fighting beside.'
     - '\pf[YSOLDE,sad,,Warden Ysolde Ashgrave]Ysolde: I''m going to fight you, and then he''s going to do something I can''t stop.'
     - 'Ysolde: I want you to know I tried. Win, please. It''ll be easier for you after.'
     - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double: true) ? true : false)'
       then:
-      - '\pf[YSOLDE,neutral,,Warden Ysolde Ashgrave]Ysolde: There. Morwen''s room has a new name in it.'
+      - '\pf[YSOLDE,neutral,,Warden Ysolde Ashgrave]Ysolde: There. Althea''s room has a new name in it.'
       - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_YSOLDE))'}
       - \PN received the KNELL BADGE.
       - {script: 'pbReceiveItem(:TM30)'}
@@ -118,11 +118,11 @@ events:
     move: fixed
     graphic: {sprite: YSOLDE, dir: down}
     commands:
-    - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Morwen taught me in this room. She''d stand there, where you are.'
+    - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Althea taught me in this room. She''d stand there, where you are.'
     - 'Ysolde: She said the dead fight beside the living here, so you''d better be worth fighting beside.'
     - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double: true) ? true : false)'
       then:
-      - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: There. Morwen''s room has a new name in it.'
+      - '\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: There. Althea''s room has a new name in it.'
       - if: Prismfall::Tallies.ruin?
         then: ['\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Badge Fourteen. It''s yours. I''d rather it wasn''t.']
         else: ['\pf[YSOLDE,neutral,,RB Ysolde]Ysolde: Badge Fourteen is yours. Now walk east down the Noonless Road into the Barrow of the Wardens.']

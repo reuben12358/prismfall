@@ -82,7 +82,7 @@ events:
   text: ORE ASSAY SHED. Smells of lamp-oil, sandstone dust, and Bastian's ginger biscuits.
 - type: sign
   name: Caravaneers' Rest Door
-  at: [28, 61]
+  at: [46, 50]
   post: false
   text: VERTEBRAE CARAVANEERS' REST. Pack-saddles and lantern oil tins stacked neat by the stone steps.
 - type: sign

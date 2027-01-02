@@ -32,7 +32,7 @@ events:
   text: 'A brass crest: HOUSE STRADE — FOUNDING HOUSE OF ZENITH. "Tolerance in Steel."'
 - type: sign
   name: House plaque 2_0
-  at: [33, 8]
+  at: [35, 8]
   post: false
   text: 'A brass crest: HOUSE HALCYON — FOUNDING HOUSE OF ZENITH. "First Light of the Plateau."'
 - type: sign

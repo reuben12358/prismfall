@@ -225,7 +225,7 @@ events:
   pages:
   - graphic: {sprite: NPC 17, dir: down}
     trigger: action
-    commands: ['Chorus singer: The Octave lend us their voices for the Pageant. They make the rest of us sound like gulls.']
+    commands: ['Chorus singer: The Travelling Choir lend us their voices for the Pageant. They make the rest of us sound like gulls.']
 - type: event
   name: Usher
   at: [25, 12]

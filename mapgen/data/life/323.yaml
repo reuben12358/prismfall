@@ -1,20 +1,20 @@
 # Who lives on map 323.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: MUDSDALE, at: [23, 6], does: stands, path: [], face: left, shy: 3, why: "turns the winch.  It stopped on Tuesday, and nobody has found out what it wants"}
-- {who: MACHOP, at: [23, 10], does: stands, path: [], face: left, shy: 3, why: "loads the hook.  There has been nothing to do since Tuesday"}
-- {who: MACHOP, at: [24, 9], does: sleeps, path: [], face: down, shy: 3, why: "loads the hook.  There has been nothing to do since Tuesday"}
+- {who: MUDSDALE, at: [23, 10], does: stands, path: [], face: left, shy: 3, why: "turns the winch.  It stopped on Tuesday, and nobody has found out what it wants"}
+- {who: MACHOP, at: [20, 13], does: stands, path: [], face: left, shy: 3, why: "loads the hook.  There has been nothing to do since Tuesday"}
+- {who: MACHOP, at: [23, 5], does: sleeps, path: [], face: down, shy: 3, why: "loads the hook.  There has been nothing to do since Tuesday"}
 - {who: SLAKOTH, at: [15, 8], does: flies, path: [[15, 9]], face: down, shy: 3, why: "was on the chain when it started, and will be at the top next week"}
+- {who: SKWOVET, at: [24, 12], does: bolts, path: [], face: left, shy: 3, why: "there is a hole in one of the grain sacks"}
 - {who: SKWOVET, at: [24, 13], does: bolts, path: [], face: left, shy: 3, why: "there is a hole in one of the grain sacks"}
-- {who: SKWOVET, at: [24, 14], does: bolts, path: [], face: left, shy: 3, why: "there is a hole in one of the grain sacks"}
-- {who: MAGMAR, at: [8, 11], does: sleeps, path: [], face: down, shy: 3, why: "lives in the old forge; that is why it is still warm in there"}
+- {who: MAGMAR, at: [7, 11], does: sleeps, path: [], face: down, shy: 3, why: "lives in the old forge; that is why it is still warm in there"}
 - {who: AIPOM, at: [20, 16], does: flies, path: [[20, 18], [24, 18], [24, 16]], face: down, shy: 3, why: "greases the chains, one after another"}
-- {who: FLOATZEL, at: [9, 28], does: stands, path: [], face: down, shy: 3, why: "goes ahead of the barge up the falls with the rope in its teeth"}
-- {who: BUIZEL, at: [9, 22], does: sleeps, path: [], face: down, shy: 3, why: "is going to, when it is bigger"}
-- {who: ORANGURU, at: [5, 28], does: stands, path: [], face: up, shy: 3, why: "comes down every day to look at the chart on the wall, and shakes its head"}
-- {who: GUMSHOOS, at: [23, 26], does: sleeps, path: [], face: down, shy: 3, why: "night porter; came off at six and got as far as here"}
+- {who: FLOATZEL, at: [9, 28], does: stands, path: [], face: right, shy: 3, why: "goes ahead of the barge up the falls with the rope in its teeth"}
+- {who: BUIZEL, at: [8, 23], does: sleeps, path: [], face: down, shy: 3, why: "is going to, when it is bigger"}
+- {who: ORANGURU, at: [5, 28], does: stands, path: [], face: up, shy: 3, why: "comes down every day to see if the chandlery is open, and shakes its head"}
+- {who: GUMSHOOS, at: [24, 27], does: sleeps, path: [], face: down, shy: 3, why: "night porter; came off at six and got as far as here"}
 - {who: PURRLOIN, at: [18, 28], does: stands, path: [], face: left, shy: 3, why: "one of these crates had fish in it"}
-- {who: SWOOBAT, at: [16, 32], does: flies, path: [[21, 33], [18, 31]], face: down, shy: 3, why: "roosts among the struts under the middle gantry"}
+- {who: SWOOBAT, at: [16, 32], does: flies, path: [[21, 33], [18, 31]], face: down, shy: 3, why: "roosts among the props under the middle gantry"}
 - {who: HAWLUCHA, at: [27, 7], does: flies, path: [[28, 16], [27, 26], [28, 34], [26, 40]], face: down, shy: 3, why: "jumps off the top gantry, lands on the bottom one, and walks back up to do it again"}
-- {who: GOLETT, at: [19, 42], does: stands, path: [], face: left, shy: 3, why: "holds the brake on the lift.  It was told to in the spring"}
-- {who: BRONZOR, at: [25, 40], does: stands, path: [], face: up, shy: 3, why: "hums the same note as whatever is behind that door"}
-- {who: KRABBY, at: [25, 41], does: stands, path: [], face: left, shy: 3, why: "got in a crate at the Tetherline end, thinking it was going home"}
+- {who: GOLETT, at: [17, 41], does: stands, path: [], face: left, shy: 3, why: "holds the brake on the lift.  It was told to in the spring"}
+- {who: BRONZOR, at: [22, 39], does: stands, path: [], face: up, shy: 3, why: "hums the same note as whatever is behind that door"}
+- {who: KRABBY, at: [26, 42], does: stands, path: [], face: left, shy: 3, why: "got in a crate at the Tetherline end, thinking it was going home"}
 - {who: WINGULL, at: [21, 45], does: flies, path: [[26, 43], [27, 46], [20, 47]], face: down, shy: 3, why: "the freighter throws its peelings over that side"}

@@ -216,14 +216,14 @@ def spire_roof():
 # ---- 324: Skybridge Ward — Travelling Octave #5 (Jolteon Specialist) -----------------------------------------------
 def skybridge():
     talk = [IF('pfm?(:rb_octave5_done)',
-               [N('Octave Singer (Gale)', "Your Thunder Stone is banked with our sixth voice. Fly fast and stay ahead of the squall!")],
-               [N('Octave Singer (Gale)', "Up on the skybridge the static hums in your teeth. Think your squad can outpace my Jolteon?"),
+               [N('Chorister (Gale)', "Your Thunder Stone is banked with our sixth voice. Fly fast and stay ahead of the squall!")],
+               [N('Chorister (Gale)', "Up on the skybridge the static hums in your teeth. Think your squad can outpace my Jolteon?"),
                 CH(['Accept the Gale test.', 'Not yet.'],
                    [[IF('Prismfall::Reboot.wild_pair([[:JOLTEON, 66, 0]], :STORMFRONT)',
-                        [N('Octave Singer (Gale)', "Lightning tempo! Not a wasted beat—I've banked a Thunder Stone for the Octave's gift Eevee."),
+                        [N('Chorister (Gale)', "Lightning tempo! Not a wasted beat—I've banked a Thunder Stone for the Choir's gift Eevee."),
                          S('Prismfall::Reboot.octave_bank(5, :THUNDERSTONE)'),
                          S('pfm_set(:rb_octave5_done)')],
-                        [N('Octave Singer (Gale)', "Too quick in the crosswind—catch your footing and try again.")])],
+                        [N('Chorister (Gale)', "Too quick in the crosswind—catch your footing and try again.")])],
                     []], cancel=1)])]
     return [ev('RB Octave #5 (Gale)', (26, 13), page(talk, 'trainer_OCTAVE_SINGER', 'down'))]
 

@@ -1,0 +1,15 @@
+# Who lives on map 864.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AXEW, at: [11, 20], does: stands, path: [], face: left, shy: 3, why: "three scratches, side by side, all its own work.  It's waiting for somebody to notice"}
+- {who: FRAXURE, at: [12, 18], does: stands, path: [], face: down, shy: 3, why: "has noticed.  Is working out what to say"}
+- {who: SLIGGOO, at: [5, 20], does: stands, path: [], face: right, shy: 3, why: "as far from the hot end as there is without going out in the wind"}
+- {who: GIBLE, at: [28, 16], does: walks, path: [[28, 22]], face: down, shy: 3, why: "pacing the middle one out.  It comes to seven Gibles, every time, and every time it checks"}
+- {who: GIBLE, at: [18, 26], does: walks, path: [[18, 31]], face: down, shy: 3, why: "pacing the last one.  Six.  It hasn't told the other one yet"}
+- {who: TURTONATOR, at: [33, 21], does: sleeps, path: [], face: right, shy: 3, why: "sits on the hot end like on an egg"}
+- {who: GABITE, at: [19, 9], does: stands, path: [], face: right, shy: 3, why: "brings the hoard a bright thing and takes one away, to see if anybody minds.  Nobody has, in its lifetime"}
+- {who: DRAKLOAK, at: [13, 9], does: flies, path: [[32, 7], [13, 9]], face: right, shy: 3, why: "goes down the first groove at the height it was cut from"}
+- {who: DREEPY, at: [12, 10], does: flies, path: [[31, 8], [12, 10]], face: right, shy: 3, why: "rides, and where it's thrown off, flies the rest"}
+- {who: CAMERUPT, at: [32, 11], does: sleeps, path: [], face: right, shy: 3, why: "as near the heel as it can lie.  The only one here who finds it a bit chilly"}
+- {who: HAKAMOO, at: [15, 26], does: stands, path: [], face: up, shy: 3, why: "has done one line on the wall.  Is working on getting three at once"}
+- {who: DEINO, at: [12, 27], does: grazes, path: [], face: left, shy: 3, why: "follows its nose along the wall to the warm cleft, and goes past it"}
+- {who: DRUDDIGON, at: [33, 30], does: sleeps, path: [], face: left, shy: 3, why: "hasn't moved since it worked out what did this"}
+- {who: ZWEILOUS, at: [36, 30], does: stands, path: [], face: right, shy: 3, why: "one head wants to go down and look.  The other's seen the light and would like to go home"}

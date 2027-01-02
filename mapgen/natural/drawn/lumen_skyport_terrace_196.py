@@ -5,6 +5,7 @@ THE BIG THING  Nothing: the air all round.  A tongue of white rock with a garden
 WHO            People with luggage, two hours early.  Everything that flies for a living, and a rank of it waiting for fares.
 SMALL PLACES   1. the taxi rank   2. the luggage, and the dog that's reading it   3. the point where you can sit with your feet over   4. the old rail tunnel, that comes out here into the open air and stops,
                because there used to be more hill   5. the corner by the drop, with somebody's lunch on it
+BUILT OF       What the rest of Lumen's built of (Lantern's Concourse): a lit blue hall, and glass.  (Ford, 2027-01-02)
 3 and 4 the terrace, 0 the air."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -39,10 +40,10 @@ def pier(x0, x1, y0, y1):
 pier(2, 13, 9, 13); pier(26, 37, 9, 13)
 ink(2, 'lm_railing_m', *[(x, 8) for x in (2, 3, 4, 9, 10, 11, 28, 29, 30, 35, 36, 37)], *[(x, 14) for x in (*range(2, 13), *range(27, 38))]); ink(2, 505, *[(1, y) for y in range(8, 15)], *[(38, y) for y in range(8, 15)])
 adrift(h, 'lm_airship', 3, 5); adrift(h, 'lm_airship', 31, 5)
-h.house('lb_gate', 20, 6)
+h.house('ap_bluehall', 20, 6); part(h, 'glass_tower', 12, 0, [0, 5, 6, 7, 13, 14, 15])                  # Customs, in the Skyport's blue, the same firm as the booking hall down on the top street; and the tower that talks to the ships
 # ---- the hill the tunnel used to go through: what's left is a hump with a hole in it
 P(('pf_minemouth', 34, 28)); ink(1, 'cv_rail_v', (35, 31)); ink(2, 0, (35, 31)); h.put('cv_gate_shut', 35, 30, base=99); h.tile('cv_barn', (33, 30)); P(('x_boulder_slate', 32, 27), ('hb_boxes', 32, 29))
-for n, x, y in (('tr_oak2', 31, 26), ('tr_oak', 28, 26), ('tr_oak2', 13, 2), ('tr_oak', 24, 2), ('tr_oak2', 25, 4), ('tr_oak2', 12, 16), ('tr_oak', 26, 21), ('tr_oak2', 13, 25), ('tr_oak', 15, 28), ('tr_oak2', 24, 26), ('tr_oak2', 9, 28), ('tr_pink', 19, 18)): h.tree(n, x, y)
+for n, x, y in (('tr_oak2', 31, 26), ('tr_oak', 28, 26), ('tr_oak', 24, 2), ('tr_oak2', 25, 4), ('tr_oak2', 12, 16), ('tr_oak', 26, 21), ('tr_oak2', 13, 25), ('tr_oak', 15, 28), ('tr_oak2', 24, 26), ('tr_oak2', 9, 28), ('tr_pink', 19, 18)): h.tree(n, x, y)
 F = {'r': (5630, 5642), 'm': (5638, 5650, 5646), 'p': (5639, 5651), 'b': (4939,), 'w': (4941,), 'v': (5658, 5646)}
 def bed(k, x0, y0, x1, y1):
     for y in range(y0, y1 + 1):

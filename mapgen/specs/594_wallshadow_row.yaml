@@ -439,7 +439,7 @@ events:
   text: 'PRAYER BOARD: "...that the Eighteen keep their peace, and the land its shape, and the Accord its oath; and keep the One."'
 - type: sign
   name: Southgate Chapel Window
-  at: [111, 55]
+  at: [109, 55]
   post: false
   text: 'SOUTHGATE CHAPEL WINDOW: Eighteen panes of coloured glass around one clear pane. The clear pane in the middle catches the sun and throws it on the floor
     as a small colourless star.'

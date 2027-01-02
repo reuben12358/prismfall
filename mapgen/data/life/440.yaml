@@ -1,0 +1,40 @@
+# Who lives on map 440.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NOCTOWL, at: [34, 14], does: flies, path: [[48, 21], [62, 30], [52, 41], [30, 41], [22, 30], [24, 19]], face: right, shy: 3, why: "goes round the lit way once an hour, to see that it is still there"}
+- {who: HOOTHOOT, at: [17, 15], does: stands, path: [], face: down, shy: 3, why: "keeps the hour at the Tree's foot. It is always the same hour, and it has never once been wrong"}
+- {who: VENOMOTH, at: [30, 14], does: bolts, path: [], face: left, shy: 3, why: "the one Tamsin has been waiting for since Tuesday. It only comes out when nobody's sorry, and somebody always is"}
+- {who: ARIADOS, at: [6, 18], does: stands, path: [], face: right, shy: 3, why: "does the fine work. The lacemaker does the selling"}
+- {who: MORELULL, at: [40, 21], does: stands, path: [], face: down, shy: 3, why: "a light in the long grass that is not a lamp"}
+- {who: MORELULL, at: [46, 22], does: sleeps, path: [], face: down, shy: 3, why: "another"}
+- {who: MORELULL, at: [52, 22], does: stands, path: [], face: left, shy: 3, why: "and a third. People count the chapels by them and get ten"}
+- {who: CHIMECHO, at: [49, 10], does: stands, path: [], face: down, shy: 3, why: "hangs with the bells, and is the one that is in tune"}
+- {who: SNUBBULL, at: [57, 20], does: sleeps, path: [], face: right, shy: 3, why: "the Cloister's doorkeeper. Takes it very seriously between naps"}
+- {who: AUDINO, at: [11, 38], does: stands, path: [], face: left, shy: 3, why: "listens to the road from the Center step. Knows who is limping before they are in sight"}
+- {who: SAWSBUCK, at: [14, 27], does: grazes, path: [], face: left, shy: 3, why: "comes in from the Gloamwood at dusk, which it always is"}
+- {who: DEERLING, at: [17, 28], does: grazes, path: [], face: right, shy: 3, why: "hers"}
+- {who: DEERLING, at: [12, 29], does: grazes, path: [], face: left, shy: 3, why: "also hers, and further off than it should be"}
+- {who: SHIINOTIC, at: [9, 42], does: stands, path: [], face: right, shy: 3, why: "waits in the dark with its lights on, just off the road. It is what the Lantern Keeper's warning is about"}
+- {who: TEDDIURSA, at: [26, 41], does: stands, path: [], face: right, shy: 3, why: "has been told the honey's weight is truthful, and would like to check"}
+- {who: DUSTOX, at: [36, 40], does: stands, path: [], face: down, shy: 3, why: "for sale, and has views on the price"}
+- {who: IMPIDIMP, at: [37, 41], does: stands, path: [], face: left, shy: 3, why: "is listening for somebody to buy something without asking what it costs"}
+- {who: KLEFKI, at: [41, 37], does: stands, path: [], face: up, shy: 3, why: "has every key in Gloaming except this one"}
+- {who: SWIRLIX, at: [43, 36], does: stands, path: [], face: up, shy: 3, why: "Juno used twice the clover honey. Somebody approves"}
+- {who: SLURPUFF, at: [49, 35], does: sleeps, path: [], face: left, shy: 3, why: "the taster. Asleep since the third cake"}
+- {who: FLYGON, at: [72, 44], does: sleeps, path: [], face: left, shy: 3, why: "would not fly at children. Hasn't been asked to fly at anything since, and sleeps like it"}
+- {who: MAMOSWINE, at: [72, 39], does: stands, path: [], face: left, shy: 3, why: "carried the blue tent the length of Velmora, and is too warm"}
+- {who: MUNCHLAX, at: [41, 50], does: stands, path: [], face: right, shy: 3, why: "has been looking at an empty trencher since before the bread ran out"}
+- {who: PONYTA, at: [48, 59], does: stands, path: [], face: left, shy: 3, why: "a traveller's. Tied to nothing; it is only being polite"}
+- {who: ROLYCOLY, at: [38, 55], does: stands, path: [], face: left, shy: 3, why: "feeds the smith's fire, a little of itself at a time"}
+- {who: TSAREENA, at: [25, 55], does: stands, path: [], face: down, shy: 3, why: "on duty with the escort. Has been told the Queen is resting, and does not believe it either"}
+- {who: ROSELIA, at: [14, 61], does: walks, path: [[18, 62], [22, 62]], face: right, shy: 3, why: "dead-heads along the beds. The Queen does the pruning herself"}
+- {who: ROSERADE, at: [22, 59], does: stands, path: [], face: left, shy: 3, why: "was planted the first year, with the first rose"}
+- {who: BUDEW, at: [17, 62], does: stands, path: [], face: right, shy: 3, why: "this year's. Just in"}
+- {who: CUTIEFLY, at: [25, 60], does: flies, path: [[27, 61], [24, 63]], face: left, shy: 3, why: "from one rose to the next"}
+- {who: CUTIEFLY, at: [13, 60], does: flies, path: [[15, 63], [12, 62]], face: right, shy: 3, why: "and the other way"}
+- {who: COMBEE, at: [26, 57], does: flies, path: [[27, 50], [29, 44]], face: up, shy: 3, why: "carries it up from the roses to the honey stall"}
+- {who: COMBEE, at: [28, 46], does: flies, path: [[27, 52], [25, 58]], face: down, shy: 3, why: "and comes back down for more"}
+- {who: FINNEON, at: [66, 56], does: swims, path: [[70, 56], [73, 54], [68, 53]], face: right, shy: 3, why: "a light under the water, going round"}
+- {who: FINNEON, at: [69, 57], does: swims, path: [[73, 58], [67, 55]], face: left, shy: 3, why: "another, going round the other way"}
+- {who: AZUMARILL, at: [71, 50], does: swims, path: [[70, 53], [74, 56]], face: down, shy: 3, why: "the only one in town who swims out to the lights"}
+- {who: CLEFAIRY, at: [69, 63], does: stands, path: [], face: right, shy: 3, why: "dancing, as far from the lamps as it can get"}
+- {who: CLEFAIRY, at: [70, 62], does: stands, path: [], face: down, shy: 3, why: "dancing"}
+- {who: CLEFAIRY, at: [70, 64], does: stands, path: [], face: up, shy: 3, why: "dancing, and the one who keeps count"}

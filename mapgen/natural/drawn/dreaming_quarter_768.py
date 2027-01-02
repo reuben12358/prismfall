@@ -4,6 +4,8 @@ THE BIG THING  The rooms.  There aren't any walls: there's a carpet, a fire that
                at the bottom of a canyon you come down into out of the daylight.
 WHO            On the rim they're awake, and won't come down.  Down here they're asleep in the good chairs, and the ones who aren't are eating.
 SMALL PLACES   1. the wedding, with all the chairs out   2. the cave-in, which has got as far as the square   3. a railway that goes round   4. the hollow with the moon in it
+BUILT OF       On the rim, the company's green tin: a shed over the lift and a lamp hut by it, the same pair as stands at the Cragholm end, because it came up the hill in the same eleven pieces.  Down below there isn't
+               a wall standing.  Everybody's house is gone and everybody's furniture isn't.
 0 the hollow, 2 the street, 6 the rim and the mine's shelf, 10 the crags over them."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -46,9 +48,9 @@ def hedge(*cells):
     for x, y in cells: h.tile(h.hedge[1], (x, y))
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 # ================================ up on the rim, where it's day
-h.house('wh_a', 43, 14)                                                                                    # the lift, with somebody still minding it
-P(('pf_signpost', 65, 24), ('cv_lamp_on', 35, 15), ('hb_boxes2', 47, 13), ('hb_barrel', 39, 14), ('wr_sacks', 46, 15), ('x_boulder_rust', 57, 13), ('nt_log', 60, 20), ('cv_lamp_on', 56, 31), ('cv_lamp_on', 61, 31), ('cv_lamp_on', 27, 16), ('cv_lamp_on', 32, 17))
-h.tree('x_tree_rust', 53, 13); h.tree('x_pine_rust', 65, 30); h.tree('x_tree_rust', 34, 11); h.tree('x_pine_rust', 48, 10); h.tree('x_pine_rust', 30, 10); h.tree('x_tree_rust', 6, 2); h.tree('x_pine_rust', 14, 1); h.tree('x_tree_rust', 59, 3); h.tree('x_pine_rust', 65, 9); h.tree('x_tree_rust', 64, 16); h.tree('x_pine_rust', 21, 2)
+h.put('dp71', 41, 10); h.house('dv3', 48, 14)                                                            # the lift, in its tin, with somebody still minding it; and the lamp hut
+P(('pf_signpost', 65, 24), ('cv_lamp_on', 35, 15), ('hb_boxes2', 40, 12), ('hb_barrel', 40, 14), ('wr_sacks', 51, 14), ('hb_crates4', 51, 11), ('cv_cart', 37, 12), ('x_boulder_rust', 57, 13), ('nt_log', 60, 20), ('cv_lamp_on', 56, 31), ('cv_lamp_on', 61, 31), ('cv_lamp_on', 27, 16), ('cv_lamp_on', 32, 17))
+h.tree('x_tree_rust', 53, 13); h.tree('x_pine_rust', 65, 30); h.tree('x_tree_rust', 34, 11); h.tree('x_pine_rust', 30, 10); h.tree('x_tree_rust', 6, 2); h.tree('x_pine_rust', 14, 1); h.tree('x_tree_rust', 59, 3); h.tree('x_pine_rust', 65, 9); h.tree('x_tree_rust', 64, 16); h.tree('x_pine_rust', 21, 2)
 # ================================ the mine: the last shift's things are where the last shift put them
 P(('pf_minemouth', 13, 8), ('cv_cart', 16, 12), ('cv_tools', 11, 12), ('hb_boxes', 9, 12), ('pf_lantern', 17, 10), ('wr_firering', 8, 15), ('pf_logbench', 6, 14), ('hb_keg', 10, 15), ('x_boulder_rust', 4, 13))
 for y in (11, 12): h.put('cv_rail_v', 15, y)

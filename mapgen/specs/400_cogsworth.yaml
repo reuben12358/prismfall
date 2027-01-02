@@ -39,7 +39,7 @@ events:
   se: Door enter
 - type: sign
   name: Clockwork Guild Spire Door
-  at: [31, 16]
+  at: [31, 14]
   post: false
   text: CLOCKWORK GUILD SPIRE — Horologists' workshop. Brass springs, escapements, and tolerance gauges line the window.
 - type: sign
@@ -82,7 +82,7 @@ events:
   fixed: true
 - type: sign
   name: Strade Works Furnace Bay Door
-  at: [76, 33]
+  at: [73, 33]
   post: false
   text: STRADE WORKS — FURNACE BAY 3. Roaring crucible heat leaks from beneath the iron shutter.
 - type: sign
@@ -102,7 +102,7 @@ events:
   text: 'NADIR SUPPLY-LIFT DISPATCH — Cage schedule: 05:00 Ascent, 21:00 Descent. Directorate pass required after curfew.'
 - type: sign
   name: Third-Shift Dormitory Door
-  at: [76, 61]
+  at: [73, 60]
   post: false
   text: FOUNDRY WORKERS' ROW — Tin lunch-pails stacked neatly along the stoop.
 - type: sign

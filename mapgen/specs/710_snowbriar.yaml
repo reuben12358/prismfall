@@ -280,22 +280,8 @@ events:
     commands:
     - script: pf_trial_talk(:TRIAL_IS_WHITE_STAG)
 - type: event
-  name: Snowbriar Door (12,15)
-  at:
-  - 12
-  - 15
-  pages:
-  - trigger: action
-    move: fixed
-    commands:
-    - se: GUI sel buzzer
-    - The heavy whalebone-ribbed door is barred against the fjord gale. Peat smoke curls steadily from the chimney.
-  story: acts2_5_overhaul
-- type: event
   name: Snowbriar Door (15,15)
-  at:
-  - 15
-  - 15
+  at: [15, 15]
   pages:
   - trigger: touch
     through: true
@@ -313,9 +299,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Snowbriar Door (40,15)
-  at:
-  - 40
-  - 15
+  at: [40, 15]
   pages:
   - trigger: touch
     through: true
@@ -333,9 +317,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Snowbriar Door (15,31)
-  at:
-  - 15
-  - 31
+  at: [15, 31]
   pages:
   - trigger: touch
     through: true
@@ -353,9 +335,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Snowbriar Door (63,41)
-  at:
-  - 63
-  - 41
+  at: [63, 41]
   pages:
   - trigger: touch
     through: true
@@ -373,9 +353,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Snowbriar Door (14,47)
-  at:
-  - 14
-  - 47
+  at: [11, 47]
   pages:
   - trigger: touch
     through: true

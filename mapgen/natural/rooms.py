@@ -74,7 +74,7 @@ def dress(L, mid, say=None):
         for x in range(W):
             k, f, fl = Q[y][x]; c = [int(v) for v in L[:, y, x]]
             if not k: continue
-            rest = [t if t and t not in old else 0 for t in c]; was = is_open(c); new = None
+            top = max([z for z in range(3) if c[z] in old], default=-1); rest = [t if t and z > top else 0 for z, t in enumerate(c)]; was = is_open(c); new = None      # what lay under the coded wall goes with it: the real one isn't see-through
             if dark(y, x):
                 if not trim: new = None if k == 'top' else ('wl_cream', 1, 1)
                 else:
@@ -118,6 +118,7 @@ def dress(L, mid, say=None):
             if is_open(o) != was:
                 if was: say is not None and say.append('%d: %d,%d was open and is shut' % (mid, x, y))
                 elif not o[2]: o[2] = 505
+                elif not o[1]: o[1] = 505
                 else: say is not None and say.append('%d: %d,%d was shut and is open' % (mid, x, y))
             out[:, y, x] = o
     return out

@@ -1,7 +1,7 @@
 # Who lives on map 326.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: DRIFLOON, at: [5, 19], does: flies, path: [[5, 20]], face: down, shy: 3, why: "holding the berth up, with the big one.  They take turns to have an arm free"}
 - {who: DRIFLOON, at: [10, 19], does: flies, path: [[10, 20]], face: down, shy: 3, why: "holding the berth up, with the big one.  They take turns to have an arm free"}
-- {who: DRIFLOON, at: [7, 27], does: flies, path: [[7, 28]], face: down, shy: 3, why: "was holding it up, and let go"}
+- {who: DRIFLOON, at: [8, 27], does: flies, path: [[8, 28]], face: down, shy: 3, why: "was holding it up, and let go"}
 - {who: KECLEON, at: [7, 24], does: stands, path: [], face: down, shy: 3, why: "came in with a crate.  Believes it cannot be seen"}
 - {who: FURRET, at: [6, 22], does: sleeps, path: [], face: down, shy: 3, why: "has a nest in the undeliverable post; it is the only one who ever opened any"}
 - {who: PANGORO, at: [15, 16], does: stands, path: [], face: down, shy: 3, why: "on the tavern door, with a leaf in its teeth.  You would knock"}
@@ -12,9 +12,8 @@
 - {who: ZUBAT, at: [16, 7], does: flies, path: [[15, 7]], face: down, shy: 3, why: "asleep in the roof, the right way up as far as it knows"}
 - {who: GOLBAT, at: [23, 8], does: flies, path: [[25, 8]], face: down, shy: 3, why: "goes out when the lanterns go in, and comes back with the news"}
 - {who: CRAMORANT, at: [2, 16], does: flies, path: [[2, 15]], face: down, shy: 3, why: "sits on the end of the boat.  That isn't a fish it has got, and it won't say whose it was"}
-- {who: SPHEAL, at: [19, 23], does: walks, path: [[23, 23]], face: down, shy: 3, why: "rolls down the deck when it tips, and back when it tips the other way.  It has stopped trying not to"}
-- {who: SPHEAL, at: [20, 24], does: walks, path: [[18, 24]], face: down, shy: 3, why: "rolls down the deck when it tips, and back when it tips the other way.  It has stopped trying not to"}
-- {who: SEALEO, at: [21, 22], does: sleeps, path: [], face: down, shy: 3, why: "their mother; has learnt to sleep across the slope"}
+- {who: SPHEAL, at: [14, 23], does: walks, path: [[18, 23]], face: down, shy: 3, why: "rolls down the deck when she tips, and back when she tips the other way.  It has stopped trying not to"}
+- {who: SEALEO, at: [22, 25], does: sleeps, path: [], face: down, shy: 3, why: "the mother; has learnt to sleep across the slope"}
 - {who: BERGMITE, at: [9, 25], does: stands, path: [], face: left, shy: 3, why: "leans on the medicine crates.  It's the reason the medicine keeps"}
 - {who: AUDINO, at: [8, 23], does: stands, path: [], face: right, shy: 3, why: "checks what comes in, and listens to the chest of everybody who comes with it"}
 - {who: GLISCOR, at: [28, 12], does: flies, path: [[28, 11]], face: down, shy: 3, why: "hangs by its tail over the way in and says nothing to anybody"}

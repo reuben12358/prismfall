@@ -1,0 +1,6 @@
+# Who lives on map 677.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: STANTLER, at: [17, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "at the wall, as its mother was"}
+- {who: STANTLER, at: [19, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "next to it, a bit further along every year"}
+- {who: SKIDDO, at: [14, 18], does: stands, path: [], face: left, shy: 3, why: "cannot reach the seam, and has a lump of its own"}
+- {who: LICKITUNG, at: [7, 8], does: stands, path: [], face: up, shy: 3, turns: false, why: "has got further in than any deer, and the hole is its shape from here on"}
+- {who: SAWSBUCK, at: [24, 16], does: walks, path: [[20, 16]], face: down, shy: 3, why: "waits its turn, up and down, since the Gogoat will not move"}

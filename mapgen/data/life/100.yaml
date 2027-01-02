@@ -5,7 +5,7 @@
 - {who: PIDOVE, at: [32, 26], does: bolts, path: [], face: down, shy: 3, why: "the fourth"}
 - {who: MACHOP, at: [43, 46], does: walks, path: [[48, 46]], face: right, shy: 3, why: "carries along the quay"}
 - {who: CRAMORANT, at: [46, 44], does: stands, path: [], face: right, shy: 3, why: "next to the fish barrels, very still"}
-- {who: SLOWPOKE, at: [14, 34], does: sleeps, path: [], face: down, shy: 3, why: "the inn has given up moving it"}
+- {who: SLOWPOKE, at: [11, 35], does: sleeps, path: [], face: down, shy: 3, why: "the inn has given up moving it"}
 - {who: WINGULL, at: [21, 50], does: stands, path: [], face: down, shy: 3, why: "on the little jetty"}
 - {who: WINGULL, at: [30, 50], does: flies, path: [[24, 55], [38, 48], [20, 49]], face: down, shy: 3, why: "round the pier"}
 - {who: PELIPPER, at: [54, 51], does: flies, path: [[44, 40], [52, 32]], face: down, shy: 3, why: "brings the Gale Post in to Orla"}

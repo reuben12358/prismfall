@@ -30,14 +30,14 @@ events:
   post: true
   text: 'CLOUDSTAIR CABLE CUT — Zenith Transit Note: ''Counterweight anchor 4B. Inspect tension pins after mountain frost; watch the sump drop.'''
 - type: item
-  at: [13, 7]
+  at: [9, 20]
   item: EXPCANDYL
   name: OA item 1
 - type: item
-  at: [6, 11]
+  at: [22, 17]
   item: REVIVE
   name: OA item 2
 - type: item
-  at: [21, 10]
+  at: [22, 21]
   item: DRAGONFANG
   name: OA item 3

@@ -1,0 +1,4 @@
+# Who lives on map 796.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MIGHTYENA, at: [14, 14], does: sleeps, path: [], face: down, shy: 3, why: "the old dog.  The young one has the moor now; this one has the fire"}
+- {who: WOOLOO, at: [15, 15], does: stands, path: [], face: up, shy: 3, why: "the weak lamb; brought up by hand, and by the dog"}
+- {who: LINOONE_1, at: [12, 10], does: bolts, path: [], face: down, shy: 3, why: "in the meal again"}

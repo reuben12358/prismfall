@@ -5,7 +5,7 @@ Which way the water goes: up, a hand's breadth in a lifetime, and the ships with
 Who's been here: somebody with a saw got into the west one, a long time ago; the Sableye have been at what was left ever since.
 Who's here now: Lampent, that go along the oars seeing to the lamps; a Dhelmise that's the west ship's anchor; what lives in the water under a ship; a Golurk on the door; and a Litwick in the empty place.
 Small places: the holes in the west ship, with somebody in one of them; the east ship's cargo, and the cup in it; Aldous's stone in the bows; the stern lamps nobody's lit yet; the door.
-1 the quay and the decks, 3 the landing."""
+1 the quay and the decks, 3 the landing.  (The steps and the ships' sides were a script's; they're real drawings now.  Ford, 2027-01-02.)"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -25,12 +25,12 @@ deck = {(x, y) for y, a, b in WEST + EAST for x in range(a, b + 1)} - GONE
 for x, y in deck: d.g[y, x] = '.'
 d.g[6:10, 20:29] = '_'
 COVER = d.text(); floor = (d.g != '#')
-h = Dyed(W, H, 59, rock('brown'), "0-44| 0", COVER, {}, water=('auto', 'Cave Pool', 'pf'), roads=[('street', 'slate')], steps='slate', ground=K.P1('T_f0'), ease=False)
+h = Dyed(W, H, 59, rock('slate'), "0-44| 0", COVER, {}, water=('auto', 'Cave Pool', 'pf'), roads=[('street', 'slate')], steps='slate', ground=K.P1('T_f0'), ease=False)
 low = np.ones((H, W), int); low[:12, 18:31] = 3
 iy, ix = ND.distance_transform_edt(~floor, return_indices=True)[1]; far = ND.distance_transform_cdt(np.pad(~floor, 1, mode='edge'), 'chessboard')[1:-1, 1:-1]
 top = np.full((H, W), 5); top[:14, 17:32] = 7; top[36:] = 4
 h.ht = np.where(floor, low, np.minimum(low[iy, ix] + far, np.maximum(top, low[iy, ix] + 1))); h.ridges = True; h.settle(); h.wild[:] = False; h.rocky = ~floor
-STONE = Canvas(W, H, '.'); STONE.area('#', (17, 2), (32, 2), (32, 13), (17, 13)); STONE.area('#', (15, 38), (34, 38), (34, 46), (15, 46)); h.dyed = [(STONE.g == '#', 'slate')]
+STONE = Canvas(W, H, '.'); STONE.area('#', (17, 2), (32, 2), (32, 13), (17, 13)); STONE.area('#', (15, 38), (34, 38), (34, 46), (15, 46)); h.dyed = []                    # one rock all round: a cliff that changes colour down a straight line reads as a mistake
 print('floor sunk', [(int(x), int(y), int(h.ht[y, x])) for y, x in np.argwhere(floor & (h.ht != low))][:30])
 def late(L, was=h.late):
     for y, x in np.argwhere(~floor & (far > 4)):
@@ -38,10 +38,11 @@ def late(L, was=h.late):
     was(L)
 h.late = late
 # ---- boards fore and aft, and the side of the ship under the last of them
+POOL = RC.vauto('pf', 'Cave Pool', 0)
 for x, y in sorted(deck):
     h.raws += [(0, x, y, K.P1('%s_f%d' % ('A' if x < 20 else 'N', (x * 3 + y * 5) % 4))), (1, x, y, 0), (2, x, y, 0)]
-    if (x, y + 1) not in deck and (x, y + 1) not in GONE: h.raws.append((1, x, y + 1, K.P1('pr_leg%d' % (0 if (x - 1, y) not in deck else 2 if (x + 1, y) not in deck else 1))))
-h.flight(23, 10, 3, 2, 'slate'); h.planks(16, 15, 17, 17, 'pier'); h.planks(16, 32, 17, 34, 'pier'); h.planks(31, 19, 32, 21, 'pier'); h.planks(31, 32, 33, 34, 'pier')
+    if (x, y + 1) not in deck and (x, y + 1) not in GONE: h.raws += [(0, x, y + 1, POOL), (1, x, y + 1, 4296 if (x - 1, y) not in deck else 4298 if (x + 1, y) not in deck else 4297), (2, x, y + 1, 505)]          # a real jetty's edge: the last board, the beam, the posts going down into it
+h.flight(23, 10, 3, 2, 'white'); h.planks(16, 15, 17, 17, 'pier'); h.planks(16, 32, 17, 34, 'pier'); h.planks(31, 19, 32, 21, 'pier'); h.planks(31, 32, 33, 34, 'pier')
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 one = lambda n, *at: h.tile(n, *at)
 # ---- eighteen places, and seventeen oars out, and seventeen lamps
@@ -60,7 +61,7 @@ P(('wr_telegraph', 38, 21), ('mn_trunk', 36, 21), ('mn_trunk', 35, 21), ('hb_cas
 P(('hb_bollard1', 18, 14), ('hb_bollard1', 18, 25), ('hb_bollard1', 18, 30), ('hb_bollard1', 30, 24), ('hb_bollard1', 30, 29), ('hb_rope', 19, 26), ('hb_rope', 29, 25), ('hb_rope', 20, 14))
 for x in (10, 38): h.raws += [(1, x, 35, K.STAMPS['fw_brazier']['layers'][1][1][0]), (2, x, 35, 0)]
 P(('fw_brazier', 20, 38), ('fw_brazier', 28, 38), ('fw_brazier', 21, 5), ('fw_brazier', 27, 5), ('mn_candelabra', 21, 21), ('mn_candelabra', 27, 21), ('mn_candelabra', 21, 28), ('mn_candelabra', 27, 28), ('pf_stonebench', 22, 38), ('nr_col', 22, 4), ('nr_col', 26, 4), ('x_boulder_slate', 18, 34))
-h.raws += [(z, 23 + i, y, t) for i in range(3) for y, a, b in ((5, 0, 505), (6, K.P1('st_dark%d' % i), 0)) for z, t in ((0, K.P1('L_m3a')), (1, a), (2, b))] + [(1, 23 + i, 42, K.P1('st_slate%d' % i)) for i in range(3)]
+h.raws += [(z, 23 + i, y, t) for i in range(3) for y, a, b in ((5, 0, 505), (6, (563, 564, 564)[i], 0)) for z, t in ((0, K.P1('L_m3a')), (1, a), (2, b))] + [(1, 23 + i, 42, (563, 564, 564)[i]) for i in range(3)]
 L = h.life
 L('LITWICK', 42, 31, 'stands', face='right', why="sitting at the empty place.  That's whose wax it is"); L('GOLURK', 21, 8, 'stands', face='down', turns=False, why="guards the door.  Nobody's told it what from, or that it can stop")
 L('LAMPENT', 3, 14, 'flies', [(3, 14), (3, 32)], why='goes along the oars, seeing to the lamps'); L('LAMPENT', 46, 30, 'flies', [(46, 30), (46, 14)], why='does the other side')

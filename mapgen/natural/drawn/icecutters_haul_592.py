@@ -6,7 +6,10 @@ THE BIG THING  The Haul, edge to edge, the only straight line in the country: tw
 WHO            The union.  Which is on strike.  The lane that goes to Lumen is full of sledges that stopped where they stood, and the horses have lain down in the shafts.
 SMALL PLACES   1. the picket: hut, two fires, a barrier across one lane and not the other  2. the pond, cut in rows like a loaf, with the ramp the blocks come up  3. the trestle, and the fall
                it goes past  4. Sawyer's Cross, where the deer had a road before anybody else did, and still use it  5. the deep cut, and the stair somebody made up the side of it to look down
-0 the pond and the gorge, 3 the road, 6 the hills it goes through, 9 the big one."""
+0 the pond and the gorge, 3 the road, 6 the hills it goes through, 9 the big one.
+WHAT'S BUILT HERE  Three things, by three lots of people.  The union's hut, flat, because it came on a sledge.  The Thane's gate across the pass: white stone, square towers, the same as the one he's got at home, with two
+               doors in it (one each way, like the road) and both of them barred.  And the Queen's, over against it: an iron arch somebody once walked a bride through, and she hasn't shut it, she's just told the gardeners to go home.
+               That's the building nobody else has: a gate that's grown over."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -54,9 +57,11 @@ for y, r in ((14, -1), (15, 0), (16, 1), (17, 2), (18, 0), (19, 3)):
         put(0, x, y, h.water if y == 19 else 10395); put(1, x, y, 19294 + 4 * max(r, 0) + c); put(2, x, y, 0)
 # ---- the trestle: the whole road, both lanes, on birch logs
 for x in range(48, 59):
-    for y in range(34, 41): put(0, x, y, h.water); put(1, x, y, 'fw_bridge_n%d' % (x % 2) if y == 34 else 'fw_bridge_s%d' % (x % 2) if y == 40 else 'fw_bridge_m%d' % ((x + 2 * y) % 3 == 0)); put(2, x, y, 0)
+    for y in range(34, 41): put(0, x, y, h.water); put(1, x, y, (4280 if y in (34, 37) else 4288) + (0 if x == 48 else 2 if x == 58 else 1)); put(2, x, y, 0)
 h.clear(48, 34, 58, 40)
-for x in range(51, 56): put(0, x, 41, h.water); put(1, x, 41, 'pr_beam1'); put(2, x, 41, 0)
+for x in range(48, 59): put(2, x, 33, 4272 if x == 48 else 4274 if x == 58 else 4273); put(2, x, 41, 4296 if x == 48 else 4298 if x == 58 else 4297)                 # the long beams, north and south, that the sleepers are pinned to
+for x in range(51, 56): put(0, x, 41, h.water); put(1, x, 41, 4297); put(2, x, 41, 505)
+for x in (48, 49, 50, 56, 57, 58): put(1, x, 41, 4296 if x == 48 else 4298 if x == 58 else 4297); put(2, x, 41, 505)
 P(('nt_birch_v', 51, 42), ('nt_birch_v', 53, 42), ('nt_birch_v', 55, 42))
 # ---- the pond, cut in rows
 LEAD, DEEP = RC.vauto('rejuvenation', 'KristilineWatersFrozen', 0), RC.vauto('reborn', 'Still water snow', 0)
@@ -66,13 +71,32 @@ def slot(x0, y0, x1, y1):
 slot(20, 46, 29, 48); slot(19, 50, 25, 51)
 P(*[('cr_clear_t', x, y) for x, y in ((26, 49), (27, 49), (28, 49), (22, 43), (23, 43), (22, 44), (30, 43))]); P(('hb_crane', 32, 42), ('fw_sled', 20, 44), ('fw_crack0', 22, 52), ('fw_crack1', 26, 52))
 # ---- the picket: one lane shut
-h.house('wb_hut', 41, 30); P(('fw_smoke_w', 42, 24), ('fw_wood', 44, 30), ('fw_wood', 44, 31), ('fw_brazier', 37, 32), ('fw_brazier', 45, 32), ('fw_ban_i', 38, 29), ('pf_barricade', 45, 35), ('pf_barricade', 45, 36), ('pf_logbench', 35, 33))
+h.house('kf_flat', 41, 30); P(('fw_wood', 44, 30), ('fw_wood', 44, 31), ('fw_brazier', 37, 32), ('fw_brazier', 45, 32), ('fw_ban_i', 38, 29), ('pf_barricade', 45, 35), ('pf_barricade', 45, 36), ('pf_logbench', 35, 33))
 # and what's behind it, as far back as the trees: block, sledge, horse
 P(('cr_clear_t', 36, 35), ('fw_sled', 37, 36), ('cr_clear_t', 29, 35), ('fw_sled', 30, 36), ('cr_clear_t', 21, 34), ('fw_sled', 22, 35))
 # ---- where one went over the edge, last winter or the one before
 P(('cr_clear_t', 21, 14), ('fw_sled', 18, 17), ('fw_drift0', 20, 18), ('fw_drift1', 23, 15))
 # ---- Sawyer's Cross
-h.put('gt_gate6', 61, 9); h.put('gt_gate4', 62, 55); h.put('pf_g_tree4_ice', 72, 25)
+# the north gate is the Thane's.  A wall from wood to wood, a square tower at each end, two doors and no way round
+def stone(n, r, x, y, *cs):
+    for i, c in enumerate(cs): h.raws.append((2, x + i, y, max(K.STAMPS['stw_' + n]['layers'][q][r][c] for q in range(3))))
+h.put('stw_tower_sq', 60, 12); h.put('stw_tower_sq', 71, 12); h.raws += [(1, x + i, y, 7973) for x in (60, 71) for i in (0, 1, 2) for y in (12, 13, 14)]
+stone('wall_m', 0, 63, 13, *[0] * 8)
+for y, q in ((14, 1), (15, 1), (16, 2)): stone('wall_m', q, 63, y, 0); stone('wall_m', q, 70, y, 0)
+for x in (64, 67):
+    for q in (0, 1, 2): stone('gate_door', q, x, 14 + q, 0, 1, 2)
+h.raws += [(1, x, 16, max(K.STAMPS['stw_gate_door']['layers'][q][2][1] for q in range(3))) for x in (65, 68)] + [(2, x, 16, 505) for x in (65, 68)]                          # barred
+h.clear(60, 12, 73, 16); P(('fw_ban_i', 63, 17), ('fw_ban_i', 70, 17), ('fw_wood', 73, 17))
+# the south gate is the Queen's.  The bride's arch, and a hedge either side of it three bushes deep; it met in the middle two summers ago
+P(('arch_rose', 65, 53))
+BUSH = [[[max(int(K.STAMPS['nt_azalea%d' % n]['layers'][k][j][i]) for k in range(3)) for i in (0, 1)] for j in (0, 1)] for n in range(3)]
+def briar(z, *q):
+    """one bush at each place, by hand: which of the three, and where"""
+    h.raws.extend((z, x + i, y + j, BUSH[n][j][i]) for n, x, y in q for i in (0, 1) for j in (0, 1))
+h.clear(59, 55, 76, 58); h.raws += [(0, x, y, K.P1('wf_g00')) for x in range(60, 75) for y in (56, 57)]
+briar(1, (0, 59, 55), (1, 61, 55), (2, 63, 55), (1, 65, 55), (0, 67, 55), (2, 69, 55), (1, 71, 55), (0, 73, 55), (1, 59, 57), (0, 61, 57), (0, 63, 57), (2, 65, 57), (1, 67, 57), (0, 69, 57), (2, 71, 57), (1, 73, 57), (2, 75, 56))
+briar(2, (0, 60, 56), (2, 62, 56), (1, 68, 56), (0, 70, 56), (2, 72, 56), (1, 74, 56), (1, 60, 54), (0, 70, 54), (1, 72, 54))
+h.put('kf_tree', 73, 25)
 P(('pf_signpost', 68, 16), ('pf_signpost', 68, 53), ('pf_signpost', 74, 33), ('pf_signpost', 8, 33), ('pf_signpost', 83, 31), ('fw_stone', 64, 33), ('fw_stone', 69, 33), ('fw_stone', 64, 37), ('fw_stone', 69, 37))
 # ---- the yard: hay, a shed, and the sledges that aren't going anywhere either
 P(('hb_shed', 63, 51), ('pf_hayrick', 61, 52), ('pf_hayrick', 59, 45), ('fw_sled', 57, 47), ('fw_sled', 54, 51))

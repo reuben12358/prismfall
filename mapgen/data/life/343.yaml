@@ -11,7 +11,7 @@
 - {who: RAPIDASH, at: [12, 27], does: stands, path: [], face: up, shy: 3, why: "brought one from the coast; is looking at the sky"}
 - {who: CAMERUPT, at: [19, 28], does: stands, path: [], face: down, shy: 3, why: "brought the Ossarian seat, four days without a drink, and has mentioned it"}
 - {who: PILOSWINE, at: [27, 28], does: stands, path: [], face: right, shy: 3, why: "brought the two from Isenmar, and is too hot"}
-- {who: PELIPPER, at: [40, 7], does: flies, path: [[40, 12], [37, 14], [40, 12]], face: down, shy: 3, why: "the hourly broadsheets, from the press's back window to the ship"}
-- {who: MACHOKE, at: [40, 13], does: stands, path: [], face: up, shy: 3, why: "throws up the sacks it can't manage"}
+- {who: PELIPPER, at: [40, 7], does: flies, path: [[40, 11], [42, 13], [40, 11]], face: down, shy: 3, why: "the hourly broadsheets, from the press's back window to the ship"}
+- {who: MACHOKE, at: [41, 12], does: stands, path: [], face: up, shy: 3, why: "throws up the sacks it can't manage"}
 - {who: POLTEAGEIST, at: [6, 20], does: grazes, path: [], face: down, shy: 3, why: "works at the tea stall, in the pot"}
 - {who: LITWICK, at: [5, 6], does: stands, path: [], face: right, shy: 3, why: "carries the light for the lamplighter"}

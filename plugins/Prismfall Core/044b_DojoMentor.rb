@@ -24,7 +24,7 @@ module Prismfall
     ACT_END_GYMS = [4, 8, 12, 16, 18]   # the last Warden of each act
     EVENT_ID     = 9820
     X, Y, DIR    = 16, 13, 4            # facing the floor's centre
-    CHARSET      = "trainer_COOLTRAINER_M"
+    CHARSET      = "TOVE"
     NAME         = "Mentor Tove"
 
     # Stands in for the party screen pbChangeLevel expects (it refreshes and updates whatever scene it is given).
@@ -98,7 +98,7 @@ module Prismfall
     end
 
     def self.say(text)
-      pbMessage(_INTL("{1}: {2}", NAME, text))
+      pbMessage("\\pf[TOVE,neutral]" + _INTL("{1}: {2}", NAME, text))
     end
 
     def self.talk

@@ -58,7 +58,7 @@ events:
   text: Upper Slum Tenement East — Shutters bolted tight; a single amber lantern hangs above the threshold.
 - type: sign
   name: Mid Tier Shanty West
-  at: [8, 27]
+  at: [6, 27]
   post: false
   text: Mid Tier Shanty West — Shutters bolted tight; a single amber lantern hangs above the threshold.
 - type: sign

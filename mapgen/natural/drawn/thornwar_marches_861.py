@@ -2,7 +2,8 @@
 that nobody's told.  The stream they fought over still comes down through all three.  0 the foot of it, 4 the rain camp, 8 the garrison, 12 the top.
 The first two lines have gone to the grass.  The garrison's hasn't a stake missing.
 Small places: the garrison keeping house, with beans in rows, washing on the line and the days cut into a board; two graves over the stream, where it's quiet; the rain camp, one side's tent next to the other's and
-a puddle full of Goomy; and the engines at the foot of the hill, that Axew cut their teeth on."""
+a puddle full of Goomy; and the engines at the foot of the hill, that Axew cut their teeth on.
+Built of (Flint, 2027-01-02): one round tower of the march's tan stone and a stretch of wall, which is all that's left of a fort that had four.  What they've added since is canvas and stakes."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -52,7 +53,7 @@ for top, runs in LIP.items():                                                   
 for x, y, w in FL:
     for k in (x - 2, x - 1, x + w, x + w + 1): h.put('wr_sandbags', k, y)
 # ---- the garrison: the tower, the command tent and its colours, arms where they can be reached
-for n, x, y in (('gt_tower', 30, 24), ('wr_wartent', 37, 29), ('wr_ban_ash_t', 29, 28), ('wr_ban_ash_t', 33, 28), ('wr_ban_ash_t', 42, 29), ('wr_rack', 35, 30), ('wr_rack', 34, 30), ('wr_firering', 38, 35), ('wr_well', 27, 34), ('wr_trebuchet', 15, 28), ('wr_tent_r', 45, 27), ('wr_tent_r', 49, 26)): h.put(n, x, y)
+for n, x, y in (('stt_tower_round', 30, 24), ('stt_wall_ruin', 33, 25), ('stt_rubble', 32, 31), ('stt_post_square', 40, 26), ('wr_wartent', 37, 29), ('wr_ban_ash_t', 29, 28), ('wr_ban_ash_t', 33, 28), ('wr_ban_ash_t', 42, 29), ('wr_rack', 35, 30), ('wr_rack', 34, 30), ('wr_firering', 38, 35), ('wr_well', 27, 34), ('wr_trebuchet', 15, 28), ('wr_tent_r', 45, 27), ('wr_tent_r', 49, 26)): h.put(n, x, y)
 # ---- and the rest of what twenty years needs: the tally, the washing, the beans, and stakes cut ready for the wall
 for n, x, y in (('wr_tally', 30, 31), ('hb_washline', 46, 31), ('hb_barrel2', 48, 28), ('nt_log', 23, 43), ('nt_log', 23, 44), ('nt_log', 25, 44), ('wr_sacks', 43, 34)): h.put(n, x, y)
 for y in (35, 37, 39):
@@ -84,5 +85,6 @@ h.life('SLIGGOO', 53, 58, 'swims', path=[(53, 55)], why='was a Goomy last week; 
 h.life('AXEW', 33, 71, 'stands', face='right', why='sharpening its tusks on the trebuchet, as its mother did')
 h.life('AXEW', 38, 72, 'stands', face='left', why='has the other end')
 h.life('DRUDDIGON', 15, 72, 'sleeps', face='right', why='lies up against the iron of the siege tower once the sun has been on it')
+h.knock = [(39, 32)]                                                                                   # the command tent's flap: you read what's on it, and nobody asks you in
 if __name__ == '__main__':
     h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

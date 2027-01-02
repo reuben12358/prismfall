@@ -2,7 +2,7 @@
 - {who: HOUNDSTONE, at: [18, 17], does: sleeps, path: [], face: down, shy: 3, why: "the Vanes' dog. Nobody told it either"}
 - {who: PHANTUMP, at: [21, 9], does: bolts, path: [], face: down, shy: 3, why: "hide and seek, and it has been hiding since AF 290"}
 - {who: COFAGRIGUS, at: [8, 8], does: stands, path: [], face: down, shy: 3, why: "the undertaker's best one. He has stopped trying to sell it"}
-- {who: TREVENANT, at: [33, 8], does: stands, path: [], face: right, shy: 3, why: "has stood with the yews so long that it is on the sexton's plan"}
+- {who: TREVENANT, at: [53, 9], does: stands, path: [], face: right, shy: 3, why: "has stood with the yews so long that it is on the sexton's plan"}
 - {who: HATENNA, at: [55, 13], does: stands, path: [], face: right, shy: 3, why: "won't come nearer the cathedral than this: it is very loud in there, if you're a Hatenna"}
 - {who: CHIMECHO, at: [50, 7], does: flies, path: [[43, 5], [36, 7], [43, 10]], face: left, shy: 3, why: "round the roof, answering the bell"}
 - {who: CHINGLING, at: [56, 31], does: stands, path: [], face: up, shy: 3, why: "under the big one, waiting to be the right size"}
@@ -18,14 +18,14 @@
 - {who: BRONZOR, at: [26, 36], does: stands, path: [], face: down, shy: 3, why: "put out to cool with the rest of the batch. Nobody cast it"}
 - {who: BRONZOR, at: [27, 36], does: stands, path: [], face: down, shy: 3, why: "put out to cool with the rest of the batch. Nobody cast it"}
 - {who: BRONZOR, at: [28, 36], does: stands, path: [], face: down, shy: 3, why: "put out to cool with the rest of the batch. Nobody cast it"}
-- {who: PURRLOIN, at: [27, 47], does: sleeps, path: [], face: left, shy: 3, why: "under the big window, where the tapers keep the stones warm"}
-- {who: PUMPKABOO, at: [19, 45], does: stands, path: [], face: down, shy: 3, why: "one more than they planted"}
-- {who: ROSELIA, at: [32, 44], does: stands, path: [], face: up, shy: 3, why: "does the flowers for the whole row; nobody has ever caught it at it"}
+- {who: PURRLOIN, at: [28, 47], does: sleeps, path: [], face: left, shy: 3, why: "under the big window, where the tapers keep the stones warm"}
+- {who: PUMPKABOO, at: [22, 46], does: stands, path: [], face: down, shy: 3, why: "one more than they planted"}
+- {who: ROSELIA, at: [28, 41], does: stands, path: [], face: down, shy: 3, why: "does the flowers for the whole row; nobody has ever caught it at it"}
 - {who: KLEFKI, at: [36, 48], does: stands, path: [], face: left, shy: 3, why: "has the sexton's key. The sexton thinks he lost it"}
 - {who: GOLETT, at: [9, 52], does: stands, path: [], face: right, shy: 3, why: "dug the first one here, and nobody has told it to stop"}
 - {who: LAMPENT, at: [5, 35], does: flies, path: [[1, 35], [1, 39], [5, 39]], face: left, shy: 3, why: "lights them every night. It was the lamplighter's, and so was the end house"}
 - {who: FRILLISH, at: [4, 39], does: swims, path: [[1, 39]], face: right, shy: 3, why: "comes up the lane as far as it goes, and goes home again"}
-- {who: YAMASK, at: [52, 45], does: stands, path: [], face: up, shy: 3, why: "outside its own front door, trying to think whether it knocked"}
+- {who: YAMASK, at: [52, 48], does: stands, path: [], face: up, shy: 3, why: "outside its own front door, trying to think whether it knocked"}
 - {who: GREAVARD, at: [49, 48], does: sleeps, path: [], face: left, shy: 3, why: "Aldous's. It has shown him where the door was several times"}
 - {who: SINISTEA, at: [71, 50], does: stands, path: [], face: down, shy: 3, why: "is the tea"}
 - {who: CUBONE, at: [76, 54], does: stands, path: [], face: up, shy: 3, why: "comes to see its mother"}

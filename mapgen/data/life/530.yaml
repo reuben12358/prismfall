@@ -1,0 +1,16 @@
+# Who lives on map 530.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: FROAKIE, at: [16, 10], does: flies, path: [[17, 10], [18, 10]], face: right, shy: 3, why: "on the roof. Nobody is on the roof"}
+- {who: FROGADIER, at: [24, 8], does: stands, path: [], face: up, shy: 3, why: "works at the post, two hundred a day"}
+- {who: MINCCINO, at: [20, 21], does: walks, path: [[20, 23]], face: down, shy: 3, why: "has been sweeping the same three boards since you came in. That's the look-out"}
+- {who: MIENFOO, at: [24, 10], does: stands, path: [], face: right, shy: 3, why: "bows"}
+- {who: MIENFOO, at: [26, 10], does: stands, path: [], face: left, shy: 3, why: "bows back. Neither will be the first to stop"}
+- {who: KOFFING, at: [6, 21], does: stands, path: [], face: right, shy: 3, why: "teaches smoke. Class is held downwind"}
+- {who: GRIMER, at: [8, 21], does: stands, path: [], face: left, shy: 3, why: "top of the class"}
+- {who: SNEASEL, at: [27, 23], does: bolts, path: [], face: left, shy: 3, why: "was behind you"}
+- {who: SCYTHER, at: [22, 8], does: stands, path: [], face: right, shy: 3, why: "marks the class. Very fairly, with both arms"}
+- {who: TEDDIURSA, at: [25, 19], does: stands, path: [], face: up, shy: 3, why: "third juice. Says it's training"}
+- {who: AIPOM, at: [12, 21], does: walks, path: [[12, 23], [18, 23]], face: right, shy: 3, why: "lights the lamps, and doubles as the post"}
+- {who: POLIWAG, at: [29, 16], does: swims, path: [[30, 14]], face: right, shy: 3, why: "learning to walk on water. So far it swims"}
+- {who: CUBONE, at: [14, 24], does: sleeps, path: [], face: right, shy: 3, why: "is on guard at the gate shrine, and will tell you so if you wake it"}
+- {who: SEWADDLE, at: [9, 9], does: stands, path: [], face: right, shy: 3, why: "is a leaf. It's the only one that has fooled anybody"}
+- {who: TINKATINK, at: [29, 12], does: stands, path: [], face: left, shy: 3, why: "mends the practice blades, and makes them bigger"}

@@ -129,7 +129,7 @@ def underveil():
     def off(who): return MV(AT_PILLAR[who], ['down'] * (1 if who == 'ROMAN' else 2) + ['left'] * 7 + [{'opacity': 0}], wait=False)
     puzzled = MV(ENFORCER, ['turn_down', 'wait 3', 'turn_left', 'wait 3', 'turn_right', 'wait 3', 'turn_up'], wait=False)
     slay_roman = glance('ROMAN') + [
-        P('NYX', 'deadpan', "Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?"),
+        P('NYX', 'deadpan', "Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?"),
         P('ROMAN', 'deadpan', "And signed by a clerk who transferred to Ossaria three weeks ago. Also, you're both standing on a trapdoor."),
         puzzled,
         N('Ledger Enforcer', "W-what?! That warrant was verified by—wait, what trapdoor—?!"),
@@ -144,7 +144,7 @@ def underveil():
         off('ROMAN'),
     ]
     slay_tessa = glance('TESSA') + [
-        P('NYX', 'deadpan', "Triple-stamped. How terrifying. Tell me, darling—did Crownhaven forget to mention your wax seal is upside down?"),
+        P('NYX', 'deadpan', "Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?"),
         P('TESSA', 'deadpan', "And Section Twelve expired Tuesday. That's a Mirefen dock-stamp, not a warrant—I photographed the real one."),
         puzzled,
         N('Ledger Enforcer', "W-what?! Impossible—who even are you two—?!"),
@@ -177,7 +177,7 @@ def underveil():
            [P('MAREN', 'angry', "Only reason I'm letting a Crownhaven lapdog past my lanterns is Nyx vouched for you."),
             N('Maren', "Mirefen remembers who signed our lifts over to Zenith. Keep your hands where I can see 'em.")]),
         MV(NYX, ['up', 'up', 'left']), MV('player', ['turn_right']),
-        P('NYX', 'neutral', "Save the nostalgia for after midnight, darling—we have an actual pest problem at the Drowned Cathedral."),
+        P('NYX', 'neutral', "Save the nostalgia for after midnight. We have an actual pest problem at the Drowned Cathedral."),
         P('NYX', 'angry', "Vex severed ties with Orin's Directorate an hour ago. Turns out even rats can smell a sinking airship."),
         P('NYX', 'serious', "He's cracking our sunken vault for the Dread Plate to buy his own passage across the outer sea."),
         N('Nyx', "Head east to the Drowned Cathedral, \\PN. I'll lock the south arch—let's end his little tour tonight."),
@@ -245,18 +245,18 @@ def underveil():
         e['pages'].append(page([], cond=AT(1), through=True))
 
     octave = [IF('pfm?(:rb_octave7_done)',
-                 [N('Octave Singer (Moon)', "Seven voices sung beneath the stone. Only the final Octave remains—where the Gloamwood thins.")],
-                 [N('Octave Singer (Moon)', "Down here beneath the cliffs, the moon never rises—yet Umbreon's rings still keep perfect time."),
-                  N('Octave Singer (Moon)', "Can your squad match our seventh chord in the dark?"),
+                 [N('Chorister (Moon)', "Seven voices sung beneath the stone. Only the last voice remains—where the Gloamwood thins.")],
+                 [N('Chorister (Moon)', "Down here beneath the cliffs, the moon never rises—yet Umbreon's rings still keep perfect time."),
+                  N('Chorister (Moon)', "Can your squad match our seventh chord in the dark?"),
                   CH(['Accept the Moon test.', 'Not yet.'],
                      [[IF('Prismfall::Reboot.wild_pair([[:UMBREON, 84, 0]], :NEW_MOON)',
-                          [N('Octave Singer (Moon)', "A luminous, moonlit tempo! The Octave's seventh voice owes you its Moon Stone."),
+                          [N('Chorister (Moon)', "A luminous, moonlit tempo! The Choir's seventh voice owes you its Moon Stone."),
                            S('PrismfallMaps.flags[:octave_eevee_awarded] ? pbReceiveItem(:MOONSTONE) : Prismfall::Reboot.octave_bank(7, :MOONSTONE)'),
                            IF('!PrismfallMaps.flags[:octave_eevee_awarded]',
-                              [N('Octave Singer (Moon)', "I've banked it with the Frost singer in Gravenmoor. Finish the sixth voice and it's yours.")]),
+                              [N('Chorister (Moon)', "I've banked it with the Frost singer in Gravenmoor. Finish the sixth voice and it's yours.")]),
                            S('pfm_set(:rb_octave7_done)')],
-                          [N('Octave Singer (Moon)', "The shadows outlasted your cadence. Rest beneath the lanterns and try again.")])],
-                      [N('Octave Singer (Moon)', "The dark is patient. Return when you wish to sing.")]], cancel=1)])]
+                          [N('Chorister (Moon)', "The shadows outlasted your cadence. Rest beneath the lanterns and try again.")])],
+                      [N('Chorister (Moon)', "The dark is patient. Return when you wish to sing.")]], cancel=1)])]
 
     def somebody(name, at, sprite, d, only): return ev(name, at, page([]), page(ONLY(only, scene), sprite, d, cond=CH16), page(HIDE, cond=AT(1)))
     def thing(name, at, sprite, **kw): return prop(name[3:], at, CH16, AT(1), sprite, **kw)
@@ -296,7 +296,7 @@ def drowned_cathedral():
         S('pbScrollMapToPlayer(5)'), MV(VEX, [{'jump': [0, 0]}, 'turn_right', 'wait 2', 'turn_down']),
         P('VEX', 'angry', "Back off! I know how Orin's shit ends, and no street fixer gets a chair at that table!"),
         P('VEX', 'smug', "Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!"),
-        P('NYX', 'deadpan', "Orin froze your accounts at six, darling. You're robbing my cellar on credit."),
+        P('NYX', 'deadpan', "Orin froze your accounts at six. You're robbing my cellar on credit."),
         P('VEX', 'smug', "Correction. I'm taking severance pay in high-grade crystal."),
         P('NYX', 'deadpan', "All those basements you've slithered through, Vex. Funny how they all end in mine."),
         P('NYX', 'serious', "You ran out of tunnels—and out of buyers. Take him down, \\PN."),
@@ -311,7 +311,7 @@ def drowned_cathedral():
         ] + FADEIN + [
             # the Plate is still lying there. It goes under by itself
             {'wait': 8}, SE('Anim/Water3'), MV(ALTAR_PLATE, [{'opacity': 170}, 'wait 6', {'opacity': 110}, 'wait 6', {'opacity': 50}, 'wait 6', {'opacity': 0}]), {'wait': 12},
-            P('NYX', 'neutral', "There. Back to bed, darling."),
+            P('NYX', 'neutral', "There. Back to bed."),
             MV(NAVE_NYX, ['turn_left']), MV('player', ['turn_right']),
             P('NYX', 'happy', "Clean finish, \\PN. Step into Underveil Gym for Badge Sixteen—fair warning, I fight Doubles and never play nice."),
             P('NYX', 'neutral', "Oh—and Warden Brann hauled half an anvil down the Hanging Stair just to wait by my doors for you."),

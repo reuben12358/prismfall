@@ -1,7 +1,7 @@
 # Who lives on map 305.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: EMPOLEON, at: [17, 11], does: stands, path: [], face: down, shy: 3, why: "receives people.  The hirdmen have stopped correcting him"}
 - {who: CORVIKNIGHT, at: [26, 1], does: sleeps, path: [], face: down, shy: 3, why: "is the Thane's.  It does the harbour in the morning, and has done it"}
-- {who: GREAVARD, at: [7, 6], does: sleeps, path: [], face: down, shy: 3, why: "lies with the thanes.  It has the one place nobody has a stone for"}
+- {who: GREAVARD, at: [9, 9], does: sleeps, path: [], face: down, shy: 3, why: "lies with the thanes.  It has the one place nobody has a stone for"}
 - {who: MAGMAR, at: [21, 16], does: stands, path: [], face: right, shy: 3, why: "blows the smith's fire"}
 - {who: PAWNIARD, at: [24, 15], does: stands, path: [], face: down, shy: 3, why: "comes to be sharpened, and waits its turn behind a sword"}
 - {who: CHIMECHO, at: [22, 21], does: stands, path: [], face: left, shy: 3, why: "thinks it is the sixth bell"}

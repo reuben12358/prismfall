@@ -5,7 +5,10 @@ The big thing: the lake between the two countries, green on this side of it and 
 Who lives here: things that know the rule.  Every Pokemon on this map has its back to you.  They look north, all of them, and not one looks round, but for the Xatu, which has an eye for each way, and a Mr.
 Mime with its hands flat on something at the top of the steps.  There's a deer in the lake.  There's no deer on the bank.
 The small places: the lantern-keeper's islet beside the glass street; the crossing, with a paving-stone square and the sign you have to read in the puddle; the umbrella man's garden, with umbrellas stood open
-the wrong way up to keep the rain in; the quay; the shrine at the end of the west garden.  0 the near side, 2 the far side."""
+the wrong way up to keep the rain in; the quay; the shrine at the end of the west garden.  0 the near side, 2 the far side.
+WHAT IT'S BUILT OF.  Lucent's own pale stone, and blue glass in every window, and hardly two windows alike, because whoever built it was copying something they'd only seen upside down.  The houses stand one behind another up the
+hill, backs to nothing.  The gateway's a flat white arch over the whole road with a row of posts either side that holds nothing up.  The tower on the east, three drums and a finger, is the same make as Lucent's own (so it isn't
+only this map's; what's only this map's is what's under it): it's the one thing on the quay the water doesn't agree with, because down there there are two."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -43,11 +46,15 @@ h.flight(36, 17, 5, 2, 'basalt'); h.flight(12, 17, 3, 2, 'basalt'); h.flight(72,
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 T = lambda n, *at: [h.tree(n, x, y) for x, y in at]
 # ---- the city
-P(('lb_t6b', 23, 1), ('lb_t5b', 30, 1), ('lb_t7a', 55, 1), ('lb_t5a', 18, 8), ('lb_t6a', 28, 9), ('gt_tower', 53, 9), ('lb_t6b', 56, 9))
-for y in (1, 4, 7, 10, 13): P(('nr_col', 34, y), ('nr_col', 42, y))
-P(('pf_wlamp', 24, 13), ('pf_wlamp', 47, 13), ('lm_statue', 24, 9), ('pf_stonebench', 25, 15), ('hb_boat3', 43, 21), ('mn_mirror', 35, 15), ('mn_mirror', 41, 15))
+P(('mz2', 22, 0), ('mz5', 29, 2), ('stw_tower_step', 57, 0), ('mz3', 17, 10), ('mz1', 27, 10), ('stw_tower_round', 53, 9), ('mz0', 56, 10))
+h.doorways = [(25, 6), (31, 6), (19, 14), (30, 14), (59, 14)]                                                        # nobody's in, or nobody who'd open
+stone = lambda n, q, x, y, *cs: h.raws.extend((2, x + i, y, max(K.STAMPS['stw_' + n]['layers'][z][q][c] for z in range(3))) for i, c in enumerate(cs))      # squares of one real piece, by hand
+stone('bridge_land', 0, 34, 4, *[0] * 9)
+for q in (0, 1): stone('arch_flat', q, 34, 5 + q, 0, 1, 2, 2, 2, 2, 2, 3, 4)
+for y in (0, 8, 12): P(('stw_post_round', 33, y), ('stw_post_round', 42, y))
+P(('pf_wlamp', 24, 13), ('pf_wlamp', 47, 13), ('lm_statue', 24, 9), ('pf_stonebench', 25, 16), ('hb_boat3', 43, 21), ('mn_mirror', 35, 15), ('mn_mirror', 41, 15))
 # ---- and the city: under each of them, itself; and one that isn't
-r = shape((18, 18), (23, 18), (23, 27), (22, 28), (19, 28), (18, 27)) | shape((28, 18), (34, 18), (34, 24), (33, 26), (29, 26), (28, 24)) | shape((53, 18), (55, 18), (55, 25), (53, 25)) | shape((56, 18), (62, 18), (62, 24), (61, 25), (57, 25), (56, 24)) | shape((47, 18), (52, 18), (52, 25), (51, 26), (51, 30), (50, 31), (50, 35), (48, 35), (48, 31), (47, 30))
+r = shape((17, 18), (22, 18), (22, 24), (21, 25), (18, 25), (17, 24)) | shape((27, 18), (33, 18), (33, 24), (32, 25), (28, 25), (27, 24)) | shape((53, 18), (55, 18), (55, 25), (53, 25)) | shape((56, 18), (62, 18), (62, 25), (61, 27), (60, 29), (58, 29), (58, 27), (57, 25), (56, 24)) | shape((47, 18), (52, 18), (52, 25), (51, 26), (51, 30), (50, 31), (50, 35), (48, 35), (48, 31), (47, 30))
 h.dyes = {'b': r & (h.c == '~') & (np.arange(H)[:, None] > 18)}
 for x, y in ((48, 21), (50, 21), (48, 24), (50, 24), (49, 27)): h.raws.append((2, x, y, K.P1('cv_walllamp')))                    # and that's the one with the lights on
 def pane(m):
@@ -64,12 +71,12 @@ P(('pf_signpost', 41, 23), ('cs_pool_b', 42, 25), ('pf_wlamp', 33, 33), ('pf_wla
 # ---- the lantern-keeper
 P(('fw_brazier', 32, 46), ('pf_lantern', 32, 48), ('pf_logbench', 33, 44), ('hb_boat1', 29, 48), ('pf_wlamp', 35, 43), ('pf_wlamp', 41, 43))
 # ---- the umbrella man
-P(('gl_flat1', 63, 9), ('mn_umbrella', 69, 14), ('mn_umbrella', 70, 16), ('mn_umbrella', 63, 16), ('mn_umbrella', 70, 11), ('hb_barrel2', 69, 9), ('pf_logbench', 67, 13))
+h.house('mz8', 65, 13); P(('mn_umbrella', 69, 15), ('mn_umbrella', 70, 16), ('mn_umbrella', 63, 16), ('mn_umbrella', 70, 11), ('hb_barrel2', 62, 12), ('pf_logbench', 67, 15))
 # ---- the end of the west garden
-P(('pf_shrine', 7, 9), ('nr_col', 11, 9), ('nr_colfall', 13, 13))
+P(('pf_shrine', 7, 9), ('stw_post_round', 10, 8), ('stw_rubble', 12, 12))
 # ---- shores
 P(('x_boulder_basalt', 21, 36), ('x_boulder_basalt', 47, 37), ('x_boulder_basalt', 61, 28), ('x_boulder_basalt', 45, 47), ('x_boulder_basalt', 17, 27), ('hb_posts2', 59, 33), ('hb_posts2', 20, 33), ('pf_wlamp', 62, 29), ('pf_wlamp', 17, 28), ('hb_boat4', 49, 38))
-T('nt_pine_blue', (56, 39), (45, 42), (30, 42), (20, 41), (10, 29), (16, 21), (64, 35), (71, 33), (10, 36)); T('x_tree_night', (14, 11), (47, 5), (60, 7), (22, 6)); T('x_pine_night', (26, 12), (52, 7), (64, 7), (9, 15), (33, 14))
+T('nt_pine_blue', (56, 39), (45, 42), (30, 42), (20, 41), (10, 29), (16, 21), (64, 35), (71, 33), (10, 36)); T('x_tree_night', (14, 11), (47, 5), (55, 7)); T('x_pine_night', (52, 7), (64, 7), (9, 15))
 L = h.life
 L('XATU', 42, 30, 'stands', face='left', why='one eye on what was and one on what will be; the only one here who can look both ways')
 L('MRMIME', 40, 16, 'stands', face='down', why='at the head of the steps with its hands flat on something you can not see')
@@ -79,5 +86,5 @@ L('ESPURR', 34, 46, 'stands', face='up', turns=False, why="the keeper's: looks a
 L('STANTLER', 63, 34, 'stands', face='up', turns=False, why='the herd: all of them looking the one way'); L('STANTLER', 66, 35, 'stands', face='up', turns=False, why='the herd: all of them looking the one way'); L('STANTLER', 69, 35, 'stands', face='up', turns=False, why='the herd: all of them looking the one way')
 L('WOBBUFFET', 27, 42, 'stands', face='up', turns=False, why='with its back to you, which for a Wobbuffet is saying something'); L('WYNAUT', 25, 42, 'stands', face='up', turns=False, why='copying')
 L('PHANTUMP', 14, 25, 'bolts', face='up', why='looked round once'); L('HONEDGE', 9, 12, 'stands', face='up', turns=False, why="somebody's sword, left at the shrine; it breathes")
-L('CHANDELURE', 27, 8, 'flies', [(27, 8), (32, 8)], why='where a street lamp should be, and moving up and down the street'); L('MEOWSTIC', 59, 16, 'stands', face='up', turns=False, why='waiting at the door to be let in')
+L('CHANDELURE', 27, 8, 'flies', [(27, 8), (32, 8)], why='where a street lamp should be, and moving up and down the street'); L('MEOWSTIC', 59, 15, 'stands', face='up', turns=False, why='waiting at the door to be let in')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

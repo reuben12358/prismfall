@@ -1,23 +1,23 @@
 # Who lives on map 320.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: DELIBIRD, at: [9, 9], does: walks, path: [[9, 12], [4, 12], [4, 10]], face: down, shy: 3, why: "carries the sacks in from the mail ship, and sits down on them"}
 - {who: WINGULL, at: [5, 5], does: flies, path: [[9, 3], [4, 2], [1, 5]], face: down, shy: 3, why: "followed the mail ship in; there is a cook on it"}
-- {who: CORVIKNIGHT, at: [31, 11], does: stands, path: [], face: left, shy: 3, why: "the cab, for people the ship won't wait for"}
-- {who: DRIFLOON, at: [33, 8], does: flies, path: [[33, 3]], face: down, shy: 3, why: "light luggage goes up to the ship on these"}
-- {who: DRIFLOON, at: [34, 5], does: flies, path: [[34, 2], [34, 8]], face: down, shy: 3, why: "light luggage goes up to the ship on these"}
+- {who: CORVIKNIGHT, at: [30, 9], does: stands, path: [], face: left, shy: 3, why: "the cab, for people the ship won't wait for"}
+- {who: DRIFLOON, at: [33, 8], does: flies, path: [[33, 3]], face: down, shy: 3, why: "light luggage goes up to the ship on it"}
 - {who: CHATOT, at: [24, 19], does: stands, path: [], face: up, shy: 3, why: "under the screens: says the curfew along with them, half a second early"}
-- {who: ROOKIDEE, at: [32, 21], does: stands, path: [], face: left, shy: 3, why: "first day with the post: waiting outside the Hall to be given a satchel"}
-- {who: ROOKIDEE, at: [33, 21], does: stands, path: [], face: left, shy: 3, why: "first day with the post: waiting outside the Hall to be given a satchel"}
-- {who: ROOKIDEE, at: [34, 21], does: stands, path: [], face: right, shy: 3, why: "the same, and has lost interest"}
+- {who: ROOKIDEE, at: [32, 20], does: stands, path: [], face: up, shy: 3, why: "first day with the post: waiting outside the Hall to be given a satchel"}
+- {who: ROOKIDEE, at: [33, 20], does: stands, path: [], face: up, shy: 3, why: "first day with the post: waiting outside the Hall to be given a satchel"}
+- {who: ROOKIDEE, at: [34, 20], does: stands, path: [], face: right, shy: 3, why: "the same, and has lost interest"}
 - {who: GLAMEOW, at: [6, 19], does: sleeps, path: [], face: down, shy: 3, why: "the Center's doorstep is warm and people step over"}
-- {who: HOPPIP, at: [14, 20], does: flies, path: [[20, 22], [26, 21], [31, 25]], face: down, shy: 3, why: "one of a pair the wind brought through; they will be gone by tonight"}
-- {who: HOPPIP, at: [12, 22], does: flies, path: [[18, 25], [25, 23], [30, 27]], face: down, shy: 3, why: "one of a pair the wind brought through; they will be gone by tonight"}
-- {who: JUMPLUFF, at: [25, 21], does: stands, path: [], face: up, shy: 3, why: "came with them, has got hold of the lamp-post, and is not letting go until it drops"}
-- {who: MACHOKE, at: [5, 28], does: stands, path: [], face: left, shy: 3, why: "on the crane; everything the ward eats comes up past him"}
+- {who: HOPPIP, at: [14, 20], does: flies, path: [[20, 22], [26, 21], [31, 25]], face: down, shy: 3, why: "the wind brought it through; it will be gone by tonight"}
+- {who: JUMPLUFF, at: [25, 21], does: stands, path: [], face: up, shy: 3, why: "came with the Hoppip, has got hold of the lamp-post, and is not letting go until it drops"}
+- {who: MACHOKE, at: [5, 32], does: stands, path: [], face: left, shy: 3, why: "on the crane; everything the ward eats comes up past him"}
 - {who: TRANQUILL, at: [14, 31], does: stands, path: [], face: up, shy: 3, why: "has a letter for this house, and has had it for a while"}
 - {who: PIDOVE, at: [13, 31], does: stands, path: [], face: right, shy: 3, why: "is learning the round, and wants to know when they give up"}
-- {who: ARIADOS, at: [24, 32], does: stands, path: [], face: down, shy: 3, why: "spins the rope; they sell it by the fathom"}
+- {who: ARIADOS, at: [24, 32], does: stands, path: [], face: down, shy: 3, why: "spins for the sailmaker; they weave it on the two looms and sell it by the fathom"}
 - {who: SPINARAK, at: [25, 32], does: stands, path: [], face: left, shy: 3, why: "holds the end"}
-- {who: CASTFORM, at: [29, 31], does: stands, path: [], face: down, shy: 3, why: "the plate on the door says STEADY.  It has gone grey about it"}
-- {who: SWABLU, at: [5, 41], does: sleeps, path: [], face: down, shy: 3, why: "asleep in the washing; you take it for a pillowcase"}
-- {who: GROWLITHE, at: [15, 41], does: stands, path: [], face: up, shy: 3, why: "the Directorate's: smelt something in the crates, and is the only one at the landing who minds"}
+- {who: CASTFORM, at: [29, 31], does: stands, path: [], face: up, shy: 3, why: "the glass in the window says STEADY.  It has gone grey about it"}
+- {who: TIMBURR, at: [32, 30], does: stands, path: [], face: up, shy: 3, why: "minds the spars, and would like to be asked to carry one"}
+- {who: SWABLU, at: [5, 41], does: sleeps, path: [], face: down, shy: 3, why: "asleep under the washing; you take it for a pillowcase"}
+- {who: GROWLITHE, at: [16, 41], does: stands, path: [], face: up, shy: 3, why: "the Directorate's: smelt something in the crates, and is the only one at the landing who minds"}
+- {who: BOUNSWEET, at: [39, 39], does: stands, path: [], face: left, shy: 3, why: "in the kitchen garden, where it was planted or where it likes it; nobody can say"}
 - {who: ALTARIA, at: [1, 44], does: flies, path: [[6, 46], [2, 47], [0, 40]], face: down, shy: 3, why: "you take it for one of the clouds"}

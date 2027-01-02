@@ -5,6 +5,10 @@ The ruler lies across the S.  Nothing else here is straight: the orchards follow
 Who lives here: electric ones that come for the lamps; Skwovet that come for the apples; owls that sit where the light ends and look in.
 The small places: where the paving stops; the pipe's mouth, where Quagsire takes what comes through; the meadow the dead lamps are thrown in; the one oil lamp the old lamplighter still lights by hand,
 over the plank.
+Built of: three sorts of money.  The orchard's is a red-tiled farmhouse with flowers in the windows.  The depot's is the company's own works, flat grey roof and a chimney, set down on a hill of chalk with a
+yard of spare lamps, and the keeper's cottage next to it because somebody has to sleep here.  And then, with no warning at all, the city: it has no wall, it just starts, and the first house in it is a
+tower of glass sixteen floors high with its back to an apple tree.
+Its own: that.  The whole east edge of the map is Lumen, seen from behind: roofs, and roofs, and glass.
 0 the orchards and the Mile, 3 the depot's hill, 2 the pylon's."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -32,8 +36,11 @@ d.area('_', (17, 37), (21, 36), (21, 44), (18, 44), (18, 42), (16, 41), (16, 38)
 d.run('=', 3, (46, 22), (46, 26), (44, 30), (44, 35), off='~'); d.run('=', 3, (45, 29), (51, 30), (57, 31), (59, 35), off='~')
 d.run('=', 3, (79, 19), (83, 23), (83, 26), (79, 29), (79, 33), off='~'); d.run('=', 2, (20, 14), (19, 17), (13, 20), (10, 21), off='~#&'); d.run('=', 2, (16, 43), (13, 46), (15, 50), (13, 52), (9, 52), off='~#&')
 d.run('=', 2, (44, 49), (45, 52), (47, 54), off='~#&'); d.run('=', 3, (79, 16), (79, 12), (82, 13), (86, 14), off='#')
+# ---- the city.  It doesn't thin out, it stops
+d.g[0:36, 92:110] = '+'; d.g[36:45, 92:110] = '_'; d.g[45:64, 95:110] = '+'; d.g[45:47, 92:95] = '.'
+d.g[15:17, 41:60] = '+'; d.g[15:18, 45:48] = '+'; d.g[16:18, 53:57] = '+'                                                   # the depot's yard, in the city's own paving: the first piece of Lumen you walk on
 COVER = d.text()
-h = Sketch(110, 64, 60, rock('chalk'), "0-63| 0", COVER, {}, wood=['tr_oak2', 'tr_oak', 'tr_oak2'], wood2={'&': ['tr_oak2']}, water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'warm'), ('auto', 'DirtDark', 'rejuvenation')], steps='chalk')
+h = Sketch(110, 64, 60, rock('chalk'), "0-63| 0", COVER, {}, wood=['tr_oak2', 'tr_oak', 'tr_oak2'], wood2={'&': ['tr_oak2']}, water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'warm'), ('auto', 'DirtDark', 'rejuvenation'), ('street', 'pale')], steps='chalk')
 # ---- the depot's hill: three lines, close together at the steps, apart on the west where there's a shelf
 edge(h, 3, (0, -1), (35, 3), (37, 8), (39, 18), (49, 19), (57, 18), (62, 11), (63, 5), (64, -1))
 edge(h, 2, (0, -1), (33, 3), (35, 8), (37, 19), (49, 20), (58, 19), (63, 12), (64, 5), (65, -1))
@@ -41,7 +48,8 @@ edge(h, 1, (0, -1), (30, 4), (32, 10), (33, 16), (35, 22), (42, 20), (50, 21), (
 # ---- the pylon's
 edge(h, 2, (0, -1), (73, 8), (74, 13), (76, 16), (85, 17), (89, 15))
 edge(h, 1, (0, -1), (71, 5), (72, 9), (73, 15), (75, 17), (84, 18), (90, 16))
-h.settle(); h.keep(593, (40, 8, 61, 16), (20, 35, 91, 43), (92, 0, 109, 43), (95, 44, 109, 63), (71, 32, 82, 35))
+h.ht[:, 92:] = 0                                                                                     # they levelled it to build on
+h.settle(); h.keep(593, (20, 35, 91, 43), (71, 32, 82, 35))
 h.flight(45, 18, 3, 3, 'chalk'); h.flight(78, 16, 3, 2, 'chalk')
 h.planks(45, 24, 47, 28, 'pier'); h.planks(43, 45, 45, 49, 'pier')
 # ---- the orchards: apples along the brook's west bank, limes on its south bank, cherries under the pylon's hill, plums in the last bend.  Every row bends with its bank
@@ -55,8 +63,27 @@ def put(*t):
 F = (4939, 4941, 5639)
 def bloom(k, *at): h.tile(F[k], *at)
 # ---- the orchard worker's: the house has its back to the wood, the cart is loaded for the city, the picker ticks along its rail with a tin hopper at the end of it
-h.house('turn_cot', 20, 13); put(('pf_well', 14, 10), ('pf_wagon', 23, 16), ('hb_crates4', 23, 18), ('hb_washline', 25, 11), ('nt_log', 15, 14)); bloom(1, (18, 14), (22, 14)); bloom(0, (17, 14), (23, 14))
+h.house('mo18', 20, 13); put(('pf_well', 14, 10), ('pf_wagon', 23, 16), ('hb_crates4', 23, 18), ('hb_washline', 25, 11), ('nt_log', 15, 14)); bloom(1, (18, 14), (22, 14)); bloom(0, (17, 14), (23, 14))
 put(('lm_junction_on', 27, 21), ('lm_railing_w', 25, 21), ('lm_railing_m', 26, 21), ('lm_railing_e', 28, 21), ('hb_barrel', 29, 20))
+# ---- the lamp depot: the works, the keeper's cottage, and the lamps that haven't been put up yet, stood in rows like a crop
+h.house('ga20', 49, 14); h.house('dp65', 56, 14)
+put(('lm_gen', 42, 11), ('lm_rack', 44, 11), ('hb_boxes', 41, 15), ('hb_crates4', 52, 16), ('lm_clock', 53, 12), ('hb_barrel2', 60, 15), ('hb_barrel2', 61, 14), ('hb_washline', 58, 7), ('lm_planter', 57, 16), ('lm_arclamp_off', 41, 6), ('lm_arclamp_off', 43, 6), ('lm_arclamp_off', 45, 6), ('lm_arclamp_off', 42, 8), ('lm_arclamp_off', 44, 8), ('pf_wlamp', 54, 15))
+# ---- the city, from the back: the far roofs first, then the near ones, then the ones the road goes between
+for n, x, y in (('glass_tower', 92, -11), ('dp67', 97, -4), ('glass_tower', 104, -7), ('ap_club', 92, 3), ('ga20', 94, 6), ('ap_stallhouse', 101, 6), ('dp57', 104, 8), ('glass_tower', 93, 10), ('sh_hospital', 98, 13), ('hg97', 104, 14), ('ap_school', 97, 19),
+                ('glass_tower', 92, 19), ('ap_club', 97, 28), ('glass_tower', 101, 19), ('ap_stallhouse', 106, 29), ('ap_stallhouse', 109, 29)): h.put(n, x, y)
+for n, x, y in (('glass_tower', 95, 47), ('hg97', 100, 47), ('dp67', 105, 47), ('ap_club', 100, 56), ('ga20', 104, 57)): h.put(n, x, y)
+# the place in front of the gate: the sun let into the paving, the last lamps, and banners for the Year of Light
+S = K.STAMPS['lm_sun']['layers'][0]; h.raws += [q for j in range(5) for i in range(5) for q in ((0, 95 + i, 38 + j, int(S[j][i])), (1, 95 + i, 38 + j, 0))]
+put(('lm_arclamp', 92, 35), ('lm_arclamp', 98, 35), ('lm_arclamp_num', 104, 35), ('lm_arclamp', 93, 41), ('lm_arclamp', 98, 41), ('lm_arclamp', 104, 41), ('lm_bannerlamp_w', 94, 34), ('lm_bannerlamp_w', 106, 35), ('lm_bannerlamp_w', 94, 42), ('lm_bannerlamp_w', 106, 41),
+    ('lm_planter3', 100, 36), ('lm_planter3', 100, 44), ('topiary', 97, 34), ('topiary', 103, 34), ('topiary', 97, 43), ('topiary', 103, 43),
+    ('umbrella2', 107, 23), ('lm_tree', 106, 26), ('lm_bench', 108, 28))                            # somebody's yard, with somebody's lunch in it
+h.tile('lm_bollard', (92, 38), (92, 42), (108, 38), (109, 38), (108, 42), (109, 42))
+_brush = h.brush
+def brush(L, ts):
+    _brush(L, ts); lawn = {t for q in K.SH_GRASS for t in q}                                         # where two houses stand on one kerb the slab stays under them, not the lawn
+    for y, x in np.argwhere(h.c == '+'):
+        if L[0, y, x] in lawn and not any(themes.TINT['street_pale'][0] <= L[z, y, x] < themes.TINT['street_pale'][0] + 51 for z in (1, 2)): L[0, y, x] = themes.TINT['street_pale'][0]
+h.brush = brush
 # ---- where the paving stops: the next hundred yards of it is still in crates, and the wires hang out of the end
 put(('pf_barricade', 15, 37), ('pf_barricade', 16, 43), ('hb_crates4', 16, 35), ('lm_cables', 19, 42), ('lm_cables', 18, 43), ('wr_sandbags', 18, 36), ('lm_monitors', 28, 34), ('lm_monitors', 64, 34))
 # ---- the country's own light, a candle in a box, and there isn't another till Wallshadow

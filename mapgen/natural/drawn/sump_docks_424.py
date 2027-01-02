@@ -5,6 +5,9 @@
 3. Who lives here: who got left behind, who came to look, and who hasn't noticed.
 4. Small places: Aurelia's street, with the docks built over the end of it, and the brass sun in its square that somebody has got down on their knees and cleaned; the Wailmer, and the bucket line; the crates that
    were sunk under the pier so as not to be found; the Slowpoke still fishing off the dry end; the barge, which had the sense to be anchored out.
+5. What it's built of: what a harbour's built of anywhere.  Boards, tar and a chimney: the net loft, the fishmonger with his sign, the eating house that's open when the boats are in, and the captain's narrow house
+   with blue tiles he brought home himself.  Behind the loft, the company's black boxes come to the edge and stop, because nobody from the tiers wants to live with the smell.
+6. Its own building: none of them.  It's the street in the mud.
 Heights: 8 the loft, 4 the quay, 0 the bottom of the harbour.  Weed on everything under 4."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -49,11 +52,11 @@ def pier(x0, y0, x1, y1, legs, dry=True):
 pier(9, 19, 13, 28, 3); pier(21, 20, 27, 29, 0); pier(34, 20, 38, 28, 1)
 h.flight(28, 9, 4, 4, 'night'); h.flight(10, 10, 3, 4, 'night'); h.flight(3, 19, 3, 5, 'moss')
 # ================ the loft
-h.house('wh_i', 37, 6)
+h.house('gl_flat1', 37, 6); h.put('ap_brickv', 16, 0); h.put('hg113', 10, 0)
 for n, x, y in (('pf_anchor', 8, 3), ('hb_boxes', 18, 5), ('hb_crates4', 14, 5), ('pf_p_net', 30, 4), ('pf_p_net', 32, 4), ('hb_rope', 34, 6), ('hb_barrel2', 34, 4), ('pf_lantern', 21, 3), ('pf_lantern', 27, 3), ('pf_lantern', 27, 7), ('pf_lantern', 9, 8), ('wr_sacks', 17, 6)): h.put(n, x, y)
 # ================ the quay, with its back to the loft
-for n, x, y in (('th_h', 15, 15), ('sp_fish', 21, 15), ('th_y', 35, 15)): h.house(n, x, y)
-for n, x, y in (('pf_signpost', 20, 16), ('hb_tubs', 23, 12), ('hb_barrel2', 26, 14), ('hb_crane', 41, 13), ('pf_lantern', 13, 13), ('pf_lantern', 32, 13), ('pf_lantern', 9, 13), ('hb_boxes', 7, 14), ('hb_keg', 6, 16), ('hb_posts3', 15, 18), ('hb_posts3', 30, 18), ('hb_buoy2', 18, 18), ('hb_bollard1', 29, 19), ('hb_bollard0', 17, 19), ('cv_ladder', 17, 20), ('cv_ladder', 31, 20),
+for n, x, y in (('ap_row', 15, 15), ('gl_fish', 21, 15), ('ap_diner', 36, 15)): h.house(n, x, y)
+for n, x, y in (('pf_signpost', 20, 16), ('hb_tubs', 24, 12), ('hb_barrel2', 26, 14), ('hb_crane', 41, 13), ('pf_lantern', 13, 13), ('pf_lantern', 32, 13), ('pf_lantern', 9, 13), ('hb_boxes', 7, 14), ('hb_keg', 6, 16), ('hb_posts3', 15, 18), ('hb_posts3', 30, 18), ('hb_buoy2', 18, 18), ('hb_bollard1', 29, 19), ('hb_bollard0', 17, 19), ('cv_ladder', 17, 20), ('cv_ladder', 31, 20),
                 ('hb_keg', 23, 21), ('hb_keg', 25, 21), ('hb_boxes', 25, 23), ('hb_keg', 23, 23), ('pf_lantern', 26, 20), ('hb_barrel2', 22, 22),          # the ring of crates where the captains meet, and the lantern
                  ('hb_keg', 35, 26), ('hb_fish', 37, 24), ('hb_barrel2', 37, 21), ('hb_bollard1', 12, 26)): h.put(n, x, y)
 # ================ the barge, which was anchored out
@@ -67,16 +70,16 @@ h.put('lm_sun', 2, 29)
 for n, x, y in (('nr_col', 8, 27), ('mn_statue', 1, 27), ('nr_col', 8, 33), ('nr_colfall', 9, 34), ('nr_col', 15, 27), ('mn_statue', 13, 33), ('nr_ruin', 15, 23), ('L_rubble1', 17, 25), ('hb_keg', 7, 30), ('cv_tools', 7, 31)): h.put(n, x, y)
 h.raws += [(2, x, y, P1(n)) for n, x, y in (('cs_wrack0', 15, 34), ('cs_wrack2', 16, 33), ('cs_wrack1', 17, 33), ('cs_wrack3', 18, 31), ('cs_wrack0', 19, 30), ('cs_wrack2', 20, 29), ('cs_wrack1', 13, 35), ('cs_wrack3', 14, 34), ('cs_shell0', 17, 35), ('cs_shell1', 18, 33), ('cs_shell0', 7, 27),          # where it stopped for a while on its way out
                                               ('cs_wrack1', 10, 24), ('cs_wrack0', 12, 24), ('cs_kelp0', 16, 28), ('cs_kelp1', 17, 28), ('cs_kelp0', 18, 23), ('cs_kelp1', 28, 23), ('cs_kelp0', 32, 23), ('cs_kelp1', 7, 23), ('cs_kelp1', 0, 29), ('cs_kelp0', 9, 32), ('cs_kelp1', 13, 32), ('wr_ripple0', 16, 30), ('wr_ripple1', 17, 30), ('wr_ripple2', 15, 33))]
-part(h, 'gt_tower_o', 43, 29, [0, 1, 2, 3]); part(h, 'gt_tower_o', 38, 32, [0, 1, 2])                          # the tops of Aurelia, south of the piers
+part(h, 'stw_tower_round', 43, 29, [0, 1, 2, 3]); part(h, 'stw_tower_step', 36, 31, [0, 1, 2, 3, 4])                          # the tops of Aurelia, south of the piers
 L = h.life
 # ---- left behind
 L('WAILMER', 18, 31, face='left', why='was asleep when it went', turns=False); L('SQUIRTLE', 16, 32, face='right', why='keeps it wet'); L('MARILL', 17, 33, 'walks', [(17, 32), (17, 31)], why='the bucket line'); L('AZUMARILL', 15, 34, face='up', why='runs the bucket line')
 L('PYUKUMUKU', 9, 33, face='down', why="isn't worried; it comes back, it always comes back"); L('KRABBY', 3, 26, 'grazes', why="has the best hole in the harbour, now that it's a hole"); L('KRABBY', 2, 24, 'grazes', why='thinks it was here first'); L('KINGLER', 6, 24, face='left', why='was'); L('DHELMISE', 17, 28, face='down', why='has been somebody\'s anchor for a hundred years, and is waiting for somebody to notice'); L('CORSOLA_1', 14, 33, face='down', why="what's left of Aurelia's reef")
 # ---- come to look
-L('GRAPPLOCT', 20, 27, face='up', why="nobody's to touch the crates"); L('SCRAGGY', 10, 24, face='right', why="says they aren't his either"); L('MACHOKE', 33, 18, 'walks', [(27, 17), (24, 18), (24, 21)], why="fetches for the barge"); L('MEOWTH', 18, 16, face='up', why='front of the queue at the fishmonger\'s'); L('SKITTY', 18, 17, face='up', why='behind it in the queue'); L('TATSUGIRI', 23, 16, face='down', why="is on the slab, isn't for sale, and likes to see people's faces")
+L('GRAPPLOCT', 20, 27, face='up', why="nobody's to touch the crates"); L('SCRAGGY', 10, 24, face='right', why="says they aren't his either"); L('MACHOKE', 33, 18, 'walks', [(27, 17), (24, 18), (24, 21)], why="fetches for the barge"); L('MEOWTH', 22, 16, face='up', why='front of the queue at the fishmonger\'s'); L('SKITTY', 22, 17, face='up', why='behind it in the queue'); L('TATSUGIRI', 23, 16, face='down', why="is on the slab, isn't for sale, and likes to see people's faces")
 L('PELIPPER', 26, 27, face='left', why="Edda's; has the mail")
 # ---- hasn't noticed
 L('SLOWPOKE', 10, 27, face='down', why="has fished off this pier for eleven years and hasn't looked down")
 L('SHARPEDO', 41, 28, 'swims', [(41, 30), (36, 30), (32, 30)], why="goes up and down in front of the net loft and looks at what's hanging in it"); L('JELLICENT', 42, 33, 'swims', [(45, 34), (42, 34), (41, 30)], why='came up with the towers'); L('FRILLISH', 36, 34, 'swims', [(35, 34), (36, 31)], why='came up with it')
-h.knock = ((37, 6), (15, 15), (21, 15), (35, 15))
+h.knock = ((37, 6), (15, 15), (21, 15), (36, 15))
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

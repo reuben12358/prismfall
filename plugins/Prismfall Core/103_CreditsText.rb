@@ -16,6 +16,7 @@ module Prismfall
       ["Pokémon", ["veekun, the Smogon Sprite Project", "KingOfThe-X-Roads, Mak, Caruban, jinxed", "leParagon, Sopita_Yorita, Azria, Mashirosakura", "JordanosArt, Alaguesia, harveydentmd, Marin", "MapleBranchWing, Larry Turbo, ezerart, LuigiTKO", "MissingLukey, help-14, Kymotonian, cSc-A7X", "2and2makes5, princess-phoenix, SageDeoxys", "Wolfang62, DarkusShadow"]],
       ["Move animations", ["The Pokémon Reborn Animation Squad"]],
       ["Music", ["Dedrum, NMM (lequietriot), GlitchxCity, nico", "Celia Dawn, Kasen, ShinyDragonHunter, camgotay", "Specker", "Arranged from the work of Junichi Masuda and the", "composers of the Pokémon games"]],
+      ["Field audio", ["ezwa, Cori Samuel, Dave Lawrence, Jarrod Stanley", "Sonothèque ADVL, Ogrebane, gmason, Independent.nu", "qubodup, JaggedStone, Luke.RUSTLTD, PagDev", "NenadSimic, Thimras"]],
       ["Thank you", ["Team Aqua's Hideout, for the open asset library", "Everybody who ever put a tile online for free"]],
       ["Pokémon is", ["© Nintendo, Game Freak and Creatures Inc.", "This game is not affiliated with them.", "If you paid for it, you were scammed."]]
     ].freeze

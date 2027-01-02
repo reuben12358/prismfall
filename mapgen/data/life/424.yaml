@@ -12,8 +12,8 @@
 - {who: GRAPPLOCT, at: [20, 27], does: stands, path: [], face: up, shy: 3, why: "nobody's to touch the crates"}
 - {who: SCRAGGY, at: [10, 24], does: stands, path: [], face: right, shy: 3, why: "says they aren't his either"}
 - {who: MACHOKE, at: [33, 18], does: walks, path: [[27, 17], [24, 18], [24, 21]], face: down, shy: 3, why: "fetches for the barge"}
-- {who: MEOWTH, at: [18, 16], does: stands, path: [], face: up, shy: 3, why: "front of the queue at the fishmonger's"}
-- {who: SKITTY, at: [18, 17], does: stands, path: [], face: up, shy: 3, why: "behind it in the queue"}
+- {who: MEOWTH, at: [22, 16], does: stands, path: [], face: up, shy: 3, why: "front of the queue at the fishmonger's"}
+- {who: SKITTY, at: [22, 17], does: stands, path: [], face: up, shy: 3, why: "behind it in the queue"}
 - {who: TATSUGIRI, at: [23, 16], does: stands, path: [], face: down, shy: 3, why: "is on the slab, isn't for sale, and likes to see people's faces"}
 - {who: PELIPPER, at: [26, 27], does: stands, path: [], face: left, shy: 3, why: "Edda's; has the mail"}
 - {who: SLOWPOKE, at: [10, 27], does: stands, path: [], face: down, shy: 3, why: "has fished off this pier for eleven years and hasn't looked down"}

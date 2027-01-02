@@ -1,7 +1,11 @@
 """Lucent, the Tribunal Ward (343).
 ONE SENTENCE   Everybody here is waiting for one door to open.  Pokemon aren't let into the court, so they have the best seats: they sit on the steps outside, and they all face the same way.
-THE BIG THING  The half-round: two rings of white steps sunk in the square in front of the court, open to the coach yard, with the gold medallion for its floor.  You come off the avenue at the top of it or out of
+THE BIG THING  The half-round: two rings of white steps sunk in the square in front of the court, open to the coach yard, with one white stone in the middle of its floor.  You come off the avenue at the top of it or out of
                the coaches at the bottom, and either way you walk through the middle of everybody who's waiting.
+BUILT OF       The Athenaeum's pale stone, but here it was all built in one go, by people who wanted to be looked at.  The Glass Court came down from Gravenmoor in numbered pieces when it was a church, and had its
+               dome put on here.  The Accord and the Synod each asked for a house beside it with a bigger front than the other's; they got the same one, one on each side, to the inch.  That's the only straight
+               line in the ward: the lodging house, the press and the tea stall went wherever there was room.
+ITS OWN        The blue glass dome (dp66, Lucent's by the brief, though 495 and a draft of 748 have put it up as well), and the white stone in the floor in front of it that the prisoner stands on.
 WHO            Whoever came with somebody.  Nobody's wild; nobody's playing.
 SMALL PLACES   1. the steps   2. the coach yard, with the Wardens' beasts backed against the basalt rail and not speaking; one bay is empty, and it has started to grow   3. the Gale Post's mooring behind the press
                house: a ship in the sky, sacks, and birds   4. the witnesses' garden, where it's quiet
@@ -38,6 +42,9 @@ class Hung(Sketch):
     def late(self, L):
         super().late(L); lo = self.F['rock']['nw']; hi = K.STAMPS['rk_chalk']['layers'][1][0][0]                     # what's cut and built is white; what it hangs from is violet
         for z in (0, 1): m = (L[z] >= lo) & (L[z] < lo + 48) & ~self.rocky; L[z][m] += hi - lo
+        from natural.show import tiles                                                                                  # whole paving lies on the ground itself, so that a house's shadow and a thing can both lie on top of it
+        for y, x in np.argwhere((L[1] >= 28400) & (L[1] < 28649)):
+            if tiles(self.tid).tile(int(L[1, y, x])).getextrema()[3][0] == 255: L[0, y, x], L[1, y, x] = L[1, y, x], 0
         for y, x in np.argwhere(self.sky): L[:, y, x] = 0, 505, 0
         for y, x in np.argwhere(self.rocky & (L[2] == 0)): L[2, y, x] = 505                                         # nobody climbs down
 d = Canvas(W, H, "'")
@@ -64,32 +71,34 @@ iy, ix = ND.distance_transform_edt(~top, return_indices=True)[1]; far = ND.dista
 h.ht = np.where(top, h.ht, np.where(h.sky, 0, np.maximum(1, h.ht[iy, ix] - far)))
 h.settle()
 h.flight(19, 12, 5, 3, 'chalk'); h.flight(19, 17, 5, 1, 'chalk'); h.flight(19, 19, 5, 1, 'chalk'); h.flight(37, 23, 3, 2, 'chalk')
-for y, row in enumerate(K.STAMPS['lm_sun']['layers'][0]): h.raws += [(z, 19 + x, 20 + y, t if z == 0 else 0) for x, t in enumerate(row) for z in (0, 1)]      # the medallion
-# ---- the court: a hall with a glass roof, and the front they put on it; the Chancery; the Synod's office, by appointment; and a house that lets rooms to clerks
-h.house('lb_arcade', 21, 6); h.house('lb_t7a', 13, 9); h.house('lb_lab', 21, 9); h.house('th_g', 29, 9); h.house('th_l', 33, 9)
-# ---- the press, with its back to the terrace
-h.house('th_ao', 36, 18)
+for j in range(5):                                                                                                        # the stone the prisoner stands on, in a brick floor with a gold line round it
+    for i in range(5): t = 5363 + 8 * (j - 1) + i - 1 if 0 < i < 4 and 0 < j < 4 else 5507 + (0 if j == 0 else 16 if j == 4 else 8) + (0 if i == 0 else 2 if i == 4 else 1); h.raws += [(0, 19 + i, 20 + j, t), (1, 19 + i, 20 + j, 0)]
+# ---- the court, with the Accord's house on its right hand and the Synod's on its left, to the inch; and a house one door wide that lets rooms to clerks
+for n, x, y in (('dp66', 21, 9), ('mz2', 13, 8), ('mz2', 29, 8), ('mz5', 34, 9)): h.house(n, x, y)
+# ---- the press: the widest window in the ward, with its back to the post
+h.house('mz8', 37, 17)
+SIGNS = {'Chancery Wing Plaque': (15, 10), 'Synod Archives Plaque': (27, 10), 'Press Bureau Plaque': (35, 18)}
 h.put('lm_airship', 38, 3)
 F = [4939, 4941, 5639]
 def hedge(*cells):
     for x, y in cells: h.tile(h.hedge[1], (x, y))
 # ---- what has to be where it is
 for n, x, y in (('lm_monitors', 13, 14), ('lm_monitors', 28, 14), ('lm_news', 26, 15), ('pf_signpost', 4, 15)): h.put(n, x, y)
-h.tile('mn_plinth', (13, 10), (29, 10))
+h.tile(5464, (15, 10), (27, 10), (35, 18)); h.knock = list(getattr(h, 'knock', ())) + [(15, 10), (27, 10), (35, 18)]
 # ---- the terrace: two fires by the doors, and clipped green where the houses don't meet
-for n, x, y in (('fw_brazier', 17, 8), ('fw_brazier', 25, 8), ('lm_arclamp', 31, 8)): h.put(n, x, y)
-hedge((26, 7), (26, 8), (26, 9), (17, 7), (34, 9))
-# ---- the half-round: a pillar at each end of it
-for x, y in ((11, 23), (31, 23)): h.put('lm_pillar', x, y - 2)
+for n, x, y in (('fw_brazier', 17, 8), ('fw_brazier', 25, 8)): h.put(n, x, y)
+hedge((8, 9), (9, 9), (17, 7)); h.trees('x_pine_night', (7, 4), (8, 7))
+# ---- the half-round: a column at each end of it
+h.raws += [(2, x, 21 + j, t) for x in (11, 31) for j, t in enumerate((5492, 5542, 5526))]
 # ---- the square, west: a tea stall, because it's been three days
 for n, x, y in (('pf_stall4', 3, 20), ('hb_tables', 7, 21), ('lm_clock', 10, 20)): h.put(n, x, y)
 # ---- the witnesses' garden: three lamps, and the lamplighter's done two
 for n, x, y in (('pf_wlamp', 3, 7), ('pf_wlamp', 6, 9), ('pf_stonebench', 3, 13)): h.put(n, x, y)
 hedge((3, 5), (4, 5), (3, 11), (6, 8), (6, 7)); h.tile(F[0], (3, 10), (6, 12)); h.tile(F[2], (3, 12), (6, 14)); h.tile(F[1], (3, 6))
 # ---- the Gale Post: the mast the ship ties up to, sacks, the wire, and the way through to the press
-for n, x, y in (('lm_mast', 38, 7), ('wr_telegraph', 42, 9), ('wr_sacks', 41, 10), ('hb_boxes', 41, 13), ('wr_telegraph', 38, 16), ('lm_cam', 34, 19), ('lm_arclamp', 42, 19), ('pf_stonebench', 34, 22)): h.put(n, x, y)
+for n, x, y in (('lm_mast', 38, 7), ('wr_telegraph', 42, 9), ('wr_sacks', 41, 10), ('wr_telegraph', 42, 16), ('lm_cam', 34, 19), ('lm_arclamp', 42, 19), ('pf_stonebench', 34, 22)): h.put(n, x, y)
 # ---- the coach yard: four carriages with their backs to the rail, and a bay with nobody in it
-h.put('qy_rail_w', 6, 29); [h.put('qy_rail_m', x, 29) for x in range(7, 38)]; h.put('qy_rail_e', 38, 29)
+for x in range(6, 39): k = 0 if x == 6 else 2 if x == 38 else 1; h.tile(16037 + k, (x, 29)); h.raws.append((2, x, 30, 16045 + k))
 for n, x, y in (('wr_supply', 7, 27), ('pf_wagon', 13, 27), ('wr_bonecart', 17, 27), ('fw_sled', 25, 28), ('hb_barrel2', 34, 27), ('wr_sacks', 35, 28), ('hb_barrel2', 33, 27)): h.put(n, x, y)
 h.tile(F[0], (20, 28)); h.tile(F[2], (22, 28)); h.tile(F[1], (22, 27))
 # ---- the seats.  They all face the doors
@@ -103,6 +112,6 @@ L('SPEAROW', 18, 3, 'flies', [(24, 3), (24, 5), (18, 5)], why='nests in the glas
 L('BOUFFALANT', 9, 28, face='left', why='brought a Warden from the plains; has the end bay and will not back up'); L('RAPIDASH', 12, 27, face='up', why='brought one from the coast; is looking at the sky')
 L('CAMERUPT', 19, 28, face='down', why='brought the Ossarian seat, four days without a drink, and has mentioned it'); L('PILOSWINE', 27, 28, face='right', why='brought the two from Isenmar, and is too hot')
 # ---- the post, the tea and the lamps
-L('PELIPPER', 40, 7, 'flies', [(40, 12), (37, 14), (40, 12)], why='the hourly broadsheets, from the press\'s back window to the ship'); L('MACHOKE', 40, 13, face='up', why='throws up the sacks it can\'t manage')
+L('PELIPPER', 40, 7, 'flies', [(40, 11), (42, 13), (40, 11)], why='the hourly broadsheets, from the press\'s back window to the ship'); L('MACHOKE', 41, 12, face='up', why='throws up the sacks it can\'t manage')
 L('POLTEAGEIST', 6, 20, 'grazes', why='works at the tea stall, in the pot'); L('LITWICK', 5, 6, face='right', why='carries the light for the lamplighter')
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

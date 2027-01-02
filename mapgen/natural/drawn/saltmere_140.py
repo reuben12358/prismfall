@@ -78,7 +78,7 @@ for x, y, w, n in ((14, 12, 2, 2), (43, 12, 6, 3), (69, 13, 2, 2), (18, 22, 2, 1
 for x, y in ((20, 12), (21, 12), (22, 12), (20, 22), (21, 22), (22, 22), (20, 37), (21, 37), (22, 37), (20, 59), (21, 59), (22, 59)): h.mouth(x, y)                                                # where it comes out
 h.bridge(19, 31, 26, 34, 'stone')
 # ---- the wall round the town, white as the rest of it, and the gates in it
-h.wall(0, 87, 0)
+h.wall(0, 41, 0); h.wall(50, 87, 0)                                                                     # the road comes in between; the gate itself stands three squares in, where the bars are
 h.wall_away(0, 3, 30); h.wall_away(0, 34, 57); h.wall_away(87, 3, 43, side='e'); h.wall_away(87, 48, 57, side='e')
 for x, y in ((0, 0), (85, 0), (0, 25), (0, 36), (85, 38), (85, 48), (0, 52)): h.put('stw_tower_round', x, y)
 # the North Gate: two towers, a parapet, and a flat arch over the road that the bars come down in

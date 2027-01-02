@@ -52,7 +52,9 @@ POSTGAME_OLD = re.compile(r'Kestrel|Dask|Sweetrot|Meridian|Directorate steel|Vos
 # Whole scenes of the old plot the rules above can't see, read one by one (tools/harness/run_new_story_text.rb found
 # them, 2026-12-24): most start by STORY_CHAPTER, which both stories count with, so a new save walked into them.
 SCENES = {
-    140: ({'Woman from the ferry'}, 'greets you from the old crossing'),
+    140: ({'Woman from the ferry', 'Vesper (Saltmere)'}, 'greets you from the old crossing; and the old eight singers and their conductor (Gemini, PF-14: the reboot has its own Travelling Choir)'),
+    340: ({'Vesper (Lucent)'}, 'the same'), 344: ({'Vesper (Ch13)', 'Vesper Espeon'}, 'the same'),
+    489: ({'Vesper', 'Carol'}, 'the same, and the last verse, which wants all eight'),
     284: ({'Thornguard Sergeant'}, 'waves the old Warden through'),
     263: ({'Quest: Two Lucarios'}, 'Garret stands on the same map with the same fight'),
     483: ({'Ruin Post-Game: The Unimprinted Remnant'}, 'the old Ruin route: nobody can take the contract on a new save'),

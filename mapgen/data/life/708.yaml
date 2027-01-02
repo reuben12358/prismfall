@@ -1,0 +1,18 @@
+# Who lives on map 708.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AUDINO, at: [14, 13], does: stands, path: [], face: right, shy: 3, why: "listens at the hand. It hasn't said what it hears"}
+- {who: CUTIEFLY, at: [16, 11], does: flies, path: [[18, 12], [20, 14], [18, 15]], face: right, shy: 3, why: "goes from finger to finger"}
+- {who: COMFEY, at: [25, 10], does: flies, path: [[28, 9], [33, 10], [34, 15]], face: right, shy: 3, why: "puts one flower a day into the wreath, and has never taken one out"}
+- {who: SHIINOTIC, at: [30, 10], does: sleeps, path: [], face: down, shy: 3, why: "the light at her head"}
+- {who: TREVENANT, at: [42, 17], does: stands, path: [], face: left, shy: 3, why: "keeps the other trees from coming any closer to her"}
+- {who: LURANTIS, at: [43, 26], does: stands, path: [], face: left, shy: 3, why: "trims the white hedge, and leaves the rest. The keeper didn't teach it to"}
+- {who: CACTURNE, at: [47, 31], does: stands, path: [], face: left, shy: 3, why: "came to look, a long time ago"}
+- {who: LOKIX, at: [45, 36], does: bolts, path: [], face: left, shy: 3, why: "was never here"}
+- {who: SAWSBUCK, at: [14, 36], does: sleeps, path: [], face: right, shy: 3, why: "lies facing her"}
+- {who: SAWSBUCK, at: [12, 38], does: sleeps, path: [], face: right, shy: 3, why: "lies beside the first one"}
+- {who: ELDEGOSS, at: [11, 25], does: grazes, path: [], face: right, shy: 3, why: "its seeds come down like the petals do, and don't take here"}
+- {who: DOLLIV, at: [13, 20], does: stands, path: [], face: right, shy: 3, why: "came to see if anything would grow"}
+- {who: GOURGEIST, at: [19, 42], does: stands, path: [], face: up, shy: 3, why: "sings, very low, at the hem"}
+- {who: BRAMBLEGHAST, at: [34, 45], does: walks, path: [[24, 43], [18, 41]], face: left, shy: 3, why: "goes round her on no wind at all"}
+- {who: VICTREEBEL, at: [40, 42], does: sleeps, path: [], face: up, shy: 3, why: "shut for the night, and it has been night for some time"}
+- {who: FLABEBE, at: [19, 4], does: stands, path: [], face: down, shy: 3, why: "won't go down the stair"}
+- {who: FLABEBE, at: [12, 2], does: grazes, path: [], face: right, shy: 3, why: "stays where the sun is"}

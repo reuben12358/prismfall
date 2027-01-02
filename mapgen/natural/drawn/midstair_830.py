@@ -2,8 +2,13 @@
 1. What it is: a town built round a hole, and the hole's the only reason it's here.  Everything going up to Zenith or down to Nadir goes past on a cable, and today nothing on the cables is moving.
 2. The one big thing: the shaft.  Straight down the map from the top edge to the bottom, with the cages stopped in it wherever they were when the whistle went.  Nadir has the ledge on the left of it, Zenith the
    one on the right, and the Center's on the stump of rock in the middle, because that's the one bit both sides will stand on.
-3. Who lives here: whoever's paid to pull, and isn't pulling; whoever's waiting; and whoever can do without a lift, who's never been so busy.
-4. Small places: the wagon at the front of the queue, and what the driver's Pokemon think of it; the picket, with the fire going; the winding gear with its brake off the hook; the place on the stage where a cage came
+3. What it's built of, and why: two countries met here to build a stage, and neither would build in the other's style.  Nadir's ledge is red tile, timber and window boxes: an inn for whoever's stuck, and the toll in a
+   brick box in front of it, as near the stairs as it could be got.  Zenith's is orange sheet, blue slate and copper street lamps.  The stage itself, which both of them paid for, is mulberry wood off the same cliff as
+   the rock, on a beam as deep as a door, with a trestle under it wherever there was something to stand one on.
+   Only here: the shaft, and the stage hung across the bottom of it.  The building you know it by is the union hall, with a badge over the door as big as a cartwheel: the one front you can read from the other side of the hole.
+   The drawing (dp68) is a plain one that Lower Crownhaven has too.
+4. Who lives here: whoever's paid to pull, and isn't pulling; whoever's waiting; and whoever can do without a lift, who's never been so busy.
+5. Small places: the wagon at the front of the queue, and what the driver's Pokemon think of it; the picket, with the fire going; the winding gear with its brake off the hook; the place on the stage where a cage came
    down last month, boarded over and roped round, with flowers; the lookout, for looking up at one city and down at the other.
 Heights: 14 the two shelves the lines are wound from, 10 the street, 4 lines of rock under it, and the stage hangs in front of that on its own chains."""
 import os, sys
@@ -45,39 +50,74 @@ for n, m in reversed(up): h.ht[m & (h.ht >= 10)] = n
 h.settle()
 P1 = K.P1; far = ND.distance_transform_cdt(np.pad(d.g != '.', 1, mode='edge'), 'chessboard')[1:-1, 1:-1]
 h.raws += [(0, int(x), int(y), P1('L_m%d%s' % (min(3, max(0, int((y - 30 + (max(0, 22 - x) if x < 28 else max(0, x - 58)) * .35) // 5))), 'ab'[int((x * 3 + y * 5) % 7 < 3)]))) for y, x in np.argwhere(h.rocky) if y > 27 and not (20 <= x <= 23 or 56 <= x <= 59)]          # the rock goes down into the dark
-def boards(x0, y0, x1, y1, legs=True):
-    """timber hung over the drop: the planks, and under the front of it the beam-ends"""
-    for y in range(y0, y1 + 1):
-        for x in range(x0, x1 + 1): r = (7964, 7965, 7966) if y == y0 else (7980, 7981, 7982) if y == y1 else (7972, 7973, 7974); h.iron += [(0, x, y, r[0 if x == x0 else 2 if x == x1 else 1]), (1, x, y, 0), (2, x, y, 0)]
-    if legs: h.iron += [(2, x, y1 + 1, P1('pr_leg%d' % (0 if x == x0 else 2 if x == x1 else 1))) for x in range(x0, x1 + 1)]
-def cable(x, y0, y1): h.iron += [(0, x, y, P1('lm_cable_v')) for y in range(y0, y1 + 1)]
+BOARDS = [(14, 32, 61, 34), (28, 34, 38, 40), (13, 33, 24, 36), (43, 33, 58, 40), (30, 39, 41, 43)]        # the stage, and how it's been added to
+def stage():
+    """mulberry boards hung over the drop, one floor however many times it was added to; a nailed edge where it stops, and the beam under the front of it"""
+    on = np.zeros((H, W), bool)
+    for x0, y0, x1, y1 in BOARDS: on[y0:y1 + 1, x0:x1 + 1] = True
+    for y, x in np.argwhere(on):
+        c = 0 if not on[y, x - 1] else 2 if x + 1 == W or not on[y, x + 1] else 1; top = not on[y - 1, x] and not (20 <= x <= 23 or 56 <= x <= 59)        # and open at the foot of the two stairs
+        h.iron += [(0, x, y, (9243 if top else 9251 if on[y + 1, x] else 9259) + c), (1, x, y, 0), (2, x, y, 0)]
+        if not on[y + 1, x] and not 28 <= x <= 29 or y + 1 == 41 and 28 <= x <= 29: h.iron += [(1, x, y + 1, 8776 + c), (2, x, y + 1, 505)]
+def trestle(x, y, n=1):
+    """what it stands on, where it stands on anything: three squares wide, braced, n lots of it one on top of another"""
+    for k in range(n): h.iron += [q for j, r in enumerate((8765, 8773) if k < n - 1 else (8765, 8773, 8781, 8789)) for i in range(3) for q in ((1, x + i, y + 2 * k + j, r + i), (2, x + i, y + 2 * k + j, 505)) if y + 2 * k + j < H and h.sky[y + 2 * k + j, x + i]]
+def span(x0, x1, y):
+    """a bridge: a rail along the back, boards, and the same beam"""
+    for x in range(x0, x1 + 1):
+        e = 0 if x == x0 else 2 if x == x1 else 1; h.iron += [(0, x, y, 8760 + e), (1, x, y, 0), (2, x, y, 0), (0, x, y + 1, 8768 + e), (1, x, y + 1, 0), (2, x, y + 1, 0), (0, x, y + 2, 8768 + e), (1, x, y + 2, 0), (2, x, y + 2, 0), (1, x, y + 3, 8776 + e), (2, x, y + 3, 505)]
+def cable(x, y0, y1, side): h.iron += [(0, x, y, 11868 if side == 'l' else 11867) for y in range(y0, y1 + 1)]        # steel guides, one each side of a cage
 def hangs(name, x, y):
     S = K.STAMPS[name]; h.iron += [(2, x + i, y + j, int(S['layers'][z][j][i])) for z in range(3) for j in range(S['h']) for i in range(S['w']) if S['layers'][z][j][i]]
 # ================ the lines, and where the cages were when the whistle went
-cable(25, 0, 51); cable(26, 0, 51); cable(40, 9, 51); cable(41, 9, 51); cable(14, 0, 0); cable(15, 0, 0); cable(19, 40, 51); cable(20, 40, 51); cable(54, 41, 46); cable(30, 0, 8); h.iron.append((2, 30, 9, P1('lm_wear1')))
-hangs('lm_lift', 25, 5); hangs('lm_lift', 40, 15); hangs('lm_lift', 25, 44); hangs('lm_lift', 40, 46); hangs('lm_lift', 19, 37); hangs('hb_boxes', 53, 46)
-for y in (15, 20): hangs('lm_washline', 25, y)
+cable(25, 0, 51, 'l'); cable(26, 0, 51, 'r'); cable(40, 9, 51, 'l'); cable(41, 9, 51, 'r'); cable(14, 0, 0, 'l'); cable(15, 0, 0, 'r'); cable(19, 40, 51, 'l'); cable(20, 40, 51, 'r')
+h.iron += [(1, 53, y, P1('cv_chain')) for y in range(42, 46)] + [(0, 30, y, P1('cv_chain')) for y in range(0, 9)]          # the crane's own, with a load on it that isn't going anywhere; and the one that broke
+hangs('lm_lift', 25, 5); hangs('lm_lift', 40, 15); hangs('lm_lift', 25, 44); hangs('lm_lift', 40, 46); hangs('lm_lift', 19, 37); h.iron += [(2, 53, y, t) for y, t in ((45, 4866), (46, 4874), (47, 4882))]
+for y in (15, 20): hangs('pf_p_laundry', 25, y)
 # ================ the bridges, and the stage under them, which has been added to
-boards(24, 24, 28, 26); boards(37, 24, 42, 26)
-boards(14, 32, 61, 34, False); boards(28, 34, 38, 40, False); boards(13, 33, 24, 36); boards(43, 33, 58, 40); boards(30, 39, 41, 43); h.iron += [(2, 28, 41, P1('pr_leg0')), (2, 29, 41, P1('pr_leg1'))]
+span(24, 28, 24); span(37, 42, 24)
+stage()
+trestle(43, 42, 2); trestle(56, 42); trestle(30, 45, 2); trestle(37, 45)
 h.flight(16, 8, 4, 4, 'night'); h.flight(43, 8, 4, 4, 'night'); h.flight(20, 27, 4, 5, 'night'); h.flight(56, 27, 4, 5, 'night')
-RAILS = [(3489, x, 36) for x in (*range(13, 19), *range(22, 25))] + [(P1('lm_railing_m'), x, 43) for x in (*range(30, 33), *range(36, 42))] + [(3489, x, 40) for x in range(43, 53)]
+RAILS = [(3489, x, 36) for x in (*range(13, 19), *range(22, 25))] + [(3489, x, 43) for x in (*range(30, 33), *range(36, 42))] + [(3489, x, 40) for x in range(43, 53)]
 h.iron += [(2, x, y, t) for t, x, y in RAILS]
 # ================ houses
-for n, x, y in (('sp_inn', 6, 21), ('th_s', 11, 19), ('cv_pc', 32, 22), ('wh_e', 52, 23), ('th_ah', 61, 22), ('th_m', 47, 6)): h.house(n, x, y)
+for n, x, y in (('mo18', 6, 21), ('gl_cottage', 13, 19), ('ap_pcred', 32, 22), ('dp68', 52, 23), ('ap_row', 59, 22), ('gl_cottage', 47, 6)): h.house(n, x, y)
+DOORS = {(52, 23): (52, 23)}
+def crates(*at):
+    """a stack of crates with its foot on (x, y)"""
+    for x, y in at:
+        for j, t in enumerate((4866, 4874, 4882)): h.tile(t, (x, y - 2 + j))
+def street(x, y, way='r'):
+    """a Zenith street lamp, copper, with its foot on (x, y), leaning over the street to the right or the left"""
+    for j, t in enumerate((14835, 14843, 14851) if way == 'r' else (14838, 14846, 14854)): h.tile(t, (x, y - 2 + j))
+    h.knock.append((x, y - 1))
+h.knock = []
 # ================ the Nadir ledge: the queue
-for n, x, y in (('lm_lift', 14, 1), ('pf_signpost', 13, 3), ('mn_trunk', 13, 6), ('mn_hatboxes', 12, 6), ('mn_trunk_open', 12, 7), ('hb_boxes', 21, 6), ('pf_lantern', 20, 2),
-                ('pf_wagon', 13, 23), ('hb_boxes', 13, 16), ('mn_trunk', 12, 24), ('hb_boxes', 21, 14), ('hb_crates4', 20, 16), ('hb_barrel2', 24, 14), ('pf_stall2', 21, 18), ('hb_barrel2', 24, 18), ('pf_lantern', 15, 17), ('pf_lantern', 20, 20), ('pf_lantern', 23, 21), ('wr_sacks', 9, 20), ('hb_keg', 13, 19), ('pf_lantern', 3, 21)): h.put(n, x, y)
-# ================ the stump: a lamp from each side
-for n, x, y in (('pf_signpost', 29, 23), ('pf_lantern', 28, 20), ('lm_arclamp', 37, 20), ('pf_stonebench', 34, 24), ('hb_barrel2', 28, 17)): h.put(n, x, y)
-# ================ the Zenith ledge: the picket
-for n, x, y in (('pf_signpost', 44, 23), ('lm_arclamp', 47, 13), ('lm_arclamp', 42, 13), ('lm_arclamp', 57, 21), ('lm_arclamp', 42, 21), ('fw_brazier', 46, 22), ('lm_poster2', 48, 22), ('wr_tally', 46, 20), ('hb_boxes', 60, 18), ('lm_news', 48, 17)): h.put(n, x, y)
+for n, x, y in (('lm_lift', 14, 1), ('pf_signpost', 13, 3), ('mn_trunk', 13, 6), ('mn_hatboxes', 12, 6), ('mn_trunk_open', 12, 7), ('pf_lantern', 20, 2),
+                ('pf_wagon', 13, 23), ('mn_trunk', 12, 24), ('hb_crates4', 20, 16), ('hb_barrel2', 24, 14), ('pf_stall2', 21, 18), ('hb_barrel2', 24, 18), ('pf_lantern', 17, 17), ('pf_lantern', 20, 20), ('pf_lantern', 23, 21), ('wr_sacks', 12, 21), ('hb_keg', 15, 20), ('pf_lantern', 3, 21), ('pf_logbench', 8, 23)): h.put(n, x, y)
+crates((22, 7), (21, 15), (16, 16))
+# ---- behind the inn, which is full: whoever came on Tuesday and didn't get a bed
+for n, x, y in (('wr_tent_w', 4, 13), ('sh_campfire', 7, 15), ('hb_washline', 12, 13), ('hb_barrel2', 4, 17)): h.put(n, x, y)
+# ================ the stump: the one house both sides will walk into, and its tables, because the tea's free
+for n, x, y in (('pf_signpost', 29, 23), ('pf_lantern', 28, 20), ('hb_barrel2', 29, 18)): h.put(n, x, y)
+[h.bit('gl_tables', c, r, (x + c, y + r)) for x, y in ((35, 20), (30, 14)) for c in (0, 1) for r in (0, 1)]; street(37, 19, 'l')
+# ================ the Zenith ledge: the picket, and the board for what's been agreed, which is blank
+for n, x, y in (('pf_signpost', 44, 23), ('fw_brazier', 46, 22), ('lm_poster2', 48, 22), ('lm_news', 50, 17), ('nt_birch_h', 51, 14), ('nt_birch_h2', 52, 15), ('hb_keg', 57, 21)): h.put(n, x, y)
+for j, r in enumerate((11915, 11923, 11931, 11939)):
+    for i in range(3):
+        if (j, i) != (3, 1): h.tile(r + i, (45 + i, 17 + j))
+h.knock += [(45, 20), (47, 20)]
+for t, i, j in ((16384, 0, 0), (16385, 1, 0), (16392, 0, 1), (16393, 1, 1)): h.tile(t, (53 + i, 16 + j))        # props for the next length of stage, and the truck they came on
+street(47, 15); street(42, 15); street(61, 25, 'l'); street(42, 23); crates((56, 18))
 # ================ the winding gear
-for n, x, y in (('cv_pump', 40, 7), ('cv_pump', 36, 6), ('lm_gearbox', 38, 7), ('cv_lever_l', 42, 7), ('lm_gen', 34, 6), ('cv_tools', 44, 3), ('lm_arclamp', 42, 1), ('hb_barrel2', 46, 5), ('hb_rope', 35, 3), ('hb_rope', 36, 2)): h.put(n, x, y)
+for n, x, y in (('cv_pump', 40, 7), ('cv_pump', 36, 6), ('lm_gearbox', 38, 7), ('cv_lever_l', 42, 7), ('lm_gen', 34, 6), ('cv_tools', 45, 3), ('hb_barrel2', 51, 5), ('hb_rope', 35, 3), ('hb_rope', 36, 2)): h.put(n, x, y)
+street(42, 2)
 # ================ the stage
-for n, x, y in (('hb_wheelhouse', 14, 33), ('pf_lantern', 23, 33), ('hb_posts2', 29, 35), ('hb_posts2', 32, 35), ('hb_posts2', 29, 38), ('hb_posts2', 32, 38), ('lm_viewer', 34, 42), ('lm_bench', 36, 41), ('lm_bench', 31, 41), ('lm_arclamp', 38, 40), ('hb_boxes', 40, 40),
-                ('hb_crane', 50, 34), ('hb_crates4', 44, 38), ('hb_boxes', 48, 38), ('hb_barrel2', 56, 37), ('hb_barrel2', 57, 37), ('wr_supply', 54, 38), ('hb_bollard0', 53, 40), ('lm_arclamp', 61, 31), ('hb_crates4', 44, 35)): h.put(n, x, y)
-h.iron += [(1, x, y, P1('bw_h')) for x in range(30, 33) for y in range(36, 39)] + [(2, x, y, v) for x, y, v in ((30, 38, 4941), (31, 38, 5639), (32, 38, 4941), (31, 36, 4939))]                                    # new boards, the size of a cage
+for n, x, y in (('hb_wheelhouse', 14, 33), ('pf_lantern', 23, 33), ('hb_posts2', 29, 35), ('hb_posts2', 32, 35), ('hb_posts2', 29, 38), ('hb_posts2', 32, 38), ('lm_viewer', 34, 42), ('pf_logbench', 36, 41), ('pf_logbench', 31, 41),
+                ('hb_crane', 50, 34), ('hb_crates4', 44, 38), ('hb_barrel2', 56, 37), ('hb_barrel2', 57, 37), ('wr_supply', 54, 38), ('hb_bollard0', 53, 40), ('hb_crates4', 44, 35)): h.put(n, x, y)
+street(38, 42, 'l'); street(61, 33, 'l'); crates((40, 41), (48, 39))
+h.iron += [(1, x, y, 16068 + (x - 30) + (8 if y > 36 else 0)) for x in range(30, 33) for y in range(36, 39)] + [(2, x, y, v) for x, y, v in ((30, 38, 4941), (31, 38, 5639), (32, 38, 4941), (31, 36, 4939))]                                    # new boards, the size of a cage
 L = h.life
 # ---- not pulling
 L('CONKELDURR', 47, 25, face='down', why='has put the pillars down, and that means nobody is picking anything up'); L('GURDURR', 50, 26, face='left', why='next in line to put something down'); L('TIMBURR', 45, 26, face='right', why="hasn't been on strike before and keeps forgetting not to carry the plank")
@@ -93,5 +133,4 @@ L('MURKROW', 42, 14, 'flies', [(43, 17), (40, 14), (39, 18)], why="the stuck cag
 # ---- the place where it came down
 L('COMFEY', 35, 36, face='left', why='sees to the flowers'); L('GROWLITHE', 36, 38, 'sleeps', why="its person worked that cage; it's all right, he's in the Center, but this is where it last saw him")
 L('WOOBAT', 36, 46, 'flies', [(30, 48), (24, 50), (32, 46)], why='lives under the stage and has had a quiet week')
-h.knock = ((6, 21), (11, 19), (61, 22), (47, 6))
 if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

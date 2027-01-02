@@ -1,0 +1,6 @@
+# Who lives on map 609.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KLAWF, at: [18, 21], does: stands, path: [], face: left, shy: 3, turns: false, why: "at the water, taking its time"}
+- {who: SILICOBRA, at: [18, 20], does: stands, path: [], face: left, shy: 3, turns: false, why: "next"}
+- {who: SANDSHREW, at: [22, 17], does: stands, path: [], face: down, shy: 3, turns: false, why: "after the snake.  Keeping its place"}
+- {who: ROCKRUFF, at: [18, 12], does: walks, path: [[17, 12]], face: right, shy: 3, why: "last, and can't stand still"}
+- {who: FLAAFFY, at: [22, 25], does: sleeps, path: [], face: down, shy: 3, why: "asleep beside the lanterns with its tail alight.  The rule is leave one lantern dry, and the drivers count it as one"}

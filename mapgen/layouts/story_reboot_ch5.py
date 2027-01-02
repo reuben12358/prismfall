@@ -188,14 +188,14 @@ def script_vault():
 # ---- 606: Temple of the Noon Sun — Travelling Octave #2 (Espeon Specialist) ----------------------------------------
 def noon_temple():
     talk = [IF('pfm?(:rb_octave2_done)',
-               [N('Octave Singer (Noon)', "Your Sun Stone rests safely with our sixth voice. Seek the rest of the Octave, traveller!")],
-               [N('Octave Singer (Noon)', "High sun burns away every shadow. Care to test your lead against my Espeon's noon rhythm?"),
+               [N('Chorister (Noon)', "Your Sun Stone rests safely with our sixth voice. Seek the rest of the Choir, traveller!")],
+               [N('Chorister (Noon)', "High sun burns away every shadow. Care to test your lead against my Espeon's noon rhythm?"),
                 CH(['Accept the Noon test.', 'Another time.'],
                    [[IF('Prismfall::Reboot.wild_pair([[:ESPEON, 43, 0]], :MINDSCAPE)',
-                        [N('Octave Singer (Noon)', "Clear as desert glass! I've banked a Sun Stone for the Octave's gift Eevee."),
+                        [N('Chorister (Noon)', "Clear as desert glass! I've banked a Sun Stone for the Choir's gift Eevee."),
                          S('Prismfall::Reboot.octave_bank(2, :SUNSTONE)'),
                          S('pfm_set(:rb_octave2_done)')],
-                        [N('Octave Singer (Noon)', "The noon glare threw off your timing—step into the shade and try again whenever you're ready.")])],
+                        [N('Chorister (Noon)', "The noon glare threw off your timing—step into the shade and try again whenever you're ready.")])],
                     []], cancel=1)])]
     return [ev('RB Octave #2 (Noon)', (8, 10), page(talk, 'trainer_OCTAVE_SINGER', 'down'))]
 

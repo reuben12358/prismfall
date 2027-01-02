@@ -1,13 +1,13 @@
 # 609: Rib Road Dune Grotto - BESPOKE flagship optional side cave off map 601 (mapgen/layouts/gen_optional_areas.py;
 # Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (19,29)).
 id: 609
-name: Rib Road Dune Grotto
+name: The Dry Lantern
 parent: 601
 bgm: Dungeon - Ruins
 map_audio: {bgm: Dungeon - Ruins, bgs: ''}
 field: DESERT
 tone: [10, 0, -12, 4]
-metadata: {Name: Rib Road Dune Grotto, Outdoor: false, ShowArea: true, BattleBack: rocky, SnapEdges: true}
+metadata: {Name: "The Dry Lantern", Outdoor: false, ShowArea: true, BattleBack: rocky, SnapEdges: true}
 biome: cave
 encounter_step: 25
 raw: data/raw/609.npy
@@ -29,14 +29,14 @@ events:
   post: true
   text: 'RIB ROAD DUNE GROTTO — Caravan chisel-mark in the sandstone: ''Drink before the bone-flats. Leave one lantern dry for the next driver.'''
 - type: item
-  at: [11, 6]
+  at: [24, 7]
   item: EXPCANDYM
   name: OA item 1
 - type: item
-  at: [27, 6]
+  at: [23, 12]
   item: HEARTSCALE
   name: OA item 2
 - type: item
-  at: [7, 12]
+  at: [20, 21]
   item: SYNTHETICSEED
   name: OA item 3

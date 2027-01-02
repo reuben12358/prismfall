@@ -49,6 +49,7 @@ def check(h, mid, moved=None, waive=(), a=None):
     msg.append('CUT OFF %d: %s' % (len(lost), ' '.join('%d,%d%s' % (*p, '=' + ev[p][3] if p in ev else '') for p in lost[:40])))
     far = []
     for (x, y), nb in a['beside']:
+        if (x, y) in waive: continue                                                 # the drawing says how you get to it
         x, y = mv.get((x, y), (x, y))
         if not any((x + dx, y + dy) in got for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))): far.append('%s@%d,%d' % (ev.get((x, y), (0, 0, 0, '?'))[3], x, y))
     if far: msg.append('NOBODY CAN TALK TO: ' + '; '.join(far))

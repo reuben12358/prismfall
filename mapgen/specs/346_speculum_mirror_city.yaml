@@ -114,22 +114,22 @@ events:
   text: ↑ PALACE OF GLASS — GATE OF VEILS. Seat of Archseer Imre Dask & the Veiled Synod.
 - type: sign
   name: Reflected Observatory Plaque
-  at: [12, 24]
+  at: [10, 24]
   post: false
   text: YROTARESBO — The lettering reads properly only if you view it in the puddle beside the steps.
 - type: sign
   name: Reflected Spire West Plaque
-  at: [18, 13]
+  at: [11, 13]
   post: false
   text: SPIRE OF FIRST REFLECTIONS — Shadows here point straight toward the streetlamps.
 - type: sign
   name: Reflected Spire East Plaque
-  at: [30, 12]
+  at: [31, 13]
   post: false
   text: HALL OF BACKWARD ECHOES — Answers are archived three minutes before the question is asked.
 - type: sign
   name: Reflected Archive Plaque
-  at: [30, 32]
+  at: [29, 32]
   post: false
   text: THE INVERTED READING ROOM — Every book begins with its last word.
 - type: event

@@ -137,7 +137,7 @@ events:
   name: Temple of the Noon Sun Sign
   at: [52, 36]
   post: false
-  text: TEMPLE OF THE NOON SUN — Ancient solar sanctuary half-buried beneath the central dune. Seek Sona of the Octave within.
+  text: TEMPLE OF THE NOON SUN — Ancient solar sanctuary half-buried beneath the central dune. Seek Sona of the Travelling Choir within.
   fixed: true
 - type: sign
   name: Sandgate Horizon Sign

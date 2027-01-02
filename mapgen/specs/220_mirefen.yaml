@@ -4548,14 +4548,14 @@ events:
         - {wait: 34}
         - {se: Anim/Wind1}
         - {wait: 14}
-        - 'Somebody: Eyes down, darling. The dark sees better when you don''t blink.'
+        - 'Somebody: Eyes down. The dark sees better when you don''t blink.'
         - if: Prismfall::EarlyFaces.fight(:nyx)
           then:
           - {wait: 10}
           - 'Somebody: Oh, well done. There''s something by your boot. Do keep it.'
           else:
           - {wait: 10}
-          - 'Somebody: They''re on the railing, darling. All in a row. I''ve seen to the bruises.'
+          - 'Somebody: They''re on the railing. All in a row. I''ve seen to the bruises.'
         - selfswitch: [A, true]
         - tone: [0, 0, 0, 0, 24]
         - 'Lamplighter: ...Every single wick''s burning clean. Who in blazes was down there?!'

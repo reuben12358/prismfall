@@ -287,7 +287,7 @@ events:
   story: ch11
 - type: event
   name: Rimeholt Door (8,13)
-  at: [8, 13]
+  at: [7, 16]
   pages:
   - trigger: touch
     through: true

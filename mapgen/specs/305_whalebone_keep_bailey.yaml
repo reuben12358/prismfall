@@ -174,7 +174,7 @@ events:
   hidden: true
 - type: event
   name: WhaleboneKeep Door (25,13)
-  at: [25, 13]
+  at: [28, 13]
   pages:
   - trigger: touch
     through: true

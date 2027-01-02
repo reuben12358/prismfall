@@ -1,14 +1,14 @@
 # Who lives on map 420.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: SUNFLORA, at: [51, 25], does: stands, path: [], face: up, shy: 3, why: "turns to face the sun; it doesn't move, so neither has she"}
+- {who: SUNFLORA, at: [48, 25], does: stands, path: [], face: up, shy: 3, why: "turns to face the sun; it doesn't move, so neither has she"}
 - {who: SUNKERN, at: [49, 25], does: stands, path: [], face: up, shy: 3, why: "the same as its mother"}
 - {who: HOPPIP, at: [60, 3], does: flies, path: [[57, 14], [52, 26], [49, 38], [36, 48], [22, 62], [36, 48], [49, 38], [57, 14]], face: down, shy: 3, why: "down the crack with the draught, over everything, and back up it"}
 - {who: SKIPLOOM, at: [57, 12], does: flies, path: [[50, 30], [40, 44], [26, 60], [40, 44], [52, 24], [62, 2]], face: down, shy: 3, why: "the same draught, a bit behind"}
 - {who: PIDOVE, at: [38, 37], does: grazes, path: [], face: down, shy: 3, why: "came down after a crumb once and has never found the way up"}
-- {who: PIDOVE, at: [46, 36], does: grazes, path: [], face: down, shy: 3, why: "was hatched here and thinks the sky is a stripe"}
-- {who: LOTAD, at: [57, 14], does: swims, path: [[57, 10], [62, 9], [66, 9], [62, 9], [57, 10]], face: down, shy: 3, why: "keeps to the bright side of the cathedral"}
+- {who: PIDOVE, at: [45, 37], does: grazes, path: [], face: down, shy: 3, why: "was hatched here and thinks the sky is a stripe"}
+- {who: LOTAD, at: [62, 13], does: swims, path: [[67, 13], [67, 11], [63, 11]], face: down, shy: 3, why: "goes up and down the nave, where the light comes in, and has never heard of a door"}
 - {who: HELIOPTILE, at: [50, 32], does: sleeps, path: [], face: down, shy: 3, why: "flat out on the warm stones with its frill open"}
 - {who: HELIOLISK, at: [48, 29], does: sleeps, path: [], face: down, shy: 3, why: "flat out next to it"}
-- {who: LILLIGANT, at: [46, 30], does: stands, path: [], face: up, shy: 3, why: "has the best bed of the lot and knows it"}
+- {who: LILLIGANT, at: [56, 32], does: stands, path: [], face: up, shy: 3, why: "has the best bed of the lot and knows it"}
 - {who: COMBEE, at: [42, 42], does: flies, path: [[55, 32], [49, 23], [55, 32], [31, 41]], face: down, shy: 3, why: "every flower in the city in one round"}
 - {who: MINCCINO, at: [33, 45], does: stands, path: [], face: left, shy: 3, why: "sweeps the gardener's step; the dust shows, in the light"}
 - {who: LEAVANNY, at: [43, 50], does: stands, path: [], face: right, shy: 3, why: "takes in the washing for people who can't get down before the light goes"}

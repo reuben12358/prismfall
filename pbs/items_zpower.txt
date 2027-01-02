@@ -171,7 +171,7 @@ NamePlural = Eevium Zs
 Pocket = 1
 Price = 0
 Flags = ZCrystal
-Description = A sliver of Glassfall glass the Octave sang over together. Held by an Eevee, it turns Last Resort into Extreme Evoboost.
+Description = A sliver of Glassfall glass the Choir sang over together. Held by an Eevee, it turns Last Resort into Extreme Evoboost.
 #-------------------------------
 [ZPOWERRING]
 Name = Z-Power Ring

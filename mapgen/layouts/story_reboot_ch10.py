@@ -129,14 +129,14 @@ def whalebone_road():
 # ---- 300: Rimeholt — Travelling Octave #4 (Vaporeon Specialist) ----------------------------------------------------
 def rimeholt():
     talk = [IF('pfm?(:rb_octave4_done)',
-               [N('Octave Singer (Tide)', "Your Water Stone is banked with our sixth voice. Sail clear of the pack ice, challenger!")],
-               [N('Octave Singer (Tide)', "Cold rain sharpens the current and exposes stiff footwork. Care to test your squad against my Vaporeon?"),
+               [N('Chorister (Tide)', "Your Water Stone is banked with our sixth voice. Sail clear of the pack ice, challenger!")],
+               [N('Chorister (Tide)', "Cold rain sharpens the current and exposes stiff footwork. Care to test your squad against my Vaporeon?"),
                 CH(['Accept the Tide test.', 'Maybe later.'],
                    [[IF('Prismfall::Reboot.wild_pair([[:VAPOREON, 62, 0]], :WATER_SURFACE)',
-                        [N('Octave Singer (Tide)', "Fluid timing! You rode every swell cleanly—I've banked a Water Stone for the Octave's Eevee."),
+                        [N('Chorister (Tide)', "Fluid timing! You rode every swell cleanly—I've banked a Water Stone for the Choir's Eevee."),
                          S('Prismfall::Reboot.octave_bank(4, :WATERSTONE)'),
                          S('pfm_set(:rb_octave4_done)')],
-                        [N('Octave Singer (Tide)', "The swell caught you off balance—warm your gloves by the hearth and try again.")])],
+                        [N('Chorister (Tide)', "The swell caught you off balance—warm your gloves by the hearth and try again.")])],
                     []], cancel=1)])]
     # After Anja, before the Ice Vault (Gemini's EX-15): Mila and Tessa at the brazier, if Tessa is still on your side of the road
     MIL, TES = 'RB Mila (Rimeholt brazier)', 'RB Tessa (Rimeholt brazier)'

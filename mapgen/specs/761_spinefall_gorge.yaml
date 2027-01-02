@@ -355,4 +355,37 @@ events:
     cond:
       var: [STORY_CHAPTER, 13]
   story: optional_areas
+- type: trainer
+  name: RB Road Halrik
+  at: [21, 58]
+  sprite: trainer_BLACKBELT
+  dir: right
+  sight: 3
+  trainer: [BLACKBELT, Halrik]
+  intro: Wind cuts straight down Spinefall! Spar with me or freeze in your tracks!
+  after: Careful on the narrow bridge ahead; gusts push sideways.
+  field: DESERT
+  story: story_reboot_ch13_road
+- type: trainer
+  name: RB Road Maelle
+  at: [54, 36]
+  sprite: trainer_POKEMONRANGER_F
+  dir: left
+  sight: 3
+  trainer: [POKEMONRANGER_F, Maelle]
+  intro: Gorge patrol! Every trainer headed for Antumbra's crypts gets a readiness check.
+  after: Watch the scree slopes; wild packs hunt along the ledges.
+  field: DESERT
+  story: story_reboot_ch13_road
+- type: trainer
+  name: RB Road Ewart
+  at: [53, 40]
+  sprite: trainer_RUINMANIAC
+  dir: left
+  sight: 3
+  trainer: [RUINMANIAC, Ewart]
+  intro: These gorge pillars predate the Concord by five centuries! Care to test old stone?
+  after: Most folks hurry past without looking up at the relief carvings.
+  field: DESERT
+  story: story_reboot_ch13_road
 raw: data/raw/761.npy

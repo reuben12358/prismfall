@@ -1021,7 +1021,7 @@ events:
   story: acts2_5_overhaul
 - type: event
   name: Wyrmrest Door (59,34)
-  at: [59, 34]
+  at: [56, 34]
   pages:
   - trigger: touch
     through: true

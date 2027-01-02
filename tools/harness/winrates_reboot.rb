@@ -322,7 +322,7 @@ end
  ["RT14_ILSE", :CHANNELER, "Ilse", 0, 14, :INVERSE, "Ch14 The Noonless Road"],
  ["RT14_FARADAY", :GENTLEMAN, "Faraday", 0, 14, :CAVE, "Ch14 Barrow of the Wardens"],
  ["RT15_HALE", :SCIENTIST, "Hale", 0, 14, :WASTELAND, "Ch15 The Slag Mesa"],
- ["RT15_VEX", :ROCKER, "Vex", 0, 14, :WASTELAND, "Ch15 The Slag Mesa"],
+ ["RT15_RIGG", :ROCKER, "Rigg", 0, 14, :WASTELAND, "Ch15 The Slag Mesa"],
  ["RT15_RATCHET", :BIKER, "Ratchet", 0, 14, :WASTELAND, "Ch15 The Slag Mesa"],
  ["RT15_DOYLE", :ENGINEER, "Doyle", 0, 14, :WASTELAND, "Ch15 The Slag Mesa"],
  ["RT15_MAEVE", :ENGINEER, "Maeve", 0, 14, :CITY, "Ch15 The Smokestack Parade"],

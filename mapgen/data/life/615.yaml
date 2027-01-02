@@ -1,0 +1,5 @@
+# Who lives on map 615.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLETT, at: [18, 16], does: stands, path: [], face: left, shy: 3, why: "on the door.  Everybody out on the platform's second class, and nobody's ever told him different, so they queue out there and he stands in here"}
+- {who: DRIFLOON, at: [21, 11], does: flies, path: [[21, 11]], face: left, shy: 3, why: "there were balloons the day it opened.  This is the only one still up: it's tied itself to the arm of the couch by its own string, to be like the others"}
+- {who: FLAAFFY, at: [10, 14], does: sleeps, path: [], face: right, shy: 3, why: "asleep on the floor up against the couch.  Wouldn't dream of getting on it"}
+- {who: PAWMO, at: [11, 11], does: stands, path: [], face: right, shy: 3, why: "got past him.  Drinking out of the fountain with both hands, with one eye on the door"}

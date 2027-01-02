@@ -785,7 +785,7 @@ TORCH_PAGES = [
 # officers (Kade and Mallory are Ch17's, the Terrace Warden automaton is Aurelia's) and three names of its own.
 RETRAIN = {
     801: [((16, 28), 'SCIENTIST', 'Hale', '', '', 'trainer_SCIENTIST'),          # Surveyor Hale (the Meridian survey: Gemini's lines fit)
-          ((31, 42), 'ROCKER', 'Vex', '', '', None,
+          ((31, 42), 'ROCKER', 'Rigg', '', '', None,
            {'intro': "Hear that hum? That's the glass. I'm louder.", 'after': "...Okay. The glass is louder."}),
           ((55, 28), 'BIKER', 'Ratchet', '', '', None,
            {'intro': "Road's ours after the whistle. Toll's a battle.", 'after': "Paid in full. Road's yours."}),

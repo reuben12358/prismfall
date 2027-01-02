@@ -184,14 +184,14 @@ events:
     - {se: Cries/LAPRAS}
     - Lapras ("Saga") lets out a low, resonant chorus that vibrates across the frozen stones like a harp string!
 - type: event
-  name: Trencher Bersi Spar
+  name: Trencher Skarde Spar
   at: [48, 34]
   pages:
   - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: left}
     trigger: action
     commands:
     - {script: "pbMessage(_INTL(\"Hird-Trencher: East wall's holding, but the recruits are stiff from the cold! Care to sharpen your team on a real Skaldfast winter\
-        \ drill?\"))\nif pbConfirmMessage(_INTL(\"Accept the sparring battle?\"))\n  if TrainerBattle.start(:ISENMAR_TRENCHER, \"Bersi\")\n    pbMessage(_INTL(\"\
+        \ drill?\"))\nif pbConfirmMessage(_INTL(\"Accept the sparring battle?\"))\n  if TrainerBattle.start(:ISENMAR_TRENCHER, \"Skarde\")\n    pbMessage(_INTL(\"\
         Hird-Trencher: Now THAT melts the rime off a shield! The Thane's lucky you're walking these walls.\"))\n  end\nelse\n  pbMessage(_INTL(\"Hird-Trencher: Keep\
         \ your cloak dry — dragonfire runs don't wait for anyone.\"))\nend"}
 - type: event

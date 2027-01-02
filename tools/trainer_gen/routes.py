@@ -933,8 +933,8 @@ def ROUTES(P):
     # Engineer Doyle: Scrap-picker Doyle (script: Worker)
     t("Map 801 The Slag Mesa", "ENGINEER", "Doyle", "Scrap's scrap. You, though. You're worth something.",
       [m("PERRSERKER", 64, "BATTLEARMOR", "ADAMANT"), m("KLEFKI", 65, "PRANKSTER", "ADAMANT"), m("COPPERAJAH", 66, "SHEERFORCE", "ADAMANT"), m("GARBODOR", 67, "STENCH", "ADAMANT")])
-    # Rocker Vex: a punk (script: Guitarist); Wasteland: Poison thrives, and the Galarian Weezing cleans what it can
-    t("Map 801 The Slag Mesa", "ROCKER", "Vex", "Three chords and the truth. You had four.",
+    # Rocker Rigg: a punk (script: Guitarist); Wasteland: Poison thrives, and the Galarian Weezing cleans what it can
+    t("Map 801 The Slag Mesa", "ROCKER", "Rigg", "Three chords and the truth. You had four.",
       [m("SCOLIPEDE", 64, "SWARM", "JOLLY"), m("WEEZING", 65, "LEVITATE", "ADAMANT", form=1), m("MUK", 66, "POISONTOUCH", "ADAMANT", form=1), m("TOXTRICITY", 67, "PUNKROCK", "MODEST")])
     t("Map 801 The Slag Mesa", "BIKER", "Ratchet", "Mesa's flat. My tyres are flatter.",
       [m("SCRAFTY", 66, "MOXIE", "ADAMANT"), m("KROOKODILE", 67, "INTIMIDATE", "JOLLY"), m("REVAVROOM", 68, "OVERCOAT", "JOLLY")])

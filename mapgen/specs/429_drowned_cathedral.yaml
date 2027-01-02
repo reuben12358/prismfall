@@ -200,7 +200,7 @@ events:
           wait: true
       - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six. You''re robbing my cellar on credit.'
       - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
       - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
@@ -278,7 +278,7 @@ events:
             - {opacity: 0}
             wait: true
         - {wait: 12}
-        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - '\pf[NYX,neutral]Nyx: There. Back to bed.'
         - move:
             who: RB Nyx (Cathedral)
             route: [turn_left]
@@ -425,7 +425,7 @@ events:
           wait: true
       - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six. You''re robbing my cellar on credit.'
       - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
       - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
@@ -503,7 +503,7 @@ events:
             - {opacity: 0}
             wait: true
         - {wait: 12}
-        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - '\pf[NYX,neutral]Nyx: There. Back to bed.'
         - move:
             who: RB Nyx (Cathedral)
             route: [turn_left]
@@ -632,7 +632,7 @@ events:
           wait: true
       - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six. You''re robbing my cellar on credit.'
       - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
       - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
@@ -710,7 +710,7 @@ events:
             - {opacity: 0}
             wait: true
         - {wait: 12}
-        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - '\pf[NYX,neutral]Nyx: There. Back to bed.'
         - move:
             who: RB Nyx (Cathedral)
             route: [turn_left]
@@ -839,7 +839,7 @@ events:
           wait: true
       - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six. You''re robbing my cellar on credit.'
       - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
       - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
@@ -917,7 +917,7 @@ events:
             - {opacity: 0}
             wait: true
         - {wait: 12}
-        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - '\pf[NYX,neutral]Nyx: There. Back to bed.'
         - move:
             who: RB Nyx (Cathedral)
             route: [turn_left]
@@ -1046,7 +1046,7 @@ events:
           wait: true
       - '\pf[VEX,angry]Vex: Back off! I know how Orin''s shit ends, and no street fixer gets a chair at that table!'
       - '\pf[VEX,smug]Vex: Once that Crucible fires, guys like me get swept under the rug. One Dread Plate buys me a boat off this continent!'
-      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six, darling. You''re robbing my cellar on credit.'
+      - '\pf[NYX,deadpan]Nyx: Orin froze your accounts at six. You''re robbing my cellar on credit.'
       - '\pf[VEX,smug]Vex: Correction. I''m taking severance pay in high-grade crystal.'
       - '\pf[NYX,deadpan]Nyx: All those basements you''ve slithered through, Vex. Funny how they all end in mine.'
       - '\pf[NYX,serious]Nyx: You ran out of tunnels—and out of buyers. Take him down, \PN.'
@@ -1124,7 +1124,7 @@ events:
             - {opacity: 0}
             wait: true
         - {wait: 12}
-        - '\pf[NYX,neutral]Nyx: There. Back to bed, darling.'
+        - '\pf[NYX,neutral]Nyx: There. Back to bed.'
         - move:
             who: RB Nyx (Cathedral)
             route: [turn_left]

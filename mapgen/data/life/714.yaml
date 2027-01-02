@@ -1,0 +1,8 @@
+# Who lives on map 714.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CHIMECHO, at: [30, 5], does: stands, path: [], face: left, shy: 3, why: "hung from the roof of the pipe with the rest of them, leaning the way it blows.  It's them you hear"}
+- {who: CHIMECHO, at: [28, 7], does: stands, path: [], face: left, shy: 3, why: "hung from the roof of the pipe with the rest of them, leaning the way it blows.  It's them you hear"}
+- {who: CHIMECHO, at: [26, 9], does: stands, path: [], face: left, shy: 3, why: "hung from the roof of the pipe with the rest of them, leaning the way it blows.  It's them you hear"}
+- {who: CHIMECHO, at: [23, 11], does: stands, path: [], face: left, shy: 3, why: "hung from the roof of the pipe with the rest of them, leaning the way it blows.  It's them you hear"}
+- {who: CHINGLING, at: [17, 7], does: stands, path: [], face: down, shy: 3, why: "up out of the draught, learning it.  So far it's only got the rattle"}
+- {who: CHINGLING, at: [16, 8], does: grazes, path: [], face: down, shy: 3, why: "the other one: jumps, to see if that's how it's done"}
+- {who: FROSMOTH, at: [8, 17], does: flies, path: [[8, 17], [9, 16]], face: up, shy: 3, why: "trying to get back up the pipe.  It's flying as hard as it can and staying exactly where it is"}

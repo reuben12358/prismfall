@@ -314,16 +314,16 @@ def gloaming():
 # ---- 841: The Gloamwood Verge — Travelling Octave #8 ----------------------------------------------------------------
 def gloamwood_verge():
     octave = [IF('pfm?(:rb_octave8_done)',
-                 [N('Octave Singer (Ribbon)', "All eight voices sung cleanly across Velmora."),
-                  N('Octave Singer (Ribbon)', "When the Festival's over, Crownhaven will want to hear the whole Octave at once.")],
-                 [N('Octave Singer (Ribbon)', "The eighth voice of the Octave is the gentlest—and the hardest to keep time with."),
-                  N('Octave Singer (Ribbon)', "Every ribbon answers a heartbeat. Will you dance the final measure with my Sylveon?"),
+                 [N('Chorister (Ribbon)', "All eight voices sung cleanly across Velmora."),
+                  N('Chorister (Ribbon)', "When the Festival's over, Crownhaven will want to hear the whole Choir at once.")],
+                 [N('Chorister (Ribbon)', "The eighth voice of the Choir is the gentlest—and the hardest to keep time with."),
+                  N('Chorister (Ribbon)', "Every ribbon answers a heartbeat. Will you dance the final measure with my Sylveon?"),
                   CH(['Accept the Ribbon test.', 'Not yet.'],
                      [[IF('Prismfall::Reboot.wild_pair([[:SYLVEON, 86, 0]], :FAIRY_TALE)',
-                          [N('Octave Singer (Ribbon)', "A flawless final tempo! Not a single note dropped across all seven kingdoms."),
-                           N('Octave Singer (Ribbon)', "Hold that song close. After the Festival, the Crownhaven Gauntlet will open for you."),
+                          [N('Chorister (Ribbon)', "A flawless final tempo! Not a single note dropped across all seven kingdoms."),
+                           N('Chorister (Ribbon)', "Hold that song close. After the Festival, the Crownhaven Gauntlet will open for you."),
                            S('pfm_set(:rb_octave8_done)')],
-                          [N('Octave Singer (Ribbon)', "The ribbons slipped this time. Catch your breath under the trees and try again.")])],
+                          [N('Chorister (Ribbon)', "The ribbons slipped this time. Catch your breath under the trees and try again.")])],
                       []], cancel=1)])]
     return [
         ev('RB Octave #8 (Ribbon)', (36, 24), page([]), page(octave, 'trainer_OCTAVE_SINGER', 'down', cond=CH17)),

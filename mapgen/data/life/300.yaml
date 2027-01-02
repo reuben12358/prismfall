@@ -1,8 +1,8 @@
 # Who lives on map 300.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
 - {who: BERGMITE, at: [8, 27], does: grazes, path: [], face: down, shy: 3, why: "came off Torstein's Avalugg and hasn't gone far"}
 - {who: BERGMITE, at: [10, 26], does: sleeps, path: [], face: down, shy: 3, why: "came off Torstein's Avalugg and hasn't gone far"}
-- {who: WALREIN, at: [6, 36], does: sleeps, path: [], face: down, shy: 3, why: "moved into the fish loft the night it was cut off.  Nobody has been out to argue"}
-- {who: SEALEO, at: [11, 33], does: swims, path: [[12, 35], [9, 36], [10, 34]], face: down, shy: 3, why: "goes between the loft and the shore and will not say what is left"}
+- {who: WALREIN, at: [5, 33], does: sleeps, path: [], face: down, shy: 3, why: "moved into the fish loft the night it was cut off.  Nobody has been out to argue"}
+- {who: SEALEO, at: [11, 33], does: swims, path: [[12, 35], [9, 36], [10, 35]], face: down, shy: 3, why: "goes between the loft and the shore and will not say what is left"}
 - {who: SPHEAL, at: [30, 32], does: grazes, path: [], face: down, shy: 3, why: "is what the children play with on the slide.  It doesn't mind which way it's pushed"}
 - {who: EISCUE, at: [18, 28], does: stands, path: [], face: left, shy: 3, why: "put its head in the pool by the second tower.  It hasn't frozen over again yet, and it's been a week"}
 - {who: SNORUNT, at: [15, 31], does: stands, path: [], face: up, shy: 3, why: "stands as near the tower as it can.  It's the warmest it has ever been, and it was taller last month"}
@@ -20,4 +20,4 @@
 - {who: REMORAID, at: [37, 32], does: swims, path: [[42, 32], [38, 29]], face: down, shy: 3, why: "comes up to look at the fisherman"}
 - {who: LAPRAS, at: [31, 38], does: swims, path: [[40, 38], [30, 39]], face: right, shy: 3, why: "took people over the lake every summer.  She doesn't understand why it's summer"}
 - {who: WINGULL, at: [9, 38], does: flies, path: [[20, 38], [28, 36], [16, 30]], face: down, shy: 3, why: "has come in from the sea.  There was never anything here for it before"}
-- {who: SNOM, at: [45, 19], does: sleeps, path: [], face: down, shy: 3, why: "has eaten one corner off the best block"}
+- {who: SNOM, at: [37, 23], does: sleeps, path: [], face: down, shy: 3, why: "has eaten one corner off the best block"}

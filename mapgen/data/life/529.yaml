@@ -1,0 +1,17 @@
+# Who lives on map 529.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MOTHIM, at: [16, 5], does: flies, path: [[21, 6], [23, 9], [14, 11]], face: right, shy: 3, why: "tends the stone. There has always been a Mothim that does"}
+- {who: COMFEY, at: [12, 10], does: flies, path: [[15, 8], [12, 6]], face: up, shy: 3, why: "tends the beds"}
+- {who: ODDISH, at: [13, 8], does: sleeps, path: [], face: down, shy: 3, why: "planted. Nobody weeds them"}
+- {who: ODDISH, at: [16, 9], does: sleeps, path: [], face: down, shy: 3, why: "planted"}
+- {who: ODDISH, at: [13, 11], does: stands, path: [], face: right, shy: 3, why: "has got itself up in the daytime and is regretting it"}
+- {who: POLIWAG, at: [17, 18], does: swims, path: [[20, 19], [16, 20], [15, 19]], face: right, shy: 3, why: "goes round and round, clockwise, the way it does on its own front"}
+- {who: LOTAD, at: [18, 16], does: swims, path: [[19, 17]], face: left, shy: 3, why: "holds still and hopes to be stood on"}
+- {who: MARILL, at: [14, 22], does: stands, path: [], face: up, shy: 3, why: "listens to the pool"}
+- {who: AZURILL, at: [12, 22], does: stands, path: [], face: up, shy: 3, why: "can't hear anything"}
+- {who: BIDOOF, at: [26, 22], does: walks, path: [[28, 22], [28, 20]], face: left, shy: 3, why: "fetches for the dam"}
+- {who: BIDOOF, at: [26, 23], does: stands, path: [], face: left, shy: 3, why: "is asked its opinion of the dam, from time to time"}
+- {who: FOONGUS, at: [31, 19], does: stands, path: [], face: down, shy: 3, why: "is a thing somebody dropped by the crate. It's very good at it"}
+- {who: NINCADA, at: [5, 19], does: sleeps, path: [], face: right, shy: 3, why: "has the other hiding place, and thought it was alone"}
+- {who: CATERPIE, at: [28, 15], does: grazes, path: [], face: left, shy: 3, why: "has found the good leaf"}
+- {who: SHROOMISH, at: [17, 24], does: stands, path: [], face: right, shy: 3, why: "sits by the path in"}
+- {who: SHROOMISH, at: [19, 25], does: stands, path: [], face: left, shy: 3, why: "sits on the other side of it"}

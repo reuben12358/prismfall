@@ -31,10 +31,10 @@ up(1, (-2, 30), (2, 30), (3, 33), (6, 34), (6, 38), (-2, 38), ice=False); up(1, 
 up(1, (36, 34), (44, 34), (50, 32), (56, 29), (62, 27), (62, 38), (36, 38), ice=False); up(2, (46, 35), (51, 33), (57, 30), (62, 28), (62, 38), (46, 38), ice=False)
 h.settle(); h.ridges = True
 # ---- and the ridge down the east side, that the Steamline is on the other side of
-up(4, (55, -2), (62, -2), (62, 2), (56, 2), ice=False); up(5, (57, -2), (62, -2), (62, 1), (58, 1), ice=False); up(1, (59, 17), (62, 17), (62, 30), (56, 30), (58, 26), (58, 20), ice=False)
+up(4, (55, -2), (59, -2), (59, 2), (56, 2), ice=False); up(1, (59, 17), (62, 17), (62, 30), (56, 30), (58, 26), (58, 20), ice=False)
 h.settle()
 # ---- how far the cold reaches: the walls are ice as far east as this line, and then they're what they were made of
-thaw = C().area('#', (56, -2), (62, -2), (62, 12), (50, 12), (49, 6), (52, 4), (52, 1)) | C().area('#', (45, 17), (62, 17), (62, 38), (39.6, 38), (40, 30), (42, 28), (42, 25), (44, 23), (44, 20)); ICE &= ~thaw; h.rocky |= ICE & (h.ht > 0)
+thaw = C().area('#', (56, -2), (62, -2), (62, 12), (50, 12), (49, 6), (52, 4), (52, 1)) | C().area('#', (45, 17), (62, 17), (62, 38), (39.6, 38), (40, 30), (42, 28), (42, 25), (44, 23), (44, 20)); ICE &= ~thaw; ICE[17:27, 58:60] = True; ICE[12, 58:60] = False; h.rocky |= ICE & (h.ht > 0)
 # ---- the ground: frozen a yard deep in the west and not at all in the east.  Trodden where they tread
 of = lambda *ps: np.logical_or.reduce([C().area('#', *p) for p in ps]); way = lambda w, *p: C().run('#', w, *p)
 frost = of(((-2, -2), (40, -2), (41, 9), (47, 12), (46, 17), (41, 18), (39, 24), (36, 30), (31, 30), (31, 22), (27, 20), (18, 20), (18, 28), (13, 31), (11, 38), (-2, 38)))

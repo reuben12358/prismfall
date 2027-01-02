@@ -1,0 +1,5 @@
+# Who lives on map 707.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SEALEO, at: [13, 14], does: swims, path: [[13, 13], [13, 17], [15, 17]], face: down, shy: 3, why: "pushing the stone round, from this side"}
+- {who: SEALEO, at: [18, 15], does: swims, path: [[18, 16], [18, 12], [16, 12]], face: down, shy: 3, why: "pushing the stone round, from the other side: it only goes if they both do"}
+- {who: SPHEAL, at: [9, 16], does: stands, path: [], face: right, shy: 3, why: "waiting for a turn"}
+- {who: VANILLISH, at: [19, 9], does: stands, path: [], face: left, shy: 3, why: "stands where the spray comes down, and gets topped up"}

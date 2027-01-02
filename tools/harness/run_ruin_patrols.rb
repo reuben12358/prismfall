@@ -106,7 +106,7 @@ begin
   arts = RP::WHO.values.flat_map { |w| w[:who].map(&:first) }.uniq.reject { |t| GameData::TrainerType.exists?(t) }
   check("every uniform is a trainer type", arts.empty?, arts.inspect)
   check("two pairs of lines for every chapter, and no long dashes", (13..19).all? { |c| RP::LINES[c].length == 2 && RP::LINES[c].flatten.length == 4 } &&
-        (RP::LINES.values.flatten + RP::HEARD + RP::THIRD + RP::BEATEN).none? { |l| l.include?("\\u2014") || l.include?("--") })
+        (RP::LINES.values.flatten + RP::HEARD + RP::THIRD + RP::BEATEN).none? { |l| l.include?("\u2014") || l.include?("--") })
 
   puts "== what they've heard"
   fresh(:STANDARD, 15); at(roads[5])

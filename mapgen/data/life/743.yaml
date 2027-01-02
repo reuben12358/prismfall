@@ -14,4 +14,4 @@
 - {who: PHANTUMP, at: [14, 25], does: bolts, path: [], face: up, shy: 3, why: "looked round once"}
 - {who: HONEDGE, at: [9, 12], does: stands, path: [], face: up, shy: 3, turns: false, why: "somebody's sword, left at the shrine; it breathes"}
 - {who: CHANDELURE, at: [27, 8], does: flies, path: [[27, 8], [32, 8]], face: down, shy: 3, why: "where a street lamp should be, and moving up and down the street"}
-- {who: MEOWSTIC, at: [59, 16], does: stands, path: [], face: up, shy: 3, turns: false, why: "waiting at the door to be let in"}
+- {who: MEOWSTIC, at: [59, 15], does: stands, path: [], face: up, shy: 3, turns: false, why: "waiting at the door to be let in"}

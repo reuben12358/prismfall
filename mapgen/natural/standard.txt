@@ -258,3 +258,34 @@
 888 The Glassfall Scar
 901 Hallow Strait Seabed
 962 Aurelia - Gilded Chain Foundry
+440 Gloaming
+529 Tessa's Woodland Shrine
+530 Fernveil
+558 The Standing Wave  open=30 the rock over the wave is flat on top, and the count takes it for ground nobody is on
+565 Gullcry Caves B1F
+567 Gullcry Icefall
+605 Static Tunnels Depths
+609 The Dry Lantern
+615 First Class
+616 Lost Property
+617 The Gizzard
+619 The Sandglass
+626 The Spoiled Letters
+639 The Cutters' Sump
+643 The Soot Cellar
+649 The Swallet
+653 The Coil
+677 The Lick
+698 Hollow Sanctuary
+707 The Marble
+708 The Bride Grove
+709 Top Step
+713 The Ballroom
+714 The Whistle
+722 Cloudstair Cable Cut
+796 The Shepherd's Howff
+803 The Waiting House
+814 Under the Planks
+819 The Tide Stair
+864 Wyrmscar Rift
+865 Wyrmscar Depths  open=22 the glass is a court: the old ones sit round it, and nobody stands in the middle who has not come to swear

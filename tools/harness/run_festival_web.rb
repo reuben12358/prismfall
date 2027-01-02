@@ -153,7 +153,8 @@ begin
         W::PEOPLE.keys.all? { |x| t = W::HEARSAY[x]; t && %i[bond grudge respect].all? { |k| t[k] } && t.values.uniq.length == t.length } && foes.all? { |x| W::HEARSAY[x][:foe_bond] && W::HEARSAY[x][:foe_grudge] })
   every = W::WORDS.values.flat_map(&:values).flatten + W::HEARSAY.values.flat_map(&:values).flatten + W::ROUND.values + W::HARLAN_WAITS.values.flatten + W::HARLAN_WAITS_BEATEN + W::HARLAN_FINAL +
           W::CHATTER.flat_map { |c| c[:say] } + W::HARLAN_BODY.values.flatten + W::HARLAN_PIECES + W::HARLAN_COMPLETE + W::HARLAN_AT.values.flat_map { |x| x.values.flat_map(&:values) }.flatten + W::PEOPLE.keys.map { |x| fresh if !$prismfall; W.card(x) }
-  long = every.select { |t| bare(t).length > 175 }
+  heard = W::HEARSAY.values.flat_map(&:values).flatten                 # (these carry a name and a deed, so they run over two boxes)
+  long = every.select { |t| bare(t).length > (heard.include?(t) ? 175 : 95) }
   check("#{every.length} lines, none of them long (the longest is #{every.map { |t| bare(t).length }.max})", long.empty?, long.map { |t| bare(t) }.first(3).inspect)
   check("no em dash, no narration box, nothing left unfilled but who and what they heard", every.none? { |t| t.include?("\u2014") || t.start_with?("Narration") } &&
         (W::WORDS.values.flat_map(&:values).flatten + W::HEARD.values).none? { |t| t.include?("{") })

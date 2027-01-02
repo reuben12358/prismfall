@@ -1,0 +1,7 @@
+# Who lives on map 709.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CRABOMINABLE, at: [18, 1], does: stands, path: [], face: down, shy: 3, turns: false, why: "on the top step, with its arms up.  It's won, and nobody's told it"}
+- {who: CRABRAWLER, at: [22, 5], does: stands, path: [], face: left, shy: 3, why: "second from the top, and looking at the top"}
+- {who: CRABRAWLER, at: [18, 10], does: stands, path: [], face: right, shy: 3, why: "getting its breath back for the fourth"}
+- {who: CRABRAWLER, at: [8, 13], does: stands, path: [], face: right, shy: 3, why: "settling who goes up next"}
+- {who: CRABRAWLER, at: [10, 13], does: stands, path: [], face: left, shy: 3, why: "settling who goes up next: neither of them has, in a week"}
+- {who: CRABRAWLER, at: [20, 18], does: sleeps, path: [], face: down, shy: 3, why: "has given up for the day.  It'll be back at the bottom of the queue tomorrow"}

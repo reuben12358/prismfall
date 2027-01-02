@@ -8,6 +8,9 @@ WHO            Lock-keepers with nothing to do.  Barge people who are staying wh
 SMALL PLACES   1. the houseboat, washing and all, in the second lock  2. the rink on the long pound, under the island where the pound-keeper lives; the puck is a Spheal  3. the gate with a
                Camerupt leaned on it, so that one of them at least can be opened  4. the jam at the bottom: everything that was going to Ebbmouth by water, being put on sledges, which is why
                there's a Haul  5. the top, where the ice stops and there's grass.  You can see the line.  6. the melted ring in the river beside the Lattice, which nobody can account for
+WHAT'S BUILT HERE  The company built the locks, and each keeper built his own house, so there are three and they've nothing to say to each other: a log one on a stone foot, with its back in the hill; a round-shouldered one
+               on the island that lets the wind over it, because there's nothing else out there to stop it; and a cottage at the bottom with the toll window.  The building nobody else has is the one that floats: a
+               slate-roofed shed on a barge, with a stove in it and a dog.  The locks are timber on dressed stone, and the beams are whole trees.
 12 the top, 9 the Lattice, 6 the long pound, 3 the short one, 0 the road to Brassfall."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -75,7 +78,7 @@ def lock(top):
         put(0, x, top, 10395); put(1, x, top, 'qy_lipm%d' % (x % 2)); put(2, x, top, 0); h.clear(x, top, x, top + 2)
         for y in (top + 1, top + 2): put(0, x, y, 10395); put(1, x, y, 'qy_f%dm%d' % (y - top, (x + y) % 2)); put(2, x, y, 0)
     for x in range(28, 33):
-        put(1, x, top, 'pr_beam1'); put(2, x, top, 'bw_h'); put(1, x, top + 1, 4281); put(1, x, top + 2, 4289)
+        put(1, x, top, 4272 + (0 if x == 28 else 2 if x == 32 else 1)); put(2, x, top, 'bw_h'); put(1, x, top + 1, 4281); put(1, x, top + 2, 4289)
         for y in (top + 1, top + 2): put(2, x, y, SEAL)
         put(1, x, top - 1, 'bw_h'); put(2, x, top - 1, 0)
     h.put('df_sluice', 27, top - 2); h.put('df_sluice', 33, top - 2)
@@ -103,17 +106,17 @@ P(('pf_barricade', 65, 15), ('pf_barricade', 65, 20), ('fw_ban_i', 63, 13), ('fw
 # the Lattice, and what the linesmen left lying about; the ring
 P(('hb_boxes', 47, 42), ('fw_sled', 46, 41), ('pf_glow', 44, 45)); h.tile('cv_xsea', (45, 46))
 # the keeper's house at the second lock, back to the rock
-h.house('wb_short', 17, 45); P(('fw_smoke_w', 18, 39), ('fw_wood', 20, 44), ('hb_barrel2', 13, 44), ('hb_washline', 13, 46), ('pf_minemouth', 21, 29), ('pf_signpost', 24, 32), ('cv_lamp_on', 20, 31))
+h.house('ca1', 17, 45); P(('fw_smoke_w', 19, 38), ('fw_wood', 21, 44), ('hb_barrel2', 13, 44), ('hb_washline', 13, 46), ('pf_minemouth', 21, 29), ('pf_signpost', 24, 32), ('cv_lamp_on', 20, 31))
 # the houseboat
 barge(29, 36, 9); P(('hb_shed', 29, 37), ('fw_smoke_w', 30, 35), ('hb_washline', 29, 41), ('hb_barrel2', 31, 38), ('hb_keg', 31, 40), ('fw_hole', 30, 47), ('pf_logbench', 30, 48))
 # the island, and the rink
-h.house('wb_hut', 46, 67); P(('fw_smoke_w', 47, 61), ('fw_wood', 49, 66), ('fw_boat_over', 46, 72), ('pf_p_net', 52, 74), ('fw_crack0', 48, 76), ('fw_crack1', 51, 78), ('fw_crack2', 45, 78), ('fw_crack0', 41, 74), ('fw_hole', 39, 77))
+h.house('ms23', 46, 67); P(('fw_smoke_w', 47, 61), ('fw_wood', 50, 68), ('fw_boat_over', 46, 72), ('pf_p_net', 52, 74), ('fw_crack0', 48, 76), ('fw_crack1', 51, 78), ('fw_crack2', 45, 78), ('fw_crack0', 41, 74), ('fw_hole', 39, 77))
 # the third lock: two boats waiting for a gate that's been warmed, and won't get one below it
 P(('fw_boat', 29, 63), ('hb_boat3', 29, 66), ('fw_boat_over', 29, 77))
 # the bottom.  The jam, and the crane, and the sledges
 barge(29, 98, 6); P(('cr_clear_t', 29, 99), ('cr_clear_t', 31, 99), ('cr_clear_t', 30, 101), ('fw_boat', 29, 106), ('hb_boat4', 32, 109), ('hb_crane', 24, 102), ('fw_sled', 21, 106), ('fw_sled', 18, 105))
 P(*[('cr_clear_t', x, y) for x, y in ((22, 107), (23, 107), (24, 107), (22, 108), (23, 108))])
-h.house('wb_hut', 13, 101); P(('fw_smoke_w', 14, 96), ('pf_signpost', 8, 100), ('fw_wood', 16, 100), ('fw_brazier', 10, 100))
+h.house('dp86', 13, 101); P(('pf_signpost', 8, 100), ('fw_wood', 17, 99), ('fw_brazier', 10, 100))
 # the line, that goes where the Lattice's power goes
 P(('lm_pylon', 34, 40), ('lm_pylon', 21, 60), ('lm_pylon', 19, 88), ('lm_pylon', 3, 105))
 # a lamp to every stair

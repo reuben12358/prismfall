@@ -1,0 +1,5 @@
+# Who lives on map 653.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SEVIPER, at: [20, 11], does: sleeps, path: [], face: left, shy: 3, why: "it is her house, and the shape of it is the shape she sleeps in"}
+- {who: ZANGOOSE, at: [23, 17], does: stands, path: [], face: left, shy: 3, turns: false, why: "waiting for her to come out.  It has been waiting since before the wagon stopped; it does not look at you"}
+- {who: EKANS, at: [9, 11], does: sleeps, path: [], face: down, shy: 3, why: "practising the shape, in a place it has worn for itself"}
+- {who: EKANS, at: [33, 10], does: sleeps, path: [], face: down, shy: 3, why: "practising, on the other side; its own is coming on"}

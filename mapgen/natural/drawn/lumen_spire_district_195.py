@@ -6,6 +6,7 @@ THE BIG THING  The dial.  There was a sun-tower here three hundred years ago wit
 WHO            Two sorts.  What loved the tower still comes: anything that turns its face to the sun.  What loves the Spire lies along the brass, drinking.  And the press.
 SMALL PLACES   1. the press pen, for people who arrive at eight   2. the stump that's kept clean, and what comes to it at noon   3. the cherry garden with the pond, under the lowest ring, where the
                Spire's shadow doesn't reach until four   4. the east rail
+BUILT OF       What the rest of Lumen's built of (Lantern's Concourse): glass and steel in blocks, and nothing with a pitched roof.  The old stone is the ground, not the houses.  (Ford, 2027-01-02)
 11 the Spire, 8, 6 and 4 the rings down to the avenue, 2 the garden."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -46,7 +47,21 @@ def ink(z, t, *at):
 P = lambda *t: [h.put(n, x, y) for n, x, y in t]
 for y in range(48):
     for x in (42, 43): ink(0, 'lm_deep%d' % ((x + y * 5) % 6), (x, y)); ink(1, 505, (x, y)); ink(2, 0, (x, y))
-for n, x, y in (('lb_spire', 22, 12), ('lb_t8b', 4, 11), ('lb_t5a', 11, 11), ('lb_t7a', 34, 11), ('lb_t4b', 2, 28), ('lb_t5a', 6, 28)): h.house(n, x, y)
+# ---- the Spire, and it's the one you can see from the Concourse (180), brick for brick: the station in front with its dishes, the glass going up behind it out of sight, and the two shoulders that stop where the
+# middle doesn't.  If one of them changes, change the other
+def glass(x, y, rows):
+    """some floors of the glass tower, one under another, laid under whatever stands in front of it"""
+    S = K.STAMPS['glass_tower']['layers']
+    for j, q in enumerate(rows):
+        for i in range(5):
+            if y + j >= 0: h.raws += [(1, x + i, y + j, max(S[z][q][i] for z in range(3))), (2, x + i, y + j, 0)]
+glass(15, 1, [0, 1, 5, 6, 7, 8, 9, 13, 14, 15]); glass(25, 1, [0, 1, 5, 6, 7, 8, 9, 13, 14, 15]); glass(20, 0, [9, 10, 11, 12, 7, 8, 9, 10, 11])
+part(h, 'neo_lab', 19, 5, range(8)); h.raws = [q for q in h.raws if not (q[0] == 2 and q[3] == 0 and 19 <= q[1] <= 25 and 5 <= q[2] <= 12)]
+# ---- who can afford to stand next to it.  The Charter Archive, lit, because lawyers are; two lots of security glass; the Transmission Bureau, that only its own people have been up; and Grid Operations, in the pillared
+# front the Directorate had before it had the Spire
+for n, x, y in (('ap_bluehall', 4, 11), ('hg97', 34, 11), ('ap_club', 6, 28)): h.house(n, x, y)
+part(h, 'glass_tower', 9, 3, [0, 1, 5, 6, 7, 8, 13, 14, 15]); part(h, 'glass_tower', 0, 19, [0, 1, 5, 6, 7, 8, 9, 13, 14, 15])
+h.knock = [(4, 11), (34, 11), (6, 28)]                                                                 # the plates are on the doors, and the doors are locked
 # ---- the brass, that carries: up the avenue to the steps
 ink(0, 'lm_inlay_h', *[(x, 35) for x in range(0, 22)]); ink(0, 'lm_inlay_v', *[(22, y) for y in (*range(13, 21), *range(23, 28), *range(30, 35))]); ink(0, 'lm_inlay_nw', (22, 35)); ink(1, 0, *[(x, 35) for x in range(0, 23)], *[(22, y) for y in (*range(13, 21), *range(23, 28), *range(30, 35))])
 # ---- the eighteen pillars, or what's left of them.  They stood at the hours

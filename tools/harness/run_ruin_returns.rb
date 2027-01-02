@@ -153,8 +153,8 @@ begin
   check("and always the same ones", RR.build(h.call(0), 1).party.map(&:species) == now.party.map(&:species))
 
   puts "== what they say"
-  bank = [RR::AGAIN, RR::FIRST, RR::HOME, RR::TOOK].flat_map(&:values).flatten + RR::JUNK + RR::LOSE + RR::LOSE_KID + RR::HOMEWARD
-  check("no long dashes, nothing over 125 letters (#{bank.length} lines)", bank.none? { |l| l.include?("\u2014") || l.include?("--") || l.length > 125 })
+  bank = [RR::AGAIN, RR::FIRST, RR::HOME, RR::TOOK].flat_map(&:values).flatten + RR::JUNK + RR::LOSE + RR::LOSE_KID + RR::HOMEWARD + RR::HOMEWARD_KID
+  check("no long dashes, nothing over 95 letters (#{bank.length} lines)", bank.none? { |l| l.include?("\u2014") || l.include?("--") || l.length > 95 })
   check("somebody for every land", RR::HOME.keys == RR::LANDS.keys)
 
   puts "== they rob you back"

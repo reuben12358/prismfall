@@ -1,0 +1,5 @@
+# Who lives on map 643.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LITWICK, at: [8, 25], does: stands, path: [], face: right, shy: 3, why: "at the end of the row of lamps.  It is the only one alight, and it is not a lamp; a flame like that does not need air"}
+- {who: MORELULL, at: [20, 15], does: stands, path: [], face: down, shy: 3, turns: false, why: "in the top bed, fourth along.  Nobody has picked it yet"}
+- {who: MORELULL, at: [19, 19], does: stands, path: [], face: down, shy: 3, turns: false, why: "in the middle bed, second along"}
+- {who: SALANDIT, at: [10, 14], does: sleeps, path: [], face: down, shy: 3, why: "on the warm side of the oil.  Nobody should strike a light"}

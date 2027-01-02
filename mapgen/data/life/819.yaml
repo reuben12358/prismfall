@@ -1,0 +1,6 @@
+# Who lives on map 819.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LANTURN, at: [20, 21], does: swims, path: [[20, 21], [21, 22], [19, 23], [18, 20]], face: down, shy: 3, why: "the light at the bottom of the stair.  It goes up and down the drowned steps as if it were keeping them"}
+- {who: CHINCHOU, at: [21, 20], does: swims, path: [[21, 20], [22, 22], [20, 23]], face: down, shy: 3, why: "follows the Lanturn"}
+- {who: CHINCHOU, at: [18, 22], does: swims, path: [[18, 22], [19, 21], [18, 19]], face: down, shy: 3, why: "follows the Lanturn, a turn behind"}
+- {who: MISDREAVUS, at: [10, 16], does: stands, path: [], face: right, shy: 3, why: "sings down the stair, to hear it come back off the water"}
+- {who: GOLBAT, at: [15, 8], does: sleeps, path: [], face: down, shy: 3, why: "hung up at the top, which is the only part that's dry all the way through"}

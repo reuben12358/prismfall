@@ -1,6 +1,10 @@
 """The Brink (832).  The idea: a seafront with no sea.  It was built round a bay, so everything bends the way a bay does: a crescent of grand hotels stepping round it, a promenade under them, a
-brass rail the whole length of it, and past the rail there isn't anything.  A piece of the same promenade hangs out there with its lamp still standing.  0 is the drop, 3 the promenade, 4 the
-hotels' terrace; the park's behind them, where you don't have to look at it."""
+brass rail the whole length of it, and past the rail there isn't anything.  A piece of the same promenade hangs out there with the bandstand still standing on it.  0 is the drop, 3 the promenade, 4 the
+hotels' terrace; the park's behind them, where you don't have to look at it.
+What it's built of, and why: boarding-houses, in every colour a seaside town would have.  The company that laid it out had never seen the sea, but it had seen a postcard.  So there's a pink one, a green one, a yellow one and a
+blue one, each in its own garden and each a step further round the bay, and in the middle, where the view's longest, the Grand, with a mansard and a flight of steps.  They're all shut: nobody comes here for the view since
+the strait went out.  The one front that's open is the fish shop.
+Only here: a bandstand on its own piece of the promenade, where nobody can get to it.  (The drawing, gazebo, is in Saltmere's old town and on Hart's Run as well.)"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -20,19 +24,35 @@ G4 = [[K.P1('L_f1'), K.P1('L_f3')], [K.P1('L_f0'), K.P1('L_f2')]]
 h = Sketch(88, 56, 60, rock('chalk'), "0-55| 0", COVER, KEY, wood=['x_tree_night', 'x_pine_night', 'x_tree_night'], water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'dusk')], steps='chalk', shade='n', hedge='night', ground=G4)
 isles(h); T = np.zeros((56, 88), bool)
 for x in range(88): T[:int(round(np.interp(x, (12, 18, 27, 32, 36, 56, 60, 68, 78), (15, 16, 16, 18, 19, 19, 17, 17, 14)))) + 1, x] = True
-T[:, :12] = T[:, 80:] = False; h.raise_(4, T & (h.ht == 3)); h.settle(); grate(h, 68, 71, 37, 44, False)
+T[:, :12] = T[:, 80:] = False; h.raise_(4, T & (h.ht == 3)); h.settle()
+for y in range(37, 45):                                                                                # the way out to the landing: riveted plate, with nothing under it
+    for x in range(68, 72): h.raws += [(0, x, y, 0), (1, x, y, (424 if y == 37 else 440 if y == 44 else 432) + (0 if x == 68 else 2 if x == 71 else 1)), (2, x, y, 0)]
 for x, y, w in ((20, 16, 4), (39, 19, 4), (63, 17, 5)): h.flight(x, y, w, 1, 'chalk')
-g = h.c != "'"; RAILM = K.P1('lm_railing_m')                                                           # the rail: wherever the ground stops on the side with the view
-h.raws += [(2, x, y, RAILM) for y in range(20, 55) for x in range(88) if g[y, x] and not g[y + 1, x] and not (67 < x < 72 and y < 40) and (x, y) != (66, 36)]
-x = 17                                                                                                 # the hotels, shoulder to shoulder, each a step down from the last until the middle and up again after it
-for n in ('th_p', 'th_ac', 'th_aa', 'th_x', 'th_i', 'th_al', 'th_p', 'th_am'):
-    S = K.STAMPS[n]
-    if x + S['w'] > 62: break
-    y = min(int(np.argmax(h.c[8:, q] == '_')) + 8 for q in range(x, x + S['w'])); h.put(n, x, y - S['h']); x += S['w']
-for x, y in ((4, 19), (12, 19), (28, 21), (36, 23), (46, 23), (54, 21), (74, 18), (82, 18), (8, 28), (18, 29), (28, 32), (52, 30), (60, 28), (76, 26), (84, 26), (62, 9), (68, 9), (66, 46) if 0 else (74, 46), (17, 44)): h.put('lm_arclamp', x, y)
-for x, y in ((3, 28), (12, 28), (22, 30), (33, 33), (55, 29), (64, 27), (79, 27), (42, 38), (50, 38), (63, 49), (13, 47) if 0 else (20, 47), (30, 19), (50, 24)): h.put('lm_bench', x, y)
-for n, x, y in (('lm_viewer', 43, 38), ('lm_viewer', 47, 38), ('lm_viewer', 12, 33), ('lm_viewer', 22, 31), ('lm_viewer', 61, 35), ('lm_viewer', 80, 29), ('lm_statue', 38, 34), ('lm_statue', 51, 34), ('pf_signpost', 62, 12), ('pf_signpost', 8, 21), ('lm_kiosk', 34, 21), ('lm_kiosk', 57, 20), ('lm_news', 45, 21), ('lm_holo', 25, 19), ('lm_lift', 61, 44), ('hb_boxes', 77, 46), ('fw_stone', 64, 33), ('lm_statue', 14, 8), ('lm_tree', 15, 10), ('lm_statue', 14, 44), ('lm_topiary', 19, 14), ('lm_topiary', 24, 14), ('lm_topiary', 38, 17), ('lm_topiary', 43, 17), ('lm_topiary', 62, 15), ('lm_topiary', 68, 15), ('lm_topiary', 73, 25), ('lm_topiary', 66, 25) if 0 else ('lm_topiary', 67, 34), ('lm_topiary', 72, 34), ('lm_tree', 78, 15)): h.put(n, x, y)
-for x, y in ((71, 3), (59, 5), (73, 10), (70, 12)): h.tree('x_tree_night', x, y)
+g = h.c != "'"; on = lambda x, y: 0 <= x < 88 and 20 <= y < 55 and g[y, x] and not g[y + 1, x] and not (67 < x < 72 and y < 40) and (x, y) != (66, 36)
+for y in range(20, 55):                                                                                # the rail: wherever the ground stops on the side with the view
+    for x in range(88):
+        if on(x, y): k = 1 if on(x - 1, y) and on(x + 1, y) else 0 if on(x + 1, y) else 2; h.raws += [(2, x, y, 8011 + k), (2, x, y + 1, 8035 + k)]
+# ---- the crescent, each house a step down from the last until the middle and up again after it
+for n, x, y in (('hg50', 22, 12), ('dp29', 29, 13), ('ap_school', 38, 15), ('dp80', 47, 15), ('dp34', 55, 14)): h.house(n, x, y)
+h.house('gl_fish', 77, 20)                                                                             # FISH, it says.  There's always been one on every seafront, and nobody asked
+def lamp(*at):
+    """a Zenith street lamp, copper, its foot on (x, y): it leans out over whatever there is to look at"""
+    for x, y in at:
+        for j, t in enumerate((14835, 14843, 14851)): h.tile(t, (x, y - 2 + j))
+lamp((4, 21), (12, 21), (28, 23), (36, 25), (46, 25), (54, 23), (74, 20), (84, 21), (18, 31), (28, 34), (52, 32), (60, 30), (74, 30), (84, 28), (62, 11), (68, 11), (74, 48))
+for x, y in ((22, 30), (33, 33), (55, 29), (64, 27), (79, 28), (42, 38), (50, 38), (63, 49), (30, 19), (50, 24)): h.put('pf_logbench', x, y)
+for x, y in ((19, 11), (26, 11), (36, 14), (41, 14), (62, 14), (68, 14), (73, 24), (66, 24), (67, 33), (72, 33)): h.put('topiary', x, y - 1)
+for n, x, y in (('lm_viewer', 43, 38), ('lm_viewer', 47, 38), ('lm_viewer', 12, 33), ('lm_viewer', 22, 31), ('lm_viewer', 61, 35), ('lm_viewer', 80, 29), ('lm_statue', 38, 34), ('lm_statue', 51, 34), ('pf_signpost', 62, 12), ('pf_signpost', 8, 21), ('lm_kiosk', 34, 21), ('lm_kiosk', 57, 20),
+                ('lm_lift', 61, 44), ('fw_stone', 64, 33), ('lm_statue', 14, 8), ('lm_tree', 81, 17), ('gazebo', 14, 39)): h.put(n, x, y)
+# ---- what you do at a seaside: sit under something striped and look at it.  They still put them out every morning
+def parasol(*at):
+    for x, y in at: [h.tile(13840 + 8 * j + i, (x + i, y + j)) for j in (0, 1) for i in range(3)]
+parasol((62, 31), (64, 29), (40, 37), (50, 32), (76, 30), (8, 18))
+def roses(x0, x1, y): [h.tile(13816 if x == x0 else 13819 if x == x1 else 13817 + x % 2, (x, y)) for x in range(x0, x1 + 1)]
+roses(13, 15, 12); roses(59, 61, 13); roses(70, 73, 12)               # the gardens' own hedges, at the two ends of the crescent, where there's room for one
+# ---- the head of the stair: who came up it, and hasn't been told they can't stay on the grass
+for n, x, y in (('wr_tent_w', 9, 28), ('wr_tent_b', 3, 29), ('mn_trunk', 14, 30), ('mn_trunk_open', 13, 29), ('wr_sacks', 7, 31)): h.put(n, x, y)
+for x, y in ((71, 3), (59, 5), (74, 10)): h.tree('x_tree_night', x, y)
 for x, y in ((38, 47), (2, 41), (80, 38), (46, 51), (30, 41)): adrift(h, 'lm_airship', x, y)
 # ---- who's here
 D_ = 'nobody has ever seen one come back up from below, but they always do'

@@ -5,6 +5,8 @@ The big thing: the bank.  It comes in at the top left and goes down across the w
 Who lives here: Hales, and whatever is waiting for something to fall.  Bees in a wall, Mankeys that throw, a Greedent and two learners, a Munchlax with a long afternoon ahead of it, gulls in the mill, a Spinda that has been at the press.
 Small places: the bee wall over the bend of the road; the yard with its washing, well and milk cow; the potter by the water; the press and the cider house with its door shut; the mill with its sails lying where they came down;
 the walled garden behind the thirteenth row; the bench at the edge where the leat goes over into the sea; the end of the lane, where nobody has picked anything this year.
+The houses: red tiles for the Hales, straw for the potter, brick for the cider.  The mill's the one everybody can see: eight-sided, white, a cap on it and no sails.  (Ford, 2027-01-02: real drawings, in place of a painted
+tower and three log houses with their roofs dyed.)
 Heights: 0 the sea at the bottom left (the same bight the Ferrymen's Mile bends round).  3 the road, the farm, the medlars, the plums and the press.  4 the low apples.  5 cherries, apples, pears.  6 and 7 the top of the hill."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -38,7 +40,8 @@ COVER = d.text() + '''
 52-58| 82 h
 22-23| 61 ____
 // flowers
-45| 47 ff 52 ff
+44| 56 f
+46| 50 ff
 39-40| 62 ff
 27| 44 fff
 8| 13 ff
@@ -71,20 +74,21 @@ h.trees('nt_lime', (88, 12), (91, 11), (94, 12), (97, 12), (100, 13), (103, 13),
 h.trees('nt_olive', (12, 32), (15, 32), (18, 31), (21, 32), (24, 32), (27, 33), (17, 36), (20, 36), (24, 36), (27, 37), (12, 40), (15, 40), (22, 41), (25, 41), (28, 41))
 h.trees('nt_pine_purp', *[(x, y) for x in (65, 68, 71, 74, 77, 80) for y in (53, 55, 57, 61, 63)], (84, 53), (84, 55), (84, 57))
 h.trees('x_tree_dry', (90, 53), (93, 52), (94, 58), (97, 58), (100, 58), (103, 58), (95, 62), (98, 62), (101, 62), (104, 62))
-h.house('red_cot', 50, 44); h.house('red_shed', 106, 52); h.put('red_shed', 41, 40)
+h.house('mo18', 50, 44); h.house('gl_cottage', 106, 52); h.house('hg61', 42, 44)                    # the farmhouse, red tiles and flower boxes; the cider house, brick, for the cellar under it; the potter's, straw, with a pipe for the stove and one for the kiln
+h.put('dv13', 99, 32)                                                                                # the mill: white stone, eight-sided, and a cap on it with nothing to turn
 for x, y, k in [(x, 58, 'm') for x in range(89, 93)] + [(x, 64, 'm') for x in range(89, 93)] + [(88, y, 'v') for y in (59, 62, 63)] + [(93, y, 'v') for y in range(59, 64)] + [(88, 58, 'w'), (93, 58, 'e'), (88, 64, 'w'), (93, 64, 'e')]: h.tile('nr_wall_' + k, (x, y))      # the walled garden
-for n, x, y in (('pf_well', 45, 49), ('hb_washline', 54, 44), ('hb_crates4', 47, 51), ('pf_hayrick', 39, 45),                       # the yard
+for n, x, y in (('pf_well', 45, 49), ('hb_washline', 46, 44), ('hb_crates4', 47, 51), ('pf_hayrick', 39, 45),                       # the yard
                 ('pf_wagon', 62, 41), ('pf_stall2', 67, 48), ('hb_boxes2', 70, 48),                                                            # the hay cart, the farm stand
                 ('hb_keg', 38, 41), ('hb_keg', 39, 41), ('hb_keg', 38, 39), ('wr_firering', 37, 42),                                         # the potter, by the water and the clay
                 ('nr_wall_w', 39, 23), ('nr_wall_e', 40, 23),                                                                                  # the bee wall
                 ('cv_pump', 101, 53), ('hb_barrels', 104, 53), ('hb_barrels', 99, 50), ('hb_cask', 98, 50), ('hb_cask', 97, 51), ('hb_barrel2', 109, 53),          # the press
-                ('hb_plank', 99, 32), ('hb_plank', 103, 34), ('hb_plank', 104, 36),                                                            # what came down off the mill
+                ('hb_plank', 99, 30), ('hb_plank', 103, 31), ('hb_plank', 104, 35),                                                            # what came down off the mill
                 ('cr_clear_e', 58, 19), ('cr_clear_t', 58, 26), ('cr_clear_c', 57, 21), ('cr_clear_c', 65, 27), ('cr_clear_e', 70, 27),          # glass, getting out
                 ('hb_boxes', 86, 26), ('hb_boxes2', 86, 35), ('hb_boxes', 62, 35), ('pf_logbench', 57, 25), ('pf_logbench', 28, 58), ('pf_logbench', 8, 8),
                 ('pf_seastack', 23, 66), ('nt_reed1', 24, 51), ('nt_reed1', 38, 50), ('nt_reed1', 27, 54), ('nt_reed1', 36, 45), ('pf_lantern', 57, 40), ('pf_lantern', 33, 24)): h.put(n, x, y)
 h.trees('tr_oak', (44, 36), (110, 47), (57, 66), (55, 53))
 # ---- signs
-for n, x, y in (('pf_signpost', 71, 27), ('pf_signpost', 63, 50), ('pf_signpost', 48, 21), ('pf_signpost', 92, 30), ('pf_signpost', 88, 54), ('pf_signpost', 20, 42), ('pf_signpost', 56, 63), ('pf_shrine', 26, 20), ('gt_tower', 100, 34)): h.put(n, x, y)
+for n, x, y in (('pf_signpost', 71, 27), ('pf_signpost', 63, 50), ('pf_signpost', 48, 21), ('pf_signpost', 92, 30), ('pf_signpost', 88, 54), ('pf_signpost', 20, 42), ('pf_signpost', 56, 63), ('pf_shrine', 26, 20)): h.put(n, x, y)
 # ---- who lives here
 L = h.life
 L('COMBEE', 39, 21, 'flies', [(44, 17), (40, 24)], why='to the cherries and back to the wall'); L('COMBEE', 43, 23, 'flies', [(50, 20), (40, 22)], why='the same, the other way'); L('COMBEE', 38, 25, 'flies', [(33, 15), (39, 23)], why='further out than she should be')

@@ -524,7 +524,7 @@ events:
           who: self
           route: [turn_right]
           wait: true
-      else: ['\pf[MAGNUS,serious]Magnus: Touch my calipers without asking, boy, and I''ll weld your boots down. These are my relays—speak plainly.']
+      else: ['\pf[MAGNUS,serious]Magnus: Touch my calipers without asking, kid, and I''ll weld your boots down. These are my relays—speak plainly.']
     trigger: action
     move: fixed
     graphic: {sprite: MAGNUS, dir: right}
@@ -701,7 +701,7 @@ events:
         - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
         - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
         - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
-        - '\pf[MAGNUS,serious]Magnus: Thank you, boy. Keep walking straight—you''ve got sharper eyes than half my foremen.'
+        - '\pf[MAGNUS,serious]Magnus: Thank you, kid. Keep walking straight—you''ve got sharper eyes than half my foremen.'
         - move:
             who: RB Orin (Vault)
             route:
@@ -938,7 +938,7 @@ events:
         - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
         - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
         - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
-        - '\pf[MAGNUS,serious]Magnus: Thank you, boy. Keep walking straight—you''ve got sharper eyes than half my foremen.'
+        - '\pf[MAGNUS,serious]Magnus: Thank you, kid. Keep walking straight—you''ve got sharper eyes than half my foremen.'
         - move:
             who: RB Orin (Vault)
             route:
@@ -1175,7 +1175,7 @@ events:
         - '\pf[ORIN,neutral]Director Orin: Careful, Warden. Strade Works already signed the Mandate charter.'
         - '\pf[MAGNUS,smug]Magnus: And *my* hands poured every conduit under this floor, Director. I know these relays blindfolded.'
         - 'Magnus: Good luck guessing which secondary breaker I ''accidentally'' cross-wire when the real test comes.'
-        - '\pf[MAGNUS,serious]Magnus: Thank you, boy. Keep walking straight—you''ve got sharper eyes than half my foremen.'
+        - '\pf[MAGNUS,serious]Magnus: Thank you, kid. Keep walking straight—you''ve got sharper eyes than half my foremen.'
         - move:
             who: RB Orin (Vault)
             route:

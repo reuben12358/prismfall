@@ -6,7 +6,11 @@
 3. Who lives here: three shifts of it.  Some of them turn things, some of them keep it warm, and some have worked out what falls off a lunch-pail.
 4. Small places: the tram, which is the right way up at the wrong angle, because the wheel's a turntable and it stopped; the canteen's back step; the workers' row, washing out, half of it asleep; the
    diving bell at the canal; the lift-head, hung out over the drop with its queue.
-Heights: 12 the heights, 8 Foundry Square and the two banks, 4 the canal side and the lift-head."""
+Heights: 12 the heights, 8 Foundry Square and the two banks, 4 the canal side and the lift-head.
+WHAT IT IS BUILT OF (Flint, 2027-01-02).  Engineers.  If a thing worked once they built it again next to itself, same drawing, same bolts, and if it's out of step with the first one they say that's what the second one's for.  So there
+    are two sheds on the gate, two clock towers four minutes apart, two works under two barrel roofs, two furnaces with two stacks each; the canteen is the rolling mill's drawing with tables put in, and the Row's one house as many times as there was iron
+    for.  Brick, iron and glass, flat roofs where there's something to stand on them and round ones where it has to run off.  The one place nobody's got a second of is the boat house at the canal, and it bothers them.
+NOBODY ELSE HAS the Citadel: a glass-fronted engine hall between the first two furnaces the city ever lit, round brick, open at the top, still burning.  You can see the glow from Lumen, and that's the point."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from natural.sketch import *
@@ -70,7 +74,7 @@ class Hung(Sketch):
                     L[:, y, x] = {'plank': r, 'slat': K.P1('bw_h'), 'up': K.P1('bw_v'), 'grate': K.P1('lm_grate'), 'lash': K.P1('cv_raft_m'), 'stone': K.P1('sb_m')}[kind], 0, 0
         for y, x in np.argwhere(self.sky):                                                              # the struts
             if y and self.deck[y - 1, x] and self.under_.get((x, y), 1):
-                e = 0 if not (x and self.deck[y - 1, x - 1]) else 2 if not (x + 1 < self.W and self.deck[y - 1, x + 1]) else 1; L[:, y, x] = 0, K.P1('pr_leg%d' % e), 505
+                e = 0 if not (x and self.deck[y - 1, x - 1]) else 2 if not (x + 1 < self.W and self.deck[y - 1, x + 1]) else 1; L[:, y, x] = 0, 4296 + e, 505                          # the real trestle's legs
         for m, floor, deep in self.wheels_:                                                              # the wheels: a floor, and the plate edge of it wherever there's nothing under the next square
             for y, x in np.argwhere(m): L[:, y, x] = floor(x, y), 0, 0
             for y, x in np.argwhere(m):
@@ -105,7 +109,7 @@ r = lambda w, *p: d.run('_', w, *p, on='.'); R = lambda *p: d.area('_', *p, on='
 r(4, (12, -3), (12, 14)); R((10, 13), (14, 15), (29, 15), (30, 17), (35, 17), (36, 18), (53, 18), (54, 16), (71, 16), (73, 18), (70, 20), (12, 20), (10, 17)); r(4, (22, 22), (22, 26), (21, 34), (20, 40), (19, 49), (19, 54)); r(4, (66, 22), (66, 24), (62, 26), (60, 31)); R((67, 10), (75, 10), (75, 14), (71, 17), (68, 17))
 R((10, 34), (33, 34), (36, 38), (36, 41), (10, 41)); r(3, (28, 33), (28, 37)); r(3, (10, 41), (10, 46), (20, 46)); r(3, (25, 44), (25, 46), (20, 46)); R((58, 33), (79, 33), (79, 38), (66, 39), (58, 37)); r(3, (72, 37), (70, 45), (76, 45)); r(4, (62, 52), (62, 55)); r(4, (62, 54), (62, 63), (78, 63)); r(3, (19, 53), (16, 57), (16, 63), (11, 62)); r(3, (17, 57), (25, 57)); r(3, (12, 63), (14, 65), (22, 65))
 G = lambda k, *p: d.area(k, *p, on='.')
-G('b', (6, 12), (9, 12), (9, 17), (6, 18)); G('r', (54, 11), (58, 9), (58, 15), (54, 16)); G('b', (74, 14), (79, 15), (81, 19), (74, 19)); G('r', (6, 44), (8, 45), (8, 47), (6, 47)); G('b', (13, 42), (18, 42), (17, 45), (13, 44)); G('r', (76, 46), (83, 46), (83, 48), (72, 48)); G('b', (8, 66), (14, 67), (24, 67), (24, 69), (9, 69)); G('r', (64, 65), (80, 66), (80, 69), (66, 68)); G('b', (35, 65), (37, 64), (37, 73), (35, 73))
+G('b', (6, 12), (9, 12), (9, 17), (6, 18)); G('r', (57, 9), (59, 9), (59, 13), (57, 14)); G('b', (74, 14), (79, 15), (81, 19), (74, 19)); G('r', (6, 44), (8, 45), (8, 47), (6, 47)); G('b', (13, 42), (18, 42), (17, 45), (13, 44)); G('r', (76, 46), (83, 46), (83, 48), (72, 48)); G('b', (8, 66), (14, 67), (24, 67), (24, 69), (9, 69)); G('r', (64, 65), (80, 66), (80, 69), (66, 68)); G('b', (35, 65), (37, 64), (37, 73), (35, 73))
 COVER = d.text(); KEY = dict(r='tg_rust', b='tg_ash')
 G4 = [[K.P1('S_f1'), K.P1('S_f0')], [K.P1('S_f3'), K.P1('S_f1')]]
 h = Hung(W, H, 60, rock('grey'), "0-73| 0", COVER, KEY, wood=['x_pine_ash', 'x_dead_char', 'x_pine_ash'], water=('auto', 'Still water', 'rejuvenation'), roads=[('street', 'iron')], steps='grey', shade='e', hedge='ash', ground=G4, ease=False)
@@ -131,38 +135,59 @@ def track(kind, xs, ys): h.iron += [q for x in xs for y in ys for q in ((0, x, y
 def put(*things):
     for n, x, y in things: h.put(n, x, y)
 # ---- the tram.  The line comes in from the canteen; the line goes out to the Works; and the rails on the wheel, which join them, are pointing at the Citadel
-track('h', range(12, 37), (38,)); track('v', (49,), range(26, 45)); track('h', range(57, 80), (35,)); h.put('lm_tram', 32, 37)
+track('h', range(13, 37), (38,)); track('v', (49,), range(26, 45)); track('h', range(57, 80), (35,)); h.put('lm_tram', 32, 37)
 # ---- the Great Wheel: the hub, and the screens
 h.put('lm_sun', 43, 33); put(('lm_monitors', 42, 28), ('lm_monitors', 45, 28), ('lm_holo', 44, 27), ('lm_speaker', 41, 28), ('lm_speaker', 47, 28), ('lm_vault', 58, 42), ('lm_kiosk', 43, 45))
-# ---- the heights: the gate, the clock hall, the horologists', the Citadel, and the Sallows' house with its own ship
-put(('gt_tower', 7, 1), ('gt_tower', 15, 1), ('pf_signpost', 14, 7), ('lb_council', 16, 9), ('th_s', 30, 11), ('lb_spire', 36, 5), ('th_ab', 53, 7), ('th_x', 59, 8), ('lm_clock', 28, 13), ('fw_brazier', 41, 17), ('fw_brazier', 47, 17), ('lm_pylon', 34, 13), ('lm_pylon', 52, 13), ('lm_topiary', 58, 14), ('lm_topiary', 66, 14), ('lm_bench', 70, 10), ('lm_arclamp', 72, 9), ('lm_mast', 74, 5), ('lm_bannerlamp', 18, 18), ('lm_bannerlamp', 25, 18), ('lm_arclamp', 62, 18), ('lm_arclamp', 69, 18))
+# ---- the heights: the gate and its two sheds, the two clocks with the street's own between them, the Citadel, and the Sallows' house with its own ship
+def pair(n, *at):
+    """the same drawing, as many times as it worked"""
+    for x, y in at: h.house(n, x, y)
+pair('dp71', (6, 3), (16, 3)); h.wild[0:3, (9, 19)] = True; h.cleared[0:3, (9, 19)] = False; pair('clocktower', (22, 14), (31, 14)); h.house('hg96', 44, 17)
+FIRE, DARK = max(l[0][0] for l in K.STAMPS['fw_brazier']['layers']), K.STAMPS['pf_minemouth']['layers'][1][1][1]
+def furnace(x):
+    """a round brick pot with the fire in it, and the pair of stacks that draw it, one taller than the other"""
+    for sx, rows in ((x, (0, 1, 2, 3, 2, 3, 2, 3, 2)), (x + 3, (0, 1, 2, 3, 2, 3, 2))):
+        h.clear(sx, 11 - len(rows), sx + 1, 11)
+        for j, q in enumerate(rows):
+            for c in (0, 1): h.bit('stt_tower_round', c, q, (sx + c, 11 - len(rows) + j))
+    h.put('stt_bastion_back', x, 10); h.bit('stt_wall_m', 0, 0, (x + 2, 10)); h.put('stt_bastion', x, 12)
+    h.raws.extend((0, a, b, DARK) for a in (x + 1, x + 2, x + 3) for b in (11, 12)); h.iron.extend((1, a, 12, FIRE) for a in (x + 1, x + 2, x + 3))
+furnace(36); furnace(51)
+h.house('ap_lab2', 62, 15)
+put(('lamp_l', 8, 9), ('lamp_r', 14, 10), ('pf_signpost', 14, 7), ('lm_clock', 27, 13), ('fw_brazier', 42, 17), ('fw_brazier', 50, 17), ('lm_topiary', 66, 14), ('lm_topiary', 57, 15), ('lm_bench', 70, 10), ('lm_arclamp', 72, 9), ('lm_mast', 74, 5), ('lm_bannerlamp', 18, 18), ('lm_bannerlamp', 25, 18), ('lm_arclamp', 62, 18), ('lm_arclamp', 69, 18), ('hb_crates4', 15, 12), ('hb_boxes', 35, 15))
 n = len(h.raws); adrift(h, 'lm_airship', 78, 7); h.iron += h.raws[n:]; del h.raws[n:]
-# ---- the west bank: the canteen, with its queue and its bins; the Center; the Mart; the freight house
-put(('th_y', 11, 29), ('cv_pc', 25, 27), ('cv_mart', 24, 39), ('wh_b', 7, 37), ('hb_barrel2', 10, 33), ('hb_boxes', 18, 32), ('hb_cask', 9, 33), ('hb_crates4', 14, 43), ('hb_boxes', 15, 41), ('pf_signpost', 33, 39), ('lm_arclamp', 19, 25), ('lm_arclamp', 24, 25), ('lm_arclamp', 16, 43), ('lm_arclamp', 21, 43), ('fw_brazier', 24, 32), ('fw_brazier', 32, 32), ('cv_pump', 29, 40),
-    ('x_boulder_basalt', 12, 25), ('x_boulder_basalt', 14, 25), ('x_boulder_basalt', 13, 26), ('cv_cart', 16, 27), ('lm_bench', 29, 35))
-# ---- the Works: the foundry, the furnace bay, the rolling mill, and the pipes and rails between them
-put(('wh_e', 64, 26), ('th_m', 74, 27), ('wh_a', 72, 36), ('lm_gen', 72, 32), ('lm_gen', 62, 31), ('hb_crane', 78, 40), ('cv_cart', 80, 34), ('cv_cart', 80, 36), ('lm_gen', 38, 10), ('lm_gen', 48, 10), ('lm_arclamp', 63, 23), ('lm_arclamp', 68, 23), ('lm_arclamp', 59, 46), ('lm_arclamp', 64, 46), ('hb_barrel2', 71, 43))
+# ---- the west bank: the canteen, with its queue and its bins; the Center; the Mart; the freight house, which the tram line comes out of
+h.house('ga20', 13, 34); h.house('ap_pcred', 28, 33); h.house('gl_martblue', 25, 44); h.put('vb_blue', 8, 37)
+put(('hb_boxes', 18, 32), ('hb_cask', 9, 33), ('hb_cask', 17, 33), ('hb_crates4', 14, 43), ('hb_boxes', 15, 41), ('pf_signpost', 33, 39), ('lm_arclamp', 19, 25), ('lm_arclamp', 24, 25), ('lm_arclamp', 16, 43), ('lm_arclamp', 21, 43), ('fw_brazier', 25, 32), ('fw_brazier', 31, 32), ('cv_pump', 29, 40),
+    ('x_boulder_basalt', 12, 25), ('x_boulder_basalt', 14, 25), ('x_boulder_basalt', 13, 26), ('cv_cart', 17, 27), ('lm_bench', 30, 35), ('hb_barrels', 22, 41), ('hb_barrel2', 27, 42))
+# ---- the Works: Number One and Number Two, and the rolling mill, and the rails between them
+pair('hg77', (67, 33), (73, 33)); h.house('ga20', 75, 44)
+put(('lm_gen', 62, 31), ('lm_gen', 78, 30), ('lm_gen', 78, 32), ('hb_crane', 79, 40), ('cv_cart', 80, 34), ('cv_cart', 80, 36), ('lm_arclamp', 63, 23), ('lm_arclamp', 68, 23), ('lm_arclamp', 59, 46), ('lm_arclamp', 64, 46), ('hb_barrel2', 71, 43), ('x_boulder_basalt', 72, 24), ('x_boulder_basalt', 74, 25), ('hb_crates4', 76, 25))
 h.iron += [(1, 80, y, K.P1('cv_rail_v')) for y in range(34, 46)]
+h.house('dp38', 11, 61)                                                                                # the boat house: copper on the roof, and a hatch over the door off the first bell
 # ---- the canal: the wheel that drives the pump that fills the pond that drives the wheel.  The bathysphere works, and the bell
-put(('eb_wheel0', 30, 50), ('wh_g', 8, 53), ('hb_crane', 21, 51), ('lm_vault', 18, 59), ('pf_signpost', 21, 57), ('hb_barrels', 7, 60), ('lm_arclamp', 16, 51), ('hb_posts2', 24, 64), ('hb_boat2', 28, 66), ('hb_crates4', 12, 66), ('hb_tubs', 20, 64))
+put(('eb_wheel0', 30, 50), ('hb_crane', 21, 51), ('lm_vault', 18, 59), ('pf_signpost', 21, 57), ('hb_barrels', 7, 60), ('lm_arclamp', 16, 51), ('hb_posts2', 24, 64), ('hb_boat2', 28, 66), ('hb_crates4', 12, 66), ('hb_tubs', 20, 64))
 h.tile('hb_rope', (23, 60)); h.tile('hb_bollard0', (25, 61)); h.tile('hb_bollard0', (25, 55))
 # ---- the lift-head
 put(('lm_lift', 57, 59), ('lm_gearbox', 56, 61), ('lm_arclamp_off', 55, 61), ('lm_arclamp', 60, 59))
 # ---- the workers' row: washing out, and somewhere to grow a leek
-put(('th_ai', 67, 54), ('th_o', 71, 55), ('th_ac', 74, 53), ('th_k', 80, 55), ('hb_washline', 73, 65), ('hb_washline', 78, 66), ('hb_barrel2', 66, 59), ('lm_arclamp', 65, 52), ('lm_arclamp', 60, 52), ('lm_news', 64, 61))
+pair('dp72', (76, 54), (81, 54), (73, 60), (78, 60)); h.house('dp71', 68, 60)
+put(('hb_washline', 73, 65), ('hb_washline', 78, 66), ('hb_barrel2', 66, 59), ('lm_arclamp', 65, 52), ('lm_arclamp', 60, 52), ('lm_news', 64, 61), ('hb_washline', 70, 53), ('hb_barrels', 82, 59), ('pf_planter1', 77, 61) if 0 else ('hb_keg', 77, 61))
 h.rail(65, 65, 71, 69, gaps=[(68, 65), (69, 65)])
 for x, y in ((66, 66), (69, 66), (66, 68)): h.put('mn_trough_l', x, y); h.put('mn_trough_r', x + 1, y)
 # ---- the viaduct: a parapet, a lamp at each end
-h.iron += [(1, 41, y, K.P1('lmw_W')) for y in range(64, 74) if y != 70] + [(1, 46, y, K.P1('lmw_E')) for y in range(64, 74)]; put(('pf_signpost', 41, 69), ('lm_bannerlamp', 41, 60), ('lm_bannerlamp', 46, 60), ('lm_arclamp', 46, 66), ('pf_sigpole', 41, 71))
+h.iron += [(2, 41, y, max(l[0][0] for l in K.STAMPS['stw_wall_v2']['layers'])) for y in range(64, 74) if y != 70] + [(2, 46, y, max(l[0][0] for l in K.STAMPS['stw_wall_v']['layers'])) for y in range(64, 74)]; put(('pf_signpost', 41, 69), ('lm_bannerlamp', 41, 60), ('lm_bannerlamp', 46, 60), ('lm_arclamp', 46, 66), ('pf_sigpole', 41, 71))
 # ---- steam, off the works below
 for x, y in ((35, 26), (36, 52), (48, 51), (49, 65), (57, 28), (33, 29), (50, 58), (39, 66), (47, 53)): h.put('lm_steam0', x, y, 99); h.put('lm_steam1', x, y - 2, 99)
-for x, y in ((26, 25), (9, 26), (81, 30), (7, 64), (82, 65)): h.tree('x_dead_char', x, y)
+for x, y in ((26, 25), (9, 26), (81, 28), (7, 64), (82, 65)): h.tree('x_dead_char', x, y)
 # ---- who works here, and who lives on it
+SIGNS = {'Clockwork Guild Spire Door': (31, 14), 'Strade Works Furnace Bay Door': (73, 33), 'Supply-Lift Dispatch Shed Door': (68, 60), 'Third-Shift Dormitory Door': (73, 60)}
+h.knock = [(31, 14), (62, 15), (10, 44), (73, 33), (75, 44), (11, 61), (68, 60), (73, 60)]
 L = h.life
 # the heights
 L('KLINK', 25, 17, 'stands', face='down', why='in for repair: the tinker is counting its teeth'); L('KLINK', 27, 17, 'stands', face='down', why='waiting for its friend, with one of the teeth')
-L('CHARCADET', 14, 18, 'stands', face='up', why='wants to be a welder.  Has its own mask'); G_ = 'on the Citadel door.  Clocks everybody in, and has never once been early'
-L('METANG', 43, 19, 'stands', face='down', why=G_); L('METANG', 49, 18, 'stands', face='down', why=G_)
+L('CHARCADET', 14, 18, 'stands', face='up', why='wants to be a welder.  Has its own mask'); G_ = 'on a furnace, one each.  Takes the other one\'s reading as well, and they never agree'
+L('METANG', 34, 17, 'stands', face='down', why=G_); L('METANG', 57, 18, 'stands', face='down', why=G_)
 L('GOLURK', 73, 13, 'stands', face='right', why='holds the ship.  There is a mooring mast, but the Sallows had it before they had the mast'); L('SWANNA', 68, 13, 'sleeps', why='the Councillor\'s, up before dawn because she is')
 # the west bank
 L('SNORLAX', 9, 35, 'sleeps', why='against the canteen wall, where the kitchen flue comes out'); Q_ = 'in the queue for the canteen, which is only a queue because they are in it'

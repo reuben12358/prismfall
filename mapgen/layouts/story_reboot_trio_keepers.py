@@ -7,7 +7,7 @@ Wires Claude's Prismfall::TrioGauntlet.run (plugins/Prismfall Bosses/125_TrioGau
   - Keeper Mira (Emotion — Mesprit + Zapdos, Entei, Cobalion, Munkidori, Regice / Ruin paradoxes) at (33, 10)
   - Keeper Orson (Willpower — Azelf + Moltres, Suicune, Virizion, Fezandipiti, Regirock / Ruin paradoxes) at (35, 10)
 
-Every event is named "RB ..." (reboot saves only) and appears from STORY_CHAPTER >= 17 (Act V & Ruin Route).
+Every event is named "RB ..." (reboot saves only) and appears from STORY_CHAPTER >= 19: they stand on a Chapter 19 map, and their teams are made for it.
 Talking to any of the three Keepers opens the Trial of the Triune Cairn (three battles back to back, no healing
 between on Standard/Hard; Casual heals). First victory awards the Ability Patch from TrioGauntlet.run plus 3x PP Max.
 
@@ -21,7 +21,7 @@ import storylayer as SL
 from story_reboot_ch1 import N, S, IF, CH, page, ev
 
 TAG = 'reboot_trio_keepers'
-CH17 = {'var': ['STORY_CHAPTER', 17]}
+CH19 = {'var': ['STORY_CHAPTER', 19]}
 RUIN = 'Prismfall::TrioGauntlet.ruin?'
 
 
@@ -66,19 +66,19 @@ def keepers():
                'Keeper Vael',
                "Welcome to the Triune Cairn, traveller. Every pillar of Velmora's old legends stands in threes.",
                "The air up here went cold the hour you took the Mind Plate. Even the old trios answered crooked."
-           ), 'NPC 18', 'down', cond=CH17)),
+           ), 'NPC 18', 'down', cond=CH19)),
         ev('RB Keeper Mira (Emotion)', (33, 10), page([]),
            page(keeper_talk(
                'Keeper Mira',
                "Most pilgrims stop at the hostel below and never climb to the eastern terrace. We test the ones who do.",
                "You walked all the way up here alone. Let's see if your heart is still beating under all that iron."
-           ), 'NPC 13', 'down', cond=CH17)),
+           ), 'NPC 13', 'down', cond=CH19)),
         ev('RB Keeper Orson (Willpower)', (35, 10), page([]),
            page(keeper_talk(
                'Keeper Orson',
                "If you're climbing toward Crownhaven's Eighteen Gates, prove you can weather three Keepers without catching your breath!",
                "Every Warden down the mountain tried to stop you. Now try three Keepers and eighteen legends in a row!"
-           ), 'NPC 19', 'down', cond=CH17)),
+           ), 'NPC 19', 'down', cond=CH19)),
     ]
 
 

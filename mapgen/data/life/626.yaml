@@ -1,0 +1,7 @@
+# Who lives on map 626.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: UNOWN, at: [15, 16], does: flies, path: [[15, 17]], face: down, shy: 3, why: "first in the row.  Was cut with a stroke too many"}
+- {who: UNOWN, at: [17, 17], does: flies, path: [[17, 16]], face: down, shy: 3, why: "second.  Upside down, but nobody has said so"}
+- {who: UNOWN, at: [19, 16], does: flies, path: [[19, 17]], face: down, shy: 3, why: "third.  The chisel slipped"}
+- {who: UNOWN, at: [21, 17], does: flies, path: [[21, 16]], face: down, shy: 3, why: "fourth, and with the other three it still isn't a word"}
+- {who: UNOWN, at: [23, 18], does: flies, path: [[22, 18]], face: down, shy: 3, why: "was right.  Somebody threw it out with the rest, and it has never been able to find out why"}
+- {who: GOLETT, at: [13, 11], does: walks, path: [[13, 18]], face: down, shy: 3, why: "the masons' labourer.  Walks to the chute for the next one and walks back without it"}

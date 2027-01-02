@@ -111,7 +111,7 @@ module Prismfall
       n = Octave.help(id)
       if first
         name = Octave::SINGERS[id.to_sym][:name]
-        pbMessage(_INTL("(The Octave will remember that you helped {1}: {2} of {3}.)", name, n, Octave::SINGERS.length))
+        pbMessage(_INTL("(The Travelling Choir will remember that you helped {1}: {2} of {3}.)", name, n, Octave::SINGERS.length))
       end
     }
     Script::COMMANDS[:octave_gauntlet] = proc { |e, ctx|

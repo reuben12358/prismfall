@@ -218,14 +218,14 @@ def ashmarch():
 # ---- 641: Lake Sallow — Travelling Octave #3 (Flareon Specialist) --------------------------------------------------
 def lake_sallow():
     talk = [IF('pfm?(:rb_octave3_done)',
-               [N('Octave Singer (Sulfur)', "Your Fire Stone is banked with our sixth voice. Keep the melody burning!")],
-               [N('Octave Singer (Sulfur)', "Hear the sulfur pools hiss? Match my Flareon's ember-tempo on the basin!"),
+               [N('Chorister (Sulfur)', "Your Fire Stone is banked with our sixth voice. Keep the melody burning!")],
+               [N('Chorister (Sulfur)', "Hear the sulfur pools hiss? Match my Flareon's ember-tempo on the basin!"),
                 CH(['Accept the Sulfur test.', 'Later.'],
                    [[IF('Prismfall::Reboot.wild_pair([[:FLAREON, 51, 0]], :VOLCANIC)',
-                        [N('Octave Singer (Sulfur)', "White-hot rhythm! I've banked a Fire Stone for the Octave's gift Eevee."),
+                        [N('Chorister (Sulfur)', "White-hot rhythm! I've banked a Fire Stone for the Choir's gift Eevee."),
                          S('Prismfall::Reboot.octave_bank(3, :FIRESTONE)'),
                          S('pfm_set(:rb_octave3_done)')],
-                        [N('Octave Singer (Sulfur)', "Too much steam today—catch your breath by the reeds and try again.")])],
+                        [N('Chorister (Sulfur)', "Too much steam today—catch your breath by the reeds and try again.")])],
                     []], cancel=1)])]
     return [ev('RB Octave #3 (Sulfur)', (18, 27), page(talk, 'trainer_OCTAVE_SINGER', 'down'))]
 

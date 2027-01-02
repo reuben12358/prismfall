@@ -252,12 +252,12 @@ events:
   text: 'FELLOWS'' DORMITORY — Quiet hours: 00:00–24:00.'
 - type: sign
   name: Residence Plaque
-  at: [37, 32]
+  at: [41, 32]
   post: false
   text: SYNOD CHRONICLERS' HALL — Ink made from Mirror Mere silt; dries backwards.
 - type: sign
   name: Observatory Plaque
-  at: [30, 38]
+  at: [29, 38]
   post: false
   text: ANTUMBRA SEISMOGRAPH & ASTROLABE OBSERVATORY — Eighteen harmonic needles tuned to the Plates of Velmora.
 - type: sign

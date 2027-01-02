@@ -77,10 +77,10 @@ def mirefen():
     talk = [N('Lamplighter', "Three oil-lamps snuffed dead along the south boardwalk. Filled every single reservoir myself at dawn."),
             N('Lamplighter', "Not a breath of wind, either—just a shadow leaning where there shouldn't be a post. You've got Pokémon. You go.")]
     go = [SE('PC close'), {'wait': 6}, SE('PC close'), {'wait': 6}, SE('PC close'), DARK, {'wait': 34}, SE('Anim/Wind1'), {'wait': 14},
-          N('Somebody', "Eyes down, darling. The dark sees better when you don't blink.")] + \
+          N('Somebody', "Eyes down. The dark sees better when you don't blink.")] + \
         fight('nyx',
               [{'wait': 10}, N('Somebody', "Oh, well done. There's something by your boot. Do keep it.")],
-              [{'wait': 10}, N('Somebody', "They're on the railing, darling. All in a row. I've seen to the bruises.")]) + \
+              [{'wait': 10}, N('Somebody', "They're on the railing. All in a row. I've seen to the bruises.")]) + \
         [GONE, LIGHT, N('Lamplighter', "...Every single wick's burning clean. Who in blazes was down there?!")]
     talk += choice('Go and look.', 'Leave it.', go, [N('Lamplighter', "Fair enough. We'll both watch the fog from this end.")])
     return [face('Early Lamplighter', (31, 34), 'NPC 19', 'down', 6, 7, talk)]

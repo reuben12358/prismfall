@@ -1,0 +1,5 @@
+# Who lives on map 814.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRIFBLIM, at: [11, 11], does: flies, path: [[13, 10], [12, 12]], face: down, shy: 3, why: "tied to the pile by its own strings for the night, and going round with the draught"}
+- {who: DRIFBLIM, at: [20, 14], does: flies, path: [[18, 13], [19, 15]], face: down, shy: 3, why: "tied up to the next one"}
+- {who: DRIFBLIM, at: [11, 20], does: flies, path: [[13, 19], [12, 21]], face: down, shy: 3, why: "tied up to the last"}
+- {who: MANDIBUZZ, at: [17, 10], does: stands, path: [], face: left, shy: 3, turns: false, why: "has the bar under the gap; the nest is made of what people drop"}

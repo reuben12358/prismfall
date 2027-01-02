@@ -83,3 +83,5 @@
 885 | LOST | * | gates shut | the crack parts the west gallery from the rest: from the summit you throw the east lever, from the Scar the west one, and then the gates are the only way across (the lead, 2026-12-31: a lever on each side, no way round)
 845 | LOST | * | swimming or climbing falls | you could swim round the Peach-Chain Seal on to the sanctum; the rock stands out of the water now, sheer all round (Reuben: people are meant to meet our puzzles)
 845 | GONE | * | people in the way | the same: the seal is the only way on to the rock, and with people counted as walls the seal is one of them
+708 | LOST | * | gates shut or people in the way | the Bleed Veil is the only way in to the Bride Tree now: you could swim round it, and the six root-nodes that lower it were for nothing (Aster, taken in 2027-01-02; Reuben: people are meant to meet our puzzles)
+708 | GONE | * | people in the way | the same: with people counted as walls the Veil's four doors are some of them

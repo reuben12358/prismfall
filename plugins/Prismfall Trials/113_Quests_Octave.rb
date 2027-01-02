@@ -97,20 +97,20 @@ tr.quest(:CR_OCTAVE, {
 # ELOWEN - The Quiet Way: Lyra and Moss (Leafeon), Briarwick, Chapter 3
 #===============================================================================
 tr.quest(:EL_OCTAVE_MOSS, {
-  :trial => :ELOWEN, :title => "The Moss Hymn", :giver => "Lyra of the Octave", :map => 120,
+  :trial => :ELOWEN, :title => "The Moss Hymn", :giver => "Lyra of the Travelling Choir", :map => 120,
   :where => "under the Lantern House tree, Briarwick; the moss-stone in Gossamer Wood", :rank => 1, :points => 3,
   :rec_level => 29, :chapter => 3, :unlock => "badges >= 1", :board => true, :tags => [:octave, :spiritual, :duel],
-  :summary => "A singer of the Octave has been singing to her Eevee for three days. It will not come down from the moss-stone in Gossamer Wood.",
+  :summary => "A singer of the Travelling Choir has been singing to her Eevee for three days. It will not come down from the moss-stone in Gossamer Wood.",
   :steps => { :ask => "Go with Lyra to the moss-stone in Gossamer Wood.",
               :stone => "Lyra's Eevee won't come down from the moss-stone. Mother Aldreth says: stop singing at it.",
               :duel => "Moss came down a Leafeon. Lyra wants a duel so it knows it can stand on its own." },
   :reward => { :money => 800, :items => [[:BIGROOT, 1]] },
-  :touches => "The Octave: Lyra (1 of 8 in gym order)",
+  :touches => "The Travelling Choir: Lyra (1 of 8 in gym order)",
   :scenes => {
     :offer => [
       { :map => "A girl in Choir grey sits under the Lantern House tree with her knees up, humming the same four notes over and over." },
       [:LYRA, :sad, "Oh. Sorry. Was I humming? I'm always humming. The plants don't mind."],
-      [:LYRA, :neutral, "I'm Lyra. Of the Octave. Vesper's Octave. I came home to Briarwick after the Pageant, and my Eevee, Moss, went straight up the old moss-stone in Gossamer Wood and won't come down."],
+      [:LYRA, :neutral, "I'm Lyra. Of the Travelling Choir. I came home to Briarwick after the Pageant, and my Eevee, Moss, went straight up the old moss-stone in Gossamer Wood and won't come down."],
       [:LYRA, :sad, "Three days. I've sung it everything I know. Mother Aldreth says I should stop singing at it. I don't know what that means. I'm a singer."],
       { :if => "party_has(:EEVEE)", :then => [[:LYRA, :happy, "Is that an Eevee? Hello. Has yours decided yet? Mine is trying to."]] },
       { :choice => "Go with Lyra to the moss-stone?", :options => [
@@ -158,7 +158,7 @@ tr.quest(:EL_OCTAVE_MOSS, {
 # ISENMAR - The Tally: Aria and Brine (Vaporeon), Ebbmouth, Chapter 4
 #===============================================================================
 tr.quest(:IS_OCTAVE_DROWNED_NOTE, {
-  :trial => :ISENMAR, :title => "The Drowned Note", :giver => "Aria of the Octave", :map => 160,
+  :trial => :ISENMAR, :title => "The Drowned Note", :giver => "Aria of the Travelling Choir", :map => 160,
   :where => "the river steps, Ebbmouth; the Mill Quay wheel", :rank => 1, :points => 3, :rec_level => 34,
   :chapter => 4, :unlock => "badges >= 2 && var(102) >= 4", :board => true, :tags => [:octave, :search, :duel],
   :summary => "A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes.",
@@ -166,12 +166,12 @@ tr.quest(:IS_OCTAVE_DROWNED_NOTE, {
               :wheel => "Aria thinks Brine is hiding under the Mill Quay wheel.",
               :duel => "Brine is back. Bersi wants a fight for the saga." },
   :reward => { :money => 1200, :items => [[:SHELLBELL, 1]] },
-  :touches => "The Octave: Aria (2 of 8 in gym order); a verse on the Tally Mast",
+  :touches => "The Travelling Choir: Aria (2 of 8 in gym order); a verse on the Tally Mast",
   :scenes => {
     :offer => [
       { :map => "On the river steps a young woman in a wet Choir robe is sitting in the shallows up to her waist, singing a sea-shanty with the words wrong on purpose." },
       [:ARIA, :happy, "Morning! It's lovely in. The cold's just the sea saying hello."],
-      [:ARIA, :neutral, "I'm Aria. Octave. My Vaporeon, Brine, melted into the river three days ago, when it did that stutter. They do that, Vaporeon. Go to water."],
+      [:ARIA, :neutral, "I'm Aria. Travelling Choir. My Vaporeon, Brine, melted into the river three days ago, when it did that stutter. They do that, Vaporeon. Go to water."],
       [:ARIA, :sad, "It always comes back. It hasn't come back. But I can hear it. A note in the water, here and there, like it's calling from a long way down."],
       [:ARIA, :happy, "You've got young ears. Will you listen with me? Bersi says if I find it he'll carve it on the Tally Mast."],
       { :choice => "Help Aria listen for Brine?", :options => [
@@ -218,7 +218,7 @@ tr.quest(:IS_OCTAVE_DROWNED_NOTE, {
 # ZENITH - The Prize Exchange: Cadence and Snare (Jolteon), the Lowlight, Chapter 5
 #===============================================================================
 tr.quest(:ZE_OCTAVE_OFF_BEAT, {
-  :trial => :ZENITH, :title => "Off the Beat", :giver => "Grant Kiosk P-3NNY / Cadence of the Octave", :map => 181,
+  :trial => :ZENITH, :title => "Off the Beat", :giver => "Grant Kiosk P-3NNY / Cadence of the Travelling Choir", :map => 181,
   :where => "the Lowlight steps, Lumen City", :rank => 1, :points => 3, :rec_level => 39, :chapter => 5,
   :unlock => "badges >= 3", :board => true, :tags => [:octave, :data, :duel],
   :summary => "CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800.",
@@ -227,12 +227,12 @@ tr.quest(:ZE_OCTAVE_OFF_BEAT, {
               :duel => "The block stayed lit. Cadence wants to play it out properly." },
   :reward => { :money => 800, :items => [[:CELLBATTERY, 2]] },
   :outcomes => { :unknown => { :effects => "RES+1" }, :fault => { :money => 800, :effects => "MERIDIAN+1" } },
-  :touches => "The Octave: Cadence (3 of 8 in gym order); Directorate standing if you file it as a Lattice fault",
+  :touches => "The Travelling Choir: Cadence (3 of 8 in gym order); Directorate standing if you file it as a Lattice fault",
   :scenes => {
     :offer => [
       { :map => "The Lowlight steps after dark. A woman in a cut-down Choir robe drums on a stack of paint tins, fast, in fours. A Jolteon bristles beside her in time. Every fourth beat, the streetlamps on the block flicker." },
       [:CADENCE, :deadpan, "If you're from the Directorate, I've got a permit. If you're not, I haven't got a permit."],
-      [:CADENCE, :neutral, "Cadence. Octave. Yes, that Octave. The Choir pays in hymns. The Directorate pays in money. I tune their Lattice junctions on nights. Guess which one buys noodles."],
+      [:CADENCE, :neutral, "Cadence. Travelling Choir. Yes, that one. The Choir pays in hymns. The Directorate pays in money. I tune their Lattice junctions on nights. Guess which one buys noodles."],
       [:CADENCE, :sad, "Snare picks up my beat and the Lattice picks up Snare. One-two-three-four, blackout. They've posted a bounty on 'the source'. The source is me."],
       { :choice => "Help Cadence?", :options => [
           ["How do we fix it?", [
@@ -286,7 +286,7 @@ tr.quest(:ZE_OCTAVE_OFF_BEAT, {
 # OSSARIA - The Rolls of Unearthing: Sona and Noon (Espeon), the sun temple, Chapter 6
 #===============================================================================
 tr.quest(:OS_OCTAVE_NOON_BELL, {
-  :trial => :OSSARIA, :title => "The Noon Bell", :giver => "Sona of the Octave", :map => 606,
+  :trial => :OSSARIA, :title => "The Noon Bell", :giver => "Sona of the Travelling Choir", :map => 606,
   :where => "the Temple of the Noon Sun, outside Duneholt, off the Sunbleach Flats", :rank => 1, :points => 3,
   :rec_level => 43, :chapter => 6, :unlock => "badges >= 4", :board => true, :tags => [:octave, :dig, :duel],
   :summary => "Clay tablet: the old sun temple's light-shaft has filled with sand. Its keeper needs diggers. Its keeper says she knew you'd read this.",
@@ -294,12 +294,12 @@ tr.quest(:OS_OCTAVE_NOON_BELL, {
               :dig => "Dig the three sand drifts out of the temple's light-shaft.",
               :noon => "The shaft is clear. Be in the temple at noon (any time of day, not at night)." },
   :reward => { :money => 1500, :items => [[:SUNSTONE, 1]] },
-  :touches => "The Octave: Sona (4 of 8 in gym order)",
+  :touches => "The Travelling Choir: Sona (4 of 8 in gym order)",
   :scenes => {
     :offer => [
       { :map => "A round sandstone temple, half swallowed by a dune. Inside, in the gloom, a woman in Choir grey sits beside a sleeping Espeon whose forehead jewel has gone dull. She speaks before you do." },
       [:SONA, :neutral, "Yes, I'm the keeper. Yes, the sand. No, it isn't dangerous. You were going to ask all three."],
-      [:SONA, :neutral, "Sona. Of the Octave. Noon sleeps here, where the light used to fall at midday. The dune came down the shaft in the spring and the light stopped."],
+      [:SONA, :neutral, "Sona. Of the Travelling Choir. Noon sleeps here, where the light used to fall at midday. The dune came down the shaft in the spring and the light stopped."],
       [:SONA, :sad, "Its jewel has been dark for a month. It still knows when noon is. It wakes, and looks up, and goes back to sleep."],
       [:SONA, :deadpan, "You're going to say yes. I'll get the spade."],
       { :choice => "Dig out the light-shaft?", :options => [
@@ -348,7 +348,7 @@ tr.quest(:NA_OCTAVE_LAMPS_OUT, {
               :duel => "Noct wants to know if you can be trusted with the dark." },
   :reward => { :money => 1000, :items => [[:DUSKBALL, 5]] },
   :outcomes => { :truth => { :money => 1000 }, :covered => { :effects => "HOLLOW+1" } },
-  :touches => "The Octave: Noct (5 of 8 in gym order); the Gutter Book takes its cut either way",
+  :touches => "The Travelling Choir: Noct (5 of 8 in gym order); the Gutter Book takes its cut either way",
   :scenes => {
     :offer => [
       { :map => "The ferry steps on the runoff marsh. A ferryman with a pole and a grudge." },
@@ -370,7 +370,7 @@ tr.quest(:NA_OCTAVE_LAMPS_OUT, {
     :noct => [
       { :map => "The lamplighter's hut. A young man in a soot-black Choir robe, a pole with a hook, and an Umbreon with its rings glowing. Behind him, under a sail, four sleeping children." },
       [:NOCT, :neutral, "...Shh."],
-      [:NOCT, :neutral, "Noct. Octave. The lamps are mine. So is putting them out."],
+      [:NOCT, :neutral, "Noct. Travelling Choir. The lamps are mine. So is putting them out."],
       [:NOCT, :sad, "Sweetrot runners come up the crossing at night looking for lamp-runners. Kids who'll carry for them. They look where it's lit."],
       [:NOCT, :neutral, "Wick puts the lamps out when they come. Dark's the only thing down here that's free."],
       { :choice => "What do you tell the Gutter Book?", :options => [
@@ -403,7 +403,7 @@ tr.quest(:NA_OCTAVE_LAMPS_OUT, {
 # ASHKAAR - The Trial by Flames: Forte and Bellows (Flareon), the Crucible, Chapter 8
 #===============================================================================
 tr.quest(:AS_OCTAVE_TOO_LOUD, {
-  :trial => :ASHKAAR, :title => "Too Loud for the Choir", :giver => "Forte of the Octave", :map => 240,
+  :trial => :ASHKAAR, :title => "Too Loud for the Choir", :giver => "Forte of the Travelling Choir", :map => 240,
   :where => "the Crucible on the caldera rim, Cindervault", :rank => 1, :points => 3, :rec_level => 51, :chapter => 8,
   :unlock => "badges >= 6", :board => true, :tags => [:octave, :honesty, :duel],
   :summary => "Writ of Flame: a Choir singer wants a Writ. The Crucible will hear her if she brings a second.",
@@ -411,13 +411,13 @@ tr.quest(:AS_OCTAVE_TOO_LOUD, {
               :legate => "Stand as Forte's second before Legate Varra Kosk.",
               :duel => "The Legate's trial: Forte fights her own second, in the Crucible." },
   :reward => { :money => 2000, :items => [[:HEATROCK, 1]] },
-  :touches => "The Octave: Forte (6 of 8 in gym order); Ashkaar honesty (she must say who she is)",
+  :touches => "The Travelling Choir: Forte (6 of 8 in gym order); Ashkaar honesty (she must say who she is)",
   :scenes => {
     :offer => [
       { :map => "Outside the Crucible's gate a young woman in a scorched Choir robe is arguing with a herald twice her size, and winning on volume." },
       [:FORTE, :angry, "I can fight! Look at me! LOOK at me!"],
       { :map => "The herald walks away. She turns on you, still shouting, then sees your badges and stops." },
-      [:FORTE, :happy, "Oh! You're a challenger. Brilliant. Forte. Octave. That's Bellows. Bellows, say hello. Not like that. Not on fire."],
+      [:FORTE, :happy, "Oh! You're a challenger. Brilliant. Forte. Travelling Choir. That's Bellows. Bellows, say hello. Not like that. Not on fire."],
       [:FORTE, :neutral, "I want a Writ of Flame. The Legion. They won't hear a 'Choir child' without a second to stand for her. Will you stand for me?"],
       { :choice => "Stand as Forte's second?", :options => [
           ["I'll stand for you.", [{ :accept => true }, { :step => :legate }, [:FORTE, :happy, "YES. The Legate's inside. Don't let me talk."]]],
@@ -453,7 +453,7 @@ tr.quest(:AS_OCTAVE_TOO_LOUD, {
           [:KOSK, :neutral, "She won. That's also a Writ, but not for you. Come back when your second can stand."]] }
     ],
     :after => [
-      [:FORTE, :happy, "I'm a Legion recruit AND I'm in the Octave. Vesper cried. Happy crying. I think."]
+      [:FORTE, :happy, "I'm a Legion recruit AND I'm in the Choir. Vesper cried. Happy crying. I think."]
     ]
   }
 })
@@ -462,7 +462,7 @@ tr.quest(:AS_OCTAVE_TOO_LOUD, {
 # ANTUMBRA - The Rite of Reflection: Lento and Hush (Glaceon), the Mirror Mere, Chapter 13
 #===============================================================================
 tr.quest(:AN_OCTAVE_STILL_WATER, {
-  :trial => :ANTUMBRA, :title => "The Still Water", :giver => "Lento of the Octave (the Rite, read at Glassmere)", :map => 742,
+  :trial => :ANTUMBRA, :title => "The Still Water", :giver => "Lento of the Choir of Glass (the Rite, read at Glassmere)", :map => 742,
   :where => "the frozen Mirror Mere, past Glassmere", :rank => 1, :points => 4, :rec_level => 69, :chapter => 13,
   :unlock => "badges >= 11", :board => true, :tags => [:octave, :inverse, :duel],
   :summary => "Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer won't leave the ice. Her reflection is under it.",
@@ -470,12 +470,12 @@ tr.quest(:AN_OCTAVE_STILL_WATER, {
               :cracks => "Lector Saffi: in Antumbra you free a thing by holding it backwards. Walk the three cracks in the ice from their ends to their starts.",
               :duel => "The ice is thin and Lento is ready to let go." },
   :reward => { :money => 4000, :items => [[:MIRRORHERB, 1]] },
-  :touches => "The Octave: Lento (7 of 8 in gym order); the Rite of Reflection",
+  :touches => "The Travelling Choir: Lento (7 of 8 in gym order); the Rite of Reflection",
   :scenes => {
     :offer => [
       { :map => "The Mirror Mere, frozen white in high summer. In the middle of the ice a woman in Choir grey stands perfectly still beside a Glaceon. Under the ice, her reflection stands upside down, beating softly on it." },
       [:LENTO, :neutral, "Hello. Hello."],
-      [:LENTO, :neutral, "I'm Lento. Lento. Of the Octave. I say things twice. Once for me, once for her. Habit. Habit."],
+      [:LENTO, :neutral, "I'm Lento. Lento. Of the Choir of Glass. I say things twice. Once for me, once for her. Habit. Habit."],
       [:LENTO, :sad, "Reflections wander here. Mine wanted to go. Hush froze the mere so she couldn't. I didn't ask it to. I didn't ask it not to."],
       [:LENTO, :sad, "Now she's under there and I'm up here, and neither of us can leave. Slowly, slowly, I've noticed this is worse."],
       { :choice => "Help Lento?", :options => [
@@ -517,14 +517,14 @@ tr.quest(:AN_OCTAVE_STILL_WATER, {
 # CROWNHAVEN - The Hall of Petitions: Carol and Ribbon (Sylveon), Chapter 20, always last
 #===============================================================================
 tr.quest(:CR_OCTAVE_NINTH_VERSE, {
-  :trial => :CROWNHAVEN, :title => "The Ninth Verse", :giver => "Carol of the Octave", :map => 489,
+  :trial => :CROWNHAVEN, :title => "The Ninth Verse", :giver => "Carol of the Travelling Choir", :map => 489,
   :where => "the Glassfall Memorial Garden, Crownhaven", :rank => 1, :points => 4, :rec_level => 92, :chapter => 19,
   :unlock => "badges >= 18 && octave_helped >= 7 && choice(:ch12_ruin_ponr) != :ruin", :board => true, :tags => [:octave, :story, :duel],
   :summary => "Petition, sealed in eight waxes: a singer is writing the Octave's Festival song and needs someone who has met them all.",
   :steps => { :ask => "Tell Carol about the other seven singers of the Octave.",
               :duel => "Carol has every verse but the one in the middle, where the fight goes." },
   :reward => { :money => 6000, :items => [[:PPUP, 3]] },
-  :touches => "The Octave: Carol (always 8 of 8); she sends for Vesper",
+  :touches => "The Travelling Choir: Carol (always 8 of 8); she sends for Vesper",
   :scenes => {
     :not_yet => [
       { :map => "Among the glass figures of the Memorial Garden a young woman in Choir white is writing on a slate, with a Sylveon's ribbons wrapped round her wrist." },

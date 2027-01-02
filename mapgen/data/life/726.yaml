@@ -12,7 +12,7 @@
 - {who: ILLUMISE, at: [24, 29], does: flies, path: [[21, 27], [24, 29]], face: left, shy: 3, why: "isn't jealous"}
 - {who: MINCCINO, at: [24, 27], does: stands, path: [], face: left, shy: 3, why: "does the glass.  Nobody asked"}
 - {who: WATCHOG, at: [34, 25], does: stands, path: [], face: left, shy: 3, why: "looks where the lamp looks"}
-- {who: PATRAT, at: [32, 26], does: stands, path: [], face: left, shy: 3, why: "looks where he looks"}
+- {who: PATRAT, at: [33, 27], does: stands, path: [], face: left, shy: 3, why: "looks where he looks"}
 - {who: SOLROCK, at: [40, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "has the sun floor till noon"}
 - {who: LUNATONE, at: [43, 9], does: stands, path: [], face: left, shy: 3, turns: false, why: "has it after"}
 - {who: GLISCOR, at: [24, 15], does: sleeps, path: [], face: right, shy: 3, why: "on the lip of it.  Taught them both, and look"}
