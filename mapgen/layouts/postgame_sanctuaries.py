@@ -515,7 +515,7 @@ def build_900():
     dive_guide_rb = (
         'pbMessage(_INTL("Bathysphere Diver: Look down into that indigo trench — three sunken drop-offs lead straight to the Hallow Strait Seabed."))\n'
         'pbMessage(_INTL("Bathysphere Diver: You can Surf out and use Dive anywhere over the dark trenches, or take my diving bell straight down to the sunken cathedral."))\n'
-        'if pbConfirmMessage(_INTL("Descend in the diving bell to the Hallow Strait Seabed (901)?"))\n'
+        'if pbConfirmMessage(_INTL("Descend in the diving bell to the Hallow Strait Seabed?"))\n'
         '  pbSEPlay("Door enter", 80, 100)\n'
         '  pbFadeOutIn do\n'
         '    $PokemonGlobal.surfing = false if $PokemonGlobal\n'
@@ -1664,7 +1664,7 @@ def build_910():
         '  pbWait(0.4)\n'
         '  pbMessage(_INTL("At the apex of the inverted labyrinth, Giratina hovers in its true Origin Forme before the luminous Prism Core. Along its flank, the three-hundred-year wound in the Glass still pulses violet."))\n'
         '  pbMessage(_INTL("It does not roar. It lowers its golden crest and turns the entire Core upside-down — inviting you to close what it could not mend alone."))\n'
-        '  if pbConfirmMessage(_INTL("Challenge Giratina (Origin Forme, Lv. 98, :INVERSE, catchable on last bar)?"))\n'
+        '  if pbConfirmMessage(_INTL("Challenge Giratina (Origin Forme, Lv. 98, Inverse Field, catchable on last bar)?"))\n'
         '    res = nil\n'
         '    if defined?(Prismfall::EventMons) && Prismfall::EventMons.exists?(:PG_GIRATINA)\n'
         '      res = Prismfall::EventMons.battle(:PG_GIRATINA)\n'

@@ -874,7 +874,7 @@ def build_310():
     E.append(_make_npc('Lake Hall Gym Guide', (7, 14), 'NPC 20', 'right', [
         "Gym Guide: Yo, Champ in the making! Welcome to Rimeholt Lake Hall — Warden Anja Sorrel's Frozen Lake Gym!",
         "Gym Guide: Step onto the cyan lake ice and you'll slide straight until a rock, wall, or dry plank stops you. Watch for frost cracks: they hold ONCE, and drop you on the second pass!",
-        "Gym Guide: Anja battles with Ice-type powerhouses on the :FROZEN_LAKE field — Fire, Fighting, Rock, and Steel moves crack her defenses wide open!",
+        "Gym Guide: Anja battles with Ice-type powerhouses on the Frozen Lake field — Fire, Fighting, Rock, and Steel moves crack her defenses wide open!",
     ]))
 
     # Anja's Net-Mender (South Foyer east, dry planks — canonical line after any fall + boathouse crack refreeze!)
@@ -1493,7 +1493,7 @@ def build_313():
         }],
     })
     E.append(_sign('Boathouse Shortcut Sign', (15, 12),
-                   "BOATHOUSE SHORTCUT — Step onto the glowing frost-rune pad to the right to return straight to the Gym Entrance (310)!"))
+                   "BOATHOUSE SHORTCUT — Step onto the glowing frost-rune pad to the right to return straight to the Gym Entrance!"))
 
     # WARDEN ANJA SORREL (story/30_SCRIPT_CH11.md:240-263 — Single Battle on :FROZEN_LAKE, Badge 10 + TM13!)
     anja_battle_ruby = (

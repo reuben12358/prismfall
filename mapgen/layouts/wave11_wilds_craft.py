@@ -68,16 +68,16 @@ _HEAD_CACHE = None
 def _upgrade_wave11_events(mid, events):
     """Apply Narration Wave 5 SE/flash/cry upgrades to 524 & 525 (exact event names/coords/switches preserved)."""
     subs = {
-        "(A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.)": [
+        "A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.": [
             {'script': 'pfm_flash(180, 225, 255, 10, 110)'},
             "A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.",
         ],
-        "(She steps into the pond's reflection and is gone. One pink ribbon floats on the water.)": [
+        "She steps into the pond's reflection and is gone. One pink ribbon floats on the water.": [
             {'se': 'Anim/Water1'},
             {'script': 'pfm_flash(210, 235, 255, 12, 150)'},
             "She steps into the pond's reflection and is gone. One pink ribbon floats on the water.",
         ],
-        "(A pink-haired girl is crouched in front of a Caterpie, bowing to it.)": [
+        "A pink-haired girl is crouched in front of a Caterpie, bowing to it.": [
             {'script': 'Pokemon.play_cry(:CATERPIE) rescue nil'},
             "A pink-haired girl is crouched in front of a Caterpie, bowing to it.",
         ],

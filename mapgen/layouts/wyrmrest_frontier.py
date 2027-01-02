@@ -221,8 +221,8 @@ def build_872():
     # Solid Ridge Signposts
     CC._place_signpost(
         r, E, sign_bases, 'Wyrmspine West Sign', 9, 46,
-        "THE WYRMSPINE — Ashkaar's Dragon Ridge Highway (:DRAGONS_DEN).\n"
-        "West: Thornwatch (870)  |  North Spine Crest: Wyrmrest's Last Gate (460).",
+        "THE WYRMSPINE — Ashkaar's Dragon Ridge Highway (Dragon's Den).\n"
+        "West: Thornwatch  |  North Spine Crest: Wyrmrest's Last Gate.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Hot Spring Ledge Sign', 41, 45,
@@ -230,7 +230,7 @@ def build_872():
     )
     CC._place_signpost(
         r, E, sign_bases, 'Wyrmrest Last Gate Sign', 71, 6,
-        "NORTH: WYRMREST (460) — The Last Gate of Ashkaar. Warden Sigrun Ashfall awaits.\n"
+        "NORTH: WYRMREST — The Last Gate of Ashkaar. Warden Sigrun Ashfall awaits.\n"
         "'Say true or say nothing.'",
     )
 
@@ -305,7 +305,7 @@ def build_872():
         'else\n'
         '  Pokemon.play_cry(:TURTONATOR, 0, 90, 100) rescue nil\n'
         '  pbMessage(_INTL("A massive Turtonator sleeps half-submerged in the steaming hot spring, tendrils of pale steam curling off its armoured shell!"))\n'
-        '  if pbConfirmMessage(_INTL("Challenge Turtonator \\"Ember\\" (Lv. 80) on :DRAGONS_DEN?"))\n'
+        '  if pbConfirmMessage(_INTL("Challenge Turtonator \\"Ember\\" (Lv. 80) on Dragon\'s Den?"))\n'
         '    setBattleRule("field", :DRAGONS_DEN)\n'
         '    WildBattle.start(:TURTONATOR, 80)\n'
         f'    $game_switches[{S_872_TURTONATOR}] = true\n'
@@ -779,7 +779,7 @@ def build_865():
         '  ]\n'
         '  low_res = defined?(pf_resonance) && pf_resonance <= -2\n'
         '  opts.insert(3, _INTL("I\'m going to end it. All of it.")) if low_res\n'
-        '  ch = pbMessage(_INTL("(The white fire leans forward, waiting for your oath.)"), opts, opts.length)\n'
+        '  ch = pbMessage(_INTL("The white fire leans forward, waiting for your oath."), opts, opts.length)\n'
         '  liar_idx = low_res ? 4 : 3\n'
         '  if ch == liar_idx\n'
         '    pbSEPlay("Anim/Fire4", 95, 85) rescue nil\n'
@@ -818,7 +818,7 @@ def build_865():
         '  pbSEPlay("Anim/Fire2", 85, 105) rescue nil\n'
         '  $game_screen.start_flash(Color.new(255, 252, 245, 180), 16) rescue nil\n'
         '  pbMessage(_INTL("Pure white fire surges around the altar — Reshiram unfolds its radiant wings above the Draco Brazier, weighing the truth of your oath!"))\n'
-        '  if pbConfirmMessage(_INTL("Face Reshiram\'s White-Flame Trial on :DRAGONS_DEN?"))\n'
+        '  if pbConfirmMessage(_INTL("Face Reshiram\'s White-Flame Trial on Dragon\'s Den?"))\n'
         '    Pokemon.play_cry(:RESHIRAM, 0, 100, 100) rescue nil\n'
         '    $game_screen.start_shake(6, 6, 18) rescue nil\n'
         '    pf_won = if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n'
@@ -877,13 +877,13 @@ def build_865():
         f'if !$game_switches[{S_CH19_OATH}]\n'
         '  pbMessage(_INTL("\\\\pf[SIGRUN,neutral]Sigrun: Step up to the White-Flame Draco Brazier between us and speak your oath aloud. Say true or say nothing."))\n'
         f'elsif !$game_switches[{S_CH19_RESHIRAM}]\n'
-        '  opts = [_INTL("Ask about Reshiram"), _INTL("Fly back to Wyrmrest (460)")]\n'
+        '  opts = [_INTL("Ask about Reshiram"), _INTL("Fly back to Wyrmrest")]\n'
         '  has_930 = pbRgssExists?("Data/Map930.rxdata")\n'
-        '  opts.push(_INTL("Fly to the Bone-Carters\' Camp (930)")) if has_930\n'
+        '  opts.push(_INTL("Fly to the Bone-Carters\' Camp")) if has_930\n'
         '  opts.push(_INTL("Stay in the Depths"))\n'
         '  c = pbMessage(_INTL("\\\\pf[SIGRUN,neutral]Sigrun: Your oath woke the Light Stone\'s flame. Speak to the brazier — or ride Dreamwing back up when you\'re ready."), opts, opts.length)\n'
         '  if c == 0\n'
-        '    pbMessage(_INTL("\\\\pf[SIGRUN,neutral]Sigrun: Reshiram only weighs those who have spoken truth into the brazier. Bring Fairy, Ground, Rock, or Dragon answers — :DRAGONS_DEN fuels its white fire!"))\n'
+        '    pbMessage(_INTL("\\\\pf[SIGRUN,neutral]Sigrun: Reshiram only weighs those who have spoken truth into the brazier. Bring Fairy, Ground, Rock, or Dragon answers — Dragon\'s Den fuels its white fire!"))\n'
         '  elsif c == 1\n'
         '    Pokemon.play_cry(:SALAMENCE, 0, 85, 100) rescue nil\n'
         '    pbFadeOutIn do\n'
@@ -905,7 +905,7 @@ def build_865():
         '  end\n'
         'else\n'
         '  pbMessage(_INTL("\\\\pf[SIGRUN,happy]Sigrun: Reshiram already flew north for Crownhaven. Meet me inside Wyrmrest\'s Weighing Hall for your eighteenth Seal!"))\n'
-        '  if pbConfirmMessage(_INTL("Ride Dreamwing straight back to Wyrmrest (460)?"))\n'
+        '  if pbConfirmMessage(_INTL("Ride Dreamwing straight back to Wyrmrest?"))\n'
         '    Pokemon.play_cry(:SALAMENCE, 0, 85, 100) rescue nil\n'
         '    pbFadeOutIn do\n'
         '      $game_temp.player_new_map_id = 460\n'
@@ -1066,12 +1066,12 @@ def build_868():
     # Solid Canyon Signposts
     CC._place_signpost(
         r, E, sign_bases, 'Rainbow Scar South Sign', 25, 33,
-        "THE RAINBOW SCAR — Gloaming Fairy Imprint Bleed Zone (:RAINBOW).\n"
-        "South: Wyrmrest NW Arch (460)  |  West Canyon: Dominar's Toll (892) & Pilgrim Road to Crownhaven.",
+        "THE RAINBOW SCAR — Gloaming Fairy Imprint Bleed Zone (Rainbow).\n"
+        "South: Wyrmrest NW Arch  |  West Canyon: Dominar's Toll & Pilgrim Road to Crownhaven.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Pilgrim Road West Sign', 6, 14,
-        "WEST: DOMINAR'S TOLL (892) — Ashkaar's border toll-gate on Road 19: The Pilgrim Road to Crownhaven.",
+        "WEST: DOMINAR'S TOLL — Ashkaar's border toll-gate on Road 19: The Pilgrim Road to Crownhaven.",
     )
 
     open_868 = (
@@ -1133,7 +1133,7 @@ def build_868():
                 'through': True,
                 'commands': CC._guarded_transfer(
                     892, 93, 49, 'left',
-                    "PILGRIM ROAD THRESHOLD — Beyond the Rainbow Scar lies Dominar's Toll (892) and the Pilgrim Road to Crownhaven.",
+                    "PILGRIM ROAD THRESHOLD — Beyond the Rainbow Scar lies Dominar's Toll and the Pilgrim Road to Crownhaven.",
                     se='Door exit',
                 ),
             }],
@@ -1195,10 +1195,10 @@ def build_868():
     E.append(PA._healer_npc(
         'Prism-Bleed Scholar', (28, 8), 'NPC 14', 'down',
         "Prism Scholar: Gloaming's Fairy Imprint spilled north right over Wyrmrest's rim and fractured into all eighteen colours! Care to steady your team in the prism light?",
-        "Prism Scholar: Radiant and restored! Walk west through the crystal gap to reach Dominar's Toll (892) and Crownhaven's Pilgrim Road.",
+        "Prism Scholar: Radiant and restored! Walk west through the crystal gap to reach Dominar's Toll and Crownhaven's Pilgrim Road.",
     ))
     E.append(CC._make_npc('Sylveon Watcher', (14, 18), 'trainer_AROMALADY', 'right', [
-        "Prism Watcher: Rare Sylveon, Togekiss, Florges, and Alcremie dance through the rainbow-bloom clearings here — they love the :RAINBOW field!",
+        "Prism Watcher: Rare Sylveon, Togekiss, Florges, and Alcremie dance through the rainbow-bloom clearings here — they love the Rainbow field!",
     ]))
     E.append({
         'type': 'event', 'name': 'Scar Sylveon', 'at': [15, 18],

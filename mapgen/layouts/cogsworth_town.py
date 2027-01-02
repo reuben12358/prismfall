@@ -1040,7 +1040,7 @@ def build_400():
     )
     _place_signpost(
         r, E, sign_bases, 'Brink Gate Sign', 41, 69,
-        "SOUTH GATE — THE BRINK (832) & THE HANGING STAIR TO NADIR. Watch the plateau rail in high wind.",
+        "SOUTH GATE — THE BRINK & THE HANGING STAIR TO NADIR. Watch the plateau rail in high wind.",
     )
 
     # ---- 6. Canonical Ch16 Story Events, Guarded Exits, Quests, NPCs & Trainers ----
@@ -2022,7 +2022,7 @@ def build_403():
     mega_ruby = (
         'if $game_self_switches[[403, @event_id, "A"]]\n'
         '  pbMessage(_INTL("The alloy sorting crate sits open and empty at the end of the conveyor line."))\n'
-        'elsif $player && $player.badge_count >= 14 && !$bag.has?(:METAGROSSITE)\n'
+        'elsif $player && $player.badge_count >= 17 && !$bag.has?(:METAGROSSITE)\n'
         '  got = if defined?(pf_mega_stone)\n'
         '    pf_mega_stone(:METAGROSSITE, "Riding out on the calibrated alloy crate at the end of Strade Works\' sorting line: a cold chrome-and-sapphire Mega Stone!")\n'
         '  else\n'
@@ -2038,7 +2038,7 @@ def build_403():
         '  $game_map.need_refresh = true\n'
         '  pbMessage(_INTL("You already recovered the Metagrossite from this sorting crate."))\n'
         'else\n'
-        '  pbMessage(_INTL("A heavy magnetic seal locks the crate\'s Mega Stone compartment — requires 14 Warden Badges to unlock."))\n'
+        '  pbMessage(_INTL("A heavy magnetic seal locks the crate\'s Mega Stone compartment — requires 17 Warden Badges to unlock."))\n'
         'end'
     )
     E.append({
@@ -2075,7 +2075,7 @@ def build_403():
             'through': True,
             'commands': _guarded_transfer(
                 404, 15, 22, 'up',
-                "CASTING FLOOR BULKHEAD (404) — Molten steel channels roar behind the blast seal. Beyond lie Director Marchetti, Doctor Quent, the Arbiter Drafting Vault, and the Engine Core.",
+                "CASTING FLOOR BULKHEAD — Molten steel channels roar behind the blast seal. Beyond lie Director Marchetti, Doctor Quent, the Arbiter Drafting Vault, and the Engine Core.",
                 se='Door enter',
             ),
         }],
@@ -2090,7 +2090,7 @@ def build_403():
                 "MERIDIAN DISPATCH TERMINAL — ENCRYPTED MEMO (DIRECTORATE EYES ONLY):",
                 "\"1. Arbiter Ring Assembly (18 Locks): final calibration blueprints stored in Drafting Vault 405.\"",
                 "\"2. Operation Clear Air: grey-coat squads staging at Nadir lifts for Mirefen and Underveil sweep at 01:00.\"",
-                "(A scribbled post-it tucked beneath the keyboard in shaky pencil: 'Warn Corvin's boy at the Infirmary — they have a list.')",
+                "A scribbled post-it tucked beneath the keyboard in shaky pencil: 'Warn Corvin's boy at the Infirmary — they have a list.'",
             ],
         }],
     })

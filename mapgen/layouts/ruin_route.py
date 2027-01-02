@@ -1005,7 +1005,7 @@ def build_961():
         '  pbWait(0.4)\n'
         '  pbMessage(_INTL("Beneath the twelve-foot canopy of vitrified boughs, crimson-violet fissures pulse like a heartbeat. Inside the glass trunk, six golden ribs coil in shadow."))\n'
         '  pbMessage(_INTL("\\\\pf[REFLECTION,neutral]Reflection: The Origin Trial remembers how we fought. It watches your hand — whether you can stop striking when the glass cracks."))\n'
-        '  if pbConfirmMessage(_INTL("Touch the vitrified trunk and enter Giratina\'s Restraint Trial (Origin Forme, :INVERSE)?"))\n'
+        '  if pbConfirmMessage(_INTL("Touch the vitrified trunk and enter Giratina\'s Restraint Trial (Origin Forme, Inverse Field)?"))\n'
         '    if defined?(Prismfall::Bosses) && Prismfall::Bosses.exists?(:GIRATINA_ORIGIN_TRIAL)\n'
         '      if Prismfall::Bosses.wild_battle(:GIRATINA_ORIGIN_TRIAL)\n'
         '        res = (Prismfall::Bosses.last_result[:result] rescue nil)\n'

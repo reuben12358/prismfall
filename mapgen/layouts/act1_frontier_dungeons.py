@@ -762,11 +762,13 @@ def build_585():
         {'type': 'warp', 'name': 'To Voltaic Sluiceworks', 'at': [1, 20],
          'link': 'SLUICE_TURB', 'arrive': [2, 20, 'right'], 'se': 'Door exit'},
         {'type': 'event', 'name': 'Wild Rotom', 'at': [15, 6], 'pages': [
+            {'commands': []},
             {'graphic': {'sprite': 'Followers/ROTOM', 'dir': 'down'}, 'trigger': 'action',
              'step_anime': True, 'commands': [
+                 {'comment': 'Condition: badges >= 8'},
                  {'se': 'Cries/ROTOM'},
-                 'The old Meridian control desk crackles violet — a grinning Rotom bursts straight out of the dead voltmeter!',
-                 {'script': 'setBattleRule("field", :SCRAPYARD)\nWildBattle.start(:ROTOM, 25)'},
+                 'The old Conduit control desk crackles violet — a grinning Rotom bursts straight out of the dead voltmeter!',
+                 {'script': 'setBattleRule("field", :SCRAPYARD)\nWildBattle.start(:ROTOM, 58) if $player.badge_count >= 8'},
                  {'selfswitch': ['A', True]},
              ]},
             {'cond': {'self': 'A'}, 'commands': []},

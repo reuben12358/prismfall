@@ -1529,7 +1529,7 @@ def build_590():
                     'You prop the Ice-Bound Satchel against the roaring brass boiler. Meltwater hisses and drips for a long time until the clasp pops free.',
                     {'script': 'pfm_take(:ICEBOUNDSATCHEL)\npfm_item(:HEATCONTRACT, 1, "HEAT CONTRACT (DRAFT)")'},
                     'HEAT CONTRACT (DRAFT): "MERIDIAN CONCORD — HEAT SUPPLY CONTRACT 7-B (DRAFT). Party B: the Dominion of Ashkaar. Terms identical to Contract 7 (Isenmar)." Penciled in the margin: "Don\'t let the Thane see B."',
-                    'Union Steward Gunnhild: (reading over your shoulder) Contract Seven. That\'s ours. That\'s what keeps Rimeholt\'s children warm.',
+                    'Union Steward Gunnhild: Contract Seven. That\'s ours. That\'s what keeps Rimeholt\'s children warm.',
                     'Union Steward Gunnhild: And this is the same contract. Word for word. For Ashkaar. They\'re selling the same fire to both of them.',
                     'Union Steward Gunnhild: Keep that. Don\'t show it to an Isenmar man with a drink in him. Or an Ashkaar man with a sword. Or anybody, really.',
                 ], 'else': [
@@ -2169,7 +2169,7 @@ def build_595():
                     {'se': 'Anim/HealBell'},
                     'Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you\'re only hearing it now.',
                     {'wait': 40},
-                    {'choices': ['(Read Mum\'s letter.)', '(Look at the wall.)'], 'cancel': 2, 'branches': [
+                    {'choices': ['Read Mum\'s letter.', 'Look at the wall.'], 'cancel': 2, 'branches': [
                         ['"...Don\'t let anyone scan you. Don\'t go to Crownhaven. I\'m sorry I never told you why..."\nYou read the line twice. You fold the letter away.'],
                         ['You look at it for a long time. It doesn\'t look back. You\'re nearly sure.'],
                     ]},

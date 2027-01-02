@@ -800,7 +800,7 @@ def build_320():
     ]))
     E.append(_make_npc('Directorate Officer', (23, 41), 'NPC 26', 'left', [
         "Directorate Officer: Curfew begins at 21:00 sharp. Stay off the mooring gantries after the nine-bell.",
-        "(A narrow band of steel sits on his wrist, set with a bead of cloudy Lattice-glass.)",
+        "A narrow band of steel sits on his wrist, set with a bead of cloudy Lattice-glass.",
     ]))
     E.append(_make_npc('Gale Post Courier', (29, 20), 'NPC 14', 'down', [
         "Courier: Gale Post Hall is right behind me! If you're looking for Warden Odessa — or a grey-haired woman sorting mail very badly — step right inside.",

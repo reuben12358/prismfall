@@ -450,7 +450,7 @@ def build_764():
     E.append(P6A._follower('Stairwell Mawile', (29, 12), 'MAWILE', 'left',
                            'A poised Mawile stands watch beside the stairwell descending toward the Amethyst Core!'))
     E.append(P6A._sign('Geode Hollow 1F Survey Plaque', (21, 45),
-                       "GEODE HOLLOW 1F (Ossaria, :CRYSTAL_CAVERN).\n↓ Spinefall Gorge (761) · ↑ Deep Amethyst Core B1F (765)\n'Resonate West Quartz, then East Tourmaline, to part the crystal seams.'"))
+                       "GEODE HOLLOW 1F (Ossaria, Crystal Cavern).\n↓ Spinefall Gorge · ↑ Deep Amethyst Core B1F\n'Resonate West Quartz, then East Tourmaline, to part the crystal seams.'"))
     E.append(P6A._item_ball((14, 32), 'LIGHTCLAY'))
     E.append(P6A._item_ball((44, 33), 'DUSKBALL'))
     E.append(P6A._hidden_item((19, 15), 'STARPIECE'))
@@ -752,7 +752,7 @@ def build_765():
     E.append(P6A._follower('Amethyst Aggron', (11, 29), 'AGGRON', 'down',
                            'A massive Aggron stands guard along the West Amethyst Gallery, its steel plates catching violet light!'))
     E.append(P6A._sign('Geode Hollow B1F Plaque', (23, 46),
-                       "GEODE HOLLOW B1F — THE AMETHYST CORE (:CRYSTAL_CAVERN).\n↓ Ascend to Geode Hollow 1F (764)\n'Align Amethyst (West) -> Sapphire (East) -> Emerald (North) to open the Core.'"))
+                       "GEODE HOLLOW B1F — THE AMETHYST CORE (Crystal Cavern).\n↓ Ascend to Geode Hollow 1F\n'Align Amethyst (West) -> Sapphire (East) -> Emerald (North) to open the Core.'"))
     E.append(P6A._item_ball((8, 39), 'MOONSTONE'))
     E.append(P6A._item_ball((45, 39), 'MAXELIXIR'))
     E.append(P6A._hidden_item((34, 11), 'STARPIECE'))
@@ -1014,11 +1014,11 @@ def build_772():
     E.append(P6A._follower('Shadow Zoroark', (24, 54), 'ZOROARK', 'right',
                            'A sleek Zoroark watches the countdown milestones with bright knowing eyes.'))
     E.append(P6A._sign('North Vigil Gate Sign', (38, 11),
-                       "YESTERDAY'S ROAD (Antumbra, :INVERSE).\n↑ Vigil & The Grave Glass (770) · → The Dreaming Quarter (768) · ↓ Lucent (340)"))
+                       "YESTERDAY'S ROAD (Antumbra, Inverse Field).\n↑ Vigil & The Grave Glass · → The Dreaming Quarter · ↓ Lucent"))
     E.append(P6A._sign('Dreaming Quarter Arch Sign', (58, 28),
-                       "EAST BLEED ARCH → THE DREAMING QUARTER (768).\n'Where unfinished memories gather beside Cragholm's rim.'"))
+                       "EAST BLEED ARCH → THE DREAMING QUARTER.\n'Where unfinished memories gather beside Cragholm's rim.'"))
     E.append(P6A._sign('South Lucent Gate Sign', (38, 59),
-                       "SOUTH COACHWAY → LUCENT, ATHENAEUM QUARTER (340).\n'Keep your Synod receipt until before you left.'"))
+                       "SOUTH COACHWAY → LUCENT, ATHENAEUM QUARTER.\n'Keep your Synod receipt until before you left.'"))
     E.append(P6A._item_ball((21, 33), 'SHADOWBALL' if False else 'DUSKBALL'))
     E.append(P6A._item_ball((49, 53), 'MAXPOTION'))
     E.append(P6A._hidden_item((47, 11), 'LAGGINGTAIL'))

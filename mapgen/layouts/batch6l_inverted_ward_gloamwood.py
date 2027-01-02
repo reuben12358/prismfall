@@ -664,7 +664,7 @@ def build_841():
                  'commands': ['Thornguard Sentry: Prince Caedmon\'s Forest Compact seals the Gloamwood road. Speak to Captain Rowe.']},
                 {'cond': {'switch': S_THORNGUARD_GLOAMING}, 'graphic': {'sprite': 'trainer_THORNGUARD', 'dir': 'down'},
                  'trigger': 'action', 'move': 'fixed',
-                 'commands': ['Thornguard Sentry: (quietly) When Warden Celestine speaks, even the Crown\'s writ folds itself up.']},
+                 'commands': ['Thornguard Sentry: When Warden Celestine speaks, even the Crown\'s writ folds itself up.']},
             ],
         })
     E.append({
@@ -716,7 +716,7 @@ def build_841():
         f'if $game_switches[{S_POSTGAME_A}] && $game_switches[{S_POSTGAME_B}] && defined?(pf_trial_talk) && (Prismfall::Trials::Talk.exists?(:PG_STONE_NORTH) rescue false)\n'
         '  pf_trial_talk(:PG_STONE_NORTH)\n'
         'else\n'
-        '  pbMessage(_INTL("(Elowen\'s ancient North Border Stone stands furred in silver twilight moss. Carved into its eastern face is a tiny smiling mask — older than any Compact.)"))\n'
+        '  pbMessage(_INTL("Elowen\'s ancient North Border Stone stands furred in silver twilight moss. Carved into its eastern face is a tiny smiling mask — older than any Compact."))\n'
         'end'
     )
     E.append({
@@ -730,7 +730,7 @@ def build_841():
         '  pbMessage(_INTL("Every shadow across this quiet sundial clearing falls one full hour deeper into twilight than the woods outside."))\n'
         'else\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(You step into a hushed clearing ringed with lantern-flowers. The carved sundial\'s shadow lies exactly one hour later than the sky above the Gloamwood Verge!)"))\n'
+        '  pbMessage(_INTL("You step into a hushed clearing ringed with lantern-flowers. The carved sundial\'s shadow lies exactly one hour later than the sky above the Gloamwood Verge!"))\n'
         '  pbMessage(_INTL("Resting warm in the hour-later shadow beside the gnomon are twilight keepsakes!"))\n'
         '  pbReceiveItem(:DUSKSTONE)\n'
         '  pbReceiveItem(:SPELLTAG)\n'
@@ -776,11 +776,11 @@ def build_841():
 
     # Signs & Collectibles
     E.append(P6A._sign('West Mothwell Sign', (7, 23),
-                       "THE GLOAMWOOD VERGE (Elowen, :SILKWOOD).\n← Mothwell (850) · ↑ Border Stone & Knight's Barrow · ↓ Thornguard Checkpoint -> Gloaming (440)"))
+                       "THE GLOAMWOOD VERGE (Elowen, Silkwood).\n← Mothwell · ↑ Border Stone & Knight's Barrow · ↓ Thornguard Checkpoint -> Gloaming"))
     E.append(P6A._sign('Checkpoint Writ Sign', (30, 39),
                        "THORNGUARD CHECKPOINT — Closed to Festival traffic by order of Prince Caedmon under the Forest Compact."))
     E.append(P6A._sign('East Gloaming Sign', (65, 63),
-                       "→ GLOAMING (440, :FAIRY_TALE).\nIn Gloaming, nobody can lie — and always ask the price before you say yes."))
+                       "→ GLOAMING (440, Fairy Tale).\nIn Gloaming, nobody can lie — and always ask the price before you say yes."))
     E.append(P6A._item_ball((49, 34), 'MIRACLESEED'))
     E.append(P6A._item_ball((59, 71), 'BIGROOT'))
     E.append(P6A._hidden_item((14, 34), 'FAIRYGEM'))

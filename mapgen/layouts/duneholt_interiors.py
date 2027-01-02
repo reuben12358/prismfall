@@ -664,7 +664,21 @@ FOSSIL_REVIVAL_RUBY = r'''fossils = [
   [:SAILFOSSIL,  :AMAURA,     "Sail Fossil"]
 ]
 found = fossils.select { |it, _sp, _nm| $bag.has?(it) rescue false }
-if found.empty?
+# each line comes at its strength floor (story_zzz_strength_floors.py, design/line_floors.json)
+wait = { :DOMEFOSSIL => 8, :HELIXFOSSIL => 8, :JAWFOSSIL => 8, :OLDAMBER => 12, :PLUMEFOSSIL => 4, :ROOTFOSSIL => 8 }
+waiting = found.select { |it, _sp, _nm| $player.badge_count < (wait[it] || 0) }
+found = found - waiting
+words = { 4 => "four", 8 => "eight", 12 => "twelve", 16 => "sixteen" }
+waiting.each do |it, _sp, nm|
+  if it == :OLDAMBER
+    pbMessage(_INTL("Fossil Tech: Old Amber! Sahar does the amber revivals herself, and she says not until you've got {1} Warden Seals. The last thing that came out of amber bit an apprentice.", words[wait[it]] || wait[it].to_s))
+  else
+    pbMessage(_INTL("Fossil Tech: A {1}! Sahar says that one waits till you've {2} Warden Seals. The rig isn't rated for anything that bites that hard.", nm, words[wait[it]] || wait[it].to_s))
+  end
+end
+if found.empty? && !waiting.empty?
+  # nothing else to revive yet
+elsif found.empty?
   pbMessage(_INTL("Fossil Tech: Bring me any fossil or Old Amber from Ossaria's sands or mines, and our revival rig will wake it up!"))
 else
   cmds = found.map { |_it, _sp, nm| nm } + [_INTL("Never mind")]

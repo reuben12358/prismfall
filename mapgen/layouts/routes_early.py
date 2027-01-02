@@ -111,7 +111,7 @@ def build_527():
     # ---- events
     J = lambda e, t: P('JUNO', e, t)
     r.add(sign((136, 21), 'Road sign', "LACECLIFF WALK - The Strand Road. -> The Ferrymen's Mile - <- Marram Down & Saltmere.\nThe arches are older than the Accord. Please do not improve them."),
-          once('The Lace Arches', arches[0], ['(Chalk cliffs worn by the sea into arches as fine as lace. The path goes through three of them.)',
+          once('The Lace Arches', arches[0], ['Chalk cliffs worn by the sea into arches as fine as lace. The path goes through three of them.',
                J('happy', 'The Briarwick weavers copy these cliffs for their lace. Not the other way round. The sea did it first.'),
                J('happy', "The sea does most things first. It's very annoying of it.")]),
           trainer((104, 46), 'FISHERMAN', 'Bryn', "The strait's closed and the fish haven't been told.", 'The fish win again.', d='left'),
@@ -131,7 +131,7 @@ def build_527():
               J('happy', "Sit! You have to sit! It's the Lacemakers' Bench. Everyone who walks the Strand sits here or the cliffs fall in."),
               {'choices': ['Is that true?', '(Sit.)'], 'cancel': 1, 'branches': [
                   [J('deadpan', "No. But they haven't fallen in, have they.")],
-                  ['(You sit. Juno sits. A Wingull lands on the end of the bench. Nobody says anything for a while. The sea does most of the talking.)',
+                  ['You sit. Juno sits. A Wingull lands on the end of the bench. Nobody says anything for a while. The sea does most of the talking.',
                    J('neutral', "...This is nice. I don't get to sit. I'm always going somewhere with a basket."),
                    J('happy', "Right! That's enough nice! Saltmere!"), {'heal': True}]]}]}]},
           hidden((50, 24), 'PEARL', 'HiddenItem (third arch)'),
@@ -228,11 +228,11 @@ def build_528():
                J('happy', 'So they make it all up instead. Every night. On purpose.')]),
           {'type': 'event', 'name': 'Beacon Keeper', 'at': [56, 13], 'pages': [
               {'graphic': {'sprite': 'NPC 26', 'dir': 'down'}, 'trigger': 'action', 'commands': [
-                  "Beacon Keeper: Tea? It's not kelp. I've heard about the kelp.", {'heal': True}, '(The party is rested.)', {'selfswitch': ['A', True]}]},
+                  "Beacon Keeper: Tea? It's not kelp. I've heard about the kelp.", {'heal': True}, 'The party is rested.', {'selfswitch': ['A', True]}]},
               {'cond': {'self': 'A'}, 'graphic': {'sprite': 'NPC 26', 'dir': 'down'}, 'trigger': 'action', 'commands': [
                   'Beacon Keeper: The pot\'s cold. Come back when I\'ve forgotten you.']}]},
           talk('Hound Number One', (76, 48), 'NPC 03', ['Hound Number One: And SO the Loyal Three drove the Gossamer Ogre from the wood--']),
-          talk('Ogre', (79, 47), 'NPC 25', ["Ogre: (muffled) Can I take the mask off? It's very hot in the Ogre.", 'Ogre: (muffled) Why does he look so sad, though? He\'s the villain.'], move='random'),
+          talk('Ogre', (79, 47), 'NPC 25', ["Ogre: Can I take the mask off? It's very hot in the Ogre.", 'Ogre: Why does he look so sad, though? He\'s the villain.'], move='random'),
           talk('Director with script', (82, 48), 'NPC 18', ['Director: The Ogre does NOT take the mask off. The Ogre has never taken the mask off. It\'s in the text.',
                'Director: Because the carver was having a bad week in AF 140! Places!']),
           trainer((80, 44), 'JUGGLER', 'Hounds', 'A rehearsal audience! Quick, a scene!', 'Notes: we were bitten. Again.', d='down', double=True),
@@ -306,7 +306,7 @@ SENDOFF_520 = [P('LARCH', 'neutral', "Eighteen gyms. Saltmere's first. The fores
                P('JUNO', 'happy', "I'm coming as far as Saltmere! Mum's promised forty tarts to the Pageant crowd and I'm the cart!"),
                P('JUNO', 'happy', "And I've wanted to see the Pageant since I was six. There's a bit where the Plates fall and they use REAL glitter."),
                P('LARCH', 'deadpan', 'They use salt.', '', 'Professor Larch'), P('JUNO', 'shocked', '...Why would you tell me that.', 'shock'),
-               {'script': 'pfm_item(:TOWNMAP, 1, "Town Map")'}, '(Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.)',
+               {'script': 'pfm_item(:TOWNMAP, 1, "Town Map")'}, 'Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.',
                {'script': 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'},
                {'script': '$game_variables[102] = 2 if $game_variables[102] < 2'}, {'script': 'pfm_set(:ch2_sendoff)'},
                {'script': 'pfm_juno_join(:saltmere)'},
@@ -378,7 +378,7 @@ def build_520():
           {'type': 'event', 'name': 'Accord guard (aside)', 'at': [6, 77], 'pages': [
               {'graphic': {'sprite': 'NPC 07', 'dir': 'up'}, 'commands': ['Second Guard: Nobody past. Orders came down this morning.']},
               {'cond': {'switch': 'CH1_ORCHARD_DONE'}, 'graphic': {'sprite': 'NPC 07', 'dir': 'right'}, 'commands': [
-                  "Second Guard: (low) That's the null one from the dock. Captain said let them through, whatever happens.", 'Accord Guard: Which captain?',
+                  "Second Guard: That's the null one from the dock. Captain said let them through, whatever happens.", 'Accord Guard: Which captain?',
                   "Second Guard: Didn't say. Came down from Crownhaven with a white seal on it.", '\\pf[ACCORD_GUARD,deadpan,sweat,Accord guard](They notice you listening.)',
                   'Accord Guard: Lovely weather.']}]},
           obj('The Hale Bell', (16, 70), ['THE HALE BELL: A ship\'s bell on a post above the sea cliff. The ferrymen rang it once the last boat was in.',
@@ -556,7 +556,7 @@ def build_521():
           talk('Orchard hand', (82, 14), 'NPC 03', ['Orchard hand: Every tree here is a Headbutt tree, if you know how. Coll knows how. Coll knows too much about it.'], move='random'),
           {'type': 'event', 'name': 'Scarecrow', 'at': [75, 60], 'pages': [{'graphic': {'sprite': 'Followers/SUDOWOODO', 'dir': 'down'}, 'trigger': 'action',
                                                                              'commands': [{'script': 'pf_trial_talk(:SCARECROW)'}]}]},
-          obj('Applin (sleeping)', (90, 60), ['(A walled garden behind the thirteenth row. An Applin is asleep in the long grass, curled up like a windfall.)',
+          obj('Applin (sleeping)', (90, 60), ['A walled garden behind the thirteenth row. An Applin is asleep in the long grass, curled up like a windfall.',
               'It does not wake. Orchard law: keep what has fallen, and nothing else.'], trigger='action'),
           item((92, 62), 'MIRACLESEED'),
           obj('Thirteenth Row', (87, 57), ['The plum orchard has twelve rows on the sign. This is the thirteenth.']))
@@ -670,7 +670,7 @@ def build_541():
                "Salt Raker: The rakers say the Mourner's a Saltmere man. The boilers say he's from Verdance. Nobody says it loud."], move='random'),
           talk('Samphire Picker', (44, 72), 'NPC 27', ["Samphire Picker: Pick from the edges. The middle's the Plate's. Don't ask me what that means. My mother said it."]),
           talk('Children building Sandygast castles', (20, 66), 'NPC 16', ["Children: Don't step on that one! That one's ALIVE. ...That one too."]),
-          talk('Sandygast', (22, 67), 'Followers/SANDYGAST', ['(A sand castle. It is watching you.)']),
+          talk('Sandygast', (22, 67), 'Followers/SANDYGAST', ['A sand castle. It is watching you.']),
           talk('Squawkabilly watcher', (42, 22), 'NPC 09', ['Watcher: Squawkabilly. Four colours, one flock, and every one of them thinks it\'s the real one.',
                J('happy', 'Squawkabilly! Four colors! In the wild they argue about which one\'s the real one!')]),
           obj('Salt-barge wreck', (34, 39), ["The wreck of a salt barge, sunk to the gunwales in the mud. The name board says HONEST WEIGHT."]),
@@ -680,7 +680,7 @@ def build_541():
                'else': ['Ring Boss: Crabrawler ring! Three bouts, no biting, best of three, winner gets the bucket!',
                         {'choices': ['Step into the ring.', 'Not now.'], 'cancel': 1, 'branches': [
                             [{'script': 'WildBattle.start(:CRABRAWLER, 15)'}, {'script': 'WildBattle.start(:CRABRAWLER, 15)'},
-                             {'script': 'WildBattle.start(:CRABRAWLER, 16)'}, "Ring Boss: Champion! Here's the bucket.", '(It contains a KING\'S ROCK.)',
+                             {'script': 'WildBattle.start(:CRABRAWLER, 16)'}, "Ring Boss: Champion! Here's the bucket.", 'It contains a KING\'S ROCK.',
                              {'script': 'pbReceiveItem(:KINGSROCK)'}, {'script': 'pfm_set(:crab_ring)'}],
                             ['Ring Boss: The ring is always open. The ring never closes. The tide closes it, twice a day.']]}]}]}]},
           obj('Road Stone II', (29, 6), ['ROAD STONE II. THE WEAVERS\' ROAD. "Saltmere 1, Briarwick 4." A ribbon of undyed silk is tied round it.']),
@@ -755,7 +755,7 @@ def build_552():
                J('happy', "The Briarwick dyers wash their cloth here, so the river runs in three colors! There's a fourth band nobody's allowed to dye. It's just water. People leave ribbons for it.")]),
           talk('Meridian Surveyor', (46, 26), 'trainer_SCIENTIST', ['Meridian Surveyor: Mind the orange flags. Survey line for the new Lattice. Straight up the river and through to the wood.',
                'Meridian Surveyor: Trees aren\'t in the plan, but trees rarely are.'], d='left'),
-          flag(1, 44, 24, [J('neutral', "These go right toward the Glasswood. That's..."), '(She stops. Two nights ago a man in a mask asked a theater why nothing in Verdance ever rots.)',
+          flag(1, 44, 24, [J('neutral', "These go right toward the Glasswood. That's..."), 'She stops. Two nights ago a man in a mask asked a theater why nothing in Verdance ever rots.',
                            J('sad', "...That's probably fine. Isn't it?")]),
           flag(2, 45, 14), flag(3, 43, 6),
           hidden((44, 5), 'ANTIDOTE', 'HiddenItem (base of the third flag)'),
@@ -765,7 +765,7 @@ def build_552():
                "Dye Foreman: I've been humming it wrong for thirty years and nobody's told me."]),
           talk('Smeargle owner', (24, 60), 'NPC 18', ["Smeargle owner: My Smeargle paints a mark on the boundary stone for every trainer who passes.",
                "Smeargle owner: Yours is... it's left yours blank. It's never done that."]),
-          talk('Smeargle', (25, 62), 'Followers/SMEARGLE', ['(It looks at you, then at its brush, then at you. It puts the brush away.)'], move='random'),
+          talk('Smeargle', (25, 62), 'Followers/SMEARGLE', ['It looks at you, then at its brush, then at you. It puts the brush away.'], move='random'),
           obj('Boundary stone', (22, 61), ['A boundary stone painted with a hundred small marks in every colour. One square, near the bottom, is left blank.']),
           talk('Shearer', (64, 52), 'NPC 03', ["Shearer: Briarwick's dyers, Saltmere's salt, Ferrow's fish. Every town in Elowen's got a thing the Plate gives it.",
                "Shearer: We've got colors. Lovely colors. You can't eat them."]),
@@ -776,7 +776,7 @@ def build_552():
           {'type': 'berry', 'at': [26, 50], 'berry': 'PECHABERRY'},
           obj('Fulling mill', (16, 44), ['THE FULLING MILL. Hammers the size of Snorlax beat the cloth soft. Not today: the wheel is waiting on the river.']),
           talk('Bargee', (66, 30), 'NPC 25', ["Bargee: Cloth barge to Saltmere. When the foreman's errand's done, I'll row you down. Till then I'm 'on my break'."]),
-          obj('The Bleachfield', (70, 3), ['(Through the culvert: a small meadow where the undyed water spreads out. Every flower is white. The air rings, very faintly.)']),
+          obj('The Bleachfield', (70, 3), ['Through the culvert: a small meadow where the undyed water spreads out. Every flower is white. The air rings, very faintly.']),
           item((72, 4), 'TM44'), item((10, 50), 'POTION'), item((74, 46), 'SUPERPOTION'),
           obj('Madder field', (14, 58), ['MADDER (red). The dyers grow their own colours. Please stay on the path. The path is also madder.']),
           obj('Woad field', (52, 60), ['WOAD (blue). Do not eat. Do not roll in. Do not let the Mareep roll in.']),
@@ -861,8 +861,8 @@ def build_540():
           once('The Lea', (22, 46), [J('happy', 'Mum says the Thistledowns were actors. All of them. Even the dog. They played Saltmere for a hundred years and then they all died in the same winter.'),
                J('neutral', "People say they're still up there. Rehearsing. I'd like to see that. From a distance. A long distance.")]),
           sign((60, 22), 'Manor sign', 'THISTLEDOWN MANOR\nHome of the Thistledown Players. Closed since AF 211.'),
-          talk('Drover', (40, 26), 'NPC 25', ['Drover: Race you to the fence!', '(He wins. He always wins. He has a Ponyta.)']),
-          talk('Ponyta', (44, 22), 'Followers/PONYTA', ['(It tosses its mane. Show-off.)'], move='random'),
+          talk('Drover', (40, 26), 'NPC 25', ['Drover: Race you to the fence!', 'He wins. He always wins. He has a Ponyta.']),
+          talk('Ponyta', (44, 22), 'Followers/PONYTA', ['It tosses its mane. Show-off.'], move='random'),
           talk('Fisherman on the bridge', (23, 50), 'trainer_FISHERMAN', ["Fisherman: Bridge toll's a copper. Nobody's collected it since the house died. I just tell people. Habit."], d='left'),
           hidden((19, 52) if False else (24, 57), 'GREATBALL', 'HiddenItem (under the bridge)'),
           {'type': 'event', 'name': 'Mower', 'at': [80, 40], 'pages': [
@@ -877,11 +877,11 @@ def build_540():
           trainer((112, 36), 'YOUNGSTER', 'Corin', "Saltmere badge? Prove it!", "My team's the coolest! ...Was.", d='left'),
           obj('Broken mill', (96, 42), ['The broken mill. The wheel is stuck half in the race. Someone has fished it clean of Magikarp.']),
           obj('Bamboo stand', (110, 18), ['A bamboo stand, planted by a Thistledown who wanted "something foreign". The Pancham agree.']),
-          talk('Pancham', (108, 20), 'Followers/PANCHAM', ['(It glares at you over a bamboo shoot. Respect.)'], move='random'),
+          talk('Pancham', (108, 20), 'Followers/PANCHAM', ['It glares at you over a bamboo shoot. Respect.'], move='random'),
           obj('Road Stone II-b', (120, 30), ["ROAD STONE II-b. THE WEAVERS' ROAD. \"Briarwick 1.\" The '1' has been scratched to a '2' and back again."]),
           obj('Gateposts', (62, 23), ['Two stone gateposts with the Thistledown thistle carved on them. No gate. Gates are for people who expect visitors.']),
-          obj('The Ha-ha', (87, 8), ['(The sunken wall\'s ditch runs round the back of the hill to an overgrown garden. A cellar door, barred from inside. Something is digging behind it.)']),
-          talk('Greavard', (85, 6), 'Followers/GREAVARD', ['(It is digging very seriously. It does not want to be interrupted. It wags anyway.)'], move='random'),
+          obj('The Ha-ha', (87, 8), ['The sunken wall\'s ditch runs round the back of the hill to an overgrown garden. A cellar door, barred from inside. Something is digging behind it.']),
+          talk('Greavard', (85, 6), 'Followers/GREAVARD', ['It is digging very seriously. It does not want to be interrupted. It wags anyway.'], move='random'),
           hidden((88, 5), 'RAREBONE', 'HiddenItem (the Ha-ha)'),
           {'type': 'berry', 'at': [30, 34], 'berry': 'CHERIBERRY'}, item((126, 20), 'SUPERPOTION'), item((4, 34), 'POKEBALL'), item((70, 46), 'GREATBALL'))
     r.seat_events(on='.dt')
@@ -1058,17 +1058,17 @@ def build_566():
           talk('Ribbon-tier', (52, 36), 'NPC 27', ['Ribbon-tier: Tie one for the road. The cross remembers who passed. The tax-man does too, but the cross is kinder.']),
           talk('Shepherd', (60, 92), 'NPC 20', ['Shepherd: The hamlet sleeps anyone the fell catches out. Third cottage, door\'s never locked. Mind the dog. The dog is a Lillipup and it is in charge.']),
           obj('Third cottage', (71, 89), ['The third cottage. The door is never locked. A fire is laid, a kettle on the hob, and a Lillipup asleep across the threshold, in charge.',
-              '(You rest a while. The Lillipup permits it.)', {'heal': True}]),
+              'You rest a while. The Lillipup permits it.', {'heal': True}]),
           {'type': 'event', 'name': 'Shepherd boy', 'at': [56, 76], 'pages': [
               {'graphic': {'sprite': 'NPC 05', 'dir': 'down'}, 'trigger': 'action', 'commands': [
                   {'if': '$game_variables[603] == 2', 'then': ["Shepherd boy: You beat a Skiddo up the Rise. Nobody beats a Skiddo up the Rise. ...Again sometime?"],
                    'else': ['Shepherd boy: Race you to the Fleece Cross! My Skiddo knows every rock!',
                             {'choices': ['Race him!', 'Not now.'], 'cancel': 1, 'branches': [
                                 [{'script': '$game_variables[603] = 1\n$game_variables[604] = $stats.distance_walked'},
-                                 '(He is gone in a scatter of gravel. Up the drove road to the cross -- go!)', {'selfswitch': ['A', True]}],
+                                 'He is gone in a scatter of gravel. Up the drove road to the cross -- go!', {'selfswitch': ['A', True]}],
                                 ['Shepherd boy: Scared of a Skiddo? Fair. He headbutts.']]}]}]},
               {'cond': {'self': 'A'}, 'commands': []}]},
-          talk('Skiddo', (57, 77), 'Followers/SKIDDO', ['(It bleats, very pleased with itself.)'], move='random'),
+          talk('Skiddo', (57, 77), 'Followers/SKIDDO', ['It bleats, very pleased with itself.'], move='random'),
           {'type': 'event', 'name': 'Shepherd boy at the cross', 'at': [53, 35], 'pages': [
               {'commands': []},
               {'cond': {'var': ['ROAD_RAMRACE', 2]}, 'graphic': {'sprite': 'NPC 05', 'dir': 'down'}, 'trigger': 'action', 'commands': [
@@ -1079,7 +1079,7 @@ def build_566():
           obj('Hill-fort ring', (40, 6), ['A ring of old earthworks on the summit. From here the Gossamer is a grey-green sea, and beyond it, the real one.']),
           obj('Road Stone III', (40, 116), ['ROAD STONE III. THE HOAR ROAD. "Briarwick 0, Frostwick 2." The frost has started at the top of the stone.']),
           obj('Waterfall at the sheep-wash', (14, 58), ['Behind the little fall at the sheep-wash, the rock goes back further than it should. The shepherds say nothing. Shepherds never do.']),
-          item((16, 61), 'SOFTSAND'), talk('Wooloo (lost lamb)', (13, 60), 'Followers/WOOLOO', ['(A Wooloo lamb, hidden in the cave with the best fleece. It looks at you as if you might be its shepherd.)']),
+          item((16, 61), 'SOFTSAND'), talk('Wooloo (lost lamb)', (13, 60), 'Followers/WOOLOO', ['A Wooloo lamb, hidden in the cave with the best fleece. It looks at you as if you might be its shepherd.']),
           item((60, 92), 'POTION'), item((24, 40), 'SUPERPOTION'), item((70, 20), 'REPEL'), hidden((36, 10), 'STARDUST', 'HiddenItem (hill fort)'),
           {'type': 'berry', 'at': [64, 94], 'berry': 'ASPEARBERRY'})
     r.seat_events(on='.dt')
@@ -1164,10 +1164,10 @@ def build_577():
           talk('Bothy keeper', (52, 84), 'NPC 26', ['Bothy keeper: Sit. Drink. It\'s hot and it\'s brown. That\'s all I promise.', {'heal': True}]),
           obj('Ice-fishing hole', (44, 33), ['A round hole cut in the tarn ice, a line still in it. Face the water and use a rod.']),
           obj('Snowmen', (24, 58), ['A row of snowmen built by Frostwick children. One of them is blinking.']),
-          talk('Snorunt', (26, 58), 'Followers/SNORUNT', ['(It is pretending very hard to be a snowman.)']),
+          talk('Snorunt', (26, 58), 'Followers/SNORUNT', ['It is pretending very hard to be a snowman.']),
           obj('Avalanche fence', (60, 60), ['Avalanche fences of split larch. Somebody has painted EAT MORE CHEESE on one in Isenmar.']),
           obj('Road Stone III-b', (30, 92), ['ROAD STONE III-b. THE HOAR ROAD. "Frostwick 1." The \'1\' is in Isenmar runes; the Elowen side says "nearly".']),
-          obj('Frozen fall', (54, 20), ['(Behind the frozen fall, a hollow: carvings of a forester and a huscarl, their hands joined, and a bell on a ribbon.)']),
+          obj('Frozen fall', (54, 20), ['Behind the frozen fall, a hollow: carvings of a forester and a huscarl, their hands joined, and a bell on a ribbon.']),
           item((55, 23), 'SOOTHEBELL'), item((8, 56), 'ICEHEAL'), item((62, 46), 'SUPERPOTION'), hidden((47, 28), 'NEVERMELTICE', 'HiddenItem (tarn)'),
           talk('Huscarl', (20, 44), 'NPC 21', ['Huscarl: Elowen side, Isenmar side. The arch doesn\'t care. Nor do I, mostly. Pass.'], d='right'),
           talk('Forester', (42, 80), 'NPC 14', ['Forester: The wind gap above the toll hut. Walk between the gusts or it walks you back down.']))
@@ -1223,8 +1223,8 @@ def build_578():
           obj('Honey-stump hives', (30, 70), ['Hives in old stumps, glazed with frost. The Combee inside are slow and very, very offended.']),
           talk('Woodcutter', (46, 62), 'NPC 25', ['Woodcutter: Sledge of logs for Frostwick. Pulling it uphill builds character. Pulling it downhill builds speed.']),
           obj('Blue blaze', (46, 28), ['A blue blaze on a birch. The path is the white ones. This one points off into the trees.']),
-          obj('The Unblazed', (62, 18), ['(A clearing where the Stantler herd sleeps standing up. Stantler tracks lead in and out. One stag lowers its antlers at you.)']),
-          talk('Stantler', (64, 20), 'Followers/STANTLER', ['(It watches you, unblinking. The herd does not move.)']),
+          obj('The Unblazed', (62, 18), ['A clearing where the Stantler herd sleeps standing up. Stantler tracks lead in and out. One stag lowers its antlers at you.']),
+          talk('Stantler', (64, 20), 'Followers/STANTLER', ['It watches you, unblinking. The herd does not move.']),
           item((60, 16), 'ICEHEAL'), item((18, 48), 'CHARCOAL'), item((70, 74), 'SUPERPOTION'), hidden((28, 24), 'NEVERMELTICE', 'HiddenItem (birch hollow)'))
     r.seat_events(on='.dtp')
     for n, x, y in (('fw_wood', 18, 48), ('fw_rack', 24, 42), ('fw_sled', 48, 64), ('fw_wood', 50, 64), ('pf_lantern', 44, 32), ('fw_brazier', 58, 70)):
@@ -1300,7 +1300,7 @@ def build_579():
           obj('Birch fork', (30, 70), ["A wolf's skull wedged high in a birch fork. Someone has put a Pecha Berry in its mouth. It looks almost cheerful."]),
           talk('Drover\'s grandson', (46, 62), 'NPC 25', ["Boy: Grandda says there's a den off the road where the wolves used to sleep. There's a scratch on a birch where you leave the path. A big one."]),
           obj('Clawed birch', (46, 28), ["Four long claw-scratches on a birch, old and healed over. They point off the road, into the trees."]),
-          obj('The old den', (62, 18), ["(A hollow under a fallen giant, lined with old bones and older fur. Nothing has slept here for years except, apparently, mushrooms.)"]),
+          obj('The old den', (62, 18), ["A hollow under a fallen giant, lined with old bones and older fur. Nothing has slept here for years except, apparently, mushrooms."]),
           item((60, 16), 'SNOWBALL'), item((18, 48), 'ETHER'), item((70, 74), 'SUPERPOTION'), hidden((28, 24), 'BIGMUSHROOM', 'HiddenItem (birch hollow)'),
           hidden((64, 20), 'TINYMUSHROOM', 'HiddenItem (the den)'))
     r.seat_events(on='.dtp')

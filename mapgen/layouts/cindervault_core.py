@@ -370,7 +370,7 @@ def build_240():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     250, 12, 22, 'up',
-                    "(The heavy bronze doors of The Foundry are sealed while Brann resets the casting channels. Gym 7 not built yet.)"
+                    "The heavy bronze doors of The Foundry are sealed while Brann resets the casting channels. Gym 7 not built yet."
                 ),
             }],
         })
@@ -384,7 +384,7 @@ def build_240():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     245, 16, 22, 'up',
-                    "(Red-lacquered Oath-Guards bar the stair to Pyre Keep Rampart until the Dominar's envoys conclude their audience.)"
+                    "Red-lacquered Oath-Guards bar the stair to Pyre Keep Rampart until the Dominar's envoys conclude their audience."
                 ),
             }],
         })
@@ -398,7 +398,7 @@ def build_240():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     248, 12, 20, 'up',
-                    "(A Roost-keeper waves you back—updrafts off the caldera rim are too fierce for climbers without a wing-pass.)"
+                    "A Roost-keeper waves you back—updrafts off the caldera rim are too fierce for climbers without a wing-pass."
                 ),
             }],
         })
@@ -412,7 +412,7 @@ def build_240():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     660, 118, 36, 'left',
-                    "(The West Pass out onto the Ashmarch is chained while the Hearthguild bells ring out the caldera heat.)"
+                    "The West Pass out onto the Ashmarch is chained while the Hearthguild bells ring out the caldera heat."
                 ),
             }],
         })
@@ -441,7 +441,7 @@ def build_240():
             "Smith's Apprentice: They put a gauge on it. The gauge says fine. The gauge is also melting.",
         ]),
         _make_npc('Old Smith', (35, 37), 'NPC 25', 'down', [
-            "(An old smith sits beside a cold anvil, turning a piece of slag over in calloused fingers.)",
+            "An old smith sits beside a cold anvil, turning a piece of slag over in calloused fingers.",
             "Old Smith: My grandmother used to say the Flame Plate's not a fire, it's a heart. You don't put a pipe in a heart.",
         ]),
         _make_npc('Adequate Swords Owner', (7, 38), 'trainer_BLACKBELT', 'right', [
@@ -768,7 +768,7 @@ def build_243():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     652, 65, 6, 'down',
-                    "(The Caldera Gate's great iron portcullis groans on its chains—The Pyre Road south is sealed for ash-fall clearance.)"
+                    "The Caldera Gate's great iron portcullis groans on its chains—The Pyre Road south is sealed for ash-fall clearance."
                 ),
             }],
         })
@@ -782,7 +782,7 @@ def build_243():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     660, 118, 36, 'left',
-                    "(Ashkaar Oath-Guards have barred the West Pass out onto the Ashmarch while the caldera bells ring.)"
+                    "Ashkaar Oath-Guards have barred the West Pass out onto the Ashmarch while the caldera bells ring."
                 ),
             }],
         })

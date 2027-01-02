@@ -671,7 +671,7 @@ def build_430():
     # Twin Warden Statues (solid 2x3 props at (7,13) & (14,13) -> sign plaques on solid bases (7,15) & (15,15)!)
     statue_txt = (
         "UNDERVEILED HALL OF WHISPERS — GYM 16.\n"
-        "WARDEN: NYX CALLOWAY (Shadow Broker · Dark · :NEW_MOON Double Battle).\n"
+        "WARDEN: NYX CALLOWAY (Shadow Broker · Dark · New Moon Double Battle).\n"
         "REGISTERED CHALLENGERS: Sahar Ostrand · Rook Calder."
     )
     E.append(_sign('Warden Statue West', (7, 15), statue_txt))
@@ -1461,6 +1461,9 @@ def build_433():
         '  pbMessage(_INTL("\\\\pf[NYX,smug]Nyx: And if you kept those three dossiers from the Vault, my Ledger sits behind the east arch on this dais. One dossier buys one strongbox."))\n'
         '  pbMessage(_INTL("\\\\pf[NYX,smug]Nyx: Otherwise feel free to take the fast-return shadow lift pad by the east steps."))\n'
         'else\n'
+        '  if (pfm_get(:sakuga_ch17_nyx) rescue false)\n'
+        '    pbMessage(_INTL("\\\\pf[NYX,smug]Nyx: Forgive the scorch-mark on the carpet, sweetheart. The Directorate\'s house-call left soot on my hem."))\n'
+        '  end\n'
         '  pbMessage(_INTL("\\\\pf[NYX,smug]Nyx: Everything has a price, sweetheart. Yours just went up."))\n'
         '  pbMessage(_INTL("\\\\pf[NYX,neutral]Nyx: Nothing on my field is what it looks like."))\n'
         '  pbMessage(_INTL("\\\\pf[NYX,neutral]Nyx: Neither am I. Neither are you, I suspect. Let\'s find out which of us is better at it."))\n'
@@ -1472,7 +1475,7 @@ def build_433():
         '          TrainerBattle.start(:LEADER_NYX, "Nyx")\n'
         '        end\n'
         '  if win\n'
-        '    pbMessage(_INTL("\\\\pf[NYX,neutral]Nyx: (laughing, tired, a hand over her eyes) Paid in full."))\n'
+        '    pbMessage(_INTL("\\\\pf[NYX,neutral]Nyx: Paid in full."))\n'
         '    if defined?(Prismfall) && Prismfall.respond_to?(:award_badge)\n'
         '      Prismfall.award_badge(16)\n'
         '    elsif $player && $player.badges.is_a?(Array)\n'

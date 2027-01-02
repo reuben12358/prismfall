@@ -275,7 +275,7 @@ def build_495():
     })
     porter_rb = (
         'if (pf_cond("standing(:HOLLOW) >= 2") rescue false)\n'
-        '  pbMessage(_INTL("Choir Porter: (He checks that Meridian security isn\'t looking, then winks sharply at you.) The Lantern Hollow\'s got eyes on every pylon in that dome. Walk tall."))\n'
+        '  pbMessage(_INTL("Choir Porter: The Lantern Hollow\'s got eyes on every pylon in that dome. Walk tall."))\n'
         'else\n'
         '  pbMessage(_INTL("Choir Porter: Heavy stone, shiny glass — Meridian built this colosseum in two years flat. Funny how the steel hums under your boots."))\n'
         'end'
@@ -742,7 +742,7 @@ def build_497():
 
     grandma_rb = (
         'if $game_switches[160]\n'
-        '  pbMessage(_INTL("Pilgrim Grandmother: (Wiping happy tears beside the candles.) My granddaughter squeezed my hand at dawn. Ten years of glass — and she remembered every lullaby I sang to her."))\n'
+        '  pbMessage(_INTL("Pilgrim Grandmother: My granddaughter squeezed my hand at dawn. Ten years of glass — and she remembered every lullaby I sang to her."))\n'
         'else\n'
         '  pbMessage(_INTL("Pilgrim Grandmother: My granddaughter was caught at the edge of the Glassfall ten years ago. The Accord tells us the Tuning keeps the rest safe, so we fold paper stars and wait."))\n'
         '  pbMessage(_INTL("Pilgrim Grandmother: Doctor Corvin wrote to us once — said the Fixed still dream. So we tell them good stories every night, just in case they\'re listening."))\n'
@@ -1168,52 +1168,52 @@ def build_499():
     # (Rung #11 Wardguard Aldous is in 486 Accord Palace; Rung #12 Cantor Anselm is in 484 Basilica!)
     E.append(_ladder_npc(
         'Weaver Maud', (10, 22), 'trainer_WEAVER', 'right', 'WEAVER', 'Elowen',
-        "Weaver Maud (Grounds Ladder #1 — Elowen, :SILKWOOD): Fresh off Briarwick's looms! Ready to test your threads?",
+        "Weaver Maud (Grounds Ladder #1 — Elowen, Silkwood): Fresh off Briarwick's looms! Ready to test your threads?",
         "Weaver Maud: Clean pattern, not a single dropped stitch! Elowen's pavilion salutes you.",
     ))
     E.append(_ladder_npc(
         'Harpooner Sten', (14, 29), 'trainer_HARPOONER', 'right', 'HARPOONER', 'Isenmar',
-        "Harpooner Sten (Grounds Ladder #2 — Isenmar, :FROZEN_LAKE): Rimeholt steel against Crownhaven's brightest! Step onto the ice?",
+        "Harpooner Sten (Grounds Ladder #2 — Isenmar, Frozen Lake): Rimeholt steel against Crownhaven's brightest! Step onto the ice?",
         "Harpooner Sten: Steady footing even on black ice — well fought!",
     ))
     E.append(_ladder_npc(
         'Streamer Kiri', (46, 22), 'trainer_STREAMER', 'left', 'STREAMER', 'Zenith',
-        "Streamer Kiri (Grounds Ladder #3 — Zenith, :NEON_GRID): Chat's watching live from Lumen City! Give 'em a show?",
+        "Streamer Kiri (Grounds Ladder #3 — Zenith, Neon Grid): Chat's watching live from Lumen City! Give 'em a show?",
         "Streamer Kiri: Clip that! Ten thousand viewers just cheered your finish!",
     ))
     E.append(_ladder_npc(
         'Foreman Dunmore', (52, 22), 'trainer_FOREMAN', 'left', 'FOREMAN', 'Zenith',
-        "Foreman Dunmore (Grounds Ladder #4 — Zenith, :FACTORY): Cogsworth iron doesn't bend easy. Care to test your torque?",
+        "Foreman Dunmore (Grounds Ladder #4 — Zenith, Factory): Cogsworth iron doesn't bend easy. Care to test your torque?",
         "Foreman Dunmore: Solid tolerances — Magnus himself would nod at that match.",
     ))
     E.append(_ladder_npc(
         'Moon Broker Silas', (30, 40), 'trainer_MOON_BROKER', 'up', 'BROKER', 'Nadir',
-        "Moon Broker Silas (Grounds Ladder #5 — Nadir, :NEW_MOON): Every bout in the Moon Market has odds — care to beat mine?",
+        "Moon Broker Silas (Grounds Ladder #5 — Nadir, New Moon): Every bout in the Moon Market has odds — care to beat mine?",
         "Moon Broker Silas: Sharp play! You just cleared Nadir's pavilion with zero margin wasted.",
     ))
     E.append(_ladder_npc(
         'Wyrm Rider Tova', (15, 39), 'trainer_WYRM_RIDER', 'right', 'RIDER', 'Ashkaar',
-        "Wyrm Rider Tova (Grounds Ladder #6 — Ashkaar, :DRAGONS_DEN): Wyrmrest wings don't fold for anyone. Shall we spar?",
+        "Wyrm Rider Tova (Grounds Ladder #6 — Ashkaar, Dragon's Den): Wyrmrest wings don't fold for anyone. Shall we spar?",
         "Wyrm Rider Tova: Fierce as white fire! Ashkaar's pavilion lowers its challenge flag.",
     ))
     E.append(_ladder_npc(
         'Lamp-Runner Tansy', (46, 30), 'trainer_LAMP_RUNNER', 'left', 'LAMPRUNNER', 'Ossaria',
-        "Lamp-Runner Tansy (Grounds Ladder #7 — Ossaria, :CRYSTAL_CAVERN): Pip's told half Cragholm about you! Let's see if you can outrun my lamp!",
+        "Lamp-Runner Tansy (Grounds Ladder #7 — Ossaria, Crystal Cavern): Pip's told half Cragholm about you! Let's see if you can outrun my lamp!",
         "Lamp-Runner Tansy: Okay, fine — Pip wasn't exaggerating! Great match!",
     ))
     E.append(_ladder_npc(
         'Well-Keeper Nasim', (52, 30), 'trainer_WELL_KEEPER', 'left', 'WELLKEEPER', 'Ossaria',
-        "Well-Keeper Nasim (Grounds Ladder #8 — Ossaria, :DESERT): Duneholt's deep wells reward patience. Ready for the desert heat?",
+        "Well-Keeper Nasim (Grounds Ladder #8 — Ossaria, Desert): Duneholt's deep wells reward patience. Ready for the desert heat?",
         "Well-Keeper Nasim: Deep roots and cool heads prevail. Ossaria honours you.",
     ))
     E.append(_ladder_npc(
         'Lantern Acolyte Osric', (45, 39), 'trainer_LANTERN_ACOLYTE', 'left', 'PRIEST', 'Antumbra',
-        "Lantern Acolyte Osric (Grounds Ladder #9 — Antumbra, :HOLLOW_CATHEDRAL): By Gravenmoor's quiet flames, shall we test your spirit?",
+        "Lantern Acolyte Osric (Grounds Ladder #9 — Antumbra, Hollow Cathedral): By Gravenmoor's quiet flames, shall we test your spirit?",
         "Lantern Acolyte Osric: Your lantern burns steady and clear. Walk in peace.",
     ))
     E.append(_ladder_npc(
         'Embalmer Thessaly', (52, 39), 'trainer_EMBALMER', 'left', 'EMBALMER', 'Antumbra',
-        "Embalmer Thessaly (Grounds Ladder #10 — Antumbra, :HOLLOW_CATHEDRAL): Vigil remembers every challenger's tempo. Step inside my Trick Room?",
+        "Embalmer Thessaly (Grounds Ladder #10 — Antumbra, Hollow Cathedral): Vigil remembers every challenger's tempo. Step inside my Trick Room?",
         "Embalmer Thessaly: You broke our rhythm cleanly. Antumbra salutes a worthy champion.",
     ))
 

@@ -1542,7 +1542,7 @@ def build_354():
         }],
     })
     E.append(make_sign('Return Mirror Pad Sign', (15, 11),
-                       "ENTRANCE MIRROR SHORTCUT — Step onto the golden-cyan mirror pad to return directly to Lucent Gym Entrance (350)."))
+                       "ENTRANCE MIRROR SHORTCUT — Step onto the golden-cyan mirror pad to return directly to Lucent Gym Entrance."))
 
     # WARDEN ILSA MARR (story/32_SCRIPT_CH13.md L130-149 — Single Battle on :MINDSCAPE, Candour Badge + TM29 + V134=5!)
     ilsa_battle_ruby = (

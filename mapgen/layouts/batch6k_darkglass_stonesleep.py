@@ -455,7 +455,7 @@ def build_784():
     E.append(P6A._follower('Shaft Glimmora', (32, 12), 'GLIMMORA', 'left',
                            'A crystalline Glimmora unfolds slowly beside the deep-shaft lift to Darkglass B1F!'))
     E.append(P6A._sign('Darkglass Mine 1F Survey Notice', (19, 46),
-                       "DARKGLASS MINE 1F (Ossaria, :DARK_CRYSTAL).\n↓ Jawbone Ridge Headframe (780) · ← Cragholm Lift-Seam (363) · ↑ Deep Darkglass Gallery B1F (785)"))
+                       "DARKGLASS MINE 1F (Ossaria, Dark Crystal Cavern).\n↓ Jawbone Ridge Headframe · ← Cragholm Lift-Seam · ↑ Deep Darkglass Gallery B1F"))
     E.append(P6A._item_ball((14, 26), 'DUSKSTONE'))
     E.append(P6A._item_ball((47, 30), 'FULLRESTORE'))
     E.append(P6A._hidden_item((21, 13), 'BLACKGLASSES'))
@@ -705,23 +705,23 @@ def build_785():
     # Exact canonical beat (`story/33_SCRIPT_CH14.md` L335-380)!
     marchetti_rb = (
         f'if $game_switches[{S_CH14_RAID_DONE}]\n'
-        '  pbMessage(_INTL("(Only shattered lamp-glass and cold black crystal remain where Director Marchetti stood down and ordered the Directorate back to the lifts.)"))\n'
+        '  pbMessage(_INTL("Only shattered lamp-glass and cold black crystal remain where Director Marchetti stood down and ordered the Directorate back to the lifts."))\n'
         'else\n'
-        '  pbMessage(_INTL("(Black crystal drinks every gleam of light in the gallery. Professor Larch stands backed against the far wall. Between you and her waits Director Helene Marchetti, Houndoom snarling at her heel.)"))\n'
+        '  pbMessage(_INTL("Black crystal drinks every gleam of light in the gallery. Professor Larch stands backed against the far wall. Between you and her waits Director Helene Marchetti, Houndoom snarling at her heel."))\n'
         '  pbMessage(_INTL("Marchetti: Professor Larch is a fugitive under the Mandate. You\'re obstructing. You\'re not under arrest. You\'re under — no. I\'m not saying \'protection\' again. I\'ve stopped believing it."))\n'
         '  pbMessage(_INTL("Marchetti: Fight me or step aside."))\n'
         '  pbSEPlay("Break", 90, 90) rescue nil\n'
         '  $game_screen.start_flash(Color.new(120, 60, 180, 150), 14)\n'
-        '  pbMessage(_INTL("(A Directorate trooper shoots out the last work-lamps in a line! The dark crystal hums as both Mega Rings catch the gloom!)"))\n'
+        '  pbMessage(_INTL("A Directorate trooper shoots out the last work-lamps in a line! The dark crystal hums as both Mega Rings catch the gloom!"))\n'
         '  setBattleRule("field", :DARK_CRYSTAL)\n'
         '  if TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene", 1)\n'
-        '    pbMessage(_INTL("Marchetti: (recalling Houndoom, breathing hard in the dark) Lights. ...Someone get the lights. Well. That\'s that."))\n'
+        '    pbMessage(_INTL("Marchetti: Lights. ...Someone get the lights. Well. That\'s that."))\n'
         '    has_ev = (pfm_has?(:SPLITTER_CASING) rescue false) || (defined?(pf_flag?) && (pf_flag?(:IRONREACH_EVIDENCE) rescue false))\n'
         '    if has_ev\n'
         '      ch = pbMessage(_INTL("Hold out the Skyreach Splitter evidence to Marchetti?"), [_INTL("Show her the evidence"), _INTL("Say nothing")], 1)\n'
         '      if ch == 0\n'
         '        pf_choose(:ch14_marchetti, :show_evidence) if defined?(pf_choose)\n'
-        '        pbMessage(_INTL("Marchetti: (reads the MERIDIAN SPECIAL ACCOUNTS stamp twice, going very still) ...I was on those catwalks. I had people on those catwalks."))\n'
+        '        pbMessage(_INTL("Marchetti: ...I was on those catwalks. I had people on those catwalks."))\n'
         '        pbMessage(_INTL("Marchetti: Keep that. Somewhere dry. — Gallery\'s empty! Pull back to the lifts!"))\n'
         '      else\n'
         '        pf_choose(:ch14_marchetti, :none) if defined?(pf_choose)\n'
@@ -749,7 +749,7 @@ def build_785():
             {'graphic': {'sprite': 'MARCHETTI', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
              'commands': [{'script': marchetti_rb}]},
             {'cond': {'switch': S_CH14_RAID_DONE}, 'trigger': 'action', 'through': True,
-             'commands': ['(Shattered lamp glass crunches quietly where Director Marchetti recalled her troopers.)']},
+             'commands': ['Shattered lamp glass crunches quietly where Director Marchetti recalled her troopers.']},
         ],
     })
     E.append({
@@ -780,10 +780,10 @@ def build_785():
     # Graphic-less action event on the shot-out lamp tile `(34, 13)` -> STANDON = 0!
     E.append(P6D._z_crystal_event(
         785, (34, 13), 'FAIRIUMZ',
-        hint_text='A faint rose-pink glint pulses amid the shattered lamp glass. (Wait until you hold 13 Badges and your ring.)',
+        hint_text='A faint rose-pink glint pulses amid the shattered lamp glass. (Wait until you hold 16 Badges and your ring.)',
         found_text='Beneath the shattered work-lamps gleams a flawless rose-pink Z-Crystal — Fairium Z!',
         done_text='Only cold black-crystal dust lies beneath the shot-out work-lamps now.',
-        req_badges=13,
+        req_badges=16,
         name='Z-Crystal: FAIRIUMZ',
     ))
 
@@ -825,7 +825,7 @@ def build_785():
     E.append(P6A._follower('Vault Tyranitar', (38, 12), 'TYRANITAR', 'left',
                            'A massive Tyranitar rumbles softly beside the fused-glass crystal spires of B1F!'))
     E.append(P6A._sign('B1F Darkglass Warning Sign', (24, 47),
-                       "DARKGLASS MINE B1F (Ossaria, :DARK_CRYSTAL).\n↓ Ascend to Darkglass Mine 1F (784) · ↑ North Darkglass Gallery\n'Two light moves relight the dark crystal!'"))
+                       "DARKGLASS MINE B1F (Ossaria, Dark Crystal Cavern).\n↓ Ascend to Darkglass Mine 1F · ↑ North Darkglass Gallery\n'Two light moves relight the dark crystal!'"))
     E.append(P6A._item_ball((10, 41), 'MAXREVIVE'))
     E.append(P6A._item_ball((46, 33), 'SHADOWBALL' if False else 'DUSKBALL'))
     E.append(P6A._hidden_item((21, 13), 'COMETSHARD'))
@@ -1058,7 +1058,7 @@ def build_788():
     E.append({
         'type': 'event', 'name': 'Stonesleep Central Braille Monolith', 'at': [30, 23],
         'pages': [{'trigger': 'action', 'commands': [
-            '(Rows of raised stone dots line the ancient basalt monolith: "SIX DOORS SLEEP IN STONE, ICE, IRON, SPARK, FANG, AND SILENCE. OPEN THREE, THEN TWO, THEN THE LAST.")',
+            'Rows of raised stone dots line the ancient basalt monolith: "SIX DOORS SLEEP IN STONE, ICE, IRON, SPARK, FANG, AND SILENCE. OPEN THREE, THEN TWO, THEN THE LAST."',
         ]}],
     })
 
@@ -1067,7 +1067,7 @@ def build_788():
         'if defined?(pf_trial_talk) && (Prismfall::Trials::Talk.exists?(:PG_REGI_ROCK) rescue false)\n'
         '  pf_trial_talk(:PG_REGI_ROCK)\n'
         'else\n'
-        '  pbMessage(_INTL("(A sealed basalt chamber carved with Braille dots: \'ROCK WAITS IN THE WEST OF STONESLEEP.\' It hums faintly, awaiting Professor Sahar\'s post-game key.)"))\n'
+        '  pbMessage(_INTL("A sealed basalt chamber carved with Braille dots: \'ROCK WAITS IN THE WEST OF STONESLEEP.\' It hums faintly, awaiting Professor Sahar\'s post-game key."))\n'
         'end'
     )
     E.append({
@@ -1077,7 +1077,7 @@ def build_788():
 
     # Five Braille Resonance Steles around Stonesleep referencing the full Regi network!
     steles = [
-        ((24, 23), 'Braille Stele: Ice Chamber', "BRAILLE TABLET I — 'ICE SLEEPS IN THE WHALEBONE VAULT (308). SEEK THE FAR NORTH WHEN THREE DOORS WAKE.'"),
+        ((24, 23), 'Braille Stele: Ice Chamber', "BRAILLE TABLET I — 'ICE SLEEPS IN THE WHALEBONE VAULT. SEEK THE FAR NORTH WHEN THREE DOORS WAKE.'"),
         ((36, 23), 'Braille Stele: Steel Chamber', "BRAILLE TABLET II — 'STEEL SLEEPS BENEATH COGSWORTH CORE. SEEK THE FOUNDRY HEART WHEN THREE DOORS WAKE.'"),
         ((24, 29), 'Braille Stele: Electromagnet Chamber', "BRAILLE TABLET III — 'SPARK SLEEPS IN THE STATIC TUNNELS. WHEN THE THREE BOW, THE TWINS ANSWER.'"),
         ((36, 29), 'Braille Stele: Dragon-Fang Chamber', "BRAILLE TABLET IV — 'FANG SLEEPS DEEP IN WYRMSCAR. WHEN THE THREE BOW, THE TWINS ANSWER.'"),
@@ -1130,9 +1130,9 @@ def build_788():
     E.append(P6A._follower('Basin Aerodactyl', (43, 25), 'AERODACTYL', 'left',
                            'A sharp-winged Aerodactyl perches beside the colossus ribs, eyeing the northern ridge.'))
     E.append(P6A._sign('North Jawbone Rim Sign', (26, 5),
-                       "STONESLEEP (Ossaria, :BLEED).\n↑ The Jawbone Ridge (780) · ← Duneholt Undersands Collapse Tunnel (783)\n'A petrified village beneath a sky that dreams of the sea.'"))
+                       "STONESLEEP (Ossaria, The Bleed).\n↑ The Jawbone Ridge · ← Duneholt Undersands Collapse Tunnel\n'A petrified village beneath a sky that dreams of the sea.'"))
     E.append(P6A._sign('West Undersands Tunnel Sign', (6, 23),
-                       "← COLLAPSE TUNNEL TO DUNEHOLT UNDERSANDS (783).\nWarm desert air rises from beneath Duneholt's dry well."))
+                       "← COLLAPSE TUNNEL TO DUNEHOLT UNDERSANDS.\nWarm desert air rises from beneath Duneholt's dry well."))
     E.append(P6A._item_ball((8, 12), 'HARDSTONE'))
     E.append(P6A._item_ball((49, 25), 'RAREBONE'))
     E.append(P6A._hidden_item((30, 34), 'STARPIECE'))

@@ -1221,7 +1221,7 @@ def build_440():
     E.append(_sign('Gloaming Town Sign', (16, 36),
                    "GLOAMING — 'Houses grown, not built. Speak only what is true; ask what every bargain costs.'"))
     E.append(_sign('Storybook Cloister Sign', (54, 14),
-                   "GLOAMING GYM 17 — THE STORYBOOK CLOISTER. Warden Celestine Aubade (Fairy / :FAIRY_TALE Double Battle)."))
+                   "GLOAMING GYM 17 — THE STORYBOOK CLOISTER. Warden Celestine Aubade (Fairy / Fairy Tale Double Battle)."))
     E.append(_sign('Great Tree Sign', (28, 16),
                    "THE GREAT TREE ROOTS — Dusk-Chapel of the Hymn of Return."))
     E.append(_sign('Dusk-Garden Sign', (16, 54),
@@ -1495,7 +1495,7 @@ def build_441():
     )
     screen_rb = (
         'pbMessage(_INTL("ACCORD BROADCAST — Elowen Twilight Dispatch: The Crownhaven Festival approaches. Only two Warden Seals remain across Velmora: Gloaming and Wyrmrest."))\n'
-        'pbMessage(_INTL("FIELD BRIEFING (:FAIRY_TALE): Fairy, Steel, and Dragon lore shape Celestine\'s Double Battle arena — three Dragon attacks wake the Dragon\'s Den beneath the castle!"))\n'
+        'pbMessage(_INTL("FIELD BRIEFING (Fairy Tale): Fairy, Steel, and Dragon lore shape Celestine\'s Double Battle arena — three Dragon attacks wake the Dragon\'s Den beneath the castle!"))\n'
     )
     rest_rb = (
         'if pbConfirmMessage(_INTL("A warm lantern-lit cedar bench beneath the conservatory boughs. Rest with your Pokémon?"))\n'

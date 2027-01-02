@@ -137,7 +137,7 @@ def build():
            say('LARCH', 'neutral', "Write to me. I mean it. Gale Post, every town. If I don't hear from you in a week I start Lecture Two by post."),
            say('JUNO', 'happy', "I'm coming as far as Saltmere! Mum's promised forty tarts to the Pageant crowd and I'm the cart!"),
            {'script': 'pbReceiveItem(:TOWNMAP)'},
-           "(Larch has drawn a skull on the Glassed Orchard, and a smaller skull on her own kettle.)",
+           "Larch has drawn a skull on the Glassed Orchard, and a smaller skull on her own kettle.",
            "QUEST: \"Eighteen Roads\" - Earn the first badge in Saltmere, west along the coast.",
            {'script': '$game_variables[102] = 2 if $game_variables[102] < 2'},
            {'script': "ev = $game_map.events.values.find { |e| e.name == 'Professor Larch' }\n$game_self_switches[[520, ev.id, 'A']] = true if ev\n$game_map.need_refresh = true"}]

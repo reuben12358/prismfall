@@ -349,7 +349,7 @@ def build_528():
               'One way only. The sand does not go back up, and neither do you.']),
           talk('Sledge boy', (bx + 1, land_y + 1), 'NPC 05', ["Sledge boy: You came down the run? Leave the sledge, I drag them back up. Two coppers a drag. ...Fine. Free. This once."]),
           talk('Hound Number One', (68, 44), 'NPC 03', ['Hound Number One: And SO the Loyal Three drove the Gossamer Ogre from the wood--']),
-          talk('Ogre', (71, 43), 'NPC 25', ["Ogre: (muffled) Can I take the mask off? It's very hot in the Ogre.", 'Ogre: (muffled) Why does he look so sad, though? He\'s the villain.'], move='random'),
+          talk('Ogre', (71, 43), 'NPC 25', ["Ogre: Can I take the mask off? It's very hot in the Ogre.", 'Ogre: Why does he look so sad, though? He\'s the villain.'], move='random'),
           talk('Director with script', (75, 44), 'NPC 18', ['Director: The Ogre does NOT take the mask off. The Ogre has never taken the mask off. It\'s in the text.',
                'Director: Because the carver was having a bad week in AF 140! Places!']),
           trainer((73, 41), 'JUGGLER', 'Hounds', 'A rehearsal audience! Quick, a scene!', 'Notes: we were bitten. Again.', d='down', double=True),
@@ -1664,7 +1664,7 @@ def build_520():
           {'type': 'event', 'name': 'Accord guard (aside)', 'at': [7, 76], 'pages': [
               {'graphic': {'sprite': 'NPC 07', 'dir': 'up'}, 'commands': ['Second Guard: Nobody past. Orders came down this morning.']},
               {'cond': {'var': ['STORY_CHAPTER', 2]}, 'graphic': {'sprite': 'NPC 07', 'dir': 'right'}, 'commands': [
-                  "Second Guard: (low) That's the null one from the dock. Captain said let them through, whatever happens.", 'Accord Guard: Which captain?',
+                  "Second Guard: That's the null one from the dock. Captain said let them through, whatever happens.", 'Accord Guard: Which captain?',
                   "Second Guard: Didn't say. Came down from Crownhaven with a white seal on it.", '\\\\pf[ACCORD_GUARD,deadpan,sweat,Accord guard](They notice you listening.)',
                   'Accord Guard: Lovely weather.']}]},
           obj('The Hale Bell', (16, 70), ['THE HALE BELL: A ship\'s bell on a post above the sea cliff. The ferrymen rang it once the last boat was in.',

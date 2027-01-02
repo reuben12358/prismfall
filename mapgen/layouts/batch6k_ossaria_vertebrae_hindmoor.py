@@ -478,11 +478,11 @@ def build_773():
     E.append(P6A._follower('Crag Archeops', (22, 9), 'ARCHEOPS', 'right',
                            'A plumed Archeops perches proudly on the high rim, peering down across the Vertebrae!'))
     E.append(P6A._sign('South Vertebrae Trailhead Sign', (28, 117),
-                       "THE VERTEBRAE (Ossaria, :MOUNTAIN).\n↑ Cragholm Lift Towers (360) · ← The Jawbone Ridge (780) · ↓ Spinefall Gorge (761)\n'Each drum a step, each step a bone.'"))
+                       "THE VERTEBRAE (Ossaria, Mountain).\n↑ Cragholm Lift Towers · ← The Jawbone Ridge · ↓ Spinefall Gorge\n'Each drum a step, each step a bone.'"))
     E.append(P6A._sign('West Jawbone Spur Sign', (6, 56),
-                       "← WEST RIDGE SPUR: THE JAWBONE RIDGE (780) & VIGIL (770).\nMind the toothed cliffs and western smoke."))
+                       "← WEST RIDGE SPUR: THE JAWBONE RIDGE & VIGIL.\nMind the toothed cliffs and western smoke."))
     E.append(P6A._sign('North Cragholm Rim Sign', (28, 5),
-                       "↑ CRAGHOLM CANYON CAPITAL (360).\nMeridian Deep Works notice: Authorised personnel — MIND YOUR HEADS."))
+                       "↑ CRAGHOLM CANYON CAPITAL.\nMeridian Deep Works notice: Authorised personnel — MIND YOUR HEADS."))
     E.append(P6A._item_ball((14, 89), 'HYPERPOTION'))
     E.append(P6A._item_ball((47, 70), 'DUSKBALL'))
     E.append(P6A._hidden_item((48, 8), 'ROCKGEM'))
@@ -725,10 +725,10 @@ def build_780():
     # CANON HIDDEN Z-CRYSTAL (`TRIAL_EVENTS.yaml` & `Z_MOVES.md`): BUGINIUMZ (`badges >= 13`, dead tree resin!)
     E.append(P6D._z_crystal_event(
         780, (13, 32), 'BUGINIUMZ',
-        hint_text='Amber resin pools in the split bark of this dead ridge-pine, glimmering faintly lime-green. (Wait until you hold 13 Badges and your ring.)',
+        hint_text='Amber resin pools in the split bark of this dead ridge-pine, glimmering faintly lime-green. (Wait until you hold 16 Badges and your ring.)',
         found_text='Set deep in the golden resin of the dead tree: a bright emerald-lime Z-Crystal!',
         done_text='Only dry amber sap remains in the split bark of the dead ridge-pine.',
-        req_badges=13,
+        req_badges=16,
         name='Z-Crystal: BUGINIUMZ',
     ))
 
@@ -817,13 +817,13 @@ def build_780():
     E.append(P6A._follower('Basin Garganacl', (75, 48), 'GARGANACL', 'right',
                            'A salt-crusted Garganacl stands guard above the trail descending into Stonesleep.'))
     E.append(P6A._sign('West Vigil Gate Sign', (6, 26),
-                       "THE JAWBONE RIDGE (Ossaria, :MOUNTAIN).\n← Vigil & The Grave Glass (770) · ↑ Darkglass Mine (784) · → The Vertebrae (773) · ↘ Stonesleep (788)"))
+                       "THE JAWBONE RIDGE (Ossaria, Mountain).\n← Vigil & The Grave Glass · ↑ Darkglass Mine · → The Vertebrae · ↘ Stonesleep"))
     E.append(P6A._sign('Darkglass Headframe Notice', (44, 16),
-                       "DARKGLASS MINE HEADFRAME (784).\nDirectorate seal: CLOSED BY MANDATE. (A warm Lantern Hollow lantern hangs defiantly on the nail.)"))
+                       "DARKGLASS MINE HEADFRAME.\nDirectorate seal: CLOSED BY MANDATE. (A warm Lantern Hollow lantern hangs defiantly on the nail.)"))
     E.append(P6A._sign('SE Stonesleep Rim Sign', (74, 53),
-                       "↓ STONESLEEP (788, :BLEED).\nPetrified fossil beds opened by the Duneholt collapse. 'Don't touch anything that looks back.'"))
+                       "↓ STONESLEEP (788, The Bleed).\nPetrified fossil beds opened by the Duneholt collapse. 'Don't touch anything that looks back.'"))
     E.append(P6A._sign('East Vertebrae Sign', (90, 26),
-                       "→ THE VERTEBRAE (773) & CRAGHOLM LIFT TOWERS (360)."))
+                       "→ THE VERTEBRAE & CRAGHOLM LIFT TOWERS."))
     E.append(P6A._item_ball((10, 23), 'FULLRESTORE'))
     E.append(P6A._item_ball((32, 51), 'MAXREVIVE'))
     E.append(P6A._hidden_item((69, 13), 'FOSSILIZEDDINO' if False else 'HARDSTONE'))
@@ -1037,7 +1037,7 @@ def build_781():
     # WIRES OUR BESPOKE `Pictures/pf_meridian_airship.png` (512x256) + `Pictures/pf_meridian_airship_shadow.png` (512x192)!
     airship_flyover_rb = (
         'pbMessage(_INTL("Pip: Grandad said see you to the edge. This is the edge. I checked."))\n'
-        'pbMessage(_INTL("(Hindmoor stretches west: grey heather, standing stones, and Gravenmoor\'s fog. Then a low, heavy drone rolls out of the clouds.)"))\n'
+        'pbMessage(_INTL("Hindmoor stretches west: grey heather, standing stones, and Gravenmoor\'s fog. Then a low, heavy drone rolls out of the clouds."))\n'
         'pbSEPlay("Wind", 90, 75) rescue nil\n'
         'if $game_screen && $game_screen.pictures\n'
         '  $game_screen.pictures[1].show("pf_meridian_airship_shadow", 1, -260, 272, 100, 100, 165, 0)\n'
@@ -1048,10 +1048,10 @@ def build_781():
         '  $game_screen.pictures[1].erase\n'
         '  $game_screen.pictures[2].erase\n'
         'end\n'
-        'pbMessage(_INTL("(A massive shadow sweeps across the heather. Overhead glides a Meridian airship blazoned with a golden sunburst — and letters a storey high: FELLOWSHIP CHAMPION SERIES — PROUDLY SPONSORING KESTREL VANE.)"))\n'
+        'pbMessage(_INTL("A massive shadow sweeps across the heather. Overhead glides a Meridian airship blazoned with a golden sunburst — and letters a storey high: FELLOWSHIP CHAMPION SERIES — PROUDLY SPONSORING KESTREL VANE."))\n'
         'pbMessage(_INTL("Pip: ...That\'s a sponsor ship. Heading straight into Gravenmoor\'s fog."))\n'
         'pbMessage(_INTL("Pip: Who\'d sponsor a graveyard?"))\n'
-        'pbMessage(_INTL("(The fog closes behind the airship\'s propellers. Chapter 14 closes — ahead lies Gravenmoor and the Hollow Cathedral.)"))\n'
+        'pbMessage(_INTL("The fog closes behind the airship\'s propellers. Chapter 14 closes — ahead lies Gravenmoor and the Hollow Cathedral."))\n'
         f'$game_switches[{S_AIRSHIP_781}] = true\n'
         f'$game_variables[{V_CH14_STEP}] = 13 if $game_variables[{V_CH14_STEP}].to_i < 13\n'
         f'$game_variables[{V_STORY_CHAPTER}] = 15 if $game_variables[{V_STORY_CHAPTER}].to_i < 15\n'
@@ -1124,8 +1124,8 @@ def build_781():
     E.append({
         'type': 'event', 'name': 'Deep Mirror-Pool Vision', 'at': [35, 39],
         'pages': [{'trigger': 'action', 'through': True, 'commands': [
-            '(You look down into the black standing pool from the bridge. It does not show the sky — it shows the road behind you, and beneath that, a ferry at night.)',
-            '(A ferry, small and far off, going out over black water. Somebody at the rail is holding a child. For a breath you cannot look away. Then it is only a pool.)',
+            'You look down into the black standing pool from the bridge. It does not show the sky — it shows the road behind you, and beneath that, a ferry at night.',
+            'A ferry, small and far off, going out over black water. Somebody at the rail is holding a child. For a breath you cannot look away. Then it is only a pool.',
         ]}],
     })
 
@@ -1166,8 +1166,8 @@ def build_781():
     E.append(_trainer_ev(
         'Hindmoor Mirror-Reflection', (31, 20), 'trainer_REFLECTION', 'down',
         'REFLECTION', '???',
-        '(Your reflection steps right off the surface of the standing pool, facing you over its shoulder without a sound...)',
-        '(The silent reflection bows once and dissolves back into silver moor-mist.)',
+        'Your reflection steps right off the surface of the standing pool, facing you over its shoulder without a sound...',
+        'The silent reflection bows once and dissolves back into silver moor-mist.',
         field='INVERSE', sight=2,
     ))
 
@@ -1204,11 +1204,11 @@ def build_781():
     E.append(P6A._follower('Loch Dreepy', (28, 54), 'DREEPY', 'left',
                            'A translucent Dreepy darts playfully above the misty waters of Hindmoor Staithe!'))
     E.append(P6A._sign('East Vigil Gate Sign', (62, 26),
-                       "HINDMOOR (Antumbra, :INVERSE).\n→ Vigil (770) · ← Downflame Road & Gravenmoor (790) · ↙ Hindmoor Staithe\n'Only seen properly over your shoulder.'"))
+                       "HINDMOOR (Antumbra, Inverse Field).\n→ Vigil · ← Downflame Road & Gravenmoor · ↙ Hindmoor Staithe\n'Only seen properly over your shoulder.'"))
     E.append(P6A._sign('Hindmoor Staithe Sign', (24, 52),
                        "HINDMOOR STAITHE — Old Sea-Loch Mooring.\nQuarantine slip closed by Synod decree. (A lantern still burns at the jetty's end.)"))
     E.append(P6A._sign('West Downflame Sign', (6, 28),
-                       "← DOWNFLAME ROAD (790) -> GRAVENMOOR (380).\nWatch the candles whose flames hang below the wick."))
+                       "← DOWNFLAME ROAD -> GRAVENMOOR.\nWatch the candles whose flames hang below the wick."))
     E.append(P6A._item_ball((59, 13), 'DUSKBALL'))
     E.append(P6A._item_ball((42, 55), 'MAXELIXIR'))
     E.append(P6A._hidden_item((17, 11), 'NUGGET'))
@@ -1478,14 +1478,14 @@ def build_783():
     # HERO MULTI-BAR BOSS CHAMBER: GROUDON (`:GROUDON_UNDERSANDS`, `107_Boss_Groudon.rb` & `story/33_SCRIPT_CH14.md` L446-464)!
     groudon_rb = (
         f'if $game_switches[{S_CH14_GROUDON_DONE}]\n'
-        '  pbMessage(_INTL("(Where the red rock breathed beneath the dry well, the floor is cool and quiet now. Far below, you hear the gentle trickle of Duneholt\'s refilling aquifer.)"))\n'
+        '  pbMessage(_INTL("Where the red rock breathed beneath the dry well, the floor is cool and quiet now. Far below, you hear the gentle trickle of Duneholt\'s refilling aquifer."))\n'
         'else\n'
         '  Pokemon.play_cry(:GROUDON)\n'
         '  $game_screen.start_shake(6, 6, 24)\n'
-        '  pbMessage(_INTL("(The red rock opens one eye — the size of a door, and the colour of the inside of a forge.)"))\n'
+        '  pbMessage(_INTL("The red rock opens one eye — the size of a door, and the colour of the inside of a forge."))\n'
         '  pbMessage(_INTL("Sahar: \'The Year of Two Weathers.\' It\'s here. It\'s all here. It\'s been here the whole time, under the well, and I dug everywhere else."))\n'
-        '  pbMessage(_INTL("(The Undersands shake! Sand pours from the ceiling as Groudon stands up, filling the Glyph Chamber!)"))\n'
-        '  if pbConfirmMessage(_INTL("Confront Groudon in the Unown Glyph Chamber (:DESERT, 3-bar Primal Boss)?"))\n'
+        '  pbMessage(_INTL("The Undersands shake! Sand pours from the ceiling as Groudon stands up, filling the Glyph Chamber!"))\n'
+        '  if pbConfirmMessage(_INTL("Confront Groudon in the Unown Glyph Chamber (Desert, 3-bar Primal Boss)?"))\n'
         '    res = nil\n'
         '    if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n'
         '      res = Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)\n'
@@ -1496,15 +1496,15 @@ def build_783():
         '      res = [1, 4].include?($game_variables[1]) ? :defeated : :lost\n'
         '    end\n'
         '    if res && res != :lost && res != 2\n'
-        '      pbMessage(_INTL("(Groudon sags. The furnace heat drains from the chamber like a held breath. It gives you a long, quiet look — then sinks slowly back into the floor of the Undersands.)"))\n'
-        '      pbMessage(_INTL("(Silence. Then, very far down in the dark: a trickle of water running the right way. Duneholt\'s aquifer is refilling!)"))\n'
+        '      pbMessage(_INTL("Groudon sags. The furnace heat drains from the chamber like a held breath. It gives you a long, quiet look — then sinks slowly back into the floor of the Undersands."))\n'
+        '      pbMessage(_INTL("Silence. Then, very far down in the dark: a trickle of water running the right way. Duneholt\'s aquifer is refilling!"))\n'
         '      pbMessage(_INTL("Sahar: The collapse opened the old fossil beds east of here — Stonesleep. Bring me anything with teeth."))\n'
         f'      $game_switches[{S_CH14_GROUDON_DONE}] = true\n'
         f'      $game_variables[{V_DUNEHOLT_WELL}] = 2\n'
         f'      $game_variables[{V_CH14_STEP}] = 12 if $game_variables[{V_CH14_STEP}].to_i < 12\n'
         '      $game_map.need_refresh = true\n'
         '    else\n'
-        '      pbMessage(_INTL("(The furnace-heat pushes you back down the stair! Rest at the Foreman\'s camp and return when ready.)"))\n'
+        '      pbMessage(_INTL("The furnace-heat pushes you back down the stair! Rest at the Foreman\'s camp and return when ready."))\n'
         '    end\n'
         '  end\n'
         'end'
@@ -1515,7 +1515,7 @@ def build_783():
             {'graphic': {'sprite': 'Followers/GROUDON', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
              'commands': [{'script': groudon_rb}]},
             {'cond': {'switch': S_CH14_GROUDON_DONE}, 'trigger': 'action', 'through': True,
-             'commands': ['(Cool red stone marks where Groudon sank back into the earth; far below, clear water trickles into Duneholt\'s aquifer.)']},
+             'commands': ['Cool red stone marks where Groudon sank back into the earth; far below, clear water trickles into Duneholt\'s aquifer.']},
         ],
     })
 
@@ -1592,9 +1592,9 @@ def build_783():
     E.append(P6A._follower('Undersands Flygon', (44, 24), 'FLYGON', 'left',
                            'A poised Flygon beats its wings gently near the collapse-tunnel leading east into Stonesleep!'))
     E.append(P6A._sign('Dry-Well Ascent Sign', (24, 49),
-                       "DUNEHOLT UNDERSANDS (Ossaria, :DESERT).\n↓ Rope Ascent to Duneholt Aquifer Quarter (204) · ↑ Unown Glyph Chamber · → Stonesleep Collapse Tunnel (788)"))
+                       "DUNEHOLT UNDERSANDS (Ossaria, Desert).\n↓ Rope Ascent to Duneholt Aquifer Quarter · ↑ Unown Glyph Chamber · → Stonesleep Collapse Tunnel"))
     E.append(P6A._sign('East Collapse Tunnel Sign', (47, 26),
-                       "→ COLLAPSE TUNNEL TO STONESLEEP (788, :BLEED).\nFresh tremor fissures open straight into the petrified fossil beds."))
+                       "→ COLLAPSE TUNNEL TO STONESLEEP (788, The Bleed).\nFresh tremor fissures open straight into the petrified fossil beds."))
     E.append(P6A._item_ball((9, 41), 'SOFTSAND'))
     E.append(P6A._item_ball((46, 43), 'MAXPOTION'))
     E.append(P6A._hidden_item((39, 12), 'FIREORB' if False else 'FLAMEORB'))

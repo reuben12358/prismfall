@@ -292,7 +292,7 @@ def build_604():
         'if s\n'
         '  pbMessage(_INTL("CLACK-BZZT! Auxiliary Conduit Relay 04 engages! A cyan surge races west along the bus-bar — unsealing the Northwest Relay Supply Locker!"))\n'
         '  if !$game_switches[579]\n'
-        '    pbMessage(_INTL("(A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED — RESET DEEP BREAKER ON B1F DEPTHS.)"))\n'
+        '    pbMessage(_INTL("A red indicator still blinks on the monitor bank: SOUTH CONDUIT VAULT LOCKED — RESET DEEP BREAKER ON B1F DEPTHS."))\n'
         '  end\n'
         'else\n'
         '  pbMessage(_INTL("CLACK! You disengage Auxiliary Conduit Relay 04; the Northwest Relay Supply Locker shutter drops shut again."))\n'

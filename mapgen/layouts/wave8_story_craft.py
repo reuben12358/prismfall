@@ -654,7 +654,7 @@ def build_547():
         {'type': 'warp', 'name': 'Stairs down', 'at': [4, 14], 'to': {'map': 546, 'x': 49, 'y': 24, 'dir': 'down'}, 'se': 'Door exit'},
         {'type': 'event', 'name': 'Greavard', 'at': [10, 11], 'pages': [
             {'graphic': {'tile': P1('mn_sheet_chair')}, 'commands': [
-                "Something under a dust sheet wags its tail.", {'script': 'WildBattle.start(:GREAVARD, 16)'}, {'selfswitch': ['A', True]}]},
+                "Something under a dust sheet wags its tail.", {'script': 'setBattleRule("disablePokeBalls") if $player.badge_count < 8   # line floor\nWildBattle.start(:GREAVARD, 16)'}, {'selfswitch': ['A', True]}]},
             {'cond': {'self': 'A'}}]},
         {'type': 'item', 'at': [19, 5], 'item': 'REVIVE'},
         finale(),

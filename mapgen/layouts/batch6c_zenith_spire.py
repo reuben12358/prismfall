@@ -1052,16 +1052,16 @@ def build_748():
 
     # Canonical Upside-Down Glass Court Fragment Figures (`story/32_SCRIPT_CH13.md` L415!)
     E.append(P6A._npc('Inverted Court Spectator W', [16, 15], 'pf_reflection_shade', 'up', [
-        'Silent Inverted Shade: (Inside the cracked Glass Court reflection, tiny motionless spectators still sit upside-down, waiting for a verdict that already broke the sky.)',
+        'Inside the cracked Glass Court reflection, tiny motionless spectators still sit upside-down, waiting for a verdict that already broke the sky.',
     ], opacity=185))
     E.append(P6A._npc('Inverted Court Spectator E', [19, 15], 'pf_reflection_shade', 'up', [
-        'Silent Inverted Shade: (Its hand is raised as though casting a ballot — and in the glass behind it, six black wings fold once, and vanish.)',
+        'Its hand is raised as though casting a ballot — and in the glass behind it, six black wings fold once, and vanish.',
     ], opacity=185))
 
     # Lucent Sky-Surveyor & Ambient Sky-Bleed Pokemon
     E.append(P6A._npc('Synod Sky-Surveyor', [20, 32], 'NPC 14', 'left', [
         'Sky-Surveyor: Careful on the iron grates between the fragments! When the Fault cracked the Speculum, whole pieces of Lucent\'s sky-city stayed hanging in the Bleed.',
-        'Sky-Surveyor: Step back onto the broken colonnade south of here whenever you want to climb down to Lucent\'s Athenaeum Quarter (340).',
+        'Sky-Surveyor: Step back onto the broken colonnade south of here whenever you want to climb down to Lucent\'s Athenaeum Quarter.',
     ]))
     E.append(P6A._follower('Drifting Minior', [56, 32], 'MINIOR', 'left',
                            'Minior orbits lazily above the broken observatory astrolabe, shedding prismatic stardust!'))
@@ -1071,7 +1071,7 @@ def build_748():
     # Sign & Collectibles
     P6A._stamp_into(m, W, H, 'pf_signpost', 16, 31, solid=True, top_rows=1)
     E.append(P6A._sign('Shattered Sky Plaque', [16, 32],
-                       'THE SHATTERED SKY (BLEED ZONE) — Fragments of the cracked Speculum. ↑ Inverted Glass Court · → Observatory & Crown Summit · ↓ Colonnade Descent to Lucent (340).'))
+                       'THE SHATTERED SKY (BLEED ZONE) — Fragments of the cracked Speculum. ↑ Inverted Glass Court · → Observatory & Crown Summit · ↓ Colonnade Descent to Lucent.'))
     E.append(P6A._item_ball([58, 31], 'COMETSHARD', 'Item 748 CometShard'))
     E.append(P6A._item_ball([12, 17], 'DUSKSTONE', 'Item 748 DuskStone'))
     E.append(P6A._item_ball([41, 43], 'STARPIECE', 'Item 748 StarPiece'))

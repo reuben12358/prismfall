@@ -391,13 +391,13 @@ def build_740():
         'Runner: East pier drops you straight at the base of Stormwatch Spire. Careful up there — the sky breaks apart above the roof.',
     ]))
     E.append(P6A._sign('Skybridge Arrival Sign', (8, 64),
-                       "CONDUCTORS' CAUSEWAY (Zenith, :STORMFRONT).\n← Skyreach Skybridge Ward (324) · ↑ The Wired Wood (741) · → Stormwatch Spire (744)"))
+                       "CONDUCTORS' CAUSEWAY (Zenith, Stormfront).\n← Skyreach Skybridge Ward · ↑ The Wired Wood · → Stormwatch Spire"))
     E.append(P6A._sign('Central Causeway Plaque', (32, 40),
                        "LATTICE FEEDER VIADUCT — 'Mind the live rails during rain. If your reflection in the puddles hesitates, keep walking north.'"))
     E.append(P6A._sign('Stormwatch Pier Sign', (64, 29),
-                       "EAST SPUR → STORMWATCH SPIRE (744).\nDirectorate meteorological station — authorised climbers and brave trainers only."))
+                       "EAST SPUR → STORMWATCH SPIRE.\nDirectorate meteorological station — authorised climbers and brave trainers only."))
     E.append(P6A._sign('Wired Wood Descent Sign', (32, 4),
-                       "NORTH DESCENT → THE WIRED WOOD (741) & VERDIGRIS (750).\nWhere Zenith's copper lines meet Elowen's canopy."))
+                       "NORTH DESCENT → THE WIRED WOOD & VERDIGRIS.\nWhere Zenith's copper lines meet Elowen's canopy."))
     E.append(P6A._item_ball((11, 58), 'THUNDERSTONE'))
     E.append(P6A._item_ball((46, 44), 'MAXPOTION'))
     E.append(P6A._hidden_item((28, 6), 'ZAPPLATE'))
@@ -680,9 +680,9 @@ def build_741():
         'Pruner: Copper apples taste crisp as winter if you pick \'em right after a Zenith thunderstorm. Just wear rubber gloves!',
     ]))
     E.append(P6A._sign('Wired Wood South Sign', (34, 79),
-                       "THE WIRED WOOD (Borderland G, Zenith/Elowen, :SILKWOOD).\n↓ Conductors' Causeway (740) · ← Verdigris (750) · ↗ Clockwork Orchards"))
+                       "THE WIRED WOOD (Borderland G, Zenith/Elowen, Silkwood).\n↓ Conductors' Causeway · ← Verdigris · ↗ Clockwork Orchards"))
     E.append(P6A._sign('Verdigris Approach Sign', (6, 16),
-                       "WEST → VERDIGRIS (750).\n'The green that copper turns in the rain, and the town that is both.'"))
+                       "WEST → VERDIGRIS.\n'The green that copper turns in the rain, and the town that is both.'"))
     E.append(P6A._sign('Greenhouse Plaque', (52, 24),
                        "OLD ORCHARD GREENHOUSE-FACTORY — 'Pollinator Automaton Trial #4. Do not shut the conservatory vents; the bees dislike being locked in.'"))
     E.append(P6A._item_ball((14, 60), 'MIRACLESEED'))
@@ -1008,9 +1008,9 @@ def build_742():
 
     # Signs & Collectibles
     E.append(P6A._sign('North Antumbra Threshold Sign', (37, 12),
-                       "MIRROR MERE — GATEWAY A (Borderland H, :MINDSCAPE).\n↑ Antumbra Threshold (743) · → Glassmere (753) & Looking-Glass Wood (752)"))
+                       "MIRROR MERE — GATEWAY A (Borderland H, Mindscape).\n↑ Antumbra Threshold · → Glassmere & Looking-Glass Wood"))
     E.append(P6A._sign('East Trails Sign', (54, 25),
-                       "MIRROR MERE SHORE.\n↗ Glassmere & Reading-Pool (753) · ↘ The Looking-Glass Wood (752) · ← Frozen Mere"))
+                       "MIRROR MERE SHORE.\n↗ Glassmere & Reading-Pool · ↘ The Looking-Glass Wood · ← Frozen Mere"))
     E.append(P6A._item_ball((10, 29), 'WISEGLASSES'))
     E.append(P6A._item_ball((29, 51), 'NEVERMELTICE'))
     E.append(P6A._hidden_item((45, 13), 'MIRRORHERB'))
@@ -1279,9 +1279,9 @@ def build_750():
 
     # Signs & Collectibles
     E.append(P6A._sign('Verdigris West Sign', (7, 26),
-                       "VERDIGRIS — The Green That Copper Turns in the Rain (Borderland G, Zenith/Elowen).\n← Candle Down (602) & Crown Road · → The Wired Wood (741)"))
+                       "VERDIGRIS — The Green That Copper Turns in the Rain (Borderland G, Zenith/Elowen).\n← Candle Down & Crown Road · → The Wired Wood"))
     E.append(P6A._sign('Verdigris East Sign', (64, 26),
-                       "EAST GATE → THE WIRED WOOD (741) & CONDUCTORS' CAUSEWAY (740).\n↑ Verdigris Pokémon Center (751) & Copper-Foundry Guildhall"))
+                       "EAST GATE → THE WIRED WOOD & CONDUCTORS' CAUSEWAY.\n↑ Verdigris Pokémon Center & Copper-Foundry Guildhall"))
     E.append(P6A._sign('Verdigris Rain-Fountain Plaque', (31, 27),
                        "VERDIGRIS MARKET SQUARE — 'Copper from the peaks, rain from the boughs; may both waters meet in peace.'"))
     E.append(P6A._item_ball((59, 46), 'THUNDERSTONE'))

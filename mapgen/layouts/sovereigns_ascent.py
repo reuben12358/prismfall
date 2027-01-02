@@ -782,11 +782,11 @@ def build_886():
     CC._place_signpost(
         r, E, sign_bases, 'Summit Rim Plaque', 13, 5,
         "SOVEREIGN'S ASCENT — SUMMIT OVERLOOK.\n"
-        "North Arch: The Coronation Road (893) & Crownhaven  |  South Cave Mouth: Sovereign's Ascent 2F (885).",
+        "North Arch: The Coronation Road & Crownhaven  |  South Cave Mouth: Sovereign's Ascent 2F.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Cave Mouth Marker', 15, 29,
-        "SOVEREIGN'S ASCENT 2F (885) — Descent back toward Pilgrim's Rest and the Glassfall Scar fracture.",
+        "SOVEREIGN'S ASCENT 2F — Descent back toward Pilgrim's Rest and the Glassfall Scar fracture.",
     )
 
     open_886 = [(x, 0) for x in range(13, 19)] + [(15, 2)]
@@ -830,7 +830,7 @@ def build_886():
     # Wardguard Summit Herald beside the North Archway (clear of (15, 2)!)
     E.append(CC._make_npc('Wardguard Summit Herald', (19, 3), 'trainer_WARDGUARD', 'left', [
         "Wardguard Herald: Behold Crownhaven's curtain walls across the caldera clouds! You've conquered Sovereign's Ascent!",
-        "Wardguard Herald: Step north through the rim arch onto The Coronation Road (893) — every Sovereign in history walked it on foot to the Eighteen Gates.",
+        "Wardguard Herald: Step north through the rim arch onto The Coronation Road — every Sovereign in history walked it on foot to the Eighteen Gates.",
     ]))
 
     # Final Victory Road Challengers (PBS-verified Lv 82-89!)
@@ -980,7 +980,7 @@ def build_888():
     CC._place_signpost(
         r, E, sign_bases, 'Glassfall Scar Plaque', 33, 18,
         "THE GLASSFALL SCAR (AF 290) — Roped off for ten years beneath the arena's shadow.\n"
-        "Here all eighteen Imprints bleed together in quiet glass. East Veil: Return to Sovereign's Ascent 2F (885).",
+        "Here all eighteen Imprints bleed together in quiet glass. East Veil: Return to Sovereign's Ascent 2F.",
     )
 
     # ---- 3. Paint Dark Basalt & Smooth Obsidian Crater Ground, Bleed Fissures & Wild Bleed Meadow ----
@@ -1325,11 +1325,11 @@ def build_893():
     CC._place_signpost(
         r, E, sign_bases, 'Coronation Road South Plaque', 48, 48,
         "THE CORONATION ROAD — Imperial Processional Highway.\n"
-        "Walked once by every Sovereign, on foot, from Sovereign's Ascent (886) to Crownhaven's Eighteen Gates (480).",
+        "Walked once by every Sovereign, on foot, from Sovereign's Ascent to Crownhaven's Eighteen Gates.",
     )
     CC._place_signpost(
         r, E, sign_bases, 'Eighteen Gates Approach Sign', 47, 8,
-        "NORTH ARCH: LOWER CROWNHAVEN — THE EIGHTEEN GATES (480).\n"
+        "NORTH ARCH: LOWER CROWNHAVEN — THE EIGHTEEN GATES.\n"
         "The Peace of Plates is in effect throughout the Festival of Champions!",
     )
 
@@ -1414,7 +1414,7 @@ def build_893():
         ('Crest Mason', (45, 11), 'NPC 19', 'right',
          ["Royal Mason: Strange thing about that empty plinth in the center... Nobody in my guild remembers carving the back of it, yet the stone's warm to the touch."]),
         ('Eighteen-Gates Herald', (56, 8), 'trainer_WARDGUARD', 'left',
-         ["Eighteen-Gates Herald: Step north through the grand arch into Lower Crownhaven (480)! The Festival of Champions awaits!"]),
+         ["Eighteen-Gates Herald: Step north through the grand arch into Lower Crownhaven! The Festival of Champions awaits!"]),
         ('West Garden Pilgrim', (20, 36), 'NPC 06', 'down',
          ["Pilgrim: Nothing beats watching cherry petals drift across the reflecting pools before the opening ceremony."]),
         ('East Garden Musician', (77, 36), 'NPC 12', 'down',

@@ -568,8 +568,8 @@ def build_924():
          soldier((40, 22), 'Dragon handler', 'NPC 20', ["Dragon handler: Don't look them in the eye. Don't look them in the tail either. Just walk."], d='left'),
          soldier((47, 31), 'Quartermaster', 'NPC 25', ["Quartermaster: Fire we have. Water we buy. From Ossaria. At Ossarian prices."], d='up'),
          soldier((15, 26), 'Scout', 'NPC 22', ["Scout: The bone-carters walk straight across. Nobody shoots a bone-carter. Not twice."], d='right'),
-         talk('Dragonite', (46, 12), 'Followers/DRAGONITE', ['(It is chained to the picket. It looks at the chain, then at you, then sighs.)'], move='random'),
-         talk('Charizard', (50, 14), 'Followers/CHARIZARD', ['(A war-mount, scarred. It warms the sand where it lies.)']),
+         talk('Dragonite', (46, 12), 'Followers/DRAGONITE', ['It is chained to the picket. It looks at the chain, then at you, then sighs.'], move='random'),
+         talk('Charizard', (50, 14), 'Followers/CHARIZARD', ['A war-mount, scarred. It warms the sand where it lies.']),
          obj('Barricade (war road)', (53, 22), ['The war road east to Glasswake, barricaded and guarded. Supplies come in; nobody goes out.']),
          gauntlet((11, 19), 'ASHKAAR_SOLDIER_M', 'Soldier', 0, 'WAR_SIDE_ISE', 'Isenmar sends children now? Then I fight children.',
                   "...Not children. Go on, then. The next gate won't be so polite.", d='left'),
@@ -731,7 +731,7 @@ def build_926():
                           ["Sigrun: With us, then. The Isenmar line breaks here or nowhere."], ['Sigrun: It broke. Now the sky.']),
              partner_page('WAR_SIDE_ISE', 'Marisol', 19, ':ASHKAAR_OFFICER, "Captain", 1, :ASHKAAR_SOLDIER_M, "Soldier", 2',
                           ["Marisol: Kid. You came. Course you came. Stand on my left; the sea's on my right."], ["Marisol: Ha! The Ebb runs both ways, and today it ran ours."]),
-             {'cond': {'self': 'A'}, 'commands': ['(The ground under the crest is humming. Something enormous is coming.)']}]},
+             {'cond': {'self': 'A'}, 'commands': ['The ground under the crest is humming. Something enormous is coming.']}]},
          {'type': 'event', 'name': 'The legend', 'at': [30, 2], 'fixed': True, 'pages': [{'commands': []}]},
          item((56, 44) if False else (23, 34), 'FULLRESTORE'), hidden((2, 43), 'STARDUST', 'HiddenItem (dunes)'),
          hidden((38, 4), 'BIGNUGGET', 'HiddenItem (the crest)'), item((55, 17), 'HYPERPOTION'),
@@ -741,7 +741,7 @@ def build_926():
                    {'script': "legend = (pf_choice(:war_legend) rescue nil)\nif legend != :neither\n  Prismfall::Bosses.wild_battle($game_switches[605] ? :KYOGRE_GLASS_DUNES : :RESHIRAM_GLASS_DUNES)\nend"},
                    {'if': "((pf_choice(:war_legend) rescue nil) == :neither) || ((Prismfall::Bosses.last_result || {})[:result] == :turned_back)",
                     'then': [{'script': 'Prismfall::Cutscene.play(:WAR_CLIMAX) rescue nil'}, {'script': 'pfm_set(:war_battle_done)'}],
-                    'else': ['(It wheels away over the flood and comes round again. The crest shakes.)']}]}]}]
+                    'else': ['It wheels away over the flood and comes round again. The crest shakes.']}]}]}]
     E[[i for i, e in enumerate(E) if e.get('name') == 'The legend'][0]]['pages'] = [
         {'commands': []}] + [{'cond': {'switch': sw}, 'trigger': 'action', 'commands': legend} for sw in ('WAR_SIDE_MID', 'WAR_SIDE_ASH', 'WAR_SIDE_ISE')]
     E.append({'type': 'event', 'name': 'Goat-path', 'at': [30, 46], 'fixed': True, 'pages': [{'trigger': 'action', 'commands': [

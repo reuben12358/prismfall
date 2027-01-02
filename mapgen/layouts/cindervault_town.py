@@ -291,7 +291,7 @@ def build_249():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     240, 20, 26, 'up',
-                    "(Hearthguild wardens have roped off the stair up to the Forge Terraces while the caldera bells clear.)"
+                    "Hearthguild wardens have roped off the stair up to the Forge Terraces while the caldera bells clear."
                 ),
             }],
         })
@@ -305,7 +305,7 @@ def build_249():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     243, 20, 4, 'down',
-                    "(The slag-cart track out toward the Caldera Gate is barricaded against falling ash.)"
+                    "The slag-cart track out toward the Caldera Gate is barricaded against falling ash."
                 ),
             }],
         })
@@ -317,7 +317,7 @@ def build_249():
             "Mother: Three bells means off the forges. Four means get up the stairs before the steam rises.",
         ]),
         _make_npc('Child with Litwick Jar', (15, 13), 'NPC 05', 'up', [
-            "(The child holds a glass jam jar up like a lantern. Inside, a tiny purple flame bobs cheerfully.)",
+            "The child holds a glass jam jar up like a lantern. Inside, a tiny purple flame bobs cheerfully.",
             "Child: Mama says the bells mean go up, not down. My Litwick isn't scared—he likes the warm steps!",
         ]),
         _make_npc('Hearthguild Watchman', (16, 8), 'trainer_BLACKBELT', 'down', [

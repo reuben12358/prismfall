@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-02T08:18:52Z",
-    "base_commit": "3aaa40db",
+    "updated_at": "2027-01-02T08:29:52Z",
+    "base_commit": "108d4e3e",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 87,
@@ -367,7 +367,8 @@
       "title": "Z-Move Presentation Art & Audio (zpower_symbol, ZPower SE)",
       "summary": "Verified live: 0 zpower_symbol_<TYPE>.png files and 0 Anim/ZPower SE files exist yet.",
       "details": [
-        "Create type burst symbols (zpower_symbol_<TYPE>.png, already looked up by engine), activation sound (Anim/ZPower), trainer Z-pose cut-ins, bespoke boss Z-move anims, and PrimegaShatter break."
+        "Create type burst symbols (zpower_symbol_<TYPE>.png, already looked up by engine), activation sound (Anim/ZPower), trainer Z-pose cut-ins, bespoke boss Z-move anims, and PrimegaShatter break.",
+        "[2027-01-02] REVIEW 104: Verified all 19 zpower_symbol_*.png + audio/gemini_cc0/SE/Anim/ZPower.ogg already shipped on main; only optional Z-pose cut-ins, boss Z-anims & PrimegaShatter remain."
       ],
       "refs": [
         "TODO_QUOTA.md L123",
@@ -433,35 +434,13 @@
       "summary": "All 83 Glass Horizon road trainers are placed, but 23 story sections in story_zzz_glass_horizon.py still use plain open-ground placement.",
       "details": [
         "Upgrade the 23 plainly-placed post-game sections (plus optional pf_glass(8,4) gate on 910 Giratina).",
-        "Stage Map 349 Veiled Throne collapse/Zygarde scatter beat; brighten Map 440 Gloaming night atmosphere; add south-wall crowd seats if redrawing Map 491 Altar Stage."
+        "Stage Map 349 Veiled Throne collapse/Zygarde scatter beat; brighten Map 440 Gloaming night atmosphere; add south-wall crowd seats if redrawing Map 491 Altar Stage.",
+        "[2027-01-02] REVIEW 104: Confirmed 349 Veiled Throne collapse/Zygarde scatter already staged by Claude (story_zzz_who_you_become.py:461-570); 440 Gloaming is in natural/done.txt. Remaining: 23 plain Glass Horizon sections, optional 910 Giratina gate, 491 south-wall seats."
       ],
       "refs": [
         "TODO_QUOTA.md L140",
         "REVIEW 26, 36, 38, 39",
         "story_zzz_glass_horizon.py"
-      ]
-    },
-    {
-      "id": "PF-30",
-      "col": "active",
-      "agent": "gemini-maps",
-      "handoff": "Gemini Pass 3 map craft & layout source sync",
-      "prio": "P2",
-      "cat": "Maps & Sync",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-24",
-      "title": "Layout Source Syncs, Pass 3 Craft & Remaining Bracketed Boxes",
-      "summary": "Carry spec/layer edits back into Python layouts so future rebuilds preserve them, resolve remaining bracketed trigger boxes, and check 7 doors.py findings.",
-      "details": [
-        "Carry 420 gate landing & 49-map text tidies into underveil_town.py & layouts; sync 181/209/585/625/685 and 12 stone gates into layouts; restore Nyx nod (433) & Echo line (806) without brackets.",
-        "Convert remaining bracketed narration boxes in Gemini trigger scripts (443, 425, 440, 826, 963...); review 7 doors.py findings noted in CHECKS_REPORT.md.",
-        "[2027-01-02] REVIEW 102: Fixed hardcoded paths in all 8 batch6* layouts + synced 5 gym/duneholt bracketed-box layouts; remaining layout syncs & doors.py audit in progress."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L112, L118, L134-139",
-        "docs/MAP_FAULTS.md",
-        "CHECKS_REPORT.md L32"
       ]
     },
     {
@@ -500,7 +479,8 @@
       "summary": "Several 017_AdvancedAnimations.rb cutscenes are still staged on legacy stand-in map IDs (logging as no-ops in play), and pf_pose_* sheets need real body poses.",
       "details": [
         "Restage relevant Rev 2.1 cutscenes onto canonical maps (including :CH11_RETHINK onto 309) and verify 017:1341 double-dispose check.",
-        "Upgrade pf_pose_* sheets with genuine body poses & one contact exchange per sakuga scene."
+        "Upgrade pf_pose_* sheets with genuine body poses & one contact exchange per sakuga scene.",
+        "[2027-01-02] REVIEW 104: Verified 0 Rev 2.1 reboot callers invoke any of the 10 legacy :standin scenes in 016_Movies.rb and 017:1341 dispose is safely guarded (s != @bar_bot). Only pf_pose_* NB3 upgrades remain."
       ],
       "refs": [
         "TODO_QUOTA.md L114-115",
@@ -1005,6 +985,16 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-30",
+      "agent": "gemini-maps",
+      "cat": "Maps & Sync",
+      "kind": "task",
+      "completed_date": "2027-01-02",
+      "commit": "108d4e3e",
+      "title": "Layout Source Syncs, Pass 3 Craft & Remaining Bracketed Boxes",
+      "note": "REVIEW 104: Synced all 88 remaining Gemini layouts (252 text tidies, 12/12 stone gates, 7 strength floors, 433 Nyx nod & 806 Echo, 350 bracketed boxes; 88/88 py_compile & 133/133 Ruby PASS; 0 .npy/story/natural touched) + verified all 7 doors.py noback findings [known] (EXIT 0)."
+    },
     {
       "id": "PF-17",
       "agent": "gemini-maps",

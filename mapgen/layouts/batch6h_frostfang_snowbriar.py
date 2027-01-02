@@ -438,7 +438,7 @@ def build_705():
         '  pbMessage(_INTL("Pass-Warden Bryn (peering through her brass spyglass): Still counting cookfires north-east past the Mast Glacier. A hundred and sixty dragon-shadows turning over Kassan\'s dunes..."))\n'
         '  pbMessage(_INTL("Bryn: Tell Thane Eirik in Rimeholt what you saw with your own eyes. Nobody\'s listening to a pass-watch\'s dispatches."))\n'
         'else\n'
-        '  pbMessage(_INTL("(Through the summit wind-arch, north-east past the Mast Glacier\'s white tongue, thin grey threads of cookfire smoke rise from the bone sands — twenty, fifty, too many to count. High above them turns a wheel of black dragon-specks.)"))\n'
+        '  pbMessage(_INTL("Through the summit wind-arch, north-east past the Mast Glacier\'s white tongue, thin grey threads of cookfire smoke rise from the bone sands — twenty, fifty, too many to count. High above them turns a wheel of black dragon-specks."))\n'
         '  pbMessage(_INTL("\\\\pf[JUNO,neutral]Juno: Are those chimneys? There\'s no town out there... Larch\'s map says there\'s no town out there."))\n'
         '  pbMessage(_INTL("\\\\pf[JUNO,shocked]Juno: ...Those aren\'t caravans, are they."))\n'
         '  pbMessage(_INTL("Pass-Warden Bryn (lowering a long brass glass): Cookfires. Four days now. Dragons over them since yesterday. I counted a hundred and sixty in that ring before the light went."))\n'

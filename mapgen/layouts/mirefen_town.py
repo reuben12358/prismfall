@@ -816,10 +816,10 @@ elsif $game_variables[128].to_i == 1
     pbMessage(_INTL("It fades. You want another one even more than the last."))
     pbMessage(_INTL("Wenlow (calling from the Infirmary walk above): NO! No no no — please, that's two! Don't take a third one!"))
   else
-    pbMessage(_INTL("Sweet Vendor: (smiling the exact same smile) Next time's the charm, sweetling."))
+    pbMessage(_INTL("Sweet Vendor: Next time's the charm, sweetling."))
   end
 else
-  pbMessage(_INTL("Sweet Vendor: (smiling the exact same smile) My sister by the Pokémon Center steps saved the pink one just for you, sweetling."))
+  pbMessage(_INTL("Sweet Vendor: My sister by the Pokémon Center steps saved the pink one just for you, sweetling."))
 end'''
     E.append({
         'type': 'event',

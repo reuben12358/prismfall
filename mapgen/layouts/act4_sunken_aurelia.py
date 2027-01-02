@@ -528,7 +528,7 @@ def build_822(Lr_821=None):
     ))
 
     # 6. Underwater Lore Tablet & Collectibles
-    E.append(P6A._sign('Sunken Street Marker', [32, 14], 'AURELIA OUTER QUAY — "Three hundred years beneath the Hallow Strait. Westward lies the Gate of Drowned Spires (824)."'))
+    E.append(P6A._sign('Sunken Street Marker', [32, 14], 'AURELIA OUTER QUAY — "Three hundred years beneath the Hallow Strait. Westward lies the Gate of Drowned Spires."'))
     E.append(P6A._item_ball([32, 9], 'RELICGOLD', 'Item 822 RelicGold'))
     E.append(P6A._item_ball([55, 42], 'BIGPEARL', 'Item 822 BigPearl'))
     E.append(P6A._hidden_item([10, 41], 'WATERSTONE', 'Hidden 822 WaterStone'))
@@ -767,7 +767,7 @@ def build_824():
     # 3. Sahar's Brass Dive-Bell Winch at Arrival Terrace (returns cleanly to 424 Underveil Sump Docks at (23, 27)!)
     winch_824_rb = (
         'pbMessage(_INTL("SAHAR\'S BRASS DIVE-BELL WINCH — Thick steel hawser rises into the sunlit green water toward Underveil\'s Sump Docks."))\n'
-        'if pbConfirmMessage(_INTL("Signal Edda to winch you back up to Underveil - Sump Docks (424)?"))\n'
+        'if pbConfirmMessage(_INTL("Signal Edda to winch you back up to Underveil - Sump Docks?"))\n'
         '  pbSEPlay("Door exit", 80, 100)\n'
         '  pbFadeOutIn do\n'
         '    $PokemonGlobal.diving = false if $PokemonGlobal\n'
@@ -838,11 +838,11 @@ def build_824():
                 'if n > 0\n'
                 f'  $game_variables[{V_BREATH}] = 30\n'
                 '  pbMessage(_INTL("Drained water from the Air Halls above has formed #{n}/3 pressurized air pockets down here! Breath refilled."))\n'
-                '  if pbConfirmMessage(_INTL("Swim straight up the open floodgate shaft into Aurelia - Air Halls (825)?"))\n'
+                '  if pbConfirmMessage(_INTL("Swim straight up the open floodgate shaft into Aurelia - Air Halls?"))\n'
                 + '    ' + P6A._transfer_rb(825, 24, 34, 'up', se='Door enter').replace('\n', '\n    ') + '\n'
                 '  end\n'
                 'else\n'
-                '  pbMessage(_INTL("A sealed bronze drainage shaft drops down from the Air Halls (825) overhead. Opening floodgates above will release air pockets here."))\n'
+                '  pbMessage(_INTL("A sealed bronze drainage shaft drops down from the Air Halls overhead. Opening floodgates above will release air pockets here."))\n'
                 'end'
             ),
         }]}],
@@ -923,7 +923,7 @@ def build_824():
         'else\n'
         '  pbMessage(_INTL("\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania. This city isn\'t dead. It\'s *waiting*."))\n'
         '  pbMessage(_INTL("\\\\pf[TITANIA,neutral]Titania: Don\'t romanticise a drowned tyrant\'s vault, Amy. ...Wait. Another challenger? Let\'s see if you deserve to walk deeper."))\n'
-        '  if pbConfirmMessage(_INTL("Accept Amaria & Titania\'s Double Battle on :WATER_SURFACE?"))\n'
+        '  if pbConfirmMessage(_INTL("Accept Amaria & Titania\'s Double Battle on Water Surface?"))\n'
         '    setBattleRule("field", :WATER_SURFACE)\n'
         '    setBattleRule("canLose")\n'
         '    if TrainerBattle.start(:FESTIVAL_AMARIA, "Amaria", 1, :FESTIVAL_TITANIA, "Titania", 1)\n'
@@ -1190,8 +1190,8 @@ def build_825():
         'type': 'event', 'name': 'Floodgate Dive Hatch', 'at': [cx, 34],
         'pages': [{'trigger': 'action', 'through': True, 'commands': [{
             'script': (
-                'pbMessage(_INTL("A bronze floor-grate opens onto the flooded column shaft down to Aurelia - Drowned Spires (824)."))\n'
-                'if pbConfirmMessage(_INTL("Drop back into the Drowned Spires (824) through the air-pocket shaft?"))\n'
+                'pbMessage(_INTL("A bronze floor-grate opens onto the flooded column shaft down to Aurelia - Drowned Spires."))\n'
+                'if pbConfirmMessage(_INTL("Drop back into the Drowned Spires through the air-pocket shaft?"))\n'
                 + P6A._transfer_rb(824, 39, 47, 'down', se='Door enter') + '\n'
                 'end'
             ),
@@ -1678,7 +1678,7 @@ def build_826():
             'script': (
                 f'if $game_switches[{S_CH17_AURELIA_DONE}]\n'
                 '  pbMessage(_INTL("\\\\pf[NYX,sad]Nyx: Come on, sweetheart. Ysolde\'s waiting with lanterns up at the Moon Market, and Brann came down on the night lift."))\n'
-                '  if pbConfirmMessage(_INTL("Return with Nyx & Sahar straight to Underveil - Sump Docks (424)?"))\n'
+                '  if pbConfirmMessage(_INTL("Return with Nyx & Sahar straight to Underveil - Sump Docks?"))\n'
                 + '    ' + P6A._transfer_rb(424, 23, 27, 'up', se='Door exit').replace('\n', '\n    ') + '\n'
                 '  end\n'
                 'else\n'

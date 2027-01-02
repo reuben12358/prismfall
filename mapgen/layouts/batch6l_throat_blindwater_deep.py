@@ -421,7 +421,7 @@ def build_852():
             'trigger': 'touch', 'through': True,
             'commands': [{
                 'if': f'!$game_switches[{S_SLIVER_852}]',
-                'then': ['(Step... pause... STEP. From the dark ledge ahead, an echo answers your footsteps exactly one beat late.)'],
+                'then': ['Step... pause... STEP. From the dark ledge ahead, an echo answers your footsteps exactly one beat late.'],
             }],
         }],
     })
@@ -446,7 +446,7 @@ def build_852():
         '  pbMessage(_INTL("Warm wax candles burn steadily in this dry air pocket beneath Underveil — a chapel built by Nadir river-smugglers for boats that went down the Throat."))\n'
         'else\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(Beyond the wet tunnel lies a miraculously dry air pocket: rows of pews, burning wax tapers, and a quiet Smugglers\' Chapel!)"))\n'
+        '  pbMessage(_INTL("Beyond the wet tunnel lies a miraculously dry air pocket: rows of pews, burning wax tapers, and a quiet Smugglers\' Chapel!"))\n'
         '  pbMessage(_INTL("A brass offering-box on the altar reads: \'FOR EVERY BOAT THAT WENT IN AND NEVER CAME BACK.\' Inside rests a relic left for travellers."))\n'
         '  pbReceiveItem(:BLACKGLASSES)\n'
         '  pbReceiveItem(:FULLRESTORE)\n'
@@ -461,12 +461,12 @@ def build_852():
     E.append({
         'type': 'event', 'name': 'Chapel Vigil Candle W', 'at': [50, 57],
         'pages': [{'graphic': {'sprite': 'pf_g14_candle', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                   'commands': ['(A dry beeswax vigil candle burns tall without flickering in the trapped air pocket.)']}],
+                   'commands': ['A dry beeswax vigil candle burns tall without flickering in the trapped air pocket.']}],
     })
     E.append({
         'type': 'event', 'name': 'Chapel Vigil Candle E', 'at': [54, 57],
         'pages': [{'graphic': {'sprite': 'pf_g14_candle', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                   'commands': ['(Melted wax coats brass ship-lanterns nailed to the cavern wall.)']}],
+                   'commands': ['Melted wax coats brass ship-lanterns nailed to the cavern wall.']}],
     })
 
     # CANON LOST SUMP MINER (`story/37_SCRIPT_CH18.md` L94) + FREE HEAL REST CAMP!
@@ -502,9 +502,9 @@ def build_852():
 
     # Signs & Collectibles
     E.append(P6A._sign('North Underveil Gate Sign', (28, 6),
-                       "THE THROAT (Nadir, :NEW_MOON).\n↑ Underveil Sump Gate (420) · ↓ The Blindwater (840). 'Boats go in.'"))
+                       "THE THROAT (Nadir, New Moon).\n↑ Underveil Sump Gate · ↓ The Blindwater. 'Boats go in.'"))
     E.append(P6A._sign('South Blindwater Sign', (28, 87),
-                       "↓ THE BLINDWATER (840, :CAVE).\nListen for the boatmen singing on the dark water."))
+                       "↓ THE BLINDWATER (840, Cave).\nListen for the boatmen singing on the dark water."))
     E.append(P6A._item_ball((46, 36), 'DUSKSTONE'))
     E.append(P6A._item_ball((14, 72), 'TOXICORB'))
     E.append(P6A._hidden_item((55, 67), 'MAXELIXIR'))
@@ -688,12 +688,12 @@ def build_840():
     E.append({
         'type': 'event', 'name': 'Inverted Ward Bleed Veil Frame W', 'at': [13, 55],
         'pages': [{'graphic': {'sprite': 'pf_bleed_veil_door', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                   'commands': ['(A cold shimmer ripples off the upside-down arch. Beyond it, lamps burn downward toward the ceiling.)']}],
+                   'commands': ['A cold shimmer ripples off the upside-down arch. Beyond it, lamps burn downward toward the ceiling.']}],
     })
     E.append({
         'type': 'event', 'name': 'Inverted Ward Bleed Veil Frame E', 'at': [17, 55],
         'pages': [{'graphic': {'sprite': 'pf_bleed_veil_door', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                   'commands': ['(Through the thinning Glass, you smell hospital bleach and hear a faint choir note humming upside-down.)']}],
+                   'commands': ['Through the thinning Glass, you smell hospital bleach and hear a faint choir note humming upside-down.']}],
     })
 
     # CH18 GLASSFALL SLIVER #2 (`S913`) on the SURF-ONLY DRY ISLAND IN THE CENTER!
@@ -718,7 +718,7 @@ def build_840():
         '  pbMessage(_INTL("Stamped in green brass on the titanic pier: \'LUMEN CONCOURSE PILING IV — ZENITH PLATEAU BEARING WALL.\' Whole boulevards hum far overhead."))\n'
         'else\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(You Surf down a hidden side-channel directly beneath Lumen City\'s massive brass foundation piers! The hum of Meridian\'s upper turbines vibrates through the black water!)"))\n'
+        '  pbMessage(_INTL("You Surf down a hidden side-channel directly beneath Lumen City\'s massive brass foundation piers! The hum of Meridian\'s upper turbines vibrates through the black water!"))\n'
         '  pbMessage(_INTL("Wedged into an engineer\'s inspection niche on Pier IV lies a forgotten high-voltage cache!"))\n'
         '  pbReceiveItem(:MAGNET)\n'
         '  pbReceiveItem(:MAXPOTION)\n'
@@ -771,13 +771,13 @@ def build_840():
 
     # Signs & Collectibles
     E.append(P6A._sign('West Throat Landing Sign', (8, 23),
-                       "THE BLINDWATER (Borderland Nadir/Elowen, :CAVE).\n← The Throat (852) · ↑ Lightless Deep (844) · → Mothwell (850) · ↓ Inverted Ward (848)"))
+                       "THE BLINDWATER (Borderland Nadir/Elowen, Cave).\n← The Throat · ↑ Lightless Deep · → Mothwell · ↓ Inverted Ward"))
     E.append(P6A._sign('East Mothwell Dock Sign', (65, 23),
-                       "→ MOTHWELL (850).\nLantern-moth hamlet where the Blindwater rises toward the Gloamwood."))
+                       "→ MOTHWELL.\nLantern-moth hamlet where the Blindwater rises toward the Gloamwood."))
     E.append(P6A._sign('Lightless Deep Mouth Sign', (31, 14),
-                       "↑ THE LIGHTLESS DEEP (844, :DARK_CRYSTAL).\nThe air smells strangely warm and sweet like ripe peaches..."))
+                       "↑ THE LIGHTLESS DEEP (844, Dark Crystal Cavern).\nThe air smells strangely warm and sweet like ripe peaches..."))
     E.append(P6A._sign('Inverted Ward Sign', (19, 54),
-                       "↓ THE INVERTED WARD (848, :INVERSE — Optional Bleed Zone).\nAbandoned Choir hospital turned upside-down by the thinning Glass."))
+                       "↓ THE INVERTED WARD (848, Inverse Field — Optional Bleed Zone).\nAbandoned Choir hospital turned upside-down by the thinning Glass."))
     E.append(P6A._item_ball((14, 11), 'DAMPROCK'))
     E.append(P6A._item_ball((61, 53), 'STARPIECE'))
     E.append(P6A._hidden_item((38, 34), 'BIGPEARL'))
@@ -1071,18 +1071,18 @@ def build_844():
 
     # 12 BEWITCHED MOON MARKET THRALLS (verified BOTH-dir sprites; ALL swap to freed/weeping after S150!)
     thralls_844 = [
-        ('Thrall 1 (Moon Baker)',    (11, 26), 'WENNA', 'down',  'Moon Baker: (smiling blankly, pouring water onto a peach-bulb) Isn\'t it warm? Nobody ever shouts down here.', 'Moon Baker: (blinking through tears) ...My oven. Did I leave the Market stalls open? How many days has it been?'),
-        ('Thrall 2 (Sump Dockhand)', (13, 30), 'BRYN',  'up',    'Sump Dockhand: (smiling softly) One more can for the sweet-vines, then we rest forever...', 'Sump Dockhand: (dropping his watering-can) Gods... my hands are blistered raw. What WAS that dream?'),
-        ('Thrall 3 (Market Porter)', (16, 26), 'COLL',  'down',  'Market Porter: (not looking up) Mochi, mochi... sweet as summer...', 'Market Porter: (sitting on the rock, shivering) The pink light went out. Thank the light — I want to go home.'),
-        ('Thrall 4 (Tallow Chandler)',(19, 28), 'HOLLIS','left', 'Tallow Chandler: (smiling) Stay a while, topsider. Just one bite and you won\'t remember being tired.', 'Tallow Chandler: (rubbing her eyes) Wait — that\'s Mother Gutter over there. Why does she look so old?!'),
-        ('Thrall 5 (Sewer Runner)',  (22, 26), 'KIT',   'down',  'Sewer Runner: (humming gently) Tend the vines, keep it company...', 'Sewer Runner: (sobbing quietly) I thought I was only down here ten minutes...'),
-        ('Thrall 6 (Stall Clerk)',   (13, 33), 'MARTIN','right', 'Stall Clerk: (smiling without blinking) Even the Barons are gentle down here.', 'Stall Clerk: (steadying himself) Let\'s get everyone up the Blindwater stairs before the cold sets in.'),
-        ('Thrall 7 (Silk Mender)',   (31, 24), 'MAUD',  'down',  'Silk Mender: (watering a glowing vine) It promised nobody in Nadir would ever be lonely again.', 'Silk Mender: (weeping softly) It felt so kind until the shell cracked. Now I just feel empty.'),
-        ('Thrall 8 (Lantern Girl)',  (35, 26), 'NELL',  'left',  'Lantern Girl: (smiling) Don\'t blow out the pink crystals, please. They keep the dark away.', 'Lantern Girl: (clutching her lantern) Where\'s my sister? Is Underveil still free?'),
-        ('Thrall 9 (Spice Vendor)',  (31, 28), 'ZAINAB','right', 'Spice Vendor: (smiling peacefully) Sweetrot? No, dear, this is the sweetest thing in Velmora.', 'Spice Vendor: (shuddering) That smell... I never want to smell peaches again as long as I live.'),
-        ('Thrall 10 (Moon Broker)',  (35, 22), 'trainer_MOON_BROKER', 'down', 'Moon Broker: (smiling blankly) Every ledger balances down in the pink crystal.', 'Moon Broker: (kneeling) Three weeks missing from my stall... how did it pull us all down here?'),
-        ('Thrall 11 (Lamp Runner)',  (31, 20), 'trainer_LAMP_RUNNER', 'right','Lamp Runner: (tending a bud) Hush... the little shell below is listening.', 'Lamp Runner: (wiping his face) You broke the chains! Bless you, topsider!'),
-        ('Thrall 12 (Gloom Weaver)', (28, 9), 'trainer_WEAVER', 'left', 'Gloom Weaver: (smiling by the mural) Don\'t read the scratches on the wall. The old story is nicer.', 'Gloom Weaver: (staring at the mural) The Loyal Three were its thralls all along...'),
+        ('Thrall 1 (Moon Baker)',    (11, 26), 'WENNA', 'down',  'Moon Baker: Isn\'t it warm? Nobody ever shouts down here.', 'Moon Baker: ...My oven. Did I leave the Market stalls open? How many days has it been?'),
+        ('Thrall 2 (Sump Dockhand)', (13, 30), 'BRYN',  'up',    'Sump Dockhand: One more can for the sweet-vines, then we rest forever...', 'Sump Dockhand: Gods... my hands are blistered raw. What WAS that dream?'),
+        ('Thrall 3 (Market Porter)', (16, 26), 'COLL',  'down',  'Market Porter: Mochi, mochi... sweet as summer...', 'Market Porter: The pink light went out. Thank the light — I want to go home.'),
+        ('Thrall 4 (Tallow Chandler)',(19, 28), 'HOLLIS','left', 'Tallow Chandler: Stay a while, topsider. Just one bite and you won\'t remember being tired.', 'Tallow Chandler: Wait — that\'s Mother Gutter over there. Why does she look so old?!'),
+        ('Thrall 5 (Sewer Runner)',  (22, 26), 'KIT',   'down',  'Sewer Runner: Tend the vines, keep it company...', 'Sewer Runner: I thought I was only down here ten minutes...'),
+        ('Thrall 6 (Stall Clerk)',   (13, 33), 'MARTIN','right', 'Stall Clerk: Even the Barons are gentle down here.', 'Stall Clerk: Let\'s get everyone up the Blindwater stairs before the cold sets in.'),
+        ('Thrall 7 (Silk Mender)',   (31, 24), 'MAUD',  'down',  'Silk Mender: It promised nobody in Nadir would ever be lonely again.', 'Silk Mender: It felt so kind until the shell cracked. Now I just feel empty.'),
+        ('Thrall 8 (Lantern Girl)',  (35, 26), 'NELL',  'left',  'Lantern Girl: Don\'t blow out the pink crystals, please. They keep the dark away.', 'Lantern Girl: Where\'s my sister? Is Underveil still free?'),
+        ('Thrall 9 (Spice Vendor)',  (31, 28), 'ZAINAB','right', 'Spice Vendor: Sweetrot? No, dear, this is the sweetest thing in Velmora.', 'Spice Vendor: That smell... I never want to smell peaches again as long as I live.'),
+        ('Thrall 10 (Moon Broker)',  (35, 22), 'trainer_MOON_BROKER', 'down', 'Moon Broker: Every ledger balances down in the pink crystal.', 'Moon Broker: Three weeks missing from my stall... how did it pull us all down here?'),
+        ('Thrall 11 (Lamp Runner)',  (31, 20), 'trainer_LAMP_RUNNER', 'right','Lamp Runner: Hush... the little shell below is listening.', 'Lamp Runner: You broke the chains! Bless you, topsider!'),
+        ('Thrall 12 (Gloom Weaver)', (28, 9), 'trainer_WEAVER', 'left', 'Gloom Weaver: Don\'t read the scratches on the wall. The old story is nicer.', 'Gloom Weaver: The Loyal Three were its thralls all along...'),
     ]
     for nm, pos, sp, dr, a_txt, w_txt in thralls_844:
         E.append(_thrall_ev(nm, pos, sp, dr, a_txt, w_txt))
@@ -1300,7 +1300,7 @@ def build_845():
         f'if $game_switches[{S_POSTGAME_A}] && $game_switches[{S_POSTGAME_B}] && defined?(pf_trial_talk) && (Prismfall::Trials::Talk.exists?(:PG_MOCHI_SHELL) rescue false)\n'
         '  pf_trial_talk(:PG_MOCHI_SHELL)\n'
         'else\n'
-        '  pbMessage(_INTL("(A dormant peach-shaped shell rests silently in the crystal fissure at the dais\'s edge, cold and tightly closed. Perhaps after Fallmorn\'s Registry opens, it will stir again.)"))\n'
+        '  pbMessage(_INTL("A dormant peach-shaped shell rests silently in the crystal fissure at the dais\'s edge, cold and tightly closed. Perhaps after Fallmorn\'s Registry opens, it will stir again."))\n'
         'end'
     )
     E.append({
@@ -1314,16 +1314,16 @@ def build_845():
 
     # 10 BEWITCHED THRALLS RINGING THE B1F SANCTUM (22 total across 844+845, ALL swap on S150!)
     thralls_845 = [
-        ('Sanctum Thrall 1',  (7, 22),  'WENNA',  'right', 'Thrall: (smiling, rocking gently) Company... it only wanted company...', 'Freed Thrall: (sobbing quietly) The sweet smell is gone... it\'s freezing down here.'),
-        ('Sanctum Thrall 2',  (7, 17),  'BRYN',   'right', 'Thrall: (holding a tin can) Mochi... mochi...', 'Freed Thrall: (setting down the tin can) My legs won\'t stop shaking...'),
-        ('Sanctum Thrall 3',  (10, 26), 'COLL',   'up',    'Thrall: (smiling at the dais) Don\'t wake us up. Please don\'t wake us up.', 'Freed Thrall: (crying quietly) You woke us up... thank you... I think.'),
-        ('Sanctum Thrall 4',  (13, 27), 'HOLLIS', 'up',    'Thrall: (gazing at the pink glow) Everything in Underveil hurts. Nothing hurts here.', 'Freed Thrall: (wiping tears) Back to the real week, then. Back to the Market.'),
-        ('Sanctum Thrall 5',  (22, 27), 'KIT',    'up',    'Thrall: (smiling) Stay for tea, topsider. Stay forever.', 'Freed Thrall: (shivering) Did the pink crystals just die? Is it over?'),
-        ('Sanctum Thrall 6',  (25, 26), 'MARTIN', 'up',    'Thrall: (humming softly) One more drop for the purple vines...', 'Freed Thrall: (blinking in the dark) Who turned out the lights?! Wait... how did I get under the Sump?'),
-        ('Sanctum Thrall 7',  (29, 22), 'MAUD',   'left',  'Thrall: (smiling blankly) Look how pretty the shell is.', 'Freed Thrall: (kneeling) My children will be worried sick...'),
-        ('Sanctum Thrall 8',  (29, 17), 'NELL',   'left',  'Thrall: (tending the dark stone) It remembers all our names.', 'Freed Thrall: (weeping softly) Thank you for breaking the chains.'),
-        ('Sanctum Thrall 9',  (29, 13), 'ZAINAB', 'left',  'Thrall: (smiling faintly) No Barons, no Mandate, just peaches...', 'Freed Thrall: (steadying her breath) Help the elders up the stairs first.'),
-        ('Sanctum Thrall 10', (7, 27),  'trainer_SUMP_BARON', 'right', 'Old Sump-Hand: (smiling) Mother Gutter brought us down first. She said it was kind.', 'Old Sump-Hand: (quietly) Poor Mother Gutter... three hundred years in a single night.'),
+        ('Sanctum Thrall 1',  (7, 22),  'WENNA',  'right', 'Thrall: Company... it only wanted company...', 'Freed Thrall: The sweet smell is gone... it\'s freezing down here.'),
+        ('Sanctum Thrall 2',  (7, 17),  'BRYN',   'right', 'Thrall: Mochi... mochi...', 'Freed Thrall: My legs won\'t stop shaking...'),
+        ('Sanctum Thrall 3',  (10, 26), 'COLL',   'up',    'Thrall: Don\'t wake us up. Please don\'t wake us up.', 'Freed Thrall: You woke us up... thank you... I think.'),
+        ('Sanctum Thrall 4',  (13, 27), 'HOLLIS', 'up',    'Thrall: Everything in Underveil hurts. Nothing hurts here.', 'Freed Thrall: Back to the real week, then. Back to the Market.'),
+        ('Sanctum Thrall 5',  (22, 27), 'KIT',    'up',    'Thrall: Stay for tea, topsider. Stay forever.', 'Freed Thrall: Did the pink crystals just die? Is it over?'),
+        ('Sanctum Thrall 6',  (25, 26), 'MARTIN', 'up',    'Thrall: One more drop for the purple vines...', 'Freed Thrall: Who turned out the lights?! Wait... how did I get under the Sump?'),
+        ('Sanctum Thrall 7',  (29, 22), 'MAUD',   'left',  'Thrall: Look how pretty the shell is.', 'Freed Thrall: My children will be worried sick...'),
+        ('Sanctum Thrall 8',  (29, 17), 'NELL',   'left',  'Thrall: It remembers all our names.', 'Freed Thrall: Thank you for breaking the chains.'),
+        ('Sanctum Thrall 9',  (29, 13), 'ZAINAB', 'left',  'Thrall: No Barons, no Mandate, just peaches...', 'Freed Thrall: Help the elders up the stairs first.'),
+        ('Sanctum Thrall 10', (7, 27),  'trainer_SUMP_BARON', 'right', 'Old Sump-Hand: Mother Gutter brought us down first. She said it was kind.', 'Old Sump-Hand: Poor Mother Gutter... three hundred years in a single night.'),
     ]
     for nm, pos, sp, dr, a_txt, w_txt in thralls_845:
         E.append(_thrall_ev(nm, pos, sp, dr, a_txt, w_txt))

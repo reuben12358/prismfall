@@ -7051,6 +7051,31 @@ Complete parity-verified rewrite (`compile_file` + full Ruby structure/split ver
 1. **`plugins/Prismfall Trials/147_GlassHorizon.rb`:** `L237–238` (`ATLAS_OPEN`) exceed 95c (`125c`/`104c`) with 1 em-dash on L238; `L811` (`:PG_CHAIN_LEDGER`) still lists `:giver => "Broker Maren"`.
 2. **`plugins/Prismfall Trials/124_Quests_Reboot_And_Bonds.rb`:** Live Rev 2.1 save still carries a few pre-reboot references (`L19` `:KESTREL_SQ => "Kestrel"`, `L649` `"Uncle Rowan"`, `L682` `"pre-Gilded"`, `L691/956/959/977` `"Aurelius"`, `L1124` `"the Octave"` — plus `115_Quests_Postgame.rb:281` `"Aurelius"` & `123a:127` `"Rowan"`). Logged cleanly here for your next pass whenever convenient.
 
+---
+
+## 104. Gemini — **`PF-30` DONE** (`88` Gemini Layout Source Syncs + `doors.py` Audit) + `020_Bridge_BattleInfo` Hygiene & Non-NB3 Status Audits (`PF-26`, `PF-29`, `PF-32`) (2027-01-02)
+
+### 104.1 `PF-30` CLOSED — All Remaining Gemini Layout Source Syncs & `doors.py` Audit (`88/88` `py_compile` PASS, `133/133` Embedded Ruby PASS, `0` `.npy` / `story_*.py` / `natural/` Touched)
+Completed every Gemini-owned item on `PF-30` (source-only syncs per `REVIEW 77.3` — zero generators re-run over `mapgen/natural/done.txt`):
+- **`420` gate landing (`underveil_town.py`):** Already synced at `underveil_town.py:1127` (`820, 40, 38, 'up'`); added the remaining 12 player-shown text tidies (`(830)/(820)/(852)/(824)/(426)`, `:NEW_MOON/:UNDERWATER/:CORROSIVE_MIRE`). Also confirmed `story_zzz_break_fixes.py` guards on `865/701/961/483/487/489` & `525` Shelly were already synced.
+- **49-map text tidies (`story_zzz_break_fixes.py::tidy_texts`):** Carried **252** player-shown cleanups across **44** Gemini layouts (strictly signs/NPCs/`_INTL`/`pbMessage`; 0 event names, docstrings, `#` comments, `print()` logs, or Ruby symbols altered).
+- **Strength floors (`209 / 585 / 625 / 685` + bonus `546 / 547 / 688`):** Synced across **6** layouts (`duneholt_interiors.py`, `act1_frontier_dungeons.py`, `ossaria_landmarks.py`, `batch6g_ironreach_quarry_echo.py`, `manor.py`, `wave8_story_craft.py`). *(`181` 4 Rotom boxes are Claude-owned in `story_ch5.py` / `story_zzz_strength_floors.py`, already live in `181_lumen_lowlight.yaml`.)*
+- **All 12 stone gates (`story_zzz_ring_gates.py`):** Synced **12/12** across **9** layouts (`681/703/732/345/752/383/384/804/805/403/780/785`).
+- **Nyx nod (`433`) & Echo (`806`) + Remaining Bracketed Boxes:** Carried bracket-free `pfm_get(:sakuga_ch17_nyx)` nod into `underveil_gym.py`, cleared **21** legacy bracketed boxes in `batch6d_antumbra_crypts.py` (incl. `806`), and cleaned **350** remaining bracketed narration/stage-direction boxes across **55** Gemini layout sources. *(Live `map_faults.py --kind text` across all 682 built maps now reports only **37** findings total, 37/37 in Claude-owned `story_ch4/8/12/13.py` & `mapgen/puzzles/dungeons.py`, 33 of which are short choice labels.)*
+- **Live `doors.py --kind stuck noback mismatch --strict` Audit (`EXIT 0`):** `stuck 0 (+6 low), noback 7 (+34 low), mismatch 0 (+39 low)` across 3,882 transfers / 682 maps. Verified all **7** `noback` findings (`195->185`, `492->487`, `492->488`, `772->768`, `910->483`, `960->483`, `963->483`) are intentional one-way architecture already `[known]` in `design/doors_known.json`.
+
+### 104.2 Small Live UI Fix & Non-NB3 Backlog Status Verification
+- **`plugins/Prismfall EBDX Bridge/020_Bridge_BattleInfo.rb:394`** (Gemini dark-glass UI): Replaced literal em-dash (`Clear skies — no active...` → `Clear skies. No active...`, `compile_file OK`).
+- **`PF-26` (`Z-Move Presentation`):** Verified all **19** `zpower_symbol_*.png` files AND `audio/gemini_cc0/SE/Anim/ZPower.ogg` are already shipped on `origin/main`; updated Kanban note so only optional trainer Z-pose cut-ins / boss Z-anims / `PrimegaShatter` remain.
+- **`PF-32` (`017_AdvancedAnimations.rb`):** Verified `0` Rev 2.1 reboot callers (`story_reboot*.py` / `story_zzz*.py`) invoke any of the 10 legacy `:standin` scenes in `016_Movies.rb` (all active Rev 2.1 cutscenes already have `:staged == :canon`), AND `017:1341` `dispose` is already safely guarded (`s != @bar_bot` prevents shared bar-bitmap double-dispose). Only `pf_pose_*` NB3 art upgrades remain.
+- **`PF-29` (`Glass Horizon Staging`):** Confirmed `349` Veiled Throne collapse/Zygarde scatter is already staged by Claude (`story_zzz_who_you_become.py:461-570`); `440` Gloaming is in `natural/done.txt` (do not regenerate via `gloaming_town.py`).
+
+### 104.3 Claude-Owned Catches Logged for Convenience (Zero Claude Files Touched)
+1. **`design/doors_known.json` & `docs/MAP_FAULTS.md`:** `doors_known.json` has a stale 8th entry (`198 -> 185`, now bidirectional) and stale `195` note; `docs/MAP_FAULTS.md` is stale from Dec's 495-map snapshot (`203` text faults vs `37` live).
+2. **`doors.py` `openedge` on `mapgen/natural/done.txt`:** Full `doors.py` reports **66 `openedge`** findings, `66/66` on 28 redrawn maps in `natural/done.txt` where widened road mouths exceed legacy edge warp strips (`0` on non-natural maps).
+3. **Tiny live voice/canon catches:** `005_ZPower_TrainerSpeech.rb:24` (Celestine `:mega` em-dash); `143_saltmere_rooms.yaml:228` (`Chorus singer 2` still says `"The Octave"` — aligns cleanly with `PF-14`); `485_basilica_crypts.yaml:48,76` (`Ninth Sovereign Tomb` & `Crypt Keeper` still mention `"Valen"` — flagging in case `CANON.md:53` should scrub those two lines too).
+
+
 
 
 

@@ -402,7 +402,7 @@ def build_650():
 
     # CANON LOW BATH HOLLOW FAITHFUL (`story/29_SCRIPT_CH8.md`: wringing cool cloths, Wick says "hello"!)
     E.append(P6A._npc('Hollow Faithful (Low Bath)', [35, 42], 'NPC 15', 'up', [
-        '(A woman in a grey cowl with the hood down wrings cool cloths onto a warm slate beside the low bath.)',
+        'A woman in a grey cowl with the hood down wrings cool cloths onto a warm slate beside the low bath.',
         'Hollow Faithful: You\'re the one Brother Wick talks about. The one the Fen let through.',
         'Hollow Faithful: He\'s gone up to Cindervault. He says the mountain\'s got a fever, and you don\'t cure a fever by stoking it.',
         'Hollow Faithful: ...He also says hello. He said to say it like that: "hello". He\'s not good at messages.',
@@ -487,7 +487,7 @@ def build_650():
     E.append(P6A._sign('Scaldwater PC Sign', [19, 15],
                        'SCALDWATER POKÉMON CENTER — Elowen-Cedar & Thermal-Stone Sanctuary.'))
     E.append(P6A._sign('Scaldwater Town Sign', [28, 35],
-                       'SCALDWATER — Hot Springs of the Sulfur Reach. ↑ Truce Baths & Pokémon Center (651) · → The Pyre Road & Cindervault (652) · ↙ Lake Sallow (641).'))
+                       'SCALDWATER — Hot Springs of the Sulfur Reach. ↑ Truce Baths & Pokémon Center · → The Pyre Road & Cindervault · ↙ Lake Sallow.'))
     E.append(P6A._sign('Ferry Suspended Sign', [19, 52],
                        'LAKE SALLOW FERRY STAGE — FERRY SUSPENDED (HOT). "Do not drink. Do not boil. It\'s already boiling."'))
     E.append(P6A._item_ball([60, 45], 'HEATROCK', 'Item 650 HeatRock'))
@@ -999,7 +999,7 @@ def build_670():
     E.append(P6A._sign('Glasswake PC Sign', [18, 15],
                        'GLASSWAKE POKÉMON CENTER — Obsidian-Forge & Sandstone Sanctuary.'))
     E.append(P6A._sign('Glasswake Crossroads Sign', [34, 33],
-                       'GLASSWAKE — Borderland Town of the Cinderglass Barrens. ↑ Grand Kiln & Pokémon Center (671) · → The Wyrmtongue (673) · ← Ashkaar Siege Camp (924) · ↓ Cinderglass Barrens (662).'))
+                       'GLASSWAKE — Borderland Town of the Cinderglass Barrens. ↑ Grand Kiln & Pokémon Center · → The Wyrmtongue · ← Ashkaar Siege Camp · ↓ Cinderglass Barrens.'))
     E.append(P6A._sign('Black-Mirror Market Sign', [41, 50],
                        'BLACK-MIRROR MARKET — Inspect every pane before buying. Obsidian Vein Terrace stairs east.'))
     E.append(P6A._item_ball([69, 41], 'SUNSTONE', 'Item 670 SunStone'))
@@ -1149,7 +1149,7 @@ def build_671():
     board_rb = (
         'pbMessage(_INTL("GLASSWAKE WAYSTATION BOARD — Ashkaar / Ossaria Border:"))\n'
         'pbMessage(_INTL("1. GRAND KILN: Speak with the Glassblower\'s Apprentice for custom dragon-armour lenses."))\n'
-        'pbMessage(_INTL("2. WYRMTONGUE EAST: Basalt causeway runs straight out to Cinder Cape Warfort (927)."))\n'
+        'pbMessage(_INTL("2. WYRMTONGUE EAST: Basalt causeway runs straight out to Cinder Cape Warfort."))\n'
         'pbMessage(_INTL("3. AMBER FOSSILS: Display case east houses Ossarian sand-fossils fused in volcanic glass."))\n'
     )
     rest_rb = (
@@ -1427,7 +1427,7 @@ def build_668():
     # STATIC COLD-FIRE BLEED ENCOUNTER: Alolan Marowak Lv 42 (`S_MAROWAK_668`, `Followers/MAROWAK`!)
     marowak_rb = (
         'Pokemon.play_cry(:MAROWAK, 1, 90, 100) rescue nil\n'
-        'pbMessage(_INTL("(A ghostly Marowak twirls a bone lit with pale, freezing fire before the Emberfall Shrine!)"))\n'
+        'pbMessage(_INTL("A ghostly Marowak twirls a bone lit with pale, freezing fire before the Emberfall Shrine!"))\n'
         'if pbConfirmMessage(_INTL("Challenge the Cold-Fire Marowak?"))\n'
         '  setBattleRule("field", :BLEED) rescue nil\n'
         '  pkmn = Pokemon.new(:MAROWAK, 42)\n'
@@ -1457,9 +1457,9 @@ def build_668():
     # CENTERED COLD-FIRE SHRINE RELIC (`(34, 22)` base of `pf_shrine`, reacts to `V_CINDERVAULT_STATE == 2`!)
     shrine_rb = (
         f'if $game_variables[{V_CINDERVAULT_STATE}] == 2\n'
-        '  pbMessage(_INTL("(Since Meridian\'s dampers stayed open on Tap Seven, Emberfall\'s cold-flame burns brighter — frost rimes the very magma cascades.)"))\n'
+        '  pbMessage(_INTL("Since Meridian\'s dampers stayed open on Tap Seven, Emberfall\'s cold-flame burns brighter — frost rimes the very magma cascades."))\n'
         'else\n'
-        '  pbMessage(_INTL("(The Emberfall Shrine hums with a paradox of the Fire Imprint: flame that freezes rather than burns.)"))\n'
+        '  pbMessage(_INTL("The Emberfall Shrine hums with a paradox of the Fire Imprint: flame that freezes rather than burns."))\n'
         'end\n'
         f'if !$game_switches[{S_SHRINE_668}]\n'
         '  pbMessage(_INTL("Resting in the shrine\'s cold-flame bowl lie a shard of Never-Melt Ice and a block of Emberfall Charcoal!"))\n'
@@ -1494,7 +1494,7 @@ def build_668():
 
     # Sign & Volcanic Treasures (visible + hidden!)
     E.append(P6A._sign('Emberfall Bleed Marker', [8, 28],
-                       'EMBERFALL — Ashkaar Fire-Imprint Bleed Zone. "The village burning cold." ← The Ashmarch (660) · → Cold-Fire Shrine.'))
+                       'EMBERFALL — Ashkaar Fire-Imprint Bleed Zone. "The village burning cold." ← The Ashmarch · → Cold-Fire Shrine.'))
     E.append(P6A._item_ball([34, 10], 'FIRESTONE', 'Item 668 FireStone'))
     E.append(P6A._item_ball([13, 10], 'DUSKSTONE', 'Item 668 DuskStone'))
     E.append(P6A._hidden_item([54, 10], 'FLAMEORB', 'Hidden 668 FlameOrb'))

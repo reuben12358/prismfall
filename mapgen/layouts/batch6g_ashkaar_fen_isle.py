@@ -400,7 +400,7 @@ def build_648():
         '    pbMessage(_INTL("\\\\pf[WICK,neutral]Wick: The Choir teaches that the Plates were a gift. Child, nobody bleeds for three hundred years from a gift."))\n'
         '    pbMessage(_INTL("Wick: A gift doesn\'t need eighteen Wardens to guard it, or a Festival every ten years to keep it quiet. A wound does."))\n'
         '    pbMessage(_INTL("\\\\pf[WICK,sad]Wick: And the woman who broke the Zap Plate wasn\'t one of ours. The Mourner came back from Lumen with his hand burned — he doesn\'t want to break them any more. He wants to carry them home."))\n'
-        '    pbMessage(_INTL("(He looks not at your face, but at your chest, where the scar sits beneath your shirt.)"))\n'
+        '    pbMessage(_INTL("He looks not at your face, but at your chest, where the scar sits beneath your shirt."))\n'
         '    pbMessage(_INTL("Wick: But you can\'t carry what you can\'t hold. And nobody can hold them. Nobody I\'ve ever met."))\n'
         f'    $game_switches[{S_CH7_WICK_DONE}] = true\n'
         f'    $game_variables[{V_CH7_STEP}] = 4 if $game_variables[{V_CH7_STEP}] < 4\n'

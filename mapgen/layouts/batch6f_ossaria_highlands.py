@@ -560,11 +560,11 @@ def build_602():
 
     # Road Signs, Pilgrim Cairns & Collectibles
     E.append(P6A._sign('Candle Down West Sign', [9, 52],
-                       'CANDLE DOWN — The Crown Road. ← Wallshadow Row (594) · → Meridian Mainline (612) · ↑ The Highwold (603). "Light one for whoever you\'ve lost."'))
+                       'CANDLE DOWN — The Crown Road. ← Wallshadow Row · → Meridian Mainline · ↑ The Highwold. "Light one for whoever you\'ve lost."'))
     E.append(P6A._sign('Candle Down East Sign', [100, 52],
                        'CANDLE DOWN — East Approach. ← Crown Road & Coaching Inn · → The Crownland Mainline.'))
     E.append(P6A._sign('Highwold Ascent Sign', [57, 14],
-                       'NORTH TO THE HIGHWOLD (603) — Sheepfolds, the Wold Stones & the road to Ossaria\'s Brass Dunes.'))
+                       'NORTH TO THE HIGHWOLD — Sheepfolds, the Wold Stones & the road to Ossaria\'s Brass Dunes.'))
     E.append(P6A._sign('Coaching Inn Sign', [80, 22],
                        'EAST JUNCTION COACHING INN — Hot tea, fresh feed & free Pokémon rest. → Verdigris Fork.'))
     E.append(P6A._sign('Crownwall Gap Cairn', [14, 19],
@@ -913,13 +913,13 @@ def build_603():
     E.append(P6A._sign('The Wold Stones (Center Altar)', [64, 27],
                        'THE WOLD STONES — Eighteen standing stones in an unbroken ring, worn smooth by three hundred years of hands. In the middle stands a smooth stone with nothing carved on it. Nobody touches the middle one.'))
     E.append(P6A._sign('Highwold SW Sign', [28, 73],
-                       'THE HIGHWOLD — The Crown Road, north. ↓ Candle Down (602) · → Brass Dunes (600) & Rib Road (601) · ← Kingsmead (closed).'))
+                       'THE HIGHWOLD — The Crown Road, north. ↓ Candle Down · → Brass Dunes & Rib Road · ← Kingsmead (closed).'))
     E.append(P6A._sign('Highwold Brass Dunes Sign', [61, 74],
-                       'SOUTH TO THE BRASS DUNES (600) — Where Elowen\'s chalk gives out and Ossaria\'s sand begins.'))
+                       'SOUTH TO THE BRASS DUNES — Where Elowen\'s chalk gives out and Ossaria\'s sand begins.'))
     E.append(P6A._sign('Highwold Rib Road Sign', [122, 37],
-                       'EAST TO THE RIB ROAD (601) — Ossaria Caravan Yard. Check water-skins before entering the bone sands!'))
+                       'EAST TO THE RIB ROAD — Ossaria Caravan Yard. Check water-skins before entering the bone sands!'))
     E.append(P6A._sign('Kingsmead Closure Sign', [6, 37],
-                       'WEST TO KINGSMEAD (756) — CLOSED BY ACCORD DECREE. Travellers redirect north-east toward Ossaria.'))
+                       'WEST TO KINGSMEAD — CLOSED BY ACCORD DECREE. Travellers redirect north-east toward Ossaria.'))
     E.append(P6A._item_ball([92, 19], 'LEAFSTONE', 'Item 603 LeafStone'))
     E.append(P6A._item_ball([115, 19], 'HYPERPOTION', 'Item 603 HyperPotion'))
     E.append(P6A._item_ball([45, 70], 'TIMERBALL', 'Item 603 TimerBall'))
@@ -1235,11 +1235,11 @@ def build_621():
 
     # Signs & Collectibles
     E.append(P6A._sign('Leach Canyons North Sign', [44, 7],
-                       'THE LEACH CANYONS — ↑ The Kneeling Stones (632) · ↓ Charwell (630) & Wormwood Lea. "Don\'t drink the river. The river\'s had a drink already."'))
+                       'THE LEACH CANYONS — ↑ The Kneeling Stones · ↓ Charwell & Wormwood Lea. "Don\'t drink the river. The river\'s had a drink already."'))
     E.append(P6A._sign('Leach Canyons SW Sign', [7, 48],
-                       'THE LEACH CANYONS — ← The Rib Road (601) · → Bridge & Charwell (630).'))
+                       'THE LEACH CANYONS — ← The Rib Road · → Bridge & Charwell.'))
     E.append(P6A._sign('Charwell Approach Sign', [54, 52],
-                       'SOUTH TO CHARWELL (630) — Bone-Char Filter Town & Regional Pokémon Center.'))
+                       'SOUTH TO CHARWELL — Bone-Char Filter Town & Regional Pokémon Center.'))
     E.append(P6A._item_ball([10, 31], 'GROUNDGEM', 'Item 621 GroundGem'))
     E.append(P6A._item_ball([52, 43], 'DUSKBALL', 'Item 621 DuskBall'))
     E.append(P6A._item_ball([32, 4], 'FULLHEAL', 'Item 621 FullHeal'))
@@ -1528,13 +1528,13 @@ def build_632():
 
     # Crossroads Signpost, Lore Plaque & Collectibles
     E.append(P6A._sign('Ossaria Crossroads Post', [32, 43],
-                       'THE KNEELING STONES — Crossroads of Ossaria. ← DUNEHOLT (620 Marrow Road) · ↓ CHARWELL & THE LEACH (621) · → VIGIL (closed: "BY ORDER OF THE EMBALMERS. WE\'RE BUSY.").'))
+                       'THE KNEELING STONES — Crossroads of Ossaria. ← DUNEHOLT (620 Marrow Road) · ↓ CHARWELL & THE LEACH · → VIGIL (closed: "BY ORDER OF THE EMBALMERS. WE\'RE BUSY.").'))
     E.append(P6A._sign('Kneeling Stones Lore Plaque', [35, 21],
                        'THE NINE KNEELING STONES — "Wind-carved pilgrims bowed before the sky\'s breaking. At dusk, their nine shadows point north to a single buried door."'))
     E.append(P6A._sign('Embalmers Closure Sign', [65, 24],
                        'EAST TO VIGIL — CLOSED BY ORDER OF THE EMBALMERS. "We\'re busy."'))
     E.append(P6A._sign('West Marrow Road Sign', [8, 37],
-                       'WEST TO THE MARROW ROAD (620) — Fossil terraces & Duneholt.'))
+                       'WEST TO THE MARROW ROAD — Fossil terraces & Duneholt.'))
     E.append(P6A._item_ball([15, 17], 'SMOOTHROCK', 'Item 632 SmoothRock'))
     E.append(P6A._item_ball([56, 17], 'TWISTEDSPOON', 'Item 632 TwistedSpoon'))
     E.append(P6A._item_ball([47, 48], 'ULTRABALL', 'Item 632 UltraBall'))

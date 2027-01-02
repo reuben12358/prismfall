@@ -435,9 +435,9 @@ def build_652():
     E.append(P6A._sign('Road Stone VII', [11, 50],
                        'ROAD STONE VII — THE SULFUR ROAD. "From Mirefen\'s peat-stilts through Scaldwater\'s steam up the Pyre Road to Cindervault."'))
     E.append(P6A._sign('Pyre Road Border Sign', [7, 48],
-                       'THE PYRE ROAD — Ashkaar, the Dragonfire Dominion. ← Scaldwater (650) · ↑ Oath-Gate & Cindervault (243). "At the gate, say true or say nothing."'))
+                       'THE PYRE ROAD — Ashkaar, the Dragonfire Dominion. ← Scaldwater · ↑ Oath-Gate & Cindervault. "At the gate, say true or say nothing."'))
     E.append(P6A._sign('Caldera Gate Approach Sign', [61, 11],
-                       'NORTH TO CINDERVAULT — CALDERA GATE (243). Keep hands clear of eternal braziers.'))
+                       'NORTH TO CINDERVAULT — CALDERA GATE. Keep hands clear of eternal braziers.'))
     E.append(P6A._item_ball([58, 46], 'CHARCOAL', 'Item 652 Charcoal'))
     E.append(P6A._item_ball([24, 12], 'HEATROCK', 'Item 652 HeatRock'))
     E.append(P6A._hidden_item([71, 28], 'HYPERPOTION', 'Hidden 652 HyperPotion'))
@@ -758,13 +758,13 @@ def build_660():
     E.append(P6A._sign('Road Stone VIII', [105, 40],
                        'ROAD STONE VIII — THE IRON ROAD. "West from Cindervault across the Ashmarch and down the Ironway rails toward Ironreach."'))
     E.append(P6A._sign('Ashmarch East Sign', [110, 40],
-                       'THE ASHMARCH — Ashkaar Legion Highway. → Cindervault Caldera Gate (243) · ← The Ironway (661) · ↘ The Cinderhorn (664) · ↗ Emberfall (668).'))
+                       'THE ASHMARCH — Ashkaar Legion Highway. → Cindervault Caldera Gate · ← The Ironway · ↘ The Cinderhorn · ↗ Emberfall.'))
     E.append(P6A._sign('War Fork Sign', [64, 33],
-                       '↑ NORTH FORK: The Cinderglass Barrens (662) & Glasswake · ← WEST: The Ironway (661) · → EAST: Cindervault (243).'))
+                       '↑ NORTH FORK: The Cinderglass Barrens & Glasswake · ← WEST: The Ironway · → EAST: Cindervault.'))
     E.append(P6A._sign('Cinderhorn Mouth Sign', [89, 51],
                        'THE CINDERHORN (MT. CINDER) — Active Volcanic Lava Tubes (664–666). Watch the caldera pressure gauge!'))
     E.append(P6A._sign('Emberfall Ridge Sign', [102, 11],
-                       '↑ EMBERFALL (668) — Ashkaar Fire-Imprint Bleed Zone. Caution: cold-flame anomalies ahead.'))
+                       '↑ EMBERFALL — Ashkaar Fire-Imprint Bleed Zone. Caution: cold-flame anomalies ahead.'))
     E.append(P6A._item_ball([38, 12], 'FIREGEM', 'Item 660 FireGem'))
     E.append(P6A._item_ball([76, 12], 'ULTRABALL', 'Item 660 UltraBall'))
     E.append(P6A._hidden_item([14, 12], 'MAXPOTION', 'Hidden 660 MaxPotion'))
@@ -1057,7 +1057,7 @@ def build_661():
 
     # Signs & Collectibles
     E.append(P6A._sign('Ironway East Sign', [71, 34],
-                       'THE IRONWAY — Elowen / Ashkaar Ore-Rail Pass. → The Ashmarch & Cindervault (660) · ← Leach Ford & Ironreach.'))
+                       'THE IRONWAY — Elowen / Ashkaar Ore-Rail Pass. → The Ashmarch & Cindervault · ← Leach Ford & Ironreach.'))
     E.append(P6A._sign('Leach Ford Truce Sign', [8, 44],
                        'THE TRUCE POSTS — West to Wormwood Lea & Candle Down (Crown Road). Mind the timber ore-viaducts.'))
     E.append(P6A._sign('Closed Spur Warning', [43, 15],
@@ -1346,9 +1346,9 @@ def build_673():
 
     # Signs & Collectibles
     E.append(P6A._sign('Wyrmtongue Root Sign', [8, 49],
-                       'THE WYRMTONGUE — Forked Black-Lava Spit of Ashkaar. ← Glasswake (670) · ↑ Cinder Cape Warfort (927) · → Warfort Signal Beacon.'))
+                       'THE WYRMTONGUE — Forked Black-Lava Spit of Ashkaar. ← Glasswake · ↑ Cinder Cape Warfort · → Warfort Signal Beacon.'))
     E.append(P6A._sign('Fork Junction Sign', [36, 27],
-                       'WYRMTONGUE FORK — ↑ North Prong: Cinder Cape Warfort (927) · ← Left Tip: Sea-Cave Lookout · → East Prong: Signal Beacon.'))
+                       'WYRMTONGUE FORK — ↑ North Prong: Cinder Cape Warfort · ← Left Tip: Sea-Cave Lookout · → East Prong: Signal Beacon.'))
     E.append(P6A._sign('Beacon Prong Sign', [52, 38],
                        'EAST PRONG — WARFORT SIGNAL BEACON. Mind the molten fork cleft and sea-stack updrafts.'))
     E.append(P6A._item_ball([60, 17], 'HEATROCK', 'Item 673 HeatRock'))
