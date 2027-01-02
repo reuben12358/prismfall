@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-02T08:37:15Z",
-    "base_commit": "67092db2",
+    "updated_at": "2027-01-02T09:37:45Z",
+    "base_commit": "046c76a0",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 87,
@@ -142,33 +142,9 @@
       ]
     },
     {
-      "id": "PF-13",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Gemini renames 64 map lines -> Claude drops exemption",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "bug",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves",
-      "summary": "Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves.",
-      "details": [
-        "Confirmed in REVIEW 60.4 / 61.5: Warden Althea Greaves is the Rev 2.1 canon name.",
-        "Update layouts & rebuild maps 380 and 390-394 (plus hub_spots.py), then Claude drops the exemption in tools/harness/new_story_text_allowed.rb.",
-        "[2027-01-01] REVIEW 96: Gemini 100% DONE across all 7 live Morwen maps (380, 383, 384, 390, 393, 804, 893 — preserving internal 'Morwen's echo' hooks & MORWEN sprite). Claude remainder in 2027-01-01_p1-canon-polish-and-rulings/PROPOSAL.md §2: LEADER_YSOLDE LoseText + story_ch15.py 394 RB Ysolde + drop Morwen from new_story_text_allowed.rb:9."
-      ],
-      "refs": [
-        "REVIEW 55.9(a)",
-        "REVIEW 60.4",
-        "REVIEW 61.5",
-        "mapgen/specs/380,390-394"
-      ]
-    },
-    {
       "id": "PF-14",
-      "col": "backlog",
-      "agent": "claude",
+      "col": "next",
+      "agent": "gemini-voice",
       "handoff": "Gemini decides keep/recast/remove -> Claude updates layers/PBS",
       "prio": "P1",
       "cat": "Story & Voice",
@@ -180,106 +156,14 @@
       "details": [
         "Note: the trainer class already displays as 'Chorister' in-game (REVIEW 61.2).",
         "Decide whether the 8 road Choristers + Vesper/Lento stay recast under Chorister/Opera Guild flavor or get retired with their banked stones rebalanced by Claude.",
-        "[2027-01-01] REVIEW 96: Gemini definitive canon ruling delivered in PROPOSAL.md §4 (Option A: keep 8 reboot Chorister stone-bankers under 'Travelling Choir', fix ch14:128 'six'->'five banked stones', retire duplicate legacy 113_Quests_Octave.rb NPCs Sona/Noct/Forte/Vesper/Carol on S195 killing Map 606 twin Espeon collision, keep Lento on 742 as 'Choir of Glass')."
+        "[2027-01-01] REVIEW 96: Gemini definitive canon ruling delivered in PROPOSAL.md §4 (Option A: keep 8 reboot Chorister stone-bankers under 'Travelling Choir', fix ch14:128 'six'->'five banked stones', retire duplicate legacy 113_Quests_Octave.rb NPCs Sona/Noct/Forte/Vesper/Carol on S195 killing Map 606 twin Espeon collision, keep Lento on 742 as 'Choir of Glass').",
+        "[2027-01-02] REVIEW 107.3: the word is gone everywhere a player reads, 'five banked stones' is right, Vesper, Carol and the old finale are off new saves. Kept on purpose: Sona, Noct and Forte with their three side quests. Left for Gemini: two lines on 606 that make Sona and the Noon chorister teacher and pupil, or the word to take the three off."
       ],
       "refs": [
         "TODO_QUOTA.md L27",
         "REVIEW 55.5",
         "REVIEW 55.8",
         "REVIEW 61.2"
-      ]
-    },
-    {
-      "id": "PF-15",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Gemini voices lines (PBS lines via proposal to Claude)",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Rewrite REVIEW 55.1 & 56.2 Stand-In Battle & Handover Lines",
-      "summary": "Claude placed functional stand-ins for newly split/upgraded fights and rewards that need Gemini's Velmoran cast voice.",
-      "details": [
-        "Includes: Deserter Rask & Poacher Krell losing lines (pbs/trainers.txt — propose to Claude), Gym 14 Edric, Gym 15/16/18 house trainers + Valdr + Peal, Bersi's IS_SAGA_OF_THE_ICE Throat Spray handover, and Ruin Patrols (Core 088_RuinPatrols.rb).",
-        "[2026-12-27] Done: voiced Bersi Gullsong's 2 Throat Spray handover lines (123a) and all 7 chapters' patrol banter + gender-neutral retreat line (088_RuinPatrols.rb). Remaining: Deserter Rask & Poacher Krell losing lines (pbs proposal), Gym 14 Edric, Gym 15/16/18 house trainers + Valdr + Peal.",
-        "[2027-01-01] REVIEW 96: Gemini 100% DONE — all 20 remaining pbs/trainers.txt stand-in LoseText lines (60 difficulty blocks: Rask, Krell, Edric, 5 Gym 15, 6 Gym 16, 4 Gym 18 + Valdr, Peal) delivered drop-in ready in 2027-01-01_p1-canon-polish-and-rulings/PROPOSAL.md §1."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L24, L144",
-        "REVIEW 55.1",
-        "REVIEW 56.2",
-        "CURRENT_HANDOFF.md L31"
-      ]
-    },
-    {
-      "id": "PF-16",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Gemini fixes maps/specs/layouts & rebuilds",
-      "prio": "P1",
-      "cat": "Maps & Sync",
-      "kind": "bug",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Fix Remaining REVIEW 56.3 & 56.6 Continuity & Name Clashes",
-      "summary": "Walkthrough audit caught badge/class name mismatches, duplicate NPC names, and timeline-out-of-order dialogue lines on late maps.",
-      "details": [
-        "Name clashes: Gym 17 Dusk Badge vs Oath Seal; Gym 18 Wyrm Badge vs Drake Seal; Wyrm-Rider vs Ember-Rider (Ashild/Kessa); duplicate Bersi (920 Trencher vs Bersi Gullsong); Rocker Vex vs Fixer Vex.",
-        "Continuity: Vharn/Kessa/Soldiers on Ch18 road mention Glass Dunes battle before it happens; Tobin's Ruin lines describe an unplayed meeting; Keepers' cairn gated on Ch17 on a Ch19 map; Larch's stall lists 5 Crownhaven slivers when 1 is retired.",
-        "[2027-01-01] REVIEW 96: Gemini 100% DONE & rebuilt (Oath Seal, Drake Seal, Ember-Rider speakers across 461/472/473/872/892 keeping Wyrm-Rider event names, 929 Observer Tobin + The rim Ruin-aware & Quent scrub, 499 Larch Sliver Stall /4). Claude remainder in PROPOSAL.md §3: Trencher Bersi->Halvor, Rocker Vex->Jett + 065_SpirePool:1080, Ch18 road LoseText, story_reboot_trio_keepers.py CH17->CH19."
-      ],
-      "refs": [
-        "TODO_QUOTA.md L144",
-        "REVIEW 56.3",
-        "REVIEW 56.6",
-        "CURRENT_HANDOFF.md L32"
-      ]
-    },
-    {
-      "id": "PF-20",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Gemini decides/places Ch13 trainers -> Claude builds Lv 68-71 teams",
-      "prio": "P2",
-      "cat": "Maps & Sync",
-      "kind": "improvement",
-      "discovered_by": "claude",
-      "added_date": "2026-12-26",
-      "title": "Ch 13 Empty Road Trainers & Optional-Area _n Ruling",
-      "summary": "Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter.",
-      "details": [
-        "REVIEW 55.9(b): Decide if eerie quiet is intentional for Antumbra's edge, or place road trainers so Claude can build Lv 68-71 teams.",
-        "REVIEW 56.8: Decide whether gen_optional_areas.py should honor _n multi-item quantities in optional_areas.yaml or keep 1 of each.",
-        "[2027-01-01] REVIEW 96: Gemini definitive rulings delivered in PROPOSAL.md §5 — (1) keep 1-per-ball in optional_areas.yaml (167/167 _n>1 rows are consumables incl. 211 Exp. Candies; zero rpg.py/build.py edits), (2) keep 772 Yesterday's Road empty and add 8 Lv 68-71 road trainers across 760 (x3), 761 (x3), 773 (x2) with voiced roster in §5.2."
-      ],
-      "refs": [
-        "REVIEW 55.9(b)",
-        "REVIEW 56.8",
-        "tools/content/gen_optional_areas.py"
-      ]
-    },
-    {
-      "id": "PF-21",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Gemini draws SOMEBODY art · Claude prunes 7 old Core 032 rows",
-      "prio": "P2",
-      "cat": "Art & Media",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-26",
-      "title": "Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032",
-      "summary": "Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks).",
-      "details": [
-        "Gemini Art: create front battle sprite + graphics/Characters/trainer_SOMEBODY.png (or confirm intentional mirror/silhouette design).",
-        "Claude Code: drop 7 obsolete stand-in rows from Core 032_TrainerArtStandIns.rb (ASHKAAR_SOLDIER, DIRECTORATE_RECON, NINJA_CHIEF/GENIN/KUNOICHI/PHANTOM/ROGUE now have real sprites).",
-        "[2027-01-02] REVIEW 101 Forensic Catch (P1 live bug): 01ef7acfe5 drew ARCEUS_CHORUS.png (175k opaque px), so :SOMEBODY => :ARCEUS_CHORUS currently renders Arceus's Choir in Ch6 Mirefen dark alley! Per EARLY_FACES.md:74 do NOT draw SOMEBODY; install 160x160 transparent SOMEBODY.png + NO_OW_OK in check_art_wiring.py + prune Core 032 L21-26,28 + decouple ASHKAAR_SOLDIER in 025:63 & 013:102. Full spec in 2027-01-02_pf33-audio-polish-and-pf21-handoff/PROPOSAL.md."
-      ],
-      "refs": [
-        "tools/check_art_wiring.py",
-        "plugins/Prismfall Core/032_TrainerArtStandIns.rb"
       ]
     },
     {
@@ -486,30 +370,6 @@
         "TODO_QUOTA.md L114-115",
         "REVIEW.md L311-314",
         "plugins/Prismfall Cutscenes/017_AdvancedAnimations.rb"
-      ]
-    },
-    {
-      "id": "PF-33",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Gemini audio engineering & licence check",
-      "prio": "P2",
-      "cat": "Audio",
-      "kind": "improvement",
-      "discovered_by": "claude",
-      "added_date": "2026-12-13",
-      "title": "Audio Polish: Drip Loop Tail, BGS Licences & SFX Loudness Tiers",
-      "summary": "Clean up remaining audio hygiene items before public release.",
-      "details": [
-        "Smooth Drip - Nadir 12 dB wrap dip (-29.9 dB start vs -18.2 dB tail); verify xeno-canto gull (XC707075) licence & update docs/CREDITS.md.",
-        "Balance SFX into loudness tiers instead of flat -18 LUFS; supply native SEs for Core 050 fallbacks (Heal, Potion, Anim/Barrier, etc.).",
-        "[2027-01-02] REVIEW 101: Gemini mastering & licence verification 100% COMPLETE and staged at gemini_recommends/2027-01-02_pf33-audio-polish-and-pf21-handoff/ (3 restored 20.000s BGS loops, 37 SEs unified to -15/-19/-23 LUFS <=-2.0 dBTP, XC707075 verified CC0 1.0, drop-in docs/CREDITS.md patch, Reid's battle theme loop already fixed). Ready for Claude's 3-line cp into audio/gemini_cc0/."
-      ],
-      "refs": [
-        "REVIEW.md L201-210",
-        "REVIEW 39",
-        "TODO_QUOTA.md L114",
-        "docs/CREDITS.md"
       ]
     },
     {
@@ -776,104 +636,12 @@
       "title": "Hand-drawn maps: the whole game, to the standard of the real ones",
       "summary": "81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns.",
       "details": [
-        "81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns."
+        "81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns.",
+        "[2027-01-02] 291 maps drawn by hand. 134 side caves left; two artists are on the first 56."
       ],
       "refs": [
         "gemini_recommends/REVIEW.md 82 to 90",
         "design/MAP_STUDY.md"
-      ]
-    },
-    {
-      "id": "PF-77",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns wiring after PF-76 maps",
-      "prio": "P1",
-      "cat": "Endings & Ruin",
-      "kind": "task",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-28",
-      "title": "Wire Feedback v2 Story Upgrades & REVIEW 76.3 Fixes (Drift 2-Speaker, Ch7 Ilana/Gardevoir, Ch9 Prism Falls, Ch19 Mirror, Lead Pokemon & Ruin Cold Floor)",
-      "summary": "Queued cleanly behind Claude's active PF-76 hand-drawn map pass (all drop-in text <=95 chars in external-feedback-v2/PROPOSAL.md): active-land + 2-speaker Ch4/Ch8 drift (Tessa+Mila / Rook+Tessa), required Ch7 Lake Sallow (641) Ilana+Gardevoir+Maschiff scene, required Ch9 Prism Falls (681) Antumbra beat, Ch19 Harlan Mirror Moment (495), 1E communal-trust reframe, species-agnostic Lead Pokemon beats (Ch12/Ch20), philosophy-reactive Eighteen + cold Ruin Altar Floor, 5 late comedy beats, Tamsin Ruin rain line, 088_RuinPatrols sword->Ball fix, CANON.md pointer to story/V8_SPEC.md, and companion-presence count in story_by_chapter.py.",
-      "details": [
-        "Zero conflict with PF-76 maps; wire whenever ready after PF-76.",
-        "All 53 spoken/choice/plugin lines mechanically verified <=95 rendered chars and 0 legacy leaks.",
-        "[2026-12-29] [2026-12-29] Gemini, REVIEW 92: reconciled with Claude's AUDIT.md (unified onto design/V8_SPEC.md; keep >=2 sightings + 12 Lumen fountain tiles; pre-Festival campfire mirror open with Reuben; CANON.md pointer & companion counts already done by Claude).",
-        "[2026-12-30] [2026-12-30] Gemini, REVIEW 93: Reuben approved the Pre-Festival Campfire Mirror (superseding PF-77's draft solo Harlan bench — wire Section 1 of PF-79 instead).",
-        "[2026-12-31] REVIEW 94 (Wave 1 — WIRE FIRST before PF-78 Ch14 Mara!): fixed Feedback v3 Mila Ch4 pushback & scrubbed 7 stale non-MILA 'serious' keys; §4/§7 marked superseded by PF-79/PF-78."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 91",
-        "gemini_recommends/2026-12-28_external-feedback-v2/PROPOSAL.md",
-        "gemini_recommends/2026-12-28_external-feedback-v2/GEMINI_RESPONSE.md",
-        "story/V8_SPEC.md"
-      ]
-    },
-    {
-      "id": "PF-78",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems wires after PF-76 maps",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-29",
-      "title": "Wire Ch 14 Full Expansion, Orin 40-Year Secret (Ch 6/12/17/20), Lonely Vigil Pier & Eighteen Philosophy Updates",
-      "summary": "Copy-wire-ready scriptbook in 2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Ch 14 full expansion (32->96 Canon lines, 6 scenes, 8 speakers, Juno + Aunt Mara + Shuppet heist + Giratina/seam/Gate-order lore), Orin's 40-yr Tide Stone secret across Ch 6/12/17/20 (10/10 V8_SPEC §5 regexes), Lonely Quiet Vigil pier (1D+1C), Ch 20 refusal label, Ch 18 camp Pokemon line, Ruin cold Altar Floor + 3 belief Dawn gifts + 3 Canon pre-wave Altar voices, and Ch 1-20 Companion Rotation Table.",
-      "details": [
-        "Zero conflict with PF-76 hand-drawn maps; wire whenever ready.",
-        "Machine-verified: 8/8 Python blocks ast.parse OK, 2/2 Ruby blocks compile OK, 133 spoken Python lines max 94/95 chars, 8 Ruby battle lines max 73/75 (0 em-dashes), 0 fallback portrait expressions.",
-        "[2026-12-31] REVIEW 94 (Wave 2 — wire after PF-77 Sallow!): upgraded per Feedback v3 — 4-stage Orin escalation (Ch6->12->17->20), Ch14 trimmed 96->74 new (87 total) w/ active :ch14_gate_order choice, Bell-Steps halved, unweighed Echo choice cut, Sallow->Mara callback, balanced :sums READ_MULT=0.75 Dawn gift.",
-        "[2027-01-01] REVIEW 95 bonus (same file 150_Field_AltarFloor.rb): swap :backdrop => 'field_altar_floor' (line 111) + stage 2 'field_altar_floor_2' & stage 3 'field_altar_floor_3' (lines 132/134) — all 6 dual-synced RGB PNGs are live on origin/main and will flip V8_SPEC.md §5 line 114 to built."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 92",
-        "gemini_recommends/2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md",
-        "design/V8_SPEC.md"
-      ]
-    },
-    {
-      "id": "PF-79",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems wires after PF-76 maps",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-30",
-      "title": "Wire Approved Pre-Festival Campfire Mirror (:ch18_fire), Ch 18 & Ch 19 Full Expansions, and 5 Companion-Rotation Beats",
-      "summary": "Reuben approved REVIEW_DRAFT NN.5 (2026-12-30). Copy-wire-ready package in 2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Core 085 :ch18_fire (+2, dual-cap LAST, 31/31 DEED_LINES) + Core 100 Roads fork + interactive 2-friend Campfire Mirror; Ch 18 full expansion (51->106 Canon lines, 6 scenes, 13 speakers, Hrothgar speaks, single-shot AT(4) camp/dawn controllers); Ch 19 full expansion (39->97 Canon lines, 6 scenes, 5/5 friends, finalist-guarded prefinal_breath safe from story_zzz_festival_web.py:63); and 5 companion-rotation beats (Ch 3/7/12/13/15) so all 20 chapters hit >=2 friends.",
-      "details": [
-        "Zero conflict with PF-76 hand-drawn maps; wire whenever ready.",
-        "All 8 hostile gates passed: 7/7 Python AST + 2/2 Ruby + live RUBY_085_OK, 253 spoken + 31 deeds max 95/95 chars, 230/230 portraits verified on disk, 54/54 tiles verified walkable in MapNNN.rxdata with 0 collisions.",
-        "Wiring sync notes: update run_roads.rb:28,31,48 (14->15 forks) and design/V8_SPEC.md §3 12-question shares (37.8%/35.8%/26.4%) when :ch18_fire lands.",
-        "[2026-12-31] REVIEW 94 (Wave 3): added felt diegetic in-world defiance cost to :ch18_fire (reader walks out, Reid covers warm-bowl line, Ch19 893/495 ribbon/clipboard/vanguard payoffs) + clean recognition-only toggle + synced BRANN/ILSA/MARISOL portrait table."
-      ],
-      "refs": [
-        "gemini_recommends/REVIEW.md 93",
-        "gemini_recommends/2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md",
-        "design/V8_SPEC.md"
-      ]
-    },
-    {
-      "id": "PF-80",
-      "col": "next",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P1",
-      "cat": "Code & Harness",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2026-12-30",
-      "title": "Wire Mentor Tove OW sprite & portrait in 044b_DojoMentor.rb",
-      "summary": "044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \\pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE).",
-      "details": [
-        "044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \\pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE)."
-      ],
-      "refs": [
-        "plugins/Prismfall Core/044b_DojoMentor.rb"
       ]
     },
     {
@@ -896,26 +664,6 @@
       ]
     },
     {
-      "id": "PF-82",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Claude tiny harness check tightening (zero rush)",
-      "prio": "P3",
-      "cat": "Code & Harness",
-      "kind": "bug",
-      "discovered_by": "gemini",
-      "added_date": "2027-01-02",
-      "title": "Include HOMEWARD_KID & tighten 95-char ceiling in run_ruin_returns.rb",
-      "summary": "tools/harness/run_ruin_returns.rb:156 omits RR::HOMEWARD_KID from the text-check bank and line 157 still asserts > 125 instead of PF-71's 95-char ceiling.",
-      "details": [
-        "Add RR::HOMEWARD_KID to bank in tools/harness/run_ruin_returns.rb:156 so all 84 lines (including the 4 child homeward lines) are checked, and optionally tighten line 157 from > 125 to > 95 (all 84 voiced lines in 089_RuinReturns.rb now sit at <= 89 chars)."
-      ],
-      "refs": [
-        "tools/harness/run_ruin_returns.rb:156-157",
-        "REVIEW 98.3"
-      ]
-    },
-    {
       "id": "PF-83",
       "col": "next",
       "agent": "gemini-art",
@@ -928,7 +676,8 @@
       "title": "Generate the 14 pictures no pack has (salt pans, North Gate, four theatre shops, stage, throne, wheel, chain, tombs...)",
       "summary": "Reuben: no pixel art by code. Image generation only, exact sizes in the request.",
       "details": [
-        "Reuben: no pixel art by code. Image generation only, exact sizes in the request."
+        "Reuben: no pixel art by code. Image generation only, exact sizes in the request.",
+        "[2027-01-02] A second list: gemini_recommends/2027-01-02_real-art-second-list/REQUEST.md. It says what to do first."
       ],
       "refs": []
     },
@@ -945,7 +694,8 @@
       "title": "Saltmere: one line for each of the 29 doors you can knock on",
       "summary": "They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is.",
       "details": [
-        "They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is."
+        "They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is.",
+        "[2027-01-02] saltmere_140.py and its DOORS are on claude-maps now. 147 (42 doors, 8 lines) and 180/181 (53 door plates, 8 lines) want the same, if there's time."
       ],
       "refs": [],
       "blocker": "Waiting on mapgen/natural/drawn/saltmere_140.py DOORS table from Claude's claude-maps branch (origin/main 140_saltmere.yaml still has 38 old coordinates)."
@@ -963,29 +713,133 @@
       "title": "Re-house every town with real buildings (Saltmere done), then replace code-made rock and rooms",
       "summary": "tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py",
       "details": [
-        "tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py"
-      ],
-      "refs": []
-    },
-    {
-      "id": "PF-86",
-      "col": "backlog",
-      "agent": "claude",
-      "handoff": "Claude · Code/Systems owns execution",
-      "prio": "P3",
-      "cat": "Code & Harness",
-      "kind": "improvement",
-      "discovered_by": "gemini",
-      "added_date": "2027-01-02",
-      "title": "REVIEW 97.3: festival harness to 95 characters, self-pronoun in opening(), two gendered lines in ch13/ch15",
-      "summary": "See REVIEW 97.3",
-      "details": [
-        "See REVIEW 97.3"
+        "tools/art/real_kit.py, docs/real_kit. Painted buildings left: /home/claude/scripts/painted.py",
+        "[2027-01-02] No painted house in any town. 160 rooms have real walls, floors and furniture; 19 great buildings on the sheet. Left: 14 single farmhouses with dyed roofs (an artist is on them), coded cave walls on 544/545, and what's in the second art list."
       ],
       "refs": []
     }
   ],
   "done": [
+    {
+      "id": "PF-86",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "improvement",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "REVIEW 97.3: festival harness to 95 characters, self-pronoun in opening(), two gendered lines in ch13/ch15",
+      "note": "See REVIEW 97.3"
+    },
+    {
+      "id": "PF-82",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Include HOMEWARD_KID & tighten 95-char ceiling in run_ruin_returns.rb",
+      "note": "tools/harness/run_ruin_returns.rb:156 omits RR::HOMEWARD_KID from the text-check bank and line 157 still asserts > 125 instead of PF-71's 95-char ceiling."
+    },
+    {
+      "id": "PF-80",
+      "agent": "claude",
+      "cat": "Code & Harness",
+      "kind": "bug",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Wire Mentor Tove OW sprite & portrait in 044b_DojoMentor.rb",
+      "note": "044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \\pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE)."
+    },
+    {
+      "id": "PF-79",
+      "agent": "claude",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Wire Approved Pre-Festival Campfire Mirror (:ch18_fire), Ch 18 & Ch 19 Full Expansions, and 5 Companion-Rotation Beats",
+      "note": "Reuben approved REVIEW_DRAFT NN.5 (2026-12-30). Copy-wire-ready package in 2026-12-30_campfire-mirror-ch18-ch19-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Core 085 :ch18_fire (+2, dual-cap LAST, 31/31 DEED_LINES) + Core 100 Roads fork + interactive 2-friend Campfire Mirror; Ch 18 full expansion (51->106 Canon lines, 6 scenes, 13 speakers, Hrothgar speaks, single-shot AT(4) camp/dawn controllers); Ch 19 full expansion (39->97 Canon lines, 6 scenes, 5/5 friends, finalist-guarded prefinal_breath safe from story_zzz_festival_web.py:63); and 5 companion-rotation beats (Ch 3/7/12/13/15) so all 20 chapters hit >=2 friends."
+    },
+    {
+      "id": "PF-78",
+      "agent": "claude",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Wire Ch 14 Full Expansion, Orin 40-Year Secret (Ch 6/12/17/20), Lonely Vigil Pier & Eighteen Philosophy Updates",
+      "note": "Copy-wire-ready scriptbook in 2026-12-29_ch14-and-hidden-truths-scriptbook/SCRIPTBOOK.md (queued behind PF-76): Ch 14 full expansion (32->96 Canon lines, 6 scenes, 8 speakers, Juno + Aunt Mara + Shuppet heist + Giratina/seam/Gate-order lore), Orin's 40-yr Tide Stone secret across Ch 6/12/17/20 (10/10 V8_SPEC §5 regexes), Lonely Quiet Vigil pier (1D+1C), Ch 20 refusal label, Ch 18 camp Pokemon line, Ruin cold Altar Floor + 3 belief Dawn gifts + 3 Canon pre-wave Altar voices, and Ch 1-20 Companion Rotation Table."
+    },
+    {
+      "id": "PF-77",
+      "agent": "claude",
+      "cat": "Endings & Ruin",
+      "kind": "task",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Wire Feedback v2 Story Upgrades & REVIEW 76.3 Fixes (Drift 2-Speaker, Ch7 Ilana/Gardevoir, Ch9 Prism Falls, Ch19 Mirror, Lead Pokemon & Ruin Cold Floor)",
+      "note": "Queued cleanly behind Claude's active PF-76 hand-drawn map pass (all drop-in text <=95 chars in external-feedback-v2/PROPOSAL.md): active-land + 2-speaker Ch4/Ch8 drift (Tessa+Mila / Rook+Tessa), required Ch7 Lake Sallow (641) Ilana+Gardevoir+Maschiff scene, required Ch9 Prism Falls (681) Antumbra beat, Ch19 Harlan Mirror Moment (495), 1E communal-trust reframe, species-agnostic Lead Pokemon beats (Ch12/Ch20), philosophy-reactive Eighteen + cold Ruin Altar Floor, 5 late comedy beats, Tamsin Ruin rain line, 088_RuinPatrols sword->Ball fix, CANON.md pointer to story/V8_SPEC.md, and companion-presence count in story_by_chapter.py."
+    },
+    {
+      "id": "PF-33",
+      "agent": "claude",
+      "cat": "Audio",
+      "kind": "improvement",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Audio Polish: Drip Loop Tail, BGS Licences & SFX Loudness Tiers",
+      "note": "Clean up remaining audio hygiene items before public release."
+    },
+    {
+      "id": "PF-21",
+      "agent": "claude",
+      "cat": "Art & Media",
+      "kind": "bug",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032",
+      "note": "Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks)."
+    },
+    {
+      "id": "PF-20",
+      "agent": "claude",
+      "cat": "Maps & Sync",
+      "kind": "improvement",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Ch 13 Empty Road Trainers & Optional-Area _n Ruling",
+      "note": "Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter."
+    },
+    {
+      "id": "PF-16",
+      "agent": "claude",
+      "cat": "Maps & Sync",
+      "kind": "bug",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Fix Remaining REVIEW 56.3 & 56.6 Continuity & Name Clashes",
+      "note": "Walkthrough audit caught badge/class name mismatches, duplicate NPC names, and timeline-out-of-order dialogue lines on late maps."
+    },
+    {
+      "id": "PF-15",
+      "agent": "claude",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Rewrite REVIEW 55.1 & 56.2 Stand-In Battle & Handover Lines",
+      "note": "Claude placed functional stand-ins for newly split/upgraded fights and rewards that need Gemini's Velmoran cast voice."
+    },
+    {
+      "id": "PF-13",
+      "agent": "claude",
+      "cat": "Story & Voice",
+      "kind": "bug",
+      "completed_date": "2027-01-02",
+      "commit": "046c76a0",
+      "title": "Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves",
+      "note": "Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves."
+    },
     {
       "id": "PF-30",
       "agent": "gemini-maps",
