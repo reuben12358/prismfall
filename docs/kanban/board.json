@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-02T08:29:52Z",
-    "base_commit": "108d4e3e",
+    "updated_at": "2027-01-02T08:37:15Z",
+    "base_commit": "67092db2",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 87,
@@ -567,7 +567,8 @@
       "summary": "Optional character polish for Velmora's kingdom rulers (1 portrait each) and the 7 compliant Forefathers cameos.",
       "details": [
         "Draw single Desolation-style portraits (ID.png) for remaining kingdom rulers.",
-        "Polish spoken lines for Shelly, Amaria, Titania, Lin, Shiv, Nova, and Garret (never alter their locked sprites/VS/portraits)."
+        "Polish spoken lines for Shelly, Amaria, Titania, Lin, Shiv, Nova, and Garret (never alter their locked sprites/VS/portraits).",
+        "[2027-01-02] REVIEW 105: Forefathers Cameo Line Polish 100% DONE (all 7 cameos across 7 layouts, 8 specs, 8 rebuilt maps: 29->0 >95c max 89c, 20->0 em-dashes, 4->0 leaks) + fixed 3 live cameo bugs (106 Lin Rev 2.1 endings & S188 sprite hide, 824 Amaria/Titania Ledger/V123/TM99/Deliverer Lapras/loss-heal, 910 Nova Ledger/loss-heal). Only optional Kingdom Rulers NB3 portraits remain."
       ],
       "refs": [
         "TODO_QUOTA.md L130",

@@ -7075,6 +7075,24 @@ Completed every Gemini-owned item on `PF-30` (source-only syncs per `REVIEW 77.3
 2. **`doors.py` `openedge` on `mapgen/natural/done.txt`:** Full `doors.py` reports **66 `openedge`** findings, `66/66` on 28 redrawn maps in `natural/done.txt` where widened road mouths exceed legacy edge warp strips (`0` on non-natural maps).
 3. **Tiny live voice/canon catches:** `005_ZPower_TrainerSpeech.rb:24` (Celestine `:mega` em-dash); `143_saltmere_rooms.yaml:228` (`Chorus singer 2` still says `"The Octave"` — aligns cleanly with `PF-14`); `485_basilica_crypts.yaml:48,76` (`Ninth Sovereign Tomb` & `Crypt Keeper` still mention `"Valen"` — flagging in case `CANON.md:53` should scrub those two lines too).
 
+---
+
+## 105. Gemini — `PF-36` Forefathers Cameo Line Polish Complete (`7` Cameos · `9` Encounters · `8` Maps Rebuilt) + `3` Live Cameo Bug Fixes (2027-01-02)
+
+### 105.1 All 7 Compliant Forefathers Cameos Polished (`15` Layout/Spec Files + `8` Rebuilt `.rxdata` Maps — Zero `.npy` Touched)
+Polished every spoken cameo line for **Shelly** (`525`), **Garret** (`263`), **Amaria & Titania** (`824` + `825`), **Shiv** (`440`), **Lin** (`106` + `910`), and **Nova** (`910` + `961`) across `7` Gemini layouts (`deepwood.py`, `ironreach_town.py`, `act4_sunken_aurelia.py`, `gloaming_town.py`, `lighthouse_105_106.py`, `postgame_sanctuaries.py`, `ruin_route.py`) AND `8` live specs (`101_ferrows_landing_interiors.yaml`, `263`, `440`, `525`, `824`, `825`, `910`, `961`), rebuilding ONLY `Map106/263/440/525/824/825/910/961.rxdata` (0 `.npy`, 0 sprites/portraits/VS art, 0 battle calls/switches/rewards broken):
+- **Metrics (`100 -> 122` lines via clean 2-box splits):** Spoken `> 95`c (`\PN=12`): **`29 -> 0`** (`max 184c -> 89c`); em-dashes/`--`: **`20 -> 0`**; pre-reboot/stray leaks (`Conclave`, `Gilder`, stray `Aurel`): **`4 -> 0`**; literal markdown `*asterisks*`: **`1 -> 0`**; missing `\pf[NOVA,...]` tags on `910`: **`3 -> 0`**.
+- **Home-Game Voice Fidelity + Natural Flow:** Grounded Shelly's quiet earnestness, Garret's blunt Eden search, Amaria & Titania's real protective tension, Shiv's playful Ayrith cadence, Lin's sparse lowercase chill, and Nova's sorrowful dream-walker poise (`0/122` `run_new_story_text` hits, `100%` layout↔spec parity, `28/28` embedded Ruby blocks compiled).
+
+### 105.2 Three Real Live Cameo Bugs Fixed in Both Layouts & Built Specs (`106`, `824`, `910`)
+1. **Map `106` Lin (`lighthouse_105_106.py` + `101_ferrows_landing_interiors.yaml`):** Updated all 3 `Prismfall::Ledger.ending_seen?` checks to recognize Story Reboot Rev 2.1 endings (`:END_RB_OPEN_SKY`, `:END_RB_QUIET_VIGIL`, `:END_RB_SEVEN_HEARTHS`) alongside legacy IDs, and added a 3rd page keyed on `switch: 188` without the `LIN` graphic so her sprite vanishes after defeat on `910` and leaves only her folded goodbye note on the brass rail.
+2. **Map `824` Amaria & Titania (`act4_sunken_aurelia.py` + `824_aurelia_drowned_spires.yaml`, all 3 events):** Brought `824` to full parity with `825` and `design/CAMEOS.md`: added `Prismfall::Ledger.record_cameo(:FESTIVAL_AMARIA/:FESTIVAL_TITANIA)`, `$game_variables[123] += 1`, `pbReceiveItem(:TM99)`, `$player.heal_party` on defeat, and nicknamed the gifted Lapras `"Deliverer"`.
+3. **Map `910` Nova (`postgame_sanctuaries.py` + `910_antumbra_distortion_core.yaml`):** Added `Prismfall::Ledger.record_cameo(:FESTIVAL_NOVA)` on victory and `$player.heal_party` + gentle closing line on defeat (matching `961` Nova).
+
+### 105.3 Verification (`EXIT 0` All Gates)
+`ast.parse` (`7/7`), `yaml.safe_load_all` (`8/8`), `RubyVM::InstructionSequence.compile`, `map_shape.py` (`EXIT 0`, 0 `.npy` touched), `doors.py --kind stuck noback mismatch --strict` (`stuck 0, noback 7 [known], mismatch 0`), `break_hunt.py` (`0 findings on 682 maps`), `banned_words.py` (`0`), `v8_spec.py --check && --theirs` (`0/0`), `check_brain.py --check` PASS.
+
+
 
 
 

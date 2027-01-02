@@ -112,20 +112,20 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[189]\n  pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova: Still awake, then. Keep the Crescent Charm close when you reach the glass crown.\"\
-        ))\nelse\n  pbMessage(_INTL(\"\\\\pf[NOVA,neutral]Nova: Your resonance locked at Ruin... I felt it across the Mirrorwalk before you stepped through.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova: You've seen every way this world breaks. Why keep walking into the cold? Let me give everyone a gentler unmaking\
-        \ — asleep and happy, forever.\"))\n  c = pbMessage(_INTL(\"Accept Nova's dream of a gentle sleep?\"), [_INTL(\"Sleep (Accept)\"), _INTL(\"Refuse — stay awake\"\
-        )], 2)\n  if c == 0\n    pbSEPlay(\"Anim/Hypnosis\", 80, 95) rescue nil\n    $game_screen.start_flash(Color.new(190, 150, 255, 160), 18) rescue nil\n    pbWait(0.45)\n\
-        \    pbMessage(_INTL(\"\\\\pf[NOVA,happy]Nova: Good. Close your eyes. Nobody hurts in a dream that never ends...\"))\n    pbMessage(_INTL(\"For one quiet\
-        \ heartbeat, the glass softens into warm velvet... then your reflection taps the mirror from the inside, pulling you back awake.\"))\n  else\n    pbMessage(_INTL(\"\
-        \\\\pf[NOVA,angry]Nova: Then you're determined to break it the hard way. Gothitelle — let's see how steady a waking heart really is!\"))\n    won = if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:cameo_battle)\n            Prismfall.cameo_battle(:FESTIVAL_NOVA, \"Nova\", 1)\n          else\n            setBattleRule(\"canLose\"\
-        )\n            TrainerBattle.start(:FESTIVAL_NOVA, \"Nova\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova: ...Even with nothing\
-        \ left to hope for, you still won't sleep. Take this Crescent Charm — my last kindness.\"))\n      pfm_item(:CRESCENT_CHARM, 1, \"Crescent Charm\") if defined?(pfm_item)\n\
-        \      pbReceiveItem(:MOONSTONE)\n      $game_switches[189] = true\n      $game_variables[123] = $game_variables[123].to_i + 1\n      $game_map.need_refresh\
-        \ = true\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova: Rest a moment, dream-walker. When you wake again, my\
-        \ offer — and my challenge — will still be waiting.\"))\n    end\n  end\nend"}
+    - {script: "if $game_switches[189]\n  pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova: Still awake, then. Keep the Crescent Charm close when you reach the last mirror.\"))\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[NOVA,neutral]Nova: I felt how heavy your steps were across the Mirrorwalk, even before you came through.\"))\n  pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova: You've\
+        \ watched this world come apart from the inside. Why keep walking into the cold?\"))\n  pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova: Let me give them a gentler end instead.\
+        \ Everyone asleep, warm, and finally happy.\"))\n  c = pbMessage(_INTL(\"Accept Nova's dream of a gentle sleep?\"), [_INTL(\"Sleep (Accept)\"), _INTL(\"Stay awake\
+        \ (Refuse)\")], 2)\n  if c == 0\n    pbSEPlay(\"Anim/Hypnosis\", 80, 95) rescue nil\n    $game_screen.start_flash(Color.new(190, 150, 255, 160), 18) rescue nil\n\
+        \    pbWait(0.45)\n    pbMessage(_INTL(\"\\\\pf[NOVA,happy]Nova: Good. Close your eyes. Nobody hurts in a dream that never ends...\"))\n    pbMessage(_INTL(\"For\
+        \ one quiet heartbeat, the cold glass softens into warm velvet.\"))\n    pbMessage(_INTL(\"Then a knuckle taps the mirror from the inside, pulling you back awake.\"\
+        ))\n  else\n    pbMessage(_INTL(\"\\\\pf[NOVA,angry]Nova: Then you mean to see the ruin through awake. Come, Gothitelle. Let's test that resolve.\"))\n    won =\
+        \ if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n            Prismfall.cameo_battle(:FESTIVAL_NOVA, \"Nova\", 1)\n          else\n            setBattleRule(\"\
+        canLose\")\n            TrainerBattle.start(:FESTIVAL_NOVA, \"Nova\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova: Even with nothing\
+        \ left to hope for, you still refuse to close your eyes.\"))\n      pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova: Take this Crescent Charm. Consider it my last kindness.\"\
+        ))\n      pfm_item(:CRESCENT_CHARM, 1, \"Crescent Charm\") if defined?(pfm_item)\n      pbReceiveItem(:MOONSTONE)\n      $game_switches[189] = true\n      $game_variables[123]\
+        \ = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[NOVA,sad]Nova:\
+        \ Rest a moment. When you open your eyes again, my offer will still be here.\"))\n    end\n  end\nend"}
 - type: item
   name: Item Icy Rock
   at: [11, 20]
