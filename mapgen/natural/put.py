@@ -78,7 +78,7 @@ def put(mid, force=False):
     sp = spec(mid)[0]; s = open(sp, encoding='utf-8').read(); t = re.sub(r'(?m)^tileset: *\d+', 'tileset: %d' % h.tid, text or s, count=1)
     for (x, y), (a, b) in (mv or {}).items():                                # MOVED = {(old square): (new square)}, and safe to run twice
         if re.search(r'(?m)^  at: *\[ *%d, *%d *\]' % (x, y), t): t = shift(t, x, y, a, b)
-    if new: old = re.search(r'(?m)^name: *(.+)$', t)[1]; t = re.sub(r'(?m)^name: .+$', lambda _: 'name: ' + new, t, count=1); t = t.replace('{Name: %s,' % old, '{Name: "%s",' % new)
+    if new: old = re.search(r'(?m)^name: *(.+)$', t)[1]; t = re.sub(r'(?m)^name: .+$', lambda _: 'name: ' + new, t, count=1); t = re.sub(r'\{Name: ["\']?%s["\']?,' % re.escape(old.strip('"\'')), lambda _: '{Name: "%s",' % new, t)
     if t != s: open(sp, 'w', encoding='utf-8').write(t)
     life.save(mid, getattr(h, 'alive', []))                            # who lives there: data/life/ID.yaml, which build.py turns into events
     print(mid, 'put in', out.shape, 'tileset', h.tid, '%d Pokemon' % len(getattr(h, 'alive', []))); return True

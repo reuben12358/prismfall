@@ -7,7 +7,7 @@ bgm: Dungeon - Deep
 map_audio: {bgm: Dungeon - Deep, bgs: Machinery - Zenith}
 field: FACTORY
 tone: [-4, -4, 4, 6]
-metadata: {Name: "The Exchange", Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
+metadata: {Name: "Number Please", Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
 fog: {name: prismfall_gutterfall_pipes, opacity: 18, blend: 1, zoom: 160, sx: -1, sy: 0}
