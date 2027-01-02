@@ -84,7 +84,7 @@ class << DemoRun
     [:mirefen,   6, 1, 220, "RB Corvin (Infirmary)"],
     [:filters,   6, 2, 220, "RB Corvin (Infirmary)"],
     [:forge,     7, 0, 240, "RB Brann (Forge)"],
-    [:oilcart,   7, 1, 240, "RB Forge stair 3"],
+    [:oilcart,   7, 1, 240, "RB Forge stair 3", { :badges => 6 }],                          # with seven you've been to the gym, and the map cuts to Reid
     [:ashmarch,  7, 1, 660, "RB Reid ambush 2", { :pov => 7, :self => [660, "RB Reid POV Start", "A"] }],
     [:kaito,     8, 0, 260, "RB Kaito (Ironreach)"],
     [:bridge,    8, 2, 635, "RB Reid (Bridge)"],
@@ -138,6 +138,7 @@ class << DemoRun
     [:steps,    19, 1, 893, "RB Prof. Larch (Coronation steps)"],
     [:huddle,   19, 1, 495, "RB Plaza stair 3"],
     [:huddler,  19, 1, 495, "RB Plaza from the Close 1", { :set => { :ch8_reids_bridge => :let_cross } }],
+    [:huddles,  19, 1, 495, "RB Plaza stair 2", { :flags => [:rb_ch18_fire_defied], :set => { :ch18_fire => :sums } }],      # you took Harlan's clipboard at the fire: two lines, and they're gone
     [:bench,    19, 1, 495, "RB Harlan (Processional Plaza)"],
     [:bells,    19, 1, 495, "RB Harlan (Processional Plaza)", { :flags => [:rb_ch19_eve] }],
     [:round1,   19, 1, 491, "RB Festival ring 1"],
