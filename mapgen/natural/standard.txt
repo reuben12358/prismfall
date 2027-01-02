@@ -237,3 +237,24 @@
 783 Duneholt Undersands
 884 Sovereign's Ascent 1F
 885 Sovereign's Ascent 2F
+363 Cragholm - Lift Galleries
+845 Lightless Deep B1F
+443 Great Tree Roots
+487 Accord Palace - Sovereign's Throne Room
+488 Accord Palace - Gallery of Plates
+546 Thistledown Manor
+719 Back Shortly
+727 The Hollow Bone
+729 The Crease  open=35 a side cave of one room, twenty steps long
+774 The Stone's Foot
+778 The Skylight
+782 Veil Hollow
+826 Aurelia - Gilded Throne Vault
+838 Accord Archive
+844 Lightless Deep
+868 The Rainbow Scar
+873 Halfway  open=33 a side cave: two cuttings knocked into one
+875 The Dancing Floor
+888 The Glassfall Scar
+901 Hallow Strait Seabed
+962 Aurelia - Gilded Chain Foundry

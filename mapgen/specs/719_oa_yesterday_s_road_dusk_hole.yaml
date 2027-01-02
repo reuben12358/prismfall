@@ -1,13 +1,13 @@
 # 719: Yesterday's Road Dusk Hole - bespoke Prismfall v2 crystal grotto off map 772
 # (mapgen/layouts/side_caves_v2.py; arrival (15,21), way out (15,22)).
 id: 719
-name: Yesterday's Road Dusk Hole
+name: Back Shortly
 parent: 772
 bgm: Mood - Mystery
 map_audio: {bgm: Mood - Mystery, bgs: Glassfall Bleed}
 field: CRYSTAL_CAVERN
 tone: [-18, -14, 18, 10]
-metadata: {Name: Yesterday's Road Dusk Hole, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
+metadata: {Name: "Back Shortly", Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
 fog: {name: prismfall_glass, opacity: 18, blend: 1, zoom: 150, sx: 1, sy: 0}
@@ -25,14 +25,14 @@ events:
     - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 21\n  $game_temp.player_new_y\
         \ = 62\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: item
-  at: [22, 6]
+  at: [20, 10]
   item: EXPCANDYL
   name: OA item 1
 - type: item
-  at: [23, 14]
+  at: [9, 13]
   item: MAXELIXIR
   name: OA item 2
 - type: item
-  at: [6, 15]
+  at: [25, 17]
   item: SILKSCARF
   name: OA item 3

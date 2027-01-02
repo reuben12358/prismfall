@@ -475,7 +475,7 @@ module PrismfallMaps
     712 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # The Whalebone Road
     713 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Frostfang Pass Rime Grotto
     714 => { :bgm => "Dungeon - Cave", :bgs => "Wind - Isenmar", :bgs_volume => 80, :rain => true },   # Frostfang Pass Frost Den
-    719 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Yesterday's Road Dusk Hole
+    719 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Back Shortly
     720 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # The Thane's Sled-Road
     721 => { :bgm => "Route - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 60, :rain => true },   # The Mast Glacier
     722 => { :bgm => "Dungeon - Deep", :bgs => "Machinery - Zenith", :bgs_volume => 80, :rain => true },   # Cloudstair Cable Cut
@@ -483,9 +483,9 @@ module PrismfallMaps
     724 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 60, :rain => true },   # Cloudstair - Lower
     725 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 50, :rain => true },   # Cloudstair - Inner
     726 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 65, :rain => true },   # Cloudstair - Summit
-    727 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Vertebrae Sunken Cellar
+    727 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # The Hollow Bone
     728 => { :bgm => "Mood - Mystery", :bgs => "Wind - Isenmar", :bgs_volume => 35, :rain => true },   # Stillwater
-    729 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Yesterday's Road Gloam Cut
+    729 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # The Crease
     730 => { :bgm => "Town - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # Anchorhold
     731 => { :bgs => "" },   # Anchorhold Pokémon Center
     732 => { :bgm => "Route - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 65, :rain => true },   # The Tetherline
@@ -530,15 +530,15 @@ module PrismfallMaps
     771 => { :bgs => "" },   # Vigil Pokémon Center
     772 => { :bgm => "Route - Antumbra", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # Yesterday's Road
     773 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 50, :rain => true },   # The Vertebrae
-    774 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Hindmoor Shade Grotto
+    774 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # The Stone's Foot
     775 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Duneholt Undersands Tomb Cut
     776 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Jawbone Ridge Tomb Cut
     777 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Darkglass Mine Tomb Cut
-    778 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Hindmoor Mirror Den
+    778 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # The Skylight
     779 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Jawbone Ridge Sand Den
     780 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # The Jawbone Ridge
     781 => { :bgm => "Route - Antumbra", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # Hindmoor
-    782 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Hindmoor Veil Hollow
+    782 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 80, :rain => true },   # Veil Hollow
     783 => { :bgm => "Dungeon - Ruins", :bgs => "Lava - Ashkaar", :bgs_volume => 55, :rain => true },   # Duneholt Undersands
     784 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Darkglass Mine
     785 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Darkglass Mine B1F
@@ -629,9 +629,9 @@ module PrismfallMaps
     870 => { :bgm => "Town - Elowen", :bgs => "" },   # Thornwatch
     871 => { :bgs => "" },   # Thornwatch Pokémon Center
     872 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Wyrmspine
-    873 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Thornwar Marches Hollow
+    873 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Halfway
     874 => { :bgm => "Dungeon - Deep", :bgs => "Lava - Ashkaar", :bgs_volume => 80, :rain => true },   # Wyrmscar Rift Brand Den
-    875 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # Gloamwood Burrow
+    875 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 80, :rain => true },   # The Dancing Floor
     876 => { :bgm => "Dungeon - Deep", :bgs => "Lava - Ashkaar", :bgs_volume => 80, :rain => true },   # Wyrmscar Rift Ember Den
     880 => { :bgm => "Town - Crownhaven", :bgs => "" },   # The Pilgrim Pass
     884 => { :bgm => "Dungeon - Cave", :bgs => "" },   # Sovereign's Ascent 1F

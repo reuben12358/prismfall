@@ -1,0 +1,5 @@
+# Who lives on map 729.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SIGILYPH, at: [10, 11], does: walks, path: [[12, 12], [14, 13], [15, 14]], face: right, shy: 3, why: "walks the crease up and down as if it were still a road"}
+- {who: HAUNTER, at: [29, 15], does: stands, path: [], face: right, shy: 3, why: "is trying the coat on"}
+- {who: MAGNETON, at: [17, 18], does: stands, path: [], face: up, shy: 3, why: "has every buckle, coin and key in the place stuck to it"}
+- {who: KLEFKI, at: [27, 15], does: flies, path: [[28, 16], [26, 16]], face: left, shy: 3, why: "has found its own keys here twice"}

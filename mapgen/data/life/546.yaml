@@ -1,0 +1,18 @@
+# Who lives on map 546.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SMEARGLE, at: [32, 10], does: stands, path: [], face: up, shy: 3, why: "painting the battlements again; the moon is somewhere different every time"}
+- {who: DRIFLOON, at: [33, 7], does: flies, path: [[33, 5], [33, 7]], face: down, shy: 3, why: "is the moon in scene one, on a string, and has been let out a little further each year"}
+- {who: MIMEJR, at: [31, 12], does: stands, path: [], face: left, shy: 3, why: "understudies Laertes: stands where he stood and waits to be told it is on"}
+- {who: HONEDGE, at: [33, 12], does: stands, path: [], face: down, shy: 3, why: "the property sword.  It has been Hamlet's, Laertes's and the King's, and would like a line"}
+- {who: LITWICK, at: [22, 15], does: stands, path: [], face: down, shy: 3, why: "the end footlight, and the only one of them that is lit"}
+- {who: LITWICK, at: [35, 15], does: stands, path: [], face: down, shy: 3, why: "the other end footlight; it comes on when the first one does"}
+- {who: KRICKETUNE, at: [19, 22], does: stands, path: [], face: up, shy: 3, why: "the orchestra, engaged for one night in AF 211 and not yet told it may go"}
+- {who: MIMIKYU, at: [48, 10], does: stands, path: [], face: up, shy: 3, why: "at the King's glass, trying him on.  It has tried all four"}
+- {who: DUSTOX, at: [50, 8], does: flies, path: [[52, 8], [49, 8]], face: down, shy: 3, why: "lives in the wardrobe, on Ophelia's dress"}
+- {who: GASTLY, at: [3, 19], does: stands, path: [], face: right, shy: 3, why: "behind the arras, where Polonius stands.  It has been run through a great many times and still finds it funny"}
+- {who: SINISTEA, at: [11, 21], does: stands, path: [], face: left, shy: 3, why: "the second cup, poured for Hal, who is late"}
+- {who: GREAVARD, at: [8, 35], does: stands, path: [], face: left, shy: 3, why: "digs the grave for scene three; every night, the same one"}
+- {who: VOLTORB, at: [7, 36], does: stands, path: [], face: up, shy: 3, why: "Yorick.  Dug up nightly, held aloft, addressed, and put back"}
+- {who: PUMPKABOO, at: [10, 37], does: stands, path: [], face: left, shy: 3, why: "holds the light for the digging.  It is not the pumpkin; it is next to the pumpkin"}
+- {who: MURKROW, at: [16, 30], does: flies, path: [[14, 29], [17, 33], [16, 30]], face: down, shy: 3, why: "came in where the glass went, and sits over the plot because somebody ought to"}
+- {who: CHINGLING, at: [30, 36], does: stands, path: [], face: up, shy: 3, why: "the doorbell.  It rang when you came in, which is the first time since AF 211"}
+- {who: SPINARAK, at: [36, 32], does: stands, path: [], face: up, shy: 3, why: "in the cloakroom corner.  It has a ticket for every coat"}
