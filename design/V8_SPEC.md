@@ -51,6 +51,23 @@ Names nobody uses any more: The Living Migration (1A), The Eighteenth Altar (1B)
 
 ## 3. The numbers
 
+**What happens to somebody who plays it.** Nobody tosses a coin at every question. So: a player who answers one way on purpose this often, and anyhow the rest of the time, the
+fire included. How often do they end as who they are? (`tools/audit/endings_reach.py --player`; of the stories that get past Chapter 16.)
+
+| Key | On purpose 30 / 50 / 70 / 90% of the time | |
+|---|---|---|
+| `player_people` | 82 / 96 / 100 / 100% | |
+| `player_sums` | 81 / 96 / 100 / 100% | |
+| `player_land` | 70 / 90 / 99 / 100% | two of the questions have no answer for the land, so it takes a little longer |
+
+- **The three are about as easy to be as each other, and hard to miss.** Mean it half the time and you get it nine times in ten or better.
+- **Route III's gate** (before the sightings) lets in 91% of the players who look after people and of those who leave it to the locals half the time on purpose, and 18% of those who do the sums.
+  **Route II's** is the other way about: 62% of the sums, 10% of the other two.
+- **Nobody turning out isn't rare for them.** It's a quarter of the Quiet Vigils of somebody who does the sums half the time, and four in five if they nearly always do.
+
+**What can be reached at all.** These count every set of answers as often as the next. They say that a thing is possible and roughly how wide the way to it is. They say nothing about how many players
+will see it.
+
 | Key | Value | Where |
 |---|---|---|
 | `throne_weight` | 2 | Core 085, the same as any other answer, the fire included. A tie goes to who you were when you walked in |
@@ -79,10 +96,11 @@ Names nobody uses any more: The Living Migration (1A), The Eighteenth Altar (1B)
 | `3B` | 34.1% | |
 | `4B_bond` | 55.5% | the first of 4B's three conditions |
 
-**These are shares of histories, not of players.** Each answer counts as often as the next, and nobody plays like that. They show that a thing can be
-reached. For somebody who has a character, `tools/audit/endings_reach.py --player`: of the people who answer one way on purpose half the time and anyhow the other
-half, 88 to 95% end as who they are, and two of the numbers above turn over. Route III's gate lets in 91% of the kind and of those who leave it to the locals, and 18% of
-those who do the sums. And nobody turning out isn't rare for them: it's a quarter of their Quiet Vigils, and every one if they never do anything else.
+**The Gates' standing order (`:ch14_gate_order`, Chapter 14) isn't weighed.** It's on the roads page and the towns answer for it, and it doesn't count towards who you are. The shares would
+bear it either way: weighed 2, no share of the histories moves by more than 0.6 points (people 37.2, sums 35.9, land 26.9%), and no player who means it half the time moves by more than 2 (97 / 97 / 92%);
+weighed 1, less than that. It isn't weighed because one of its answers isn't one belief's. Warning the town is people and sealing the
+paper is sums, but putting it on the air is the same act as Chapter 11's "say all of it", and that counts for the sums. (Worked out on 2027-01-02, with the three as Gemini proposed them: warn = people,
+broadcast = land, seal = sums.)
 
 ## 4. The fields
 
@@ -145,4 +163,4 @@ For a built row the check has to find the words in the file. For a paper row it 
 | Document | Kept by |
 |---|---|
 | this page, `CANON.md`, `design/ENDINGS.md`, `design/WHO_YOU_BECOME.md`, `design/THE_EIGHTEEN.md`, `design/RUIN_ROUTE.md` | Claude. `--check` fails on them |
-| `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/STORY_REVIEW_PACKET_V8.md` | Gemini. `--theirs` lists what doesn't match, and fails nothing |
+| `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/STORY_REVIEW_PACKET_V8.md` | Gemini. `--theirs` lists what doesn't match; `--check` fails until they match, and so does Gemini's own `check_brain.py` |

@@ -193,9 +193,28 @@ def in_character(D, belief, mostly):
     return chance
 
 
+def characters(D):
+    """{(belief, mostly): (ends as who they are when they sit down by the fire, and after it)} in percent, for somebody like that who answers the fire the same way"""
+    keys, out = list(D['weights']), {}
+    alive = [(c, lead(D, c)[0]) for c in histories(D) if turned_out(D, c) or plates_lost(D, c) < D['ignition_at']]
+    then = [(c, who, {f: after_fire(D, c, f) for f in BELIEFS}) for c, who in alive]
+    for b in BELIEFS:
+        for m in MOSTLY:
+            chance, said = in_character(D, b, m), {f: m * (f == b) + (1 - m) / 3 for f in BELIEFS}
+            t = own = after = 0
+            for c, who, now in then:
+                p = chance(c)
+                t += p
+                own += p * (who == b)
+                after += p * sum(said[f] * (now[f] == b) for f in BELIEFS)
+            out[b, m] = (100 * own / t, 100 * after / t)
+    return out
+
+
 def player(D):
     keys = list(D['weights'])
     rows = []
+    C = characters(D)
     for c in histories(D):
         out = turned_out(D, c)
         if not out and plates_lost(D, c) >= D['ignition_at']: continue
@@ -203,7 +222,7 @@ def player(D):
         by8 = score(D, c, keys[:5])
         rows.append((c, lead(D, c)[0], not out, early['sums'] >= 3, by8['land'] + by8['people'] >= 5))
     print('endings_reach: somebody who answers one way on purpose this often, and anyhow otherwise (of the stories that get past Chapter 16)')
-    print('  %-8s %-8s %-22s %-26s %-16s %s' % ('belief', 'mostly', 'ends as who they are', 'and nobody turned out', "Route II's gate", "Route III's gate (before the sightings)"))
+    print('  %-8s %-8s %-26s %-26s %-16s %s' % ('belief', 'mostly', 'who they are, end', 'and nobody turned out', "Route II's gate", "Route III's gate (before the sightings)"))
     for b in BELIEFS:
         for m in MOSTLY:
             chance = in_character(D, b, m)
@@ -216,7 +235,7 @@ def player(D):
                 t['two'] += p * two
                 t['three'] += p * three
             pc = lambda n, d: '%.0f%%' % (100 * n / d)
-            print('  %-8s %-8s %-22s %-26s %-16s %s' % (b, '%d%%' % (100 * m), pc(t['own'], t['all']), pc(t['alone'], t['own']) + ' of those', pc(t['two'], t['all']), pc(t['three'], t['all'])))
+            print('  %-8s %-8s %-26s %-26s %-16s %s' % (b, '%d%%' % (100 * m), '%.0f%% (at the fire: %.0f%%)' % (C[b, m][1], C[b, m][0]), pc(t['alone'], t['own']) + ' of those', pc(t['two'], t['all']), pc(t['three'], t['all'])))
     print('  one answer changed and nothing else: how often that makes you somebody else')
     know = {tuple(c.values()): who for c, who, *_rest in rows}
     for i, k in enumerate(keys):

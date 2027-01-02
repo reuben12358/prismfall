@@ -129,3 +129,9 @@ What was changed in the deeds so that each is true whenever it's said:
 | `:save_frostwick` (Ch10) | "rode the sled-track back to Frostwick" | Mila goes down; the scene never shows you there | "picked Frostwick over the Icicle Plate, and Solis crated it up and left" |
 | `:stop_solis` (Ch10) | "while Frostwick's roof fell" | one roof did, the waystation's, and everybody got out | "while a roof came down in Frostwick" |
 | `:ch11_broadcast`, all three | "On Skyreach's roof" | she asks you down in the Mast Ward | "At Skyreach" |
+
+## The Gates' standing order (2027-01-02, `PF-78` as rewritten in REVIEW 94): asked, and not weighed
+In Chapter 14 Corvin finds Crownhaven's order to blast the Gates in his crates, and you say what's done with it: warn the square, wire it to Mila, or seal it (`:ch14_gate_order`, Core 053). Mrs. Mara, the
+sexton, the stair under the Barrow and Celestine all answer for it, and it's a fork on the roads page. It doesn't lean on a belief. The numbers would bear it (`V8_SPEC.md`, section 3). The
+meaning wouldn't: Gemini's reading is warn = people, broadcast = land, seal = sums, and putting a hard truth on every radio has already been weighed once, in Chapter 11, as **sums**. And warning a town so that it
+can decide for itself is as much *it isn't up to us* as it is *I'll look after them*. A question two beliefs can both claim tells you nothing about which you are.

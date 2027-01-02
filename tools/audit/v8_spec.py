@@ -5,7 +5,8 @@ design/V8_SPEC.md says which routes and endings there are, what they're called, 
 what is built. This reads the plugins and the story layers and says where that page, or one of ours that repeats it, is wrong.
 
     python3 -I tools/audit/v8_spec.py            everything that doesn't match, ours and Gemini's
-    python3 -I tools/audit/v8_spec.py --check    exit 1 if the spec or one of OURS is wrong (Gemini's are counted, never failed)
+    python3 -I tools/audit/v8_spec.py --check    exit 1 if the spec, one of OURS or one of THEIRS is wrong. Until 2027-01-02 Gemini's two were counted and never
+                                                 failed; the third outside review said zero drift was a favour and not a rule, and Gemini's own check fails on it too
     python3 -I tools/audit/v8_spec.py --theirs   only Gemini's: file, line, and what it should say
 
 A `built` row of section 5 has to find its words in the file; a `paper` row must not find them, so building a thing makes you say so.
@@ -61,7 +62,9 @@ def numbers():
     a = R['alive']
     F = ER.fire(D)                          # who leads in the end: after the fire, each answer there as likely as the next
     seven = re.search(r'outer_autonomy >= (\d+)', read('plugins/Prismfall Core/099_EarnedEnding.rb')).group(1)
-    return {'throne_weight': '/'.join(str(n) for n in sorted(weight)), 'tip': D['tip'], 'offers': D['offers'], 'offer_weight': D['favour'], 'story_weight_most': R['story_w_max'],
+    C = ER.characters(D)                    # the player who has a character, which is what section 3 leads with: a third, half, most and nearly all of their answers on purpose
+    own = {'player_' + b: ' / '.join('%.0f' % C[b, m][1] for m in ER.MOSTLY) + '%' for b in ER.BELIEFS}
+    return {**own, 'throne_weight': '/'.join(str(n) for n in sorted(weight)), 'tip': D['tip'], 'offers': D['offers'], 'offer_weight': D['favour'], 'story_weight_most': R['story_w_max'],
             'ignition_plates': D['ignition_at'], 'plates_always_lost': len(D['always']), 'seven_ways': seven, 'histories': format(a, ','),
             'land': pc(F['after']['land'], 3 * a), 'people': pc(F['after']['people'], 3 * a), 'sums': pc(F['after']['sums'], 3 * a),
             'fire_owned': pc(F['own'], a), 'fire_turns': pc(F['back'], a),
@@ -153,8 +156,9 @@ def main(argv):
     else:
         if '--check' not in argv: print('\n'.join(theirs))
         print('\n'.join('WRONG  ' + w for w in wrong) or 'the spec and our own pages match the code')
-    print('v8_spec: %s (%d of ours wrong; %d lines of Gemini\'s to bring up to date)' % ('FAIL' if wrong else 'ok', len(wrong), len(theirs)))
-    return 1 if wrong and '--check' in argv else 0
+    if '--check' in argv and theirs: print('\n'.join('GEMINI ' + x for x in theirs))          # theirs to change, and the run is red until they have
+    print('v8_spec: %s (%d of ours wrong; %d lines of Gemini\'s to bring up to date)' % ('FAIL' if wrong or theirs else 'ok', len(wrong), len(theirs)))
+    return 1 if (wrong or theirs) and '--check' in argv else 0
 
 
 if __name__ == '__main__':

@@ -4,7 +4,7 @@ An outside reviewer found three generations of story in this repository, each cl
 which is which. Every other document either agrees with it or carries a banner pointing here.
 
 **What v8 is, on one page (routes, gates, endings and their names, post-game, fields, what is built): `design/V8_SPEC.md`.** It's the only one (Gemini, REVIEW 92). Quote it, and
-don't write another. `tools/audit/v8_spec.py` holds it to the code and to the compiled maps; `--theirs` lists what doesn't match in Gemini's documents.
+don't write another. `tools/audit/v8_spec.py` holds it to the code and to the compiled maps; `--check` fails if Gemini's two documents don't match it either (`--theirs` lists where).
 
 ## 1. Ground truth: what is built
 
