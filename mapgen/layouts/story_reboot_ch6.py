@@ -150,6 +150,16 @@ def they_go(who, route):                       # in file, down to the boardwalk 
 TO_THE_BARGES, TO_THE_DOCKS = ['down 4', 'right 7'], ['down 5', 'left 4']
 
 
+# What Maren picks up off the boards. One list, so a line can be added to this step without finding the scene.
+MANIFEST = [
+    S('pfm_set(:rb_ch6_manifest_seen)'),
+    P('MAREN', 'angry', "Wait. Their clerk dropped a salvage slip. Harbour seal's dated forty years ago."),
+    TURN('RB Corvin (Infirmary)', 'left'), {'wait': 8},
+    P('CORVIN', 'surprised', "Saltmere Tide Stone siphon transfer... signatory ink's salt-smeared. Just 'O.'."),
+    P('MAREN', 'deadpan', "Someone tapped that stone before the Directorate even had a crest. Keep it dry, doc."),
+]
+
+
 def mirefen():
     standoff = [IF('$game_variables[155] == 1', [
         *WALK(31, 14, 'up', first='x'),
@@ -179,16 +189,14 @@ def mirefen():
             MV(VEX_M, [{'speed': 5}, 'turn_right', 'right 3', {'opacity': 0}]), SE('Anim/Water3'), TURN(COR, 'face_player'), TURN('player', 'up'),
             P('CORVIN', 'serious', "Much obliged, \\PN. Clean dosing under pressure."),
             MV(MAR, ['turn_left', 'left', 'turn_right'], wait=False),
-            # Orin's forty years, the first word of it (PF-78, SCRIPTBOOK 2.1; Gemini's words). The two with the clipboards run past to see what Vex
-            # has done to the water, and one of them is holding too many papers. They're out of earshot at the rail while it's read, and then they're back.
+            # Orin's forty years, step 1 of 4 (PF-78, SCRIPTBOOK 2.1 as rewritten in REVIEW 94; Gemini's words): something is wrong with a date, and nobody
+            # is named. The name is smeared. Harlan brings this slip up at the throne if you saw it (:rb_ch6_manifest_seen, story_reboot_ch12.py).
+            # The two with the clipboards run past to see what Vex has done to the water, and one of them is holding too many papers. They're out of
+            # earshot at the rail while it's read, and then they're back. (Lines that belong to this step go in MANIFEST, below the scene.)
             MV(INSPECTORS[1], ['through_on', {'speed': 4}, 'wait 3', 'down', 'left', 'down 2', 'left 3', 'down 2', 'turn_down'], wait=False),
             MV(INSPECTORS[0], ['through_on', {'speed': 4}, 'down 3', 'left 3']), SE('GUI storage put down'), MV(INSPECTORS[0], ['left', 'down 2', 'turn_down'], wait=False), {'wait': 8},
             SE('GUI storage pick up'), MV(MAR, ['right', 'turn_right']), TURN('player', 'left'),
-            P('MAREN', 'angry', "Wait. Their clerk dropped a salvage folio. Harbour seal's dated forty years ago."),
-            TURN(COR, 'left'), {'wait': 8},
-            P('CORVIN', 'surprised', "Let me see that ink. Saltmere Tide Stone siphon transfer... signed 'O.V.'."),
-            P('MAREN', 'deadpan', "Before the Directorate even had a crest. Orin Vey didn't find a dead stone. He tapped it."),
-            P('CORVIN', 'deadpan', "Keep that manifest dry, Maren. Crownhaven would torch this porch to bury that date."),
+            *MANIFEST,
             MV(MAR, ['left', 'turn_right'], wait=False), MV(INSPECTORS[0], ['up 2', 'right 4', 'up 2', 'right', 'turn_left', {'speed': 3}], wait=False),
             MV(INSPECTORS[1], ['up 2', 'right 3', 'up 2', 'right', 'up', 'turn_left', {'speed': 3}], wait=False), TURN('player', 'up'),
             N('Corvin', "Annoyingly, Vex's diagnosis is right—if Maren and the Zenith convoy don't settle by dusk..."),

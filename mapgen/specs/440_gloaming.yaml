@@ -1332,10 +1332,11 @@ events:
           - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
           - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
           - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
-          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs match Mirefen and Lucent. The Tide Stone didn''t fade from age.'
-          - 'Celestine: Forty years ago, Orin drained it himself to feed Zenith''s first winter grid.'
-          - '\pf[CELESTINE,deadpan]Celestine: When Antumbra''s seam frayed from that pull, Crownhaven wrote a standing order.'
-          - 'Celestine: If cracks reach Elowen, they blast the Gates shut and bury everyone behind the glass.'
+          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs settle it. Saltmere''s Tide Stone didn''t fade forty years ago.'
+          - 'Celestine: The root-imprint holds Orin Vey''s own seal, drawn dry to light Zenith''s first winter grid.'
+          - if: Prismfall::Choices.get(:ch14_gate_order)
+            then: ['\pf[CELESTINE,deadpan]Celestine: And the standing order you found in Gravenmoor is real. Crownhaven will blast the Gates.']
+            else: ['\pf[CELESTINE,deadpan]Celestine: Worse, when Antumbra''s seam frayed, Crownhaven wrote a standing order to blast the Gates.']
           - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
           - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}
@@ -2328,10 +2329,11 @@ events:
           - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
           - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
           - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
-          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs match Mirefen and Lucent. The Tide Stone didn''t fade from age.'
-          - 'Celestine: Forty years ago, Orin drained it himself to feed Zenith''s first winter grid.'
-          - '\pf[CELESTINE,deadpan]Celestine: When Antumbra''s seam frayed from that pull, Crownhaven wrote a standing order.'
-          - 'Celestine: If cracks reach Elowen, they blast the Gates shut and bury everyone behind the glass.'
+          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs settle it. Saltmere''s Tide Stone didn''t fade forty years ago.'
+          - 'Celestine: The root-imprint holds Orin Vey''s own seal, drawn dry to light Zenith''s first winter grid.'
+          - if: Prismfall::Choices.get(:ch14_gate_order)
+            then: ['\pf[CELESTINE,deadpan]Celestine: And the standing order you found in Gravenmoor is real. Crownhaven will blast the Gates.']
+            else: ['\pf[CELESTINE,deadpan]Celestine: Worse, when Antumbra''s seam frayed, Crownhaven wrote a standing order to blast the Gates.']
           - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
           - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}
@@ -3305,10 +3307,11 @@ events:
           - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
           - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
           - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
-          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs match Mirefen and Lucent. The Tide Stone didn''t fade from age.'
-          - 'Celestine: Forty years ago, Orin drained it himself to feed Zenith''s first winter grid.'
-          - '\pf[CELESTINE,deadpan]Celestine: When Antumbra''s seam frayed from that pull, Crownhaven wrote a standing order.'
-          - 'Celestine: If cracks reach Elowen, they blast the Gates shut and bury everyone behind the glass.'
+          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs settle it. Saltmere''s Tide Stone didn''t fade forty years ago.'
+          - 'Celestine: The root-imprint holds Orin Vey''s own seal, drawn dry to light Zenith''s first winter grid.'
+          - if: Prismfall::Choices.get(:ch14_gate_order)
+            then: ['\pf[CELESTINE,deadpan]Celestine: And the standing order you found in Gravenmoor is real. Crownhaven will blast the Gates.']
+            else: ['\pf[CELESTINE,deadpan]Celestine: Worse, when Antumbra''s seam frayed, Crownhaven wrote a standing order to blast the Gates.']
           - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
           - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}
@@ -4282,10 +4285,11 @@ events:
           - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
           - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
           - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
-          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs match Mirefen and Lucent. The Tide Stone didn''t fade from age.'
-          - 'Celestine: Forty years ago, Orin drained it himself to feed Zenith''s first winter grid.'
-          - '\pf[CELESTINE,deadpan]Celestine: When Antumbra''s seam frayed from that pull, Crownhaven wrote a standing order.'
-          - 'Celestine: If cracks reach Elowen, they blast the Gates shut and bury everyone behind the glass.'
+          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs settle it. Saltmere''s Tide Stone didn''t fade forty years ago.'
+          - 'Celestine: The root-imprint holds Orin Vey''s own seal, drawn dry to light Zenith''s first winter grid.'
+          - if: Prismfall::Choices.get(:ch14_gate_order)
+            then: ['\pf[CELESTINE,deadpan]Celestine: And the standing order you found in Gravenmoor is real. Crownhaven will blast the Gates.']
+            else: ['\pf[CELESTINE,deadpan]Celestine: Worse, when Antumbra''s seam frayed, Crownhaven wrote a standing order to blast the Gates.']
           - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
           - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}
@@ -5259,10 +5263,11 @@ events:
           - '\pf[CELESTINE,neutral]Celestine: Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered.'
           - '\pf[CELESTINE,happy]Celestine: Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own.'
           - '\pf[CELESTINE,serious]Celestine: Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong.'
-          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs match Mirefen and Lucent. The Tide Stone didn''t fade from age.'
-          - 'Celestine: Forty years ago, Orin drained it himself to feed Zenith''s first winter grid.'
-          - '\pf[CELESTINE,deadpan]Celestine: When Antumbra''s seam frayed from that pull, Crownhaven wrote a standing order.'
-          - 'Celestine: If cracks reach Elowen, they blast the Gates shut and bury everyone behind the glass.'
+          - '\pf[CELESTINE,sad]Celestine: Gloaming''s root-logs settle it. Saltmere''s Tide Stone didn''t fade forty years ago.'
+          - 'Celestine: The root-imprint holds Orin Vey''s own seal, drawn dry to light Zenith''s first winter grid.'
+          - if: Prismfall::Choices.get(:ch14_gate_order)
+            then: ['\pf[CELESTINE,deadpan]Celestine: And the standing order you found in Gravenmoor is real. Crownhaven will blast the Gates.']
+            else: ['\pf[CELESTINE,deadpan]Celestine: Worse, when Antumbra''s seam frayed, Crownhaven wrote a standing order to blast the Gates.']
           - '\pf[CELESTINE,serious]Celestine: Return all seventeen Plates freely to Arceus, and the land softens gently across generations.'
           - '\pf[CELESTINE,neutral]Celestine: Nothing breaks overnight. Only cages break when they''re pulled too tight.'
           - {script: 'pfm_set(:rb_ch17_proof_seen)'}

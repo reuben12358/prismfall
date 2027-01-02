@@ -813,31 +813,13 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
+        - 'Echo of the Rift: No Directorate drums reach here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
-        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
-          branches:
-          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
-            - move:
-                who: RB Reflection (Depths)
-                route:
-                - {opacity: 170}
-                - wait 8
-                - {opacity: 110}
-                wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
-          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
-            - move:
-                who: RB Reflection (Depths)
-                route: [turn_left, wait 8, turn_right, wait 8, turn_down]
-                wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
-          cancel: 0
+        - 'Echo of the Rift: Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it.'
         - move:
             who: RB Reflection (Depths)
             route:
@@ -1642,31 +1624,13 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
+        - 'Echo of the Rift: No Directorate drums reach here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
-        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
-          branches:
-          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
-            - move:
-                who: RB Reflection (Depths)
-                route:
-                - {opacity: 170}
-                - wait 8
-                - {opacity: 110}
-                wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
-          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
-            - move:
-                who: RB Reflection (Depths)
-                route: [turn_left, wait 8, turn_right, wait 8, turn_down]
-                wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
-          cancel: 0
+        - 'Echo of the Rift: Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it.'
         - move:
             who: RB Reflection (Depths)
             route:
@@ -2471,31 +2435,13 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
+        - 'Echo of the Rift: No Directorate drums reach here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
-        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
-          branches:
-          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
-            - move:
-                who: RB Reflection (Depths)
-                route:
-                - {opacity: 170}
-                - wait 8
-                - {opacity: 110}
-                wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
-          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
-            - move:
-                who: RB Reflection (Depths)
-                route: [turn_left, wait 8, turn_right, wait 8, turn_down]
-                wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
-          cancel: 0
+        - 'Echo of the Rift: Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it.'
         - move:
             who: RB Reflection (Depths)
             route:
@@ -3300,31 +3246,13 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
+        - 'Echo of the Rift: No Directorate drums reach here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
-        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
-          branches:
-          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
-            - move:
-                who: RB Reflection (Depths)
-                route:
-                - {opacity: 170}
-                - wait 8
-                - {opacity: 110}
-                wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
-          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
-            - move:
-                who: RB Reflection (Depths)
-                route: [turn_left, wait 8, turn_right, wait 8, turn_down]
-                wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
-          cancel: 0
+        - 'Echo of the Rift: Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it.'
         - move:
             who: RB Reflection (Depths)
             route:
@@ -4493,31 +4421,13 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
+        - 'Echo of the Rift: No Directorate drums reach here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
-        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
-          branches:
-          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
-            - move:
-                who: RB Reflection (Depths)
-                route:
-                - {opacity: 170}
-                - wait 8
-                - {opacity: 110}
-                wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
-          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
-            - move:
-                who: RB Reflection (Depths)
-                route: [turn_left, wait 8, turn_right, wait 8, turn_down]
-                wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
-          cancel: 0
+        - 'Echo of the Rift: Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it.'
         - move:
             who: RB Reflection (Depths)
             route:
@@ -5322,31 +5232,13 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
+        - 'Echo of the Rift: No Directorate drums reach here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
-        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
-          branches:
-          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
-            - move:
-                who: RB Reflection (Depths)
-                route:
-                - {opacity: 170}
-                - wait 8
-                - {opacity: 110}
-                wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
-          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
-            - move:
-                who: RB Reflection (Depths)
-                route: [turn_left, wait 8, turn_right, wait 8, turn_down]
-                wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
-          cancel: 0
+        - 'Echo of the Rift: Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it.'
         - move:
             who: RB Reflection (Depths)
             route:
@@ -6151,31 +6043,13 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
+        - 'Echo of the Rift: No Directorate drums reach here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
-        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
-          branches:
-          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
-            - move:
-                who: RB Reflection (Depths)
-                route:
-                - {opacity: 170}
-                - wait 8
-                - {opacity: 110}
-                wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
-          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
-            - move:
-                who: RB Reflection (Depths)
-                route: [turn_left, wait 8, turn_right, wait 8, turn_down]
-                wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
-          cancel: 0
+        - 'Echo of the Rift: Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it.'
         - move:
             who: RB Reflection (Depths)
             route:
@@ -6980,31 +6854,13 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
+        - 'Echo of the Rift: No Directorate drums reach here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
-        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
-          branches:
-          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
-            - move:
-                who: RB Reflection (Depths)
-                route:
-                - {opacity: 170}
-                - wait 8
-                - {opacity: 110}
-                wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
-          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
-            - move:
-                who: RB Reflection (Depths)
-                route: [turn_left, wait 8, turn_right, wait 8, turn_down]
-                wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
-          cancel: 0
+        - 'Echo of the Rift: Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it.'
         - move:
             who: RB Reflection (Depths)
             route:
@@ -7809,31 +7665,13 @@ events:
             wait: true
         - {script: 'Prismfall::StageTableau.hide'}
         - {wait: 14}
-        - 'Echo of the Rift: No Directorate drums follow here. Only the mirror between what broke and what lasts.'
+        - 'Echo of the Rift: No Directorate drums reach here. Only the mirror between what broke and what lasts.'
         - move:
             who: RB Reflection (Depths)
             route: [down]
             wait: true
         - {wait: 6}
-        - 'Echo of the Rift: Fourteen badges: do you come to mend Velmora, or only to break the man caging it?'
-        - choices: ['For Velmora, even if the miracles fade gently.', For every friend and town caught between the Plates.]
-          branches:
-          - - {script: 'pfm_set(:rb_ch14_rift_velmora)'}
-            - move:
-                who: RB Reflection (Depths)
-                route:
-                - {opacity: 170}
-                - wait 8
-                - {opacity: 110}
-                wait: true
-            - 'Echo of the Rift: Then walk without fear of a quieter age. Even cooling embers warm steady hands.'
-          - - {script: 'pfm_set(:rb_ch14_rift_friends)'}
-            - move:
-                who: RB Reflection (Depths)
-                route: [turn_left, wait 8, turn_right, wait 8, turn_down]
-                wait: true
-            - 'Echo of the Rift: Then remember every name you swore to shelter. A mirror keeps what crowns forget.'
-          cancel: 0
+        - 'Echo of the Rift: Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it.'
         - move:
             who: RB Reflection (Depths)
             route:
@@ -8101,19 +7939,21 @@ events:
           who: RB Ysolde (Depths exit)
           route: [turn_left]
           wait: true
-      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - '\pf[YSOLDE,happy]Ysolde: The glass rim stopped ringing a minute ago. It folded the Spooky Plate beyond Orin''s cranes.'
       - move:
           who: RB Ysolde (Depths exit)
           route: [turn_up]
           wait: true
-      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
-      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
-      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
-      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
-      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
-      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
-      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
-      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - if: pf_chose?(:ch14_gate_order, :warn_gravenmoor)
+        then: ['\pf[JUNO,happy]Juno: Mrs. Mara''s whole lane packed warm cots into the crypt! Gravenmoor''s ready if they try.']
+        else:
+        - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
+          then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+      - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
           who: RB Juno (Depths exit)
           route:
@@ -8180,19 +8020,21 @@ events:
           who: RB Ysolde (Depths exit)
           route: [turn_left]
           wait: true
-      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - '\pf[YSOLDE,happy]Ysolde: The glass rim stopped ringing a minute ago. It folded the Spooky Plate beyond Orin''s cranes.'
       - move:
           who: RB Ysolde (Depths exit)
           route: [turn_up]
           wait: true
-      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
-      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
-      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
-      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
-      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
-      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
-      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
-      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - if: pf_chose?(:ch14_gate_order, :warn_gravenmoor)
+        then: ['\pf[JUNO,happy]Juno: Mrs. Mara''s whole lane packed warm cots into the crypt! Gravenmoor''s ready if they try.']
+        else:
+        - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
+          then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+      - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
           who: RB Juno (Depths exit)
           route:
@@ -8259,19 +8101,21 @@ events:
           who: RB Ysolde (Depths exit)
           route: [turn_left]
           wait: true
-      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - '\pf[YSOLDE,happy]Ysolde: The glass rim stopped ringing a minute ago. It folded the Spooky Plate beyond Orin''s cranes.'
       - move:
           who: RB Ysolde (Depths exit)
           route: [turn_up]
           wait: true
-      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
-      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
-      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
-      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
-      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
-      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
-      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
-      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - if: pf_chose?(:ch14_gate_order, :warn_gravenmoor)
+        then: ['\pf[JUNO,happy]Juno: Mrs. Mara''s whole lane packed warm cots into the crypt! Gravenmoor''s ready if they try.']
+        else:
+        - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
+          then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+      - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
           who: RB Juno (Depths exit)
           route:
@@ -8338,19 +8182,21 @@ events:
           who: RB Ysolde (Depths exit)
           route: [turn_left]
           wait: true
-      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - '\pf[YSOLDE,happy]Ysolde: The glass rim stopped ringing a minute ago. It folded the Spooky Plate beyond Orin''s cranes.'
       - move:
           who: RB Ysolde (Depths exit)
           route: [turn_up]
           wait: true
-      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
-      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
-      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
-      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
-      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
-      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
-      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
-      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - if: pf_chose?(:ch14_gate_order, :warn_gravenmoor)
+        then: ['\pf[JUNO,happy]Juno: Mrs. Mara''s whole lane packed warm cots into the crypt! Gravenmoor''s ready if they try.']
+        else:
+        - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
+          then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+      - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
           who: RB Juno (Depths exit)
           route:
@@ -8417,19 +8263,21 @@ events:
           who: RB Ysolde (Depths exit)
           route: [turn_left]
           wait: true
-      - '\pf[YSOLDE,happy]Ysolde: Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago.'
+      - '\pf[YSOLDE,happy]Ysolde: The glass rim stopped ringing a minute ago. It folded the Spooky Plate beyond Orin''s cranes.'
       - move:
           who: RB Ysolde (Depths exit)
           route: [turn_up]
           wait: true
-      - 'Ysolde: Giratina didn''t hoard the Spooky Plate, and it didn''t strike in spite.'
-      - '\pf[YSOLDE,neutral]Ysolde: It judged your nerve, bowed once, and folded the Plate deep beyond Orin''s cranes.'
-      - '\pf[JUNO,sad]Juno: Third proof, \PN. Saltmere''s tide, Wormwood''s moss, and now Giratina bowing once.'
-      - 'Juno: None of them want Orin''s furnace. They just need people stubborn enough not to flinch.'
-      - '\pf[JUNO,happy]Juno: I''m riding ahead to alert Verdance and Maren about Crownhaven''s Gate order.'
-      - 'Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
-      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash across Slag Mesa, \PN. Antumbra remembers who walked its glass cleanly.'
-      - 'Ysolde: When the bells ring for Crownhaven, Gravenmoor will not forget what you spared.'
+      - if: pf_chose?(:ch14_gate_order, :warn_gravenmoor)
+        then: ['\pf[JUNO,happy]Juno: Mrs. Mara''s whole lane packed warm cots into the crypt! Gravenmoor''s ready if they try.']
+        else:
+        - if: pf_chose?(:ch14_gate_order, :broadcast_mila)
+          then: ['\pf[JUNO,neutral]Juno: Tessa got the Gate order onto Mila''s wire. Crownhaven won''t bury this town in the dark.']
+          else:
+          - if: pf_chose?(:ch14_gate_order, :seal_quiet)
+            then: ['\pf[YSOLDE,neutral]Ysolde: The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.']
+      - '\pf[JUNO,happy]Juno: Next stop''s east off Noonless, across Slag Mesa to Cogsworth and Magnus''s foundry!'
+      - '\pf[YSOLDE,neutral]Ysolde: Mind the ash on Slag Mesa, \PN. Gravenmoor remembers who walked its glass straight.'
       - move:
           who: RB Juno (Depths exit)
           route:

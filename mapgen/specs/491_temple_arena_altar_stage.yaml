@@ -2134,10 +2134,9 @@ events:
               route: [turn_left]
               wait: true
           - {wait: 6}
-          - '\pf[ORIN,sad]Director Orin: Forty winters ago, Zenith froze and ice choked Elowen''s ports. I tapped the Tide Stone.'
-          - 'Director Orin: I did it to keep winter clinics warm while the Council argued. That pull cracked the balance.'
-          - '\pf[ORIN,neutral]Director Orin: Twelve years it''s bled because of me. I built the Crucible so nobody else pays my debt.'
-          - 'Director Orin: Ashkaar and Isenmar buried their young over shrinking miracles. I won''t let it continue.'
+          - '\pf[ORIN,sad]Director Orin: Forty winters ago, Zenith froze while the Council argued. I didn''t wait for another vote.'
+          - 'Director Orin: Twelve years the Jewel bled because of my hand. I won''t let seven kingdoms pay my debt.'
+          - 'Director Orin: Ashkaar and Isenmar buried their young over shrinking miracles. That ends tonight.'
           - move:
               who: RB Orin (Crucible)
               route: [turn_down, wait 4, down]

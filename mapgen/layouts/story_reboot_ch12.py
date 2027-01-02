@@ -61,6 +61,20 @@ def lucent():
 
 
 # ---- 349: Palace of Glass - Veiled Throne — Act III Climax & Ruin Route PONR (Scene 12.2) --------------------------
+# Orin's forty years, step 2 of 4 (PF-78, SCRIPTBOOK 2.2 as rewritten in REVIEW 94; Gemini's words): Harlan puts it to his face, by Mirefen's slip if
+# you were there when Maren picked it up, and says what Zygarde has been doing for twelve years. Orin doesn't own it and doesn't deny it. A save from
+# before the slip existed gets Harlan's own ledger, and the scene stands without Mirefen. One list: a line for this step is added here.
+LEDGER = [
+    IF('pfm?(:rb_ch6_manifest_seen)',
+       [P('HARLAN', 'angry', "Mirefen's salvage slip matched my ledger from forty years ago, Orin. Your mark on Saltmere!")],
+       [P('HARLAN', 'angry', "I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.")]),
+    # "fed cells into the seam holding the seam shut", in the script: it said "the seam" twice to match a check that needs it once
+    N('Champion Harlan', "Twelve years my Zygarde fed its cells into the seam, holding it shut after your leak!"),
+    P('ORIN', 'deadpan', "Harbour gossip under a cracking sky, Harlan? Look up at the glass, not forty-year ink."),
+    P('ORIN', 'neutral', "Believe whatever ledger comforts you. I built a vessel to stop seven kingdoms freezing."),
+]
+
+
 def veiled_throne():
     canon_branch = [
         S('pf_choose(:ch12_ruin_ponr, :canon)'),
@@ -99,12 +113,7 @@ def veiled_throne():
         P('ORIN', 'neutral', "You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that's why I came alone."),
         P('ORIN', 'serious', "Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care."),
         P('HARLAN', 'angry', "Draining outer towns, waking Kyogre under Lake Rime—that's your damn cure, Orin?!"),
-        # Orin's forty years, to his face, and what Zygarde has been doing with twelve of them (PF-78, SCRIPTBOOK 2.2; Gemini's words)
-        P('HARLAN', 'angry', "I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere."),
-        N('Champion Harlan', "You bled the Tide Stone to feed Zenith's first grid, and left Zygarde holding the seam!"),
-        P('HARLAN', 'sad', "Twelve years my partner fed its cells into the seam so Antumbra wouldn't tear open."),
-        P('ORIN', 'deadpan', "Zenith's clinics were freezing shut, Harlan. I chose living wards over a coastal relic."),
-        P('ORIN', 'neutral', "You stitched my leak with your partner's hide. I built a vessel to stop the bleeding."),
+        *LEDGER,
         P('ORIN', 'neutral', "A cage keeps people breathing until spring. Pride won't warm a drowned harbour, old friend."),
         P('ORIN', 'serious', "I didn't walk up these glass stairs to win an argument. I came for the Mind Plate."),
         SE('Anim/HyperBeam'), {'wait': 20},

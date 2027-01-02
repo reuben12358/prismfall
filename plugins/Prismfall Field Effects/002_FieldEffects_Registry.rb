@@ -8,7 +8,7 @@ module FieldEffects
   @registry      = {}   # id => frozen definition Hash
   @stage_cache   = {}   # [id, stage] => merged definition
   @borrow_cache  = {}   # [id, stage] => borrowable view of definition
-  @ruin_cache    = {}   # id => the definition with its :ruin laid over it
+  @version_cache = {}   # [id, version] => the definition with that version laid over it
 
   #=============================================================================
   # Registration
@@ -27,7 +27,7 @@ module FieldEffects
     self.normalize!(defn)
     defn[:stages]&.each_value { |stage_defn| self.normalize!(stage_defn) }
     @registry[id] = defn.freeze
-    @ruin_cache.delete(id)
+    @version_cache.delete_if { |k, _v| k[0] == id }
     @stage_cache.delete_if { |k, _v| k[0] == id }
     @borrow_cache.delete_if { |k, _v| k[0] == id }
     return id
@@ -45,12 +45,22 @@ module FieldEffects
   def self.ids;          return @registry.keys;     end
   def self.each(&block); @registry.each(&block);    end
 
-  # A field can be something else on the Ruin route: what its :ruin says is laid over it (the Altar Floor goes cold). Everybody who
-  # reads a field reads this: the battle, the AI, the Field Notes, the info page.
+  # A field can be something else for some players, and what they get is laid over it: its :ruin on the Ruin route (the Altar Floor goes
+  # cold), or its :by_belief for who they've been (what the Dawn gives). Everybody who reads a field reads this: the battle, the AI, the
+  # Field Notes, the info page.
   def self.today(id)
     base = @registry[id]
-    return base if !base || !base[:ruin] || !defined?(Prismfall::Tallies) || !Prismfall::Tallies.ruin?
-    return @ruin_cache[id] ||= base.merge(base[:ruin]).freeze
+    v = self.version(base)
+    return base if !v
+    return @version_cache[[id, v]] ||= base.merge((v == :ruin) ? base[:ruin] : base[:by_belief][v]).freeze
+  end
+
+  # :ruin, :people, :sums, :land, or nil for the field as it's written
+  def self.version(base)
+    return nil if !base || !(base[:ruin] || base[:by_belief]) || !defined?(Prismfall::Tallies)
+    return :ruin if base[:ruin] && Prismfall::Tallies.ruin?
+    lead = (base[:by_belief] && defined?(Prismfall::Beliefs)) ? Prismfall::Beliefs.lead : nil
+    return (lead && base[:by_belief][lead]) ? lead : nil
   end
 
   def self.name_of(id)
@@ -63,7 +73,8 @@ module FieldEffects
     base = self.today(id)
     return nil if !base
     return base if stage.nil? || stage <= 1 || !base[:stages] || !base[:stages][stage]
-    key = (base.equal?(@registry[id])) ? [id, stage] : [id, stage, :ruin]
+    v = self.version(@registry[id])
+    key = v ? [id, stage, v] : [id, stage]
     return @stage_cache[key] ||= base.merge(base[:stages][stage]).freeze
   end
 

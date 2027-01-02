@@ -72,8 +72,6 @@ module Prismfall
         # The ring's own floor, turned to this team (not the Prism Arena: that retypes Multitype, and their cover would be gone).
         setBattleRule("field", :ALTAR_FLOOR)
         setBattleRule("fieldStage", i + 1)
-        # it's still the arena you're standing in, until the floor has a backdrop of its own
-        EliteBattle.set(:nextBattleBack, PrismfallEBDX.environment_for(:PRISM_ARENA)) if defined?(PrismfallEBDX) && defined?(EliteBattle) && PrismfallEBDX.respond_to?(:environment_for)
         if TrainerBattle.start(TRAINER, TEAMS[i], 0)
           i += 1
           remember(i)

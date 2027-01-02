@@ -5,11 +5,13 @@ Every event here is named "RB ..." and only exists on a save with S195 REBOOT_AC
 says them. The helpers for that are Chapter 13's.
 
 Steps (V163 RB_CH14_STEP, Cap 78, Ysolde Gym 14):
-  0 Lantern Hospice (384): Ysolde's hospice (Canon). Ruin: the hospice door on Gravenmoor (380) is barred
-    and Ysolde turns you away on the step                                                             -> 1
+  0 Lantern Hospice (384): Ysolde's hospice (Canon), and the paper Corvin found in his crates: Crownhaven's standing order to blast
+    the Gates. What do you do with it? (:ch14_gate_order: warn the square, wire it to Mila, or seal it; REVIEW 94.) People answer for it
+    on 380, here, on 806 and in Chapter 17. Ruin: the hospice door on Gravenmoor (380) is barred and Ysolde turns you away on the step -> 1
   1 Gravenmoor Gym 14 (394, Ysolde): badge hook in 053_StoryReboot.rb                                 -> 2
-  2 Giratina's Reverse Depths (806): StageTableau "pf_stage_ch14_giratina" -> Canon: the rift's question
-    (flavour only) / Ruin: Giratina by force -> Giratina boss (:GIRATINA_DEPTHS) -> Ruin: RIVAL_JUNO 7   -> 3 (V102 = 15)
+  2 Giratina's Reverse Depths (806): StageTableau "pf_stage_ch14_giratina" -> Canon: the rift speaks (it asked a question until
+    2026-12-31; nothing weighed the answer, so the question went: REVIEW 94) / Ruin: Giratina by force -> Giratina boss
+    (:GIRATINA_DEPTHS) -> Ruin: RIVAL_JUNO 7                                                          -> 3 (V102 = 15)
 
 Side content:
   - Travelling Octave #6 (Glaceon Specialist, Gravenmoor 380) -> Gift Eevee + every banked stone
@@ -41,8 +43,10 @@ CH14 = {'var': ['STORY_CHAPTER', 14]}
 # ---- 384: Lantern Hospice: Ysolde's ward (Scene 14.1, Canon) ----------------------------------------------------------
 # Ghost and Ice Pokemon lie on the benches; the Snorunt by the east window shivers until Ysolde has seen to it. A Lampent
 # keeps the rounds. Tessa stands dripping by the door. Juno has come in ahead of you with the peat, and Corvin is up from Mirefen with his
-# crates, and has something in his coat pocket that a Shuppet can smell. Then Ysolde tells the four of you what nobody was to know: who has been
-# holding the seam shut, and what Crownhaven means to do if it opens. (PF-78, SCRIPTBOOK section 1; the words are Gemini's.)
+# crates, and has something in his coat pocket that a Shuppet can smell. Then Ysolde shows you what is in the dish by her lamp, Corvin shows you what
+# was clipped inside his manifest, and it's yours to say what's done with it. (PF-78, SCRIPTBOOK section 1 as rewritten in REVIEW 94; the words are Gemini's.)
+GATE = 'ch14_gate_order'
+WARNED = 'pf_chose?(:%s, :warn_gravenmoor)' % GATE
 YS, TE, SNORUNT, SHUPPET = 'RB Ysolde (Hospice)', 'RB Tessa (Hospice)', 'RB Snorunt (Hospice)', 'RB Shuppet (Hospice)'
 JU_H, CO_H = 'RB Juno (Hospice)', 'RB Corvin (Hospice)'
 SPLIT = 'pfm?(:rb_tessa_split)'
@@ -52,9 +56,7 @@ def hospice():
     tessa_warm = [
         SE('Anim/Water2'), MV(TE, [{'jump': [0, 0]}]), {'wait': 6}, TURN('player', 'left'),
         MV(TE, ['turn_right', 'right', 'up', 'right']),
-        P('TESSA', 'neutral', "Glad you made it through the fog, \\PN. Half Downflame's markers vanished overnight."),
-        P('TESSA', 'deadpan', "I tracked Orin's flags to the Barrow arch. His teams refuse to cross the steps."),
-        N('Tessa', "Whatever sleeps under Gravenmoor scares the Directorate. Means we're in the right town."),
+        P('TESSA', 'neutral', "Glad you made it through the fog, \\PN. Orin's scouts bolted off the Barrow arch."),
         TURN(JU_H, 'left'),
         P('JUNO', 'happy', "Tessa! Your boots are leaking peat across Ysolde's rug. Sit by the hearth two minutes!"),
         P('TESSA', 'smug', "My boots are fine, Juno. Keep your moss jars away from my notebook."),
@@ -63,7 +65,6 @@ def hospice():
         SE('Anim/Water2'), MV(TE, [{'jump': [0, 0]}]), {'wait': 6}, TURN('player', 'left'), {'wait': 16},
         TURN(TE, 'right'),
         P('TESSA', 'deadpan', "Don't look surprised, \\PN. We don't have to walk together to hunt the same ghosts."),
-        N('Tessa', "Directorate scouts bolted off the Barrow steps an hour ago. Something rattled them bad."),
         TURN(JU_H, 'left'),
         P('JUNO', 'sad', "Tessa, please, you're shivering. At least take a cup of ginger broth before you go."),
         P('TESSA', 'neutral', "I'm fine, Juno. Earn Ysolde's badge, \\PN. Don't expect me watching your back."),
@@ -86,33 +87,50 @@ def hospice():
            [P('TESSA', 'happy', "First honest laugh since Cragholm. Don't worry, doc, I'll buy you a fresh tin.")]),
         {'wait': 14},
     ]
+    # What you do with the paper. Each answer is somebody's to carry out, and somebody's to mind.
+    warn = [
+        S('pf_choose(:%s, :warn_gravenmoor)' % GATE),
+        P('JUNO', 'angry', "I'm telling Mrs. Mara right now before the fog thickens! Come back safe, \\PN!"),
+        MV(JU_H, ['through_on', {'speed': 4}, 'down 2', {'opacity': 0}]), SE('Door exit'), {'wait': 8}, TURN(CO_H, 'down'),
+        P('CORVIN', 'neutral', "Good call. Folks deserve to pack before Crownhaven drops the bolts."),
+    ]
+    wire = [
+        S('pf_choose(:%s, :broadcast_mila)' % GATE), TURN(TE, 'right'),
+        P('TESSA', 'angry', "Smart. Hand it here. I'll wire Mila's relay before Orin's clerks can burn the copies."),
+        SE('GUI storage pick up'), {'wait': 8}, TURN(CO_H, 'down'),
+        P('CORVIN', 'deadpan', "Crownhaven will lock Gate B the minute that airs. Still better than dying quiet."),
+    ]
+    seal = [
+        S('pf_choose(:%s, :seal_quiet)' % GATE), TURN(YS, 'up'), {'wait': 6}, TURN(YS, 'face_player'),
+        P('YSOLDE', 'sad', "A stampede on wet slate breaks necks before cracks do. I'll lock the sheet in my desk."),
+        BUBBLE(JU_H, 3),
+        P('JUNO', 'angry', "Mrs. Mara's fifty yards outside, \\PN! Since when do we hide fires from people inside?!"),
+        TURN(TE, 'right'),
+        P('TESSA', 'deadpan', "Cold math. Hope you're fast enough at the Barrow to earn it."),
+    ]
     truths = [
         MV(YS, ['face_player']), TURN('player', 'right'), {'wait': 8},
-        P('YSOLDE', 'sad', "You saw my cots fill whenever Orin pulls a Plate, \\PN. Hear the rest of it."),
-        N('Ysolde', "Twelve years ago, when the Bleed began fraying Antumbra, Harlan came through Gate A alone."),
-        # "ever since", in the script. In two stories out of three Zygarde has been in pieces since the throne
-        P('YSOLDE', 'deadpan', "Until Lucent, his Zygarde fed its cells into the seam, holding the seam shut by will."),
-        TURN(CO_H, 'right'),
-        P('CORVIN', 'shocked', "Wait. Zygarde isn't just patrolling borders? It's been acting as Antumbra's stitchwork?"),
-        P('YSOLDE', 'sad', "Quietly, without a single thank-you from the Council. And there is a worse clause on file."),
-        N('Ysolde', "If Antumbra's cracks ever reach Elowen, Crownhaven keeps an old standing order."),
-        P('YSOLDE', 'angry', "Their engineers are instructed to blast the Gates shut from outside and bury this kingdom."),       # "wardens", in the script: three of those are in this room
-        BUBBLE(JU_H, 3),
-        P('JUNO', 'shocked', "Blast the Gates?! With Gravenmoor and Lucent full of families, and Mrs. Mara right outside!"),
-        P('CORVIN', 'deadpan', "Tidy Crownhaven triage. Cut off the limb so the capital never feels the chill."),
-        P('TESSA', 'angry', "Damn them. Not a line in the charter, and they've had strike teams slated to seal the Gates."),
+        P('YSOLDE', 'sad', "See this green shard beside my lamp? Harlan's Zygarde fed cells into the seam twelve years."),
+        N('Ysolde', "Every time Orin pulls a Plate, it dims, and another patient limps through my door."),
+        TURN(CO_H, 'down'), SE('GUI storage pick up'), {'wait': 6}, TURN('player', 'up'),
+        P('CORVIN', 'deadpan', "Worse. This stamped sheet was clipped inside my Mirefen Gate B manifest by mistake."),
+        P('CORVIN', 'angry', "Crownhaven's standing order: if cracks reach Elowen, blast the Gates shut from outside."),
+        BUBBLE(JU_H, 3), TURN('player', 'down'),
+        P('JUNO', 'shocked', "Bury Gravenmoor?! Mrs. Mara is fifty yards outside! \\PN, what do we do?!"),
+        # "Mila's Gale Post", in the script: the Gale Post is Odessa's, and Mila is somebody it can reach
+        CH(["Warn Mrs. Mara and the square tonight.", "Wire it to Mila by Gale Post. Make them deny it.", "Seal the paper here. Panic kills faster."],
+           [warn, wire, seal], cancel=0),
         IF(SPLIT, [
-            N('Tessa', "I'm logging every word of that. Stay out of my way at the Barrow."),
+            N('Tessa', "I've got what I came for. Stay out of my way at the Barrow."),
             MV(TE, ['through_on', 'down', 'right 2', 'down', {'opacity': 0}]),
         ], [
-            N('Tessa', "I'm logging every word of that. Win Ysolde's badge. I'll watch the Barrow lane."),
+            N('Tessa', "Win Ysolde's badge, \\PN. I'll watch the Barrow lane."),
             MV(TE, ['through_on', {'speed': 4}, 'down 3', {'opacity': 0}]),
         ]),
         SE('Door exit'), {'wait': 10}, TURN('player', 'up'), TURN(CO_H, 'down'),
-        P('CORVIN', 'neutral', "I'll finish shelving Ysolde's tonics before catching the Gate B coach home. Mind yourself."),         # "barge": Gate B is in a desert
+        P('CORVIN', 'neutral', "I'll shelve these tonics before the Gate B coach leaves. Mind yourself."),         # "barge": Gate B is in a desert
         TURN(YS, 'face_player', wait=False), TURN('player', 'right'),
-        P('YSOLDE', 'happy', "The living hurry so loudly through fog. Meet me in the Hollow Cathedral when ready."),
-        N('Ysolde', "Let the quiet test whether you bring anger, \\PN, or care."),
+        P('YSOLDE', 'happy', "Meet me in the Hollow Cathedral when ready. Let the quiet test your nerve, \\PN."),
     ]
     scene = [IF('$game_variables[163] == 0', [
         MV('player', ['up 2']), {'wait': 14},
@@ -120,17 +138,16 @@ def hospice():
         MV(YS, ['turn_down', 'wait 4', 'down 3', 'face_player']),
         P('YSOLDE', 'neutral', "Step softly, \\PN. Leave the iron clamor of Cragholm on the threshold."),
         IF('pfm?(:rb_anom_2)', [N('Ysolde', "The kettle is on. I did say it would be.")]),                       # you met her by the water in Ebbmouth (story_zzz_sightings.py)
-        N('Ysolde', "Every tremor from Lake Rime and Darkglass rings through Antumbra like a cracked bell."),
-        P('YSOLDE', 'sad', "Crownhaven speaks of the seventeen Plates like weapons, or fuel, or crowns."),
-        TURN(YS, 'up'),
-        N('Ysolde', "Here, we sit in the dark beside the creatures who feel each seam tear open."),
+        P('YSOLDE', 'sad', "Every tremor from Darkglass rings through Antumbra like a cracked bell."),
         {'wait': 6}, TURN(YS, 'left'),
-        P('YSOLDE', 'neutral', "Another traveller came in from the moor mist earlier: muddy boots, ink-stained sleeves."),
+        P('YSOLDE', 'neutral', "Another traveller came in earlier: muddy boots, ink-stained sleeves."),
         IF(SPLIT, tessa_cool, tessa_warm),
     ] + heist + truths + [SETV(1)])]
     later = [P('YSOLDE', 'neutral', "The Hollow Cathedral sits north of the square, \\PN. Listen to the bells first.")]
     # the two who stay to help say one thing again if you ask them
-    stays = lambda name, at, sprite, d, said: ev(name, at, page([]), page(ONLY_CANON, sprite, d, cond=CH14), page(ONLY_CANON + said, sprite, d, cond=AT(1)), page(HIDE, cond=AT(2)))
+    def stays(name, at, sprite, d, said, only=None):
+        after = [{'comment': 'Condition: ' + NOT_RUIN + (' && ' + only if only else '')}]
+        return ev(name, at, page([]), page(ONLY_CANON, sprite, d, cond=CH14), page(after + said, sprite, d, cond=AT(1)), page(HIDE, cond=AT(2)))
     return [
         ev(YS, (14, 8),
            page([]),
@@ -138,8 +155,10 @@ def hospice():
            page(later, 'YSOLDE', 'down', cond=AT(1)),
            page(HIDE, cond=AT(2))),
         extra(TE[3:], (9, 13), 'TESSA', 'left', CH14, AT(1), hidden=False, through=False),
-        stays(JU_H, (13, 13), 'JUNO', 'up', [P('JUNO', 'neutral', "I rode up from Verdance with clean moss-salve and peat jars for Ysolde's patients.")]),
-        stays(CO_H, (11, 9), 'CORVIN', 'up', [P('CORVIN', 'neutral', "I'll finish shelving Ysolde's tonics before catching the Gate B coach home. Mind yourself.")]),
+        # she's gone to tell Mrs. Mara, if that's what you said
+        stays(JU_H, (13, 13), 'JUNO', 'up', [P('JUNO', 'neutral', "I brought clean moss-salve from Verdance for Ysolde's patients. Her cots stay full.")],
+              only='choice(:%s) != :warn_gravenmoor' % GATE),
+        stays(CO_H, (11, 9), 'CORVIN', 'up', [P('CORVIN', 'neutral', "I'll shelve these tonics before the Gate B coach leaves. Mind yourself.")]),
         patient(SNORUNT, (14, 7), 'SNORUNT', 'down', trembling=True),
         patient(SHUPPET, (5, 7), 'SHUPPET', 'down'),
         patient('RB Cubchoo (Hospice)', (5, 10), 'CUBCHOO', 'right'),
@@ -168,6 +187,7 @@ YS_STEP = 'RB Ysolde (Hospice step)'
 SEXTON, JU_ARR = 'RB Gate Sexton (Arrival)', 'RB Juno (Arrival)'
 MARA, BUNDLE, JU_MARA = 'RB Aunt Mara (Forecourt)', 'RB Bundle (Forecourt)', 'RB Juno (Forecourt)'
 PRIEST, JU_STEP, TE_STEP = 'RB Lantern-Priest (Steps)', 'RB Juno (Steps)', 'RB Tessa (Steps)'
+SALLOW_STRAY = 'RB Maschiff (Forecourt)'
 
 
 def once(flag, cmds): return [IF('!%s && !pfm?(:%s)' % (RUIN, flag), [S('pfm_set(:%s)' % flag)] + cmds + [S('$game_map.need_refresh = true')])]
@@ -180,16 +200,11 @@ def gravenmoor():
         SE('Anim/Knock'), MV(JU_ARR, [{'opacity': 255}, {'speed': 5}, 'down 4', {'jump': [0, 0]}, {'speed': 3}], wait=False), TURN('player', 'up'), {'waitmove': True},
         P('JUNO', 'happy', "\\PN! Thank goodness. I thought Downflame's fog swallowed your trail!"),
         N('Gate Sexton', "Your friend with the flower's been pacing my gatehouse since noon. Take her inside."),
-        P('JUNO', 'neutral', "I rode up from Verdance with clean moss-salve and peat jars for Ysolde's patients."),
-        N('Juno', "Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full."),
+        P('JUNO', 'neutral', "I brought clean moss-salve from Verdance for Ysolde's patients. Her cots stay full."),
         TURN(JU_ARR, 'left'), {'wait': 10}, TURN(JU_ARR, 'down'),
-        P('JUNO', 'sad', "Notice how quiet the eaves are here? Not one Pidove on the gutters."),
-        N('Juno', "Just wet slate and braziers burning upside down. It gets under your skin."),
-        P('JUNO', 'surprised', "Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence."),
-        N('Juno', "She marched straight for Lantern Hospice on the east terrace. Wouldn't touch hot tea."),
-        P('JUNO', 'happy', "Walk over with me? Corvin even brought medicine crates up through Gate B from Mirefen."),
-        N('Juno', "First let me help Mrs. Mara up the east lane. Her slate roof is leaking again."),
-        P('JUNO', 'neutral', "East terrace past the graves, \\PN. Follow the copper lamps to the Hospice."),
+        P('JUNO', 'sad', "Notice the eaves? No Pidove on the gutters, just braziers burning upside down."),
+        P('JUNO', 'surprised', "Tessa beat us in by an hour, mud to her shins. Marched straight for Lantern Hospice."),
+        P('JUNO', 'happy', "Corvin brought medicine crates up through Gate B too. Walk with me past Mrs. Mara's lane?"),      # "sent": he's in the room when you get there
         MV(JU_ARR, ['through_on', {'speed': 4}, 'up 5', {'opacity': 0}]),
     ])
     mara = once('rb_ch14_mara_done', [
@@ -197,50 +212,42 @@ def gravenmoor():
         N('Aunt Mara', "Mind the puddle, dear. The fog drips straight through Antumbra's mortar now."),
         P('JUNO', 'happy', "Grab that wool bundle before the mist soaks it, Mrs. Mara! Here, I've got the twine."),
         SE('GUI storage put down'), MV(BUNDLE, [{'jump': [0, 0]}]), {'wait': 6}, TURN(MARA, 'left'),
-        N('Aunt Mara', "Bless your quick hands. Half the slate on my north gable slid off Tuesday night."),
-        N('Aunt Mara', "Coal's triple what it cost last autumn, and dry birch might as well be gold leaf."),
+        N('Aunt Mara', "Bless your quick hands. Half my north gable slid off Tuesday, and coal's triple last year."),
         P('JUNO', 'surprised', "Wait. These coal vouchers have a Mirefen harbour stamp on the corner!"),
-        N('Aunt Mara', "My stubborn niece sends them up from the mainland whenever the frost turns mean."),
+        N('Aunt Mara', "My stubborn niece sends them up from the mainland whenever frost turns mean."),
+        # HELD: Juno's "didn't that fixer at Lake Sallow carry a silver clasp just like this stamp?" (if :rb_ilana_ch7_sallow). Juno wasn't at Lake Sallow, and
+        # nobody there wore or mentioned a clasp. What that scene did say is that Ilana's Gardevoir "drags home every limping stray between here and the
+        # glass", so the stray is here: the Maschiff with the burn, on the porch by the door (SALLOW_STRAY, below). It's a stand-in, for Gemini.
         IF('pfm?(:rb_ilana_ch6_seen)', [N('Aunt Mara', "A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.")]),
-        N('Aunt Mara', "Works for big folks in Crownhaven now. Thinks I can't tell her handwriting on the slip."),
-        P('JUNO', 'sad', "She doesn't come home for winter?"),
-        N('Aunt Mara', "Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl."),
+        N('Aunt Mara', "Works for big folks in Crownhaven now. Says the mainland needs fixing so our roofs hold."),
         {'wait': 10}, TURN(MARA, 'down'),
         N('Aunt Mara', "Go on to Ysolde's ward, you two. My kettle's cracked, and hers still pours straight."),
         TURN(JU_MARA, 'down'),
         P('JUNO', 'neutral', "See you inside the Hospice, \\PN!"),
         MV(JU_MARA, ['through_on', {'speed': 4}, 'left', 'up']), SE('Door enter'), MV(JU_MARA, [{'opacity': 0}]),
     ])
-    mara_after = [N('Aunt Mara', "Dry wool and two clean coal slips. Tell my niece her roof's patched if you ever meet her.")]
+    mara_after = [IF(WARNED, [N('Aunt Mara', "Juno told me about Crownhaven's order. My crates are packed. Moving cots to the Barrow.")],
+                     [N('Aunt Mara', "Dry wool and two clean coal slips. Tell my niece her roof's patched if you meet her.")])]
+    # after the gate he has something to say to anybody who asks, and something else if the square has been told ("past the square", in the script: it's graves)
+    sexton_talk = [IF(WARNED, [N('Gate Sexton', "Word reached the gatehouse. We're stacking dry lantern oil by the Barrow arch tonight.")],
+                      [N('Gate Sexton', "Lantern Hospice sits east past the graves. Keep your voice down near the cots.")])]
     # you come down the steps to them; or you flew over the steps, and walked up to the priest
     bells = lambda came_down: once('rb_ch14_bellsteps_done', (WALK(43, 23, 'down', first='x') if came_down else []) + [
         SE('Bell'), {'wait': 12}, SE('Bell'), {'wait': 14}, *[TURN(n, 'up' if came_down else 'face_player', wait=False) for n in (PRIEST, JU_STEP, TE_STEP)],
         N('Synod Lantern-Priest', "Hear that double chime, challenger? The Barrow doors east of town just unlatched."),
         TURN(JU_STEP, 'left'), *([TURN('player', 'left')] if came_down else []), {'wait': 6},
-        P('JUNO', 'surprised', "Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!"),
+        P('JUNO', 'surprised', "Look at the brazier beside the steps. Its flame is hanging straight down off the rim!"),
         *([TURN('player', 'down')] if came_down else []),
-        N('Synod Lantern-Priest', "Old Antumbra's glass is thin tonight. Our Synod keeps the bells so mainlanders remember why."),
-        N('Synod Lantern-Priest', "When the Plates fell three centuries back, Giratina folded this realm behind the mirror."),
-        N('Synod Lantern-Priest', "Antumbra took the shock so Velmora wouldn't split. Our seam is the hinge between both sides."),
+        N('Synod Lantern-Priest', "Giratina folded Antumbra behind that flame. Orin's brass drills bolted on the third stair."),
         TURN(TE_STEP, 'left'), TURN(PRIEST, 'right', wait=False),
-        P('TESSA', 'shocked', "Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?"),
-        N('Synod Lantern-Priest', "Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched."),
-        N('Synod Lantern-Priest', "Directorate crews marched down twice with brass drills. Both teams bolted at the stair."),
-        TURN(JU_STEP, 'up'),
-        P('JUNO', 'sad', "Because Giratina doesn't guard a vault for Crownhaven. It guards the mirror hinge itself."),
+        P('TESSA', 'neutral', "At least one relic down here doesn't need a brass padlock to keep Crownhaven out."),
         TURN(TE_STEP, 'up'),
-        IF(SPLIT, [
-            P('TESSA', 'deadpan', "Don't look at me like we're a squad, \\PN. I'm logging what spooked Orin's scouts."),
-            N('Tessa', "You've got Badge Fourteen. Go see what's down that Barrow before his drills try again."),
-        ], [
-            P('TESSA', 'smug', "Fourteen badges, and you didn't even let Ysolde's Chandelure roast your coat."),
-            N('Tessa', "I checked the east arch while you fought. Orin's survey stakes stop ten yards short."),
-        ]),
-        P('TESSA', 'neutral', "At least one relic down here doesn't need a brass padlock to keep Orin's clerks out."),
-        P('JUNO', 'neutral', "Ysolde said she'll meet us down at the Reverse Depths landing once the mist settles."),
-        N('Juno', "East through the Noonless Gate, \\PN, into the Barrow Sanctum. Come back in one piece!"),
+        IF(SPLIT, [P('TESSA', 'deadpan', "We're not a squad, \\PN. You've got Badge Fourteen. Go see what spooked Orin's crews.")],
+           [P('TESSA', 'smug', "Fourteen badges, coat unsinged. Orin's survey stakes stop ten yards short of that arch.")]),
+        TURN(JU_STEP, 'up'),
+        P('JUNO', 'neutral', "Ysolde's meeting us at the Reverse Depths landing. East through Noonless Gate, \\PN!"),
         TURN(PRIEST, 'up'),
-        N('Synod Lantern-Priest', "Walk steady across the inverted stone. Giratina listens to footsteps, not titles."),
+        N('Synod Lantern-Priest', "Walk steady on inverted stone. Giratina listens to footsteps, not titles."),
         MV(TE_STEP, ['through_on', {'speed': 4}, 'right 6', {'opacity': 0}], wait=False), MV(JU_STEP, ['through_on', {'speed': 4}, 'right 8', {'opacity': 0}]),
     ])
 
@@ -292,15 +299,19 @@ def gravenmoor():
         # the flame hangs straight down off the rim, and so it does for whoever you are (tools/art/brazier_upside_down.py)
         *[ev('RB Brazier %s (Steps)' % w, at, page([]), page([], 'pf_brazier_down', 'down', cond=CH14, step=True)) for w, at in (('W', (41, 23)), ('E', (46, 23)))],
     ] + trigger('RB Gravenmoor gate', [(x, 61) for x in (40, 41, 42, 43)], CH14, AT(1), arrival) + [
-        extra(SEXTON[3:], (44, 62), 'trainer_EMBALMER', 'left', CH14, AT(1), cond=NOT_RUIN, hidden=False, through=False, cmds=[wipe]),
+        ev(SEXTON, (44, 62), page([]), page(ONLY_CANON + [wipe], 'trainer_EMBALMER', 'left', cond=CH14),
+           page(ONLY_CANON + sexton_talk, 'trainer_EMBALMER', 'left', cond=AT(1)), page(HIDE, cond=AT(3))),
         extra(JU_ARR[3:], (41, 56), 'JUNO', 'down', CH14, AT(1), cond=NOT_RUIN),
     ] + trigger('RB Hospice forecourt', [(64, 40), (65, 40), (66, 40), (69, 38), (69, 39)], CH14, AT(1), mara) + [
         ev(MARA, (67, 38), page([]), page(ONLY_CANON + mara_after, 'NPC 11', 'down', cond=CH14), page(HIDE, cond=AT(3))),
         extra(BUNDLE[3:], (68, 38), 'pf_road_crate', 'down', CH14, AT(3), cond=NOT_RUIN, hidden=False, through=False),
         extra(JU_MARA[3:], (66, 38), 'JUNO', 'right', CH14, AT(1), cond=NOT_RUIN + ' && !map_flag(:rb_ch14_mara_done)', hidden=False, through=False),
+        # the stray from Lake Sallow, if you were there when Ilana's Gardevoir was washing its burn (story_zzz_sightings.py). In the corner by the door, out of the way
+        extra(SALLOW_STRAY[3:], (67, 37), 'Followers/MASCHIFF', 'down', CH14, AT(3), cond=NOT_RUIN + ' && map_flag(:rb_ilana_ch7_sallow)', hidden=False, through=False,
+              step=True, cmds=[SE('Cries/MASCHIFF'), MV('self', [{'jump': [0, 0]}])]),
     ] + trigger('RB Cathedral steps', [(x, 23) for x in (42, 43, 44, 45)], AT(2), AT(3), bells(True)) + [
         extra(PRIEST[3:], (43, 25), 'trainer_LANTERN_ACOLYTE', 'up', AT(2), AT(3), cond=NOT_RUIN, hidden=False, through=False,        # he'll tell somebody who flew over the steps, too
-              cmds=[IF('pfm?(:rb_ch14_bellsteps_done)', [TURN(PRIEST, 'face_player'), N('Synod Lantern-Priest', "Walk steady across the inverted stone. Giratina listens to footsteps, not titles.")], bells(False))]),
+              cmds=[IF('pfm?(:rb_ch14_bellsteps_done)', [TURN(PRIEST, 'face_player'), N('Synod Lantern-Priest', "Walk steady on inverted stone. Giratina listens to footsteps, not titles.")], bells(False))]),
         *[extra(n[3:], at, who, 'up', AT(2), AT(3), cond=NOT_RUIN + ' && !map_flag(:rb_ch14_bellsteps_done)', hidden=False, through=False)
           for n, at, who in ((JU_STEP, (42, 25), 'JUNO'), (TE_STEP, (44, 25), 'TESSA'))],
     ]
@@ -333,16 +344,9 @@ def reverse_depths():
         S('Prismfall::StageTableau.show("pf_stage_ch14_giratina", 2.6)'),
         MV(GIR, [{'opacity': 255}]),
         S('Prismfall::StageTableau.hide'), {'wait': 14},
-        N('Echo of the Rift', "No Directorate drums follow here. Only the mirror between what broke and what lasts."),
+        N('Echo of the Rift', "No Directorate drums reach here. Only the mirror between what broke and what lasts."),
         MV(MIRROR, ['down']), {'wait': 6},
-        N('Echo of the Rift', "Fourteen badges: do you come to mend Velmora, or only to break the man caging it?"),
-        CH(["For Velmora, even if the miracles fade gently.", "For every friend and town caught between the Plates."],
-           [[S('pfm_set(:rb_ch14_rift_velmora)'),
-             MV(MIRROR, [{'opacity': 170}, 'wait 8', {'opacity': 110}]),
-             N('Echo of the Rift', "Then walk without fear of a quieter age. Even cooling embers warm steady hands.")],
-            [S('pfm_set(:rb_ch14_rift_friends)'),
-             MV(MIRROR, ['turn_left', 'wait 8', 'turn_right', 'wait 8', 'turn_down']),
-             N('Echo of the Rift', "Then remember every name you swore to shelter. A mirror keeps what crowns forget.")]], cancel=0),
+        N('Echo of the Rift', "Fourteen badges, and the Spooky Plate still sleeps. Step onto the glass and answer it."),
         MV(MIRROR, [{'opacity': 50}, 'wait 4', {'opacity': 0}]), {'wait': 10},
         {'tone': [-150, -154, -88, 120, 40]}, MV(GIR, [{'speed': 1}, 'down']), SHAKE(1, 3, 50), {'wait': 10},
         MV('player', ['backward']), {'wait': 24},                                 # nothing makes a sound. It leans on you
@@ -409,18 +413,17 @@ def reverse_depths():
     YS_EX, JU_EX, gone = 'RB Ysolde (Depths exit)', 'RB Juno (Depths exit)', {'var': ['STORY_CHAPTER', 16]}
     debrief = once('rb_ch14_depths_debrief', [
         *WALK(28, 40, 'down', first='x'), TURN(YS_EX, 'up', wait=False), TURN(JU_EX, 'right'),
+        # "Giratina actually bowed and let you walk back down that stair?!", in the rewrite: she was down here, and nobody has told her it bowed
         P('JUNO', 'shocked', "\\PN! You're freezing. Did Giratina actually let you walk back down that stair?!"),
         TURN(YS_EX, 'left'),
-        P('YSOLDE', 'happy', "Listen to the cavern rim, Miss Hale. The glass stopped ringing a minute ago."),
+        P('YSOLDE', 'happy', "The glass rim stopped ringing a minute ago. It folded the Spooky Plate beyond Orin's cranes."),
         TURN(YS_EX, 'up'),
-        N('Ysolde', "Giratina didn't hoard the Spooky Plate, and it didn't strike in spite."),
-        P('YSOLDE', 'neutral', "It judged your nerve, bowed once, and folded the Plate deep beyond Orin's cranes."),
-        P('JUNO', 'sad', "Third proof, \\PN. Saltmere's tide, Wormwood's moss, and now Giratina bowing once."),
-        N('Juno', "None of them want Orin's furnace. They just need people stubborn enough not to flinch."),
-        P('JUNO', 'happy', "I'm riding ahead to alert Verdance and Maren about Crownhaven's Gate order."),
-        N('Juno', "Next stop's east off Noonless, across Slag Mesa to Cogsworth and Magnus's foundry!"),
-        P('YSOLDE', 'neutral', "Mind the ash across Slag Mesa, \\PN. Antumbra remembers who walked its glass cleanly."),
-        N('Ysolde', "When the bells ring for Crownhaven, Gravenmoor will not forget what you spared."),
+        IF(WARNED, [P('JUNO', 'happy', "Mrs. Mara's whole lane packed warm cots into the crypt! Gravenmoor's ready if they try.")],
+           [IF('pf_chose?(:%s, :broadcast_mila)' % GATE, [P('JUNO', 'neutral', "Tessa got the Gate order onto Mila's wire. Crownhaven won't bury this town in the dark.")],
+               [IF('pf_chose?(:%s, :seal_quiet)' % GATE,                          # nothing, for a save that was past the hospice before anybody was asked
+                   [P('YSOLDE', 'neutral', "The square stayed calm while you held the mirror. Now we deal with Crownhaven cleanly.")])])]),
+        P('JUNO', 'happy', "Next stop's east off Noonless, across Slag Mesa to Cogsworth and Magnus's foundry!"),
+        P('YSOLDE', 'neutral', "Mind the ash on Slag Mesa, \\PN. Gravenmoor remembers who walked its glass straight."),
         MV(JU_EX, ['through_on', {'speed': 4}, 'down 6', {'opacity': 0}], wait=False), MV(YS_EX, ['through_on', {'speed': 3}, 'down 6', {'opacity': 0}]), {'waitmove': True}, SE('Door exit'),
     ])
     for e in (down := strips('RB Depths stair foot', [(x, 38) for x in (25, 26, 27, 28, 29)], AT(3), debrief)):

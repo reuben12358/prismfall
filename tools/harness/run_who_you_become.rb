@@ -16,7 +16,8 @@ load File.join(HARNESS_DIR, "log_scene.rb")
 load File.expand_path("../../maps_out/Plugins/Prismfall Maps/006_MapStory.rb", __dir__) if !respond_to?(:pfm_set, true)      # pfm?, pfm_set
 
 def pbReceiveItem(*_a); true; end
-def pbMessage(*_a); 0; end
+$hear = nil                                      # what a script says out loud goes where the event's own words go
+def pbMessage(t = "", *_a); $hear << t.to_s if $hear; 0; end
 def setBattleRule(*_a); true; end
 
 T = Prismfall::Tallies
@@ -152,7 +153,10 @@ class Play
       $game_player.define_singleton_method(:moveto) { |*_a| nil }
     end
     @interp ||= Interpreter.new.tap { |x| x.instance_variable_set(:@map_id, @map); x.instance_variable_set(:@event_id, @event_id) }
+    $hear = @said
     return @interp.instance_eval(s)
+  ensure
+    $hear = nil
   end
 end
 
@@ -333,7 +337,7 @@ begin
             words(r).include?("Velmora has a new Champion") && $game_variables[102] == 20, heard.join(" ")[0, 200])
     end
   end
-  Object.send(:define_method, :pbMessage) { |*_a| 0 }
+  Object.send(:define_method, :pbMessage) { |t = "", *_a| $hear << t.to_s if $hear; 0 }
   { { :ch8_reids_bridge => :cover } => "to my face!", { :ch8_reids_bridge => :turn_in, :ch1_tide_stone => :turned_in, :ch6_mirefen_strike => :convoy } => "sold out Saltmere and Mirefen" }.each do |h, line|
     fresh(h, 102 => 10, 159 => 0)
     r = play(712, "RB Astrid (Standoff)", "Walk in between the lines and call for Anja")
@@ -412,7 +416,30 @@ begin
   Prismfall::Choices.singleton_class.send(:define_method, :get) { |k| held[k] }
   n = Hash.new(0)
   settled = true
-  free = keys - [:ch10_mila_split]
+  # The rule as it was before the fire was written (2026-12-27 to 31), word for word. A save that has never been asked :ch18_fire has to
+  # come out of today's the same.
+  ask11 = keys - [:ch18_fire]
+  was = lambda do
+    s = B.score(ask11)
+    top = s.values.max
+    next nil if top == 0
+    level = B::ALL.select { |b| s[b] == top }
+    next level[0] if level.length == 1
+    before = ask11 - [:ch12_throne]
+    then_ = B.score(before)
+    level = level.select { |b| then_[b] == level.map { |x| then_[x] }.max }
+    next level[0] if level.length == 1
+    got = nil
+    before.reverse_each do |key|
+      said = (B::WEIGHTS[key][Prismfall::Choices.get(key)] || {}).select { |b, _n| level.include?(b) }
+      got ||= said.max_by { |_b, w| w }[0] if said.length == 1
+    end
+    next got || level[0]
+  end
+  fire = { :same => 0, :owned => 0, :close => 0, :close_n => 0, :far => 0, :far_n => 0, :said => 0 }
+  after = Hash.new(0)
+  told = Hash.new(0)
+  free = ask11 - [:ch10_mila_split]
   B::WEIGHTS[free[0]].keys.product(*free[1..].map { |k| B::WEIGHTS[k].keys }).each do |vs|
     held = free.zip(vs).to_h
     [:save_frostwick, :stop_solis].each do |f|
@@ -420,12 +447,57 @@ begin
       l = B.lead
       settled = false if !l
       n[l] += 1
+      fire[:same] += 1 if l == was.call && l == B.before_fire && !B.turned?
+      lines = B.campfire_deeds(3)
+      fire[:said] += 1 if lines.uniq.length == 3
+      lines.each { |t| told[t] += 1 }
+      sc = B.score
+      gap = sc[l] - (B::ALL - [l]).map { |b| sc[b] }.max
+      second = (B::ALL - [l]).max_by { |b| sc[b] }
+      B::ALL.each do |b|
+        held[:ch18_fire] = b
+        now = B.lead
+        after[now] += 1
+        fire[:owned] += 1 if b == l && now == l && !B.turned?
+        if b == second
+          fire[gap < 2 ? :close_n : :far_n] += 1
+          fire[gap < 2 ? :close : :far] += 1 if now == b && B.turned?
+        end
+        fire[:strange] = true if ![l, b].include?(now)
+      end
+      held.delete(:ch18_fire)
     end
+  end
+  # saves that stopped part of the way, and the ones from before 2026-12-27 that hold :reid_returns
+  partway = true
+  rng = Random.new(18)
+  4000.times do
+    upto = 1 + rng.rand(ask11.length)
+    held = ask11.first(upto).to_h { |k| [k, B::WEIGHTS[k].keys.sample(:random => rng)] }
+    held.delete(ask11[rng.rand(upto)]) if rng.rand(3) == 0
+    partway = false if B.lead != was.call
   end
   Prismfall::Choices.singleton_class.send(:alias_method, :get, :__wyb_get)
   total = n.values.sum
   puts "      " + n.map { |k, v| "#{k} #{(100.0 * v / total).round}%" }.join(", ") + " of #{total} histories"
-  check("each of the three is at least a quarter of all histories, and none is over 40%", settled && B::ALL.all? { |b| (0.25..0.40).cover?(n[b].to_f / total) }, n.inspect)
+  check("each of the three is at least a quarter of all histories before the fire, and none is over 40%", settled && B::ALL.all? { |b| (0.25..0.40).cover?(n[b].to_f / total) }, n.inspect)
+
+  puts "== the fire (Chapter 18)"
+  check("a save that was never asked is who it always was, on every history", fire[:same] == total, [fire[:same], total].inspect)
+  check("  and on saves that stopped part of the way, and the old ones", partway)
+  check("owning it changes nothing, ever", fire[:owned] == total, fire.inspect)
+  check("pushing back turns everybody who was close to it (#{(100.0 * fire[:close_n] / total).round(1)}%), and nobody who wasn't", fire[:close] == fire[:close_n] && fire[:far] == 0, fire.inspect)
+  check("  and it never makes you something you didn't say", !fire[:strange])
+  puts "      after it: " + after.map { |k, v| "#{k} #{(100.0 * v / (3 * total)).round(1)}%" }.join(", ")
+  check("each of the three is still at least a quarter, and none is over 40%", B::ALL.all? { |b| (0.25..0.40).cover?(after[b].to_f / (3 * total)) }, after.inspect)
+  check("there are three things to say about everybody", fire[:said] == total, fire[:said].inspect)
+  deeds = B::DEED_LINES.keys
+  want = keys - [:ch18_fire]
+  check("every answer has its line, and there's no line for an answer nobody can give", deeds.sort_by(&:to_s) == want.flat_map { |k| B::WEIGHTS[k].keys.map { |v| [k, v] } }.sort_by(&:to_s))
+  check("  and every one of them gets said (but the one on saves from before 2026-12-27)", (B::DEED_LINES.values - told.keys) == [B::DEED_LINES[[:ch10_mila_split, :reid_returns]]], (B::DEED_LINES.values - told.keys).inspect)
+  spoken = B::DEED_LINES.values + B::IN_IT.values.flat_map(&:values)
+  check("no line over 95, no long dashes, one box each", spoken.all? { |t| t.length <= 95 && !t.include?("\u2014") && !t.include?("\n") }, spoken.select { |t| t.length > 95 }.inspect)
+  check("Mila doesn't call herself Mila, and Roman doesn't call himself Roman", B::IN_IT.all? { |who, h| B::DEED_LINES.merge(h).values.none? { |t| t.include?(who.to_s.capitalize) } })
 
   puts "== Chapter 20: the ending you earned"
   EE = Prismfall::EarnedEnding
@@ -533,8 +605,8 @@ begin
     check("  and nobody has told you a name", n == 4 || t !~ /Ilana|Ysolde|Ilsa|Orin|Crucible/) if n < 4
   end
   pfm_set(:rb_anom_2, true)
-  fresh({}, 102 => 14); one = words(play(384, "RB Ysolde (Hospice)")); pfm_set(:rb_anom_2, nil)
-  fresh({}, 102 => 14); two = words(play(384, "RB Ysolde (Hospice)"))
+  fresh({}, 102 => 14); one = words(play(384, "RB Ysolde (Hospice)", "Seal the paper here. Panic kills faster.")); pfm_set(:rb_anom_2, nil)
+  fresh({}, 102 => 14); two = words(play(384, "RB Ysolde (Hospice)", "Seal the paper here. Panic kills faster."))
   check("Ysolde has the kettle on if she met you, and doesn't mention it if she didn't", one.include?("The kettle is on") && !two.include?("The kettle is on"), one[0, 200])
   %i[hold_square rush_vault].each do |v|
     fresh({ :ch4_lumen_split => v }, 102 => 4, 153 => 3); pfm_set(:rb_ch4_vault, nil)
@@ -561,7 +633,7 @@ begin
     fresh(held, 102 => 4, 153 => 3)
     %i[rb_ch4_vault rb_ch4_square rb_ch4_night_over rb_ch4_reid_bench].each { |f| pfm_set(f, true) }
     t = words(play(180, "RB Morning after"))
-    [say, [B.leaning, early.keys.select { |k| t.include?(k) }, t.scan(/Mila: (Good! If I'm|Roman would clap|About time somebody|Means Orin can't)/).length]]
+    [say, [B.leaning, early.keys.select { |k| t.include?(k) }, t.scan(/Mila: (Glad you held|Glad you're in one piece|Roman would clap|Gutsy, kicking|Honestly, )/).length]]
   end
   check("the morning after Chapter 4: Tessa says one thing and Mila doesn't quite agree", got.all? { |say, (_l, said, mila)| said == [say] && mila == 1 }, got.inspect)
   late = { "you still go to whoever's right in front of you" => carer, "You keep cutting the deal that wins" => count, "daring every town to stand on its own spine" => wilds, "can't agree if you're a hero or a mercenary" => {} }
@@ -581,13 +653,93 @@ begin
   check("Ilsa and the boot: once, before the gym", one.include?("Your left boot squeaks") && two.empty? && past.empty?, [one[0, 90], two, past].inspect)
   one = words(tell.call({}, { 102 => 15, 164 => 1, 119 => 9 }, 405, "RB Magnus (Vault)")); two = words(play(405, "RB Magnus (Vault)"))        # you're Roman
   check("Magnus and the rail, and the calipers after it", one.include?("Four millimeters!") && one.include?("Send the invoice to Orin") && two.include?("Touch my calipers") && !two.include?("millimeters"), [one[0, 80], two[0, 80]].inspect)
-  camp = lambda do |held, banner, *picks|
+  OWN = "That's who I've been. I'm not changing now."
+  BACK_TO = { :people => "No. Tomorrow I put the people in front of me first.", :sums => "No. Tomorrow somebody has to make the hard call.", :land => "No. Tomorrow nobody gets to own Velmora's answer." }.freeze
+  night = lambda do |held, banner, *picks|
     fresh(held.merge(:ch12_ruin_ponr => :canon), 102 => 18, 167 => 3)
-    pfm_set(:rb_ch18_kael_done, nil); pfm_set(:sq_bone_carters_banner_done, banner)
-    words(play(920, "RB Glass Dunes front 1", *picks, "Stay on the Rimed Sands for now"))
+    %i[rb_ch18_kael_done rb_ch18_fire_defied].each { |f| pfm_set(f, nil) }; pfm_set(:sq_bone_carters_banner_done, banner)
+    picks.unshift("Hold the evacuation line with Tessa and Sigrun") if !Prismfall::Tallies.astrid_respect?(banner)
+    play(920, "RB Glass Dunes front 1", *picks, "Stay on the Rimed Sands for now")
   end
-  peace = camp.call(carer, true); war = camp.call(count, nil, "Hold the evacuation line with Tessa and Sigrun")
+  camp = lambda { |held, banner| words(night.call(held, banner, OWN)) }
+  peace = camp.call(carer, true); war = camp.call(count, nil)
   check("Brann's oven is in camp if the war stopped, and he isn't if it didn't", peace.include?("glaring at me like I owe it coal") && peace.include?("the oven from the canteen") && !war.include?("Brann lent us") && [peace, war].all? { |t| t.include?("Official verdict") }, [peace[-200..], war[-200..]].inspect)
+
+  puts "== PF-79: by the fire (REVIEW 93 and 94), on 400 histories"
+  bad = Hash.new { |h, k| h[k] = [] }
+  met = Hash.new(0)
+  dice = Random.new(1818)
+  asked = B::WEIGHTS.keys - [:ch18_fire]
+  names = lambda { |t| t.scan(/(?:\\pf\[\w+,\w+\])?(Roman|Reid|Tessa|Mila|Sigrun): /).flatten }
+  400.times do |i|
+    held = asked.to_h { |k| [k, (Prismfall::Narrative::CHOICES[k][:values] - [:reid_returns]).sample(:random => dice)] }
+    held[:ch15_roman_deal] = (held[:ch8_reids_bridge] == :turn_in && i % 5 < 3) ? :clean : :backs_orin      # he only turns Orin down if you gave Reid up and then beat him
+    fresh(held)
+    me, sc = B.lead, B.score
+    said = (i % 3 == 0) ? me : (B::ALL - [me])[i % 3 - 1]
+    r = night.call(held, i.even?, said == me ? OWN : BACK_TO[said])
+    t = words(r)
+    fire = t[/Official verdict.*?(?=Morning, )/m].to_s
+    roman, reid, tessa = held[:ch15_roman_deal] == :clean, held[:ch8_reids_bridge] != :turn_in, !T.tessa_splits?
+    talk = names.call(fire)
+    after = names.call(fire.split(/on the scales|Set extra bowls/)[0].to_s)
+    met[[roman ? :roman : (reid ? :mila : :alone), me, said == me ? :own : (B.turned? ? :turned : :not_turned)]] += 1
+    bad[:recorded] << held if C[:ch18_fire] != said || pfm?(:rb_ch18_fire_defied) != (said != me)
+    bad[:who_you_are] << held if B.lead != (((sc[me] - sc[said]) < 2) ? said : me)
+    bad[:nobody_absent_speaks] << [held, talk] if talk.include?("Roman") != roman || talk.include?("Reid") != reid || talk.include?("Tessa") != tessa || fire.include?("Roman awake") != roman
+    bad[:three_deeds] << fire if B.campfire_deeds(3, roman ? :ROMAN : :MILA).length != 3 || B.campfire_deeds(3, roman ? :ROMAN : :MILA).any? { |x| !fire.include?("#{roman ? "Roman" : "Mila"}: #{x}") }
+    plates = [held[:ch9_siege] == :gates, held[:ch10_mila_split] == :save_frostwick, held[:ch12_throne] == :harlan].count(true)
+    said_n = { 0 => "some night it'll cost us", 1 => "and once it cost us", 2 => "and twice it cost us", 3 => "three times it cost us" }.select { |_n, x| fire.include?(x) }.keys
+    bad[:plates] << [plates, said_n] if said_n != ((reid && me == :people) ? [plates] : [])
+    bad[:roof] << held if fire.include?("whose roof dropped") && held[:ch10_mila_split] != :stop_solis
+    bad[:believed] << [B.turned?, fire] if said != me && (fire =~ /closer than it sounds|You do mean it/ ? true : false) != B.turned?
+    reader, stays = roman ? %w[Roman Mila] : ["Mila", reid ? "Reid" : nil]
+    gone = fire =~ /taking my bedroll off this ridge|walking the sled line till dawn/ ? true : false
+    bad[:walks_out] << fire if gone != (said != me) || (gone && fire[/(taking my bedroll|walking the sled line).*?(?=Set extra bowls|Still set extra bowls)/m].to_s.include?("#{reader}: "))
+    bad[:both_answer] << fire if said != me && stays && !fire[/(taking my bedroll|walking the sled line).*/m].to_s.include?("#{stays}: ")
+    did = { :land => "ribbon", :sums => "watch clipboard", :people => "vanguard seat" }.select { |_b, x| fire.include?(x) }.keys
+    bad[:act] << [said, did] if did != (said == me ? [] : [said])
+    bad[:bowls] << fire if fire.include?("Reid: Still set extra bowls") != (said != me && reid) || fire.include?("Mila: Set extra bowls") == (said != me && !roman)
+    seat = t[/Morning, .*/m].to_s.include?("Your seat went out with the sleds")
+    bad[:seat] << t if seat != (said != me && said == :people)
+    bad[:morning] << t if !t.include?("Morning, ") || t[/Morning, .*/m].include?("Still standing by") != (said != me) || (t[/Morning, .*/m] =~ /Tessa: /).nil? == tessa
+    bad[:chapter] << held if $game_variables[102] != 19 || $game_variables[167] != 4
+  end
+  { :recorded => "what you said is written down, and whether you pushed back", :who_you_are => "it makes you somebody else only if you were within a point of it", :nobody_absent_speaks => "nobody speaks who isn't there: not Roman from Orin's chair, and nobody mentions his brackets",
+    :three_deeds => "three deeds, in the words of whoever is telling it", :plates => "Reid can count the Plates that went for somebody", :roof => "the roof only comes up if it came down",
+    :believed => "the friend believes you when it's true, and not when it isn't", :walks_out => "push back and whoever told you walks out, and says nothing more that night",
+    :both_answer => "  and the one who stays answers them", :act => "you do one thing about it, and it's the one for what you said", :bowls => "Reid sets the bowls out if Mila has gone",
+    :seat => "Sigrun flies you last if you gave the seat away, and only then", :morning => "the morning remembers it, with Tessa or with Mila",
+    :chapter => "and then it's Chapter 19" }.each { |k, say| check("  #{say}", bad[k].empty?, bad[k].first.inspect.to_s[0, 2600]) }
+  # the switch (Core 085, FIRE_TURNS): off, and nothing said at the fire is weighed, on any history; the scene is the same
+  B.send(:remove_const, :FIRE_TURNS); B.const_set(:FIRE_TURNS, false)
+  off = { :lead => 0, :n => 0, :turned => 0 }
+  Prismfall::Choices.singleton_class.send(:alias_method, :__fire_get, :get)
+  Prismfall::Choices.singleton_class.send(:define_method, :get) { |k| held[k] }
+  600.times do
+    held = asked.to_h { |k| [k, (Prismfall::Narrative::CHOICES[k][:values] - [:reid_returns]).sample(:random => dice)] }
+    was_me = B.lead
+    B::ALL.each { |b| held[:ch18_fire] = b; off[:n] += 1; off[:lead] += 1 if B.lead == was_me && B.score == B.score(asked); off[:turned] += 1 if B.turned? }
+  end
+  Prismfall::Choices.singleton_class.send(:alias_method, :get, :__fire_get)
+  held = {}
+  check("  the switch: off, and nothing you say there is weighed", off[:lead] == off[:n] && off[:turned] == 0, off.inspect)
+  romans = carer.merge(:ch15_roman_deal => :clean)
+  fresh(romans); r = night.call(romans, true, BACK_TO[:sums]); t = words(r)
+  check("    and the scene is the same: you're asked, somebody walks out, you do something about it, and you are who you were",
+        C[:ch18_fire] == :sums && pfm?(:rb_ch18_fire_defied) && t.include?("taking my bedroll off this ridge") && t.include?("watch clipboard") && t.include?("Eighteen badges don't flip") && B.lead == :people && !B.turned?, t[-600..].to_s)
+  B.send(:remove_const, :FIRE_TURNS); B.const_set(:FIRE_TURNS, true)
+  ways = [:roman, :mila, :alone].product(B::ALL, [:own, :turned, :not_turned])
+  check("  and every way through it came up: Roman's fire, Reid's, and the one with neither", ways.all? { |w| met[w] > 0 }, ways.reject { |w| met[w] > 0 }.inspect)
+  fresh(carer.merge(:ch12_ruin_ponr => :canon), 102 => 19, 167 => 4)
+  on = MAPS[920].values.map { |e| iv(e, :@name) }.grep(/\ARB /).reject { |n| n =~ /Flight|Glass \(|Kingambit/ }
+  check("a save that was in Chapter 19 before this was written is never asked", on.all? { |n| Play.new(920, find(920, n), []).run.said.empty? } && C[:ch18_fire].nil?)
+  brief = lambda { |*v| fresh({ :ch12_ruin_ponr => :canon }, 102 => 18, 167 => 1); pfm_set(:rb_ch18_wyrmscar_brief, *v); words(play(865, "RB Causeway 3")) }
+  one = brief.call(nil); two = words(play(865, "RB Causeway 1"))
+  check("the causeway: a runner has news of the front, once", one.include?("Medical sleds are pinned") && one.include?("cannot shout down") && two.empty?, [one[0, 80], two[0, 80]].inspect)
+  hro = peace.scan(/Dominar Hrothgar: ([^\\]+)/).flatten
+  check("Hrothgar says it himself when the war stops, and isn't heard when it doesn't", hro.length == 3 && hro[1].include?("I lower this banner") && !war.include?("Hrothgar:"), hro.inspect)
+  pfm_set(:rb_ch18_fire_defied, nil)
   pfm_set(:sq_bone_carters_banner_done, nil)
   bench = lambda { |held| pfm_set(:rb_ch19_eve, nil); fresh(held.merge(:ch12_ruin_ponr => :canon), 102 => 19, 168 => 1); [words(play(495, "RB Harlan (Processional Plaza)")), words(play(495, "RB Harlan (Processional Plaza)"))] }
   a, b = bench.call(carer), bench.call(count.merge(:ch10_mila_split => :stop_solis))
@@ -614,17 +766,49 @@ begin
   check("  and nothing about the towns if none of them came", (fresh(kind.merge(:ch12_ruin_ponr => :canon)); B.lead == :people && EE.empty_ring?) && dawn.call(kind, :together).include?("the blank facet at the end") && !dawn.call(kind, :together).include?("every town"), [B.score, T.turned_out].inspect)
   check("  on Ruin nobody says a word", voices.call(carer, :together, :ruin).empty?)
 
-  puts "== PF-78: Orin's forty years (REVIEW 92), one after another, and nobody misses one"
+  puts "== PF-78: Orin's forty years in four steps, each of them new (REVIEW 94)"
+  pfm_set(:rb_ch6_manifest_seen, nil)
   one = words(tell.call({}, { 102 => 6, 155 => 1 }, 220, "RB Mirefen standoff 1"))
-  check("Mirefen: the clerk's folio, before you're asked anything", one.include?("signed 'O.V.'.") && one.index("O.V.") < one.index("three Bone-Char Filter Towers") && $game_variables[155] == 2, one[-300..])
-  one = words(tell.call({ :ch2_moths => :them }, { 102 => 12, 161 => 1 }, 349, "RB Throne climax 2", "Harlan."))
-  check("the throne: the ledger, and what Zygarde has done for twelve years, before the Plate", one.index("sealed harbour ledger").to_i > 0 && one.include?("fed its cells into the seam") && one.index("sealed harbour ledger") < one.index("I came for the Mind Plate"), one[0, 300])
-  pfm_set(:rb_ch17_proof_seen, nil)
-  one = words(tell.call({ :ch8_reids_bridge => :turn_in, :ch12_ruin_ponr => :canon }, { 102 => 17, 166 => 0 }, 440, "RB Celestine (Great Tree)"))
-  check("Gloaming: whose hand it was, and Crownhaven's order", one.include?("Orin drained it himself") && one.include?("they blast the Gates shut"), one[0, 300])
+  check("1, Mirefen: something's wrong with a date, and nobody is named", one.include?("Just 'O.'.") && one.include?("forty years ago") && one !~ /O\.V\.|Orin Vey|Orin didn't/ && one.index("forty years ago") < one.index("three Bone-Char Filter Towers") && $game_variables[155] == 2 && pfm?(:rb_ch6_manifest_seen), one[-300..])
+  throne = lambda { |seen| pfm_set(:rb_ch6_manifest_seen, seen); words(tell.call({ :ch2_moths => :them }, { 102 => 12, 161 => 1 }, 349, "RB Throne climax 2", "Harlan.")) }
+  saw, missed = throne.call(true), throne.call(nil)
+  check("2, the throne: Harlan puts it to him by the slip you saw", saw.include?("Mirefen's salvage slip matched my ledger") && !saw.include?("sealed harbour ledger"), saw[0, 400])
+  check("  or by his own ledger if you never saw it, and nobody mentions a slip", missed.include?("sealed harbour ledger from forty years ago") && !missed.include?("Mirefen"), missed[0, 400])
+  check("  he neither owns it nor denies it, and then it's the Plate", [saw, missed].all? { |t| t.include?("Harbour gossip") && t.include?("fed its cells into the seam") && t.index("Harbour gossip") < t.index("I came for the Mind Plate") && !t.include?("I chose living wards") })
+  tree = lambda { |held| pfm_set(:rb_ch17_proof_seen, nil); words(tell.call({ :ch8_reids_bridge => :turn_in, :ch12_ruin_ponr => :canon }.merge(held), { 102 => 17, 166 => 0 }, 440, "RB Celestine (Great Tree)")) }
+  GATE = %i[warn_gravenmoor broadcast_mila seal_quiet].freeze
+  new_, old = GATE.map { |v| tree.call(:ch14_gate_order => v) }, tree.call({})
+  check("3, Gloaming: the proof, with his seal on it", (new_ + [old]).all? { |t| t.include?("Orin Vey's own seal") && t.include?("forty years ago") })
+  check("  and the Gates' order: you found it, whatever you did with it; an old save hears it here first", new_.all? { |t| t.include?("the standing order you found in Gravenmoor is real") } && old.include?("Crownhaven wrote a standing order to blast the Gates") && !old.include?("you found in Gravenmoor"), old[0, 200])
   fresh(carer.merge(:ch12_ruin_ponr => :canon), 102 => 20, 169 => 0); pfm_set(:rb_ch20_tag_done); pfm_set(:rb_ch20_orin_done, nil)
   one = words(play(491, "RB Crucible finale (Altar Stage)", REFUSE))
-  check("the Altar: he says it himself, before he asks you", one.include?("Forty winters ago") && one.index("I tapped the Tide Stone") < one.index("Take the seat beside me"), one[0, 300])
+  check("4, the Altar: he owns it in his own words, and doesn't go through the paperwork again", one.include?("Forty winters ago") && one.include?("because of my hand") && !one.include?("Tide Stone") && one.index("Forty winters ago") < one.index("Take the seat beside me"), one[0, 300])
+
+  puts "== PF-78: the Gates' standing order is yours to do something about (REVIEW 94)"
+  %i[rb_ch14_arrival_done rb_ch14_mara_done rb_ch14_bellsteps_done rb_ch14_depths_debrief rb_tessa_split].each { |f| pfm_set(f, nil) }
+  ask = { :warn_gravenmoor => "Warn Mrs. Mara and the square tonight.", :broadcast_mila => "Wire it to Mila by Gale Post. Make them deny it.", :seal_quiet => "Seal the paper here. Panic kills faster." }
+  says = { :warn_gravenmoor => "I'm telling Mrs. Mara right now", :broadcast_mila => "I'll wire Mila's relay", :seal_quiet => "I'll lock the sheet in my desk" }
+  after = {}
+  ask.each do |v, box|
+    [nil, true].each do |split|
+      fresh({ :ch12_ruin_ponr => :canon }, 102 => 14, 163 => 0); pfm_set(:rb_tessa_split, split)
+      r = play(384, "RB Ysolde (Hospice)", box); t = words(r)
+      check("#{v}#{split ? ', with Tessa on her own road' : ''}: it's written down, and only that one is done", C[:ch14_gate_order] == v && says.select { |_k, x| t.include?(x) }.keys == [v] && r.asked.length == 1 && $game_variables[163] == 1, [C[:ch14_gate_order], says.select { |_k, x| t.include?(x) }.keys].inspect)
+      check("  and Back doesn't answer it for you", r.asked[0][1] == 0, r.asked.inspect) if v == :warn_gravenmoor && !split
+    end
+    pfm_set(:rb_tessa_split, nil); pfm_set(:rb_ch14_mara_done, true); pfm_set(:rb_ch14_depths_debrief, nil)
+    $game_variables[163] = 1
+    mara, sexton = words(play(380, "RB Aunt Mara (Forecourt)")), words(play(380, "RB Gate Sexton (Arrival)"))
+    $game_variables[163] = 3; $game_variables[102] = 15
+    after[v] = [mara, sexton, words(play(806, "RB Depths stair foot 3"))]
+  end
+  check("warn them, and the town is packing: Mrs. Mara, the sexton, and the crypt", after[:warn_gravenmoor][0].include?("My crates are packed") && after[:warn_gravenmoor][1].include?("dry lantern oil") && after[:warn_gravenmoor][2].include?("packed warm cots into the crypt"), after[:warn_gravenmoor].inspect)
+  check("  and if you didn't, nobody there knows", %i[broadcast_mila seal_quiet].all? { |v| !after[v][0].include?("order") && after[v][1].include?("Keep your voice down near the cots") })
+  check("below, each of the three is answered for, in its own words", after[:broadcast_mila][2].include?("onto Mila's wire") && after[:seal_quiet][2].include?("The square stayed calm") && after.values.map { |x| x[2] }.uniq.length == 3)
+  fresh({ :ch12_ruin_ponr => :canon }, 102 => 15, 163 => 3); pfm_set(:rb_ch14_depths_debrief, nil)
+  old = words(play(806, "RB Depths stair foot 3"))
+  check("a save that was never asked isn't told that it was", old.include?("freezing") && old !~ /Gate order|stayed calm|crypt/, old)
+  pfm_set(:rb_ch14_mara_done, nil)
 
   puts "== PF-78: the lonely pier, and supper"
   left = count.merge(:ch10_mila_split => :stop_solis)                                           # the sums every time, and no town that owes you anything
@@ -635,20 +819,23 @@ begin
   check("  and in the other two endings it's the old one", EE.kind == :seven_hearths && words(other).include?("You broke the Crucible on raw math") && !words(other).include?("quarterly sheets"), [EE.kind, words(other)[0, 120]].inspect)
   check("Mila sets out bowls for yours, war or no war", [peace, war].all? { |t| t.include?("Set extra bowls by your pack") })
 
-  puts "== PF-78: Chapter 14 (REVIEW 92)"
+  puts "== PF-78: Chapter 14 (REVIEW 92, and trimmed in 94)"
   ch14 = lambda { |held, step, map, name| fresh(held.merge(:ch12_ruin_ponr => :canon), 102 => (step > 2 ? 15 : 14), 163 => step); play(map, name) }
   %i[rb_ch14_arrival_done rb_ch14_mara_done rb_ch14_bellsteps_done rb_ch14_depths_debrief rb_tessa_split].each { |f| pfm_set(f, nil) }
-  { "RB Gravenmoor gate 2" => [0, 380, "swallowed your trail", 12], "RB Hospice forecourt 5" => [0, 380, "Proud fool of a girl", 11], "RB Cathedral steps 1" => [2, 380, "Giratina folded this realm", 15], "RB Depths stair foot 3" => [3, 806, "Third proof", 10] }.each do |strip, (step, map, say, least)|
+  { "RB Gravenmoor gate 2" => [0, 380, "swallowed your trail", 7], "RB Hospice forecourt 5" => [0, 380, "Says the mainland needs fixing so our roofs hold", 8], "RB Cathedral steps 1" => [2, 380, "Giratina folded Antumbra behind that flame", 7], "RB Depths stair foot 3" => [3, 806, "The glass rim stopped ringing a minute ago", 4] }.each do |strip, (step, map, say, least)|
     one = ch14.call({}, step, map, strip); two = ch14.call({}, step, map, strip)
     check("#{strip}: once", words(one).include?(say) && one.said.length >= least && two.said.empty?, [one.said.length, two.said.length, words(one)[0, 100]].inspect)
   end
   pfm_set(:rb_ch14_bellsteps_done, nil)
   one = words(ch14.call({}, 2, 380, "RB Lantern-Priest (Steps)")); two = words(ch14.call({}, 2, 380, "RB Lantern-Priest (Steps)"))
-  check("the priest tells you if you walk up to him instead, and then only the last of it", one.include?("Giratina folded this realm") && two.include?("footsteps, not titles") && !two.include?("folded this realm"), [one[0, 80], two[0, 80]].inspect)
-  sides = [nil, true].map { |split| pfm_set(:rb_tessa_split, split); pfm_set(:rb_ch14_bellsteps_done, nil); [words(ch14.call({}, 0, 384, "RB Ysolde (Hospice)")), words(ch14.call({}, 2, 380, "RB Cathedral steps 1"))] }
-  check("Tessa, still with you", sides[0][0].include?("Glad you made it through the fog") && sides[0][0].include?("buy you a fresh tin") && !sides[0][0].include?("Stay out of my way") && sides[0][1].include?("roast your coat"), sides[0][0][0, 200])
-  check("Tessa, on her own road", sides[1][0].include?("hunt the same ghosts") && sides[1][0].include?("Stay out of my way") && !sides[1][0].include?("fresh tin") && sides[1][1].include?("like we're a squad"), sides[1][0][0, 200])
-  check("both ways the Shuppet gets the biscuits, and Ysolde tells you about the seam and the Gates", sides.all? { |a, _b| a.include?("My ginger biscuits!") && a.include?("fed its cells into the seam") && a.include?("standing order") && a.include?("blast the Gates shut") })
+  check("the priest tells you if you walk up to him instead, and then only the last of it", one.include?("Giratina folded Antumbra") && two.include?("footsteps, not titles") && !two.include?("folded Antumbra"), [one[0, 80], two[0, 80]].inspect)
+  sides = [nil, true].map { |split| pfm_set(:rb_tessa_split, split); pfm_set(:rb_ch14_bellsteps_done, nil); [(fresh({ :ch12_ruin_ponr => :canon }, 102 => 14, 163 => 0); words(play(384, "RB Ysolde (Hospice)", ask[:seal_quiet]))), words(ch14.call({}, 2, 380, "RB Cathedral steps 1"))] }
+  check("Tessa, still with you", sides[0][0].include?("Glad you made it through the fog") && sides[0][0].include?("buy you a fresh tin") && !sides[0][0].include?("Stay out of my way") && sides[0][1].include?("coat unsinged"), sides[0][0][0, 200])
+  check("Tessa, on her own road", sides[1][0].include?("hunt the same ghosts") && sides[1][0].include?("Stay out of my way") && !sides[1][0].include?("fresh tin") && sides[1][1].include?("We're not a squad"), sides[1][0][0, 200])
+  check("both ways the Shuppet gets the biscuits, there's a shard in the dish, and Corvin reads you the order", sides.all? { |a, _b| a.include?("My ginger biscuits!") && a.include?("fed cells into the seam") && a.include?("standing order") && a.include?("blast the Gates shut") })
+  pfm_set(:rb_ilana_ch7_sallow, true); fresh({}, 102 => 14, 163 => 0); stray = Play.new(380, find(380, "RB Maschiff (Forecourt)"), []).page
+  cond = iv(stray, :@list).map { |c| iv(c, :@parameters)[0].to_s }.grep(/Condition/).first.to_s
+  check("the stray from Lake Sallow is on Mrs. Mara's side of town, if you met it", iv(iv(stray, :@graphic), :@character_name) == "Followers/MASCHIFF" && cond.include?("map_flag(:rb_ilana_ch7_sallow)") && cond.include?("!= :ruin"), cond)
   pfm_set(:rb_tessa_split, nil); %i[rb_ch14_arrival_done rb_ch14_mara_done rb_ch14_bellsteps_done rb_ch14_depths_debrief].each { |f| pfm_set(f, nil) }
   quiet = [["RB Gravenmoor gate 1", 0, 380], ["RB Hospice forecourt 1", 0, 380], ["RB Cathedral steps 1", 2, 380], ["RB Depths stair foot 1", 3, 806]].map { |n, st, m| fresh({ :ch12_ruin_ponr => :ruin }, 102 => (st > 2 ? 15 : 14), 163 => st); words(play(m, n)) }
   check("on Ruin none of them come to meet you", quiet.all?(&:empty?), quiet.map { |t| t[0, 60] }.inspect)

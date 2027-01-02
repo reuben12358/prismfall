@@ -34,7 +34,9 @@ module Prismfall
       [:ch11_broadcast,     11, "The Last Page on the Air"],
       [:ch12_throne,        12, "The Falling Glass Arch"],
       [:ch12_ruin_ponr,     12, "The Unset Mind Plate"],
+      [:ch14_gate_order,    14, "Crownhaven's Gate Order"],        # a stand-in name, for Gemini (REVIEW 94 made it a question)
       [:ch18_front,         18, "The Glass Dunes Front"],
+      [:ch18_fire,          18, "Around the Rimed Fire"],
       [:ch20_door,          20, "The Eighteenth Door"]
     ].freeze
     # Answers a new save can't give (Core 053: from before 2026-12-27).
@@ -82,7 +84,7 @@ module Prismfall
     # it is the ending itself, which Core 099 settles.)
     PULL = 0.19
     def onward(height, key, value)
-      ((Prismfall::Beliefs::WEIGHTS[key] || {})[value] || {}).each { |b, n| height += (LANE[b] - height) * PULL * n }
+      Prismfall::Beliefs.pull(key, value).each { |b, n| height += (LANE[b] - height) * PULL * n }
       return height
     end
 

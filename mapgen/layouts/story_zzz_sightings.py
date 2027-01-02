@@ -197,6 +197,10 @@ SQUARES = {
            [(x, 17) for x in (59, 60, 61)], (58, 21), (60, 1))],
     681: [([(x, 28) for x in range(35, 44)] + [(x, y) for x in range(35, 39) for y in range(23, 28)], [(x, 27) for x in range(35, 39)], (32, 31), (37, 20))],
     806: [([(x, 40) for x in (27, 28)] + [(x, y) for x in (27, 28) for y in range(41, 48)], [(x, 38) for x in range(25, 30)], (27, 30), (27, 47))],       # what they say when you've come down from Giratina
+    865: [([(x, y) for x in range(17, 22) for y in (16, 17, 18)] + [(20, y) for y in range(19, 24)], [(x, 18) for x in range(17, 22)], (19, 32), (19, 14))],                   # the runner on the causeway (story_reboot_ch18.py)
+    920: [([(x, y) for x in range(19, 38) for y in range(23, 27) if (x, y) not in ((37, 22), (37, 27))] + [(24, y) for y in range(21, 30)] + [(26, y) for y in range(17, 32)]      # the battle: no trigger, it starts when you arrive
+           + [(x, y) for x in range(22, 28) for y in (18, 19, 20, 21)] + [(21, 21)], [], (1, 14), (22, 21)),
+          ([(29, 16), (30, 17), (29, 19), (28, 19), (28, 16)] + [(x, 20) for x in range(22, 28)], [], (1, 14), (29, 16))],                        # the skald's fire, and the morning after. (28,17) is his own square
 }
 
 
@@ -221,13 +225,13 @@ def squares(mids):
                 return seen
             out = sorted(c for c in set(need) if not V.ok(c[0], c[1], 0, True))
             wrong += (['nobody can stand on %s' % out] if out else []) + ([] if goal in walk(()) else ['no way from %s to %s' % (start, goal)]) + \
-                (['there is a way past the trigger at %s' % (strip,)] if goal in walk(set(strip)) else [])
+                (['there is a way past the trigger at %s' % (strip,)] if strip and goal in walk(set(strip)) else [])
         if mid == 681:                                                    # the fall that runs upward is the map's own: an autotile called "Waterfall"
             names = ts[m.tileset_id]['autotile_names']
             fall = sum(1 for x in range(57, 67) for y in range(21, 29) if any('Waterfall' in names[int(t) // 48 - 1] for t in V.L[:, y, x] if 48 <= t < 384))
             wrong += [] if fall >= 30 else ['only %d squares of waterfall between columns 57 and 66' % fall]
         bad += len(wrong)
-        print('%d %s' % (mid, '; '.join(wrong) if wrong else 'ok: %d squares, and no way past the trigger' % len({c for t in SQUARES[mid] for c in t[0]})))
+        print('%d %s' % (mid, '; '.join(wrong) if wrong else 'ok: %d squares%s' % (len({c for t in SQUARES[mid] for c in t[0]}), ', and no way past the trigger' if any(t[1] for t in SQUARES[mid]) else '')))
     return bad
 
 

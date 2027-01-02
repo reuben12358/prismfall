@@ -53,7 +53,7 @@ module Prismfall
 
     # up the aisle to your left hand; the ending's own scenes take him from wherever he is
     def harlan_comes_up
-      e = pfm_event(HARLAN)
+      e = pfm_event(HARLAN) rescue nil                       # the Maps plugin's: a battle test hasn't got it
       return if !e
       e.moveto(11, 17) if e.opacity == 0
       steps = [e.y - 14, 0].max

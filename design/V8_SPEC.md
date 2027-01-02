@@ -51,9 +51,26 @@ Names nobody uses any more: The Living Migration (1A), The Eighteenth Altar (1B)
 
 ## 3. The numbers
 
+**What happens to somebody who plays it.** Nobody tosses a coin at every question. So: a player who answers one way on purpose this often, and anyhow the rest of the time, the
+fire included. How often do they end as who they are? (`tools/audit/endings_reach.py --player`; of the stories that get past Chapter 16.)
+
+| Key | On purpose 30 / 50 / 70 / 90% of the time | |
+|---|---|---|
+| `player_people` | 82 / 96 / 100 / 100% | |
+| `player_sums` | 81 / 96 / 100 / 100% | |
+| `player_land` | 70 / 90 / 99 / 100% | two of the questions have no answer for the land, so it takes a little longer |
+
+- **The three are about as easy to be as each other, and hard to miss.** Mean it half the time and you get it nine times in ten or better.
+- **Route III's gate** (before the sightings) lets in 91% of the players who look after people and of those who leave it to the locals half the time on purpose, and 18% of those who do the sums.
+  **Route II's** is the other way about: 62% of the sums, 10% of the other two.
+- **Nobody turning out isn't rare for them.** It's a quarter of the Quiet Vigils of somebody who does the sums half the time, and four in five if they nearly always do.
+
+**What can be reached at all.** These count every set of answers as often as the next. They say that a thing is possible and roughly how wide the way to it is. They say nothing about how many players
+will see it.
+
 | Key | Value | Where |
 |---|---|---|
-| `throne_weight` | 2 | Core 085, the same as any other answer. A tie goes to who you were when you walked in |
+| `throne_weight` | 2 | Core 085, the same as any other answer, the fire included. A tie goes to who you were when you walked in |
 | `tip` | 8 | Core 079 |
 | `offers` | 5 | Core 079, Vex's |
 | `offer_weight` | 2 | Core 079 |
@@ -61,13 +78,15 @@ Names nobody uses any more: The Living Migration (1A), The Eighteenth Altar (1B)
 | `ignition_plates` | 7 | Core 052: that many lost and nobody turns out, and it's a game over. Not on Ruin |
 | `plates_always_lost` | 4 | Core 052 |
 | `seven_ways` | 3 | Core 099: that often on the side of the outer towns, out of four, and the Plates part seven ways in the Open Sky |
-| `histories` | 51,030 | every set of answers a new save can carry past Chapter 16 |
-| `land` | 26.1% | who leads |
-| `people` | 38.0% | |
-| `sums` | 35.9% | |
+| `histories` | 51,030 | every set of answers a new save can carry past Chapter 16: the eleven questions of Chapters 1 to 12 |
+| `land` | 26.4% | who leads in the end: after the fire in Chapter 18, with each of its three answers as likely as the next (153,090 ways). Before it: 26.1, 38.0 and 35.9% |
+| `people` | 37.8% | |
+| `sums` | 35.8% | |
+| `fire_owned` | 100.0% | own who you've been, by the fire (`:ch18_fire`), and you stay who you were |
+| `fire_turns` | 31.8% | push back towards the next one, and it makes you that. These are the stories where the two were level or a point apart; in the other 68.2% you've said it, and your ending is still the one you earned |
 | `nobody_turned_out` | 2.9% | 1D |
 | `door_open` | 5.1% | 1E, if everybody finishes the White Banner. An upper bound |
-| `throne_turns` | 33.9% | another answer at the throne, and nothing else, makes you somebody else |
+| `throne_turns` | 33.9% | another answer at the throne, and nothing else, makes you somebody else (before the fire) |
 | `throne_any` | 5.4% | the throne alone could make you any of the three |
 | `route_2_gate` | 24.9% | |
 | `2A` | 72.8% | of the stories through that gate |
@@ -77,10 +96,11 @@ Names nobody uses any more: The Living Migration (1A), The Eighteenth Altar (1B)
 | `3B` | 34.1% | |
 | `4B_bond` | 55.5% | the first of 4B's three conditions |
 
-**These are shares of histories, not of players.** Each answer counts as often as the next, and nobody plays like that. They show that a thing can be
-reached. For somebody who has a character, `tools/audit/endings_reach.py --player`: of the people who answer one way on purpose half the time and anyhow the other
-half, 88 to 95% end as who they are, and two of the numbers above turn over. Route III's gate lets in 91% of the kind and of those who leave it to the locals, and 18% of
-those who do the sums. And nobody turning out isn't rare for them: it's a quarter of their Quiet Vigils, and every one if they never do anything else.
+**The Gates' standing order (`:ch14_gate_order`, Chapter 14) isn't weighed.** It's on the roads page and the towns answer for it, and it doesn't count towards who you are. The shares would
+bear it either way: weighed 2, no share of the histories moves by more than 0.6 points (people 37.2, sums 35.9, land 26.9%), and no player who means it half the time moves by more than 2 (97 / 97 / 92%);
+weighed 1, less than that. It isn't weighed because one of its answers isn't one belief's. Warning the town is people and sealing the
+paper is sums, but putting it on the air is the same act as Chapter 11's "say all of it", and that counts for the sums. (Worked out on 2027-01-02, with the three as Gemini proposed them: warn = people,
+broadcast = land, seal = sums.)
 
 ## 4. The fields
 
@@ -112,20 +132,27 @@ For a built row the check has to find the words in the file. For a paper row it 
 | Ilana wrong about the Crucible, on the bridge | built | `rb_ilana_ch8_seen` | `mapgen/layouts/story_reboot_ch8.py` |
 | Ilana, her Gardevoir and a burned Maschiff at Lake Sallow, in Chapter 7. Nothing to do with the Directorate | built | `rb_ilana_ch7_sallow` | `maps_out/Data/Map641.rxdata` |
 | The fall that runs upward, at Prism Falls, in Chapter 9. It isn't one of the three sightings | built | `rb_anom_prism` | `maps_out/Data/Map681.rxdata` |
-| Orin's forty years, 1: the manifest a clerk drops in Mirefen, with his initials on it | built | `Saltmere Tide Stone siphon transfer` | `maps_out/Data/Map220.rxdata` |
-| 2: Harlan puts the ledger to him at the throne, and says what Zygarde has done for the seam for twelve years | built | `left Zygarde holding the seam` | `maps_out/Data/Map349.rxdata` |
-| 3: Celestine's root-logs name him, and she tells you Crownhaven's order to blast the Gates | built | `Orin drained it himself` | `maps_out/Data/Map440.rxdata` |
-| 4: he says so himself, before he offers you the seat | built | `I tapped the Tide Stone` | `maps_out/Data/Map491.rxdata` |
-| Chapter 14, in Gravenmoor: Juno at the gate, Ilana's aunt by the hospice, the bells and what Giratina is | built | `Giratina folded this realm` | `maps_out/Data/Map380.rxdata` |
-| Ysolde tells you about the seam and the order to blast the Gates, in the hospice | built | `Crownhaven keeps an old standing order` | `maps_out/Data/Map384.rxdata` |
+| Orin's forty years, 1: a slip a clerk drops in Mirefen. The date is wrong, the name is smeared, and nobody is named | built | `ink's salt-smeared. Just 'O.'` | `maps_out/Data/Map220.rxdata` |
+| 2: Harlan puts it to him at the throne, by that slip if you saw it and by his own ledger if you didn't. Orin neither owns it nor denies it | built | `salvage slip matched my ledger` | `maps_out/Data/Map349.rxdata` |
+| and Harlan says what Zygarde has done for the seam for twelve years | built | `fed its cells into the seam` | `maps_out/Data/Map349.rxdata` |
+| 3: Celestine's root-logs have his seal on them, and Crownhaven's order to blast the Gates is real | built | `Orin Vey's own seal` | `maps_out/Data/Map440.rxdata` |
+| 4: he owns it, in his own words, before he offers you the seat | built | `bled because of my hand` | `maps_out/Data/Map491.rxdata` |
+| Chapter 14, in Gravenmoor: Juno at the gate, Ilana's aunt by the hospice, the bells and what Giratina is | built | `Giratina folded Antumbra` | `maps_out/Data/Map380.rxdata` |
+| Crownhaven's standing order is in Corvin's crates, in the hospice, and you say what's done with it (`:ch14_gate_order`) | built | `:ch14_gate_order, :warn_gravenmoor` | `maps_out/Data/Map384.rxdata` |
+| The town answers for it: Mrs. Mara, the sexton, the stair under the Barrow, and Celestine | built | `My crates are packed` | `maps_out/Data/Map380.rxdata` |
 | and on Ruin, on the step of it | built | `standing order is to blast the Gates shut` | `maps_out/Data/Map380.rxdata` |
-| Juno and Ysolde at the bottom of the stair, after Giratina | built | `Third proof` | `maps_out/Data/Map806.rxdata` |
+| Juno and Ysolde at the bottom of the stair, after Giratina | built | `The glass rim stopped ringing` | `maps_out/Data/Map806.rxdata` |
 | The Quiet Vigil has a lonely pier of its own | built | `Send the quarterly sheets` | `maps_out/Data/Map100.rxdata` |
-| A night by the fire after the war | built | `def camp` | `mapgen/layouts/story_reboot_ch18.py` |
+| A night by the fire after the war | built | `Official verdict` | `maps_out/Data/Map920.rxdata` |
+| By that fire a friend tells you who you've been, from three things you really did; another friend doesn't agree; you own it or push back | built | `say_campfire_deeds(:ROMAN` | `maps_out/Data/Map920.rxdata` |
+| The morning after it, and whether you still stand by what you said | built | `Four acres of dune glass` | `maps_out/Data/Map920.rxdata` |
+| A Banner-Runner with news of the front, on Wyrmscar's causeway | built | `Medical sleds are pinned` | `maps_out/Data/Map865.rxdata` |
+| Dominar Hrothgar speaks when he lowers his banner | built | `I lower this banner` | `maps_out/Data/Map920.rxdata` |
 | The Altar Floor | built | `setBattleRule("field", :ALTAR_FLOOR)` | `plugins/Prismfall Bosses/122_Boss_ArceusEighteen.rb` |
 | On Ruin the Altar Floor is cold: no Plate to take up, and no gift | built | `goes cold on the stone` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
+| The Dawn's gift depends on who you've been | built | `crosses the ring to mend` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
 | Somebody speaks as each of the Eighteen's three teams comes down: Harlan, Orin, and before the Dawn whoever fits who you've been. Nobody on Ruin | built | `EighteenVoices.say` | `plugins/Prismfall Cutscenes/026_RebootStaging_Hooks.rb` |
-| The Altar Floor's own picture | paper | `field_altar_floor` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
+| The Altar Floor's own picture, one for each of the three teams (Gemini's, REVIEW 95) | built | `"field_altar_floor_3"` | `plugins/Prismfall Field Effects/150_Field_AltarFloor.rb` |
 | Dr. Solis beside the Ruin player | paper | `P\('SOLIS'` | `mapgen/layouts/story_reboot_ch16.py`, `mapgen/layouts/story_reboot_ch17.py` |
 | Route II | paper | `The Unchained Sky` | `plugins/Prismfall Core/059_RebootLedger.rb` |
 | Route III | paper | `Spring Behind the Glass` | `plugins/Prismfall Core/059_RebootLedger.rb` |
@@ -136,4 +163,4 @@ For a built row the check has to find the words in the file. For a paper row it 
 | Document | Kept by |
 |---|---|
 | this page, `CANON.md`, `design/ENDINGS.md`, `design/WHO_YOU_BECOME.md`, `design/THE_EIGHTEEN.md`, `design/RUIN_ROUTE.md` | Claude. `--check` fails on them |
-| `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/STORY_REVIEW_PACKET_V8.md` | Gemini. `--theirs` lists what doesn't match, and fails nothing |
+| `story/00_WORLD_AND_STORY_BIBLE.md`, `docs/STORY_REVIEW_PACKET_V8.md` | Gemini. `--theirs` lists what doesn't match; `--check` fails until they match, and so does Gemini's own `check_brain.py` |
