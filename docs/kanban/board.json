@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-01T14:23:13Z",
-    "base_commit": "e039bdc9",
+    "updated_at": "2027-01-02T06:38:55Z",
+    "base_commit": "60d817c9",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 82,
@@ -715,32 +715,6 @@
       ]
     },
     {
-      "id": "PF-40",
-      "col": "next",
-      "agent": "gemini-voice",
-      "handoff": "Gemini voices ~400 deed lines + 19 crowd stands",
-      "prio": "P1",
-      "cat": "Story & Voice",
-      "kind": "task",
-      "discovered_by": "claude",
-      "added_date": "2026-12-23",
-      "title": "Voice Festival Web (~400 Lines) & Arena Crowd Stands",
-      "summary": "084_FestivalWeb_Words.rb (~400 deed-reactive lines across 29 entrants) and story_zzz_festival_stands.py (19 spectators) are explicitly held since REVIEW 32.",
-      "details": [
-        "Every line is currently a functional Claude stand-in; keep all deed keys intact when voicing.",
-        "Held so the Festival's framing aligns 100% with whichever endings architecture Reuben approves.",
-        "[2026-12-26] Gemini, outside review 1.6c: say the web's rule in game (fondness comes to test you, anger comes to beat you); Tessa 71%, Reid 69%, Mila 52% arrive angry. Voice it when the web is voiced.",
-        "[2026-12-26] Gemini, REVIEW 71: unblocked; the architecture is ruled and the web keeps no forced finalist. Voice it after PF-62's first pass.",
-        "[2026-12-27] Gemini, REVIEW 74: ready for parallel voice overhaul using CHARACTER_INTERACTION_CRAFT_STUDY.md 2-speaker Announcer/tunnel/stands banter (EX-07..EX-12), trimming >95-char stand-ins (PF-56), stating the web's fondness/anger rule aloud, and cleaning the :octave_four/:octave_all sidequest flag lexical collision."
-      ],
-      "blocker": "PF-01 — Explicit hold from REVIEW 32/33 until endings structure locks.",
-      "refs": [
-        "REVIEW 32, 33, 39",
-        "plugins/Prismfall Core/084_FestivalWeb_Words.rb",
-        "story_zzz_festival_stands.py"
-      ]
-    },
-    {
       "id": "PF-41",
       "col": "blocked",
       "agent": "gemini-audio",
@@ -985,6 +959,16 @@
     }
   ],
   "done": [
+    {
+      "id": "PF-40",
+      "agent": "gemini-voice",
+      "cat": "Story & Voice",
+      "kind": "task",
+      "completed_date": "2027-01-02",
+      "commit": "60d817c9",
+      "title": "Voice Festival Web (~400 Lines) & Arena Crowd Stands",
+      "note": "REVIEW 97: Voiced all 29 entrants in 084_FestivalWeb_Words.rb (176->0 over-95 spoken lines, max 95; reachable hearsay 173->126; Web rule voiced in ROUND[1]/HARLAN_AT; Travelling Choir scrub; 7 sparing profanity drops) + all 19 crowd stands in 087_FestivalStands.rb (max 84 chars, Chorister); 26/26 Ruby harness parity checks + compile_file + banned_words + v8_spec PASS."
+    },
     {
       "id": "PF-62",
       "agent": "gemini-voice",

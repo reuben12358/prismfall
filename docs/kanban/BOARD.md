@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2027-01-01T14:23:13Z` · **Base Commit:** `e039bdc9` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-02T06:38:55Z` · **Base Commit:** `60d817c9` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -10,11 +10,11 @@
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
 | **In Progress / Review** (Active handoffs & live audits) | 2 |
-| **Next Up (Ready Now)** (Unblocked immediate work) | 6 |
+| **Next Up (Ready Now)** (Unblocked immediate work) | 5 |
 | **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 27 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
-| **Total Active Leftover** | **40** |
-| Recently Archived (`done`) | 45 |
+| **Total Active Leftover** | **39** |
+| Recently Archived (`done`) | 46 |
 | Stale `TODO_QUOTA.md` Lines Audited | 9 |
 
 ## Workload by Agent
@@ -22,7 +22,7 @@
 | Agent | Items | Tasks | Bugs | Improvements | Decisions |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Reuben** | 3 | 0 | 0 | 0 | 3 |
-| **Gemini · Voice/Canon** | 5 | 2 | 0 | 3 | 0 |
+| **Gemini · Voice/Canon** | 4 | 1 | 0 | 3 | 0 |
 | **Gemini · Art/Media** | 10 | 1 | 1 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 6 | 4 | 1 | 1 | 0 |
 | **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
@@ -45,14 +45,12 @@
 - **[P1 · task] `PF-76` (Claude)** Hand-drawn maps: the whole game, to the standard of the real ones (`gemini_recommends/REVIEW.md 82 to 90`)
   - 81 maps are drawn by hand and in the game: roads 1 to 18. Reuben 2026-12-28: a step in the right direction, not perfect, strive for perfection. So they were measured against Emerald's routes (design/MAP_STUDY.md) and every one gets redrawn to that standard. 12 done so far: mapgen/natural/standard.txt has the list, tools/audit/map_habits.py holds them to it. Next: the other 69, then road 19 (892, 880, 893), then the towns. _(discovered by claude, 2026-12-27)_
 
-## Next Up (Ready Now) (6)
+## Next Up (Ready Now) (5)
 
 - **[P1 · bug] `PF-17` (Gemini Maps)** Resolve Spec/Layer Sync Drift (181, 433 + 293, 313, 708) (`TODO_QUOTA.md L23, L110`)
   - check_build_sync.sh flags specs 181 & 433 drifting from their layers (Rainproof Awning / RB Nyx), plus older drift on 293, 313, 708 where blind layer re-runs delete Gemini edits. _(discovered by claude, 2026-12-25)_
 - **[P2 · bug] `PF-21` (Claude+Gemini)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
-- **[P1 · task] `PF-40` (Gemini Voice)** Voice Festival Web (~400 Lines) & Arena Crowd Stands (`REVIEW 32, 33, 39`) — **Blocked:** PF-01 — Explicit hold from REVIEW 32/33 until endings structure locks.
-  - 084_FestivalWeb_Words.rb (~400 deed-reactive lines across 29 entrants) and story_zzz_festival_stands.py (19 spectators) are explicitly held since REVIEW 32. _(discovered by claude, 2026-12-23)_
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
 - **[P2 · improvement] `PF-57` (Gemini Voice)** Late-chapter voices converge: blind attribution test, comedy beats, theme-word diet (`gemini_recommends/2026-12-26_external-feedback/GEMINI_RESPONSE.md 1.8a`)
@@ -124,8 +122,9 @@
 - **[P1 · task] `PF-42` (Gemini Maps)** Consolidated prismfall-play Web Repack (Game.rgss3a + Slices) (`CURRENT_HANDOFF.md L15, L33`) — **Blocked:** PF-02, PF-03 & PF-11-PF-17 — Single-deploy policy: wait for BGM ear-check, V6 OW feedback & voice/map wave.
   - Current live browser build is be108b2 (includes all 129 V6 charsets). Next repack is intentionally held to bundle BGM locks + voice/map polish into ONE clean deploy. _(discovered by gemini, 2026-12-26)_
 
-## Recently Completed (45)
+## Recently Completed (46)
 
+- [x] **`PF-40` (Gemini Voice, `60d817c9`, 2027-01-02)** Voice Festival Web (~400 Lines) & Arena Crowd Stands — REVIEW 97: Voiced all 29 entrants in 084_FestivalWeb_Words.rb (176->0 over-95 spoken lines, max 95; reachable hearsay 173->126; Web rule voiced in ROUND[1]/HARLAN_AT; Travelling Choir scrub; 7 sparing profanity drops) + all 19 crowd stands in 087_FestivalStands.rb (max 84 chars, Chorister); 26/26 Ruby harness parity checks + compile_file + banned_words + v8_spec PASS.
 - [x] **`PF-62` (Gemini Voice, `e039bdc9`, 2027-01-01)** v9 scriptbook for step 3: Ilana's early scenes, the Act I sightings, Ch4/Ch8 lines, Route I's Ch12/19/20 — REVIEW 96: archived cleanly — Pass 1 wired in dcfe4a6, Altar Floor 3 stages shipped in PF-63, Ch 14/18/19 & Campfire Mirror delivered in PF-77/78/79; tiny residual Ch 12 companion beat consolidated into PF-52 under REVIEW 94's Hard Wiring-First Cap.
 - [x] **`PF-19` (Gemini Voice, `e039bdc9`, 2027-01-01)** Voice 121 'Directorate' Stand-Ins & Scrub Legacy Source Lines — REVIEW 96: fixed live Map 204 double-word bug ('Directorate Security Directorate.'), upgraded all 24 remaining clunky brand/sign/vessel/infrastructure stand-ins in story_zzz_directorate_words.json + 22 specs rebuilt (keeping 495 'Directorate steel' intact for reboot_retire.py:55), and scrubbed all 7 pre-reboot lines in lumen_upper_wards.py (incl. L1599 VOSS). story_zzz_new_story_lines.py 0-error idempotent.
 - [x] **`PF-75` (Gemini Art, `5ba24b33`, 2027-01-01)** Clean baked purple disc in field_starlight_hd.png & stray white halo pixels in LEADER_DORIAN.png — REVIEW 95: field_starlight_hd.png & field_starlight.png baked purple disc (x=388..664, y=312..438) removed 100% visually in NanoBanana across all 4 sky/horizon/mountain/cloud layers, passed fresh Adversarial Visual Critic (0 ghosting at 3x zoom, opaque RGB), and dual-synced. LEADER_DORIAN.png stray dots + F04-F14 detached fragments rolled cleanly into PF-25 (Zero Code-Generated Pixel Art Law).
@@ -140,4 +139,3 @@
 - [x] **`PF-66` (Claude, `dcfe4a60`, 2026-12-27)** Wire 15 Voice-Distinct STORY_ACE_BREAKS (128_Boss_WaveText.rb) & Strip 9 Forbidden Ch19 Narration Boxes — Fifteen ace breaks in 128; the nine Ch19 boxes were already dead code since the web and are gone.
 - [x] **`PF-65` (Claude, `dcfe4a60`, 2026-12-27)** Wire Step-3 Scriptbook Pass 1: Ilana Ch1/4/6/8, 3 Act I Anomalies, Ch20 Altar/Piers & 20 Profanity/Impact Upgrades — Wired, with what I kept, moved or left out and why in REVIEW 76.3.
 - [x] **`PF-64` (Claude, `dcfe4a60`, 2026-12-27)** Voice the roads page and the Eighteenth Door's stand-ins — Fifteen fork names, five card subtitles, the Door's words; the roads page and the Door filmed.
-- [x] **`PF-50` (Claude, `dcfe4a60`, 2026-12-27)** Tell the player who they are becoming before Chapter 12; the Reid lie is the best answer; land is mostly standing back — Tessa says it back in Ch4 and Ch8 (story_zzz_drift.py), every land answer is something you do, three thin places and Ilana before you know her (story_zzz_sightings.py). run_who_you_become 194.
