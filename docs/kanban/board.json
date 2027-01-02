@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-02T07:45:48Z",
-    "base_commit": "c4dcb0cf",
+    "updated_at": "2027-01-02T07:54:55Z",
+    "base_commit": "6b939be3",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 87,
@@ -263,7 +263,7 @@
     {
       "id": "PF-21",
       "col": "next",
-      "agent": "joint",
+      "agent": "claude",
       "handoff": "Gemini draws SOMEBODY art · Claude prunes 7 old Core 032 rows",
       "prio": "P2",
       "cat": "Art & Media",
@@ -274,7 +274,8 @@
       "summary": "Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks).",
       "details": [
         "Gemini Art: create front battle sprite + graphics/Characters/trainer_SOMEBODY.png (or confirm intentional mirror/silhouette design).",
-        "Claude Code: drop 7 obsolete stand-in rows from Core 032_TrainerArtStandIns.rb (ASHKAAR_SOLDIER, DIRECTORATE_RECON, NINJA_CHIEF/GENIN/KUNOICHI/PHANTOM/ROGUE now have real sprites)."
+        "Claude Code: drop 7 obsolete stand-in rows from Core 032_TrainerArtStandIns.rb (ASHKAAR_SOLDIER, DIRECTORATE_RECON, NINJA_CHIEF/GENIN/KUNOICHI/PHANTOM/ROGUE now have real sprites).",
+        "[2027-01-02] REVIEW 101 Forensic Catch (P1 live bug): 01ef7acfe5 drew ARCEUS_CHORUS.png (175k opaque px), so :SOMEBODY => :ARCEUS_CHORUS currently renders Arceus's Choir in Ch6 Mirefen dark alley! Per EARLY_FACES.md:74 do NOT draw SOMEBODY; install 160x160 transparent SOMEBODY.png + NO_OW_OK in check_art_wiring.py + prune Core 032 L21-26,28 + decouple ASHKAAR_SOLDIER in 025:63 & 013:102. Full spec in 2027-01-02_pf33-audio-polish-and-pf21-handoff/PROPOSAL.md."
       ],
       "refs": [
         "tools/check_art_wiring.py",
@@ -507,7 +508,7 @@
     {
       "id": "PF-33",
       "col": "backlog",
-      "agent": "gemini-audio",
+      "agent": "claude",
       "handoff": "Gemini audio engineering & licence check",
       "prio": "P2",
       "cat": "Audio",
@@ -518,7 +519,8 @@
       "summary": "Clean up remaining audio hygiene items before public release.",
       "details": [
         "Smooth Drip - Nadir 12 dB wrap dip (-29.9 dB start vs -18.2 dB tail); verify xeno-canto gull (XC707075) licence & update docs/CREDITS.md.",
-        "Balance SFX into loudness tiers instead of flat -18 LUFS; supply native SEs for Core 050 fallbacks (Heal, Potion, Anim/Barrier, etc.)."
+        "Balance SFX into loudness tiers instead of flat -18 LUFS; supply native SEs for Core 050 fallbacks (Heal, Potion, Anim/Barrier, etc.).",
+        "[2027-01-02] REVIEW 101: Gemini mastering & licence verification 100% COMPLETE and staged at gemini_recommends/2027-01-02_pf33-audio-polish-and-pf21-handoff/ (3 restored 20.000s BGS loops, 37 SEs unified to -15/-19/-23 LUFS <=-2.0 dBTP, XC707075 verified CC0 1.0, drop-in docs/CREDITS.md patch, Reid's battle theme loop already fixed). Ready for Claude's 3-line cp into audio/gemini_cc0/."
       ],
       "refs": [
         "REVIEW.md L201-210",
@@ -961,7 +963,8 @@
       "details": [
         "They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is."
       ],
-      "refs": []
+      "refs": [],
+      "blocker": "Waiting on mapgen/natural/drawn/saltmere_140.py DOORS table from Claude's claude-maps branch (origin/main 140_saltmere.yaml still has 38 old coordinates)."
     },
     {
       "id": "PF-85",

@@ -83,31 +83,31 @@ module Prismfall
         :say => [ring.("Saltmere's own grand tragedian, everybody!"),
                  say(:DORIAN, "deadpan", "I stage matinees, friend. Please stop saying tragedian, it scares the ushers."),
                  ring.("Uh, folks, he's smiling, so I think we're safe!"),
-                 say(:DORIAN, "smug", "Hit your mark on the left, \\PN. Try not to step on my closing monologue.")] },
+                 say(:DORIAN, "smug", "Step left into the light, \\PN. Nobody likes fighting in the wings.")] },
       { :if  => proc { |who, _n| who == :ROOK },
-        :say => [say(:ROOK, "happy", "Chat, clip this! Wait, is the stadium mic live? Hi, Mum!"),
-                 ring.("Warden Rook, League Bylaw Nine prohibits live polls during coin tosses."),
-                 say(:ROOK, "smug", "Relax, they're voting on \\PN's haircut, not my moveset. Mostly."),
-                 ring.("Technical crew, mute lapel four! Ring the bell before I quit!")] },
+        :say => [say(:ROOK, "happy", "Wait, is the stadium mic already live? Hi, Mum! Chat, stop spamming my coat!"),
+                 ring.("Warden Rook, Bylaw Nine prohibits live polls on the floor."),
+                 say(:ROOK, "smug", "They're just voting on whether I'm nervous. I'm not. ...Okay, maybe a little."),
+                 ring.("Someone mute lapel four, please. Ring the bell.")] },
       { :if  => proc { |who, _n| who == :ROMAN && chose.(:ch15_roman_deal, :backs_orin) && !Prismfall::Tallies.tessa_splits? },          # he took Orin's chair, and she's still about
-        :say => [say(:TESSA, "deadpan", "Orin's box seats are empty. Guess your patron missed your big walkout."),
-                 say(:ROMAN, "smug", "Good. Saves me looking up to see if he's taking notes."),
-                 say(:TESSA, "neutral", "Just don't choke against \\PN. I want my rematch with the real winner."),
-                 say(:ROMAN, "smug", "Buy better seats, Ferrow. You're about to miss the clinic.")] },
+        :say => [say(:TESSA, "deadpan", "Orin's box seats are empty. Even your patron couldn't make time to watch."),
+                 say(:ROMAN, "neutral", "I didn't ask him to come. I'm here to settle the bracket, not perform."),
+                 say(:TESSA, "serious", "Then settle it clean against \\PN. No favors, no shortcuts."),
+                 say(:ROMAN, "serious", "That's the only way I know how to win, Tessa.")] },
       { :if  => proc { |who, _n| who == :MILA && chose.(:ch8_reids_bridge, :cover, :let_cross) && !chose.(:ch10_mila_split, :stop_solis) },   # Reid's there to shout for you
-        :say => [say(:MILA, "happy", "Row three, \\PN! Frostwick smuggled fourteen cowbells past security!"),
-                 say(:REID, "shocked", "Fourteen?! Mina only had cardboard and duct tape at two in the morning!"),
-                 say(:MILA, "smug", "Too slow, Ferrow. Try not to trip over your own shoelaces up there!"),
-                 say(:REID, "happy", "Double-knotted! Come on, \\PN, shut her section up for me!")] },
+        :say => [say(:MILA, "happy", "Look at row three, \\PN! Frostwick's crew snuck fourteen cowbells past the gate!"),
+                 say(:REID, "shocked", "Fourteen?! Mina stayed up till two making that cardboard sign for Ferrow."),
+                 say(:MILA, "happy", "Relax, Reid, I can see her waving it from here. Good luck out there, \\PN!"),
+                 say(:REID, "happy", "Give her a real match, \\PN. Don't let those cowbells drown us out.")] },
       { :if  => proc { |who, _n| who == :HARLAN && chose.(:ch12_throne, :plate) },                                             # the arm's in a sling
         :say => [say(:HARLAN, "neutral", "Easy on the brass section. This arm's still arguing with the sling."),
                  ring.("Wait, Champion, the board never cleared you for a full match!"),
                  say(:HARLAN, "happy", "Then they can fine me after.")] },
       { :if  => proc { |_who, n| n == 2 && (Prismfall::FestivalWeb.draw[:foes].first(2) & [:MAREN, :DARO]).empty? },            # the front row, before the quarters
-        :say => [say(:DARO, "angry", "You're taking bets in the front row while Crownhaven's pipes hiss under us?"),
-                 say(:MAREN, "deadpan", "Odds on \\PN just jumped two points. Hate the roof, fine, don't hate math."),
-                 say(:DARO, "neutral", "Damn vulture. Put twenty on the kid from Ferrow."),
-                 say(:MAREN, "smug", "Already wrote your ticket, Daro. You're terrible at pretending.")] }
+        :say => [say(:DARO, "angry", "You're really running a book in the front row with this place ready to crack?"),
+                 say(:MAREN, "deadpan", "Dockers want action, Daro. Odds on \\PN just moved two points since round one."),
+                 say(:DARO, "neutral", "Damn nonsense. ...Fine. Put twenty on the kid from Ferrow for me."),
+                 say(:MAREN, "smug", "Already wrote your name down before you walked over.")] }
     ].freeze
 
     # ... says ...

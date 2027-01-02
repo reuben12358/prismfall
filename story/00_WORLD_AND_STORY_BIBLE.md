@@ -106,6 +106,7 @@
 - **Blind-Attribution Rule:** Cover the speaker name on any twenty late-chapter lines; you must still tell Tessa, Reid,
   Mila, Roman, Juno, Ilana, Solis, Orin, and Harlan apart. Avoid theme-word crutches (*lamp, road, promise, sky, light,
   weight, hold, carry*) and overuse of em-dashes (`—`).
+- **Natural Flow Over Turn-Taking Punchlines (Reuben, 2027-01-01 — LOCKED):** Dialogue must flow like real people talking inside their own temperament, rhythm, and stakes — **never** characters taking turns tossing setup-and-zinger jabs, sitcom comebacks, or hero-shooter quip tennis. Every line must genuinely fit the speaker's personality: warm, plainspoken, clipped, anxious, blunt, or theatrical only when that specific character actually thinks and talks that way.
 - **Narration Rule:** Zero spoken narration boxes telling the player what they feel or did (`WARNING:` mechanical
   alerts only). Show emotion through action, staging, and other people's reactions.
 

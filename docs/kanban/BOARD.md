@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2027-01-02T07:45:48Z` · **Base Commit:** `c4dcb0cf` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-02T07:54:55Z` · **Base Commit:** `6b939be3` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -25,9 +25,9 @@
 | **Gemini · Voice/Canon** | 4 | 1 | 0 | 3 | 0 |
 | **Gemini · Art/Media** | 11 | 2 | 1 | 8 | 0 |
 | **Gemini · Maps/Deploy** | 5 | 4 | 0 | 1 | 0 |
-| **Gemini · Audio** | 2 | 1 | 0 | 1 | 0 |
-| **Claude · Code/Systems** | 13 | 6 | 5 | 2 | 0 |
-| **Joint · Claude+Gemini** | 4 | 2 | 1 | 1 | 0 |
+| **Gemini · Audio** | 1 | 1 | 0 | 0 | 0 |
+| **Claude · Code/Systems** | 15 | 6 | 6 | 3 | 0 |
+| **Joint · Claude+Gemini** | 3 | 2 | 0 | 1 | 0 |
 
 ## Needs Reuben (3)
 
@@ -49,7 +49,7 @@
 
 ## Next Up (Ready Now) (6)
 
-- **[P2 · bug] `PF-21` (Claude+Gemini)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
+- **[P2 · bug] `PF-21` (Claude)** Close Last 2 check_art_wiring Gaps (SOMEBODY) & Prune Core 032 (`tools/check_art_wiring.py`)
   - Live check_art_wiring.py shows 0 errors and only 2 remaining gaps: trainer type SOMEBODY lacks both a front sprite and an OW sheet (3 blocks). _(discovered by gemini, 2026-12-26)_
 - **[P1 · task] `PF-52` (Gemini Voice)** Late chapters are a fraction of Chapter 1: 182 boxes against 27 in Chapter 12 and 50 in Chapter 20 (`gemini_recommends/2026-12-26_external-feedback/AUDIT.md`)
   - Outside review 1.8, counted on the built maps (P( and N( in story_reboot_ch*.py): 1,250 boxes in twenty chapters; Ch1 182, Ch8 44, Ch12 27, Ch19 78, Ch20 with three endings 50; 46 cutscene lines; 522 Festival lines. _(discovered by claude, 2026-12-26)_
@@ -59,7 +59,7 @@
   - 044b_DojoMentor.rb:27 still sets CHARSET='trainer_COOLTRAINER_M' and say() L100-102 omits \pf[TOVE,neutral], even though Characters/TOVE.png and v3.1 Portraits/TOVE.png exist (outer_shatter.py:862 & 071_GlassHorizon_EpisodesVoice.rb:211 already wire TOVE). _(discovered by gemini, 2026-12-30)_
 - **[P1 · task] `PF-83` (Gemini Art)** Generate the 14 pictures no pack has (salt pans, North Gate, four theatre shops, stage, throne, wheel, chain, tombs...)
   - Reuben: no pixel art by code. Image generation only, exact sizes in the request. _(discovered by claude, 2027-01-02)_
-- **[P2 · improvement] `PF-84` (Gemini Voice)** Saltmere: one line for each of the 29 doors you can knock on
+- **[P2 · improvement] `PF-84` (Gemini Voice)** Saltmere: one line for each of the 29 doors you can knock on — **Blocked:** Waiting on mapgen/natural/drawn/saltmere_140.py DOORS table from Claude's claude-maps branch (origin/main 140_saltmere.yaml still has 38 old coordinates).
   - They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is. _(discovered by claude, 2027-01-02)_
 
 ## Backlog (Polish & Ideas) (28)
@@ -94,7 +94,7 @@
   - Complete Pass 2 refinement on remaining Claude-built maps in mapgen/REFINE_QUEUE.md before Gemini Pass 3. _(discovered by claude, 2026-12-23)_
 - **[P2 · improvement] `PF-32` (Gemini Art)** Restage Stand-In 017 Cutscenes & Upgrade pf_pose_* Sheets (`TODO_QUOTA.md L114-115`)
   - Several 017_AdvancedAnimations.rb cutscenes are still staged on legacy stand-in map IDs (logging as no-ops in play), and pf_pose_* sheets need real body poses. _(discovered by claude, 2026-12-13)_
-- **[P2 · improvement] `PF-33` (Gemini Audio)** Audio Polish: Drip Loop Tail, BGS Licences & SFX Loudness Tiers (`REVIEW.md L201-210`)
+- **[P2 · improvement] `PF-33` (Claude)** Audio Polish: Drip Loop Tail, BGS Licences & SFX Loudness Tiers (`REVIEW.md L201-210`)
   - Clean up remaining audio hygiene items before public release. _(discovered by claude, 2026-12-13)_
 - **[P3 · task] `PF-34` (Gemini Maps)** Rebuild Walkthrough on Gemini Machine for Gen-9 Name Parity (`TODO_QUOTA.md L122, L138`)
   - Claude patched Anja's Glalie row by hand because Claude's rebuild environment outputs poorer Gen-9 move/regional-form names. _(discovered by claude, 2026-12-25)_
