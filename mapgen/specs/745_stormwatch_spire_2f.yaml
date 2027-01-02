@@ -4,208 +4,259 @@ name: Stormwatch Spire 2F
 parent: 744
 bgm: Cave
 field: STORMFRONT
-tone: [-10, -4, 16, 10]
+tone:
+- -10
+- -4
+- 16
+- 10
 metadata:
   ShowArea: true
   Outdoor: false
-  MapPosition: [0, 19, 13]
+  MapPosition:
+  - 0
+  - 19
+  - 13
   BattleBack: indoor3
 biome: city
 tileset: 60
 events:
 - type: warp
   name: Stair Down to 1F 1
-  at: [15, 29]
-  to: {map: 744, x: 10, y: 6, dir: down}
+  at:
+  - 15
+  - 29
+  to:
+    map: 744
+    x: 10
+    y: 6
+    dir: down
   se: Door exit
 - type: warp
   name: Stair Down to 1F 2
-  at: [16, 29]
-  to: {map: 744, x: 10, y: 6, dir: down}
+  at:
+  - 16
+  - 29
+  to:
+    map: 744
+    x: 10
+    y: 6
+    dir: down
   se: Door exit
 - type: warp
   name: Stair Down to 1F 3
-  at: [17, 29]
-  to: {map: 744, x: 10, y: 6, dir: down}
+  at:
+  - 17
+  - 29
+  to:
+    map: 744
+    x: 10
+    y: 6
+    dir: down
   se: Door exit
 - type: warp
   name: Spiral Stair to Roof 1
-  at: [15, 5]
-  to: {map: 746, x: 16, y: 25, dir: up}
+  at:
+  - 15
+  - 5
+  to:
+    map: 746
+    x: 16
+    y: 25
+    dir: up
   se: Door enter
 - type: warp
   name: Spiral Stair to Roof 2
-  at: [16, 5]
-  to: {map: 746, x: 16, y: 25, dir: up}
+  at:
+  - 16
+  - 5
+  to:
+    map: 746
+    x: 16
+    y: 25
+    dir: up
   se: Door enter
 - type: warp
   name: Spiral Stair to Roof 3
-  at: [17, 5]
-  to: {map: 746, x: 16, y: 25, dir: up}
+  at:
+  - 17
+  - 5
+  to:
+    map: 746
+    x: 16
+    y: 25
+    dir: up
   se: Door enter
 - type: event
   name: Relay Shutter Gate 15
-  at: [15, 9]
+  at:
+  - 15
+  - 9
   pages:
   - trigger: touch
     through: true
     commands:
-    - {script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open — pass freely!\nelse\n  bw = $game_switches[741] ?\
-        \ \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"HIGH-VOLTAGE\
-        \ RELAY SHUTTER SEALED!\\nWest Capacitor Breaker: {1}  |  East Capacitor Breaker: {2}\\nEngage both wing breakers to equalize the roof lift.\", bw, be))\n\
-        \  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"}
-  - if: {switch: 741}
+    - script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open: pass freely!\nelse\n  bw = $game_switches[741] ? \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"RELAY SHUTTER SEALED! West: {1} | East: {2}\", bw, be))\n  pbMessage(_INTL(\"Throw both wing breakers to equalize the roof lift.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"
+  - if:
+      switch: 741
     trigger: touch
     through: true
     commands:
-    - {script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open — pass freely!\nelse\n  bw = $game_switches[741] ?\
-        \ \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"HIGH-VOLTAGE\
-        \ RELAY SHUTTER SEALED!\\nWest Capacitor Breaker: {1}  |  East Capacitor Breaker: {2}\\nEngage both wing breakers to equalize the roof lift.\", bw, be))\n\
-        \  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"}
+    - script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open: pass freely!\nelse\n  bw = $game_switches[741] ? \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"RELAY SHUTTER SEALED! West: {1} | East: {2}\", bw, be))\n  pbMessage(_INTL(\"Throw both wing breakers to equalize the roof lift.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"
 - type: event
   name: Relay Shutter Gate 16
-  at: [16, 9]
+  at:
+  - 16
+  - 9
   pages:
   - trigger: touch
     through: true
     commands:
-    - {script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open — pass freely!\nelse\n  bw = $game_switches[741] ?\
-        \ \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"HIGH-VOLTAGE\
-        \ RELAY SHUTTER SEALED!\\nWest Capacitor Breaker: {1}  |  East Capacitor Breaker: {2}\\nEngage both wing breakers to equalize the roof lift.\", bw, be))\n\
-        \  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"}
-  - if: {switch: 741}
+    - script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open: pass freely!\nelse\n  bw = $game_switches[741] ? \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"RELAY SHUTTER SEALED! West: {1} | East: {2}\", bw, be))\n  pbMessage(_INTL(\"Throw both wing breakers to equalize the roof lift.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"
+  - if:
+      switch: 741
     trigger: touch
     through: true
     commands:
-    - {script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open — pass freely!\nelse\n  bw = $game_switches[741] ?\
-        \ \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"HIGH-VOLTAGE\
-        \ RELAY SHUTTER SEALED!\\nWest Capacitor Breaker: {1}  |  East Capacitor Breaker: {2}\\nEngage both wing breakers to equalize the roof lift.\", bw, be))\n\
-        \  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"}
+    - script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open: pass freely!\nelse\n  bw = $game_switches[741] ? \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"RELAY SHUTTER SEALED! West: {1} | East: {2}\", bw, be))\n  pbMessage(_INTL(\"Throw both wing breakers to equalize the roof lift.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"
 - type: event
   name: Relay Shutter Gate 17
-  at: [17, 9]
+  at:
+  - 17
+  - 9
   pages:
   - trigger: touch
     through: true
     commands:
-    - {script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open — pass freely!\nelse\n  bw = $game_switches[741] ?\
-        \ \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"HIGH-VOLTAGE\
-        \ RELAY SHUTTER SEALED!\\nWest Capacitor Breaker: {1}  |  East Capacitor Breaker: {2}\\nEngage both wing breakers to equalize the roof lift.\", bw, be))\n\
-        \  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"}
-  - if: {switch: 741}
+    - script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open: pass freely!\nelse\n  bw = $game_switches[741] ? \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"RELAY SHUTTER SEALED! West: {1} | East: {2}\", bw, be))\n  pbMessage(_INTL(\"Throw both wing breakers to equalize the roof lift.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"
+  - if:
+      switch: 741
     trigger: touch
     through: true
     commands:
-    - {script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open — pass freely!\nelse\n  bw = $game_switches[741] ?\
-        \ \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"HIGH-VOLTAGE\
-        \ RELAY SHUTTER SEALED!\\nWest Capacitor Breaker: {1}  |  East Capacitor Breaker: {2}\\nEngage both wing breakers to equalize the roof lift.\", bw, be))\n\
-        \  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"}
+    - script: "if ($game_switches[741] && $game_switches[742]) || $game_switches[131]\n  # Relay shutter open: pass freely!\nelse\n  bw = $game_switches[741] ? \"ONLINE\" : \"LOCKED\"\n  be = $game_switches[742] ? \"ONLINE\" : \"LOCKED\"\n  pbSEPlay(\"Battle buzzer\", 80, 100)\n  pbMessage(_INTL(\"RELAY SHUTTER SEALED! West: {1} | East: {2}\", bw, be))\n  pbMessage(_INTL(\"Throw both wing breakers to equalize the roof lift.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nend"
 - type: event
   name: West Capacitor Breaker
-  at: [6, 13]
+  at:
+  - 6
+  - 13
   pages:
-  - graphic: {tile: 23910}
+  - graphic:
+      tile: 23910
     trigger: action
     commands:
-    - {script: "if $game_switches[741]\n  pbMessage(_INTL(\"West Capacitor Breaker is ONLINE — blue current arcs smoothly toward the North Relay Shutter.\"))\nelse\n\
-        \  pbSEPlay(\"Voltorb Flip tile\", 80, 100)\n  $game_switches[741] = true\n  pbMessage(_INTL(\"You throw the heavy brass West Capacitor Breaker! A deep copper\
-        \ hum rolls across the catwalk.\"))\n  if $game_switches[742]\n    pbMessage(_INTL(\"Both Capacitor Breakers are ONLINE! The North Relay Shutter to Stormwatch\
-        \ Spire Roof unlocks with a crisp chime!\"))\n  else\n    pbMessage(_INTL(\"One circuit grounded! Engage the East Capacitor Breaker across the core ring to\
-        \ unlock the Roof lift.\"))\n  end\nend"}
-  - if: {switch: 741}
-    graphic: {tile: 23911}
+    - script: "if $game_switches[741]\n  pbMessage(_INTL(\"West Capacitor Breaker is ONLINE. Blue current arcs toward the North Relay Shutter.\"))\nelse\n  pbSEPlay(\"Voltorb Flip tile\", 80, 100)\n  $game_switches[741] = true\n  pbMessage(_INTL(\"You throw the heavy West Breaker! A deep copper hum rolls across the catwalk.\"))\n  if $game_switches[742]\n    pbMessage(_INTL(\"Both Breakers are ONLINE! The North Relay Shutter to the Spire Roof chimes open!\"))\n  else\n    pbMessage(_INTL(\"One circuit grounded! Throw the East Breaker across the ring to unlock the roof lift.\"))\n  end\nend"
+  - if:
+      switch: 741
+    graphic:
+      tile: 23911
     trigger: action
     commands:
-    - {script: "if $game_switches[741]\n  pbMessage(_INTL(\"West Capacitor Breaker is ONLINE — blue current arcs smoothly toward the North Relay Shutter.\"))\nelse\n\
-        \  pbSEPlay(\"Voltorb Flip tile\", 80, 100)\n  $game_switches[741] = true\n  pbMessage(_INTL(\"You throw the heavy brass West Capacitor Breaker! A deep copper\
-        \ hum rolls across the catwalk.\"))\n  if $game_switches[742]\n    pbMessage(_INTL(\"Both Capacitor Breakers are ONLINE! The North Relay Shutter to Stormwatch\
-        \ Spire Roof unlocks with a crisp chime!\"))\n  else\n    pbMessage(_INTL(\"One circuit grounded! Engage the East Capacitor Breaker across the core ring to\
-        \ unlock the Roof lift.\"))\n  end\nend"}
+    - script: "if $game_switches[741]\n  pbMessage(_INTL(\"West Capacitor Breaker is ONLINE. Blue current arcs toward the North Relay Shutter.\"))\nelse\n  pbSEPlay(\"Voltorb Flip tile\", 80, 100)\n  $game_switches[741] = true\n  pbMessage(_INTL(\"You throw the heavy West Breaker! A deep copper hum rolls across the catwalk.\"))\n  if $game_switches[742]\n    pbMessage(_INTL(\"Both Breakers are ONLINE! The North Relay Shutter to the Spire Roof chimes open!\"))\n  else\n    pbMessage(_INTL(\"One circuit grounded! Throw the East Breaker across the ring to unlock the roof lift.\"))\n  end\nend"
 - type: event
   name: East Capacitor Breaker
-  at: [26, 13]
+  at:
+  - 26
+  - 13
   pages:
-  - graphic: {tile: 23910}
+  - graphic:
+      tile: 23910
     trigger: action
     commands:
-    - {script: "if $game_switches[742]\n  pbMessage(_INTL(\"East Capacitor Breaker is ONLINE — steady current feeds the North Relay Shutter.\"))\nelse\n  pbSEPlay(\"\
-        Voltorb Flip tile\", 80, 100)\n  $game_switches[742] = true\n  pbMessage(_INTL(\"You throw the heavy brass East Capacitor Breaker! Sparks dance across the\
-        \ iron grating.\"))\n  if $game_switches[741]\n    pbMessage(_INTL(\"Both Capacitor Breakers are ONLINE! The North Relay Shutter to Stormwatch Spire Roof\
-        \ unlocks with a crisp chime!\"))\n  else\n    pbMessage(_INTL(\"One circuit grounded! Engage the West Capacitor Breaker across the core ring to unlock the\
-        \ Roof lift.\"))\n  end\nend"}
-  - if: {switch: 742}
-    graphic: {tile: 23911}
+    - script: "if $game_switches[742]\n  pbMessage(_INTL(\"East Capacitor Breaker is ONLINE. Steady current feeds the North Relay Shutter.\"))\nelse\n  pbSEPlay(\"Voltorb Flip tile\", 80, 100)\n  $game_switches[742] = true\n  pbMessage(_INTL(\"You throw the heavy East Breaker! Sparks dance across the iron grating.\"))\n  if $game_switches[741]\n    pbMessage(_INTL(\"Both Breakers are ONLINE! The North Relay Shutter to the Spire Roof chimes open!\"))\n  else\n    pbMessage(_INTL(\"One circuit grounded! Throw the West Breaker across the ring to unlock the roof lift.\"))\n  end\nend"
+  - if:
+      switch: 742
+    graphic:
+      tile: 23911
     trigger: action
     commands:
-    - {script: "if $game_switches[742]\n  pbMessage(_INTL(\"East Capacitor Breaker is ONLINE — steady current feeds the North Relay Shutter.\"))\nelse\n  pbSEPlay(\"\
-        Voltorb Flip tile\", 80, 100)\n  $game_switches[742] = true\n  pbMessage(_INTL(\"You throw the heavy brass East Capacitor Breaker! Sparks dance across the\
-        \ iron grating.\"))\n  if $game_switches[741]\n    pbMessage(_INTL(\"Both Capacitor Breakers are ONLINE! The North Relay Shutter to Stormwatch Spire Roof\
-        \ unlocks with a crisp chime!\"))\n  else\n    pbMessage(_INTL(\"One circuit grounded! Engage the West Capacitor Breaker across the core ring to unlock the\
-        \ Roof lift.\"))\n  end\nend"}
+    - script: "if $game_switches[742]\n  pbMessage(_INTL(\"East Capacitor Breaker is ONLINE. Steady current feeds the North Relay Shutter.\"))\nelse\n  pbSEPlay(\"Voltorb Flip tile\", 80, 100)\n  $game_switches[742] = true\n  pbMessage(_INTL(\"You throw the heavy East Breaker! Sparks dance across the iron grating.\"))\n  if $game_switches[741]\n    pbMessage(_INTL(\"Both Breakers are ONLINE! The North Relay Shutter to the Spire Roof chimes open!\"))\n  else\n    pbMessage(_INTL(\"One circuit grounded! Throw the West Breaker across the ring to unlock the roof lift.\"))\n  end\nend"
 - type: event
   name: Zekrom Core Housing
-  at: [16, 18]
+  at:
+  - 16
+  - 18
   pages:
   - trigger: action
     through: true
     commands:
-    - {script: "if !$game_switches[740]\n  $game_switches[740] = true\n  pbSEPlay(\"Anim/Saint7\", 50, 40)\n  pfm_glow(20, 14, 0, 10, 10)\n  pbWait(0.4)\n  pbSEPlay(\"\
-        Mining collapse\", 70, 50)\n  pfm_shake(3, 6, 30)\n  pf_emote(:player, :jolt)\nelse\n  pbMessage(_INTL(\"STORMWATCH CORE HOUSING — Sealed steel containment\
-        \ drum. Even with the turbines quiet, it hums in a slow, living rhythm.\"))\nend"}
+    - script: "if !$game_switches[740]\n  $game_switches[740] = true\n  pbSEPlay(\"Anim/Saint7\", 50, 40)\n  pfm_glow(20, 14, 0, 10, 10)\n  pbWait(0.4)\n  pbSEPlay(\"Mining collapse\", 70, 50)\n  pfm_shake(3, 6, 30)\n  pf_emote(:player, :jolt)\nelse\n  pbMessage(_INTL(\"STORMWATCH CORE HOUSING — Sealed steel containment drum. Even with the turbines quiet, it hums in a slow, living rhythm.\"))\nend"
     story: ch12
 - type: event
   name: Stormwatch Maintenance Board
-  at: [14, 26]
+  at:
+  - 14
+  - 26
   pages:
   - trigger: action
     through: true
-    commands: ['MAINTENANCE BOARD: "RELAY CROWN: ALL CHANNELS. CORE: DO NOT OPEN."', 'Underneath, scrawled neatly in white chalk: "IT HUMS WHEN THE STORM DOES."']
+    commands:
+    - 'MAINTENANCE BOARD: "RELAY CROWN: ALL CHANNELS. CORE: DO NOT OPEN."'
+    - 'Underneath, scrawled neatly in white chalk: "IT HUMS WHEN THE STORM DOES."'
 - type: event
   name: Splitter Casing Debris
-  at: [14, 6]
+  at:
+  - 14
+  - 6
   pages:
-  - commands: [A cramped service alcove under the north relay conduit. Fresh boot-scuffs mark the grate — someone came up here before you with heavy tool-cases.]
+  - commands:
+    - A cramped service alcove under the north relay conduit. Fresh boot-scuffs mark the grate — someone came up here before you with heavy tool-cases.
     trigger: action
     move: fixed
     through: true
     story: ch12
-  - commands: [Only scorched cable-sheathing remains where you recovered the Splitter Casing.]
+  - commands:
+    - Only scorched cable-sheathing remains where you recovered the Splitter Casing.
     trigger: action
     move: fixed
-    cond: {switch: B6C_SPLITTER_CASING}
+    cond:
+      switch: B6C_SPLITTER_CASING
     through: true
     story: ch12
 - type: trainer
   name: Bird Keeper Skye
-  at: [6, 17]
+  at:
+  - 6
+  - 17
   sprite: trainer_BIRDKEEPER
   dir: right
   sight: 3
-  trainer: [BIRDKEEPER, Skye]
-  intro: I patrol the western capacitor deck! Up here the birds fly below the glass — think you can handle the altitude?
-  after: Up here the birds fly below you. It goes to your head! Go ahead and throw the West Breaker behind me.
+  trainer:
+  - BIRDKEEPER
+  - Skye
+  intro: Up here the birds fly below the glass. Think you can handle the altitude?
+  after: Birds flying below you goes to your head! Go throw the West Breaker behind me.
   field: STORMFRONT
 - type: trainer
   name: Ace Trainer Galen
-  at: [26, 17]
+  at:
+  - 26
+  - 17
   sprite: trainer_COOLTRAINER_M
   dir: left
   sight: 3
-  trainer: [COOLTRAINER_M, Galen]
-  intro: Directorate security locked the East Capacitor Wing for a reason! Let's see if you're tough enough for the Relay Crown!
+  trainer:
+  - COOLTRAINER_M
+  - Galen
+  intro: Directorate security locked the East Wing for a reason! Let's test you for the Roof!
   after: The roof's the worst of it. I was the easy part! Flip the East Breaker and ride the lift up.
   field: STORMFRONT
 - type: item
   name: Item 745 ElectricSeed
-  at: [5, 21]
+  at:
+  - 5
+  - 21
   item: ELECTRICSEED
 - type: item
   name: Item 745 MetalCoat
-  at: [27, 21]
+  at:
+  - 27
+  - 21
   item: METALCOAT
 - type: item
   name: Hidden 745 MaxEther
-  at: [19, 6]
+  at:
+  - 19
+  - 6
   item: MAXETHER
   hidden: true
 - type: event
@@ -218,34 +269,46 @@ events:
     - move:
         who: Larch (stair)
         route:
-        - graphic: [LARCH, 0, 2, 0]
-        - {opacity: 255}
-        - {script: 'moveto(17, 6)'}
+        - graphic:
+          - LARCH
+          - 0
+          - 2
+          - 0
+        - opacity: 255
+        - script: moveto(17, 6)
         wait: false
     - move:
         who: Odessa (stair)
         route:
-        - graphic: [ODESSA, 0, 2, 0]
-        - {opacity: 255}
-        - {script: 'moveto(16, 7)'}
+        - graphic:
+          - ODESSA
+          - 0
+          - 2
+          - 0
+        - opacity: 255
+        - script: moveto(16, 7)
         wait: true
-    - {script: 'pfm_tone(-70, -70, -50, 80, 20)'}
-    - {script: '5.times { |i| pbSEPlay("Player bump", 50 + i * 8, 60); pbWait(0.3) }'}
+    - script: pfm_tone(-70, -70, -50, 80, 20)
+    - script: 5.times { |i| pbSEPlay("Player bump", 50 + i * 8, 60); pbWait(0.3) }
     - move:
         who: player
-        route: [turn_left]
+        route:
+        - turn_left
         wait: true
-    - {script: 'pbSEPlay("Mining ping", 70, 110)
+    - script: 'pbSEPlay("Mining ping", 70, 110)
 
-        pfm_glow(20, 20, 30, 6, 8)'}
-    - {script: 'pfm_tone(-70, -70, -50, 80, 6)'}
+        pfm_glow(20, 20, 30, 6, 8)'
+    - script: pfm_tone(-70, -70, -50, 80, 6)
     - move:
         who: player
-        route: [left]
+        route:
+        - left
         wait: true
-    - {script: 'pfm_item(:SPLITTER_CASING, 1, "Splitter Casing")'}
+    - script: pfm_item(:SPLITTER_CASING, 1, "Splitter Casing")
     - 'SPLITTER CASING: "A fragment of a Splitter''s housing. The same make as the one at Lumen''s Shatter."'
-    - switch: [B6C_SPLITTER_CASING, true]
+    - switch:
+      - B6C_SPLITTER_CASING
+      - true
     - '\pf[LARCH,shocked,,Larch (stair)]Larch: That''s— that''s what cracked Lumen''s Plate.'
     - 'Larch: That''s the Hammer''s. That''s Sable''s—'
     - 'Larch: Aurelian let me talk about Rimeholt—and blew the whole spire the second I said AF 290!'
@@ -254,37 +317,44 @@ events:
         who: Odessa (stair)
         route:
         - through_on
-        - {speed: 5}
+        - speed: 5
         - down
         - down
         - down
-        - {opacity: 0}
+        - opacity: 0
         wait: false
     - move:
         who: Larch (stair)
         route:
         - through_on
-        - {speed: 5}
+        - speed: 5
         - left
         - down
         - down
         - down
-        - {opacity: 0}
+        - opacity: 0
         wait: true
     trigger: autorun
     move: fixed
     cond:
-      var: [CH12_STEP, 6]
+      var:
+      - CH12_STEP
+      - 6
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [CH12_STEP, 7]
+      var:
+      - CH12_STEP
+      - 7
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: B6C_SPLITTER_CASING}
-  at: [0, 0]
+    cond:
+      switch: B6C_SPLITTER_CASING
+  at:
+  - 0
+  - 0
   story: ch12
 - type: event
   name: Larch (stair)
@@ -293,7 +363,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [17, 6]
+  at:
+  - 17
+  - 6
   story: ch12
 - type: event
   name: Odessa (stair)
@@ -302,54 +374,68 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [16, 7]
+  at:
+  - 16
+  - 7
   story: ch12
 - type: event
   name: ER lost ER_C12_12
-  at: [30, 21]
+  at:
+  - 30
+  - 21
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {comment: 'Condition: quest_step(:ER_C12_12) == :ask'}
-    - {script: 'pf_trial_talk(:ER_C12_12_LOST)'}
+    - comment: 'Condition: quest_step(:ER_C12_12) == :ask'
+    - script: pf_trial_talk(:ER_C12_12_LOST)
     trigger: action
     move: fixed
-    graphic: {sprite: Object ball, dir: down}
+    graphic:
+      sprite: Object ball
+      dir: down
   story: errands
 - type: event
   name: OA way in Stormwatch Spire Bolt Hole
-  at: [19, 13]
+  at:
+  - 19
+  - 13
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Stormwatch Spire Bolt Hole: a cable-cut tunnel mouth. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 747\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction = 8\n\
-        \    $scene.transfer_player\n  end\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"Stormwatch Spire Bolt Hole: a cable-cut tunnel mouth. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 747\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"
     trigger: action
     move: fixed
-    graphic: {sprite: pf_oa_zenith, dir: down}
+    graphic:
+      sprite: pf_oa_zenith
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 12]
+      var:
+      - STORY_CHAPTER
+      - 12
   story: optional_areas
 - type: event
   name: OA way in Stormwatch Spire Relay Pit
-  at: [20, 20]
+  at:
+  - 20
+  - 20
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Stormwatch Spire Relay Pit: a cable-cut tunnel mouth. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 735\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n\
-        \    $scene.transfer_player\n  end\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"Stormwatch Spire Relay Pit: a cable-cut tunnel mouth. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 735\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"
     trigger: action
     move: fixed
-    graphic: {sprite: pf_oa_zenith, dir: down}
+    graphic:
+      sprite: pf_oa_zenith
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 12]
+      var:
+      - STORY_CHAPTER
+      - 12
   story: optional_areas
 raw: data/raw/745.npy

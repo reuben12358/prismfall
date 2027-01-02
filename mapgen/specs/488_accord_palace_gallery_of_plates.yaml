@@ -3,216 +3,308 @@ id: 488
 name: Accord Palace - Gallery of Plates
 parent: 480
 bgm: Hall of Fame
-map_audio: {bgm: Town - Crownhaven, bgs: ''}
-tone: [6, 6, 8, 0]
+map_audio:
+  bgm: Town - Crownhaven
+  bgs: ''
+tone:
+- 6
+- 6
+- 8
+- 0
 metadata:
   ShowArea: true
-  MapPosition: [0, 14, 9]
+  MapPosition:
+  - 0
+  - 14
+  - 9
 biome: interior
 tileset: 59
 events:
 - type: exit
   name: Exit Gallery 1
-  at: [23, 21]
+  at:
+  - 23
+  - 21
   link: C486_GALLERY
-  arrive: [24, 20, up]
+  arrive:
+  - 24
+  - 20
+  - up
 - type: exit
   name: Exit Gallery 2
-  at: [24, 21]
+  at:
+  - 24
+  - 21
   link: C486_GALLERY
-  arrive: [24, 20, up]
+  arrive:
+  - 24
+  - 20
+  - up
 - type: exit
   name: Exit Gallery 3
-  at: [25, 21]
+  at:
+  - 25
+  - 21
   link: C486_GALLERY
-  arrive: [24, 20, up]
+  arrive:
+  - 24
+  - 20
+  - up
 - type: warp
   name: To Throne Room 1
-  at: [2, 11]
-  to: {map: 487, x: 29, y: 20, dir: left}
+  at:
+  - 2
+  - 11
+  to:
+    map: 487
+    x: 29
+    y: 20
+    dir: left
   se: Door enter
 - type: warp
   name: To Throne Room 2
-  at: [2, 12]
-  to: {map: 487, x: 29, y: 21, dir: left}
+  at:
+  - 2
+  - 12
+  to:
+    map: 487
+    x: 29
+    y: 21
+    dir: left
   se: Door enter
 - type: sign
   name: Plate 1 (Blank Plate)
-  at: [6, 7]
+  at:
+  - 6
+  - 7
   post: false
-  text: 'PLINTH 1 — NORMAL · Elowen (Saltmere).
-
-    Warden: Dorian. The card has never had anything else written on it.'
+  commands:
+  - 'PLINTH 1: NORMAL, Elowen (Saltmere). Warden: Dorian.'
+  - The card has never had anything else written on it.
 - type: sign
   name: Plate 2 (Insect Plate)
-  at: [10, 7]
+  at:
+  - 10
+  - 7
   post: false
-  text: 'PLINTH 2 — THE INSECT PLATE (Bug) · Elowen (Briarwick).
-
-    Warden: Tamsin. Woven into Briarwick''s looms; its amber thread binds silk and forest canopy into living tapestries.'
+  commands:
+  - 'PLINTH 2: INSECT PLATE (Bug), Elowen (Briarwick). Warden: Tamsin.'
+  - Woven into Briarwick's looms; its amber thread binds silk and canopy into living cloth.
 - type: sign
   name: Plate 3 (Splash Plate)
-  at: [14, 7]
+  at:
+  - 14
+  - 7
   post: false
-  text: 'PLINTH 3 — THE SPLASH PLATE (Water) · Isenmar (Ebbmouth).
-
-    Warden: Marisol. Guides the two-way tidal Ebb along the southern estuaries — until the Directorate''s taps made the river stutter.'
+  commands:
+  - 'PLINTH 3: SPLASH PLATE (Water), Isenmar (Ebbmouth). Warden: Marisol.'
+  - Guides the two-way tidal Ebb on the estuaries, until Directorate taps made it stutter.
 - type: sign
   name: Plate 4 (Zap Plate)
-  at: [18, 7]
+  at:
+  - 18
+  - 7
   post: false
-  text: 'PLINTH 4 — THE ZAP PLATE (Electric) · Zenith (Lumen City).
-
-    Warden: Rook. Kept in a steel cradle under the Spire; its spark powered Zenith''s rise from harbour town to neon capital.'
+  commands:
+  - 'PLINTH 4: ZAP PLATE (Electric), Zenith (Lumen City). Warden: Rook.'
+  - Kept under the Spire; its spark drove Zenith's rise from harbour town to neon capital.
 - type: sign
   name: Plate 5 (Earth Plate)
-  at: [24, 7]
+  at:
+  - 24
+  - 7
   post: false
-  text: 'PLINTH 5 — THE EARTH PLATE (Ground) · Ossaria (Duneholt).
-
-    Warden: Sahar. Rested beneath the Bone Sands'' ancient wells, remembering when the Dry Tide was still a living sea.'
+  commands:
+  - 'PLINTH 5: EARTH PLATE (Ground), Ossaria (Duneholt). Warden: Sahar.'
+  - Rested beneath the Bone Sands' wells, remembering when the Dry Tide was a living sea.
 - type: sign
   name: Plate 6 (Toxic Plate)
-  at: [30, 7]
+  at:
+  - 30
+  - 7
   post: false
-  text: 'PLINTH 6 — THE TOXIC PLATE (Poison) · Nadir (Mirefen).
-
-    Warden: Corvin. Held in the Mirefen Infirmary — proof that the same bitter medicine that poisons a marsh can also heal its fever.'
+  commands:
+  - 'PLINTH 6: TOXIC PLATE (Poison), Nadir (Mirefen). Warden: Corvin.'
+  - 'Held in Mirefen Infirmary: proof the bitter dose that poisons a marsh can heal its fever.'
 - type: sign
   name: Plate 7 (Flame Plate)
-  at: [34, 7]
+  at:
+  - 34
+  - 7
   post: false
-  text: 'PLINTH 7 — THE FLAME PLATE (Fire) · Ashkaar (Cindervault).
-
-    Warden: Brann. Set beside the Hearthguild anvil, warming Ashkaar''s mountain holds — and secretly tapped to heat Isenmar''s towers.'
+  commands:
+  - 'PLINTH 7: FLAME PLATE (Fire), Ashkaar (Cindervault). Warden: Brann.'
+  - Set by the Hearthguild anvil, warming Ashkaar's holds and quietly tapped for Isenmar.
 - type: sign
   name: Plate 8 (Fist Plate)
-  at: [38, 7]
+  at:
+  - 38
+  - 7
   post: false
-  text: 'PLINTH 8 — THE FIST PLATE (Fighting) · Nadir (Ironreach).
-
-    Warden: Kaito. Guarded above the Iron Pit; its steady strike teaches that discipline outlasts every gilded chain.'
+  commands:
+  - 'PLINTH 8: FIST PLATE (Fighting), Nadir (Ironreach). Warden: Kaito.'
+  - Guarded above the Iron Pit; its steady strike teaches discipline outlasts gilded chains.
 - type: sign
   name: Plate 9 (Meadow Plate)
-  at: [42, 7]
+  at:
+  - 42
+  - 7
   post: false
-  text: 'PLINTH 9 — THE MEADOW PLATE (Grass) · Elowen (Verdance).
-
-    Warden: Juno. Roots beneath the Bride Tree in Verdance''s Heartgarden, blooming anew each generation for a willing Warden.'
+  commands:
+  - 'PLINTH 9: MEADOW PLATE (Grass), Elowen (Verdance). Warden: Juno.'
+  - Roots beneath Verdance's Bride Tree, blooming anew each generation for a willing Warden.
 - type: sign
   name: Plate 10 (Icicle Plate)
-  at: [6, 17]
+  at:
+  - 6
+  - 17
   post: false
-  text: 'PLINTH 10 — THE ICICLE PLATE (Ice) · Isenmar (Rimeholt).
-
-    Warden: Anja. Kept under Lake Rime, where the ice never melted and nobody liked to ask why.'
+  commands:
+  - 'PLINTH 10: ICICLE PLATE (Ice), Isenmar (Rimeholt). Warden: Anja.'
+  - Kept under Lake Rime, where the ice never melted and nobody liked to ask why.
 - type: sign
   name: Plate 11 (Sky Plate)
-  at: [10, 17]
+  at:
+  - 10
+  - 17
   post: false
-  text: 'PLINTH 11 — THE SKY PLATE (Flying) · Zenith (Skyreach).
-
-    Warden: Odessa. Lifted the Gale Post airships above the cloud-sea, carrying honest mail between estranged crowns.'
+  commands:
+  - 'PLINTH 11: SKY PLATE (Flying), Zenith (Skyreach). Warden: Odessa.'
+  - Lifted Gale Post airships over the cloud-sea, carrying honest mail between crowns.
 - type: sign
   name: Plate 12 (Mind Plate)
-  at: [14, 17]
+  at:
+  - 14
+  - 17
   post: false
-  text: 'PLINTH 12 — THE MIND PLATE (Psychic) · Antumbra (Lucent).
-
-    Warden: Ilsa. Reflected in the Speculum glass above Lucent — allowing its bearer to hear every unspoken thought in the hall.'
+  commands:
+  - 'PLINTH 12: MIND PLATE (Psychic), Antumbra (Lucent). Warden: Ilsa.'
+  - Reflected in Lucent's Speculum glass, letting its bearer hear unspoken thoughts.
 - type: sign
   name: Plate 13 (Stone Plate)
-  at: [18, 17]
+  at:
+  - 18
+  - 17
   post: false
-  text: 'PLINTH 13 — THE STONE PLATE (Rock) · Ossaria (Cragholm).
-
-    Warden: Bastian. Born in Cragholm''s deep crystal seams; its chip sits inside every Warden''s ring that wakes Mega and Z-Power.'
+  commands:
+  - 'PLINTH 13: STONE PLATE (Rock), Ossaria (Cragholm). Warden: Bastian.'
+  - Born in Cragholm's crystal seams; its chip sits in every Warden ring for Mega & Z-Power.
 - type: sign
   name: Plate 14 (Spooky Plate)
-  at: [20, 17]
+  at:
+  - 20
+  - 17
   post: false
-  text: 'PLINTH 14 — THE SPOOKY PLATE (Ghost) · Antumbra (Gravenmoor).
-
-    Warden: Ysolde. Carried in lantern-light through Gravenmoor''s barrows so the living never forget the names carved in ash.'
+  commands:
+  - 'PLINTH 14: SPOOKY PLATE (Ghost), Antumbra (Gravenmoor). Warden: Ysolde.'
+  - Carried in lantern-light through Gravenmoor's barrows so no name in ash is forgotten.
 - type: sign
   name: Plate 15 (Iron Plate)
-  at: [29, 17]
+  at:
+  - 29
+  - 17
   post: false
-  text: 'PLINTH 15 — THE IRON PLATE (Steel) · Zenith (Cogsworth).
-
-    Warden: Magnus. Tempered in Strade Works'' foundries — built to forge bridges, though the Directorate bent it toward gears and cages.'
+  commands:
+  - 'PLINTH 15: IRON PLATE (Steel), Zenith (Cogsworth). Warden: Magnus.'
+  - Tempered in Strade Works' foundries for bridges, though bent toward gears and cages.
 - type: sign
   name: Plate 16 (Dread Plate)
-  at: [33, 17]
+  at:
+  - 33
+  - 17
   post: false
-  text: 'PLINTH 16 — THE DREAD PLATE (Dark) · Nadir (Underveil).
-
-    Warden: Nyx. Hidden beneath the Moon Market''s lanterns; reminds every crown that shadow is the last shelter of the free.'
+  commands:
+  - 'PLINTH 16: DREAD PLATE (Dark), Nadir (Underveil). Warden: Nyx.'
+  - Hidden under Moon Market's lanterns; shadow remains the last shelter of the free.
 - type: sign
   name: Plate 17 (Pixie Plate)
-  at: [37, 17]
+  at:
+  - 37
+  - 17
   post: false
-  text: 'PLINTH 17 — THE PIXIE PLATE (Fairy) · Elowen (Gloaming).
-
-    Warden: Celestine. Kept inside Gloaming''s twilight grove where no lie survives, guarding the forgotten third verse of Maren''s Hymn.'
+  commands:
+  - 'PLINTH 17: PIXIE PLATE (Fairy), Elowen (Gloaming). Warden: Celestine.'
+  - Kept in Gloaming's twilight grove where no lie lives, guarding Maren's third verse.
 - type: sign
   name: Plate 18 (Draco Plate)
-  at: [41, 17]
+  at:
+  - 41
+  - 17
   post: false
-  text: 'PLINTH 18 — THE DRACO PLATE (Dragon) · Ashkaar (Wyrmrest).
-
-    Warden: Sigrun. Weighed on Wyrmrest''s white-fire brazier; answers only an oath spoken without flinching.'
+  commands:
+  - 'PLINTH 18: DRACO PLATE (Dragon), Ashkaar (Wyrmrest). Warden: Sigrun.'
+  - Weighed on Wyrmrest's white-fire brazier; answers only an oath spoken without flinching.
 - type: event
   name: Legend Plate Vitrine
-  at: [24, 11]
+  at:
+  - 24
+  - 11
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[160]\n  pbMessage(_INTL(\"THE CENTRAL VITRINE — A golden cradle with new velvet in it, and nothing on the velvet.\"))\n  pbMessage(_INTL(\"\
-        Plaque: \\\"This case is kept empty on purpose.\\\"\"))\nelse\n  pbMessage(_INTL(\"THE CENTRAL VITRINE — A golden cradle at the heart of the gallery, bearing\
-        \ no type name at all.\"))\n  pbMessage(_INTL(\"Plaque: \\\"Seventeen Plates stand around the wheel. This is what they were taken out of.\\\"\"))\nend"}
+    - script: "if $game_switches[160]\n  pbMessage(_INTL(\"THE CENTRAL VITRINE: A golden cradle with new velvet in it, and nothing on the velvet.\"))\n  pbMessage(_INTL(\"Plaque: \\\"This case is kept empty on purpose.\\\"\"))\nelse\n  pbMessage(_INTL(\"THE CENTRAL VITRINE: A golden cradle at the heart of the gallery, bearing no type name at all.\"))\n  pbMessage(_INTL(\"Plaque: \\\"Seventeen Plates stand around the wheel. This is what they were taken out of.\\\"\"))\nend"
 - type: event
   name: Gallery Curator
-  at: [21, 13]
+  at:
+  - 21
+  - 13
   pages:
-  - graphic: {sprite: NPC 14, dir: right}
+  - graphic:
+      sprite: NPC 14
+      dir: right
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Gallery Curator: Welcome to the Gallery of Plates. Between Festival decades, all eighteen ceremonial reliquary plinths stand here in gym order — from
-        Dorian''s Blank Plate to Sigrun''s Draco Plate.', 'Gallery Curator: Right now every plinth stands empty because the Wardens carried their Plates down into
-        the Prism Arena''s Concordance Ring!']
+    commands:
+    - 'Gallery Curator: Welcome to the Gallery of Plates! Eighteen plinths stand in gym order.'
+    - 'Gallery Curator: They run from Dorian''s unmarked plinth to Sigrun''s Draco Plate.'
+    - 'Gallery Curator: Every plinth is empty now: the Wardens carried the Plates to the Ring!'
 - type: event
   name: Accord Historian
-  at: [34, 11]
+  at:
+  - 34
+  - 11
   pages:
-  - graphic: {sprite: NPC 20, dir: left}
+  - graphic:
+      sprite: NPC 20
+      dir: left
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Accord Historian: Look closely at the central golden vitrine. Every plinth in the room is turned to face it. Whatever the seventeen were taken out
-        of, it went there.']
+    commands:
+    - 'Accord Historian: Look closely at the central golden vitrine. Every plinth faces it.'
+    - 'Accord Historian: Whatever the seventeen were taken out of, it went there.'
 - type: item
   name: Item PrismScale
-  at: [43, 12]
+  at:
+  - 43
+  - 12
   item: PRISMSCALE
   hidden: false
 - type: item
   name: Hidden StarPiece
-  at: [8, 12]
+  at:
+  - 8
+  - 12
   item: STARPIECE
   hidden: true
 - type: event
   name: RB Gallery Curator
-  at: [21, 13]
+  at:
+  - 21
+  - 13
   pages:
   - commands:
     - if: Prismfall::Tallies.ruin?
-      then: ['Gallery Curator: Every plinth''s been empty since the Mandate. I hear you know where some of them are.']
-      else: ['Gallery Curator: Eighteen plinths, seventeen Plates. Nobody''s ever told me what the last one was for.', 'Gallery Curator: Every one of them''s been
-          empty since the Mandate. I still dust them. It''s in the job.']
+      then:
+      - 'Gallery Curator: Every plinth''s been empty since the Mandate. I hear you know where some of them are.'
+      else:
+      - 'Gallery Curator: Eighteen plinths, seventeen Plates. Nobody''s ever told me what the last one was for.'
+      - 'Gallery Curator: Every one of them''s been empty since the Mandate. I still dust them. It''s in the job.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: right}
+    graphic:
+      sprite: NPC 14
+      dir: right
   story: who_you_become
 raw: data/raw/488.npy

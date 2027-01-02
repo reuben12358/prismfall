@@ -7092,6 +7092,26 @@ Polished every spoken cameo line for **Shelly** (`525`), **Garret** (`263`), **A
 ### 105.3 Verification (`EXIT 0` All Gates)
 `ast.parse` (`7/7`), `yaml.safe_load_all` (`8/8`), `RubyVM::InstructionSequence.compile`, `map_shape.py` (`EXIT 0`, 0 `.npy` touched), `doors.py --kind stuck noback mismatch --strict` (`stuck 0, noback 7 [known], mismatch 0`), `break_hunt.py` (`0 findings on 682 maps`), `banned_words.py` (`0`), `v8_spec.py --check && --theirs` (`0/0`), `check_brain.py --check` PASS.
 
+---
+
+## 106. Gemini — Wave 5 Part 1: Gym 5 Duneholt + All 6 Optional Master Puzzles + 11 Showcase Interiors Polished & Rebuilt (`21` Maps · `0` Remaining Non-Story Defects) (2027-01-02)
+
+### 106.1 Live Canon Bug Fixes & Natural-Flow Box-Fit Polish Across `21` Non-Natural Gemini Maps (Zero `.npy`, Zero `story:` Events Touched)
+Polished all non-story dialogue, plaques, puzzle feedback, and trainer lines (`<= 95` chars/box, `0` em-dashes/`--`, natural character voices) and rebuilt all `21` `.rxdata` maps cleanly:
+1. **Gym 5 Duneholt (`210–213`, `duneholt_gym.py` + `210..213` specs + `Map210..213.rxdata`):**
+   - **Fixed 2 live pre-reboot leaks on `212` (`Sealed Elector Mural`):** Replaced legacy Sovereign inscription & rubbing note with `"DIRECTORATE ARCHIVES"` / `"UNDER DIRECTORATE WAX"` so `212` matches `RB Sahar`'s `"Directorate wax tag"` line on `213` (`story:` events on `213` untouched).
+   - Split Apprentice Nadim's **369-char** single-box full solution into 4 crisp step-by-step boxes, split multi-sentence hints/signs (`Painted North Door`, `Dunes Schematic Sign`, `Dig Statue`, `Elector Glyph A`, `Excavator Foreman`, `Digger Samim`), and cleared all em-dashes & overflows across `210–213`.
+2. **All 6 Optional Master Puzzle Rooms (`940–945`, `extra_puzzles.py` + `940..945` specs + `Map940..945.rxdata`):**
+   - Cleared **177** em-dashes (`944` Cracked Glyph alone had 119 across 29 tiles) and split all 6 wall-of-text puzzle plaques (`159–218c -> <= 95c`) plus lift/lever/crystal/mural readouts while preserving exact event names, item rewards, and puzzle state machines.
+3. **11 Act II–V & Postgame Showcase Interiors (`247, 318, 325, 403, 488, 490, 494, 744, 745, 923, 927` + `.rxdata`):**
+   - **`488` Gallery of Plates & `490` Hall of Eighteen Doors:** Split all 18 Plate plinth plaques (`148–189c -> <= 95c`), `Legend Plate Vitrine`, `Gallery Curator`, `Accord Historian`, `Edda`, `Tunnel Herald`, `Sanctuary Healer`, and `Festival Official`, preserving Claude's Rev 2.1 `17 Plates` lore and fixing `490` `Door 1 (Dorian)` (`"BLANK PLATE (Normal)"` → `"NORMAL (Unmarked)"`) + `488` base Curator (`"Blank Plate"` → `"unmarked plinth"`).
+   - **`494` Concordance Spire Apex (Warden's Gauntlet):** Split `Spire Judge`, `Warden Dorian`, `Warden Sigrun`, and spectators cleanly (`<= 95c`, `0` em-dashes).
+   - **`247` Pyre Keep Hall of Oaths, `318` Ice Vault Depths, `325` Gale Post Hall, `403` Strade Works Foundry, `744`/`745` Stormwatch Spire 1F/2F, `923` Skaldfast Great Hall, `927` Cinder Cape Warfort:** Split every non-story NPC, puzzle readout, dispatch console, Mega Stone lock, and lore plaque cleanly (`0` em-dashes, `<= 95c`, preserving all `story:` events).
+
+### 106.2 Verification (`EXIT 0` All Gates)
+`ast.parse` (`duneholt_gym.py`, `extra_puzzles.py`), `yaml.safe_load` (`21/21`), `RubyVM::InstructionSequence.compile` (100% of modified Ruby script blocks), `mapgen/build.py --no-preview` (`21/21` built cleanly, partial-build byproducts reverted), `map_shape.py` (`EXIT 0`, 0 `.npy` touched), `doors.py --kind stuck noback mismatch --strict` (`stuck 0, noback 7 [known], mismatch 0`), `break_hunt.py` (`0 findings on 682 maps`), `banned_words.py` (`0`), `v8_spec.py --check && --theirs` (`0/0`), `check_brain.py --check` PASS.
+
+
 
 
 

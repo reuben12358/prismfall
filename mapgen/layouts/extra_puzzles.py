@@ -46,6 +46,8 @@ def _ev(name, at, sprite, d, ruby, through=False, trigger='action'):
 
 
 def _sign(name, at, text):
+    if isinstance(text, (list, tuple)):
+        return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'commands': list(text)}
     return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'text': text}
 
 
@@ -109,7 +111,11 @@ def build_940():
         {'type': 'warp', 'name': 'Exit to Lumen Spire', 'at': [10, 24],
          'to': {'map': 185, 'x': 20, 'y': 9, 'dir': 'down'}, 'se': 'Door exit'},
         _sign('Lift Shafts Plaque', (9, 22),
-              "SERVICE SHAFT X6 — Four lifts: A(F0-F1), B(F1-F2), C(F2-F3), D(F0-F3). Each floor's Relay Bulb sends two lifts to their other stops. Reach Floor 3 with Lift C waiting at Floor 3 to unlock the Vault!"),
+              [
+                  "SERVICE SHAFT X6: Four lifts: A(F0-F1), B(F1-F2), C(F2-F3), D(F0-F3).",
+                  "Each floor's Relay Bulb sends two lifts to their opposite stops.",
+                  "Reach Floor 3 with Lift C waiting at Floor 3 to unlock the Vault!",
+              ]),
         _ev('Shaft Reset Terminal', (4, 22), 'Object boulder', 'down',
             'st = ($PokemonGlobal.pf_puzzle ||= {}); st[:x6] = [true, false, true, true]\n'
             'pbSEPlay("PC close", 80, 100) rescue nil\n'
@@ -124,7 +130,7 @@ def build_940():
             f'up[{i1}] = !up[{i1}]; up[{i2}] = !up[{i2}]\n'
             'pbSEPlay("Anim/Switch", 85, 110) rescue nil\n'
             + status_rb +
-            f'pbMessage(_INTL("Floor {f} Relay Bulb pulsed! Sent Lifts {b1.upper()} and {b2.upper()} to their opposite stops.\\n{{1}}", lbl))'
+            f'pbMessage(_INTL("Floor {f} Bulb pulsed: Lifts {b1.upper()} & {b2.upper()} moved!\\n{{1}}", lbl))'
         )
         events.append(_ev(f'Relay Bulb F{f} ({b1.upper()}+{b2.upper()})', (17, ev_y[f] + 1), 'Object ball', 'down', bulb_rb))
 
@@ -147,7 +153,7 @@ def build_940():
                 f'  pbMessage(_INTL("Lift {name.upper()} arrives on Floor {other}.\\n{{1}}", lbl))\n'
                 'else\n'
                 + status_rb +
-                f'  pbMessage(_INTL("Lift {name.upper()} is currently waiting on Floor {other}. Use a Relay Bulb to call it.\\n{{1}}", lbl))\n'
+                f'  pbMessage(_INTL("Lift {name.upper()} waits on Floor {other}. Pulse a Bulb to call it.\\n{{1}}", lbl))\n'
                 'end'
             )
             events.append(_ev(f'Lift {name.upper()} (F{f} to F{other})', (lift_x[name], ev_y[f]), 'Object rock', 'down', ride_rb))
@@ -156,10 +162,10 @@ def build_940():
     reward_rb = (
         init_rb + '\n'
         'if pfm?(:x6_lift_shafts_done)\n'
-        '  pbMessage(_INTL("The service lockbox is empty — you already claimed the Scope Lens."))\n'
+        '  pbMessage(_INTL("The service lockbox is empty. You already claimed the Scope Lens."))\n'
         'elsif up[2]\n'
         '  pbSEPlay("Mining found all", 90, 105) rescue nil\n'
-        '  pbMessage(_INTL("Lift C holds steady at Floor 3 — the top safety interlock releases!"))\n'
+        '  pbMessage(_INTL("Lift C holds steady at Floor 3! The top safety interlock releases."))\n'
         '  pbReceiveItem(:SCOPELENS)\n'
         '  pfm_set(:x6_lift_shafts_done)\n'
         'else\n'
@@ -240,13 +246,16 @@ def build_941():
         {'type': 'warp', 'name': 'Exit to Mural Gallery', 'at': [11, 17],
          'to': {'map': 207, 'x': 12, 'y': 9, 'dir': 'down'}, 'se': 'Door exit'},
         _sign('Archive Ledger Plaque', (14, 15),
-              "THE SHELF LEDGER (X3) — Pull a lever down to raise its shelves (+1); push it back up to lower them (-1). A shelf at height 3 opens its aisle! Open all five aisles to unlock the Ledger Vault."),
+              [
+                  "THE SHELF LEDGER (X3): Pull a lever down (+1) or push it up (-1) to move its shelves.",
+                  "A shelf at height 3 opens its aisle. Open all five aisles to unlock the Ledger Vault!",
+              ]),
         _ev('Archive Librarian (Reset)', (18, 15), 'NPC 18', 'left',
             'st = ($PokemonGlobal.pf_puzzle ||= {})\n'
             's = st[:x3] = { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] }\n'
             + sync_rb +
             'pbSEPlay("PC close", 80, 100) rescue nil\n'
-            'pbMessage(_INTL("Librarian: Every lever back up, and every shelf returned to its starting notch [2, 1, 2, 1, 1]."))'),
+            'pbMessage(_INTL("Librarian: Every lever is back up, and shelves reset to [2, 1, 2, 1, 1]."))'),
     ]
 
     # Shelf Gate blockers at both ends of each aisle (south y=11, north y=6) — Page 1 self A = through when shelf height == 3!
@@ -259,7 +268,7 @@ def build_941():
                     'at': [ax + dx, gy],
                     'pages': [
                         {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                         'commands': [{'script': init_rb + f'pbMessage(_INTL("Shelf {i} blocks Aisle {i} (height {{1}}/3 — needs 3 to open).", s[:h][{i - 1}]))'}]},
+                         'commands': [{'script': init_rb + f'pbMessage(_INTL("Shelf {i} blocks Aisle {i} (height {{1}}/3, needs 3).", s[:h][{i - 1}]))'}]},
                         {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
                     ],
                 })
@@ -281,13 +290,13 @@ def build_941():
             f'ts = {t_str}\n'
             'if ts.any? { |k| s[:h][k] + delta < 0 || s[:h][k] + delta > 3 }\n'
             '  pbSEPlay("Player bump", 80, 80) rescue nil\n'
-            f'  pbMessage(_INTL("Lever {key} ({label}) jams — one of its shelves is already at its limit! Heights: {{1}}", s[:h].inspect))\n'
+            f'  pbMessage(_INTL("Lever {key} jams: a shelf is at its limit! Heights: {{1}}", s[:h].inspect))\n'
             'else\n'
             '  ts.each { |k| s[:h][k] += delta }\n'
             f'  s[:d][{idx}] = !down\n'
             '  pbSEPlay("Anim/Switch", 85, down ? 90 : 115) rescue nil\n'
             + sync_rb +
-            f'  pbMessage(_INTL("Lever {key} ({{1}}) {{2}}! Shelves [1..5] = {{3}}", "{label}", down ? "pushed UP (-1)" : "pulled DOWN (+1)", s[:h].inspect))\n'
+            f'  pbMessage(_INTL("Lever {key} {{1}}! Shelves: {{2}}", down ? "pushed UP (-1)" : "pulled DOWN (+1)", s[:h].inspect))\n'
             '  pbMessage(_INTL("All five aisles stand open! The Ledger Vault in the north gallery is unlocked!")) if s[:h].all? { |x| x >= 3 }\n'
             'end'
         )
@@ -297,14 +306,14 @@ def build_941():
     vault_rb = (
         init_rb +
         'if pfm?(:x3_shelf_ledger_done)\n'
-        '  pbMessage(_INTL("The Ledger Vault is empty — you already claimed the Ability Capsule."))\n'
+        '  pbMessage(_INTL("The Ledger Vault is empty. You already claimed the Ability Capsule."))\n'
         'elsif s[:h].all? { |x| x >= 3 }\n'
         '  pbSEPlay("Mining found all", 90, 105) rescue nil\n'
         '  pbMessage(_INTL("All five shelves stand clear! The brass Ledger Vault opens."))\n'
         '  pbReceiveItem(:ABILITYCAPSULE)\n'
         '  pfm_set(:x3_shelf_ledger_done)\n'
         'else\n'
-        '  pbMessage(_INTL("The Ledger Vault stays sealed until all five shelves stand at height 3. Current: {1}", s[:h].inspect))\n'
+        '  pbMessage(_INTL("Vault stays sealed until all five shelves hit height 3. Now: {1}", s[:h].inspect))\n'
         'end'
     )
     events.append(_ev('X3 Ledger Vault (Ability Capsule)', (11, 3), 'Object ball', 'down', vault_rb))
@@ -369,7 +378,11 @@ def build_942():
         {'type': 'warp', 'name': 'Exit to Wormwood Lea', 'at': [11, 19],
          'to': {'map': 634, 'x': 58, 'y': 16, 'dir': 'down'}, 'se': 'Door exit'},
         _sign('Crystal Hollow Plaque', (9, 17),
-              "THE SEVEN CRYSTALS (X2) — Touching a crystal shifts it and its chained neighbors (Red -> Green -> Blue -> Red). Green Gate g2 opens while Crystal 2 is GREEN; Blue Gate g1 opens while Crystal 4 is BLUE. Match all seven!"),
+              [
+                  "THE SEVEN CRYSTALS (X2): Touching a crystal shifts it and its neighbors (R->G->B->R).",
+                  "Green Gate g2 opens while Crystal 2 is GREEN; Blue Gate g1 while Crystal 4 is BLUE.",
+                  "Match all seven crystals to one color to open the north sanctuary!",
+              ]),
         _ev('Crystal Reset Plinth', (13, 17), 'Object rock', 'down',
             'st = ($PokemonGlobal.pf_puzzle ||= {}); c = st[:x2] = [1, 0, 0, 0, 2, 1, 2]\n'
             + sync_rb +
@@ -383,7 +396,7 @@ def build_942():
             'type': 'event', 'name': f'Green Gate g2_{gx}', 'at': [gx, 9],
             'pages': [
                 {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                 'commands': [{'script': init_rb + 'pbMessage(_INTL("Green Gate g2 glows emerald — it opens only while Crystal 2 is GREEN!"))'}]},
+                 'commands': [{'script': init_rb + 'pbMessage(_INTL("Green Gate g2 glows emerald. It opens only while Crystal 2 is GREEN!"))'}]},
                 {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
             ],
         })
@@ -392,7 +405,7 @@ def build_942():
             'type': 'event', 'name': f'Blue Gate g1_{gx}', 'at': [gx, 9],
             'pages': [
                 {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                 'commands': [{'script': init_rb + 'pbMessage(_INTL("Blue Gate g1 glows sapphire — it opens only while Crystal 4 is BLUE!"))'}]},
+                 'commands': [{'script': init_rb + 'pbMessage(_INTL("Blue Gate g1 glows sapphire. It opens only while Crystal 4 is BLUE!"))'}]},
                 {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
             ],
         })
@@ -425,7 +438,7 @@ def build_942():
     reward_rb = (
         init_rb +
         'if pfm?(:x2_seven_crystals_done)\n'
-        '  pbMessage(_INTL("The crystal chest is empty — you already claimed the four Nature Mints."))\n'
+        '  pbMessage(_INTL("The crystal chest is empty. You already claimed the four Nature Mints."))\n'
         'elsif c.uniq.length == 1\n'
         '  pbSEPlay("Mining found all", 90, 105) rescue nil\n'
         '  pbReceiveItem(:ADAMANTMINT); pbReceiveItem(:MODESTMINT); pbReceiveItem(:JOLLYMINT); pbReceiveItem(:TIMIDMINT)\n'
@@ -555,7 +568,10 @@ def build_943():
         {'type': 'warp', 'name': 'Exit to Rootdeep', 'at': [ex, ey + 3],
          'to': {'map': 680, 'x': 51, 'y': 32, 'dir': 'down'}, 'se': 'Door exit'},
         _sign('Twin Stones Inscription', (ex - 1, ey + 2),
-              "THE TWIN STONES (X1) — 'What is bound moves as one, until the world holds one back.' Push Chained Stones A & B onto the two plates to lower the gate. The loose stone moves alone."),
+              [
+                  "THE TWIN STONES (X1): 'What is bound moves as one, until the world holds one back.'",
+                  "Push Chained Stones A & B onto the two plates to lower the gate. Stone L moves alone.",
+              ]),
         _ev('Twin Stones Reset Rune', (ex + 1, ey + 2), 'Object rock', 'down', reset_rb),
         _ev('Chained Stone A', a0, 'Object boulder', 'down', _stone_rb('A')),
         _ev('Chained Stone B', b0, 'Object boulder', 'down', _stone_rb('B')),
@@ -570,7 +586,7 @@ def build_943():
         },
         _ev('X1 Chamber Chest (Eviolite)', pos['G'], 'Object ball', 'down',
             'if pfm?(:x1_twin_stones_done)\n'
-            '  pbMessage(_INTL("The ancient alcove is empty — you already claimed the Eviolite."))\n'
+            '  pbMessage(_INTL("The ancient alcove is empty. You already claimed the Eviolite."))\n'
             'else\n'
             '  pbSEPlay("Mining found all", 90, 105) rescue nil\n'
             '  pbReceiveItem(:EVIOLITE)\n'
@@ -650,7 +666,10 @@ def build_944():
         {'type': 'warp', 'name': 'Exit to Darkglass Mine', 'at': [ex, ey + 2],
          'to': {'map': 785, 'x': 30, 'y': 13, 'dir': 'down'}, 'se': 'Door exit'},
         _sign('Carved Glyph Plaque', (ex - 1, ey + 1),
-              "THE CRACKED GLYPH (X4) — Twenty-nine cracked tiles, two solid stone corners, ONE unbroken walk! Step on every cracked tile exactly once and reach the west Seal without crossing your own trail."),
+              [
+                  "THE CRACKED GLYPH (X4): Twenty-nine cracked tiles, two solid corners, one unbroken walk.",
+                  "Step on every cracked tile once and reach the west Seal without crossing your own trail.",
+              ]),
         _ev('Glyph Reset Marker', (ex + 1, ey + 1), 'Object rock', 'down',
             reset_cracked_rb + 'pbMessage(_INTL("The cracked gallery floor knits itself whole again."))'),
     ]
@@ -661,7 +680,7 @@ def build_944():
             'st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\n'
             f'if m["{key}"]\n'
             '  pbSEPlay("Anim/Rock2", 85, 80) rescue nil\n'
-            '  pbMessage(_INTL("The twice-crossed tile gives way! You drop safely back to the threshold — the gallery resets."))\n'
+            '  pbMessage(_INTL("The twice-crossed tile gives way! You drop back to the threshold and the floor resets."))\n'
             + reset_cracked_rb +
             f'  $game_player.moveto({ex}, {ey + 1}); $game_player.turn_up\n'
             'else\n'
@@ -670,7 +689,7 @@ def build_944():
             '  pbSEPlay("Player bump", 45, 130) rescue nil\n'
             '  if m.length >= 29\n'
             '    pbSEPlay("Mining reveal full", 90, 105) rescue nil\n'
-            '    pbMessage(_INTL("All 29 cracked tiles crossed! The west Seal flares open — step onto it now!"))\n'
+            '    pbMessage(_INTL("All 29 cracked tiles crossed! The west Seal flares open. Step onto it now!"))\n'
             '  end\n'
             'end'
         )
@@ -685,14 +704,14 @@ def build_944():
     seal_rb = (
         'st = ($PokemonGlobal.pf_puzzle ||= {}); m = (st[:x4] ||= {})\n'
         'if pfm?(:x4_cracked_glyph_done)\n'
-        '  pbMessage(_INTL("The Glyph Seal rests open — you already claimed the Leftovers."))\n'
+        '  pbMessage(_INTL("The Glyph Seal rests open. You already claimed the Leftovers."))\n'
         'elsif m.length >= 29\n'
         '  pbSEPlay("Mining found all", 95, 105) rescue nil\n'
         '  pbMessage(_INTL("Every cracked tile answered in one unbroken walk! The Seal yields its prize!"))\n'
         '  pbReceiveItem(:LEFTOVERS)\n'
         '  pfm_set(:x4_cracked_glyph_done)\n'
         'else\n'
-        '  pbMessage(_INTL("The Seal refuses to yield — {1} of 29 cracked tiles crossed so far!", m.length))\n'
+        '  pbMessage(_INTL("The Seal refuses to yield: {1} of 29 cracked tiles crossed so far.", m.length))\n'
         'end'
     )
     events.append(_ev('X4 Glyph Seal (Leftovers)', (sx, sy + 1), 'Object ball', 'down', seal_rb))
@@ -737,11 +756,14 @@ def build_945():
         {'type': 'warp', 'name': 'Exit to Gloamwood Verge', 'at': [9, 15],
          'to': {'map': 841, 'x': 48, 'y': 28, 'dir': 'down'}, 'se': 'Door exit'},
         _sign('Mural Lintel Preview', (5, 5),
-              "THE SLIDING MURAL (X5) — Restore the painted shrine panels into order:\n[1] [2] [3]\n[4] [5] [6]\n[7] [8] [_]\nTouch any panel beside the empty gap to slide it in."),
+              [
+                  "THE SLIDING MURAL (X5): Restore the panels in order: 1-2-3 / 4-5-6 / 7-8-_.",
+                  "Touch any panel beside the empty gap to slide it in.",
+              ]),
         _ev('Mural Reset Shrine', (13, 5), 'Object rock', 'down',
             'st = ($PokemonGlobal.pf_puzzle ||= {}); st[:x5] = [4, 1, 5, 3, 6, 7, 2, 8, 0]\n'
             'pbSEPlay("Anim/HealBell", 80, 95) rescue nil\n'
-            'pbMessage(_INTL("The eight painted panels slide back to their starting tangle:\\n[4] [1] [5]\\n[3] [6] [7]\\n[2] [8] [_]"))'),
+            'pbMessage(_INTL("The panels slide back to start:\\n[4] [1] [5]  /  [3] [6] [7]  /  [2] [8] [_]"))'),
     ]
 
     # 3x3 Mural Panel pedestals spaced cleanly on (7, 9, 11) x (7, 9, 11) so the player can walk around every single slot!
@@ -752,7 +774,7 @@ def build_945():
             f'i = {idx}; g = b.index(0)\n'
             'if b[i] == 0\n'
             '  grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? "[_]" : "[#{v}]" }.join(" ") }.join("\\n")\n'
-            '  pbMessage(_INTL("Empty Gap Slot — touch an adjacent panel to slide it here!\\n{1}", grid))\n'
+            '  pbMessage(_INTL("Empty Gap Slot: touch a neighbor to slide it in!\\n{1}", grid))\n'
             'else\n'
             '  ix, iy = i % 3, i / 3; gx, gy = g % 3, g / 3\n'
             '  if (ix - gx).abs + (iy - gy).abs == 1\n'
@@ -766,7 +788,7 @@ def build_945():
             '    end\n'
             '  else\n'
             '    grid = [0,3,6].map { |r| b[r,3].map { |v| v == 0 ? "[_]" : "[#{v}]" }.join(" ") }.join("\\n")\n'
-            '    pbMessage(_INTL("Panel [{1}] cannot slide — it is not beside the empty gap.\\n{2}", b[i], grid))\n'
+            '    pbMessage(_INTL("Panel [{1}] is not beside the empty gap.\\n{2}", b[i], grid))\n'
             '  end\n'
             'end'
         )
@@ -775,7 +797,7 @@ def build_945():
     reward_rb = (
         init_rb +
         'if pfm?(:x5_sliding_mural_done)\n'
-        '  pbMessage(_INTL("The shrine alcove is empty — you already claimed the Life Orb."))\n'
+        '  pbMessage(_INTL("The shrine alcove is empty. You already claimed the Life Orb."))\n'
         'elsif b == [1, 2, 3, 4, 5, 6, 7, 8, 0]\n'
         '  pbSEPlay("Mining found all", 95, 105) rescue nil\n'
         '  pbMessage(_INTL("The completed mural parts the shrine alcove!"))\n'
