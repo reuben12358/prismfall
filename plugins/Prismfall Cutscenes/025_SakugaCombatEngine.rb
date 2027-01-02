@@ -1591,7 +1591,7 @@ module Prismfall
         eng.wait(0.50)
         cap.visible = false
 
-        eng.say(:NYX, :smug, "Tell Voss his freight-shaft toys cost more than they're worth.")
+        eng.say(:NYX, :smug, "Tell Orin his freight-shaft toys cost more than they're worth.")
         eng.say(:NYX, :neutral, "Down here, shadows bite first.")
         eng.wait(0.24)
         eng.letterbox(false, duration: 0.28)
@@ -1848,7 +1848,7 @@ module Prismfall
                          bg_mid: Color.new(64, 16, 28, 255),
                          accent: Color.new(255, 198, 76, 255),
                          duration: 1.25, se: "Ace Eye-Flash Zing", from_left: true, crop_y: 4,
-                         caption: 'KESTREL: "No more holding back — this is all I have!"')
+                         caption: 'KESTREL: "No more holding back. This is all I have!"')
 
         # Beat 4: Final 2-frame Black Flash impact snap + heroic Unbound hold -> capture_live_curtain!
         eng.speedlines!(true, opacity: 175)
@@ -1967,7 +1967,7 @@ module Prismfall
                          bg_mid: Color.new(66, 24, 18, 255),
                          accent: Color.new(255, 168, 72, 255),
                          duration: 0.95, se: "Ace Eye-Flash Zing", from_left: true, crop_y: 4,
-                         caption: "KAITO: \"Hold your center, Lucario — Aura Sphere!\"")
+                         caption: "KAITO: \"Hold your center, Lucario. Aura Sphere!\"")
 
         # Beat 4: LUMINOUS SWIRLING CYAN AURA SPHERE directly in front of right-facing HGSS Lucario!
         lucario.windup_charge!(frames: 12, tint: Color.new(95, 225, 255, 230), dir: :right,
@@ -2204,7 +2204,7 @@ module Prismfall
         eng.wait(0.26)
 
         # Beat 2: Sharp Warden standoff exchange (ZERO forced cut-ins!) -> Immediate clash!
-        eng.say(:ILSA, :angry, "Step off the Tribunal floor, Sigrun. Gardevoir — Moonblast!")
+        eng.say(:ILSA, :angry, "Step off the Tribunal floor, Sigrun. Gardevoir, Moonblast!")
 
         # Beat 3: GARDEVOIR RADIANT PINK-PEARL MOONBLAST ORB directly in front of her! (2x SE vs Dragon!)
         gardevoir.windup_charge!(frames: 11, tint: Color.new(255, 165, 238, 230), dir: :right,
@@ -2477,7 +2477,7 @@ module Prismfall
                       grid: [4, 2], frames: [0, 1, 2, 3], ticks: 2, blend: :add, scale: 1.40)
         eng.shake(power: 8.0, duration: 0.36)
         anja.show_emote(:exclaim, duration: 0.45)
-        eng.say(:ANJA, :shocked, "It's not going under. It's coming UP—")
+        eng.say(:ANJA, :shocked, "It's not going under. It's coming UP!")
         eng.wait(0.18)
         eng.letterbox(false, duration: 0.24)
         eng.wait(0.14)

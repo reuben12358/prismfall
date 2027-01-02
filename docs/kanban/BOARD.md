@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2027-01-02T08:08:37Z` · **Base Commit:** `875f0374` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-02T08:18:52Z` · **Base Commit:** `3aaa40db` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot

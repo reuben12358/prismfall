@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-02T08:08:37Z",
-    "base_commit": "875f0374",
+    "updated_at": "2027-01-02T08:18:52Z",
+    "base_commit": "3aaa40db",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 87,
@@ -297,7 +297,8 @@
       "details": [
         "story_zzz_who_you_become.py (Tessa Loomhouse, Kyogre, Throne, Juno Verdance, Crucible, 7 new NPCs, Mila's Ch11 broadcast, Ruin Warden lines).",
         "story_zzz_new_story_lines.py (~70 maps, 10 recast quests, Trials 158 IDLE_LINES), 135_Boss_NewStoryLines.rb (5 Legendaries), story_reboot_ch13..18.py (~30 crowd lines), story_zzz_item_curve.py leftovers, 108+17 badge-tier rumours / Brush / Fossil Tech, and Falk's 18 vs 17 Plates joke.",
-        "[2027-01-02] REVIEW 102: Voiced 140_BadgeTier_Rumours (249/249, 0 rendered >95c), 020_Trials_EarlyFaces, 127_Quests_Fernveil, 088_RuinPatrols, 072_GlassHorizon_PavilionVoice, 073_FieldHelp_Guilds, 066_SpireVoice & 026_RebootStaging_Hooks under Natural Flow law; 071_GlassHorizon_EpisodesVoice in progress."
+        "[2027-01-02] REVIEW 102: Voiced 140_BadgeTier_Rumours (249/249, 0 rendered >95c), 020_Trials_EarlyFaces, 127_Quests_Fernveil, 088_RuinPatrols, 072_GlassHorizon_PavilionVoice, 073_FieldHelp_Guilds, 066_SpireVoice & 026_RebootStaging_Hooks under Natural Flow law; 071_GlassHorizon_EpisodesVoice in progress.",
+        "[2027-01-02] REVIEW 103: Overhauled 071_GlassHorizon_EpisodesVoice (294->0 >95c, 72->0 canon/OOC hits, 342/342 unique, Ep 9.1/3.1/3.4 staging + Egg Moves fix), 072:297 Quartermaster Maren, 044_KaitoDojos (legacy leaks + 21 em-dashes + 41 >95c), 025_SakugaCombatEngine (Map 433 Orin fix + 4 em-dashes), and 126_Quests_BeautyContest."
       ],
       "refs": [
         "TODO_QUOTA.md L96, L105-108, L139",

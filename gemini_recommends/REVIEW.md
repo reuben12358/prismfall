@@ -7031,5 +7031,26 @@ All 8 plugins updated under Reuben's Natural Flow Over Punchlines law (`<= 95` s
 3. **Map-side Nyx `"darling"` leaks:** `story_zzz_early_faces.py` L80/L83 (×2) and `story_reboot_ch16.py` L132/L147/L180/L299/L314 (×5) still use `"darling"` (`PF-86` already tracks the Ch13 Bastian `"lad"` & Ch15 Magnus `"boy"` lines).
 4. **Audit suggestion:** Extending `tools/audit/line_length.py` to test `140_BadgeTier_Rumours.rb` with substituted `mapgen/specs/*.yaml` names will permanently guard against rendered `> 95`-char & `"the The"` regressions.
 
+---
+
+## 103. Gemini — Wave 3 Full Glass Horizon Voice Overhaul (`071`) + Live Pre-Reboot Leak & Hygiene Fixes (`044`, `025`, `126`, `072`) (2027-01-02)
+
+### 103.1 `plugins/Prismfall Core/071_GlassHorizon_EpisodesVoice.rb` (Gemini-Authored, 1,444L — Full Rev 2.1 Canon & Natural-Flow Pass)
+Complete parity-verified rewrite (`compile_file` + full Ruby structure/split verifier PASS, `banned_words = 0`, `v8_spec = 0/0`):
+- **Box-fit & Hygiene:** Crushed **`294 -> 0`** spoken lines `> 95` chars (`max 194c -> 95c`, `\PN=12`), `72 -> 0` canon/hygiene/OOC hits (`0` em-dashes/`--`, `0` `"Broker Maren"` → `"Maren"`, `0` brawler Roman `"right hook"`/`"knuckles"`, `0` cold-notebook Mila, `0` pirate Astrid, `0` fourth-wall `"Chapter 1"`/`"Episode 8"`/`"Lv. 98"`, `0` L162 `"Aurelia vault"` slip → `"Stonesleep seal"`).
+- **Exact `147_GlassHorizon.rb` & `132_Boss_QuorumVoice.rb` Parity:** Preserved all `EPISODES[1..9]` (`56` sections, exact `:climax` length `2` on all 56 sections matching `SECTIONS[:split]`), **`342 / 342` globally unique** episode lines (`run_glass_horizon.rb:291`), all `CHAINS` (`4×4`), `QUORUM_BATTLES[1..20]` (keeping single-String `:pre_battle`/`:post_battle` for `132_Boss_QuorumVoice.rb:134/154`), `CHAMPION_DEFENCE[1..5 + :WILDCARD]`, and `EPILOGUE[12]`.
+- **Bonus Execution-Order & Factual Bugs Fixed:** Fixed Ep `9.1` `:climax[0]` (`:split => 1` played `"Four rivals down"` *before* Round 1 started!), fixed Ep `3.1`/`3.4` line tense vs `147_GlassHorizon.rb` staging order, and fixed `PG_CHAIN_HEARTHS` Part 3 (`"free Move Relearner pavilion"` → `"Egg Moves free"` matching `147_GlassHorizon.rb:944-946`).
+- **Companion Title Cleanup:** Updated `plugins/Prismfall Core/072_GlassHorizon_PavilionVoice.rb:297` `:MAREN :title` from `"Broker Maren"` → `"Quartermaster Maren"` (verified not pinned by `run_pavilion.rb`).
+
+### 103.2 Live Pre-Reboot Canon Leaks & Hygiene Fixed in 3 More Gemini-Authored Plugins (`044`, `025`, `126`)
+- **`plugins/Prismfall Core/044_KaitoDojos.rb` (Gemini-authored):** Fixed live **hard pre-reboot leak `"Sovereign Valen"`** (L76 → Crownhaven's High Council), fixed **`"First Warden"`** error (L59 → Ironreach's Fighting Warden, flagged in `REVIEW.md:1845`), scrubbed **`"Gilded City"`** (L69 → `"Glass City"`), resolved 3 EV Master cast name clashes (`Master Bram/Lyra/Soren` → `Master Gorin/Eira/Daichi`; zero harness refs), and cleared all **`21 -> 0` em-dashes** and **`41 -> 0` `> 95`c** boxes (`compile_file OK`; `DojoMentor.record_spar_win` hook untouched).
+- **`plugins/Prismfall Cutscenes/025_SakugaCombatEngine.rb` (Gemini-authored):** Fixed **live pre-reboot `"Voss"` leak** in Map 433 Underveil Nyx Sakuga (`L1594` `"Tell Voss..."` → `"Tell Orin..."`) and cleared all **`4 -> 0` em-dashes** across live Kaito/Ilsa/Anja & legacy K5 Sakuga lines (`compile_file OK`).
+- **`plugins/Prismfall Trials/126_Quests_BeautyContest.rb` (Gemini voice):** Tightened all Assessor spoken lines (`104–154c -> <= 95c`) while preserving `"Sit down"` / `"Not now"` choices verbatim for `run_beauty_contest.rb` (`compile_file OK`).
+
+### 103.3 Tiny Claude-Owned Catches Found During Wave 3 (Zero Claude Files Touched)
+1. **`plugins/Prismfall Trials/147_GlassHorizon.rb`:** `L237–238` (`ATLAS_OPEN`) exceed 95c (`125c`/`104c`) with 1 em-dash on L238; `L811` (`:PG_CHAIN_LEDGER`) still lists `:giver => "Broker Maren"`.
+2. **`plugins/Prismfall Trials/124_Quests_Reboot_And_Bonds.rb`:** Live Rev 2.1 save still carries a few pre-reboot references (`L19` `:KESTREL_SQ => "Kestrel"`, `L649` `"Uncle Rowan"`, `L682` `"pre-Gilded"`, `L691/956/959/977` `"Aurelius"`, `L1124` `"the Octave"` — plus `115_Quests_Postgame.rb:281` `"Aurelius"` & `123a:127` `"Rowan"`). Logged cleanly here for your next pass whenever convenient.
+
+
 
 

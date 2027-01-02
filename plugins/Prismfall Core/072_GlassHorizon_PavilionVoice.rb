@@ -294,7 +294,7 @@ module Prismfall
         :player_lose => "\\pf[ASTRID,neutral]Captain Astrid: You gave ground on the frost swell. Regroup and come test my flank again."
       },
       :MAREN => {
-        :rank => 27, :group => :story, :title => "Broker Maren", :field => :CHESS_BOARD,
+        :rank => 27, :group => :story, :title => "Quartermaster Maren", :field => :CHESS_BOARD,
         :intro       => "\\pf[MAREN,smug]Maren: Took a day off Mirefen's lifts just for this seat. Let's see how your odds look.",
         :boss_rush   => "\\pf[MAREN,neutral]Maren: Forty Nadir dockers bet you'd clear Boss Rush. Don't make me collect their coins.",
         :player_win  => "\\pf[MAREN,happy]Maren: Cleaned out my whole board. Nadir's drinking well tonight, Champion.",
