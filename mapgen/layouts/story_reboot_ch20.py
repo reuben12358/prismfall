@@ -88,6 +88,15 @@ AS_PARTNER = '  e.character_name = Prismfall::Reboot.finale_partner[0].to_s.sub(
 
 
 # ---- Canon -----------------------------------------------------------------------------------------------------------
+# Orin's forty years, step 4 of 4 (PF-78, SCRIPTBOOK 2.4 as rewritten in REVIEW 94; Gemini's words): he owns why, in his own words, and doesn't go
+# through the paperwork again. One list: a line for this step is added here.
+OWNS_IT = [
+    P('ORIN', 'sad', "Forty winters ago, Zenith froze while the Council argued. I didn't wait for another vote."),
+    N('Director Orin', "Twelve years the Jewel bled because of my hand. I won't let seven kingdoms pay my debt."),
+    N('Director Orin', "Ashkaar and Isenmar buried their young over shrinking miracles. That ends tonight."),
+]
+
+
 def canon():
     spent = lambda back: [
              MV(SOL, ['dir_fix_on', back, 'dir_fix_off', 'turn_left', 'wait 4', 'turn_right']),
@@ -158,11 +167,7 @@ def canon():
         P('ORIN', 'neutral', "Congratulations, Champion \\PN. You survived every trial I set—and proved your heart on every road."),
         P('ORIN', 'sad', "Before we raise a single Poké Ball, hear me once without a Directorate mask."),
         TURN(ORI, 'left'), {'wait': 6},
-        # He says it himself (PF-78, SCRIPTBOOK 2.4; Gemini's words)
-        P('ORIN', 'sad', "Forty winters ago, Zenith froze and ice choked Elowen's ports. I tapped the Tide Stone."),
-        N('Director Orin', "I did it to keep winter clinics warm while the Council argued. That pull cracked the balance."),
-        P('ORIN', 'neutral', "Twelve years it's bled because of me. I built the Crucible so nobody else pays my debt."),
-        N('Director Orin', "Ashkaar and Isenmar buried their young over shrinking miracles. I won't let it continue."),
+        *OWNS_IT,
         MV(ORI, ['turn_down', 'wait 4', 'down']),
         P('ORIN', 'happy', "Take the seat beside me, \\PN. Bind the Jewel: no dead tides, no freezing roofs."),
         N('Director Orin', "Your nerve, my discipline. Seven kingdoms kept warm forever."),

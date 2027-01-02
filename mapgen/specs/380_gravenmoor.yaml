@@ -1345,8 +1345,7 @@ events:
       - {waitmove: true}
       - '\pf[JUNO,happy]Juno: \PN! Thank goodness. I thought Downflame''s fog swallowed your trail!'
       - 'Gate Sexton: Your friend with the flower''s been pacing my gatehouse since noon. Take her inside.'
-      - '\pf[JUNO,neutral]Juno: I rode up from Verdance with clean moss-salve and peat jars for Ysolde''s patients.'
-      - 'Juno: Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full.'
+      - '\pf[JUNO,neutral]Juno: I brought clean moss-salve from Verdance for Ysolde''s patients. Her cots stay full.'
       - move:
           who: RB Juno (Arrival)
           route: [turn_left]
@@ -1356,13 +1355,9 @@ events:
           who: RB Juno (Arrival)
           route: [turn_down]
           wait: true
-      - '\pf[JUNO,sad]Juno: Notice how quiet the eaves are here? Not one Pidove on the gutters.'
-      - 'Juno: Just wet slate and braziers burning upside down. It gets under your skin.'
-      - '\pf[JUNO,surprised]Juno: Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence.'
-      - 'Juno: She marched straight for Lantern Hospice on the east terrace. Wouldn''t touch hot tea.'
-      - '\pf[JUNO,happy]Juno: Walk over with me? Corvin even brought medicine crates up through Gate B from Mirefen.'
-      - 'Juno: First let me help Mrs. Mara up the east lane. Her slate roof is leaking again.'
-      - '\pf[JUNO,neutral]Juno: East terrace past the graves, \PN. Follow the copper lamps to the Hospice.'
+      - '\pf[JUNO,sad]Juno: Notice the eaves? No Pidove on the gutters, just braziers burning upside down.'
+      - '\pf[JUNO,surprised]Juno: Tessa beat us in by an hour, mud to her shins. Marched straight for Lantern Hospice.'
+      - '\pf[JUNO,happy]Juno: Corvin brought medicine crates up through Gate B too. Walk with me past Mrs. Mara''s lane?'
       - move:
           who: RB Juno (Arrival)
           route:
@@ -1429,8 +1424,7 @@ events:
       - {waitmove: true}
       - '\pf[JUNO,happy]Juno: \PN! Thank goodness. I thought Downflame''s fog swallowed your trail!'
       - 'Gate Sexton: Your friend with the flower''s been pacing my gatehouse since noon. Take her inside.'
-      - '\pf[JUNO,neutral]Juno: I rode up from Verdance with clean moss-salve and peat jars for Ysolde''s patients.'
-      - 'Juno: Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full.'
+      - '\pf[JUNO,neutral]Juno: I brought clean moss-salve from Verdance for Ysolde''s patients. Her cots stay full.'
       - move:
           who: RB Juno (Arrival)
           route: [turn_left]
@@ -1440,13 +1434,9 @@ events:
           who: RB Juno (Arrival)
           route: [turn_down]
           wait: true
-      - '\pf[JUNO,sad]Juno: Notice how quiet the eaves are here? Not one Pidove on the gutters.'
-      - 'Juno: Just wet slate and braziers burning upside down. It gets under your skin.'
-      - '\pf[JUNO,surprised]Juno: Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence.'
-      - 'Juno: She marched straight for Lantern Hospice on the east terrace. Wouldn''t touch hot tea.'
-      - '\pf[JUNO,happy]Juno: Walk over with me? Corvin even brought medicine crates up through Gate B from Mirefen.'
-      - 'Juno: First let me help Mrs. Mara up the east lane. Her slate roof is leaking again.'
-      - '\pf[JUNO,neutral]Juno: East terrace past the graves, \PN. Follow the copper lamps to the Hospice.'
+      - '\pf[JUNO,sad]Juno: Notice the eaves? No Pidove on the gutters, just braziers burning upside down.'
+      - '\pf[JUNO,surprised]Juno: Tessa beat us in by an hour, mud to her shins. Marched straight for Lantern Hospice.'
+      - '\pf[JUNO,happy]Juno: Corvin brought medicine crates up through Gate B too. Walk with me past Mrs. Mara''s lane?'
       - move:
           who: RB Juno (Arrival)
           route:
@@ -1513,8 +1503,7 @@ events:
       - {waitmove: true}
       - '\pf[JUNO,happy]Juno: \PN! Thank goodness. I thought Downflame''s fog swallowed your trail!'
       - 'Gate Sexton: Your friend with the flower''s been pacing my gatehouse since noon. Take her inside.'
-      - '\pf[JUNO,neutral]Juno: I rode up from Verdance with clean moss-salve and peat jars for Ysolde''s patients.'
-      - 'Juno: Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full.'
+      - '\pf[JUNO,neutral]Juno: I brought clean moss-salve from Verdance for Ysolde''s patients. Her cots stay full.'
       - move:
           who: RB Juno (Arrival)
           route: [turn_left]
@@ -1524,13 +1513,9 @@ events:
           who: RB Juno (Arrival)
           route: [turn_down]
           wait: true
-      - '\pf[JUNO,sad]Juno: Notice how quiet the eaves are here? Not one Pidove on the gutters.'
-      - 'Juno: Just wet slate and braziers burning upside down. It gets under your skin.'
-      - '\pf[JUNO,surprised]Juno: Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence.'
-      - 'Juno: She marched straight for Lantern Hospice on the east terrace. Wouldn''t touch hot tea.'
-      - '\pf[JUNO,happy]Juno: Walk over with me? Corvin even brought medicine crates up through Gate B from Mirefen.'
-      - 'Juno: First let me help Mrs. Mara up the east lane. Her slate roof is leaking again.'
-      - '\pf[JUNO,neutral]Juno: East terrace past the graves, \PN. Follow the copper lamps to the Hospice.'
+      - '\pf[JUNO,sad]Juno: Notice the eaves? No Pidove on the gutters, just braziers burning upside down.'
+      - '\pf[JUNO,surprised]Juno: Tessa beat us in by an hour, mud to her shins. Marched straight for Lantern Hospice.'
+      - '\pf[JUNO,happy]Juno: Corvin brought medicine crates up through Gate B too. Walk with me past Mrs. Mara''s lane?'
       - move:
           who: RB Juno (Arrival)
           route:
@@ -1597,8 +1582,7 @@ events:
       - {waitmove: true}
       - '\pf[JUNO,happy]Juno: \PN! Thank goodness. I thought Downflame''s fog swallowed your trail!'
       - 'Gate Sexton: Your friend with the flower''s been pacing my gatehouse since noon. Take her inside.'
-      - '\pf[JUNO,neutral]Juno: I rode up from Verdance with clean moss-salve and peat jars for Ysolde''s patients.'
-      - 'Juno: Ever since Lake Rime and Cragholm shook, her hospice cots have stayed full.'
+      - '\pf[JUNO,neutral]Juno: I brought clean moss-salve from Verdance for Ysolde''s patients. Her cots stay full.'
       - move:
           who: RB Juno (Arrival)
           route: [turn_left]
@@ -1608,13 +1592,9 @@ events:
           who: RB Juno (Arrival)
           route: [turn_down]
           wait: true
-      - '\pf[JUNO,sad]Juno: Notice how quiet the eaves are here? Not one Pidove on the gutters.'
-      - 'Juno: Just wet slate and braziers burning upside down. It gets under your skin.'
-      - '\pf[JUNO,surprised]Juno: Oh, Tessa beat us both in by an hour. Mud up to her shins, scowling at every fence.'
-      - 'Juno: She marched straight for Lantern Hospice on the east terrace. Wouldn''t touch hot tea.'
-      - '\pf[JUNO,happy]Juno: Walk over with me? Corvin even brought medicine crates up through Gate B from Mirefen.'
-      - 'Juno: First let me help Mrs. Mara up the east lane. Her slate roof is leaking again.'
-      - '\pf[JUNO,neutral]Juno: East terrace past the graves, \PN. Follow the copper lamps to the Hospice.'
+      - '\pf[JUNO,sad]Juno: Notice the eaves? No Pidove on the gutters, just braziers burning upside down.'
+      - '\pf[JUNO,surprised]Juno: Tessa beat us in by an hour, mud to her shins. Marched straight for Lantern Hospice.'
+      - '\pf[JUNO,happy]Juno: Corvin brought medicine crates up through Gate B too. Walk with me past Mrs. Mara''s lane?'
       - move:
           who: RB Juno (Arrival)
           route:
@@ -1651,11 +1631,21 @@ events:
     graphic: {sprite: trainer_EMBALMER, dir: left}
     cond:
       var: [STORY_CHAPTER, 14]
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
+    - if: pf_chose?(:ch14_gate_order, :warn_gravenmoor)
+      then: ['Gate Sexton: Word reached the gatehouse. We''re stacking dry lantern oil by the Barrow arch tonight.']
+      else: ['Gate Sexton: Lantern Hospice sits east past the graves. Keep your voice down near the cots.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_EMBALMER, dir: left}
+    cond:
+      var: [RB_CH14_STEP, 1]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [RB_CH14_STEP, 1]
+      var: [RB_CH14_STEP, 3]
   story: reboot_ch14
 - type: event
   name: RB Juno (Arrival)
@@ -1721,15 +1711,12 @@ events:
           who: RB Aunt Mara (Forecourt)
           route: [turn_left]
           wait: true
-      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
-      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - 'Aunt Mara: Bless your quick hands. Half my north gable slid off Tuesday, and coal''s triple last year.'
       - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
-      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever frost turns mean.'
       - if: pfm?(:rb_ilana_ch6_seen)
         then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
-      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
-      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
-      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Says the mainland needs fixing so our roofs hold.'
       - {wait: 10}
       - move:
           who: RB Aunt Mara (Forecourt)
@@ -1811,15 +1798,12 @@ events:
           who: RB Aunt Mara (Forecourt)
           route: [turn_left]
           wait: true
-      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
-      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - 'Aunt Mara: Bless your quick hands. Half my north gable slid off Tuesday, and coal''s triple last year.'
       - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
-      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever frost turns mean.'
       - if: pfm?(:rb_ilana_ch6_seen)
         then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
-      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
-      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
-      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Says the mainland needs fixing so our roofs hold.'
       - {wait: 10}
       - move:
           who: RB Aunt Mara (Forecourt)
@@ -1901,15 +1885,12 @@ events:
           who: RB Aunt Mara (Forecourt)
           route: [turn_left]
           wait: true
-      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
-      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - 'Aunt Mara: Bless your quick hands. Half my north gable slid off Tuesday, and coal''s triple last year.'
       - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
-      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever frost turns mean.'
       - if: pfm?(:rb_ilana_ch6_seen)
         then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
-      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
-      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
-      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Says the mainland needs fixing so our roofs hold.'
       - {wait: 10}
       - move:
           who: RB Aunt Mara (Forecourt)
@@ -1991,15 +1972,12 @@ events:
           who: RB Aunt Mara (Forecourt)
           route: [turn_left]
           wait: true
-      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
-      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - 'Aunt Mara: Bless your quick hands. Half my north gable slid off Tuesday, and coal''s triple last year.'
       - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
-      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever frost turns mean.'
       - if: pfm?(:rb_ilana_ch6_seen)
         then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
-      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
-      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
-      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Says the mainland needs fixing so our roofs hold.'
       - {wait: 10}
       - move:
           who: RB Aunt Mara (Forecourt)
@@ -2081,15 +2059,12 @@ events:
           who: RB Aunt Mara (Forecourt)
           route: [turn_left]
           wait: true
-      - 'Aunt Mara: Bless your quick hands. Half the slate on my north gable slid off Tuesday night.'
-      - 'Aunt Mara: Coal''s triple what it cost last autumn, and dry birch might as well be gold leaf.'
+      - 'Aunt Mara: Bless your quick hands. Half my north gable slid off Tuesday, and coal''s triple last year.'
       - '\pf[JUNO,surprised]Juno: Wait. These coal vouchers have a Mirefen harbour stamp on the corner!'
-      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever the frost turns mean.'
+      - 'Aunt Mara: My stubborn niece sends them up from the mainland whenever frost turns mean.'
       - if: pfm?(:rb_ilana_ch6_seen)
         then: ['Aunt Mara: A Gale Post runner dropped this wool off yesterday. No return name on the tag, as usual.']
-      - 'Aunt Mara: Works for big folks in Crownhaven now. Thinks I can''t tell her handwriting on the slip.'
-      - '\pf[JUNO,sad]Juno: She doesn''t come home for winter?'
-      - 'Aunt Mara: Says the mainland needs fixing first so our roofs stay standing. Proud fool of a girl.'
+      - 'Aunt Mara: Works for big folks in Crownhaven now. Says the mainland needs fixing so our roofs hold.'
       - {wait: 10}
       - move:
           who: RB Aunt Mara (Forecourt)
@@ -2137,7 +2112,9 @@ events:
     move: fixed
   - commands:
     - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin'}
-    - 'Aunt Mara: Dry wool and two clean coal slips. Tell my niece her roof''s patched if you ever meet her.'
+    - if: pf_chose?(:ch14_gate_order, :warn_gravenmoor)
+      then: ['Aunt Mara: Juno told me about Crownhaven''s order. My crates are packed. Moving cots to the Barrow.']
+      else: ['Aunt Mara: Dry wool and two clean coal slips. Tell my niece her roof''s patched if you meet her.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 11, dir: down}
@@ -2237,14 +2214,12 @@ events:
           route: [turn_left]
           wait: true
       - {wait: 6}
-      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
+      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the rim!'
       - move:
           who: player
           route: [turn_down]
           wait: true
-      - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
-      - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
-      - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+      - 'Synod Lantern-Priest: Giratina folded Antumbra behind that flame. Orin''s brass drills bolted on the third stair.'
       - move:
           who: RB Tessa (Steps)
           route: [turn_left]
@@ -2253,31 +2228,24 @@ events:
           who: RB Lantern-Priest (Steps)
           route: [turn_right]
           wait: false
-      - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
-      - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
-      - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
-      - move:
-          who: RB Juno (Steps)
-          route: [turn_up]
-          wait: true
-      - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Crownhaven out.'
       - move:
           who: RB Tessa (Steps)
           route: [turn_up]
           wait: true
       - if: pfm?(:rb_tessa_split)
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
-            Go see what''s down that Barrow before his drills try again.']
-        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
-            fought. Orin''s survey stakes stop ten yards short.']
-      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
-      - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
-      - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+        then: ['\pf[TESSA,deadpan]Tessa: We''re not a squad, \PN. You''ve got Badge Fourteen. Go see what spooked Orin''s crews.']
+        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, coat unsinged. Orin''s survey stakes stop ten yards short of that arch.']
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: true
+      - '\pf[JUNO,neutral]Juno: Ysolde''s meeting us at the Reverse Depths landing. East through Noonless Gate, \PN!'
       - move:
           who: RB Lantern-Priest (Steps)
           route: [turn_up]
           wait: true
-      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      - 'Synod Lantern-Priest: Walk steady on inverted stone. Giratina listens to footsteps, not titles.'
       - move:
           who: RB Tessa (Steps)
           route:
@@ -2355,14 +2323,12 @@ events:
           route: [turn_left]
           wait: true
       - {wait: 6}
-      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
+      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the rim!'
       - move:
           who: player
           route: [turn_down]
           wait: true
-      - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
-      - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
-      - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+      - 'Synod Lantern-Priest: Giratina folded Antumbra behind that flame. Orin''s brass drills bolted on the third stair.'
       - move:
           who: RB Tessa (Steps)
           route: [turn_left]
@@ -2371,31 +2337,24 @@ events:
           who: RB Lantern-Priest (Steps)
           route: [turn_right]
           wait: false
-      - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
-      - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
-      - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
-      - move:
-          who: RB Juno (Steps)
-          route: [turn_up]
-          wait: true
-      - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Crownhaven out.'
       - move:
           who: RB Tessa (Steps)
           route: [turn_up]
           wait: true
       - if: pfm?(:rb_tessa_split)
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
-            Go see what''s down that Barrow before his drills try again.']
-        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
-            fought. Orin''s survey stakes stop ten yards short.']
-      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
-      - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
-      - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+        then: ['\pf[TESSA,deadpan]Tessa: We''re not a squad, \PN. You''ve got Badge Fourteen. Go see what spooked Orin''s crews.']
+        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, coat unsinged. Orin''s survey stakes stop ten yards short of that arch.']
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: true
+      - '\pf[JUNO,neutral]Juno: Ysolde''s meeting us at the Reverse Depths landing. East through Noonless Gate, \PN!'
       - move:
           who: RB Lantern-Priest (Steps)
           route: [turn_up]
           wait: true
-      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      - 'Synod Lantern-Priest: Walk steady on inverted stone. Giratina listens to footsteps, not titles.'
       - move:
           who: RB Tessa (Steps)
           route:
@@ -2473,14 +2432,12 @@ events:
           route: [turn_left]
           wait: true
       - {wait: 6}
-      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
+      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the rim!'
       - move:
           who: player
           route: [turn_down]
           wait: true
-      - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
-      - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
-      - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+      - 'Synod Lantern-Priest: Giratina folded Antumbra behind that flame. Orin''s brass drills bolted on the third stair.'
       - move:
           who: RB Tessa (Steps)
           route: [turn_left]
@@ -2489,31 +2446,24 @@ events:
           who: RB Lantern-Priest (Steps)
           route: [turn_right]
           wait: false
-      - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
-      - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
-      - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
-      - move:
-          who: RB Juno (Steps)
-          route: [turn_up]
-          wait: true
-      - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Crownhaven out.'
       - move:
           who: RB Tessa (Steps)
           route: [turn_up]
           wait: true
       - if: pfm?(:rb_tessa_split)
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
-            Go see what''s down that Barrow before his drills try again.']
-        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
-            fought. Orin''s survey stakes stop ten yards short.']
-      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
-      - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
-      - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+        then: ['\pf[TESSA,deadpan]Tessa: We''re not a squad, \PN. You''ve got Badge Fourteen. Go see what spooked Orin''s crews.']
+        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, coat unsinged. Orin''s survey stakes stop ten yards short of that arch.']
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: true
+      - '\pf[JUNO,neutral]Juno: Ysolde''s meeting us at the Reverse Depths landing. East through Noonless Gate, \PN!'
       - move:
           who: RB Lantern-Priest (Steps)
           route: [turn_up]
           wait: true
-      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      - 'Synod Lantern-Priest: Walk steady on inverted stone. Giratina listens to footsteps, not titles.'
       - move:
           who: RB Tessa (Steps)
           route:
@@ -2591,14 +2541,12 @@ events:
           route: [turn_left]
           wait: true
       - {wait: 6}
-      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
+      - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the rim!'
       - move:
           who: player
           route: [turn_down]
           wait: true
-      - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
-      - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
-      - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+      - 'Synod Lantern-Priest: Giratina folded Antumbra behind that flame. Orin''s brass drills bolted on the third stair.'
       - move:
           who: RB Tessa (Steps)
           route: [turn_left]
@@ -2607,31 +2555,24 @@ events:
           who: RB Lantern-Priest (Steps)
           route: [turn_right]
           wait: false
-      - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
-      - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
-      - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
-      - move:
-          who: RB Juno (Steps)
-          route: [turn_up]
-          wait: true
-      - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Crownhaven out.'
       - move:
           who: RB Tessa (Steps)
           route: [turn_up]
           wait: true
       - if: pfm?(:rb_tessa_split)
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
-            Go see what''s down that Barrow before his drills try again.']
-        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
-            fought. Orin''s survey stakes stop ten yards short.']
-      - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
-      - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
-      - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+        then: ['\pf[TESSA,deadpan]Tessa: We''re not a squad, \PN. You''ve got Badge Fourteen. Go see what spooked Orin''s crews.']
+        else: ['\pf[TESSA,smug]Tessa: Fourteen badges, coat unsinged. Orin''s survey stakes stop ten yards short of that arch.']
+      - move:
+          who: RB Juno (Steps)
+          route: [turn_up]
+          wait: true
+      - '\pf[JUNO,neutral]Juno: Ysolde''s meeting us at the Reverse Depths landing. East through Noonless Gate, \PN!'
       - move:
           who: RB Lantern-Priest (Steps)
           route: [turn_up]
           wait: true
-      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      - 'Synod Lantern-Priest: Walk steady on inverted stone. Giratina listens to footsteps, not titles.'
       - move:
           who: RB Tessa (Steps)
           route:
@@ -2676,7 +2617,7 @@ events:
           who: RB Lantern-Priest (Steps)
           route: [face_player]
           wait: true
-      - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+      - 'Synod Lantern-Priest: Walk steady on inverted stone. Giratina listens to footsteps, not titles.'
       else:
       - if: '!Prismfall::Tallies.ruin? && !pfm?(:rb_ch14_bellsteps_done)'
         then:
@@ -2703,10 +2644,8 @@ events:
             route: [turn_left]
             wait: true
         - {wait: 6}
-        - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the brass rim!'
-        - 'Synod Lantern-Priest: Old Antumbra''s glass is thin tonight. Our Synod keeps the bells so mainlanders remember why.'
-        - 'Synod Lantern-Priest: When the Plates fell three centuries back, Giratina folded this realm behind the mirror.'
-        - 'Synod Lantern-Priest: Antumbra took the shock so Velmora wouldn''t split. Our seam is the hinge between both sides.'
+        - '\pf[JUNO,surprised]Juno: Look at the brazier beside the steps. Its flame is hanging straight down off the rim!'
+        - 'Synod Lantern-Priest: Giratina folded Antumbra behind that flame. Orin''s brass drills bolted on the third stair.'
         - move:
             who: RB Tessa (Steps)
             route: [turn_left]
@@ -2715,31 +2654,24 @@ events:
             who: RB Lantern-Priest (Steps)
             route: [turn_right]
             wait: false
-        - '\pf[TESSA,shocked]Tessa: Wait. Giratina? The dragon in the old Barrow rubbings actually lives beneath Noonless?'
-        - 'Synod Lantern-Priest: Beneath the Barrow Sanctum, where gravity turns over and the Spooky Plate rests untouched.'
-        - 'Synod Lantern-Priest: Directorate crews marched down twice with brass drills. Both teams bolted at the stair.'
-        - move:
-            who: RB Juno (Steps)
-            route: [turn_up]
-            wait: true
-        - '\pf[JUNO,sad]Juno: Because Giratina doesn''t guard a vault for Crownhaven. It guards the mirror hinge itself.'
+        - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Crownhaven out.'
         - move:
             who: RB Tessa (Steps)
             route: [turn_up]
             wait: true
         - if: pfm?(:rb_tessa_split)
-          then: ['\pf[TESSA,deadpan]Tessa: Don''t look at me like we''re a squad, \PN. I''m logging what spooked Orin''s scouts.', 'Tessa: You''ve got Badge Fourteen.
-              Go see what''s down that Barrow before his drills try again.']
-          else: ['\pf[TESSA,smug]Tessa: Fourteen badges, and you didn''t even let Ysolde''s Chandelure roast your coat.', 'Tessa: I checked the east arch while you
-              fought. Orin''s survey stakes stop ten yards short.']
-        - '\pf[TESSA,neutral]Tessa: At least one relic down here doesn''t need a brass padlock to keep Orin''s clerks out.'
-        - '\pf[JUNO,neutral]Juno: Ysolde said she''ll meet us down at the Reverse Depths landing once the mist settles.'
-        - 'Juno: East through the Noonless Gate, \PN, into the Barrow Sanctum. Come back in one piece!'
+          then: ['\pf[TESSA,deadpan]Tessa: We''re not a squad, \PN. You''ve got Badge Fourteen. Go see what spooked Orin''s crews.']
+          else: ['\pf[TESSA,smug]Tessa: Fourteen badges, coat unsinged. Orin''s survey stakes stop ten yards short of that arch.']
+        - move:
+            who: RB Juno (Steps)
+            route: [turn_up]
+            wait: true
+        - '\pf[JUNO,neutral]Juno: Ysolde''s meeting us at the Reverse Depths landing. East through Noonless Gate, \PN!'
         - move:
             who: RB Lantern-Priest (Steps)
             route: [turn_up]
             wait: true
-        - 'Synod Lantern-Priest: Walk steady across the inverted stone. Giratina listens to footsteps, not titles.'
+        - 'Synod Lantern-Priest: Walk steady on inverted stone. Giratina listens to footsteps, not titles.'
         - move:
             who: RB Tessa (Steps)
             route:
@@ -2823,4 +2755,31 @@ events:
         route: [dir_fix_on, backward, dir_fix_off]
         wait: true
   story: acts2_5_overhaul
+- type: event
+  name: RB Maschiff (Forecourt)
+  at: [67, 37]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && map_flag(:rb_ilana_ch7_sallow)'}
+    - {se: Cries/MASCHIFF}
+    - move:
+        who: self
+        route:
+        - jump: [0, 0]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/MASCHIFF, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 14]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH14_STEP, 3]
+  story: reboot_ch14
 raw: data/raw/380.npy

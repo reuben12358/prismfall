@@ -34,6 +34,7 @@ module Prismfall
       [:ch11_broadcast,     11, "The Last Page on the Air"],
       [:ch12_throne,        12, "The Falling Glass Arch"],
       [:ch12_ruin_ponr,     12, "The Unset Mind Plate"],
+      [:ch14_gate_order,    14, "Crownhaven's Gate Order"],        # a stand-in name, for Gemini (REVIEW 94 made it a question)
       [:ch18_front,         18, "The Glass Dunes Front"],
       [:ch18_fire,          18, "Around the Rimed Fire"],
       [:ch20_door,          20, "The Eighteenth Door"]

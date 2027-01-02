@@ -298,6 +298,7 @@ module Prismfall
       :ch10_standoff      => { :values => [:astrid, :hollis, :mediate], :once => true, :description => "Ch10: the Rimeholt border standoff" },
       :ch10_mila_split    => { :values => [:reid_returns, :save_frostwick, :stop_solis], :once => true, :description => "Ch10: Mila's split road" },
       :ch12_ruin_ponr     => { :values => [:canon, :ruin], :once => true, :description => "Ch12: the Ruin Route's point of no return" },
+      :ch14_gate_order    => { :values => [:warn_gravenmoor, :broadcast_mila, :seal_quiet], :once => true, :description => "Ch14: Crownhaven's standing order to blast the Gates - warn the square, wire it to Mila, or seal it" },
       :ch15_roman_deal    => { :values => [:clean, :backs_orin], :once => true, :description => "Ch15: Roman's clean deal (computed)" },
       :ch18_front         => { :values => [:hold_line, :push_through], :once => true, :description => "Ch18: the Bone-Carters' front" },
       :ch20_seat          => { :values => [:refuse, :accept], :once => true, :description => "Ch20: Orin's seat" },

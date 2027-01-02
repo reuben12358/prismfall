@@ -136,11 +136,12 @@ events:
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
       - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
-      - '\pf[HARLAN,angry]Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.'
-      - 'Champion Harlan: You bled the Tide Stone to feed Zenith''s first grid, and left Zygarde holding the seam!'
-      - '\pf[HARLAN,sad]Harlan: Twelve years my partner fed its cells into the seam so Antumbra wouldn''t tear open.'
-      - '\pf[ORIN,deadpan]Director Orin: Zenith''s clinics were freezing shut, Harlan. I chose living wards over a coastal relic.'
-      - '\pf[ORIN,neutral]Director Orin: You stitched my leak with your partner''s hide. I built a vessel to stop the bleeding.'
+      - if: pfm?(:rb_ch6_manifest_seen)
+        then: ['\pf[HARLAN,angry]Champion Harlan: Mirefen''s salvage slip matched my ledger from forty years ago, Orin. Your mark on Saltmere!']
+        else: ['\pf[HARLAN,angry]Champion Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.']
+      - 'Champion Harlan: Twelve years my Zygarde fed its cells into the seam, holding it shut after your leak!'
+      - '\pf[ORIN,deadpan]Director Orin: Harbour gossip under a cracking sky, Harlan? Look up at the glass, not forty-year ink.'
+      - '\pf[ORIN,neutral]Director Orin: Believe whatever ledger comforts you. I built a vessel to stop seven kingdoms freezing.'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
@@ -1208,11 +1209,12 @@ events:
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
       - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
-      - '\pf[HARLAN,angry]Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.'
-      - 'Champion Harlan: You bled the Tide Stone to feed Zenith''s first grid, and left Zygarde holding the seam!'
-      - '\pf[HARLAN,sad]Harlan: Twelve years my partner fed its cells into the seam so Antumbra wouldn''t tear open.'
-      - '\pf[ORIN,deadpan]Director Orin: Zenith''s clinics were freezing shut, Harlan. I chose living wards over a coastal relic.'
-      - '\pf[ORIN,neutral]Director Orin: You stitched my leak with your partner''s hide. I built a vessel to stop the bleeding.'
+      - if: pfm?(:rb_ch6_manifest_seen)
+        then: ['\pf[HARLAN,angry]Champion Harlan: Mirefen''s salvage slip matched my ledger from forty years ago, Orin. Your mark on Saltmere!']
+        else: ['\pf[HARLAN,angry]Champion Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.']
+      - 'Champion Harlan: Twelve years my Zygarde fed its cells into the seam, holding it shut after your leak!'
+      - '\pf[ORIN,deadpan]Director Orin: Harbour gossip under a cracking sky, Harlan? Look up at the glass, not forty-year ink.'
+      - '\pf[ORIN,neutral]Director Orin: Believe whatever ledger comforts you. I built a vessel to stop seven kingdoms freezing.'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
@@ -2261,11 +2263,12 @@ events:
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
       - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
-      - '\pf[HARLAN,angry]Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.'
-      - 'Champion Harlan: You bled the Tide Stone to feed Zenith''s first grid, and left Zygarde holding the seam!'
-      - '\pf[HARLAN,sad]Harlan: Twelve years my partner fed its cells into the seam so Antumbra wouldn''t tear open.'
-      - '\pf[ORIN,deadpan]Director Orin: Zenith''s clinics were freezing shut, Harlan. I chose living wards over a coastal relic.'
-      - '\pf[ORIN,neutral]Director Orin: You stitched my leak with your partner''s hide. I built a vessel to stop the bleeding.'
+      - if: pfm?(:rb_ch6_manifest_seen)
+        then: ['\pf[HARLAN,angry]Champion Harlan: Mirefen''s salvage slip matched my ledger from forty years ago, Orin. Your mark on Saltmere!']
+        else: ['\pf[HARLAN,angry]Champion Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.']
+      - 'Champion Harlan: Twelve years my Zygarde fed its cells into the seam, holding it shut after your leak!'
+      - '\pf[ORIN,deadpan]Director Orin: Harbour gossip under a cracking sky, Harlan? Look up at the glass, not forty-year ink.'
+      - '\pf[ORIN,neutral]Director Orin: Believe whatever ledger comforts you. I built a vessel to stop seven kingdoms freezing.'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
@@ -3315,11 +3318,12 @@ events:
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
       - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
-      - '\pf[HARLAN,angry]Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.'
-      - 'Champion Harlan: You bled the Tide Stone to feed Zenith''s first grid, and left Zygarde holding the seam!'
-      - '\pf[HARLAN,sad]Harlan: Twelve years my partner fed its cells into the seam so Antumbra wouldn''t tear open.'
-      - '\pf[ORIN,deadpan]Director Orin: Zenith''s clinics were freezing shut, Harlan. I chose living wards over a coastal relic.'
-      - '\pf[ORIN,neutral]Director Orin: You stitched my leak with your partner''s hide. I built a vessel to stop the bleeding.'
+      - if: pfm?(:rb_ch6_manifest_seen)
+        then: ['\pf[HARLAN,angry]Champion Harlan: Mirefen''s salvage slip matched my ledger from forty years ago, Orin. Your mark on Saltmere!']
+        else: ['\pf[HARLAN,angry]Champion Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.']
+      - 'Champion Harlan: Twelve years my Zygarde fed its cells into the seam, holding it shut after your leak!'
+      - '\pf[ORIN,deadpan]Director Orin: Harbour gossip under a cracking sky, Harlan? Look up at the glass, not forty-year ink.'
+      - '\pf[ORIN,neutral]Director Orin: Believe whatever ledger comforts you. I built a vessel to stop seven kingdoms freezing.'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}
@@ -4369,11 +4373,12 @@ events:
       - '\pf[ORIN,neutral]Director Orin: You kept the roof from caving in, Harlan. Nobody else in Velmora could have—that''s why I came alone.'
       - '\pf[ORIN,serious]Director Orin: Twelve years of watching the Plates bleed quieter every winter. You call that balance—I call it hospice care.'
       - '\pf[HARLAN,angry]Harlan: Draining outer towns, waking Kyogre under Lake Rime—that''s your damn cure, Orin?!'
-      - '\pf[HARLAN,angry]Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.'
-      - 'Champion Harlan: You bled the Tide Stone to feed Zenith''s first grid, and left Zygarde holding the seam!'
-      - '\pf[HARLAN,sad]Harlan: Twelve years my partner fed its cells into the seam so Antumbra wouldn''t tear open.'
-      - '\pf[ORIN,deadpan]Director Orin: Zenith''s clinics were freezing shut, Harlan. I chose living wards over a coastal relic.'
-      - '\pf[ORIN,neutral]Director Orin: You stitched my leak with your partner''s hide. I built a vessel to stop the bleeding.'
+      - if: pfm?(:rb_ch6_manifest_seen)
+        then: ['\pf[HARLAN,angry]Champion Harlan: Mirefen''s salvage slip matched my ledger from forty years ago, Orin. Your mark on Saltmere!']
+        else: ['\pf[HARLAN,angry]Champion Harlan: I pulled the sealed harbour ledger from forty years ago, Orin. Your initials on Saltmere.']
+      - 'Champion Harlan: Twelve years my Zygarde fed its cells into the seam, holding it shut after your leak!'
+      - '\pf[ORIN,deadpan]Director Orin: Harbour gossip under a cracking sky, Harlan? Look up at the glass, not forty-year ink.'
+      - '\pf[ORIN,neutral]Director Orin: Believe whatever ledger comforts you. I built a vessel to stop seven kingdoms freezing.'
       - '\pf[ORIN,neutral]Director Orin: A cage keeps people breathing until spring. Pride won''t warm a drowned harbour, old friend.'
       - '\pf[ORIN,serious]Director Orin: I didn''t walk up these glass stairs to win an argument. I came for the Mind Plate.'
       - {se: Anim/HyperBeam}

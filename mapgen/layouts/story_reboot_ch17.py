@@ -86,6 +86,18 @@ FAIRIES = ['RB Fairy %d (Great Tree)' % i for i in (1, 2, 3)]
 IC, STEPS = 'RB Ilana (Cloister)', ['RB Spilled Plate %d (Cloister)' % i for i in (1, 2, 3, 4)]
 
 
+# Orin's forty years, step 3 of 4 (PF-78, SCRIPTBOOK 2.3 as rewritten in REVIEW 94; Gemini's words): the proof, with his name on it. And the Gates' standing
+# order, which you found yourself in Gravenmoor if the hospice asked you what to do with it (:ch14_gate_order); a save from before that hears it here first.
+# One list: a line for this step is added here.
+ROOT_LOGS = [
+    P('CELESTINE', 'sad', "Gloaming's root-logs settle it. Saltmere's Tide Stone didn't fade forty years ago."),
+    N('Celestine', "The root-imprint holds Orin Vey's own seal, drawn dry to light Zenith's first winter grid."),
+    IF('Prismfall::Choices.get(:ch14_gate_order)',
+       [P('CELESTINE', 'deadpan', "And the standing order you found in Gravenmoor is real. Crownhaven will blast the Gates.")],
+       [P('CELESTINE', 'deadpan', "Worse, when Antumbra's seam frayed, Crownhaven wrote a standing order to blast the Gates.")]),
+]
+
+
 def gloaming():
     # The three Directorate men are in the clover before anybody has stood up. `ally`, `mon`: whoever takes the left flank
     # with Celestine (Tessa and her Corviknight, or Mila and her Frosmoth). They land in a row on the grass by the bench.
@@ -144,11 +156,7 @@ def gloaming():
         P('CELESTINE', 'neutral', "Our Pixie Plate has been drifting into sleep for a century—and not one branch of Gloamwood withered."),
         P('CELESTINE', 'happy', "Instead, the roots grew deeper to drink ordinary rain. The forest learned to breathe on its own."),
         P('CELESTINE', 'serious', "Director Orin treats Velmora like a frail child that must be chained to miracles or die. He is wrong."),
-        # and what the roots remember of him (PF-78, SCRIPTBOOK 2.3; Gemini's words)
-        P('CELESTINE', 'sad', "Gloaming's root-logs match Mirefen and Lucent. The Tide Stone didn't fade from age."),
-        N('Celestine', "Forty years ago, Orin drained it himself to feed Zenith's first winter grid."),
-        P('CELESTINE', 'deadpan', "When Antumbra's seam frayed from that pull, Crownhaven wrote a standing order."),
-        N('Celestine', "If cracks reach Elowen, they blast the Gates shut and bury everyone behind the glass."),
+        *ROOT_LOGS,
         P('CELESTINE', 'serious', "Return all seventeen Plates freely to Arceus, and the land softens gently across generations."),
         P('CELESTINE', 'neutral', "Nothing breaks overnight. Only cages break when they're pulled too tight."),
         S('pfm_set(:rb_ch17_proof_seen)'),
