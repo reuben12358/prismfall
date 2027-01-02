@@ -15,7 +15,7 @@
 #
 # It's about what you do, never who's on your team (Reuben, 2026-12-22). Losing is an ordinary loss, and they're still there.
 # LANDS says which roads belong to which Plate. No gyms (the Wardens' last stands are there), no story fights, nobody in a mirror.
-# Test: tools/harness/run_ruin_returns.rb. The lines are stand-ins for Gemini.
+# Test: tools/harness/run_ruin_returns.rb. Voiced by Gemini (PF-23).
 #===============================================================================
 module Prismfall
   module RuinReturns
@@ -45,101 +45,101 @@ module Prismfall
     #--- what they say -------------------------------------------------------------------------------------------------------
     # You've fought before
     AGAIN = {
-      nil      => ["You beat me right here, once. I told my neighbours about it. I was proud.",
-                   "I stopped telling people we met on this road.",
-                   "I gave you directions that day, didn't I? Keeps coming back to me.",
-                   "I've replayed that match a hundred times. Wish I'd lost it to somebody else.",
-                   "We shook hands right on this verge. Feels like a different lifetime.",
-                   "Figured you'd come back down this road eventually. Been waiting since Tuesday."],
+      nil      => ["You beat me right here, once. Told my neighbours all week. I was proud of it.",
+                   "Took your signed match-card off my wall the night Lucent's throne broke.",
+                   "I shared my canteen and showed you the dry crossing. Keeps coming back to me.",
+                   "Replayed our bout a hundred nights. Wish I'd lost my lead to anybody else.",
+                   "We shook hands on this verge like proper trainers. Feels a lifetime ago.",
+                   "Figured you'd cut back past this milepost. Been waiting here three mornings."],
       :kid     => ["Tell me it isn't true.",
-                   "You were my favourite Challenger. I kept your match stub.",
-                   "I trained every single morning after we battled. It was supposed to be for something good.",
-                   "Mum said I'm not allowed to talk to you. So this isn't talking."],
-      :crook   => ["Eleven houses I've lifted in my life. Never once took the lights off a town.",
-                   "There are rules. Even for our lot. Especially for our lot.",
-                   "I'd have fenced half of Crownhaven for you. Not what you took."],
-      :uniform => ["I'm off duty. Want that on the record. This one's personal.",
-                   "There's a bounty posted at the barracks. Didn't bother asking what it pays.",
-                   "Wore this coat to keep roads safe. Guess that starts right here."]
+                   "You were my favourite Challenger. I pinned your match stub over my bed.",
+                   "I trained every dawn after we battled. Thought I was catching up to a hero.",
+                   "Mum said I'm not allowed to talk to you. Good thing battling isn't talking."],
+      :crook   => ["Eleven locks I've cracked since Ironreach. Never once cut the heat off a town.",
+                   "Pick a pocket, fine. Strip a town's Plate? Even my crew spits on that.",
+                   "I'd have fenced half Crownhaven's silver for you. Not what you ripped loose."],
+      :uniform => ["Off shift. Left my insignia on the peg. Want that on the log before we start.",
+                   "Your face is pinned to every garrison board. Didn't bother asking what it pays.",
+                   "Swore to keep this highway open for wagons. Didn't figure I'd stop a Challenger."]
     }.freeze
     # You haven't
     FIRST = {
       nil      => ["So that's what you look like up close.",
-                   "Wasn't going to get off the fence. Then you came round the bend.",
+                   "Meant to bolt the shutters and let you pass. Then I saw you round the bend.",
                    "You don't know me. I'm nobody. I just live down this lane.",
-                   "Expected somebody taller for all the trouble you brought down on us."],
-      :kid     => ["You don't look so scary up close.",
-                   "I'm not stepping aside. You can walk through the ditch.",
-                   "My big sister said to run if I saw you. I'm staying."],
-      :crook   => ["I'm a professional, and take it from me, pulling that was low.",
-                   "Even the Sump Barons didn't sink that low, and I've worked for three of them."],
-      :uniform => ["Captain told us not to meet you solo. Left my radio at the gate.",
-                   "Nobody ordered me onto this road. That's why I'm standing in it."]
+                   "Pictured somebody taller for all the grief you dragged down on us."],
+      :kid     => ["Thought you'd look like a monster. You just look like a regular trainer.",
+                   "I'm not moving off the path. You can walk through the ditch.",
+                   "My big sister told me to bolt indoors if I saw you. I'm staying."],
+      :crook   => ["I lift purses for a living, pal, and even my gut turned hearing what you did.",
+                   "Worked for three Sump Barons down in Nadir. None of 'em sank as low as you."],
+      :uniform => ["Captain ordered no solo stops on you. Left my signal whistle at the post.",
+                   "Nobody wrote me orders for this stretch. That's why I'm holding it."]
     }.freeze
     # Whoever comes too, or the ones you haven't met: it's about home
     HOME = {
-      :MIND   => ["Nobody in Lucent has slept straight through since that night. You look rested enough.",
-                  "My aunt keeps asking me my name at breakfast. She knew it fine before you climbed that stair.",
-                  "Half the bell-clocks in the hill wards stopped on the same minute. Nobody can wind them back.",
-                  "The kids won't look into puddle water anymore. Tell me that's worth whatever you pocketed."],
-      :STONE  => ["Half of Cragholm sleeps out under canvas now. Nobody trusts a stone roof anymore.",
-                  "All we ever asked of that mountain was to hold still. Couldn't even leave us that.",
-                  "I hauled six neighbours out of the lower galleries. My arms remember how to lift.",
-                  "Every seam in the deep shaft groans when the wind shifts. That's your souvenir down here."],
-      :SPOOKY => ["My gran's in the Hospice. She used to hear Grandad on quiet nights. She liked it.",
-                  "Three hundred years they rested easy down there. You couldn't leave the dead alone?",
-                  "The brass bells in Gravenmoor don't ring in the wind anymore. Just hang dead.",
-                  "Old lanterns along the bone-road went cold all at once. Even the fog feels wrong now."],
-      :IRON   => ["My lad worked the night shift at Strade Works. There isn't a night shift anymore.",
-                  "You could always thaw your fingers in Cogsworth. Broke, lost, didn't matter. Not tonight.",
-                  "Four thousand folk clocked in at that foundry every dawn. Clocked. Past tense.",
-                  "The steam pipes went cold before supper. You can hear your own boots clear across the square."],
-      :DREAD  => ["Half of Underveil is hiding from somebody. Funny thing is, we'd have hidden you too.",
-                  "Four kids sharing one tallow stub. That's what supper looks like down in the tiers now.",
-                  "It was our dark. We knew every step and every corner in it until you tore the floor out.",
-                  "Even the Moon Market closed its shutters early. Takes a lot to scare Underveil off its stairs."],
-      :PIXIE  => ["That great tree was going to sleep on its own terms. You couldn't even let it have that.",
-                  "I keep telling the little ones the leaves are just late this year. They've stopped believing me.",
-                  "My mother planted half the spindle-wood along this road. Go on, ask me how it's holding up.",
-                  "Not a single lantern-moth came out at dusk. First time in my grandmother's memory."],
-      :DRACO  => ["The White Flame went out. It's never been out. Nobody down here knows what you do next.",
-                  "Both camps took their helmets off when the ridge went dark. Never thought I'd see that.",
-                  "Born and bred on the high pass, and this is the first winter that's ever scared me.",
-                  "Even the border hounds stopped barking at the Ashkaar pickets. Everybody's just watching the road."]
+      :MIND   => ["Nobody in Lucent has slept a full night since you cracked the throne. You look rested.",
+                  "My aunt asked my name twice at breakfast. Knew it fine before you climbed that stair.",
+                  "Half Lucent's glass bells cracked on the same chime. The ringers can't tune them back.",
+                  "Our kids won't look in puddle water anymore. Tell me it was worth what you pocketed."],
+      :STONE  => ["Half Cragholm sleeps under canvas in the canyon dust now. Nobody trusts a stone roof.",
+                  "All we asked of that crag was to hold still over the refugees. Couldn't leave us that.",
+                  "Hauled six neighbours out of Cragholm's lower galleries by hand. My arms remember.",
+                  "Every shale seam in Darkglass groans when the wind turns. That's what you left behind."],
+      :SPOOKY => ["My gran's in Lantern Hospice. She used to hear Grandad on quiet nights. She liked it.",
+                  "Three hundred years our dead rested easy in the Barrow. You couldn't leave them be?",
+                  "Gravenmoor's brass bells don't sway in the moor wind anymore. Just hang quiet as lead.",
+                  "Every paper lantern down the bone-road went cold at once. Even the peat fog tastes wrong."],
+      :IRON   => ["My lad pulled the night shift at Strade Works. There isn't a night shift anymore.",
+                  "Anyone could thaw frozen fingers at Cogsworth's grates. Broke, lost, no matter. Not now.",
+                  "Four thousand folk clocked in at that foundry every whistle. Clocked. Past tense.",
+                  "The steam pipes went cold before supper. You can hear your own boots across the yard."],
+      :DREAD  => ["Half Underveil is hiding from somebody. Funny part is, we'd have hidden you too.",
+                  "Four kids huddled over one tallow stub. That's supper down in the lantern tiers now.",
+                  "It was our dark. Knew every wet step down the tiers till you ripped the bottom out.",
+                  "Even the Moon Market barred its shutters. Takes a lot to clear Underveil off its stairs."],
+      :PIXIE  => ["That Great Tree was drifting to sleep on its own terms. Couldn't even grant it that.",
+                  "Keep telling the little ones the Bride Tree's bloom is late. They stopped believing me.",
+                  "My mother planted half the spindle-wood along this verge. Go on, ask how it's holding up.",
+                  "Not one lantern-moth lifted over Gloamwood at dusk. First time in my grandmother's life."],
+      :DRACO  => ["The White Flame went out. It's never been out. Nobody on these ridges knows what's next.",
+                  "Ashkaar and Isenmar both pulled their helms off when Wyrmrest went dark. Think on that.",
+                  "Born and raised on the high pass. First winter of my life the cold has made me flinch.",
+                  "Even the picket Houndour stopped snarling across the pass. Everyone's watching this road."]
     }.freeze
     # When what you were holding is theirs
     TOOK = {
-      nil    => ["That's mine now. Funny how quick you notice.",
-                 "Thanks. Our town's been running a little short lately.",
-                 "Weren't needing that, were you? Didn't think so.",
-                 "Oh, does losing what's yours sting a bit?"],
+      nil    => ["Mine now. Amazing how quick you notice when it's your pocket.",
+                 "Much obliged. Our town's been running a little short lately.",
+                 "Wasn't nailed down. Thought that meant it was fair game.",
+                 "Stings a bit when somebody helps themselves to yours, doesn't it?"],
       :kid   => ["You started taking things first!",
                  "Finders keepers. You taught us the rules.",
-                 "Hey, fair's fair!"],
-      :crook => ["Now THAT'S how you lift a pocket clean.",
-                 "Didn't feel a thing, did you? Amateur.",
-                 "Nice gear. Looks better on my side of the field."]
+                 "My turn to take something! Fair's fair!"],
+      :crook => ["Now THAT'S how you lift a pocket without wrecking a town.",
+                 "Didn't even feel the pinch, did you? Amateur.",
+                 "Sweet kit. Looks way better on my side of the chalk."]
     }.freeze
     # ... and it's something nobody would want
-    JUNK = ["What in Velmora is this?",
-            "...Oh, that's cheap even for you.",
-            "Who carries junk like this on purpose?",
-            "Tried to stick me with dead weight, did you?"].freeze
+    JUNK = ["What in Velmora is this? Did you pack garbage just for us?",
+            "...Oh, that's cheap even for you. Baiting folks with trash.",
+            "Who packs junk like this into a bout on purpose?",
+            "Cute trick. Even after robbing a continent, you fight dirty."].freeze
     # Beaten: in the battle, and on the way home
     LOSE = ["That's everything I had left. You'd know all about taking that.",
-            "There. Now you've cleaned me out too.",
-            "Never thought I'd beat you. Just wanted to make you look me in the face.",
-            "...At least I can tell the folks at home I stood in your way."].freeze
-    LOSE_KID = ["You didn't have to beat me that hard.",
-                "I'm telling everybody which way you went.",
-                "...I still don't regret trying."].freeze
-    HOMEWARD = ["Come on. Leave the gear. Let's head back.",
+            "There. Cleaned me out too. Satisfied?",
+            "Never figured I'd beat you. Just wanted to make you look me in the eye.",
+            "...At least my town won't say nobody stood in your way."].freeze
+    LOSE_KID = ["You didn't have to hit them that hard...",
+                "I'm telling everybody in town which way you went.",
+                "...My knees are shaking, and I still don't regret trying."].freeze
+    HOMEWARD = ["Come on. Leave the gear. Nothing left to guard out here.",
                 "The road's all yours. What's left of it.",
-                "Go on, then. Nobody else out here to slow you down.",
+                "Go on, then. Won't be anybody left on this mile to slow you down.",
                 "Don't say a word. Just keep walking."].freeze
-    HOMEWARD_KID = ["Come on... let's go back to town. I don't want to look at them anymore.",
-                    "You're not a real Champion. Come on, let's go home.",
-                    "Fine! Take the road! Nobody wants to play out here anyway!",
+    HOMEWARD_KID = ["Come on... back in your Ball. I don't want to look at them anymore.",
+                    "I used to want to be like you. Come on, let's go home.",
+                    "Keep the road. Nobody's coming out here to battle anymore anyway.",
                     "I'm going home. And I'm locking the gate behind me."].freeze
 
     # What nobody would want in their hands
