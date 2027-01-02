@@ -170,7 +170,7 @@ def couriers_girl():
 
 
 # ---- the friends --------------------------------------------------------------------------------------------------------
-def friend(who, name, at, d, cond_page, until, need, lines):
+def friend(who, name, at, d, cond_page, until, need, lines, gone=()):
     look = [IF('Prismfall::Tipping.count >= %d' % need, [{'selfswitch': ['A', True]}], [{'selfswitch': ['D', True]}])]
     var = cond_page['var']
     return ev('RB %s (notices)' % name, at,
@@ -179,6 +179,7 @@ def friend(who, name, at, d, cond_page, until, need, lines):
               page(lines + leave_scene_c(), who, d, cond={'self': 'A', 'var': var}),
               page([], cond={'self': 'D'}),
               page([], cond=ch(until)),
+              *[page([], cond=c) for c in gone],
               page([], cond={'self': 'C'}))
 
 
@@ -203,7 +204,8 @@ def roman():
     return friend('ROMAN', 'Roman', (24, 22), 'left', ch(12), 13, 3,
                   [P('ROMAN', 'deadpan', "Five Badges ago you were counting coins for Potions."),
                    N('Roman', "I know what a circuit purse pays, and I know what's on your shelf. I can add."),
-                   P('ROMAN', 'neutral', "I'm not asking. I just want you to know that I can add.")])
+                   P('ROMAN', 'neutral', "I'm not asking. I just want you to know that I can add.")],
+                  gone=[step('RB_CH12_STEP', 1)])                                    # by then he's in Lucent, at the foot of Ilsa's steps (story_reboot_ch12.py)
 
 
 # ---- 349: the Veiled Throne ----------------------------------------------------------------------------------------------

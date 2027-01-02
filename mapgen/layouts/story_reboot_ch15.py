@@ -30,8 +30,15 @@ from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, stri
 TAG = 'reboot_ch15'
 STEP = 'RB_CH15_STEP'
 NAMES.update({'ROMAN': 'Roman', 'HOLLIS': 'Commander Hollis', 'ORIN': 'Director Orin', 'MAGNUS': 'Magnus',
-              'SOLIS': 'Dr. Solis'})
+              'SOLIS': 'Dr. Solis', 'MILA': 'Mila'})
 RUIN = 'Prismfall::Tallies.ruin?'
+
+
+# For whoever draws this map: who stands where, what they walk over, and the squares that start the scene. Nobody may be able to get from `start` to
+# `goal` without stepping on one of those. story_zzz_sightings.py --squares reads this table.
+WORKS = {'map': 400, 'mila': (66, 35), 'trigger': [(63, 36), (68, 35), (68, 36), (68, 37), (67, 38)],                            # a ring round the squares Roman's scene starts on
+         'shut': [(63, 34), (64, 34), (68, 34), (63, 35)],                        # his barricades and the Foundry Stoker, who close the rest of it
+         'walked': [(67, 35), (67, 36), (67, 37), (68, 38), (68, 39), (68, 40)], 'start': [(52, 34), (71, 46), (62, 28)], 'goal': (66, 36)}
 
 
 def SETV(n): return {'var': [STEP, n]}
@@ -129,12 +136,33 @@ def cogsworth():
     t = strips('RB Strade Works gate', [(x, 36) for x in (64, 65, 66, 67)], CH15, scene)
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
+    # Before you get to him somebody else has: Mila, about Frostwick's coal (PF-79, SCRIPTBOOK 4.5; the words are Gemini's). It starts one step outside
+    # the squares his own scene starts on, from whichever side you come. WORKS has the squares.
+    MIL = 'RB Mila (Strade gate)'
+    coal = [IF('$game_variables[164] == 0 && !%s && !pfm?(:rb_ch15_mila_coal)' % RUIN, [
+        S('pfm_set(:rb_ch15_mila_coal)'), S('pbTurnTowardEvent($game_player, pfm_event("%s"))' % MIL),
+        SE('Player jump'), MV(MIL, [{'jump': [0, 0]}]),
+        P('MILA', 'angry', "Three coal barges rerouted off Frostwick's winter line straight into Strade Works!"),
+        P('ROMAN', 'deadpan', "Magnus runs ten thousand looms on coal tonnage, Mila. Not on Frostwick's complaints."),
+        SE('Anim/metal'), MV(MIL, [{'jump': [0, 0]}]),
+        P('MILA', 'angry', "And Orin's Crucible eats the overflow! People freeze while you tally boiler margins!"),
+        MV(GATE_ROMAN, ['face_player']), {'wait': 6},
+        P('ROMAN', 'smug', "Save the speech for the Drafting Vault. \\PN's the one who gets to test my math."),
+        MV(MIL, ['face_player']), {'wait': 6},
+        P('MILA', 'serious', "Watch him up there, \\PN. He looks two steps away from taking Orin's brass chair."),
+        P('MILA', 'neutral', "I'm taking the lift down to Underveil to warn Nadir's docks before the grid spikes!"),
+        MV(MIL, ['through_on', {'speed': 4}, 'right', 'down 3', 'right', 'down 2', {'opacity': 0}]), MV(GATE_ROMAN, ['turn_down']),
+        S('$game_map.need_refresh = true'),
+    ])]
+    row = strips('RB Strade Works forecourt', WORKS['trigger'], CH15, coal)
+    for e in row: e['pages'].append(page([], cond=AT(1), through=True))
+    row.append(prop(MIL[3:], WORKS['mila'], CH15, AT(1), 'MILA', 'up', only=NOT_RUIN + ' && !map_flag(:rb_ch15_mila_coal)'))
     irons = [ev('RB Barricade %d' % (i + 1), at, page([]), page([], 'pf_barricade_grille', 'left' if i % 2 else 'down', cond=CH15, step=bool(i % 2)),
                 page(HIDE, cond=AT(1))) for i, at in enumerate(GRILLES)]
     return [
         ev(GATE_ROMAN, (66, 34), page([]), page(scene, 'ROMAN', 'down', cond=CH15), page(HIDE, cond=AT(1))),
         prop('Hollis (Strade gate)', (67, 34), CH15, AT(1), 'HOLLIS', opacity=0),
-    ] + irons + t
+    ] + irons + t + row
 
 
 # ---- 405: Strade Works - Drafting Vault — Roman POV (Scene 15.2) ----------------------------------------------------

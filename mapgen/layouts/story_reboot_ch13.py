@@ -27,8 +27,14 @@ from story_reboot_ch1 import P, N, S, IF, CH, MV, SE, HIDE, BACK, page, ev, stri
 
 TAG = 'reboot_ch13'
 STEP = 'RB_CH13_STEP'
-NAMES.update({'BASTIAN': 'Bastian', 'ILANA': 'Ilana', 'REID': 'Reid'})
+NAMES.update({'BASTIAN': 'Bastian', 'ILANA': 'Ilana', 'REID': 'Reid', 'TESSA': 'Tessa'})
 RUIN = 'Prismfall::Tallies.ruin?'
+
+
+# For whoever draws this map: who stands where, what they walk over, and the squares that start the scene. Nobody may be able to get from `start` to
+# `goal` without stepping on one of those. story_zzz_sightings.py --squares reads this table.
+GALLERY = {'map': 363, 'tessa': (24, 21), 'you': (24, 20), 'trigger': [(x, 20) for x in range(21, 28)],                          # the way down, under the landing
+           'walked': [(24, 21), (25, 21)] + [(26, y) for y in range(17, 22)] + [(x, 17) for x in range(26, 31)], 'start': [(24, 9)], 'goal': (39, 45)}
 
 
 def SETV(n): return {'var': [STEP, n]}
@@ -167,6 +173,30 @@ def lift_galleries():
         extra(NEW1[3:], (23, 7), 'NPC 17', 'down', CH13, AT(1)),
         extra(NEW2[3:], (25, 7), 'NPC 14', 'down', CH13, AT(1)),
     ]
+    # Tessa, in the gallery under the landing, with something she copied off a mule (PF-79, SCRIPTBOOK 4.4; the words are Gemini's). Everybody bound for
+    # Darkglass goes down past her: GALLERY has the squares.
+    TES = 'RB Tessa (Lifts)'
+
+    def manifests(came_down): return [IF('$game_variables[162] >= 1 && !%s && !pfm?(:rb_ch13_tessa)' % RUIN, [
+        S('pfm_set(:rb_ch13_tessa)'), *(WALK(*GALLERY['you'], 'down', first='x') if came_down else []), TURN(TES, 'face_player'), {'wait': 6},
+        IF('Prismfall::Tallies.tessa_splits?', [
+            P('TESSA', 'deadpan', "Don't get excited, \\PN. I followed Orin's drill crates down Spinefall, not you."),
+        ], [
+            P('TESSA', 'happy', "Good, you made it out of Lucent in one piece. Bastian's lifts are packed solid."),
+        ]),
+        SE('GUI summary change page'), {'wait': 8},
+        P('TESSA', 'neutral', "I copied two Directorate bore manifests off a freight mule outside the west shaft."),
+        P('TESSA', 'angry', "Ilana's crews aren't stopping at Darkglass. Half those crates were stamped Gravenmoor."),
+        P('TESSA', 'deadpan', "That's Ysolde's hospice road behind Antumbra's gate. Sick beds right over a Plate."),
+        TURN(TES, 'left'), {'wait': 10}, TURN(TES, 'face_player'),
+        P('TESSA', 'neutral', "You handle Bastian's seam down here. I'm going on ahead to beat their scouts there."),
+        P('TESSA', 'smug', "Try not to bring the ceiling down on yourself before you reach Lantern Hospice."),
+        MV(TES, ['through_on', {'speed': 4}, 'right 2', 'up 4', 'right 4', {'opacity': 0}]),
+        S('$game_map.need_refresh = true'),
+    ])]
+    way_down = strips('RB Gallery way down', GALLERY['trigger'], AT(1), manifests(True))
+    for e in way_down: e['pages'].append(page([], cond=AT(3), through=True))
+    way_down.append(extra(TES[3:], GALLERY['tessa'], 'TESSA', 'up', AT(1), AT(3), cond='choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch13_tessa)', hidden=False, through=False, cmds=manifests(False)))
     t = strips('RB Lift landing', [(x, 9) for x in (23, 24, 25)], CH13, scene)
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
@@ -177,7 +207,7 @@ def lift_galleries():
            page(wait_gym, 'BASTIAN', 'right', cond=AT(1)),
            page(bells, 'BASTIAN', 'right', cond=AT(2)),
            page(HIDE, cond=AT(3))),
-    ] + t + crowd
+    ] + t + crowd + way_down
 
 
 # ---- 785: Darkglass Mine B1F: Ilana's raid, and Groudon (Scene 13.2) --------------------------------------------------

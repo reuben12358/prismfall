@@ -3583,3 +3583,759 @@ events:
     cond:
       var: [STORY_CHAPTER, 4]
   story: sightings
+- type: event
+  name: RB Reid (Ebbmouth quay)
+  at: [24, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch3_reid_quay)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: REID, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH3_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 4]
+  story: reboot_ch3
+- type: event
+  name: RB Mila (Ebbmouth quay)
+  at: [23, 34]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch3_reid_quay)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: MILA, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH3_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 4]
+  story: reboot_ch3
+- type: event
+  name: RB Ebbmouth pier end 1
+  at: [25, 37]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[152] == 3 && !pfm?(:rb_ch3_reid_quay)
+      then:
+      - {script: 'pfm_set(:rb_ch3_reid_quay)'}
+      - {se: Anim/Knock}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - wait 6
+          - {opacity: 255}
+          - {speed: 4}
+          - down 3
+          - {speed: 3}
+          - face_player
+          wait: false
+      - {wait: 8}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Ebbmouth quay)"))'}
+      - {wait: 6}
+      - {se: Player bump}
+      - {waitmove: true}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Reid (Ebbmouth quay), 3]
+      - {wait: 6}
+      - '\pf[REID,blush]Reid: Those pilings were slick! Wait, you''re the girl who cleared Rimewood''s drift with \PN?'
+      - '\pf[MILA,happy]Mila: Mila, Frostwick waystation. And yeah, I''m running the Festival circuit too.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[REID,happy]Reid: Good, more real competition! Race you both past Marisol and straight to Lumen''s grid!'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 4]
+    through: true
+  story: reboot_ch3
+- type: event
+  name: RB Ebbmouth pier end 2
+  at: [25, 38]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[152] == 3 && !pfm?(:rb_ch3_reid_quay)
+      then:
+      - {script: 'pfm_set(:rb_ch3_reid_quay)'}
+      - {se: Anim/Knock}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - wait 6
+          - {opacity: 255}
+          - {speed: 4}
+          - down 3
+          - {speed: 3}
+          - face_player
+          wait: false
+      - {wait: 8}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Ebbmouth quay)"))'}
+      - {wait: 6}
+      - {se: Player bump}
+      - {waitmove: true}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Reid (Ebbmouth quay), 3]
+      - {wait: 6}
+      - '\pf[REID,blush]Reid: Those pilings were slick! Wait, you''re the girl who cleared Rimewood''s drift with \PN?'
+      - '\pf[MILA,happy]Mila: Mila, Frostwick waystation. And yeah, I''m running the Festival circuit too.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[REID,happy]Reid: Good, more real competition! Race you both past Marisol and straight to Lumen''s grid!'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 4]
+    through: true
+  story: reboot_ch3
+- type: event
+  name: RB Ebbmouth pier end 3
+  at: [25, 39]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[152] == 3 && !pfm?(:rb_ch3_reid_quay)
+      then:
+      - {script: 'pfm_set(:rb_ch3_reid_quay)'}
+      - {se: Anim/Knock}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - wait 6
+          - {opacity: 255}
+          - {speed: 4}
+          - down 3
+          - {speed: 3}
+          - face_player
+          wait: false
+      - {wait: 8}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Ebbmouth quay)"))'}
+      - {wait: 6}
+      - {se: Player bump}
+      - {waitmove: true}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Reid (Ebbmouth quay), 3]
+      - {wait: 6}
+      - '\pf[REID,blush]Reid: Those pilings were slick! Wait, you''re the girl who cleared Rimewood''s drift with \PN?'
+      - '\pf[MILA,happy]Mila: Mila, Frostwick waystation. And yeah, I''m running the Festival circuit too.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[REID,happy]Reid: Good, more real competition! Race you both past Marisol and straight to Lumen''s grid!'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 4]
+    through: true
+  story: reboot_ch3
+- type: event
+  name: RB Ebbmouth pier end 4
+  at: [25, 40]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[152] == 3 && !pfm?(:rb_ch3_reid_quay)
+      then:
+      - {script: 'pfm_set(:rb_ch3_reid_quay)'}
+      - {se: Anim/Knock}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - wait 6
+          - {opacity: 255}
+          - {speed: 4}
+          - down 3
+          - {speed: 3}
+          - face_player
+          wait: false
+      - {wait: 8}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Ebbmouth quay)"))'}
+      - {wait: 6}
+      - {se: Player bump}
+      - {waitmove: true}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Reid (Ebbmouth quay), 3]
+      - {wait: 6}
+      - '\pf[REID,blush]Reid: Those pilings were slick! Wait, you''re the girl who cleared Rimewood''s drift with \PN?'
+      - '\pf[MILA,happy]Mila: Mila, Frostwick waystation. And yeah, I''m running the Festival circuit too.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[REID,happy]Reid: Good, more real competition! Race you both past Marisol and straight to Lumen''s grid!'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 4]
+    through: true
+  story: reboot_ch3
+- type: event
+  name: RB Ebbmouth pier end 5
+  at: [25, 41]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[152] == 3 && !pfm?(:rb_ch3_reid_quay)
+      then:
+      - {script: 'pfm_set(:rb_ch3_reid_quay)'}
+      - {se: Anim/Knock}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - wait 6
+          - {opacity: 255}
+          - {speed: 4}
+          - down 3
+          - {speed: 3}
+          - face_player
+          wait: false
+      - {wait: 8}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Ebbmouth quay)"))'}
+      - {wait: 6}
+      - {se: Player bump}
+      - {waitmove: true}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Reid (Ebbmouth quay), 3]
+      - {wait: 6}
+      - '\pf[REID,blush]Reid: Those pilings were slick! Wait, you''re the girl who cleared Rimewood''s drift with \PN?'
+      - '\pf[MILA,happy]Mila: Mila, Frostwick waystation. And yeah, I''m running the Festival circuit too.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[REID,happy]Reid: Good, more real competition! Race you both past Marisol and straight to Lumen''s grid!'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 4]
+    through: true
+  story: reboot_ch3
+- type: event
+  name: RB Ebbmouth pier end 6
+  at: [25, 42]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[152] == 3 && !pfm?(:rb_ch3_reid_quay)
+      then:
+      - {script: 'pfm_set(:rb_ch3_reid_quay)'}
+      - {se: Anim/Knock}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - wait 6
+          - {opacity: 255}
+          - {speed: 4}
+          - down 3
+          - {speed: 3}
+          - face_player
+          wait: false
+      - {wait: 8}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Ebbmouth quay)"))'}
+      - {wait: 6}
+      - {se: Player bump}
+      - {waitmove: true}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Reid (Ebbmouth quay), 3]
+      - {wait: 6}
+      - '\pf[REID,blush]Reid: Those pilings were slick! Wait, you''re the girl who cleared Rimewood''s drift with \PN?'
+      - '\pf[MILA,happy]Mila: Mila, Frostwick waystation. And yeah, I''m running the Festival circuit too.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[REID,happy]Reid: Good, more real competition! Race you both past Marisol and straight to Lumen''s grid!'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 4]
+    through: true
+  story: reboot_ch3
+- type: event
+  name: RB Ebbmouth pier end 7
+  at: [25, 44]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[152] == 3 && !pfm?(:rb_ch3_reid_quay)
+      then:
+      - {script: 'pfm_set(:rb_ch3_reid_quay)'}
+      - {se: Anim/Knock}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - {opacity: 255}
+          - {speed: 5}
+          - down 4
+          - jump: [0, 0]
+          - {speed: 3}
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - wait 6
+          - {opacity: 255}
+          - {speed: 4}
+          - down 3
+          - {speed: 3}
+          - face_player
+          wait: false
+      - {wait: 8}
+      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Reid (Ebbmouth quay)"))'}
+      - {wait: 6}
+      - {se: Player bump}
+      - {waitmove: true}
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_right]
+          wait: true
+      - anim: [RB Reid (Ebbmouth quay), 3]
+      - {wait: 6}
+      - '\pf[REID,blush]Reid: Those pilings were slick! Wait, you''re the girl who cleared Rimewood''s drift with \PN?'
+      - '\pf[MILA,happy]Mila: Mila, Frostwick waystation. And yeah, I''m running the Festival circuit too.'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - jump: [0, 0]
+          - face_player
+          wait: true
+      - '\pf[REID,happy]Reid: Good, more real competition! Race you both past Marisol and straight to Lumen''s grid!'
+      - move:
+          who: RB Reid (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 5}
+          - up 5
+          - {opacity: 0}
+          wait: false
+      - {wait: 6}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [turn_up]
+          wait: true
+      - {wait: 8}
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route: [face_player]
+          wait: true
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
+      - move:
+          who: RB Mila (Ebbmouth quay)
+          route:
+          - through_on
+          - {speed: 4}
+          - up 5
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH3_STEP, 4]
+    through: true
+  story: reboot_ch3

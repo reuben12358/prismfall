@@ -2036,3 +2036,473 @@ events:
     commands:
     - {text: 'Dr. Valeska: Whatever sleeps inside the old metal vault, its alloy doesn''t match a single smelt in Cindervault''s books.'}
   story: glass_horizon_road_trainers
+- type: event
+  name: RB Forge stair 1
+  at: [25, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[156] == 1 && !pfm?(:rb_ch7_mila_run)
+      then:
+      - {script: 'pfm_set(:rb_ch7_mila_run)'}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - {script: '# walk 27 32 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 27).abs.times { r.push((px > 27) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 32).abs.times { r.push((py > 32) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {waitmove: true}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - '\pf[MILA,happy]Mila: \PN! Good timing. Gran sent me down for winter lamp-oil before the passes freeze.'
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_up]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,sad]Mila: Funny thing: I passed Reid stomping out the west gate toward the Ashmarch alone.'
+      - '\pf[MILA,serious]Mila: Looked furious after Lumen. Told me he didn''t need backup and wouldn''t take hot tea.'
+      - {se: Anim/Fire1}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,angry]Mila: Ashkaar''s forge-smoke smells ugly tonight, \PN. Daro''s crew isn''t done out there.'
+      - '\pf[MILA,neutral]Mila: I have to get this oil cart on the road before dark, or Frostwick''s stoves run dry.'
+      - '\pf[MILA,serious]Mila: Take Brann''s match quick, then watch Reid''s back. He walks too fast when he''s hurt.'
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 5
+          - left 2
+          - turn_left
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+    through: true
+  story: reboot_ch7
+- type: event
+  name: RB Forge stair 2
+  at: [26, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[156] == 1 && !pfm?(:rb_ch7_mila_run)
+      then:
+      - {script: 'pfm_set(:rb_ch7_mila_run)'}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - {script: '# walk 27 32 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 27).abs.times { r.push((px > 27) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 32).abs.times { r.push((py > 32) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {waitmove: true}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - '\pf[MILA,happy]Mila: \PN! Good timing. Gran sent me down for winter lamp-oil before the passes freeze.'
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_up]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,sad]Mila: Funny thing: I passed Reid stomping out the west gate toward the Ashmarch alone.'
+      - '\pf[MILA,serious]Mila: Looked furious after Lumen. Told me he didn''t need backup and wouldn''t take hot tea.'
+      - {se: Anim/Fire1}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,angry]Mila: Ashkaar''s forge-smoke smells ugly tonight, \PN. Daro''s crew isn''t done out there.'
+      - '\pf[MILA,neutral]Mila: I have to get this oil cart on the road before dark, or Frostwick''s stoves run dry.'
+      - '\pf[MILA,serious]Mila: Take Brann''s match quick, then watch Reid''s back. He walks too fast when he''s hurt.'
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 5
+          - left 2
+          - turn_left
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+    through: true
+  story: reboot_ch7
+- type: event
+  name: RB Forge stair 3
+  at: [27, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[156] == 1 && !pfm?(:rb_ch7_mila_run)
+      then:
+      - {script: 'pfm_set(:rb_ch7_mila_run)'}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - {script: '# walk 27 32 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 27).abs.times { r.push((px > 27) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 32).abs.times { r.push((py > 32) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {waitmove: true}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - '\pf[MILA,happy]Mila: \PN! Good timing. Gran sent me down for winter lamp-oil before the passes freeze.'
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_up]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,sad]Mila: Funny thing: I passed Reid stomping out the west gate toward the Ashmarch alone.'
+      - '\pf[MILA,serious]Mila: Looked furious after Lumen. Told me he didn''t need backup and wouldn''t take hot tea.'
+      - {se: Anim/Fire1}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,angry]Mila: Ashkaar''s forge-smoke smells ugly tonight, \PN. Daro''s crew isn''t done out there.'
+      - '\pf[MILA,neutral]Mila: I have to get this oil cart on the road before dark, or Frostwick''s stoves run dry.'
+      - '\pf[MILA,serious]Mila: Take Brann''s match quick, then watch Reid''s back. He walks too fast when he''s hurt.'
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 5
+          - left 2
+          - turn_left
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+    through: true
+  story: reboot_ch7
+- type: event
+  name: RB Forge stair 4
+  at: [28, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[156] == 1 && !pfm?(:rb_ch7_mila_run)
+      then:
+      - {script: 'pfm_set(:rb_ch7_mila_run)'}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - {script: '# walk 27 32 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 27).abs.times { r.push((px > 27) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 32).abs.times { r.push((py > 32) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {waitmove: true}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - '\pf[MILA,happy]Mila: \PN! Good timing. Gran sent me down for winter lamp-oil before the passes freeze.'
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_up]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,sad]Mila: Funny thing: I passed Reid stomping out the west gate toward the Ashmarch alone.'
+      - '\pf[MILA,serious]Mila: Looked furious after Lumen. Told me he didn''t need backup and wouldn''t take hot tea.'
+      - {se: Anim/Fire1}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,angry]Mila: Ashkaar''s forge-smoke smells ugly tonight, \PN. Daro''s crew isn''t done out there.'
+      - '\pf[MILA,neutral]Mila: I have to get this oil cart on the road before dark, or Frostwick''s stoves run dry.'
+      - '\pf[MILA,serious]Mila: Take Brann''s match quick, then watch Reid''s back. He walks too fast when he''s hurt.'
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 5
+          - left 2
+          - turn_left
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+    through: true
+  story: reboot_ch7
+- type: event
+  name: RB Forge stair 5
+  at: [29, 32]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[156] == 1 && !pfm?(:rb_ch7_mila_run)
+      then:
+      - {script: 'pfm_set(:rb_ch7_mila_run)'}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - {opacity: 255}
+          - {speed: 4}
+          - down 4
+          - {speed: 3}
+          wait: false
+      - {script: '# walk 27 32 up x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 27).abs.times { r.push((px > 27) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 32).abs.times { r.push((py > 32) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
+      - {waitmove: true}
+      - {waitmove: true}
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - '\pf[MILA,happy]Mila: \PN! Good timing. Gran sent me down for winter lamp-oil before the passes freeze.'
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_up]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,sad]Mila: Funny thing: I passed Reid stomping out the west gate toward the Ashmarch alone.'
+      - '\pf[MILA,serious]Mila: Looked furious after Lumen. Told me he didn''t need backup and wouldn''t take hot tea.'
+      - {se: Anim/Fire1}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_right]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Mila (Forge stair)
+          route: [turn_down]
+          wait: true
+      - '\pf[MILA,angry]Mila: Ashkaar''s forge-smoke smells ugly tonight, \PN. Daro''s crew isn''t done out there.'
+      - '\pf[MILA,neutral]Mila: I have to get this oil cart on the road before dark, or Frostwick''s stoves run dry.'
+      - '\pf[MILA,serious]Mila: Take Brann''s match quick, then watch Reid''s back. He walks too fast when he''s hurt.'
+      - move:
+          who: RB Mila (Forge stair)
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down 5
+          - left 2
+          - turn_left
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+    through: true
+  story: reboot_ch7
+- type: event
+  name: RB Mila (Forge stair)
+  at: [27, 27]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch7_mila_run)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: MILA, dir: down, opacity: 0}
+    cond:
+      var: [RB_CH7_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7
+- type: event
+  name: RB Mila (oil cart)
+  at: [26, 36]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: map_flag(:rb_ch7_mila_run)'}
+    - move:
+        who: self
+        route: [face_player]
+        wait: true
+    - '\pf[MILA,serious]Mila: Take Brann''s match quick, then watch Reid''s back. He walks too fast when he''s hurt.'
+    - move:
+        who: self
+        route: [turn_left]
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: MILA, dir: left}
+    cond:
+      var: [RB_CH7_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH7_STEP, 2]
+  story: reboot_ch7

@@ -842,6 +842,80 @@ begin
   fresh({ :ch12_ruin_ponr => :ruin }, 102 => 14, 163 => 0); one = words(play(380, "RB Hospice door (barred)"))
   check("and through the barred door you hear about the seam and the Gates all the same", one.include?("fed cells into the seam") && one.include?("standing order is to blast the Gates shut") && $game_variables[163] == 1, one[0, 200])
 
+  puts "== PF-79: a second friend in Chapters 3, 7, 12, 13 and 15 (REVIEW 93)"
+  who_said = lambda { |r| r.said.map { |t| t[/\A(?:\\pf\[[^\]]*\])?([A-Z][\w. -]+): /, 1] }.compact.uniq }
+  { "RB Ebbmouth pier end 2" => [160, { 102 => 3, 152 => 3 }, [{ 102 => 3, 152 => 2 }, { 102 => 4, 152 => 4 }], :rb_ch3_reid_quay, "you're the girl who cleared Rimewood's drift", %w[Reid Mila]],
+    "RB Forge stair 3" => [240, { 102 => 7, 156 => 1 }, [{ 102 => 7, 156 => 0 }, { 102 => 8, 156 => 2 }], :rb_ch7_mila_run, "stomping out the west gate toward the Ashmarch", %w[Mila]],
+    "RB Gym steps 2" => [340, { 102 => 12, 161 => 1 }, [{ 102 => 12, 161 => 0 }, { 102 => 13, 161 => 2 }], :rb_ch12_roman_lucent, "Mila already bolted up the steps behind Harlan", %w[Roman]],
+    "RB Gallery way down 4" => [363, { 102 => 13, 162 => 1 }, [{ 102 => 13, 162 => 0 }, { 102 => 14, 162 => 3 }], :rb_ch13_tessa, "Half those crates were stamped Gravenmoor", %w[Tessa]],
+    "RB Strade Works forecourt 2" => [400, { 102 => 15, 164 => 0 }, [{ 102 => 14, 163 => 3 }, { 102 => 15, 164 => 1 }], :rb_ch15_mila_coal, "eats the overflow", %w[Mila Roman]] }.each do |strip, (map, now, never, flag, say, cast)|
+    off = never.map { |v| pfm_set(flag, nil); tell.call({ :ch12_ruin_ponr => :canon }, v, map, strip).said }
+    pfm_set(flag, nil)
+    one = tell.call({ :ch12_ruin_ponr => :canon }, now, map, strip); two = play(map, strip)
+    check("#{map}: #{cast.join(' and ')}, once, and only then", words(one).include?(say) && who_said.call(one).sort == cast.sort && two.said.empty? && off.all?(&:empty?), [who_said.call(one), two.said.length, off.map(&:length)].inspect)
+    pfm_set(flag, nil)
+    next if map < 363
+    check("  and not on Ruin", tell.call({ :ch12_ruin_ponr => :ruin }, now, map, strip).said.empty?)
+  end
+  pfm_set(:rb_ch7_mila_run, true); fresh({}, 102 => 7, 156 => 1)
+  check("Mila's by the oil cart after that", words(play(240, "RB Mila (oil cart)")).include?("He walks too fast when he's hurt"))
+  two = [["RB Roman (Lucent)", 340, { 102 => 12, 161 => 1 }, :rb_ch12_roman_lucent, "ugly bill"], ["RB Tessa (Lifts)", 363, { 102 => 13, 162 => 2 }, :rb_ch13_tessa, "Lantern Hospice"]].map { |n, m, v, f, say| pfm_set(f, nil); words(tell.call({}, v, m, n)).include?(say) }
+  check("Roman and Tessa say it to somebody who comes at them the other way, too", two.all?, two.inspect)
+  cold = [{ :ch8_reids_bridge => :cover }, { :ch8_reids_bridge => :turn_in }].map { |h| pfm_set(:rb_ch13_tessa, nil); words(tell.call(h, { 102 => 13, 162 => 1 }, 363, "RB Gallery way down 1")) }
+  check("Tessa in the lifts knows whether she's still with you", cold[0].include?("not you") && !cold[0].include?("in one piece") && cold[1].include?("in one piece") && !cold[1].include?("not you"), cold.map { |t| t[0, 90] }.inspect)
+
+  puts "== PF-79: the Festival's eve (REVIEW 93)"
+  EVE = %i[rb_ch19_landing rb_ch19_steps rb_ch19_huddle rb_ch19_eve rb_ch19_opening_bell rb_ch19_final_breath rb_ch18_fire_defied].freeze
+  eve = lambda do |held, step, map, name, foes = nil|
+    EVE.each { |f| pfm_set(f, nil) }
+    fresh({ :ch12_ruin_ponr => :canon }.merge(held), 102 => 19, 168 => step)
+    Prismfall.state.narrative[:festival_web] = web.make.merge(:foes => foes, :why => {}) if foes
+    play(map, name)
+  end
+  roads = { "Reid's with you" => [{ :ch8_reids_bridge => :let_cross, :ch15_roman_deal => :backs_orin }, "Reid", "Roman"],
+            "you turned Reid in, and Roman told Orin no" => [{ :ch8_reids_bridge => :turn_in, :ch15_roman_deal => :clean }, "Roman", "Reid"],
+            "you turned Reid in, and Roman took the chair" => [{ :ch8_reids_bridge => :turn_in, :ch15_roman_deal => :backs_orin }, nil, nil] }
+  roads.each do |what, (held, there, away)|
+    [[893, "RB Coronation landing 3", 0], [495, "RB Plaza stair 3", 1], [495, "RB Plaza from the Close 1", 1]].each do |map, strip, step|
+      r = eve.call(held, step, map, strip); cast = who_said.call(r); again = play(map, strip)
+      check("#{strip}: #{what}", cast.include?("Mila") && (there ? cast.include?(there) && !cast.include?(away) : (cast & %w[Reid Roman]).empty?) && (map == 893 || (cast & %w[Juno Tessa]).length == 2) && again.said.empty? && r.said.length >= 8,
+            [cast, r.said.length, again.said.length].inspect)
+      page = %w[Reid Roman].map { |n| e = "RB #{n} (#{map == 893 ? 'Landing' : 'Plaza steps'})"; Prismfall::Conditions.evaluate(iv(iv(find(map, e), :@pages)[1], :@list).map { |c| iv(c, :@parameters)[0].to_s }.find { |t| t.start_with?("Condition: ") }.sub("Condition: ", "").sub(/ && !map_flag\(:\w+\)/, "")) }
+      check("  and that's who is standing there", page == %w[Reid Roman].map { |n| n == there }, page.inspect)
+    end
+  end
+  bell = /cowbell|rye|flour-sack|every bell|Frostwick is already|B-flat|roof! Leave/
+  storm = [:save_frostwick, :stop_solis].map do |v|
+    held = { :ch10_mila_split => v, :ch8_reids_bridge => :let_cross }
+    [eve.call(held, 0, 893, "RB Coronation landing 1"), eve.call(held, 1, 893, "RB Juno (Coronation steps)"), eve.call(held, 1, 495, "RB Plaza stair 1"), eve.call(held, 4, 491, "RB Festival ring 1", %i[DORIAN TAMSIN ROOK NYX])].map { |r| words(r) =~ bell ? true : false }
+  end
+  check("nobody jokes about Gran's bells and bread if you left Frostwick to the storm", storm == [[true] * 4, [false] * 4], storm.inspect)
+  split = [{ :ch8_reids_bridge => :cover }, { :ch8_reids_bridge => :let_cross }].map { |h| [words(eve.call(h, 1, 893, "RB Tessa (Coronation steps)")), words(eve.call(h, 1, 495, "RB Plaza stair 4"))] }
+  check("Tessa on the eve knows whose side she's on", split[0][0].include?("Don't grin at me") && split[0][1].include?("We aren't on the same team") && split[1][0].include?("Show-off") && split[1][1].include?("Win the bracket cleanly"), split.map { |a| a.map { |t| t[0, 60] } }.inspect)
+  one = words(eve.call({}, 1, 491, "RB Festival ring 2", %i[DORIAN TAMSIN ROOK NYX])); two = words(play(491, "RB Festival ring 2"))
+  check("the opening bell rings once", one.include?("decennial Festival") && !two.include?("decennial Festival"), [one[0, 80], two[0, 80]].inspect)
+  cheer = %i[JUNO MILA TESSA REID NYX].to_h { |last| [last, [:let_cross, :cover].map { |b| who_said.call(eve.call({ :ch8_reids_bridge => b }, 4, 491, "RB Festival ring 2", [:DORIAN, :TAMSIN, :ROOK, last])).first(9) }] }
+  before = %i[JUNO MILA TESSA REID NYX].to_h { |last| r = eve.call({ :ch8_reids_bridge => :let_cross }, 4, 491, "RB Festival ring 2", [:DORIAN, :TAMSIN, :ROOK, last]); [last, r.said.take_while { |t| !t.include?("Magnificent") }.map { |t| t[/\\pf\[(\w+),/, 1] }.compact.uniq] }
+  check("nobody cheers from the ropes for somebody they're about to fight", before.all? { |last, said| !said.include?(last.to_s) && !said.empty? } && before[:JUNO].include?("LARCH") && before[:NYX] == %w[JUNO MILA TESSA], before.inspect)
+  check("  and Tessa doesn't if she left you", !cheer[:NYX][1].include?("Tessa") && cheer[:NYX][0].include?("Tessa"), cheer[:NYX].inspect)
+  fire = [nil, true].map { |v| EVE.each { |f| pfm_set(f, nil) }; pfm_set(:rb_ch18_fire_defied, v); fresh({ :ch12_ruin_ponr => :canon }, 102 => 19, 168 => 1); words(play(495, "RB Harlan (Processional Plaza)")).include?("argued with your own trail") }
+  check("Harlan has heard about the fire, if you argued", fire == [false, true], fire.inspect)
+  # what you did at the fire (Chapter 18), the morning and the night after. The fire's own layer records it; here it's put on the save by hand
+  after = lambda { |act, pushed, story, map, name, step| EVE.each { |f| pfm_set(f, nil) }; fresh({ :ch12_ruin_ponr => story, :ch18_fire => act }, 102 => 19, 168 => step); pfm_set(:rb_ch18_fire_defied, pushed); play(map, name) }
+  costs = { "ribbon" => /No League ribbon/, "seat" => /vanguard seat/, "clipboard" => /watch clipboard/ }
+  heard = lambda { |act, pushed, story| t = words(after.call(act, pushed, story, 893, "RB Coronation landing 2", 0)) + words(after.call(act, pushed, story, 495, "RB Plaza stair 2", 1)); costs.select { |_k, re| t =~ re }.keys }
+  got = %i[land sums people].map { |act| [true, nil].map { |pushed| heard.call(act, pushed, :canon) } + [heard.call(act, true, :ruin)] }
+  check("pushing back at the fire costs you one thing each way: the ribbon, the clipboard or the seat; and nothing if you didn't, or on Ruin", got == [[%w[ribbon], [], []], [%w[clipboard], [], []], [%w[seat], [], []]], got.inspect)
+  rounds = ["RB Plaza stair 4", "RB Plaza from the Close 1"].map { |n| r = after.call(:sums, true, :canon, 495, n, 1); [r.said.length, who_said.call(r), play(495, n).said.length, pfm?(:rb_ch19_huddle)] }
+  check("with Harlan's clipboard under your arm, they say two things and go without you", rounds == [[2, %w[Juno Mila], 0, true]] * 2, rounds.inspect)
+  play_him = [true, false].map { |yes| web.define_singleton_method(:playing?) { |*_a| yes }; EVE.each { |f| pfm_set(f, nil) }; fresh({ :ch12_ruin_ponr => :canon }, 102 => 19, 168 => 1); words(play(495, "RB Harlan (Processional Plaza)")).include?("my knees are glad") }
+  web.define_singleton_method(:playing?) { |who = :HARLAN| draw[:seeds].include?(who) }
+  check("and his knees are only glad if he isn't playing", play_him == [false, true], play_him.inspect)
+  dark = [["RB Coronation landing 1", 893, 0], ["RB Plaza stair 1", 495, 1]].map { |n, m, st| words(eve.call({ :ch12_ruin_ponr => :ruin }, st, m, n)) }
+  gate = [["RB Basilica steps (Ruin) 5", 495], ["RB Plaza from the Close 1", 495]].map { |n, m| r = eve.call({ :ch12_ruin_ponr => :ruin }, 1, m, n); words(r).include?("I wished you luck in Lumen") && $game_variables[102] == 20 }
+  check("on Ruin nobody's waiting but Harlan, and there's no way round him", dark.all?(&:empty?) && gate.all?, [dark.map { |t| t[0, 60] }, gate].inspect)
+  EVE.each { |f| pfm_set(f, nil) }
+
   puts "== the rules of the house"
   mine = [[130, "RB Tessa (Loomhouse)"], [130, "RB Moth (Loomhouse)"], [308, "RB Kyogre (IceVault)"], [308, "RB Anja (IceVault)"], [349, "RB Mila (Throne)"], [349, "RB Zygarde small (Throne)"],
           [433, "RB Maren (Underveil Gym)"], [363, "RB Mila's Grandmother (Cragholm)"]] + people.map { |m, (nm, _c)| [m, nm] }

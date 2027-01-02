@@ -3704,4 +3704,545 @@ events:
     cond:
       var: [RB_CH13_STEP, 1]
   story: reboot_ch13
+- type: event
+  name: RB Gallery way down 1
+  at: [21, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] >= 1 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch13_tessa)
+      then:
+      - {script: 'pfm_set(:rb_ch13_tessa)'}
+      - {script: '# walk 24 20 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 24).abs.times { r.push((px > 24) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 20).abs.times { r.push((py > 20) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
+        else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
+      - {se: GUI summary change page}
+      - {wait: 8}
+      - '\pf[TESSA,neutral]Tessa: I copied two Directorate bore manifests off a freight mule outside the west shaft.'
+      - '\pf[TESSA,angry]Tessa: Ilana''s crews aren''t stopping at Darkglass. Half those crates were stamped Gravenmoor.'
+      - '\pf[TESSA,deadpan]Tessa: That''s Ysolde''s hospice road behind Antumbra''s gate. Sick beds right over a Plate.'
+      - move:
+          who: RB Tessa (Lifts)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You handle Bastian''s seam down here. I''m going on ahead to beat their scouts there.'
+      - '\pf[TESSA,smug]Tessa: Try not to bring the ceiling down on yourself before you reach Lantern Hospice.'
+      - move:
+          who: RB Tessa (Lifts)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 2
+          - up 4
+          - right 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Gallery way down 2
+  at: [22, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] >= 1 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch13_tessa)
+      then:
+      - {script: 'pfm_set(:rb_ch13_tessa)'}
+      - {script: '# walk 24 20 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 24).abs.times { r.push((px > 24) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 20).abs.times { r.push((py > 20) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
+        else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
+      - {se: GUI summary change page}
+      - {wait: 8}
+      - '\pf[TESSA,neutral]Tessa: I copied two Directorate bore manifests off a freight mule outside the west shaft.'
+      - '\pf[TESSA,angry]Tessa: Ilana''s crews aren''t stopping at Darkglass. Half those crates were stamped Gravenmoor.'
+      - '\pf[TESSA,deadpan]Tessa: That''s Ysolde''s hospice road behind Antumbra''s gate. Sick beds right over a Plate.'
+      - move:
+          who: RB Tessa (Lifts)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You handle Bastian''s seam down here. I''m going on ahead to beat their scouts there.'
+      - '\pf[TESSA,smug]Tessa: Try not to bring the ceiling down on yourself before you reach Lantern Hospice.'
+      - move:
+          who: RB Tessa (Lifts)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 2
+          - up 4
+          - right 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Gallery way down 3
+  at: [23, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] >= 1 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch13_tessa)
+      then:
+      - {script: 'pfm_set(:rb_ch13_tessa)'}
+      - {script: '# walk 24 20 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 24).abs.times { r.push((px > 24) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 20).abs.times { r.push((py > 20) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
+        else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
+      - {se: GUI summary change page}
+      - {wait: 8}
+      - '\pf[TESSA,neutral]Tessa: I copied two Directorate bore manifests off a freight mule outside the west shaft.'
+      - '\pf[TESSA,angry]Tessa: Ilana''s crews aren''t stopping at Darkglass. Half those crates were stamped Gravenmoor.'
+      - '\pf[TESSA,deadpan]Tessa: That''s Ysolde''s hospice road behind Antumbra''s gate. Sick beds right over a Plate.'
+      - move:
+          who: RB Tessa (Lifts)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You handle Bastian''s seam down here. I''m going on ahead to beat their scouts there.'
+      - '\pf[TESSA,smug]Tessa: Try not to bring the ceiling down on yourself before you reach Lantern Hospice.'
+      - move:
+          who: RB Tessa (Lifts)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 2
+          - up 4
+          - right 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Gallery way down 4
+  at: [24, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] >= 1 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch13_tessa)
+      then:
+      - {script: 'pfm_set(:rb_ch13_tessa)'}
+      - {script: '# walk 24 20 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 24).abs.times { r.push((px > 24) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 20).abs.times { r.push((py > 20) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
+        else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
+      - {se: GUI summary change page}
+      - {wait: 8}
+      - '\pf[TESSA,neutral]Tessa: I copied two Directorate bore manifests off a freight mule outside the west shaft.'
+      - '\pf[TESSA,angry]Tessa: Ilana''s crews aren''t stopping at Darkglass. Half those crates were stamped Gravenmoor.'
+      - '\pf[TESSA,deadpan]Tessa: That''s Ysolde''s hospice road behind Antumbra''s gate. Sick beds right over a Plate.'
+      - move:
+          who: RB Tessa (Lifts)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You handle Bastian''s seam down here. I''m going on ahead to beat their scouts there.'
+      - '\pf[TESSA,smug]Tessa: Try not to bring the ceiling down on yourself before you reach Lantern Hospice.'
+      - move:
+          who: RB Tessa (Lifts)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 2
+          - up 4
+          - right 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Gallery way down 5
+  at: [25, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] >= 1 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch13_tessa)
+      then:
+      - {script: 'pfm_set(:rb_ch13_tessa)'}
+      - {script: '# walk 24 20 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 24).abs.times { r.push((px > 24) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 20).abs.times { r.push((py > 20) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
+        else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
+      - {se: GUI summary change page}
+      - {wait: 8}
+      - '\pf[TESSA,neutral]Tessa: I copied two Directorate bore manifests off a freight mule outside the west shaft.'
+      - '\pf[TESSA,angry]Tessa: Ilana''s crews aren''t stopping at Darkglass. Half those crates were stamped Gravenmoor.'
+      - '\pf[TESSA,deadpan]Tessa: That''s Ysolde''s hospice road behind Antumbra''s gate. Sick beds right over a Plate.'
+      - move:
+          who: RB Tessa (Lifts)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You handle Bastian''s seam down here. I''m going on ahead to beat their scouts there.'
+      - '\pf[TESSA,smug]Tessa: Try not to bring the ceiling down on yourself before you reach Lantern Hospice.'
+      - move:
+          who: RB Tessa (Lifts)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 2
+          - up 4
+          - right 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Gallery way down 6
+  at: [26, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] >= 1 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch13_tessa)
+      then:
+      - {script: 'pfm_set(:rb_ch13_tessa)'}
+      - {script: '# walk 24 20 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 24).abs.times { r.push((px > 24) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 20).abs.times { r.push((py > 20) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
+        else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
+      - {se: GUI summary change page}
+      - {wait: 8}
+      - '\pf[TESSA,neutral]Tessa: I copied two Directorate bore manifests off a freight mule outside the west shaft.'
+      - '\pf[TESSA,angry]Tessa: Ilana''s crews aren''t stopping at Darkglass. Half those crates were stamped Gravenmoor.'
+      - '\pf[TESSA,deadpan]Tessa: That''s Ysolde''s hospice road behind Antumbra''s gate. Sick beds right over a Plate.'
+      - move:
+          who: RB Tessa (Lifts)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You handle Bastian''s seam down here. I''m going on ahead to beat their scouts there.'
+      - '\pf[TESSA,smug]Tessa: Try not to bring the ceiling down on yourself before you reach Lantern Hospice.'
+      - move:
+          who: RB Tessa (Lifts)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 2
+          - up 4
+          - right 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Gallery way down 7
+  at: [27, 20]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[162] >= 1 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch13_tessa)
+      then:
+      - {script: 'pfm_set(:rb_ch13_tessa)'}
+      - {script: '# walk 24 20 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 24).abs.times { r.push((px > 24) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 20).abs.times { r.push((py > 20) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
+        else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
+      - {se: GUI summary change page}
+      - {wait: 8}
+      - '\pf[TESSA,neutral]Tessa: I copied two Directorate bore manifests off a freight mule outside the west shaft.'
+      - '\pf[TESSA,angry]Tessa: Ilana''s crews aren''t stopping at Darkglass. Half those crates were stamped Gravenmoor.'
+      - '\pf[TESSA,deadpan]Tessa: That''s Ysolde''s hospice road behind Antumbra''s gate. Sick beds right over a Plate.'
+      - move:
+          who: RB Tessa (Lifts)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You handle Bastian''s seam down here. I''m going on ahead to beat their scouts there.'
+      - '\pf[TESSA,smug]Tessa: Try not to bring the ceiling down on yourself before you reach Lantern Hospice.'
+      - move:
+          who: RB Tessa (Lifts)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 2
+          - up 4
+          - right 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+    through: true
+  story: reboot_ch13
+- type: event
+  name: RB Tessa (Lifts)
+  at: [24, 21]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && !map_flag(:rb_ch13_tessa)'}
+    - if: $game_variables[162] >= 1 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch13_tessa)
+      then:
+      - {script: 'pfm_set(:rb_ch13_tessa)'}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - {wait: 6}
+      - if: Prismfall::Tallies.tessa_splits?
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
+        else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
+      - {se: GUI summary change page}
+      - {wait: 8}
+      - '\pf[TESSA,neutral]Tessa: I copied two Directorate bore manifests off a freight mule outside the west shaft.'
+      - '\pf[TESSA,angry]Tessa: Ilana''s crews aren''t stopping at Darkglass. Half those crates were stamped Gravenmoor.'
+      - '\pf[TESSA,deadpan]Tessa: That''s Ysolde''s hospice road behind Antumbra''s gate. Sick beds right over a Plate.'
+      - move:
+          who: RB Tessa (Lifts)
+          route: [turn_left]
+          wait: true
+      - {wait: 10}
+      - move:
+          who: RB Tessa (Lifts)
+          route: [face_player]
+          wait: true
+      - '\pf[TESSA,neutral]Tessa: You handle Bastian''s seam down here. I''m going on ahead to beat their scouts there.'
+      - '\pf[TESSA,smug]Tessa: Try not to bring the ceiling down on yourself before you reach Lantern Hospice.'
+      - move:
+          who: RB Tessa (Lifts)
+          route:
+          - through_on
+          - {speed: 4}
+          - right 2
+          - up 4
+          - right 4
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: action
+    move: fixed
+    graphic: {sprite: TESSA, dir: up}
+    cond:
+      var: [RB_CH13_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH13_STEP, 3]
+  story: reboot_ch13
 raw: data/raw/363.npy

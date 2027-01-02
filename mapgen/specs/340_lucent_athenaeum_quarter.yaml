@@ -971,4 +971,333 @@ events:
       var: [RB_CH12_STEP, 1]
     through: true
   story: reboot_ch12
+- type: event
+  name: RB Gym steps 1
+  at: [33, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[161] == 1 && !pfm?(:rb_ch12_roman_lucent)
+      then:
+      - {script: 'pfm_set(:rb_ch12_roman_lucent)'}
+      - {script: '# walk 35 22 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 35).abs.times { r.push((px > 35) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 22).abs.times { r.push((py > 22) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - {se: Bell}
+      - {wait: 14}
+      - '\pf[ROMAN,deadpan]Roman: Hear Lucent''s glass bells ringing flat, \PN? Means two stubborn men are inside.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[ROMAN,neutral]Roman: Harlan spent twelve years patching leaks by hand. Orin wants to weld the pipes shut.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Everybody treats it like a sermon. It''s an engineering question with an ugly bill.'
+      - '\pf[ROMAN,deadpan]Roman: Mila already bolted up the steps behind Harlan. Typical Frostwick reflex.'
+      - '\pf[ROMAN,neutral]Roman: Watch both of their hands inside the Veiled Throne. Neither old man blinks first.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_left, wait 6, face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Don''t fold in there, \PN. I still want a clean six-on-six when we hit Cogsworth.'
+      - move:
+          who: RB Roman (Lucent)
+          route:
+          - through_on
+          - {speed: 4}
+          - left 7
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+    through: true
+  story: reboot_ch12
+- type: event
+  name: RB Gym steps 2
+  at: [34, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[161] == 1 && !pfm?(:rb_ch12_roman_lucent)
+      then:
+      - {script: 'pfm_set(:rb_ch12_roman_lucent)'}
+      - {script: '# walk 35 22 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 35).abs.times { r.push((px > 35) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 22).abs.times { r.push((py > 22) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - {se: Bell}
+      - {wait: 14}
+      - '\pf[ROMAN,deadpan]Roman: Hear Lucent''s glass bells ringing flat, \PN? Means two stubborn men are inside.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[ROMAN,neutral]Roman: Harlan spent twelve years patching leaks by hand. Orin wants to weld the pipes shut.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Everybody treats it like a sermon. It''s an engineering question with an ugly bill.'
+      - '\pf[ROMAN,deadpan]Roman: Mila already bolted up the steps behind Harlan. Typical Frostwick reflex.'
+      - '\pf[ROMAN,neutral]Roman: Watch both of their hands inside the Veiled Throne. Neither old man blinks first.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_left, wait 6, face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Don''t fold in there, \PN. I still want a clean six-on-six when we hit Cogsworth.'
+      - move:
+          who: RB Roman (Lucent)
+          route:
+          - through_on
+          - {speed: 4}
+          - left 7
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+    through: true
+  story: reboot_ch12
+- type: event
+  name: RB Gym steps 3
+  at: [35, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[161] == 1 && !pfm?(:rb_ch12_roman_lucent)
+      then:
+      - {script: 'pfm_set(:rb_ch12_roman_lucent)'}
+      - {script: '# walk 35 22 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 35).abs.times { r.push((px > 35) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 22).abs.times { r.push((py > 22) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - {se: Bell}
+      - {wait: 14}
+      - '\pf[ROMAN,deadpan]Roman: Hear Lucent''s glass bells ringing flat, \PN? Means two stubborn men are inside.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[ROMAN,neutral]Roman: Harlan spent twelve years patching leaks by hand. Orin wants to weld the pipes shut.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Everybody treats it like a sermon. It''s an engineering question with an ugly bill.'
+      - '\pf[ROMAN,deadpan]Roman: Mila already bolted up the steps behind Harlan. Typical Frostwick reflex.'
+      - '\pf[ROMAN,neutral]Roman: Watch both of their hands inside the Veiled Throne. Neither old man blinks first.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_left, wait 6, face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Don''t fold in there, \PN. I still want a clean six-on-six when we hit Cogsworth.'
+      - move:
+          who: RB Roman (Lucent)
+          route:
+          - through_on
+          - {speed: 4}
+          - left 7
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+    through: true
+  story: reboot_ch12
+- type: event
+  name: RB Gym steps 4
+  at: [36, 22]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: $game_variables[161] == 1 && !pfm?(:rb_ch12_roman_lucent)
+      then:
+      - {script: 'pfm_set(:rb_ch12_roman_lucent)'}
+      - {script: '# walk 35 22 down x
+
+          px, py, r = $game_player.x, $game_player.y, []
+
+          (px - 35).abs.times { r.push((px > 35) ? PBMoveRoute::LEFT : PBMoveRoute::RIGHT) }
+
+          (py - 22).abs.times { r.push((py > 22) ? PBMoveRoute::UP : PBMoveRoute::DOWN) }
+
+          pbMoveRoute($game_player, r + [PBMoveRoute::TURN_DOWN])'}
+      - {waitmove: true}
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - {se: Bell}
+      - {wait: 14}
+      - '\pf[ROMAN,deadpan]Roman: Hear Lucent''s glass bells ringing flat, \PN? Means two stubborn men are inside.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[ROMAN,neutral]Roman: Harlan spent twelve years patching leaks by hand. Orin wants to weld the pipes shut.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Everybody treats it like a sermon. It''s an engineering question with an ugly bill.'
+      - '\pf[ROMAN,deadpan]Roman: Mila already bolted up the steps behind Harlan. Typical Frostwick reflex.'
+      - '\pf[ROMAN,neutral]Roman: Watch both of their hands inside the Veiled Throne. Neither old man blinks first.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_left, wait 6, face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Don''t fold in there, \PN. I still want a clean six-on-six when we hit Cogsworth.'
+      - move:
+          who: RB Roman (Lucent)
+          route:
+          - through_on
+          - {speed: 4}
+          - left 7
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+    through: true
+  story: reboot_ch12
+- type: event
+  name: RB Roman (Lucent)
+  at: [35, 23]
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {comment: 'Condition: !map_flag(:rb_ch12_roman_lucent)'}
+    - if: $game_variables[161] == 1 && !pfm?(:rb_ch12_roman_lucent)
+      then:
+      - {script: 'pfm_set(:rb_ch12_roman_lucent)'}
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - {se: Bell}
+      - {wait: 14}
+      - '\pf[ROMAN,deadpan]Roman: Hear Lucent''s glass bells ringing flat, \PN? Means two stubborn men are inside.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_right]
+          wait: true
+      - {wait: 8}
+      - '\pf[ROMAN,neutral]Roman: Harlan spent twelve years patching leaks by hand. Orin wants to weld the pipes shut.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Everybody treats it like a sermon. It''s an engineering question with an ugly bill.'
+      - '\pf[ROMAN,deadpan]Roman: Mila already bolted up the steps behind Harlan. Typical Frostwick reflex.'
+      - '\pf[ROMAN,neutral]Roman: Watch both of their hands inside the Veiled Throne. Neither old man blinks first.'
+      - move:
+          who: RB Roman (Lucent)
+          route: [turn_left, wait 6, face_player]
+          wait: true
+      - '\pf[ROMAN,smug]Roman: Don''t fold in there, \PN. I still want a clean six-on-six when we hit Cogsworth.'
+      - move:
+          who: RB Roman (Lucent)
+          route:
+          - through_on
+          - {speed: 4}
+          - left 7
+          - {opacity: 0}
+          wait: true
+      - {script: $game_map.need_refresh = true}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROMAN, dir: up}
+    cond:
+      var: [RB_CH12_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [RB_CH12_STEP, 2]
+  story: reboot_ch12
 raw: data/raw/340.npy

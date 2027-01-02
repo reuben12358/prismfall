@@ -25,6 +25,12 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import story_reboot_ch3 as C3
+import story_reboot_ch7 as C7
+import story_reboot_ch12 as C12
+import story_reboot_ch13 as C13
+import story_reboot_ch15 as C15
+import story_reboot_ch19 as C19
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, SE, MV, page, ev
 from story_reboot_ch13 import BUBBLE, FLASH, GONE, SHAKE, TURN, WALK
@@ -186,7 +192,7 @@ def prism_falls():
 MAPS = {149: sea_cave, 160: ebbmouth, 180: lumen, 220: mirefen, 641: lake_sallow, 681: prism_falls}
 
 
-# What these scenes stand on, and Chapter 12's and 14's: every square somebody walks, and a trigger nobody can get past. {map: [(squares, trigger, from, to)]}
+# What these scenes stand on, and those of the chapters' own that lie across the only way on: every square somebody walks, and a trigger nobody can get past. {map: [(squares, trigger, from, to)]}
 SQUARES = {
     340: [([(35, 17), (34, 17), (36, 17), (35, 18), (34, 18)], [(34, 17), (36, 17), (35, 18)], (30, 23), (35, 17))],                   # Ilsa and the boot (story_reboot_ch12.py)
     380: [([(41, y) for y in range(56, 62)] + [(44, 62)], [(x, 61) for x in (40, 41, 42, 43)], (42, 66), (42, 48)),                      # Juno at the gate (story_reboot_ch14.py)
@@ -202,6 +208,10 @@ SQUARES = {
            + [(x, y) for x in range(22, 28) for y in (18, 19, 20, 21)] + [(21, 21)], [], (1, 14), (22, 21)),
           ([(29, 16), (30, 17), (29, 19), (28, 19), (28, 16)] + [(x, 20) for x in range(22, 28)], [], (1, 14), (29, 16))],                        # the skald's fire, and the morning after. (28,17) is his own square
 }
+# PF-79's scenes keep theirs in a table at the top of their own layer
+for t in (C3.QUAY, C7.STAIR, C12.STEPS, C13.GALLERY, C15.WORKS, C19.LANDING, C19.GATES, C19.PLAZA, C19.DOORS):
+    people = [v for k, v in t.items() if isinstance(v, tuple) and k != 'goal']
+    SQUARES.setdefault(t['map'], []).extend((people + t['walked'] + t['trigger'], t['trigger'] + t.get('shut', []), s, t['goal']) for s in t['start'])
 
 
 def squares(mids):

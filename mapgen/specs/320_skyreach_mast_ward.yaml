@@ -1915,6 +1915,11 @@ events:
   - commands: []
     trigger: action
     move: fixed
+    cond:
+      var: [RB_CH12_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
     cond: {self: C}
   story: tipping_point
 - type: event

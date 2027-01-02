@@ -140,6 +140,16 @@ For a built row the check has to find the words in the file. For a paper row it 
 | Chapter 14, in Gravenmoor: Juno at the gate, Ilana's aunt by the hospice, the bells and what Giratina is | built | `Giratina folded Antumbra` | `maps_out/Data/Map380.rxdata` |
 | Crownhaven's standing order is in Corvin's crates, in the hospice, and you say what's done with it (`:ch14_gate_order`) | built | `:ch14_gate_order, :warn_gravenmoor` | `maps_out/Data/Map384.rxdata` |
 | The town answers for it: Mrs. Mara, the sexton, the stair under the Barrow, and Celestine | built | `My crates are packed` | `maps_out/Data/Map380.rxdata` |
+| Chapter 3 has a second friend in it: Reid comes down to Ebbmouth's pier, and meets Mila | built | `rb_ch3_reid_quay` | `maps_out/Data/Map160.rxdata` |
+| Chapter 7: Mila on Cindervault's stair, who has just seen Reid go | built | `rb_ch7_mila_run` | `maps_out/Data/Map240.rxdata` |
+| Chapter 12: Roman at the foot of Ilsa's steps | built | `rb_ch12_roman_lucent` | `maps_out/Data/Map340.rxdata` |
+| Chapter 13: Tessa under Cragholm's lifts, on her way to Gravenmoor. Not on Ruin | built | `rb_ch13_tessa` | `maps_out/Data/Map363.rxdata` |
+| Chapter 15: Mila has it out with Roman before you do. Not on Ruin | built | `rb_ch15_mila_coal` | `maps_out/Data/Map400.rxdata` |
+| Chapter 19 starts on the Coronation Road with the Gate-Warden, Mila, and Reid or Roman | built | `rb_ch19_landing` | `maps_out/Data/Map893.rxdata` |
+| Chapter 19: everybody who's coming, on the plaza's steps the night before | built | `rb_ch19_huddle` | `maps_out/Data/Map495.rxdata` |
+| Chapter 19: pushing back at the fire costs you the scene on the steps, if you took Harlan's clipboard | built | `rb_ch18_fire_defied` | `maps_out/Data/Map495.rxdata` |
+| Chapter 19: the opening bell before the first round | built | `rb_ch19_opening_bell` | `maps_out/Data/Map491.rxdata` |
+| Chapter 19: your friends at the ropes before the last match, never the one you're about to fight | built | `rb_ch19_final_breath` | `maps_out/Data/Map491.rxdata` |
 | and on Ruin, on the step of it | built | `standing order is to blast the Gates shut` | `maps_out/Data/Map380.rxdata` |
 | Juno and Ysolde at the bottom of the stair, after Giratina | built | `The glass rim stopped ringing` | `maps_out/Data/Map806.rxdata` |
 | The Quiet Vigil has a lonely pier of its own | built | `Send the quarterly sheets` | `maps_out/Data/Map100.rxdata` |

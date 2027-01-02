@@ -24,7 +24,13 @@ from story_reboot_ch13 import SHAKE, FLASH, SHOW, GONE, BUBBLE, TURN, WALK, extr
 
 TAG = 'reboot_ch7'
 STEP = 'RB_CH7_STEP'
-NAMES.update({'DARO': 'Daro', 'BRANN': 'Brann', 'REID': 'Reid', 'ILANA': 'Ilana'})
+NAMES.update({'DARO': 'Daro', 'BRANN': 'Brann', 'REID': 'Reid', 'ILANA': 'Ilana', 'MILA': 'Mila'})
+
+
+# For whoever draws this map: who stands where, what they walk over, and the squares that start the scene. Nobody may be able to get from `start` to
+# `goal` without stepping on one of those. story_zzz_sightings.py --squares reads this table.
+STAIR = {'map': 240, 'mila': (27, 27), 'mila by the cart': (26, 36), 'you': (27, 32), 'trigger': [(x, 32) for x in (25, 26, 27, 28, 29)],      # the foot of the stair up to the square
+         'walked': [(27, y) for y in range(27, 33)] + [(28, y) for y in range(31, 37)] + [(27, 36)], 'start': [(28, 35)], 'goal': (21, 4)}
 
 
 def SETV(n): return {'var': [STEP, n]}
@@ -38,6 +44,7 @@ FADEIN = [{'tone': [0, 0, 0, 0, 18]}, {'wait': 18}]
 # Daro has a hand on the intake lever and two of his at his back; Brann is between them and it.
 BRANN_F, DARO_F, LEVER_F = 'RB Brann (Forge)', 'RB Daro (Forge)', 'RB Intake lever (Forge)'
 HIS = ['RB Radical %d (Forge)' % i for i in (1, 2)]
+MIL_S = 'RB Mila (Forge stair)'
 HOT, COOL = {'tone': [38, -12, -40, 10, 10]}, {'tone': [0, 0, 0, 0, 16]}
 
 
@@ -79,6 +86,31 @@ def cindervault():
         {'transfer': {'map': 660, 'x': 95, 'y': 35, 'dir': 'left'}},
     ])]
 
+    # On the stair up to the square, with Daro just gone: Mila is on her way down it to an oil cart, and she has seen Reid. (PF-79, SCRIPTBOOK 4.2; the
+    # words are Gemini's.) Then she's by the cart until you've been to the gym. STAIR has the squares.
+    hurry = P('MILA', 'serious', "Take Brann's match quick, then watch Reid's back. He walks too fast when he's hurt.")
+    oil = [IF('$game_variables[156] == 1 && !pfm?(:rb_ch7_mila_run)', [
+        S('pfm_set(:rb_ch7_mila_run)'),
+        MV(MIL_S, [{'opacity': 255}, {'speed': 4}, 'down 4', {'speed': 3}], wait=False), *WALK(*STAIR['you'], 'up', first='x'), {'waitmove': True},
+        MV(MIL_S, [{'jump': [0, 0]}]),
+        P('MILA', 'happy', "\\PN! Good timing. Gran sent me down for winter lamp-oil before the passes freeze."),
+        TURN(MIL_S, 'up'), {'wait': 10}, TURN(MIL_S, 'down'),
+        P('MILA', 'sad', "Funny thing: I passed Reid stomping out the west gate toward the Ashmarch alone."),
+        P('MILA', 'serious', "Looked furious after Lumen. Told me he didn't need backup and wouldn't take hot tea."),
+        SE('Anim/Fire1'), TURN(MIL_S, 'right'), {'wait': 10}, TURN(MIL_S, 'down'),
+        P('MILA', 'angry', "Ashkaar's forge-smoke smells ugly tonight, \\PN. Daro's crew isn't done out there."),
+        P('MILA', 'neutral', "I have to get this oil cart on the road before dark, or Frostwick's stoves run dry."),
+        hurry,
+        MV(MIL_S, ['through_on', {'speed': 4}, 'right', 'down 5', 'left 2', 'turn_left']),
+        S('$game_map.need_refresh = true'),                                     # and the Mila who stands by the cart is on the same square
+    ])]
+    stair = strips('RB Forge stair', STAIR['trigger'], AT(1), oil)
+    for e in stair: e['pages'].append(page([], cond=AT(2), through=True))
+    mila = [
+        extra(MIL_S[3:], STAIR['mila'], 'MILA', 'down', AT(1), AT(2), cond='!map_flag(:rb_ch7_mila_run)'),
+        extra('Mila (oil cart)', STAIR['mila by the cart'], 'MILA', 'left', AT(1), AT(2), cond='map_flag(:rb_ch7_mila_run)', hidden=False, through=False, cmds=[MV('self', ['face_player']), hurry, MV('self', ['turn_left'])]),
+    ]
+
     gym_shut = [
         N('Foundry Guard', "Warden Brann's holding the south terrace against Ashkaar radicals right now!"),
         N('Foundry Guard', "Heat's already flaring down by the vent-locks—head south before Daro blows a valve!"),
@@ -98,7 +130,7 @@ def cindervault():
            page([]),
            page([{'comment': 'Condition: map_flag(:rb_ch7_gym_won)'}] + cut_to_reid, cond=AT(1), trigger='autorun'),
            page(HIDE, cond=AT(2))),
-    ] + t
+    ] + t + stair + mila
 
 
 # ---- 660: The Ashmarch — Playable POV #2 REID (Loadout 7, Scene 7.2) -----------------------------------------------

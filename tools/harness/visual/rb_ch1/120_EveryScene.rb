@@ -72,6 +72,7 @@ class << DemoRun
     [:hail,      3, 0, 569, nil, { :stand => [10, 13] }],
     [:dawn,      3, 1, 578, nil, { :stand => [4, 86] }],
     [:marisol,   3, 2, 160, "RB Marisol (pier)"],
+    [:quay,      3, 3, 160, "RB Ebbmouth pier end 4"],                                        # a second friend in five chapters (PF-79): quay, oilcart, bill, manifest, coal
     [:gala,      4, 0, 186, "RB Harlan"],
     [:blackout,  4, 2, 180, nil, { :stand => [40, 34] }],                                # and on through the night to the morning
     [:rushvault, 4, 2, 180, nil, { :stand => [40, 34], :pick => "Rush|vault" }],
@@ -83,6 +84,7 @@ class << DemoRun
     [:mirefen,   6, 1, 220, "RB Corvin (Infirmary)"],
     [:filters,   6, 2, 220, "RB Corvin (Infirmary)"],
     [:forge,     7, 0, 240, "RB Brann (Forge)"],
+    [:oilcart,   7, 1, 240, "RB Forge stair 3", { :badges => 6 }],                          # with seven you've been to the gym, and the map cuts to Reid
     [:ashmarch,  7, 1, 660, "RB Reid ambush 2", { :pov => 7, :self => [660, "RB Reid POV Start", "A"] }],
     [:kaito,     8, 0, 260, "RB Kaito (Ironreach)"],
     [:bridge,    8, 2, 635, "RB Reid (Bridge)"],
@@ -97,10 +99,13 @@ class << DemoRun
     [:evac,     11, 1, 320, "RB Odessa (Evac)"],
     [:relay,    11, 1, 746, "RB Vex (Spire)", { :pov => 8 }],
     [:boot,     12, 0, 340, "RB Gym door step 2"],
+    [:bill,     12, 1, 340, "RB Gym steps 3", { :stand => [35, 19] }],
     [:throne,   12, 1, 349, "RB Throne climax 2", { :pick => "Harlan\\." }],
     [:throne2,  12, 1, 349, "RB Throne climax 2", { :pick => "The Plate\\." }],
     [:throne3,  12, 1, 349, "RB Throne climax 1", { :pick => "Zygarde\\." }],
     [:lifts,    13, 0, 363, "RB Bastian (Lifts)"],
+    [:manifest, 13, 1, 363, "RB Gallery way down 4"],
+    [:manifest2, 13, 1, 363, "RB Gallery way down 2", { :set => { :ch8_reids_bridge => :cover } }],
     [:dark,     13, 2, 785, "RB Darkglass vault 2"],
     [:darkreid, 13, 2, 785, "RB Darkglass vault 2", { :set => { :ch8_reids_bridge => :let_cross } }],
     [:banner,   13, 0, 930, "RB Bone-Carters White Banner"],
@@ -113,6 +118,7 @@ class << DemoRun
     [:bells14,  14, 2, 380, "RB Cathedral steps 2"],
     [:mirror,   14, 2, 806, "RB Mirror trial 2"],
     [:landing,  14, 3, 806, "RB Depths stair foot 4"],
+    [:coal,     15, 0, 400, "RB Strade Works forecourt 4"],
     [:strade,   15, 0, 400, "RB Strade Works gate 2"],
     [:rail,     15, 1, 405, "RB Magnus (Vault)", { :pov => 9 }],
     [:vaultpov, 15, 1, 405, "RB Drafting table 1", { :pov => 9 }],
@@ -140,8 +146,13 @@ class << DemoRun
                                      :ch10_standoff => :mediate, :ch10_mila_split => :save_frostwick, :ch10_kyogre => :sleep, :ch11_broadcast => :all, :ch12_throne => :harlan } }],
     [:fireland, 18, 3, 920, nil, { :stand => [12, 15], :set => { :ch2_moths => :tamsin, :ch6_mirefen_strike => :strike, :ch8_reids_bridge => :let_cross, :ch9_siege => :juno, :ch10_standoff => :mediate, :ch10_kyogre => :stay, :ch11_broadcast => :mila, :ch12_throne => :zygarde } }],
     [:camp,     18, 3, 920, nil, { :stand => [12, 15], :flags => [:sq_bone_carters_banner_done], :set => { :ch10_standoff => :mediate } }],      # the war stops, and Brann's oven is in camp
+    [:landing19, 19, 0, 893, nil, { :stand => [52, 50], :pace => 2 }],                      # the eve: Reid's there, or Roman is, or neither
+    [:landing19r, 19, 0, 893, nil, { :stand => [52, 50], :pace => 2, :set => { :ch8_reids_bridge => :let_cross } }],
     [:gates,    19, 0, 893, "RB Eighteen Gates approach 3"],
     [:steps,    19, 1, 893, "RB Prof. Larch (Coronation steps)"],
+    [:huddle,   19, 1, 495, "RB Plaza stair 3"],
+    [:huddler,  19, 1, 495, "RB Plaza from the Close 1", { :set => { :ch8_reids_bridge => :let_cross } }],
+    [:huddles,  19, 1, 495, "RB Plaza stair 2", { :flags => [:rb_ch18_fire_defied], :set => { :ch18_fire => :sums } }],      # you took Harlan's clipboard at the fire: two lines, and they're gone
     [:bench,    19, 1, 495, "RB Harlan (Processional Plaza)"],
     [:bells,    19, 1, 495, "RB Harlan (Processional Plaza)", { :flags => [:rb_ch19_eve] }],
     [:round1,   19, 1, 491, "RB Festival ring 1"],
