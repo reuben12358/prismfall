@@ -31,6 +31,12 @@ STEP = 'RB_CH3_STEP'
 NAMES.update({'MILA': 'Mila', 'MARISOL': 'Marisol', 'REID': 'Reid'})
 
 
+# For whoever draws this map: who stands where, what they walk over, and the squares that start the scene. Nobody may be able to get from `start` to
+# `goal` without stepping on one of those. story_zzz_sightings.py --squares reads this table.
+QUAY = {'map': 160, 'reid': (24, 34), 'mila': (23, 34), 'trigger': [(25, y) for y in (37, 38, 39, 40, 41, 42, 44)],          # the west side of the pier
+        'walked': [(x, y) for x in (23, 24) for y in range(29, 38)] + [(24, 38)], 'start': [(28, 41)], 'goal': (46, 14)}
+
+
 def SETV(n): return {'var': [STEP, n]}
 def AT(n): return {'var': [STEP, n]}            # page condition: RB_CH3_STEP >= n
 CH3 = {'var': ['STORY_CHAPTER', 3]}
@@ -185,8 +191,7 @@ def caves():
 
 # ---- 160 / 167: Ebbmouth ---------------------------------------------------------------------------------------------
 # Once Marisol has sorted the pier out, Reid comes back down from the Tidelock to find you, with Mila two steps behind him: she said she'd catch you up
-# here. It's the first time those two meet. (PF-79, SCRIPTBOOK 4.1; the words are Gemini's.) Column 25 is the only way off the pier, and
-# story_zzz_sightings.py --squares 160 checks that it still is after a redraw.
+# here. It's the first time those two meet. (PF-79, SCRIPTBOOK 4.1; the words are Gemini's.) QUAY, above, has the squares.
 REI_Q, MIL_Q = 'RB Reid (Ebbmouth quay)', 'RB Mila (Ebbmouth quay)'
 
 
@@ -207,9 +212,9 @@ def reid_on_the_quay():
         MV(MIL_Q, ['through_on', {'speed': 4}, 'up 5', {'opacity': 0}]),
         S('$game_map.need_refresh = true'),
     ])]
-    t = strips('RB Ebbmouth pier end', [(25, y) for y in (37, 38, 39, 40, 41, 42, 44)], AT(3), scene)
+    t = strips('RB Ebbmouth pier end', QUAY['trigger'], AT(3), scene)
     for e in t: e['pages'].append(page([], cond=AT(4), through=True))
-    return [extra(n[3:], at, who, 'down', AT(3), AT(4), cond='!map_flag(:rb_ch3_reid_quay)') for n, at, who in ((REI_Q, (24, 34), 'REID'), (MIL_Q, (23, 34), 'MILA'))] + t
+    return [extra(n[3:], at, who, 'down', AT(3), AT(4), cond='!map_flag(:rb_ch3_reid_quay)') for n, at, who in ((REI_Q, QUAY['reid'], 'REID'), (MIL_Q, QUAY['mila'], 'MILA'))] + t
 
 
 def ebbmouth():

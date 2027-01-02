@@ -24,6 +24,12 @@ STEP = 'RB_CH12_STEP'
 NAMES.update({'ILSA': 'Ilsa', 'HARLAN': 'Champion Harlan', 'ORIN': 'Director Orin', 'MILA': 'Mila', 'ROMAN': 'Roman'})
 
 
+# For whoever draws this map: who stands where, what they walk over, and the squares that start the scene. Nobody may be able to get from `start` to
+# `goal` without stepping on one of those. story_zzz_sightings.py --squares reads this table.
+STEPS = {'map': 340, 'roman': (35, 23), 'you': (35, 22), 'trigger': [(x, 22) for x in (33, 34, 35, 36)], 'walked': [(x, 23) for x in range(28, 36)],
+         'start': [(35, 17)], 'goal': (44, 24)}                                   # the foot of the gym's steps
+
+
 def SETV(n): return {'var': [STEP, n]}
 def AT(n): return {'var': [STEP, n]}            # page condition: RB_CH12_STEP >= n
 CH12 = {'var': ['STORY_CHAPTER', 12]}
@@ -51,12 +57,12 @@ def lucent():
     steps = strips('RB Gym door step', [(34, 17), (35, 18), (36, 17)], CH12, boot)
     for e in steps:
         e['pages'].append(page([], cond=AT(1), through=True))
-    # Roman's waiting at the foot of the gym's steps with his opinion of the pair of them (PF-79, SCRIPTBOOK 4.3; the words are Gemini's). The steps
-    # are the only way down from the gym: story_zzz_sightings.py --squares 340. He'll say it to somebody who flew over them, too.
+    # Roman's waiting at the foot of the gym's steps with his opinion of the pair of them (PF-79, SCRIPTBOOK 4.3; the words are Gemini's). STEPS
+    # has the squares. He'll say it to somebody who flew over them, too.
     ROM = 'RB Roman (Lucent)'
 
     def bill(came_down): return [IF('$game_variables[161] == 1 && !pfm?(:rb_ch12_roman_lucent)', [
-        S('pfm_set(:rb_ch12_roman_lucent)'), *(WALK(35, 22, 'down', first='x') if came_down else []), TURN(ROM, 'face_player'),
+        S('pfm_set(:rb_ch12_roman_lucent)'), *(WALK(*STEPS['you'], 'down', first='x') if came_down else []), TURN(ROM, 'face_player'),
         SE('Bell'), {'wait': 14},
         P('ROMAN', 'deadpan', "Hear Lucent's glass bells ringing flat, \\PN? Means two stubborn men are inside."),
         TURN(ROM, 'right'), {'wait': 8},
@@ -70,9 +76,9 @@ def lucent():
         MV(ROM, ['through_on', {'speed': 4}, 'left 7', {'opacity': 0}]),
         S('$game_map.need_refresh = true'),
     ])]
-    foot = strips('RB Gym steps', [(x, 22) for x in (33, 34, 35, 36)], AT(1), bill(True))
+    foot = strips('RB Gym steps', STEPS['trigger'], AT(1), bill(True))
     for e in foot: e['pages'].append(page([], cond=AT(2), through=True))
-    foot.append(extra(ROM[3:], (35, 23), 'ROMAN', 'up', AT(1), AT(2), cond='!map_flag(:rb_ch12_roman_lucent)', hidden=False, through=False, cmds=bill(False)))
+    foot.append(extra(ROM[3:], STEPS['roman'], 'ROMAN', 'up', AT(1), AT(2), cond='!map_flag(:rb_ch12_roman_lucent)', hidden=False, through=False, cmds=bill(False)))
     return [
         ev('RB Ilsa (Palace Cue)', (34, 18),
            page([]),

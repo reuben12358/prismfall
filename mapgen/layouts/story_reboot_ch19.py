@@ -55,6 +55,18 @@ FINALIST = 'Prismfall::FestivalWeb.draw[:foes][3] == :%s'
 DEFIED = 'pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :%s)'
 
 
+# For whoever draws this map: who stands where, what they walk over, and the squares that start the scene. Nobody may be able to get from `start` to
+# `goal` without stepping on one of those. story_zzz_sightings.py --squares reads this table.
+LANDING = {'map': 893, 'gate-warden': (54, 47), 'mila': (50, 47), 'reid or roman': (52, 47), 'you': (51, 48), 'trigger': [(51, 50), (53, 50), (52, 49), (52, 51)],      # round (52, 50), where you're set down
+           'walked': [(50, 48), (50, 49), (52, 48)] + [(x, 49) for x in range(51, 59)] + [(x, 50) for x in range(52, 60)], 'start': [(52, 50)], 'goal': (51, 20)}
+GATES = {'map': 893, 'hollis': (51, 14), 'hollis after': (49, 14), 'larch': (45, 15), 'juno': (46, 15), 'tessa': (44, 15), 'you': (51, 16),
+         'trigger': [(x, 16) for x in range(48, 56)], 'walked': [(51, 13), (51, 15)], 'start': [(51, 20)], 'goal': (51, 8)}      # the top of the great stair, all of its width
+PLAZA = {'map': 495, 'juno': (24, 18), 'mila': (26, 18), 'tessa': (23, 19), 'reid or roman': (27, 19), 'you': (25, 20), 'you, from the Close': (25, 17),
+         'trigger': [(x, 20) for x in (23, 24, 25, 26, 27)] + [(22, 14)],         # the stair, and the one square that lets you onto the carpet from the west
+         'walked': [(x, y) for x in (23, 24, 25, 26, 27) for y in (17, 18, 19, 20, 21)] + [(23, y) for y in (14, 15, 16)], 'start': [(24, 37), (2, 20)], 'goal': (25, 14)}
+DOORS = {'map': 495, 'you': (25, 17), 'trigger': [(x, 17) for x in (23, 24, 25, 26, 27)] + [(22, 14)], 'walked': [], 'start': [(24, 37), (2, 20)], 'goal': (25, 14)}      # Ruin: Harlan bars them from (25, 15)
+
+
 def SETV(n): return {'var': [STEP, n]}
 def AT(n): return {'var': [STEP, n]}            # page condition: RB_CH19_STEP >= n
 CH19 = {'var': ['STORY_CHAPTER', 19]}
@@ -81,7 +93,7 @@ def landing():
     off = lambda who, route, wait=True: MV(who, ['through_on', {'speed': 4}] + route + [{'opacity': 170}, 'right', {'opacity': 80}, 'right', {'opacity': 0}], wait)
     boys, girl = ['down 3', 'right 5'], ['down 2', 'right 6']
     scene = [IF('$game_variables[168] == 0 && !' + RUIN + ' && !pfm?(:rb_ch19_landing)', [
-        S('pfm_set(:rb_ch19_landing)'), *WALK(51, 48, 'up', first='x'), MV(WDN_L, ['face_player']),
+        S('pfm_set(:rb_ch19_landing)'), *WALK(*LANDING['you'], 'up', first='x'), MV(WDN_L, ['face_player']),
         N(WDN, "Eighteen Warden seals, stamped clean! Welcome to Coronation Road, Challenger."),
         IF(DEFIED % 'land', [N(WDN, "No League ribbon on your coat? Bold.")]),                                   # "unbadged", in the script: he has just counted eighteen
         IF(DEFIED % 'people', [N(WDN, "Soaked to the knees! Gave your vanguard seat to the evacuee sleds, didn't you?")]),      # "Mud": you flew, last, in the sleet
@@ -120,20 +132,20 @@ def landing():
            [IF(REID_HERE, [P('REID', 'happy', "Show Hollis what eighteen badges look like! We'll wait up by the Plaza!"), off(REI_L, boys, False)])]),
         MV('player', ['wait 10', 'turn_right'], wait=False), off(MIL_L, girl), {'waitmove': True}, TURN('player', 'up'), S('$game_map.need_refresh = true'),
     ])]
-    t = strips('RB Coronation landing', [(51, 50), (53, 50), (52, 49), (52, 51)], CH19, scene)
+    t = strips('RB Coronation landing', LANDING['trigger'], CH19, scene)
     for e in t: e['pages'].append(page([], cond=AT(1), through=True))
     here = NOT_RUIN + ' && !map_flag(:rb_ch19_landing)'
     return t + [
-        extra(WDN_L[3:], (54, 47), 'trainer_WARDGUARD', 'down', CH19, AT(1), cond=NOT_RUIN, hidden=False, through=False, cmds=[MV('self', ['face_player']), alone]),
+        extra(WDN_L[3:], LANDING['gate-warden'], 'trainer_WARDGUARD', 'down', CH19, AT(1), cond=NOT_RUIN, hidden=False, through=False, cmds=[MV('self', ['face_player']), alone]),
         *[extra(n[3:], at, who, 'down', CH19, AT(1), cond=here + also, hidden=False, through=False)
-          for n, at, who, also in ((MIL_L, (50, 47), 'MILA', ''), (REI_L, (52, 47), 'REID', ' && ' + IF_REID), (ROM_L, (52, 47), 'ROMAN', ' && ' + IF_ROMAN))],
+          for n, at, who, also in ((MIL_L, LANDING['mila'], 'MILA', ''), (REI_L, LANDING['reid or roman'], 'REID', ' && ' + IF_REID), (ROM_L, LANDING['reid or roman'], 'ROMAN', ' && ' + IF_ROMAN))],
     ]
 
 
 def coronation_road():
     # He's alone in the arch, and he's doing his collar again (Ilsa, down the road, told him it was straight).
     canon = [
-        *WALK(51, 16, 'up', first='x'), MV(HOL, [{'graphic': ['pose_HOLLIS', 0, 2, 1]}, 'wait 5', {'graphic': ['pose_HOLLIS', 0, 2, 3]}, 'wait 5', {'graphic': ['HOLLIS', 0, 2, 0]}]), {'wait': 8},
+        *WALK(*GATES['you'], 'up', first='x'), MV(HOL, [{'graphic': ['pose_HOLLIS', 0, 2, 1]}, 'wait 5', {'graphic': ['pose_HOLLIS', 0, 2, 3]}, 'wait 5', {'graphic': ['HOLLIS', 0, 2, 0]}]), {'wait': 8},
         P('HOLLIS', 'neutral', "Alone this time, \\PN. No charter, no sirens. Just one soldier keeping an old vow."),
         P('HOLLIS', 'sad', "Ten years I stood between seven kingdoms and winter dark. I signed every ugly order."),
         P('HOLLIS', 'neutral', "You didn't flinch at Verdance, or under the whale-ribs. That tells me plenty."),
@@ -207,15 +219,15 @@ def coronation_road():
         S('pfm_set(:rb_ch19_steps)')])]
     watching = lambda n, at, k, d, also='': ev(n, at, page([]), page([{'comment': 'Condition: ' + NOT_RUIN + also}] + puffed, k, d, cond=AT(1)), page(HIDE, cond={'var': ['STORY_CHAPTER', 20]}))
     down_there = ' && !map_flag(:rb_ch19_huddle)'                               # once you've met them on the plaza, that's where they are
-    t = strips('RB Eighteen Gates approach', [(x, 16) for x in range(48, 56)], CH19, scene)                         # the stair is eight wide since it was drawn again
+    t = strips('RB Eighteen Gates approach', GATES['trigger'], CH19, scene)                         # the stair is eight wide since it was drawn again
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
     return [
-        ev(HOL, (51, 14), page([]), page(scene, 'HOLLIS', 'down', cond=CH19), page(HIDE, cond=AT(1))),
+        ev(HOL, GATES['hollis'], page([]), page(scene, 'HOLLIS', 'down', cond=CH19), page(HIDE, cond=AT(1))),
         extra(AST_G[3:], (50, 14), 'ASTRID', 'down', CH19, AT(1), cond=IS_RUIN, hidden=False), extra(JUN_G[3:], (52, 14), 'JUNO', 'down', CH19, AT(1), cond=IS_RUIN, hidden=False),
-        watching(LAR, (45, 15), 'trainer_PROFESSOR', 'right'), watching(JUN, (46, 15), 'JUNO', 'left', down_there), watching(TES, (44, 15), 'TESSA', 'right', down_there),
+        watching(LAR, GATES['larch'], 'trainer_PROFESSOR', 'right'), watching(JUN, GATES['juno'], 'JUNO', 'left', down_there), watching(TES, GATES['tessa'], 'TESSA', 'right', down_there),
         # where he stepped to, and he's still there on the way back
-        ev('RB Hollis stood aside', (49, 14), page([]),
+        ev('RB Hollis stood aside', GATES['hollis after'], page([]),
            page([{'comment': 'Condition: ' + NOT_RUIN}, P('HOLLIS', 'neutral', "Go on. I'm off duty."), N('Hollis', "I've been standing here trying to think what one does.")], 'HOLLIS', 'right', cond=AT(1)),
            page(HIDE, cond={'var': ['STORY_CHAPTER', 20]})),
     ] + t + landing()
@@ -256,8 +268,8 @@ def huddle(lead):
         *[TURN(n, 'face_player', wait=False) for n in everybody], {'waitmove': True}, {'wait': 6},
         P('JUNO', 'neutral', "Verdance's cider cart beat the Choir parade up the hill. My town brought banners too."),
         IF(ROMAN_HERE, [
-            IF(BELLS, [P('ROMAN', 'smug', "Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.")],
-               [P('ROMAN', 'smug', "Sixteen names go on the glass at sunrise, zero seeded byes.")]),
+            IF(BELLS, [P('ROMAN', 'smug', "Enjoy the pastries. The glass pairs sixteen names at sunrise, zero seeded byes.")],
+               [P('ROMAN', 'smug', "The glass pairs sixteen names at sunrise, zero seeded byes.")]),
             P('ROMAN', 'deadpan', "Four straight bouts, \\PN. Anyone in that draw can take the dais if you blink."),
             TURN(MI_H, 'right'),
             P('MILA', 'smug', "Hear that, Roman? Means even your neat bracket notes can get flipped in Round One."),
@@ -305,7 +317,7 @@ def processional_plaza():
             SE('Door enter'), SHAKE(2, 3, 30), MV('player', ['through_on', 'up 3', {'opacity': 0}]), *BLACK, S('$game_player.moveto(25, 14); $game_player.opacity = 255; $game_player.through = false'),
         ] + TO_CHAPTER_20 + FADEIN),
     ])
-    straight_up = WALK(25, 17, 'up', first='x')
+    straight_up = WALK(*DOORS['you'], 'up', first='x')
     # Ask him again and it's cowbells (PF-77 section 8; Gemini's words). Not if you left Frostwick to the storm: then he only says the first part.
     bells = [
         TURN(HAR_P, 'face_player'),
@@ -328,9 +340,9 @@ def processional_plaza():
         IF('pfm?(:rb_ch18_fire_defied)', [P('HARLAN', 'neutral', "Heard you argued with your own trail by the fire, \\PN. Folks who never doubt scare me.")]),      # story_reboot_ch18.py sets it
         P('HARLAN', 'neutral', "Whatever happens when that bell rings tomorrow, you walked this road straight."),
     ])], [ruin(straight_up)])]
-    t = strips('RB Basilica steps (Ruin)', [(x, 17) for x in (23, 24, 25, 26, 27)], AT(1), [ruin(straight_up)])      # the carpet is five wide since it was drawn again
-    stair = strips('RB Plaza stair', [(x, 20) for x in (23, 24, 25, 26, 27)], AT(1), [huddle(WALK(25, 20, 'up', first='x'))])
-    close = strips('RB Plaza from the Close', [(22, 14)], AT(1), [ruin(FROM_THE_CLOSE('up')), huddle(FROM_THE_CLOSE('down'))])
+    t = strips('RB Basilica steps (Ruin)', DOORS['trigger'][:-1], AT(1), [ruin(straight_up)])      # the carpet is five wide since it was drawn again
+    stair = strips('RB Plaza stair', PLAZA['trigger'][:-1], AT(1), [huddle(WALK(*PLAZA['you'], 'up', first='x'))])
+    close = strips('RB Plaza from the Close', PLAZA['trigger'][-1:], AT(1), [ruin(FROM_THE_CLOSE('up')), huddle(FROM_THE_CLOSE('down'))])
     for e in t + close: e['pages'].append(page([], cond=AT(5), through=True))
     for e in stair: e['pages'].append(page([], cond=AT(2), through=True))
     here = NOT_RUIN + ' && !map_flag(:rb_ch19_huddle)'
@@ -339,8 +351,8 @@ def processional_plaza():
         extra(ZY_P[3:], (26, 15), 'Followers/ZYGARDE_1', 'down', AT(1), AT(2), cond=NOT_RUIN, hidden=False, step=True),
         extra(ZYC_P[3:], (25, 14), 'Followers/ZYGARDE', 'down', AT(1), AT(2), cond=IS_RUIN, step=True),
         *[extra(n[3:], at, who, d, AT(1), AT(2), cond=here + also, hidden=False, through=False)
-          for n, at, who, d, also in ((JU_H, (24, 18), 'JUNO', 'right', ''), (MI_H, (26, 18), 'MILA', 'left', ''), (TE_H, (23, 19), 'TESSA', 'right', ''),
-                                      (RE_H, (27, 19), 'REID', 'left', ' && ' + IF_REID), (RO_H, (27, 19), 'ROMAN', 'left', ' && ' + IF_ROMAN))],
+          for n, at, who, d, also in ((JU_H, PLAZA['juno'], 'JUNO', 'right', ''), (MI_H, PLAZA['mila'], 'MILA', 'left', ''), (TE_H, PLAZA['tessa'], 'TESSA', 'right', ''),
+                                      (RE_H, PLAZA['reid or roman'], 'REID', 'left', ' && ' + IF_REID), (RO_H, PLAZA['reid or roman'], 'ROMAN', 'left', ' && ' + IF_ROMAN))],
     ] + t + stair + close
 
 

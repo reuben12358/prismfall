@@ -34,6 +34,13 @@ NAMES.update({'ROMAN': 'Roman', 'HOLLIS': 'Commander Hollis', 'ORIN': 'Director 
 RUIN = 'Prismfall::Tallies.ruin?'
 
 
+# For whoever draws this map: who stands where, what they walk over, and the squares that start the scene. Nobody may be able to get from `start` to
+# `goal` without stepping on one of those. story_zzz_sightings.py --squares reads this table.
+WORKS = {'map': 400, 'mila': (66, 35), 'trigger': [(63, 36), (68, 35), (68, 36), (68, 37), (67, 38)],                            # a ring round the squares Roman's scene starts on
+         'shut': [(63, 34), (64, 34), (68, 34), (63, 35)],                        # his barricades and the Foundry Stoker, who close the rest of it
+         'walked': [(67, 35), (67, 36), (67, 37), (68, 38), (68, 39), (68, 40)], 'start': [(52, 34), (71, 46), (62, 28)], 'goal': (66, 36)}
+
+
 def SETV(n): return {'var': [STEP, n]}
 def AT(n): return {'var': [STEP, n]}            # page condition: RB_CH15_STEP >= n
 CH15 = {'var': ['STORY_CHAPTER', 15]}
@@ -130,7 +137,7 @@ def cogsworth():
     for e in t:
         e['pages'].append(page([], cond=AT(1), through=True))
     # Before you get to him somebody else has: Mila, about Frostwick's coal (PF-79, SCRIPTBOOK 4.5; the words are Gemini's). It starts one step outside
-    # the squares his own scene starts on, from whichever side you come: story_zzz_sightings.py --squares 400.
+    # the squares his own scene starts on, from whichever side you come. WORKS has the squares.
     MIL = 'RB Mila (Strade gate)'
     coal = [IF('$game_variables[164] == 0 && !%s && !pfm?(:rb_ch15_mila_coal)' % RUIN, [
         S('pfm_set(:rb_ch15_mila_coal)'), S('pbTurnTowardEvent($game_player, pfm_event("%s"))' % MIL),
@@ -147,9 +154,9 @@ def cogsworth():
         MV(MIL, ['through_on', {'speed': 4}, 'right', 'down 3', 'right', 'down 2', {'opacity': 0}]), MV(GATE_ROMAN, ['turn_down']),
         S('$game_map.need_refresh = true'),
     ])]
-    row = strips('RB Strade Works forecourt', [(63, 35), (63, 36), (68, 35), (68, 36), (68, 37), (67, 38)], CH15, coal)
+    row = strips('RB Strade Works forecourt', WORKS['trigger'], CH15, coal)
     for e in row: e['pages'].append(page([], cond=AT(1), through=True))
-    row.append(prop(MIL[3:], (66, 35), CH15, AT(1), 'MILA', 'up', only=NOT_RUIN + ' && !map_flag(:rb_ch15_mila_coal)'))
+    row.append(prop(MIL[3:], WORKS['mila'], CH15, AT(1), 'MILA', 'up', only=NOT_RUIN + ' && !map_flag(:rb_ch15_mila_coal)'))
     irons = [ev('RB Barricade %d' % (i + 1), at, page([]), page([], 'pf_barricade_grille', 'left' if i % 2 else 'down', cond=CH15, step=bool(i % 2)),
                 page(HIDE, cond=AT(1))) for i, at in enumerate(GRILLES)]
     return [

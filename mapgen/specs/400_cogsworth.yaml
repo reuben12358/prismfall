@@ -2560,75 +2560,6 @@ events:
   story: reboot_ch15
 - type: event
   name: RB Strade Works forecourt 1
-  at: [63, 35]
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands:
-    - if: $game_variables[164] == 0 && !Prismfall::Tallies.ruin? && !pfm?(:rb_ch15_mila_coal)
-      then:
-      - {script: 'pfm_set(:rb_ch15_mila_coal)'}
-      - {script: 'pbTurnTowardEvent($game_player, pfm_event("RB Mila (Strade gate)"))'}
-      - {se: Player jump}
-      - move:
-          who: RB Mila (Strade gate)
-          route:
-          - jump: [0, 0]
-          wait: true
-      - '\pf[MILA,angry]Mila: Three coal barges rerouted off Frostwick''s winter line straight into Strade Works!'
-      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand looms on coal tonnage, Mila. Not on Frostwick''s complaints.'
-      - {se: Anim/metal}
-      - move:
-          who: RB Mila (Strade gate)
-          route:
-          - jump: [0, 0]
-          wait: true
-      - '\pf[MILA,angry]Mila: And Orin''s Crucible eats the overflow! People freeze while you tally boiler margins!'
-      - move:
-          who: RB Roman (Strade gate)
-          route: [face_player]
-          wait: true
-      - {wait: 6}
-      - '\pf[ROMAN,smug]Roman: Save the speech for the Drafting Vault. \PN''s the one who gets to test my math.'
-      - move:
-          who: RB Mila (Strade gate)
-          route: [face_player]
-          wait: true
-      - {wait: 6}
-      - '\pf[MILA,serious]Mila: Watch him up there, \PN. He looks two steps away from taking Orin''s brass chair.'
-      - '\pf[MILA,neutral]Mila: I''m taking the lift down to Underveil to warn Nadir''s docks before the grid spikes!'
-      - move:
-          who: RB Mila (Strade gate)
-          route:
-          - through_on
-          - {speed: 4}
-          - right
-          - down 3
-          - right
-          - down 2
-          - {opacity: 0}
-          wait: true
-      - move:
-          who: RB Roman (Strade gate)
-          route: [turn_down]
-          wait: true
-      - {script: $game_map.need_refresh = true}
-    trigger: touch
-    move: fixed
-    cond:
-      var: [STORY_CHAPTER, 15]
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [RB_CH15_STEP, 1]
-    through: true
-  story: reboot_ch15
-- type: event
-  name: RB Strade Works forecourt 2
   at: [63, 36]
   pages:
   - commands: []
@@ -2697,7 +2628,7 @@ events:
     through: true
   story: reboot_ch15
 - type: event
-  name: RB Strade Works forecourt 3
+  name: RB Strade Works forecourt 2
   at: [68, 35]
   pages:
   - commands: []
@@ -2766,7 +2697,7 @@ events:
     through: true
   story: reboot_ch15
 - type: event
-  name: RB Strade Works forecourt 4
+  name: RB Strade Works forecourt 3
   at: [68, 36]
   pages:
   - commands: []
@@ -2835,7 +2766,7 @@ events:
     through: true
   story: reboot_ch15
 - type: event
-  name: RB Strade Works forecourt 5
+  name: RB Strade Works forecourt 4
   at: [68, 37]
   pages:
   - commands: []
@@ -2904,7 +2835,7 @@ events:
     through: true
   story: reboot_ch15
 - type: event
-  name: RB Strade Works forecourt 6
+  name: RB Strade Works forecourt 5
   at: [67, 38]
   pages:
   - commands: []

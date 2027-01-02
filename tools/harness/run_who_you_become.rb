@@ -713,6 +713,14 @@ begin
   check("  and Tessa doesn't if she left you", !cheer[:NYX][1].include?("Tessa") && cheer[:NYX][0].include?("Tessa"), cheer[:NYX].inspect)
   fire = [nil, true].map { |v| EVE.each { |f| pfm_set(f, nil) }; pfm_set(:rb_ch18_fire_defied, v); fresh({ :ch12_ruin_ponr => :canon }, 102 => 19, 168 => 1); words(play(495, "RB Harlan (Processional Plaza)")).include?("argued with your own trail") }
   check("Harlan has heard about the fire, if you argued", fire == [false, true], fire.inspect)
+  # what you did at the fire (Chapter 18), the morning and the night after. The fire's own layer records it; here it's put on the save by hand
+  after = lambda { |act, pushed, story, map, name, step| EVE.each { |f| pfm_set(f, nil) }; fresh({ :ch12_ruin_ponr => story, :ch18_fire => act }, 102 => 19, 168 => step); pfm_set(:rb_ch18_fire_defied, pushed); play(map, name) }
+  costs = { "ribbon" => /No League ribbon/, "seat" => /vanguard seat/, "clipboard" => /watch clipboard/ }
+  heard = lambda { |act, pushed, story| t = words(after.call(act, pushed, story, 893, "RB Coronation landing 2", 0)) + words(after.call(act, pushed, story, 495, "RB Plaza stair 2", 1)); costs.select { |_k, re| t =~ re }.keys }
+  got = %i[land sums people].map { |act| [true, nil].map { |pushed| heard.call(act, pushed, :canon) } + [heard.call(act, true, :ruin)] }
+  check("pushing back at the fire costs you one thing each way: the ribbon, the clipboard or the seat; and nothing if you didn't, or on Ruin", got == [[%w[ribbon], [], []], [%w[clipboard], [], []], [%w[seat], [], []]], got.inspect)
+  rounds = ["RB Plaza stair 4", "RB Plaza from the Close 1"].map { |n| r = after.call(:sums, true, :canon, 495, n, 1); [r.said.length, who_said.call(r), play(495, n).said.length, pfm?(:rb_ch19_huddle)] }
+  check("with Harlan's clipboard under your arm, they say two things and go without you", rounds == [[2, %w[Juno Mila], 0, true]] * 2, rounds.inspect)
   play_him = [true, false].map { |yes| web.define_singleton_method(:playing?) { |*_a| yes }; EVE.each { |f| pfm_set(f, nil) }; fresh({ :ch12_ruin_ponr => :canon }, 102 => 19, 168 => 1); words(play(495, "RB Harlan (Processional Plaza)")).include?("my knees are glad") }
   web.define_singleton_method(:playing?) { |who = :HARLAN| draw[:seeds].include?(who) }
   check("and his knees are only glad if he isn't playing", play_him == [false, true], play_him.inspect)

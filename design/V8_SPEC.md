@@ -117,6 +117,11 @@ For a built row the check has to find the words in the file. For a paper row it 
 | Chapter 12: Roman at the foot of Ilsa's steps | built | `rb_ch12_roman_lucent` | `maps_out/Data/Map340.rxdata` |
 | Chapter 13: Tessa under Cragholm's lifts, on her way to Gravenmoor. Not on Ruin | built | `rb_ch13_tessa` | `maps_out/Data/Map363.rxdata` |
 | Chapter 15: Mila has it out with Roman before you do. Not on Ruin | built | `rb_ch15_mila_coal` | `maps_out/Data/Map400.rxdata` |
+| Chapter 19 starts on the Coronation Road with the Gate-Warden, Mila, and Reid or Roman | built | `rb_ch19_landing` | `maps_out/Data/Map893.rxdata` |
+| Chapter 19: everybody who's coming, on the plaza's steps the night before | built | `rb_ch19_huddle` | `maps_out/Data/Map495.rxdata` |
+| Chapter 19: pushing back at the fire costs you the scene on the steps, if you took Harlan's clipboard | built | `rb_ch18_fire_defied` | `maps_out/Data/Map495.rxdata` |
+| Chapter 19: the opening bell before the first round | built | `rb_ch19_opening_bell` | `maps_out/Data/Map491.rxdata` |
+| Chapter 19: your friends at the ropes before the last match, never the one you're about to fight | built | `rb_ch19_final_breath` | `maps_out/Data/Map491.rxdata` |
 | Orin's forty years, 1: the manifest a clerk drops in Mirefen, with his initials on it | built | `Saltmere Tide Stone siphon transfer` | `maps_out/Data/Map220.rxdata` |
 | 2: Harlan puts the ledger to him at the throne, and says what Zygarde has done for the seam for twelve years | built | `left Zygarde holding the seam` | `maps_out/Data/Map349.rxdata` |
 | 3: Celestine's root-logs name him, and she tells you Crownhaven's order to blast the Gates | built | `Orin drained it himself` | `maps_out/Data/Map440.rxdata` |

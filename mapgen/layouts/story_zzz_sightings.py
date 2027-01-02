@@ -25,6 +25,12 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import story_reboot_ch3 as C3
+import story_reboot_ch7 as C7
+import story_reboot_ch12 as C12
+import story_reboot_ch13 as C13
+import story_reboot_ch15 as C15
+import story_reboot_ch19 as C19
 import storylayer as SL
 from story_reboot_ch1 import P, N, S, IF, SE, MV, page, ev
 from story_reboot_ch13 import BUBBLE, FLASH, GONE, SHAKE, TURN, WALK
@@ -188,28 +194,20 @@ MAPS = {149: sea_cave, 160: ebbmouth, 180: lumen, 220: mirefen, 641: lake_sallow
 
 # What these scenes stand on, and those of the chapters' own that lie across the only way on: every square somebody walks, and a trigger nobody can get past. {map: [(squares, trigger, from, to)]}
 SQUARES = {
-    160: [([(x, y) for x in (23, 24) for y in range(29, 38)] + [(24, 38)], [(25, y) for y in (37, 38, 39, 40, 41, 42, 44)], (28, 41), (46, 14))],                    # Reid and Mila, off the pier (story_reboot_ch3.py)
-    240: [([(27, y) for y in range(27, 33)] + [(28, y) for y in range(31, 37)] + [(26, 36), (27, 36)], [(x, 32) for x in range(25, 30)], (28, 35), (21, 4))],            # Mila on the stair (story_reboot_ch7.py)
-    340: [([(35, 17), (34, 17), (36, 17), (35, 18), (34, 18)], [(34, 17), (36, 17), (35, 18)], (30, 23), (35, 17)),                    # Ilsa and the boot (story_reboot_ch12.py)
-          ([(x, 22) for x in (33, 34, 35, 36)] + [(x, 23) for x in range(28, 36)], [(x, 22) for x in (33, 34, 35, 36)], (35, 17), (44, 24))],                       # Roman at the foot of the steps
-    363: [([(x, 20) for x in range(21, 28)] + [(24, 21), (25, 21), (26, 21)] + [(26, y) for y in range(17, 21)] + [(x, 17) for x in range(26, 31)], [(x, 20) for x in range(21, 28)], (24, 9), (39, 45))],      # Tessa (story_reboot_ch13.py)
+    340: [([(35, 17), (34, 17), (36, 17), (35, 18), (34, 18)], [(34, 17), (36, 17), (35, 18)], (30, 23), (35, 17))],                   # Ilsa and the boot (story_reboot_ch12.py)
     380: [([(41, y) for y in range(56, 62)] + [(44, 62)], [(x, 61) for x in (40, 41, 42, 43)], (42, 66), (42, 48)),                      # Juno at the gate (story_reboot_ch14.py)
           ([(x, 39) for x in range(64, 70)] + [(x, 38) for x in range(64, 70)] + [(65, 37)], [(64, 40), (65, 40), (66, 40), (69, 38), (69, 39)], (42, 66), (65, 37)),      # Aunt Mara
           ([(x, 38) for x in (65, 66, 67, 68)], [(64, 40), (65, 40), (66, 40), (69, 38), (69, 39)], (82, 24), (65, 37)),                   # and by the other way in
           ([(x, 25) for x in range(41, 51)] + [(x, 24) for x in range(42, 46)] + [(41, 23), (46, 23)], [(x, 23) for x in (42, 43, 44, 45)], (43, 16), (82, 24))],          # the bells
-    # Mila and Roman at the Works, from the west, the yard and the hill (story_reboot_ch15.py). The first three of the way in are the barricades
-    400: [([(66, 35), (67, 35), (67, 36), (67, 37), (67, 38), (68, 38), (68, 39), (68, 40)], [(63, 34), (64, 34), (68, 34), (63, 35), (63, 36), (68, 35), (68, 36), (68, 37), (67, 38)], s, (66, 36)) for s in ((52, 34), (71, 46), (62, 28))],
     641: [([(x, y) for x in (59, 60, 61) for y in (14, 15, 16)] + [(x, 13) for x in range(60, 65)] + [(60, y) for y in (10, 11, 12)],
            [(x, 17) for x in (59, 60, 61)], (58, 21), (60, 1))],
     681: [([(x, 28) for x in range(35, 44)] + [(x, y) for x in range(35, 39) for y in range(23, 28)], [(x, 27) for x in range(35, 39)], (32, 31), (37, 20))],
     806: [([(x, 40) for x in (27, 28)] + [(x, y) for x in (27, 28) for y in range(41, 48)], [(x, 38) for x in range(25, 30)], (27, 30), (27, 47))],       # what they say when you've come down from Giratina
-    # Chapter 19 (story_reboot_ch19.py): the foot of the road, Hollis's stair, and the plaza's two ways in
-    893: [([(51, y) for y in (48, 49, 50)] + [(50, 47), (52, 47), (54, 47), (50, 48), (50, 49), (52, 48), (52, 49)] + [(x, 49) for x in range(51, 59)] + [(x, 50) for x in range(52, 60)],
-           [(51, 50), (53, 50), (52, 49), (52, 51)], (52, 50), (51, 20)),
-          ([(51, y) for y in (13, 14, 15, 16)] + [(49, 14), (44, 15), (45, 15), (46, 15)], [(x, 16) for x in range(48, 56)], (51, 20), (51, 8))],
-    495: [([(x, y) for x in (23, 24, 25, 26, 27) for y in (17, 18, 19, 20, 21)] + [(23, y) for y in (14, 15, 16)], [(x, 20) for x in (23, 24, 25, 26, 27)] + [(22, 14)], s, (25, 14)) for s in ((24, 37), (2, 20))] +
-         [([(25, 17)], [(x, 17) for x in (23, 24, 25, 26, 27)] + [(22, 14)], s, (25, 14)) for s in ((24, 37), (2, 20))],
 }
+# PF-79's scenes keep theirs in a table at the top of their own layer
+for t in (C3.QUAY, C7.STAIR, C12.STEPS, C13.GALLERY, C15.WORKS, C19.LANDING, C19.GATES, C19.PLAZA, C19.DOORS):
+    people = [v for k, v in t.items() if isinstance(v, tuple) and k != 'goal']
+    SQUARES.setdefault(t['map'], []).extend((people + t['walked'] + t['trigger'], t['trigger'] + t.get('shut', []), s, t['goal']) for s in t['start'])
 
 
 def squares(mids):

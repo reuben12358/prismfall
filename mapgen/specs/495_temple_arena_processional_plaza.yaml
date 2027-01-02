@@ -1179,8 +1179,8 @@ events:
         - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
           then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. The glass pairs sixteen names at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: The glass pairs sixteen names at sunrise, zero seeded byes.']
           - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
           - move:
               who: RB Mila (Plaza steps)
@@ -1435,8 +1435,8 @@ events:
         - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
           then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. The glass pairs sixteen names at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: The glass pairs sixteen names at sunrise, zero seeded byes.']
           - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
           - move:
               who: RB Mila (Plaza steps)
@@ -1691,8 +1691,8 @@ events:
         - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
           then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. The glass pairs sixteen names at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: The glass pairs sixteen names at sunrise, zero seeded byes.']
           - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
           - move:
               who: RB Mila (Plaza steps)
@@ -1947,8 +1947,8 @@ events:
         - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
           then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. The glass pairs sixteen names at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: The glass pairs sixteen names at sunrise, zero seeded byes.']
           - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
           - move:
               who: RB Mila (Plaza steps)
@@ -2203,8 +2203,8 @@ events:
         - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
           then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. The glass pairs sixteen names at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: The glass pairs sixteen names at sunrise, zero seeded byes.']
           - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
           - move:
               who: RB Mila (Plaza steps)
@@ -2518,8 +2518,8 @@ events:
         - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
           then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. The glass pairs sixteen names at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: The glass pairs sixteen names at sunrise, zero seeded byes.']
           - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
           - move:
               who: RB Mila (Plaza steps)
