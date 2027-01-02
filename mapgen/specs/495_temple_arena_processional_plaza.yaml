@@ -341,7 +341,7 @@ events:
             route: [face_player]
             wait: true
         - '\pf[HARLAN,happy]Champion Harlan: Opening Day tomorrow. Twelve years wearing this coat, and one Opening Day in all of it.'
-        - 'Harlan: I still can''t sleep the night before.'
+        - 'Champion Harlan: I still can''t sleep the night before.'
         - '\pf[HARLAN,neutral]Champion Harlan: Remember backstage in Lumen, \PN? Three badges on your clip, ground humming under us.'
         - {se: Cries/ZYGARDE}
         - move:
@@ -362,7 +362,7 @@ events:
             who: RB Harlan (Processional Plaza)
             route: [face_player]
             wait: true
-        - '\pf[HARLAN,happy]Champion Harlan: I hoped you''d make it. Didn''t expect you to bring half the continent''s noise up these steps.'
+        - '\pf[HARLAN,happy]Champion Harlan: I didn''t expect you to bring half the continent''s noise up these steps.'
         - if: '!Prismfall::FestivalWeb.playing?'
           then: ['\pf[HARLAN,sad]Champion Harlan: Truth is, my knees are glad a new crew is stepping onto that floor tomorrow.']
         - if: pfm?(:rb_ch18_fire_defied)
@@ -1095,143 +1095,177 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_right]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_left]
-          wait: true
-      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :sums)
         then:
-        - {se: Anim/metal}
         - move:
-            who: RB Mila (Plaza steps)
-            route:
-            - jump: [0, 0]
-            wait: true
-        - {wait: 6}
-        - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
-        - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
-        - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
-        - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
-        - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Tessa (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Reid (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Roman (Plaza steps)
-          route: [face_player]
-          wait: false
-      - {waitmove: true}
-      - {wait: 6}
-      - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
-      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
-        then:
-        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-          then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-          else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
-        - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
-        - move:
-            who: RB Mila (Plaza steps)
-            route: [turn_right]
-            wait: true
-        - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
-        - move:
-            who: RB Roman (Plaza steps)
-            route: [turn_left]
-            wait: true
-        - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
-        - move:
-            who: RB Roman (Plaza steps)
+            who: RB Juno (Plaza steps)
             route: [face_player]
             wait: false
         - move:
             who: RB Mila (Plaza steps)
             route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 10}
+        - '\pf[JUNO,sad]Juno: Harlan''s watch clipboard already... guess you''re skipping the pastries for patrol.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
             wait: true
-        - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,deadpan]Mila: Fine. Go check your perimeter, Champion. We''ll see you when the bell rings.'
         else:
-        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
+            wait: true
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
           then:
+          - {se: Anim/metal}
           - move:
-              who: RB Reid (Plaza steps)
+              who: RB Mila (Plaza steps)
               route:
               - jump: [0, 0]
               wait: true
-          - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
-          - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+          - {wait: 6}
+          - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
+          - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
+          - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
+          - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
+          - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 6}
+        - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+          then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+          - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [turn_right]
+              wait: true
+          - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [turn_left]
+              wait: true
+          - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [face_player]
+              wait: false
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+          else:
+          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
             then:
             - move:
-                who: RB Mila (Plaza steps)
-                route: [turn_right]
-                wait: true
-            - {se: Anim/metal}
-            - move:
-                who: RB Mila (Plaza steps)
+                who: RB Reid (Plaza steps)
                 route:
                 - jump: [0, 0]
                 wait: true
-            - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route:
-                - turn_left
-                - jump: [0, 0]
-                wait: true
-            - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route: [face_player]
-                wait: false
-            - move:
-                who: RB Mila (Plaza steps)
-                route: [face_player]
-                wait: true
-          - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
-      - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win clean
-            tomorrow, or the Director walks straight out from under this floor.']
-        else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
-            \PN. Give all seven kingdoms a match they can''t ignore.']
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_down]
-          wait: true
-      - {wait: 16}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: true
-      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in) || (pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean))'
-        then: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.']
-        else: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza.']
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_up]
-          wait: true
-      - {wait: 10}
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: true
-      - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
-      - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
+            - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
+            - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+            - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+              then:
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [turn_right]
+                  wait: true
+              - {se: Anim/metal}
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route:
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route:
+                  - turn_left
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route: [face_player]
+                  wait: false
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [face_player]
+                  wait: true
+            - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
+        - if: Prismfall::Tallies.tessa_splits?
+          then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win
+              clean tomorrow, or the Director walks straight out from under this floor.']
+          else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
+              \PN. Give all seven kingdoms a match they can''t ignore.']
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_down]
+            wait: true
+        - {wait: 16}
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
+        - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
       - move:
           who: RB Juno (Plaza steps)
           route:
@@ -1317,143 +1351,177 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_right]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_left]
-          wait: true
-      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :sums)
         then:
-        - {se: Anim/metal}
         - move:
-            who: RB Mila (Plaza steps)
-            route:
-            - jump: [0, 0]
-            wait: true
-        - {wait: 6}
-        - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
-        - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
-        - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
-        - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
-        - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Tessa (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Reid (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Roman (Plaza steps)
-          route: [face_player]
-          wait: false
-      - {waitmove: true}
-      - {wait: 6}
-      - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
-      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
-        then:
-        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-          then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-          else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
-        - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
-        - move:
-            who: RB Mila (Plaza steps)
-            route: [turn_right]
-            wait: true
-        - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
-        - move:
-            who: RB Roman (Plaza steps)
-            route: [turn_left]
-            wait: true
-        - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
-        - move:
-            who: RB Roman (Plaza steps)
+            who: RB Juno (Plaza steps)
             route: [face_player]
             wait: false
         - move:
             who: RB Mila (Plaza steps)
             route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 10}
+        - '\pf[JUNO,sad]Juno: Harlan''s watch clipboard already... guess you''re skipping the pastries for patrol.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
             wait: true
-        - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,deadpan]Mila: Fine. Go check your perimeter, Champion. We''ll see you when the bell rings.'
         else:
-        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
+            wait: true
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
           then:
+          - {se: Anim/metal}
           - move:
-              who: RB Reid (Plaza steps)
+              who: RB Mila (Plaza steps)
               route:
               - jump: [0, 0]
               wait: true
-          - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
-          - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+          - {wait: 6}
+          - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
+          - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
+          - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
+          - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
+          - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 6}
+        - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+          then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+          - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [turn_right]
+              wait: true
+          - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [turn_left]
+              wait: true
+          - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [face_player]
+              wait: false
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+          else:
+          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
             then:
             - move:
-                who: RB Mila (Plaza steps)
-                route: [turn_right]
-                wait: true
-            - {se: Anim/metal}
-            - move:
-                who: RB Mila (Plaza steps)
+                who: RB Reid (Plaza steps)
                 route:
                 - jump: [0, 0]
                 wait: true
-            - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route:
-                - turn_left
-                - jump: [0, 0]
-                wait: true
-            - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route: [face_player]
-                wait: false
-            - move:
-                who: RB Mila (Plaza steps)
-                route: [face_player]
-                wait: true
-          - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
-      - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win clean
-            tomorrow, or the Director walks straight out from under this floor.']
-        else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
-            \PN. Give all seven kingdoms a match they can''t ignore.']
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_down]
-          wait: true
-      - {wait: 16}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: true
-      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in) || (pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean))'
-        then: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.']
-        else: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza.']
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_up]
-          wait: true
-      - {wait: 10}
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: true
-      - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
-      - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
+            - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
+            - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+            - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+              then:
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [turn_right]
+                  wait: true
+              - {se: Anim/metal}
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route:
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route:
+                  - turn_left
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route: [face_player]
+                  wait: false
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [face_player]
+                  wait: true
+            - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
+        - if: Prismfall::Tallies.tessa_splits?
+          then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win
+              clean tomorrow, or the Director walks straight out from under this floor.']
+          else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
+              \PN. Give all seven kingdoms a match they can''t ignore.']
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_down]
+            wait: true
+        - {wait: 16}
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
+        - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
       - move:
           who: RB Juno (Plaza steps)
           route:
@@ -1539,143 +1607,177 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_right]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_left]
-          wait: true
-      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :sums)
         then:
-        - {se: Anim/metal}
         - move:
-            who: RB Mila (Plaza steps)
-            route:
-            - jump: [0, 0]
-            wait: true
-        - {wait: 6}
-        - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
-        - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
-        - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
-        - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
-        - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Tessa (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Reid (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Roman (Plaza steps)
-          route: [face_player]
-          wait: false
-      - {waitmove: true}
-      - {wait: 6}
-      - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
-      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
-        then:
-        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-          then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-          else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
-        - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
-        - move:
-            who: RB Mila (Plaza steps)
-            route: [turn_right]
-            wait: true
-        - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
-        - move:
-            who: RB Roman (Plaza steps)
-            route: [turn_left]
-            wait: true
-        - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
-        - move:
-            who: RB Roman (Plaza steps)
+            who: RB Juno (Plaza steps)
             route: [face_player]
             wait: false
         - move:
             who: RB Mila (Plaza steps)
             route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 10}
+        - '\pf[JUNO,sad]Juno: Harlan''s watch clipboard already... guess you''re skipping the pastries for patrol.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
             wait: true
-        - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,deadpan]Mila: Fine. Go check your perimeter, Champion. We''ll see you when the bell rings.'
         else:
-        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
+            wait: true
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
           then:
+          - {se: Anim/metal}
           - move:
-              who: RB Reid (Plaza steps)
+              who: RB Mila (Plaza steps)
               route:
               - jump: [0, 0]
               wait: true
-          - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
-          - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+          - {wait: 6}
+          - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
+          - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
+          - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
+          - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
+          - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 6}
+        - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+          then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+          - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [turn_right]
+              wait: true
+          - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [turn_left]
+              wait: true
+          - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [face_player]
+              wait: false
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+          else:
+          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
             then:
             - move:
-                who: RB Mila (Plaza steps)
-                route: [turn_right]
-                wait: true
-            - {se: Anim/metal}
-            - move:
-                who: RB Mila (Plaza steps)
+                who: RB Reid (Plaza steps)
                 route:
                 - jump: [0, 0]
                 wait: true
-            - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route:
-                - turn_left
-                - jump: [0, 0]
-                wait: true
-            - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route: [face_player]
-                wait: false
-            - move:
-                who: RB Mila (Plaza steps)
-                route: [face_player]
-                wait: true
-          - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
-      - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win clean
-            tomorrow, or the Director walks straight out from under this floor.']
-        else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
-            \PN. Give all seven kingdoms a match they can''t ignore.']
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_down]
-          wait: true
-      - {wait: 16}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: true
-      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in) || (pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean))'
-        then: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.']
-        else: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza.']
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_up]
-          wait: true
-      - {wait: 10}
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: true
-      - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
-      - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
+            - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
+            - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+            - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+              then:
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [turn_right]
+                  wait: true
+              - {se: Anim/metal}
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route:
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route:
+                  - turn_left
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route: [face_player]
+                  wait: false
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [face_player]
+                  wait: true
+            - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
+        - if: Prismfall::Tallies.tessa_splits?
+          then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win
+              clean tomorrow, or the Director walks straight out from under this floor.']
+          else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
+              \PN. Give all seven kingdoms a match they can''t ignore.']
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_down]
+            wait: true
+        - {wait: 16}
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
+        - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
       - move:
           who: RB Juno (Plaza steps)
           route:
@@ -1761,143 +1863,177 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_right]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_left]
-          wait: true
-      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :sums)
         then:
-        - {se: Anim/metal}
         - move:
-            who: RB Mila (Plaza steps)
-            route:
-            - jump: [0, 0]
-            wait: true
-        - {wait: 6}
-        - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
-        - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
-        - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
-        - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
-        - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Tessa (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Reid (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Roman (Plaza steps)
-          route: [face_player]
-          wait: false
-      - {waitmove: true}
-      - {wait: 6}
-      - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
-      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
-        then:
-        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-          then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-          else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
-        - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
-        - move:
-            who: RB Mila (Plaza steps)
-            route: [turn_right]
-            wait: true
-        - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
-        - move:
-            who: RB Roman (Plaza steps)
-            route: [turn_left]
-            wait: true
-        - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
-        - move:
-            who: RB Roman (Plaza steps)
+            who: RB Juno (Plaza steps)
             route: [face_player]
             wait: false
         - move:
             who: RB Mila (Plaza steps)
             route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 10}
+        - '\pf[JUNO,sad]Juno: Harlan''s watch clipboard already... guess you''re skipping the pastries for patrol.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
             wait: true
-        - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,deadpan]Mila: Fine. Go check your perimeter, Champion. We''ll see you when the bell rings.'
         else:
-        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
+            wait: true
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
           then:
+          - {se: Anim/metal}
           - move:
-              who: RB Reid (Plaza steps)
+              who: RB Mila (Plaza steps)
               route:
               - jump: [0, 0]
               wait: true
-          - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
-          - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+          - {wait: 6}
+          - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
+          - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
+          - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
+          - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
+          - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 6}
+        - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+          then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+          - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [turn_right]
+              wait: true
+          - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [turn_left]
+              wait: true
+          - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [face_player]
+              wait: false
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+          else:
+          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
             then:
             - move:
-                who: RB Mila (Plaza steps)
-                route: [turn_right]
-                wait: true
-            - {se: Anim/metal}
-            - move:
-                who: RB Mila (Plaza steps)
+                who: RB Reid (Plaza steps)
                 route:
                 - jump: [0, 0]
                 wait: true
-            - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route:
-                - turn_left
-                - jump: [0, 0]
-                wait: true
-            - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route: [face_player]
-                wait: false
-            - move:
-                who: RB Mila (Plaza steps)
-                route: [face_player]
-                wait: true
-          - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
-      - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win clean
-            tomorrow, or the Director walks straight out from under this floor.']
-        else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
-            \PN. Give all seven kingdoms a match they can''t ignore.']
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_down]
-          wait: true
-      - {wait: 16}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: true
-      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in) || (pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean))'
-        then: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.']
-        else: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza.']
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_up]
-          wait: true
-      - {wait: 10}
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: true
-      - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
-      - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
+            - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
+            - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+            - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+              then:
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [turn_right]
+                  wait: true
+              - {se: Anim/metal}
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route:
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route:
+                  - turn_left
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route: [face_player]
+                  wait: false
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [face_player]
+                  wait: true
+            - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
+        - if: Prismfall::Tallies.tessa_splits?
+          then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win
+              clean tomorrow, or the Director walks straight out from under this floor.']
+          else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
+              \PN. Give all seven kingdoms a match they can''t ignore.']
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_down]
+            wait: true
+        - {wait: 16}
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
+        - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
       - move:
           who: RB Juno (Plaza steps)
           route:
@@ -1983,143 +2119,177 @@ events:
 
           pbMoveRoute($game_player, r + [PBMoveRoute::TURN_UP])'}
       - {waitmove: true}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_right]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_left]
-          wait: true
-      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :sums)
         then:
-        - {se: Anim/metal}
         - move:
-            who: RB Mila (Plaza steps)
-            route:
-            - jump: [0, 0]
-            wait: true
-        - {wait: 6}
-        - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
-        - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
-        - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
-        - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
-        - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Tessa (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Reid (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Roman (Plaza steps)
-          route: [face_player]
-          wait: false
-      - {waitmove: true}
-      - {wait: 6}
-      - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
-      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
-        then:
-        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-          then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-          else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
-        - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
-        - move:
-            who: RB Mila (Plaza steps)
-            route: [turn_right]
-            wait: true
-        - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
-        - move:
-            who: RB Roman (Plaza steps)
-            route: [turn_left]
-            wait: true
-        - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
-        - move:
-            who: RB Roman (Plaza steps)
+            who: RB Juno (Plaza steps)
             route: [face_player]
             wait: false
         - move:
             who: RB Mila (Plaza steps)
             route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 10}
+        - '\pf[JUNO,sad]Juno: Harlan''s watch clipboard already... guess you''re skipping the pastries for patrol.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
             wait: true
-        - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,deadpan]Mila: Fine. Go check your perimeter, Champion. We''ll see you when the bell rings.'
         else:
-        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
+            wait: true
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
           then:
+          - {se: Anim/metal}
           - move:
-              who: RB Reid (Plaza steps)
+              who: RB Mila (Plaza steps)
               route:
               - jump: [0, 0]
               wait: true
-          - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
-          - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+          - {wait: 6}
+          - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
+          - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
+          - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
+          - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
+          - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 6}
+        - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+          then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+          - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [turn_right]
+              wait: true
+          - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [turn_left]
+              wait: true
+          - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [face_player]
+              wait: false
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+          else:
+          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
             then:
             - move:
-                who: RB Mila (Plaza steps)
-                route: [turn_right]
-                wait: true
-            - {se: Anim/metal}
-            - move:
-                who: RB Mila (Plaza steps)
+                who: RB Reid (Plaza steps)
                 route:
                 - jump: [0, 0]
                 wait: true
-            - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route:
-                - turn_left
-                - jump: [0, 0]
-                wait: true
-            - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route: [face_player]
-                wait: false
-            - move:
-                who: RB Mila (Plaza steps)
-                route: [face_player]
-                wait: true
-          - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
-      - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win clean
-            tomorrow, or the Director walks straight out from under this floor.']
-        else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
-            \PN. Give all seven kingdoms a match they can''t ignore.']
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_down]
-          wait: true
-      - {wait: 16}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: true
-      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in) || (pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean))'
-        then: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.']
-        else: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza.']
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_up]
-          wait: true
-      - {wait: 10}
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: true
-      - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
-      - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
+            - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
+            - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+            - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+              then:
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [turn_right]
+                  wait: true
+              - {se: Anim/metal}
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route:
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route:
+                  - turn_left
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route: [face_player]
+                  wait: false
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [face_player]
+                  wait: true
+            - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
+        - if: Prismfall::Tallies.tessa_splits?
+          then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win
+              clean tomorrow, or the Director walks straight out from under this floor.']
+          else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
+              \PN. Give all seven kingdoms a match they can''t ignore.']
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_down]
+            wait: true
+        - {wait: 16}
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
+        - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
       - move:
           who: RB Juno (Plaza steps)
           route:
@@ -2264,143 +2434,177 @@ events:
           who: player
           route: [right, down 3, right 2, turn_down]
           wait: true
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_right]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_left]
-          wait: true
-      - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :sums)
         then:
-        - {se: Anim/metal}
         - move:
-            who: RB Mila (Plaza steps)
-            route:
-            - jump: [0, 0]
-            wait: true
-        - {wait: 6}
-        - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
-        - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
-        - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
-        - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
-        - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Tessa (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Reid (Plaza steps)
-          route: [face_player]
-          wait: false
-      - move:
-          who: RB Roman (Plaza steps)
-          route: [face_player]
-          wait: false
-      - {waitmove: true}
-      - {wait: 6}
-      - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
-      - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
-        then:
-        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
-          then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
-          else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
-        - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
-        - move:
-            who: RB Mila (Plaza steps)
-            route: [turn_right]
-            wait: true
-        - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
-        - move:
-            who: RB Roman (Plaza steps)
-            route: [turn_left]
-            wait: true
-        - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
-        - move:
-            who: RB Roman (Plaza steps)
+            who: RB Juno (Plaza steps)
             route: [face_player]
             wait: false
         - move:
             who: RB Mila (Plaza steps)
             route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 10}
+        - '\pf[JUNO,sad]Juno: Harlan''s watch clipboard already... guess you''re skipping the pastries for patrol.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
             wait: true
-        - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+        - {wait: 8}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,deadpan]Mila: Fine. Go check your perimeter, Champion. We''ll see you when the bell rings.'
         else:
-        - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_right]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_left]
+            wait: true
+        - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
           then:
+          - {se: Anim/metal}
           - move:
-              who: RB Reid (Plaza steps)
+              who: RB Mila (Plaza steps)
               route:
               - jump: [0, 0]
               wait: true
-          - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
-          - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+          - {wait: 6}
+          - '\pf[JUNO,surprised]Juno: Mila! Your bread loaf just rang in B-flat!'
+          - '\pf[MILA,happy]Mila: Security took two cowbells at the south arch, so Gran baked six more in a rye loaf!'
+          - '\pf[TESSA,deadpan]Tessa: Frostwick treats contraband like a bake sale. Unbelievable.'
+          - '\pf[MILA,smug]Mila: Dense rye dampens the clapper till you break the crust! Gran tested three batches!'
+          - '\pf[JUNO,happy]Juno: Try not to slice one on camera, Mila. The Choir ushers already look nervous.'
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Tessa (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Reid (Plaza steps)
+            route: [face_player]
+            wait: false
+        - move:
+            who: RB Roman (Plaza steps)
+            route: [face_player]
+            wait: false
+        - {waitmove: true}
+        - {wait: 6}
+        - '\pf[JUNO,neutral]Juno: Verdance''s cider cart beat the Choir parade up the hill. My town brought banners too.'
+        - if: pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean)
+          then:
           - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+            then: ['\pf[ROMAN,smug]Roman: Enjoy the pastries. Sixteen names go on the glass at sunrise, zero seeded byes.']
+            else: ['\pf[ROMAN,smug]Roman: Sixteen names go on the glass at sunrise, zero seeded byes.']
+          - '\pf[ROMAN,deadpan]Roman: Four straight bouts, \PN. Anyone in that draw can take the dais if you blink.'
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [turn_right]
+              wait: true
+          - '\pf[MILA,smug]Mila: Hear that, Roman? Means even your neat bracket notes can get flipped in Round One.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [turn_left]
+              wait: true
+          - '\pf[ROMAN,neutral]Roman: Then somebody will have to beat six real Pokémon to do it.'
+          - move:
+              who: RB Roman (Plaza steps)
+              route: [face_player]
+              wait: false
+          - move:
+              who: RB Mila (Plaza steps)
+              route: [face_player]
+              wait: true
+          - '\pf[ROMAN,deadpan]Roman: If the glass pairs us early, \PN, don''t expect mercy for old Lumen memories.'
+          else:
+          - if: '!pf_chose?(:ch8_reids_bridge, :turn_in)'
             then:
             - move:
-                who: RB Mila (Plaza steps)
-                route: [turn_right]
-                wait: true
-            - {se: Anim/metal}
-            - move:
-                who: RB Mila (Plaza steps)
+                who: RB Reid (Plaza steps)
                 route:
                 - jump: [0, 0]
                 wait: true
-            - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route:
-                - turn_left
-                - jump: [0, 0]
-                wait: true
-            - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
-            - move:
-                who: RB Reid (Plaza steps)
-                route: [face_player]
-                wait: false
-            - move:
-                who: RB Mila (Plaza steps)
-                route: [face_player]
-                wait: true
-          - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
-      - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win clean
-            tomorrow, or the Director walks straight out from under this floor.']
-        else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
-            \PN. Give all seven kingdoms a match they can''t ignore.']
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [turn_down]
-          wait: true
-      - {wait: 16}
-      - move:
-          who: RB Juno (Plaza steps)
-          route: [face_player]
-          wait: true
-      - if: '!pf_chose?(:ch8_reids_bridge, :turn_in) || (pf_chose?(:ch8_reids_bridge, :turn_in) && pf_chose?(:ch15_roman_deal, :clean))'
-        then: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.']
-        else: ['\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza.']
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [turn_up]
-          wait: true
-      - {wait: 10}
-      - move:
-          who: RB Mila (Plaza steps)
-          route: [face_player]
-          wait: true
-      - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
-      - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
+            - '\pf[REID,happy]Reid: Sixteen names on the glass, four bouts to the top! Nobody gets a free pass tomorrow!'
+            - '\pf[REID,smug]Reid: Hope the draw puts us on opposite sides till the end, \PN. Mina wants a show.'
+            - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
+              then:
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [turn_right]
+                  wait: true
+              - {se: Anim/metal}
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route:
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[MILA,happy]Mila: Speak for yourself, Ferrow! If I draw you first round, I''m ringing every bell!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route:
+                  - turn_left
+                  - jump: [0, 0]
+                  wait: true
+              - '\pf[REID,shocked]Reid: Hey, don''t rattle those near my team! Save the brass for the stands!'
+              - move:
+                  who: RB Reid (Plaza steps)
+                  route: [face_player]
+                  wait: false
+              - move:
+                  who: RB Mila (Plaza steps)
+                  route: [face_player]
+                  wait: true
+            - '\pf[REID,happy]Reid: Whoever pops up opposite me in Round One better pack full restores! I''m swinging first!'
+        - if: Prismfall::Tallies.tessa_splits?
+          then: ['\pf[TESSA,deadpan]Tessa: Keep your heads sharp. We aren''t on the same team, \PN, and I''m still watching Orin.', '\pf[TESSA,neutral]Tessa: Win
+              clean tomorrow, or the Director walks straight out from under this floor.']
+          else: ['\pf[TESSA,neutral]Tessa: Laugh now, because Orin''s crew is sitting right beneath these flagstones.', '\pf[TESSA,happy]Tessa: Win the bracket cleanly,
+              \PN. Give all seven kingdoms a match they can''t ignore.']
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [turn_down]
+            wait: true
+        - {wait: 16}
+        - move:
+            who: RB Juno (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[JUNO,happy]Juno: Look at the eve lanterns, all strung across the plaza. Everybody we met made it up here.'
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [turn_up]
+            wait: true
+        - {wait: 10}
+        - move:
+            who: RB Mila (Plaza steps)
+            route: [face_player]
+            wait: true
+        - '\pf[MILA,neutral]Mila: One quiet breath before the bell, \PN. Harlan''s standing right up there by the doors.'
+        - '\pf[JUNO,happy]Juno: Go say hello to him before Opening Day. See you in the bracket!'
       - move:
           who: RB Juno (Plaza steps)
           route:

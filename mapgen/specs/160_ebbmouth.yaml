@@ -3666,7 +3666,7 @@ events:
           who: RB Reid (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[REID,happy]Reid: Ha! Took the barge and beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
       - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
       - move:
           who: RB Reid (Ebbmouth quay)
@@ -3705,7 +3705,7 @@ events:
           who: RB Mila (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[MILA,deadpan]Mila: Try tying both boots first, Ferrow. See you at Tidelock Pool, \PN!'
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
       - move:
           who: RB Mila (Ebbmouth quay)
           route:
@@ -3768,7 +3768,7 @@ events:
           who: RB Reid (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[REID,happy]Reid: Ha! Took the barge and beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
       - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
       - move:
           who: RB Reid (Ebbmouth quay)
@@ -3807,7 +3807,7 @@ events:
           who: RB Mila (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[MILA,deadpan]Mila: Try tying both boots first, Ferrow. See you at Tidelock Pool, \PN!'
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
       - move:
           who: RB Mila (Ebbmouth quay)
           route:
@@ -3870,7 +3870,7 @@ events:
           who: RB Reid (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[REID,happy]Reid: Ha! Took the barge and beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
       - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
       - move:
           who: RB Reid (Ebbmouth quay)
@@ -3909,7 +3909,7 @@ events:
           who: RB Mila (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[MILA,deadpan]Mila: Try tying both boots first, Ferrow. See you at Tidelock Pool, \PN!'
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
       - move:
           who: RB Mila (Ebbmouth quay)
           route:
@@ -3972,7 +3972,7 @@ events:
           who: RB Reid (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[REID,happy]Reid: Ha! Took the barge and beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
       - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
       - move:
           who: RB Reid (Ebbmouth quay)
@@ -4011,7 +4011,7 @@ events:
           who: RB Mila (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[MILA,deadpan]Mila: Try tying both boots first, Ferrow. See you at Tidelock Pool, \PN!'
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
       - move:
           who: RB Mila (Ebbmouth quay)
           route:
@@ -4074,7 +4074,7 @@ events:
           who: RB Reid (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[REID,happy]Reid: Ha! Took the barge and beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
       - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
       - move:
           who: RB Reid (Ebbmouth quay)
@@ -4113,7 +4113,7 @@ events:
           who: RB Mila (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[MILA,deadpan]Mila: Try tying both boots first, Ferrow. See you at Tidelock Pool, \PN!'
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
       - move:
           who: RB Mila (Ebbmouth quay)
           route:
@@ -4176,7 +4176,7 @@ events:
           who: RB Reid (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[REID,happy]Reid: Ha! Took the barge and beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
       - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
       - move:
           who: RB Reid (Ebbmouth quay)
@@ -4215,7 +4215,7 @@ events:
           who: RB Mila (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[MILA,deadpan]Mila: Try tying both boots first, Ferrow. See you at Tidelock Pool, \PN!'
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
       - move:
           who: RB Mila (Ebbmouth quay)
           route:
@@ -4278,7 +4278,7 @@ events:
           who: RB Reid (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[REID,happy]Reid: Ha! Took the barge and beat you here, \PN! Already logged my pass for Badge Three!'
+      - '\pf[REID,happy]Reid: Ha! Beat you here, \PN! Already logged my pass for Badge Three!'
       - '\pf[MILA,smug]Mila: Careful bragging on wet timber, orange jacket. You nearly slid into the eel baskets.'
       - move:
           who: RB Reid (Ebbmouth quay)
@@ -4317,7 +4317,7 @@ events:
           who: RB Mila (Ebbmouth quay)
           route: [face_player]
           wait: true
-      - '\pf[MILA,deadpan]Mila: Try tying both boots first, Ferrow. See you at Tidelock Pool, \PN!'
+      - '\pf[MILA,deadpan]Mila: Try tying both boots first, orange jacket. See you at Tidelock Pool, \PN!'
       - move:
           who: RB Mila (Ebbmouth quay)
           route:

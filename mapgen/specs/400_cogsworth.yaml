@@ -2578,7 +2578,7 @@ events:
           - jump: [0, 0]
           wait: true
       - '\pf[MILA,angry]Mila: Three coal barges rerouted off Frostwick''s winter line straight into Strade Works!'
-      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand lathes on coal tonnage, Mila. Not on Frostwick''s complaints.'
+      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand looms on coal tonnage, Mila. Not on Frostwick''s complaints.'
       - {se: Anim/metal}
       - move:
           who: RB Mila (Strade gate)
@@ -2597,7 +2597,7 @@ events:
           route: [face_player]
           wait: true
       - {wait: 6}
-      - '\pf[MILA,serious]Mila: Watch him, \PN. He looks two steps away from taking Orin''s brass chair.'
+      - '\pf[MILA,serious]Mila: Watch him up there, \PN. He looks two steps away from taking Orin''s brass chair.'
       - '\pf[MILA,neutral]Mila: I''m taking the lift down to Underveil to warn Nadir''s docks before the grid spikes!'
       - move:
           who: RB Mila (Strade gate)
@@ -2647,7 +2647,7 @@ events:
           - jump: [0, 0]
           wait: true
       - '\pf[MILA,angry]Mila: Three coal barges rerouted off Frostwick''s winter line straight into Strade Works!'
-      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand lathes on coal tonnage, Mila. Not on Frostwick''s complaints.'
+      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand looms on coal tonnage, Mila. Not on Frostwick''s complaints.'
       - {se: Anim/metal}
       - move:
           who: RB Mila (Strade gate)
@@ -2666,7 +2666,7 @@ events:
           route: [face_player]
           wait: true
       - {wait: 6}
-      - '\pf[MILA,serious]Mila: Watch him, \PN. He looks two steps away from taking Orin''s brass chair.'
+      - '\pf[MILA,serious]Mila: Watch him up there, \PN. He looks two steps away from taking Orin''s brass chair.'
       - '\pf[MILA,neutral]Mila: I''m taking the lift down to Underveil to warn Nadir''s docks before the grid spikes!'
       - move:
           who: RB Mila (Strade gate)
@@ -2716,7 +2716,7 @@ events:
           - jump: [0, 0]
           wait: true
       - '\pf[MILA,angry]Mila: Three coal barges rerouted off Frostwick''s winter line straight into Strade Works!'
-      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand lathes on coal tonnage, Mila. Not on Frostwick''s complaints.'
+      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand looms on coal tonnage, Mila. Not on Frostwick''s complaints.'
       - {se: Anim/metal}
       - move:
           who: RB Mila (Strade gate)
@@ -2735,7 +2735,7 @@ events:
           route: [face_player]
           wait: true
       - {wait: 6}
-      - '\pf[MILA,serious]Mila: Watch him, \PN. He looks two steps away from taking Orin''s brass chair.'
+      - '\pf[MILA,serious]Mila: Watch him up there, \PN. He looks two steps away from taking Orin''s brass chair.'
       - '\pf[MILA,neutral]Mila: I''m taking the lift down to Underveil to warn Nadir''s docks before the grid spikes!'
       - move:
           who: RB Mila (Strade gate)
@@ -2785,7 +2785,7 @@ events:
           - jump: [0, 0]
           wait: true
       - '\pf[MILA,angry]Mila: Three coal barges rerouted off Frostwick''s winter line straight into Strade Works!'
-      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand lathes on coal tonnage, Mila. Not on Frostwick''s complaints.'
+      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand looms on coal tonnage, Mila. Not on Frostwick''s complaints.'
       - {se: Anim/metal}
       - move:
           who: RB Mila (Strade gate)
@@ -2804,7 +2804,7 @@ events:
           route: [face_player]
           wait: true
       - {wait: 6}
-      - '\pf[MILA,serious]Mila: Watch him, \PN. He looks two steps away from taking Orin''s brass chair.'
+      - '\pf[MILA,serious]Mila: Watch him up there, \PN. He looks two steps away from taking Orin''s brass chair.'
       - '\pf[MILA,neutral]Mila: I''m taking the lift down to Underveil to warn Nadir''s docks before the grid spikes!'
       - move:
           who: RB Mila (Strade gate)
@@ -2854,7 +2854,7 @@ events:
           - jump: [0, 0]
           wait: true
       - '\pf[MILA,angry]Mila: Three coal barges rerouted off Frostwick''s winter line straight into Strade Works!'
-      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand lathes on coal tonnage, Mila. Not on Frostwick''s complaints.'
+      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand looms on coal tonnage, Mila. Not on Frostwick''s complaints.'
       - {se: Anim/metal}
       - move:
           who: RB Mila (Strade gate)
@@ -2873,7 +2873,7 @@ events:
           route: [face_player]
           wait: true
       - {wait: 6}
-      - '\pf[MILA,serious]Mila: Watch him, \PN. He looks two steps away from taking Orin''s brass chair.'
+      - '\pf[MILA,serious]Mila: Watch him up there, \PN. He looks two steps away from taking Orin''s brass chair.'
       - '\pf[MILA,neutral]Mila: I''m taking the lift down to Underveil to warn Nadir''s docks before the grid spikes!'
       - move:
           who: RB Mila (Strade gate)
@@ -2923,7 +2923,7 @@ events:
           - jump: [0, 0]
           wait: true
       - '\pf[MILA,angry]Mila: Three coal barges rerouted off Frostwick''s winter line straight into Strade Works!'
-      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand lathes on coal tonnage, Mila. Not on Frostwick''s complaints.'
+      - '\pf[ROMAN,deadpan]Roman: Magnus runs ten thousand looms on coal tonnage, Mila. Not on Frostwick''s complaints.'
       - {se: Anim/metal}
       - move:
           who: RB Mila (Strade gate)
@@ -2942,7 +2942,7 @@ events:
           route: [face_player]
           wait: true
       - {wait: 6}
-      - '\pf[MILA,serious]Mila: Watch him, \PN. He looks two steps away from taking Orin''s brass chair.'
+      - '\pf[MILA,serious]Mila: Watch him up there, \PN. He looks two steps away from taking Orin''s brass chair.'
       - '\pf[MILA,neutral]Mila: I''m taking the lift down to Underveil to warn Nadir''s docks before the grid spikes!'
       - move:
           who: RB Mila (Strade gate)

@@ -1316,91 +1316,107 @@ events:
       - if: $game_variables[168] == 4 && !pfm?(:rb_ch19_final_breath)
         then:
         - {script: 'pfm_set(:rb_ch19_final_breath)'}
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO
+        - if: (!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)) || (Prismfall::FestivalWeb.draw[:foes][3] == :JUNO && !Prismfall::FestivalWeb.angry?(:LARCH)) ||
+            (!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA) && !Prismfall::FestivalWeb.angry?(:MILA)) || (!Prismfall::Tallies.tessa_splits?
+            && !(Prismfall::FestivalWeb.draw[:foes][3] == :TESSA))
           then:
+          - if: '!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)'
+            then:
+            - move:
+                who: RB Juno (ringside)
+                route:
+                - through_on
+                - {opacity: 90}
+                - wait 2
+                - {opacity: 180}
+                - wait 2
+                - {opacity: 255}
+                - face_player
+                wait: false
+            else:
+            - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO && !Prismfall::FestivalWeb.angry?(:LARCH)
+              then:
+              - move:
+                  who: RB Prof. Larch (ringside)
+                  route:
+                  - through_on
+                  - {opacity: 90}
+                  - wait 2
+                  - {opacity: 180}
+                  - wait 2
+                  - {opacity: 255}
+                  - face_player
+                  wait: false
+          - if: '!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA) && !Prismfall::FestivalWeb.angry?(:MILA)'
+            then:
+            - move:
+                who: RB Mila (ringside)
+                route:
+                - through_on
+                - {opacity: 90}
+                - wait 2
+                - {opacity: 180}
+                - wait 2
+                - {opacity: 255}
+                - face_player
+                wait: false
+          - if: '!Prismfall::Tallies.tessa_splits? && !(Prismfall::FestivalWeb.draw[:foes][3] == :TESSA)'
+            then:
+            - move:
+                who: RB Tessa (ringside)
+                route:
+                - through_on
+                - {opacity: 90}
+                - wait 2
+                - {opacity: 180}
+                - wait 2
+                - {opacity: 255}
+                - face_player
+                wait: false
+          - {waitmove: true}
           - move:
-              who: RB Prof. Larch (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - left
-              - face_player
-              wait: false
-          else:
+              who: player
+              route: [turn_right]
+              wait: true
+          - {wait: 6}
+          - if: '!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)'
+            then: ['\pf[JUNO,happy]Juno: One last match, \PN! The whole glass dome is shaking from the stands!']
+            else:
+            - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO && !Prismfall::FestivalWeb.angry?(:LARCH)
+              then: ['\pf[LARCH,happy]Prof. Larch: One last match, \PN! Even my knees forgot they hurt watching this draw!']
+          - if: '!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA) && !Prismfall::FestivalWeb.angry?(:MILA)'
+            then:
+            - move:
+                who: RB Mila (ringside)
+                route:
+                - jump: [0, 0]
+                wait: true
+            - '\pf[MILA,happy]Mila: Frostwick''s section nearly lost its roof! Leave nothing in the bag up there!'
+          - if: '!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)'
+            then: ['\pf[JUNO,neutral]Juno: Your team got you through three straight rounds, \PN. Breathe once and step up.']
+          - if: '!Prismfall::Tallies.tessa_splits? && !(Prismfall::FestivalWeb.draw[:foes][3] == :TESSA)'
+            then: ['\pf[TESSA,smug]Tessa: Fourteen badges ago you couldn''t keep dry boots. Go finish the bracket, \PN.']
           - move:
               who: RB Juno (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - left
-              - face_player
+              route: [turn_left]
               wait: false
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :MILA
-          then: []
-          else:
+          - move:
+              who: RB Prof. Larch (ringside)
+              route: [turn_left]
+              wait: false
           - move:
               who: RB Mila (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - left
-              - face_player
+              route: [turn_left]
               wait: false
-        - if: Prismfall::Tallies.tessa_splits? || Prismfall::FestivalWeb.draw[:foes][3] == :TESSA
-          then: []
-          else:
           - move:
               who: RB Tessa (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - face_player
+              route: [turn_left]
               wait: false
-        - {waitmove: true}
-        - move:
-            who: player
-            route: [turn_right]
-            wait: true
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO
-          then: ['\pf[LARCH,happy]Prof. Larch: One last match, \PN! Even my knees forgot they hurt watching this draw!']
-          else: ['\pf[JUNO,happy]Juno: One last match, \PN! The whole glass dome is shaking from the stands!']
-        - if: '!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA)'
-          then: ['\pf[MILA,happy]Mila: Frostwick''s section nearly lost its roof! Leave nothing in the bag up there!']
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO
-          then: []
-          else: ['\pf[JUNO,neutral]Juno: Your team got you through three straight rounds, \PN. Breathe once and step up.']
-        - if: Prismfall::Tallies.tessa_splits? || Prismfall::FestivalWeb.draw[:foes][3] == :TESSA
-          then: []
-          else: ['\pf[TESSA,smug]Tessa: Eighteen badges ago you couldn''t keep dry boots. Go finish the bracket, \PN.']
-        - move:
-            who: RB Juno (ringside)
-            route: [right, turn_left]
-            wait: false
-        - move:
-            who: RB Prof. Larch (ringside)
-            route: [right, turn_left]
-            wait: false
-        - move:
-            who: RB Mila (ringside)
-            route: [right, turn_left]
-            wait: false
-        - move:
-            who: RB Tessa (ringside)
-            route: [right, turn_left]
-            wait: false
-        - {waitmove: true}
-        - move:
-            who: player
-            route: [turn_up]
-            wait: true
+          - {waitmove: true}
+          - move:
+              who: player
+              route: [turn_up]
+              wait: true
       - if: $game_variables[168] == 1
         then:
         - if: Prismfall::FestivalWeb.round(1)
@@ -1462,30 +1478,60 @@ events:
           - {se: Battle buzzer}
           - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
           - {wait: 14}
-          - move:
-              who: RB Mila (ringside)
-              route:
-              - {opacity: 255}
-              - {speed: 4}
-              - left
-              - jump: [0, 0]
-              - face_player
-              wait: true
-          - move:
-              who: player
-              route: [turn_right]
-              wait: true
+          - if: Prismfall::FestivalWeb.draw[:foes][3] == :MILA
+            then:
+            - move:
+                who: RB Festival opponent
+                route:
+                - {opacity: 255}
+                - jump: [0, 0]
+                - face_player
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            else:
+            - move:
+                who: RB Mila (ringside)
+                route:
+                - {opacity: 255}
+                - jump: [0, 0]
+                - face_player
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
           - '\pf[MILA,shocked]Mila: The marble! The whole center ring just split open right under the dais!'
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,angry]Mila: Those crimson klaxons are coming from beneath the floor! That''s Orin''s vault!']
             else:
-            - move:
-                who: RB Tessa (ringside)
-                route:
-                - {opacity: 255}
-                - left
-                - face_player
-                wait: true
+            - if: Prismfall::FestivalWeb.draw[:foes][3] == :TESSA
+              then:
+              - move:
+                  who: RB Festival opponent
+                  route:
+                  - {opacity: 255}
+                  - jump: [0, 0]
+                  - face_player
+                  wait: true
+              - move:
+                  who: player
+                  route: [turn_left]
+                  wait: true
+              else:
+              - move:
+                  who: RB Tessa (ringside)
+                  route:
+                  - {opacity: 255}
+                  - jump: [0, 0]
+                  - face_player
+                  wait: true
+              - move:
+                  who: player
+                  route: [turn_right]
+                  wait: true
             - '\pf[TESSA,angry]Tessa: Red klaxons right under the marble! Orin didn''t even wait for the trophy!'
           - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 20) : $game_screen.start_shake(4, 9, 20)'}
           - move:
@@ -1494,6 +1540,14 @@ events:
               wait: true
           - '\pf[HARLAN,angry]Champion Harlan: Clear the lower stands! \PN, brace yourself, the Crucible is coming up!'
           - {script: 'Prismfall::FestivalStands.run'}
+          - move:
+              who: RB Festival opponent
+              route:
+              - through_on
+              - {speed: 5}
+              - left 3
+              - {opacity: 0}
+              wait: false
           - move:
               who: RB Mila (ringside)
               route:
@@ -1570,91 +1624,107 @@ events:
       - if: $game_variables[168] == 4 && !pfm?(:rb_ch19_final_breath)
         then:
         - {script: 'pfm_set(:rb_ch19_final_breath)'}
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO
+        - if: (!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)) || (Prismfall::FestivalWeb.draw[:foes][3] == :JUNO && !Prismfall::FestivalWeb.angry?(:LARCH)) ||
+            (!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA) && !Prismfall::FestivalWeb.angry?(:MILA)) || (!Prismfall::Tallies.tessa_splits?
+            && !(Prismfall::FestivalWeb.draw[:foes][3] == :TESSA))
           then:
+          - if: '!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)'
+            then:
+            - move:
+                who: RB Juno (ringside)
+                route:
+                - through_on
+                - {opacity: 90}
+                - wait 2
+                - {opacity: 180}
+                - wait 2
+                - {opacity: 255}
+                - face_player
+                wait: false
+            else:
+            - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO && !Prismfall::FestivalWeb.angry?(:LARCH)
+              then:
+              - move:
+                  who: RB Prof. Larch (ringside)
+                  route:
+                  - through_on
+                  - {opacity: 90}
+                  - wait 2
+                  - {opacity: 180}
+                  - wait 2
+                  - {opacity: 255}
+                  - face_player
+                  wait: false
+          - if: '!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA) && !Prismfall::FestivalWeb.angry?(:MILA)'
+            then:
+            - move:
+                who: RB Mila (ringside)
+                route:
+                - through_on
+                - {opacity: 90}
+                - wait 2
+                - {opacity: 180}
+                - wait 2
+                - {opacity: 255}
+                - face_player
+                wait: false
+          - if: '!Prismfall::Tallies.tessa_splits? && !(Prismfall::FestivalWeb.draw[:foes][3] == :TESSA)'
+            then:
+            - move:
+                who: RB Tessa (ringside)
+                route:
+                - through_on
+                - {opacity: 90}
+                - wait 2
+                - {opacity: 180}
+                - wait 2
+                - {opacity: 255}
+                - face_player
+                wait: false
+          - {waitmove: true}
           - move:
-              who: RB Prof. Larch (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - left
-              - face_player
-              wait: false
-          else:
+              who: player
+              route: [turn_right]
+              wait: true
+          - {wait: 6}
+          - if: '!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)'
+            then: ['\pf[JUNO,happy]Juno: One last match, \PN! The whole glass dome is shaking from the stands!']
+            else:
+            - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO && !Prismfall::FestivalWeb.angry?(:LARCH)
+              then: ['\pf[LARCH,happy]Prof. Larch: One last match, \PN! Even my knees forgot they hurt watching this draw!']
+          - if: '!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA) && !Prismfall::FestivalWeb.angry?(:MILA)'
+            then:
+            - move:
+                who: RB Mila (ringside)
+                route:
+                - jump: [0, 0]
+                wait: true
+            - '\pf[MILA,happy]Mila: Frostwick''s section nearly lost its roof! Leave nothing in the bag up there!'
+          - if: '!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)'
+            then: ['\pf[JUNO,neutral]Juno: Your team got you through three straight rounds, \PN. Breathe once and step up.']
+          - if: '!Prismfall::Tallies.tessa_splits? && !(Prismfall::FestivalWeb.draw[:foes][3] == :TESSA)'
+            then: ['\pf[TESSA,smug]Tessa: Fourteen badges ago you couldn''t keep dry boots. Go finish the bracket, \PN.']
           - move:
               who: RB Juno (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - left
-              - face_player
+              route: [turn_left]
               wait: false
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :MILA
-          then: []
-          else:
+          - move:
+              who: RB Prof. Larch (ringside)
+              route: [turn_left]
+              wait: false
           - move:
               who: RB Mila (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - left
-              - face_player
+              route: [turn_left]
               wait: false
-        - if: Prismfall::Tallies.tessa_splits? || Prismfall::FestivalWeb.draw[:foes][3] == :TESSA
-          then: []
-          else:
           - move:
               who: RB Tessa (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - face_player
+              route: [turn_left]
               wait: false
-        - {waitmove: true}
-        - move:
-            who: player
-            route: [turn_right]
-            wait: true
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO
-          then: ['\pf[LARCH,happy]Prof. Larch: One last match, \PN! Even my knees forgot they hurt watching this draw!']
-          else: ['\pf[JUNO,happy]Juno: One last match, \PN! The whole glass dome is shaking from the stands!']
-        - if: '!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA)'
-          then: ['\pf[MILA,happy]Mila: Frostwick''s section nearly lost its roof! Leave nothing in the bag up there!']
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO
-          then: []
-          else: ['\pf[JUNO,neutral]Juno: Your team got you through three straight rounds, \PN. Breathe once and step up.']
-        - if: Prismfall::Tallies.tessa_splits? || Prismfall::FestivalWeb.draw[:foes][3] == :TESSA
-          then: []
-          else: ['\pf[TESSA,smug]Tessa: Eighteen badges ago you couldn''t keep dry boots. Go finish the bracket, \PN.']
-        - move:
-            who: RB Juno (ringside)
-            route: [right, turn_left]
-            wait: false
-        - move:
-            who: RB Prof. Larch (ringside)
-            route: [right, turn_left]
-            wait: false
-        - move:
-            who: RB Mila (ringside)
-            route: [right, turn_left]
-            wait: false
-        - move:
-            who: RB Tessa (ringside)
-            route: [right, turn_left]
-            wait: false
-        - {waitmove: true}
-        - move:
-            who: player
-            route: [turn_up]
-            wait: true
+          - {waitmove: true}
+          - move:
+              who: player
+              route: [turn_up]
+              wait: true
       - if: $game_variables[168] == 1
         then:
         - if: Prismfall::FestivalWeb.round(1)
@@ -1716,30 +1786,60 @@ events:
           - {se: Battle buzzer}
           - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
           - {wait: 14}
-          - move:
-              who: RB Mila (ringside)
-              route:
-              - {opacity: 255}
-              - {speed: 4}
-              - left
-              - jump: [0, 0]
-              - face_player
-              wait: true
-          - move:
-              who: player
-              route: [turn_right]
-              wait: true
+          - if: Prismfall::FestivalWeb.draw[:foes][3] == :MILA
+            then:
+            - move:
+                who: RB Festival opponent
+                route:
+                - {opacity: 255}
+                - jump: [0, 0]
+                - face_player
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            else:
+            - move:
+                who: RB Mila (ringside)
+                route:
+                - {opacity: 255}
+                - jump: [0, 0]
+                - face_player
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
           - '\pf[MILA,shocked]Mila: The marble! The whole center ring just split open right under the dais!'
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,angry]Mila: Those crimson klaxons are coming from beneath the floor! That''s Orin''s vault!']
             else:
-            - move:
-                who: RB Tessa (ringside)
-                route:
-                - {opacity: 255}
-                - left
-                - face_player
-                wait: true
+            - if: Prismfall::FestivalWeb.draw[:foes][3] == :TESSA
+              then:
+              - move:
+                  who: RB Festival opponent
+                  route:
+                  - {opacity: 255}
+                  - jump: [0, 0]
+                  - face_player
+                  wait: true
+              - move:
+                  who: player
+                  route: [turn_left]
+                  wait: true
+              else:
+              - move:
+                  who: RB Tessa (ringside)
+                  route:
+                  - {opacity: 255}
+                  - jump: [0, 0]
+                  - face_player
+                  wait: true
+              - move:
+                  who: player
+                  route: [turn_right]
+                  wait: true
             - '\pf[TESSA,angry]Tessa: Red klaxons right under the marble! Orin didn''t even wait for the trophy!'
           - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 20) : $game_screen.start_shake(4, 9, 20)'}
           - move:
@@ -1748,6 +1848,14 @@ events:
               wait: true
           - '\pf[HARLAN,angry]Champion Harlan: Clear the lower stands! \PN, brace yourself, the Crucible is coming up!'
           - {script: 'Prismfall::FestivalStands.run'}
+          - move:
+              who: RB Festival opponent
+              route:
+              - through_on
+              - {speed: 5}
+              - left 3
+              - {opacity: 0}
+              wait: false
           - move:
               who: RB Mila (ringside)
               route:
@@ -1824,91 +1932,107 @@ events:
       - if: $game_variables[168] == 4 && !pfm?(:rb_ch19_final_breath)
         then:
         - {script: 'pfm_set(:rb_ch19_final_breath)'}
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO
+        - if: (!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)) || (Prismfall::FestivalWeb.draw[:foes][3] == :JUNO && !Prismfall::FestivalWeb.angry?(:LARCH)) ||
+            (!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA) && !Prismfall::FestivalWeb.angry?(:MILA)) || (!Prismfall::Tallies.tessa_splits?
+            && !(Prismfall::FestivalWeb.draw[:foes][3] == :TESSA))
           then:
+          - if: '!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)'
+            then:
+            - move:
+                who: RB Juno (ringside)
+                route:
+                - through_on
+                - {opacity: 90}
+                - wait 2
+                - {opacity: 180}
+                - wait 2
+                - {opacity: 255}
+                - face_player
+                wait: false
+            else:
+            - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO && !Prismfall::FestivalWeb.angry?(:LARCH)
+              then:
+              - move:
+                  who: RB Prof. Larch (ringside)
+                  route:
+                  - through_on
+                  - {opacity: 90}
+                  - wait 2
+                  - {opacity: 180}
+                  - wait 2
+                  - {opacity: 255}
+                  - face_player
+                  wait: false
+          - if: '!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA) && !Prismfall::FestivalWeb.angry?(:MILA)'
+            then:
+            - move:
+                who: RB Mila (ringside)
+                route:
+                - through_on
+                - {opacity: 90}
+                - wait 2
+                - {opacity: 180}
+                - wait 2
+                - {opacity: 255}
+                - face_player
+                wait: false
+          - if: '!Prismfall::Tallies.tessa_splits? && !(Prismfall::FestivalWeb.draw[:foes][3] == :TESSA)'
+            then:
+            - move:
+                who: RB Tessa (ringside)
+                route:
+                - through_on
+                - {opacity: 90}
+                - wait 2
+                - {opacity: 180}
+                - wait 2
+                - {opacity: 255}
+                - face_player
+                wait: false
+          - {waitmove: true}
           - move:
-              who: RB Prof. Larch (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - left
-              - face_player
-              wait: false
-          else:
+              who: player
+              route: [turn_right]
+              wait: true
+          - {wait: 6}
+          - if: '!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)'
+            then: ['\pf[JUNO,happy]Juno: One last match, \PN! The whole glass dome is shaking from the stands!']
+            else:
+            - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO && !Prismfall::FestivalWeb.angry?(:LARCH)
+              then: ['\pf[LARCH,happy]Prof. Larch: One last match, \PN! Even my knees forgot they hurt watching this draw!']
+          - if: '!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA) && !Prismfall::FestivalWeb.angry?(:MILA)'
+            then:
+            - move:
+                who: RB Mila (ringside)
+                route:
+                - jump: [0, 0]
+                wait: true
+            - '\pf[MILA,happy]Mila: Frostwick''s section nearly lost its roof! Leave nothing in the bag up there!'
+          - if: '!(Prismfall::FestivalWeb.draw[:foes][3] == :JUNO)'
+            then: ['\pf[JUNO,neutral]Juno: Your team got you through three straight rounds, \PN. Breathe once and step up.']
+          - if: '!Prismfall::Tallies.tessa_splits? && !(Prismfall::FestivalWeb.draw[:foes][3] == :TESSA)'
+            then: ['\pf[TESSA,smug]Tessa: Fourteen badges ago you couldn''t keep dry boots. Go finish the bracket, \PN.']
           - move:
               who: RB Juno (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - left
-              - face_player
+              route: [turn_left]
               wait: false
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :MILA
-          then: []
-          else:
+          - move:
+              who: RB Prof. Larch (ringside)
+              route: [turn_left]
+              wait: false
           - move:
               who: RB Mila (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - left
-              - face_player
+              route: [turn_left]
               wait: false
-        - if: Prismfall::Tallies.tessa_splits? || Prismfall::FestivalWeb.draw[:foes][3] == :TESSA
-          then: []
-          else:
           - move:
               who: RB Tessa (ringside)
-              route:
-              - through_on
-              - {opacity: 90}
-              - left
-              - {opacity: 255}
-              - face_player
+              route: [turn_left]
               wait: false
-        - {waitmove: true}
-        - move:
-            who: player
-            route: [turn_right]
-            wait: true
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO
-          then: ['\pf[LARCH,happy]Prof. Larch: One last match, \PN! Even my knees forgot they hurt watching this draw!']
-          else: ['\pf[JUNO,happy]Juno: One last match, \PN! The whole glass dome is shaking from the stands!']
-        - if: '!pf_chose?(:ch10_mila_split, :stop_solis) && !(Prismfall::FestivalWeb.draw[:foes][3] == :MILA)'
-          then: ['\pf[MILA,happy]Mila: Frostwick''s section nearly lost its roof! Leave nothing in the bag up there!']
-        - if: Prismfall::FestivalWeb.draw[:foes][3] == :JUNO
-          then: []
-          else: ['\pf[JUNO,neutral]Juno: Your team got you through three straight rounds, \PN. Breathe once and step up.']
-        - if: Prismfall::Tallies.tessa_splits? || Prismfall::FestivalWeb.draw[:foes][3] == :TESSA
-          then: []
-          else: ['\pf[TESSA,smug]Tessa: Eighteen badges ago you couldn''t keep dry boots. Go finish the bracket, \PN.']
-        - move:
-            who: RB Juno (ringside)
-            route: [right, turn_left]
-            wait: false
-        - move:
-            who: RB Prof. Larch (ringside)
-            route: [right, turn_left]
-            wait: false
-        - move:
-            who: RB Mila (ringside)
-            route: [right, turn_left]
-            wait: false
-        - move:
-            who: RB Tessa (ringside)
-            route: [right, turn_left]
-            wait: false
-        - {waitmove: true}
-        - move:
-            who: player
-            route: [turn_up]
-            wait: true
+          - {waitmove: true}
+          - move:
+              who: player
+              route: [turn_up]
+              wait: true
       - if: $game_variables[168] == 1
         then:
         - if: Prismfall::FestivalWeb.round(1)
@@ -1970,30 +2094,60 @@ events:
           - {se: Battle buzzer}
           - {script: 'defined?(pfm_flash) ? pfm_flash(220, 30, 40, 14, 130) : $game_screen.start_flash(Color.new(220, 30, 40, 130), 14)'}
           - {wait: 14}
-          - move:
-              who: RB Mila (ringside)
-              route:
-              - {opacity: 255}
-              - {speed: 4}
-              - left
-              - jump: [0, 0]
-              - face_player
-              wait: true
-          - move:
-              who: player
-              route: [turn_right]
-              wait: true
+          - if: Prismfall::FestivalWeb.draw[:foes][3] == :MILA
+            then:
+            - move:
+                who: RB Festival opponent
+                route:
+                - {opacity: 255}
+                - jump: [0, 0]
+                - face_player
+                wait: true
+            - move:
+                who: player
+                route: [turn_left]
+                wait: true
+            else:
+            - move:
+                who: RB Mila (ringside)
+                route:
+                - {opacity: 255}
+                - jump: [0, 0]
+                - face_player
+                wait: true
+            - move:
+                who: player
+                route: [turn_right]
+                wait: true
           - '\pf[MILA,shocked]Mila: The marble! The whole center ring just split open right under the dais!'
           - if: Prismfall::Tallies.tessa_splits?
             then: ['\pf[MILA,angry]Mila: Those crimson klaxons are coming from beneath the floor! That''s Orin''s vault!']
             else:
-            - move:
-                who: RB Tessa (ringside)
-                route:
-                - {opacity: 255}
-                - left
-                - face_player
-                wait: true
+            - if: Prismfall::FestivalWeb.draw[:foes][3] == :TESSA
+              then:
+              - move:
+                  who: RB Festival opponent
+                  route:
+                  - {opacity: 255}
+                  - jump: [0, 0]
+                  - face_player
+                  wait: true
+              - move:
+                  who: player
+                  route: [turn_left]
+                  wait: true
+              else:
+              - move:
+                  who: RB Tessa (ringside)
+                  route:
+                  - {opacity: 255}
+                  - jump: [0, 0]
+                  - face_player
+                  wait: true
+              - move:
+                  who: player
+                  route: [turn_right]
+                  wait: true
             - '\pf[TESSA,angry]Tessa: Red klaxons right under the marble! Orin didn''t even wait for the trophy!'
           - {script: 'defined?(pfm_shake) ? pfm_shake(4, 9, 20) : $game_screen.start_shake(4, 9, 20)'}
           - move:
@@ -2002,6 +2156,14 @@ events:
               wait: true
           - '\pf[HARLAN,angry]Champion Harlan: Clear the lower stands! \PN, brace yourself, the Crucible is coming up!'
           - {script: 'Prismfall::FestivalStands.run'}
+          - move:
+              who: RB Festival opponent
+              route:
+              - through_on
+              - {speed: 5}
+              - left 3
+              - {opacity: 0}
+              wait: false
           - move:
               who: RB Mila (ringside)
               route:
@@ -3964,7 +4126,7 @@ events:
   story: reboot_ch20
 - type: event
   name: RB Juno (ringside)
-  at: [16, 14]
+  at: [15, 14]
   pages:
   - commands: []
     trigger: action
@@ -3985,7 +4147,7 @@ events:
   story: reboot_ch19
 - type: event
   name: RB Prof. Larch (ringside)
-  at: [16, 14]
+  at: [15, 14]
   pages:
   - commands: []
     trigger: action
@@ -4006,7 +4168,7 @@ events:
   story: reboot_ch19
 - type: event
   name: RB Mila (ringside)
-  at: [17, 14]
+  at: [16, 14]
   pages:
   - commands: []
     trigger: action
@@ -4027,7 +4189,7 @@ events:
   story: reboot_ch19
 - type: event
   name: RB Tessa (ringside)
-  at: [17, 13]
+  at: [17, 14]
   pages:
   - commands: []
     trigger: action

@@ -2171,7 +2171,7 @@ events:
   story: reboot_ch19
 - type: event
   name: RB Prof. Larch (Coronation steps)
-  at: [46, 12]
+  at: [45, 15]
   pages:
   - commands: []
     trigger: action
@@ -2191,7 +2191,7 @@ events:
           wait: false
       - move:
           who: RB Tessa (Coronation steps)
-          route: [turn_down]
+          route: [turn_right]
           wait: true
       - '\pf[LARCH,sad]Prof. Larch: Twelve flights of marble. Whoever built Crownhaven hated knees.'
       - '\pf[JUNO,happy]Juno: You climbed Ironreach''s shaft in wool boots, Professor. Don''t play fragile.'
@@ -2226,7 +2226,7 @@ events:
           - jump: [0, 0]
           - face_player
           wait: true
-      - '\pf[JUNO,surprised]Juno: Did you see the draw glass yet? Not one name on it till sunrise. Wide open, top to bottom.'
+      - '\pf[JUNO,surprised]Juno: Did you see the draw glass yet? Sixteen names, zero byes, wide open top to bottom.'
       - '\pf[LARCH,happy]Prof. Larch: No pre-seeded finals this decade. Whoever earns the dais earns it outright.'
       - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
         then: ['\pf[TESSA,deadpan]Tessa: Get into Processional Plaza before Mila''s flour-sack starts chiming in public.']
@@ -2245,7 +2245,7 @@ events:
   story: reboot_ch19
 - type: event
   name: RB Juno (Coronation steps)
-  at: [48, 12]
+  at: [46, 15]
   pages:
   - commands: []
     trigger: action
@@ -2265,7 +2265,7 @@ events:
           wait: false
       - move:
           who: RB Tessa (Coronation steps)
-          route: [turn_down]
+          route: [turn_right]
           wait: true
       - '\pf[LARCH,sad]Prof. Larch: Twelve flights of marble. Whoever built Crownhaven hated knees.'
       - '\pf[JUNO,happy]Juno: You climbed Ironreach''s shaft in wool boots, Professor. Don''t play fragile.'
@@ -2300,7 +2300,7 @@ events:
           - jump: [0, 0]
           - face_player
           wait: true
-      - '\pf[JUNO,surprised]Juno: Did you see the draw glass yet? Not one name on it till sunrise. Wide open, top to bottom.'
+      - '\pf[JUNO,surprised]Juno: Did you see the draw glass yet? Sixteen names, zero byes, wide open top to bottom.'
       - '\pf[LARCH,happy]Prof. Larch: No pre-seeded finals this decade. Whoever earns the dais earns it outright.'
       - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
         then: ['\pf[TESSA,deadpan]Tessa: Get into Processional Plaza before Mila''s flour-sack starts chiming in public.']
@@ -2319,7 +2319,7 @@ events:
   story: reboot_ch19
 - type: event
   name: RB Tessa (Coronation steps)
-  at: [47, 11]
+  at: [44, 15]
   pages:
   - commands: []
     trigger: action
@@ -2339,7 +2339,7 @@ events:
           wait: false
       - move:
           who: RB Tessa (Coronation steps)
-          route: [turn_down]
+          route: [turn_right]
           wait: true
       - '\pf[LARCH,sad]Prof. Larch: Twelve flights of marble. Whoever built Crownhaven hated knees.'
       - '\pf[JUNO,happy]Juno: You climbed Ironreach''s shaft in wool boots, Professor. Don''t play fragile.'
@@ -2374,7 +2374,7 @@ events:
           - jump: [0, 0]
           - face_player
           wait: true
-      - '\pf[JUNO,surprised]Juno: Did you see the draw glass yet? Not one name on it till sunrise. Wide open, top to bottom.'
+      - '\pf[JUNO,surprised]Juno: Did you see the draw glass yet? Sixteen names, zero byes, wide open top to bottom.'
       - '\pf[LARCH,happy]Prof. Larch: No pre-seeded finals this decade. Whoever earns the dais earns it outright.'
       - if: '!pf_chose?(:ch10_mila_split, :stop_solis)'
         then: ['\pf[TESSA,deadpan]Tessa: Get into Processional Plaza before Mila''s flour-sack starts chiming in public.']
@@ -2382,7 +2382,7 @@ events:
       - {script: 'pfm_set(:rb_ch19_steps)'}
     trigger: action
     move: fixed
-    graphic: {sprite: TESSA, dir: down}
+    graphic: {sprite: TESSA, dir: right}
     cond:
       var: [RB_CH19_STEP, 1]
   - commands: []
@@ -2841,7 +2841,11 @@ events:
           who: RB Pilgrim Gate-Warden (Landing)
           route: [face_player]
           wait: true
-      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to the Coronation Road, Challenger.'
+      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to Coronation Road, Challenger.'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :land)
+        then: ['Pilgrim Gate-Warden: No League ribbon on your coat? Bold.']
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)
+        then: ['Pilgrim Gate-Warden: Soaked to the knees! Gave your vanguard seat to the evacuee sleds, didn''t you?']
       - 'Pilgrim Gate-Warden: Banners from all seven kingdoms have been climbing these steps since first bell.'
       - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
         then: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball.']
@@ -2946,7 +2950,12 @@ events:
             route:
             - through_on
             - {speed: 4}
-            - up 4
+            - down 3
+            - right 5
+            - {opacity: 170}
+            - right
+            - {opacity: 80}
+            - right
             - {opacity: 0}
             wait: false
         else:
@@ -2958,18 +2967,36 @@ events:
               route:
               - through_on
               - {speed: 4}
-              - up 4
+              - down 3
+              - right 5
+              - {opacity: 170}
+              - right
+              - {opacity: 80}
+              - right
               - {opacity: 0}
               wait: false
+      - move:
+          who: player
+          route: [wait 10, turn_right]
+          wait: false
       - move:
           who: RB Mila (Landing)
           route:
           - through_on
           - {speed: 4}
-          - up 4
+          - down 2
+          - right 6
+          - {opacity: 170}
+          - right
+          - {opacity: 80}
+          - right
           - {opacity: 0}
           wait: true
       - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
       - {script: $game_map.need_refresh = true}
     trigger: touch
     move: fixed
@@ -3009,7 +3036,11 @@ events:
           who: RB Pilgrim Gate-Warden (Landing)
           route: [face_player]
           wait: true
-      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to the Coronation Road, Challenger.'
+      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to Coronation Road, Challenger.'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :land)
+        then: ['Pilgrim Gate-Warden: No League ribbon on your coat? Bold.']
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)
+        then: ['Pilgrim Gate-Warden: Soaked to the knees! Gave your vanguard seat to the evacuee sleds, didn''t you?']
       - 'Pilgrim Gate-Warden: Banners from all seven kingdoms have been climbing these steps since first bell.'
       - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
         then: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball.']
@@ -3114,7 +3145,12 @@ events:
             route:
             - through_on
             - {speed: 4}
-            - up 4
+            - down 3
+            - right 5
+            - {opacity: 170}
+            - right
+            - {opacity: 80}
+            - right
             - {opacity: 0}
             wait: false
         else:
@@ -3126,18 +3162,36 @@ events:
               route:
               - through_on
               - {speed: 4}
-              - up 4
+              - down 3
+              - right 5
+              - {opacity: 170}
+              - right
+              - {opacity: 80}
+              - right
               - {opacity: 0}
               wait: false
+      - move:
+          who: player
+          route: [wait 10, turn_right]
+          wait: false
       - move:
           who: RB Mila (Landing)
           route:
           - through_on
           - {speed: 4}
-          - up 4
+          - down 2
+          - right 6
+          - {opacity: 170}
+          - right
+          - {opacity: 80}
+          - right
           - {opacity: 0}
           wait: true
       - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
       - {script: $game_map.need_refresh = true}
     trigger: touch
     move: fixed
@@ -3177,7 +3231,11 @@ events:
           who: RB Pilgrim Gate-Warden (Landing)
           route: [face_player]
           wait: true
-      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to the Coronation Road, Challenger.'
+      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to Coronation Road, Challenger.'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :land)
+        then: ['Pilgrim Gate-Warden: No League ribbon on your coat? Bold.']
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)
+        then: ['Pilgrim Gate-Warden: Soaked to the knees! Gave your vanguard seat to the evacuee sleds, didn''t you?']
       - 'Pilgrim Gate-Warden: Banners from all seven kingdoms have been climbing these steps since first bell.'
       - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
         then: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball.']
@@ -3282,7 +3340,12 @@ events:
             route:
             - through_on
             - {speed: 4}
-            - up 4
+            - down 3
+            - right 5
+            - {opacity: 170}
+            - right
+            - {opacity: 80}
+            - right
             - {opacity: 0}
             wait: false
         else:
@@ -3294,18 +3357,36 @@ events:
               route:
               - through_on
               - {speed: 4}
-              - up 4
+              - down 3
+              - right 5
+              - {opacity: 170}
+              - right
+              - {opacity: 80}
+              - right
               - {opacity: 0}
               wait: false
+      - move:
+          who: player
+          route: [wait 10, turn_right]
+          wait: false
       - move:
           who: RB Mila (Landing)
           route:
           - through_on
           - {speed: 4}
-          - up 4
+          - down 2
+          - right 6
+          - {opacity: 170}
+          - right
+          - {opacity: 80}
+          - right
           - {opacity: 0}
           wait: true
       - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
       - {script: $game_map.need_refresh = true}
     trigger: touch
     move: fixed
@@ -3345,7 +3426,11 @@ events:
           who: RB Pilgrim Gate-Warden (Landing)
           route: [face_player]
           wait: true
-      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to the Coronation Road, Challenger.'
+      - 'Pilgrim Gate-Warden: Eighteen Warden seals, stamped clean! Welcome to Coronation Road, Challenger.'
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :land)
+        then: ['Pilgrim Gate-Warden: No League ribbon on your coat? Bold.']
+      - if: pfm?(:rb_ch18_fire_defied) && pf_chose?(:ch18_fire, :people)
+        then: ['Pilgrim Gate-Warden: Soaked to the knees! Gave your vanguard seat to the evacuee sleds, didn''t you?']
       - 'Pilgrim Gate-Warden: Banners from all seven kingdoms have been climbing these steps since first bell.'
       - if: Prismfall::Tallies.astrid_respect?(pfm?(:sq_bone_carters_banner_done))
         then: ['Pilgrim Gate-Warden: Even Ashkaar and Isenmar delegates shared a tea stall without drawing a single Ball.']
@@ -3450,7 +3535,12 @@ events:
             route:
             - through_on
             - {speed: 4}
-            - up 4
+            - down 3
+            - right 5
+            - {opacity: 170}
+            - right
+            - {opacity: 80}
+            - right
             - {opacity: 0}
             wait: false
         else:
@@ -3462,18 +3552,36 @@ events:
               route:
               - through_on
               - {speed: 4}
-              - up 4
+              - down 3
+              - right 5
+              - {opacity: 170}
+              - right
+              - {opacity: 80}
+              - right
               - {opacity: 0}
               wait: false
+      - move:
+          who: player
+          route: [wait 10, turn_right]
+          wait: false
       - move:
           who: RB Mila (Landing)
           route:
           - through_on
           - {speed: 4}
-          - up 4
+          - down 2
+          - right 6
+          - {opacity: 170}
+          - right
+          - {opacity: 80}
+          - right
           - {opacity: 0}
           wait: true
       - {waitmove: true}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
       - {script: $game_map.need_refresh = true}
     trigger: touch
     move: fixed

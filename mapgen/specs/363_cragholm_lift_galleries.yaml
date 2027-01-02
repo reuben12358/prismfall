@@ -3732,7 +3732,7 @@ events:
           wait: true
       - {wait: 6}
       - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates up Spinefall, not you.']
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
         else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
       - {se: GUI summary change page}
       - {wait: 8}
@@ -3801,7 +3801,7 @@ events:
           wait: true
       - {wait: 6}
       - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates up Spinefall, not you.']
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
         else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
       - {se: GUI summary change page}
       - {wait: 8}
@@ -3870,7 +3870,7 @@ events:
           wait: true
       - {wait: 6}
       - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates up Spinefall, not you.']
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
         else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
       - {se: GUI summary change page}
       - {wait: 8}
@@ -3939,7 +3939,7 @@ events:
           wait: true
       - {wait: 6}
       - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates up Spinefall, not you.']
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
         else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
       - {se: GUI summary change page}
       - {wait: 8}
@@ -4008,7 +4008,7 @@ events:
           wait: true
       - {wait: 6}
       - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates up Spinefall, not you.']
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
         else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
       - {se: GUI summary change page}
       - {wait: 8}
@@ -4077,7 +4077,7 @@ events:
           wait: true
       - {wait: 6}
       - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates up Spinefall, not you.']
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
         else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
       - {se: GUI summary change page}
       - {wait: 8}
@@ -4146,7 +4146,7 @@ events:
           wait: true
       - {wait: 6}
       - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates up Spinefall, not you.']
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
         else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
       - {se: GUI summary change page}
       - {wait: 8}
@@ -4205,7 +4205,7 @@ events:
           wait: true
       - {wait: 6}
       - if: Prismfall::Tallies.tessa_splits?
-        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates up Spinefall, not you.']
+        then: ['\pf[TESSA,deadpan]Tessa: Don''t get excited, \PN. I followed Orin''s drill crates down Spinefall, not you.']
         else: ['\pf[TESSA,happy]Tessa: Good, you made it out of Lucent in one piece. Bastian''s lifts are packed solid.']
       - {se: GUI summary change page}
       - {wait: 8}
