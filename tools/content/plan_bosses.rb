@@ -194,6 +194,7 @@ if ARGV.include?("--keep")
     desc = b[:description].to_s
     mname, mid = desc[/suggested for (.*) \((\d+)\)/, 1], desc[/\((\d+)\)/, 1].to_i
     m = maps.find { |x| x["id"] == mid } || {}
+    mname = m["name"] || mname   # the map's own name now, not the one it had when the wave was written
     sp, form = b[:species], b[:form].to_i
     types = GameData::Species.get_species_form(sp, form).types
     slots << { :ch => ch, :map => mid, :map_name => mname, :kind => m["kind"], :field => b[:field], :species => sp,

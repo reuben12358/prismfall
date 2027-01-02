@@ -207,12 +207,26 @@ module Prismfall
     class << self
       attr_accessor :bump_surf_pending
 
+      # Is there room on the water in front of you? Essentials only asks whether you can leave the square you're on. With
+      # a Pokémon, a boat or a post on the water there, it sets you surfing and then the hop on to the water fails, so
+      # you sit on the Pokémon on dry land. This asks what the hop will ask.
+      def water_open?(player = $game_player)
+        dx = (player.direction == 6) ? 1 : (player.direction == 4) ? -1 : 0
+        dy = (player.direction == 2) ? 1 : (player.direction == 8) ? -1 : 0
+        was = $PokemonGlobal.surfing
+        $PokemonGlobal.surfing = true
+        return player.passable?(player.x + dx, player.y + dy, 0)
+      ensure
+        $PokemonGlobal.surfing = was
+      end
+
       def bump_surf_check(player)
         return if !at_once? || player.move_route_forcing || $PokemonGlobal.surfing || $PokemonGlobal.diving
         return if $game_temp.in_menu || $game_temp.message_window_showing
         return if $game_map.metadata&.always_bicycle
         return if !player.pbFacingTerrainTag.can_surf_freely
         return if !$game_map.passable?(player.x, player.y, player.direction, player)
+        return if !water_open?(player)
         self.bump_surf_pending = true
       end
 
@@ -236,6 +250,18 @@ class Game_Player
 end
 
 EventHandlers.add(:on_frame_update, :pf_bump_surf, proc { Prismfall::FieldHelp.bump_surf_run })
+
+# The same look ahead when you press the button at the water's edge (this takes the place of Essentials' own)
+EventHandlers.add(:on_player_interact, :start_surfing,
+  proc {
+    next if $PokemonGlobal.surfing
+    next if $game_map.metadata&.always_bicycle
+    next if !$game_player.pbFacingTerrainTag.can_surf_freely
+    next if !$game_map.passable?($game_player.x, $game_player.y, $game_player.direction, $game_player)
+    next if !Prismfall::FieldHelp.water_open?
+    pbSurf
+  }
+)
 
 #-------------------------------------------------------------------------------
 # Wild Pokémon keep clear of a guild's working Pokémon: while one carries you over water (nobody in the party knows

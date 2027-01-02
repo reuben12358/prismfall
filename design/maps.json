@@ -3099,7 +3099,7 @@
   {
    "origin": "optional_areas",
    "id": 156,
-   "name": "Saltmere Tidal Sea-Cave Fernhole",
+   "name": "The Night Landing",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -3134,7 +3134,7 @@
   {
    "origin": "optional_areas",
    "id": 157,
-   "name": "Saltmere Sea-Cave Fernhole",
+   "name": "The Nodding Bed",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -12737,7 +12737,7 @@
   {
    "origin": "optional_areas",
    "id": 515,
-   "name": "Gossamer Wood Grotto",
+   "name": "The Count",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -12772,7 +12772,7 @@
   {
    "origin": "optional_areas",
    "id": 516,
-   "name": "Gossamer Wood Fernhole",
+   "name": "Nobody's Wheat",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -12807,7 +12807,7 @@
   {
    "origin": "optional_areas",
    "id": 517,
-   "name": "Windfall Row Hollow",
+   "name": "The Long Larder",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -12842,7 +12842,7 @@
   {
    "origin": "optional_areas",
    "id": 518,
-   "name": "Ferrymen's Mile Grotto",
+   "name": "Under the Old Well",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -12877,7 +12877,7 @@
   {
    "origin": "optional_areas",
    "id": 519,
-   "name": "Windfall Row Burrow",
+   "name": "The Barrel Organ",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -14193,7 +14193,7 @@
   {
    "origin": "optional_areas",
    "id": 532,
-   "name": "Marram Down Rootway",
+   "name": "The Carters' Ovens",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -14228,7 +14228,7 @@
   {
    "origin": "optional_areas",
    "id": 533,
-   "name": "Lacecliff Walk Rootway",
+   "name": "The Last Word",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -14263,7 +14263,7 @@
   {
    "origin": "optional_areas",
    "id": 534,
-   "name": "Marram Down Hollow",
+   "name": "The Understudies",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -14298,7 +14298,7 @@
   {
    "origin": "optional_areas",
    "id": 535,
-   "name": "Brinecut Mine Den",
+   "name": "The Salt Chapel",
    "act": 1,
    "kingdom": "Borderland (Elowen/Ossaria)",
    "kind": "dungeon",
@@ -14333,7 +14333,7 @@
   {
    "origin": "optional_areas",
    "id": 536,
-   "name": "Grey Saltings Den",
+   "name": "Twice a Day",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -14368,7 +14368,7 @@
   {
    "origin": "optional_areas",
    "id": 537,
-   "name": "Thistledown Lea Hollow",
+   "name": "The Lodgers",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -14403,7 +14403,7 @@
   {
    "origin": "optional_areas",
    "id": 538,
-   "name": "Grey Saltings Rootway",
+   "name": "No Swimming",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -14438,7 +14438,7 @@
   {
    "origin": "optional_areas",
    "id": 539,
-   "name": "Thistledown Lea Burrow",
+   "name": "The Feather Bed",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -15001,7 +15001,7 @@
   {
    "origin": "optional_areas",
    "id": 543,
-   "name": "Thistledown Manor Fernhole",
+   "name": "Until the Curtain Call",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -15482,7 +15482,7 @@
   {
    "origin": "optional_areas",
    "id": 549,
-   "name": "Brinecut Mine Hollow",
+   "name": "Seven Tubs",
    "act": 1,
    "kingdom": "Borderland (Elowen/Ossaria)",
    "kind": "dungeon",
@@ -15517,7 +15517,7 @@
   {
    "origin": "optional_areas",
    "id": 550,
-   "name": "Brinecut Mine Grotto",
+   "name": "The Mule Way",
    "act": 1,
    "kingdom": "Borderland (Elowen/Ossaria)",
    "kind": "dungeon",
@@ -15552,7 +15552,7 @@
   {
    "origin": "optional_areas",
    "id": 551,
-   "name": "Dyers' Ford Burrow",
+   "name": "Out of the Sun",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -15663,7 +15663,7 @@
   {
    "origin": "optional_areas",
    "id": 553,
-   "name": "Thistledown Manor Grotto",
+   "name": "The Thunder Run",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -15698,7 +15698,7 @@
   {
    "origin": "optional_areas",
    "id": 554,
-   "name": "Brinecut Mine Fernhole",
+   "name": "The Salt Bough",
    "act": 1,
    "kingdom": "Borderland (Elowen/Ossaria)",
    "kind": "dungeon",
@@ -15733,7 +15733,7 @@
   {
    "origin": "optional_areas",
    "id": 555,
-   "name": "Dyers' Ford Den",
+   "name": "Under the Madder",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -15768,7 +15768,7 @@
   {
    "origin": "optional_areas",
    "id": 556,
-   "name": "Spinners' Rise Fernhole",
+   "name": "The Rubbing Stone",
    "act": 1,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -15803,7 +15803,7 @@
   {
    "origin": "optional_areas",
    "id": 557,
-   "name": "Gullcry Cliffs Ice Hole",
+   "name": "The Rest of the Road",
    "act": 1,
    "kingdom": "Isenmar",
    "kind": "dungeon",
@@ -15838,7 +15838,7 @@
   {
    "origin": "optional_areas",
    "id": 558,
-   "name": "Gullcry Caves Ice Hole",
+   "name": "The Standing Wave",
    "act": 1,
    "kingdom": "Isenmar",
    "kind": "dungeon",
@@ -15873,7 +15873,7 @@
   {
    "origin": "optional_areas",
    "id": 559,
-   "name": "Rimewood Burrow",
+   "name": "The Live Root",
    "act": 1,
    "kingdom": "Borderland (Elowen/Isenmar)",
    "kind": "dungeon",
@@ -17398,7 +17398,7 @@
   {
    "origin": "optional_areas",
    "id": 567,
-   "name": "Gullcry Caves Icefall",
+   "name": "Gullcry Icefall",
    "act": 1,
    "kingdom": "Isenmar",
    "kind": "dungeon",
@@ -19006,7 +19006,7 @@
   {
    "origin": "optional_areas",
    "id": 583,
-   "name": "Frostwick Pass Fernhole",
+   "name": "The Watch Bath",
    "act": 1,
    "kingdom": "Borderland (Elowen/Isenmar)",
    "kind": "dungeon",
@@ -19216,7 +19216,7 @@
   {
    "origin": "optional_areas",
    "id": 586,
-   "name": "Rimewood Path Burrow",
+   "name": "The Last Autumn",
    "act": 1,
    "kingdom": "Borderland (Elowen/Isenmar)",
    "kind": "dungeon",
@@ -19251,7 +19251,7 @@
   {
    "origin": "optional_areas",
    "id": 587,
-   "name": "Icefall Locks Burrow",
+   "name": "The Missing Yard",
    "act": 1,
    "kingdom": "Borderland (Isenmar/Elowen)",
    "kind": "dungeon",
@@ -19367,7 +19367,7 @@
   {
    "origin": "optional_areas",
    "id": 589,
-   "name": "Reedholms Drift Hollow",
+   "name": "The Long Slide",
    "act": 1,
    "kingdom": "Isenmar",
    "kind": "dungeon",
@@ -19776,7 +19776,7 @@
   {
    "origin": "optional_areas",
    "id": 597,
-   "name": "Arc-Lamp Mile Den",
+   "name": "Forty Seven",
    "act": 1,
    "kingdom": "Borderland (Zenith/Elowen)",
    "kind": "dungeon",
@@ -19811,7 +19811,7 @@
   {
    "origin": "optional_areas",
    "id": 598,
-   "name": "Sluiceworks Turbine Hall Burrow",
+   "name": "The Strongroom",
    "act": 1,
    "kingdom": "Borderland (Isenmar/Elowen)",
    "kind": "dungeon",
@@ -19846,7 +19846,7 @@
   {
    "origin": "optional_areas",
    "id": 599,
-   "name": "Voltaic Sluiceworks Burrow",
+   "name": "The Tailrace",
    "act": 1,
    "kingdom": "Borderland (Isenmar/Elowen)",
    "kind": "dungeon",
@@ -20208,7 +20208,7 @@
   {
    "origin": "optional_areas",
    "id": 607,
-   "name": "Icefall Locks Den",
+   "name": "The Line",
    "act": 1,
    "kingdom": "Borderland (Isenmar/Elowen)",
    "kind": "dungeon",
@@ -20275,7 +20275,7 @@
   {
    "origin": "optional_areas",
    "id": 609,
-   "name": "Rib Road Dune Grotto",
+   "name": "The Dry Lantern",
    "act": 2,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -20513,7 +20513,7 @@
   {
    "origin": "optional_areas",
    "id": 614,
-   "name": "Static Tunnels Rootway",
+   "name": "Big Sister",
    "act": 2,
    "kingdom": "Borderland (Elowen/Ossaria)",
    "kind": "dungeon",
@@ -20548,7 +20548,7 @@
   {
    "origin": "optional_areas",
    "id": 615,
-   "name": "Static Tunnels Grotto",
+   "name": "First Class",
    "act": 2,
    "kingdom": "Borderland (Elowen/Ossaria)",
    "kind": "dungeon",
@@ -20583,7 +20583,7 @@
   {
    "origin": "optional_areas",
    "id": 616,
-   "name": "Brass Dunes Rootway",
+   "name": "Lost Property",
    "act": 2,
    "kingdom": "Borderland (Elowen/Ossaria)",
    "kind": "dungeon",
@@ -20618,7 +20618,7 @@
   {
    "origin": "optional_areas",
    "id": 617,
-   "name": "Rib Road Sunken Cellar",
+   "name": "The Gizzard",
    "act": 2,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -20653,7 +20653,7 @@
   {
    "origin": "optional_areas",
    "id": 618,
-   "name": "Static Tunnels Den",
+   "name": "The Turntable",
    "act": 2,
    "kingdom": "Borderland (Elowen/Ossaria)",
    "kind": "dungeon",
@@ -20688,7 +20688,7 @@
   {
    "origin": "optional_areas",
    "id": 619,
-   "name": "Static Tunnels Hollow",
+   "name": "The Sandglass",
    "act": 2,
    "kingdom": "Borderland (Elowen/Ossaria)",
    "kind": "dungeon",
@@ -20828,7 +20828,7 @@
   {
    "origin": "optional_areas",
    "id": 622,
-   "name": "Marrow Road Sunken Cellar",
+   "name": "The Granary",
    "act": 2,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -20863,7 +20863,7 @@
   {
    "origin": "optional_areas",
    "id": 623,
-   "name": "Leach Canyons Burrow",
+   "name": "The Stopper",
    "act": 2,
    "kingdom": "Borderland (Ossaria/Elowen)",
    "kind": "dungeon",
@@ -20961,7 +20961,7 @@
   {
    "origin": "optional_areas",
    "id": 626,
-   "name": "Ossuary of Dunes Glyph Hollow",
+   "name": "The Spoiled Letters",
    "act": 2,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -20996,7 +20996,7 @@
   {
    "origin": "optional_areas",
    "id": 627,
-   "name": "Marrow Road Bone Hole",
+   "name": "The Footprint",
    "act": 2,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -21063,7 +21063,7 @@
   {
    "origin": "optional_areas",
    "id": 629,
-   "name": "Leach Canyons Rootway",
+   "name": "The Paintbox",
    "act": 2,
    "kingdom": "Borderland (Ossaria/Elowen)",
    "kind": "dungeon",
@@ -21385,7 +21385,7 @@
   {
    "origin": "optional_areas",
    "id": 636,
-   "name": "Ossuary of Dunes Dune Grotto",
+   "name": "Funny Bone",
    "act": 2,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -21420,7 +21420,7 @@
   {
    "origin": "optional_areas",
    "id": 637,
-   "name": "Marrow Road Sand Den",
+   "name": "Moving Day",
    "act": 2,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -21455,7 +21455,7 @@
   {
    "origin": "optional_areas",
    "id": 638,
-   "name": "Leach Canyons Fernhole",
+   "name": "The Clay Company",
    "act": 2,
    "kingdom": "Borderland (Ossaria/Elowen)",
    "kind": "dungeon",
@@ -21490,7 +21490,7 @@
   {
    "origin": "optional_areas",
    "id": 639,
-   "name": "Leechman's Walk Sump",
+   "name": "The Cutters' Sump",
    "act": 2,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -21634,7 +21634,7 @@
   {
    "origin": "optional_areas",
    "id": 642,
-   "name": "Lake Sallow Burrow",
+   "name": "Stand Well Back",
    "act": 2,
    "kingdom": "Borderland (Elowen/Ashkaar)",
    "kind": "dungeon",
@@ -21669,7 +21669,7 @@
   {
    "origin": "optional_areas",
    "id": 643,
-   "name": "Miasma Caverns Soot Cellar",
+   "name": "The Soot Cellar",
    "act": 2,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -21766,7 +21766,7 @@
   {
    "origin": "optional_areas",
    "id": 646,
-   "name": "Miasma Caverns Rust Hollow",
+   "name": "Wipe Your Feet",
    "act": 2,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -21801,7 +21801,7 @@
   {
    "origin": "optional_areas",
    "id": 647,
-   "name": "Lake Sallow Den",
+   "name": "The Ferry's In",
    "act": 2,
    "kingdom": "Borderland (Elowen/Ashkaar)",
    "kind": "dungeon",
@@ -21868,7 +21868,7 @@
   {
    "origin": "optional_areas",
    "id": 649,
-   "name": "Miasma Caverns Sump",
+   "name": "The Swallet",
    "act": 2,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -22066,7 +22066,7 @@
   {
    "origin": "optional_areas",
    "id": 653,
-   "name": "Leechman's Walk Rat Run",
+   "name": "The Coil",
    "act": 2,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -22101,7 +22101,7 @@
   {
    "origin": "optional_areas",
    "id": 654,
-   "name": "Miasma Caverns Gutter Hole",
+   "name": "Best in Show",
    "act": 2,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -22136,7 +22136,7 @@
   {
    "origin": "optional_areas",
    "id": 655,
-   "name": "Lake Sallow Grotto",
+   "name": "Wants Salt",
    "act": 2,
    "kingdom": "Borderland (Elowen/Ashkaar)",
    "kind": "dungeon",
@@ -22171,7 +22171,7 @@
   {
    "origin": "optional_areas",
    "id": 656,
-   "name": "Ironway Grotto",
+   "name": "After You",
    "act": 2,
    "kingdom": "Borderland (Elowen/Ashkaar)",
    "kind": "dungeon",
@@ -22206,7 +22206,7 @@
   {
    "origin": "optional_areas",
    "id": 657,
-   "name": "Petrified Ashwood Sunken Cellar",
+   "name": "This Year's Ring",
    "act": 2,
    "kingdom": "Borderland (Ashkaar/Ossaria)",
    "kind": "dungeon",
@@ -22273,7 +22273,7 @@
   {
    "origin": "optional_areas",
    "id": 659,
-   "name": "Cinderhorn Ember Den",
+   "name": "The Airing Cupboard",
    "act": 2,
    "kingdom": "Ashkaar",
    "kind": "dungeon",
@@ -22692,7 +22692,7 @@
   {
    "origin": "optional_areas",
    "id": 669,
-   "name": "Cinderhorn Caldera Brand Den",
+   "name": "The Favourite",
    "act": 2,
    "kingdom": "Ashkaar",
    "kind": "dungeon",
@@ -22954,7 +22954,7 @@
   {
    "origin": "optional_areas",
    "id": 674,
-   "name": "Cinderglass Barrens Dune Grotto",
+   "name": "Window Seats",
    "act": 2,
    "kingdom": "Borderland (Ashkaar/Ossaria)",
    "kind": "dungeon",
@@ -22989,7 +22989,7 @@
   {
    "origin": "optional_areas",
    "id": 675,
-   "name": "Ashmarch Brand Den",
+   "name": "Nothing to Report",
    "act": 2,
    "kingdom": "Ashkaar",
    "kind": "dungeon",
@@ -23024,7 +23024,7 @@
   {
    "origin": "optional_areas",
    "id": 676,
-   "name": "Cinderhorn Brand Den",
+   "name": "The Back Door",
    "act": 2,
    "kingdom": "Ashkaar",
    "kind": "dungeon",
@@ -23059,7 +23059,7 @@
   {
    "origin": "optional_areas",
    "id": 677,
-   "name": "Royal Chase Rootway",
+   "name": "The Lick",
    "act": 3,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -23094,7 +23094,7 @@
   {
    "origin": "optional_areas",
    "id": 678,
-   "name": "Prism Falls Hollow",
+   "name": "Where It Comes Down",
    "act": 3,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -23129,7 +23129,7 @@
   {
    "origin": "optional_areas",
    "id": 679,
-   "name": "Rootdeep Hollow",
+   "name": "Best of Three",
    "act": 3,
    "kingdom": "Borderland (Nadir/Elowen)",
    "kind": "dungeon",
@@ -23304,7 +23304,7 @@
   {
    "origin": "optional_areas",
    "id": 683,
-   "name": "Grudgestone Quarry Drain Den",
+   "name": "Made Up",
    "act": 3,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -23399,7 +23399,7 @@
   {
    "origin": "optional_areas",
    "id": 686,
-   "name": "Grudgestone Quarry Sump",
+   "name": "The Loser's Bench",
    "act": 3,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -23434,7 +23434,7 @@
   {
    "origin": "optional_areas",
    "id": 687,
-   "name": "Grudgestone Quarry Rat Run",
+   "name": "The Big One",
    "act": 3,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -23501,7 +23501,7 @@
   {
    "origin": "optional_areas",
    "id": 689,
-   "name": "Hoarwood Burrow",
+   "name": "Nobody Started It",
    "act": 3,
    "kingdom": "Borderland (Elowen/Isenmar)",
    "kind": "dungeon",
@@ -23734,7 +23734,7 @@
   {
    "origin": "optional_areas",
    "id": 694,
-   "name": "Gossamer Heartwood Burrow",
+   "name": "An Inch a Year",
    "act": 3,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -23769,7 +23769,7 @@
   {
    "origin": "optional_areas",
    "id": 695,
-   "name": "Hart's Run Burrow",
+   "name": "Second Sitting",
    "act": 3,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -23804,7 +23804,7 @@
   {
    "origin": "optional_areas",
    "id": 696,
-   "name": "Hoarwood Rootway",
+   "name": "The King's Ices",
    "act": 3,
    "kingdom": "Borderland (Elowen/Isenmar)",
    "kind": "dungeon",
@@ -23839,7 +23839,7 @@
   {
    "origin": "optional_areas",
    "id": 697,
-   "name": "Gossamer Heartwood Rootway",
+   "name": "The Old Lady's Garden",
    "act": 3,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -24045,7 +24045,7 @@
   {
    "origin": "optional_areas",
    "id": 702,
-   "name": "Hart's Run Fernhole",
+   "name": "The Hind",
    "act": 3,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -24208,7 +24208,7 @@
   {
    "origin": "optional_areas",
    "id": 707,
-   "name": "Frostfang Pass Ice Hole",
+   "name": "The Marble",
    "act": 3,
    "kingdom": "Isenmar",
    "kind": "dungeon",
@@ -24275,7 +24275,7 @@
   {
    "origin": "optional_areas",
    "id": 709,
-   "name": "Frostfang Pass Drift Hollow",
+   "name": "Top Step",
    "act": 3,
    "kingdom": "Isenmar",
    "kind": "dungeon",
@@ -24463,7 +24463,7 @@
   {
    "origin": "optional_areas",
    "id": 713,
-   "name": "Frostfang Pass Rime Grotto",
+   "name": "The Ballroom",
    "act": 3,
    "kingdom": "Isenmar",
    "kind": "dungeon",
@@ -24498,7 +24498,7 @@
   {
    "origin": "optional_areas",
    "id": 714,
-   "name": "Frostfang Pass Frost Den",
+   "name": "The Whistle",
    "act": 3,
    "kingdom": "Isenmar",
    "kind": "dungeon",
@@ -24533,7 +24533,7 @@
   {
    "origin": "optional_areas",
    "id": 719,
-   "name": "Yesterday's Road Dusk Hole",
+   "name": "Back Shortly",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -24856,7 +24856,7 @@
   {
    "origin": "optional_areas",
    "id": 727,
-   "name": "Vertebrae Sunken Cellar",
+   "name": "The Hollow Bone",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -24923,7 +24923,7 @@
   {
    "origin": "optional_areas",
    "id": 729,
-   "name": "Yesterday's Road Gloam Cut",
+   "name": "The Crease",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -25142,7 +25142,7 @@
   {
    "origin": "optional_areas",
    "id": 734,
-   "name": "Antumbra Threshold Den",
+   "name": "Behind You",
    "act": 3,
    "kingdom": "Borderland (Elowen/Antumbra)",
    "kind": "dungeon",
@@ -25177,7 +25177,7 @@
   {
    "origin": "optional_areas",
    "id": 735,
-   "name": "Stormwatch Spire Relay Pit",
+   "name": "Pit Stop",
    "act": 3,
    "kingdom": "Zenith",
    "kind": "dungeon",
@@ -25212,7 +25212,7 @@
   {
    "origin": "optional_areas",
    "id": 736,
-   "name": "Stormwatch Spire Cable Cut",
+   "name": "Number Please",
    "act": 3,
    "kingdom": "Zenith",
    "kind": "dungeon",
@@ -25247,7 +25247,7 @@
   {
    "origin": "optional_areas",
    "id": 737,
-   "name": "Wired Wood Hollow",
+   "name": "Spring Bulbs",
    "act": 3,
    "kingdom": "Borderland (Zenith/Elowen)",
    "kind": "dungeon",
@@ -25282,7 +25282,7 @@
   {
    "origin": "optional_areas",
    "id": 738,
-   "name": "Conductors' Causeway Spark Hollow",
+   "name": "What Holds It Up",
    "act": 3,
    "kingdom": "Zenith",
    "kind": "dungeon",
@@ -25317,7 +25317,7 @@
   {
    "origin": "optional_areas",
    "id": 739,
-   "name": "Antumbra Threshold Grotto",
+   "name": "Fair Exchange",
    "act": 3,
    "kingdom": "Borderland (Elowen/Antumbra)",
    "kind": "dungeon",
@@ -25608,7 +25608,7 @@
   {
    "origin": "optional_areas",
    "id": 747,
-   "name": "Stormwatch Spire Bolt Hole",
+   "name": "The Bolt Hole",
    "act": 3,
    "kingdom": "Zenith",
    "kind": "dungeon",
@@ -25675,7 +25675,7 @@
   {
    "origin": "optional_areas",
    "id": 749,
-   "name": "Stormwatch Spire Wire Den",
+   "name": "Departures",
    "act": 3,
    "kingdom": "Zenith",
    "kind": "dungeon",
@@ -26070,7 +26070,7 @@
   {
    "origin": "optional_areas",
    "id": 757,
-   "name": "Spinefall Gorge Tomb Cut",
+   "name": "Lying in State",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -26105,7 +26105,7 @@
   {
    "origin": "optional_areas",
    "id": 758,
-   "name": "Obsidian Barrows Dune Grotto",
+   "name": "The Other Half",
    "act": 4,
    "kingdom": "Borderland (Antumbra/Ossaria)",
    "kind": "dungeon",
@@ -26140,7 +26140,7 @@
   {
    "origin": "optional_areas",
    "id": 759,
-   "name": "Obsidian Barrows Sand Den",
+   "name": "The Sandcastle",
    "act": 4,
    "kingdom": "Borderland (Antumbra/Ossaria)",
    "kind": "dungeon",
@@ -26288,7 +26288,7 @@
   {
    "origin": "optional_areas",
    "id": 762,
-   "name": "Spinefall Gorge Glyph Hollow",
+   "name": "The Skittle Alley",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -26323,7 +26323,7 @@
   {
    "origin": "optional_areas",
    "id": 763,
-   "name": "Geode Hollow Glyph Hollow",
+   "name": "Due North",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -26416,7 +26416,7 @@
   {
    "origin": "optional_areas",
    "id": 766,
-   "name": "Geode Hollow Sand Den",
+   "name": "Ten to Twelve",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -26451,7 +26451,7 @@
   {
    "origin": "optional_areas",
    "id": 767,
-   "name": "Geode Hollow Sunken Cellar",
+   "name": "A Good Year",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -26516,7 +26516,7 @@
   {
    "origin": "optional_areas",
    "id": 769,
-   "name": "Geode Hollow Dune Grotto",
+   "name": "Out of Reach",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -26753,7 +26753,7 @@
   {
    "origin": "optional_areas",
    "id": 774,
-   "name": "Hindmoor Shade Grotto",
+   "name": "The Stone's Foot",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -26788,7 +26788,7 @@
   {
    "origin": "optional_areas",
    "id": 775,
-   "name": "Duneholt Undersands Tomb Cut",
+   "name": "Where Were We",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -26823,7 +26823,7 @@
   {
    "origin": "optional_areas",
    "id": 776,
-   "name": "Jawbone Ridge Tomb Cut",
+   "name": "Open Wide",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -26858,7 +26858,7 @@
   {
    "origin": "optional_areas",
    "id": 777,
-   "name": "Darkglass Mine Tomb Cut",
+   "name": "No Naked Lights",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -26893,7 +26893,7 @@
   {
    "origin": "optional_areas",
    "id": 778,
-   "name": "Hindmoor Mirror Den",
+   "name": "The Skylight",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -26928,7 +26928,7 @@
   {
    "origin": "optional_areas",
    "id": 779,
-   "name": "Jawbone Ridge Sand Den",
+   "name": "The Cold Shower",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27071,7 +27071,7 @@
   {
    "origin": "optional_areas",
    "id": 782,
-   "name": "Hindmoor Veil Hollow",
+   "name": "Veil Hollow",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -27195,7 +27195,7 @@
   {
    "origin": "optional_areas",
    "id": 786,
-   "name": "Darkglass Mine Dune Grotto",
+   "name": "The Canary",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27230,7 +27230,7 @@
   {
    "origin": "optional_areas",
    "id": 787,
-   "name": "Duneholt Undersands Sand Den",
+   "name": "Pending",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27297,7 +27297,7 @@
   {
    "origin": "optional_areas",
    "id": 789,
-   "name": "Darkglass Mine Bone Hole",
+   "name": "Crocodile Tears",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27381,7 +27381,7 @@
   {
    "origin": "optional_areas",
    "id": 791,
-   "name": "Darkglass Mine Sunken Cellar",
+   "name": "Start Small",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27416,7 +27416,7 @@
   {
    "origin": "optional_areas",
    "id": 792,
-   "name": "Darkglass Mine Sand Den",
+   "name": "One More",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27451,7 +27451,7 @@
   {
    "origin": "optional_areas",
    "id": 793,
-   "name": "Jawbone Ridge Glyph Hollow",
+   "name": "Every Little Helps",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27486,7 +27486,7 @@
   {
    "origin": "optional_areas",
    "id": 794,
-   "name": "Duneholt Undersands Glyph Hollow",
+   "name": "The Bottom Line",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27521,7 +27521,7 @@
   {
    "origin": "optional_areas",
    "id": 795,
-   "name": "Darkglass Mine Glyph Hollow",
+   "name": "Breakages",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27556,7 +27556,7 @@
   {
    "origin": "optional_areas",
    "id": 796,
-   "name": "Hindmoor Gloam Cut",
+   "name": "The Shepherd's Howff",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -27591,7 +27591,7 @@
   {
    "origin": "optional_areas",
    "id": 797,
-   "name": "Darkglass Mine Bone Hole 2",
+   "name": "Five Opinions",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27626,7 +27626,7 @@
   {
    "origin": "optional_areas",
    "id": 798,
-   "name": "Jawbone Ridge Dune Grotto",
+   "name": "Tools Down",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27661,7 +27661,7 @@
   {
    "origin": "optional_areas",
    "id": 799,
-   "name": "Duneholt Undersands Sunken Cellar",
+   "name": "The Last Drop",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27805,7 +27805,7 @@
   {
    "origin": "optional_areas",
    "id": 802,
-   "name": "Darkglass Mine Sand Den 2",
+   "name": "Nine Holes",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -27840,7 +27840,7 @@
   {
    "origin": "optional_areas",
    "id": 803,
-   "name": "Hindmoor Dusk Hole",
+   "name": "The Waiting House",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -27964,7 +27964,7 @@
   {
    "origin": "optional_areas",
    "id": 807,
-   "name": "Darkglass Mine Glyph Hollow 2",
+   "name": "One Flower",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -28029,7 +28029,7 @@
   {
    "origin": "optional_areas",
    "id": 809,
-   "name": "Jawbone Ridge Sunken Cellar",
+   "name": "The Pip",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -28176,7 +28176,7 @@
   {
    "origin": "optional_areas",
    "id": 812,
-   "name": "Duneholt Undersands Dune Grotto",
+   "name": "Breakfast for One",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -28211,7 +28211,7 @@
   {
    "origin": "optional_areas",
    "id": 813,
-   "name": "Darkglass Mine Glyph Hollow 3",
+   "name": "Off Ground",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -28246,7 +28246,7 @@
   {
    "origin": "optional_areas",
    "id": 814,
-   "name": "Hindmoor Wraith Den",
+   "name": "Under the Planks",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -28281,7 +28281,7 @@
   {
    "origin": "optional_areas",
    "id": 815,
-   "name": "Darkglass Mine Sunken Cellar 2",
+   "name": "The Middle",
    "act": 4,
    "kingdom": "Ossaria",
    "kind": "dungeon",
@@ -28316,7 +28316,7 @@
   {
    "origin": "optional_areas",
    "id": 816,
-   "name": "Giratina's Reverse Dusk Hole",
+   "name": "How Many Does It Take",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -28351,7 +28351,7 @@
   {
    "origin": "optional_areas",
    "id": 817,
-   "name": "Slag Mesa Burrow",
+   "name": "Somebody to Look Up To",
    "act": 4,
    "kingdom": "Borderland (Zenith/Elowen)",
    "kind": "dungeon",
@@ -28386,7 +28386,7 @@
   {
    "origin": "optional_areas",
    "id": 818,
-   "name": "Barrow Sanctum Veil Hollow",
+   "name": "Night Fishing",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -28421,7 +28421,7 @@
   {
    "origin": "optional_areas",
    "id": 819,
-   "name": "Barrow of the Wardens Shade Grotto",
+   "name": "The Tide Stair",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -28593,7 +28593,7 @@
   {
    "origin": "optional_areas",
    "id": 823,
-   "name": "Noonless Road Mirror Den",
+   "name": "On Reflection",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -28721,7 +28721,7 @@
   {
    "origin": "optional_areas",
    "id": 827,
-   "name": "Giratina's Reverse Shade Grotto",
+   "name": "Feeling Sleepy",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -28786,7 +28786,7 @@
   {
    "origin": "optional_areas",
    "id": 829,
-   "name": "Slag Mesa Grotto",
+   "name": "Mind the Fire",
    "act": 4,
    "kingdom": "Borderland (Zenith/Elowen)",
    "kind": "dungeon",
@@ -28970,7 +28970,7 @@
   {
    "origin": "optional_areas",
    "id": 833,
-   "name": "Barrow Sanctum Gloam Cut",
+   "name": "Many Happy Returns",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -29005,7 +29005,7 @@
   {
    "origin": "optional_areas",
    "id": 834,
-   "name": "Barrow of the Wardens Mirror Den",
+   "name": "The Third Ship",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -29040,7 +29040,7 @@
   {
    "origin": "optional_areas",
    "id": 835,
-   "name": "Noonless Road Shade Grotto",
+   "name": "It's Only Me",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -29075,7 +29075,7 @@
   {
    "origin": "optional_areas",
    "id": 836,
-   "name": "Giratina's Reverse Gloam Cut",
+   "name": "The Deep End",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -29110,7 +29110,7 @@
   {
    "origin": "optional_areas",
    "id": 837,
-   "name": "Slag Mesa Den",
+   "name": "There Is a Switch",
    "act": 4,
    "kingdom": "Borderland (Zenith/Elowen)",
    "kind": "dungeon",
@@ -29174,7 +29174,7 @@
   {
    "origin": "optional_areas",
    "id": 839,
-   "name": "Barrow Sanctum Wraith Den",
+   "name": "The Last Piece",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -29318,7 +29318,7 @@
   {
    "origin": "optional_areas",
    "id": 842,
-   "name": "Barrow of the Wardens Dusk Hole",
+   "name": "Ready or Not",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -29353,7 +29353,7 @@
   {
    "origin": "optional_areas",
    "id": 843,
-   "name": "Noonless Road Wraith Den",
+   "name": "And Then It Breathed",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -29448,7 +29448,7 @@
   {
    "origin": "optional_areas",
    "id": 846,
-   "name": "Giratina's Reverse Wraith Den",
+   "name": "Any Day Now",
    "act": 4,
    "kingdom": "Antumbra",
    "kind": "dungeon",
@@ -29483,7 +29483,7 @@
   {
    "origin": "optional_areas",
    "id": 847,
-   "name": "Slag Mesa Fernhole",
+   "name": "The Job",
    "act": 4,
    "kingdom": "Borderland (Zenith/Elowen)",
    "kind": "dungeon",
@@ -29549,7 +29549,7 @@
   {
    "origin": "optional_areas",
    "id": 849,
-   "name": "Lightless Deep Soot Cellar",
+   "name": "The Scarecrows",
    "act": 5,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -29732,7 +29732,7 @@
   {
    "origin": "optional_areas",
    "id": 853,
-   "name": "Blindwater Fernhole",
+   "name": "Growing Up",
    "act": 5,
    "kingdom": "Borderland (Nadir/Elowen)",
    "kind": "dungeon",
@@ -29767,7 +29767,7 @@
   {
    "origin": "optional_areas",
    "id": 854,
-   "name": "Gloamwood Verge Rootway",
+   "name": "The Big Day",
    "act": 5,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -29802,7 +29802,7 @@
   {
    "origin": "optional_areas",
    "id": 855,
-   "name": "Lightless Deep Gutter Hole",
+   "name": "Two Minds",
    "act": 5,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -29837,7 +29837,7 @@
   {
    "origin": "optional_areas",
    "id": 856,
-   "name": "Lightless Deep Drain Den",
+   "name": "Company",
    "act": 5,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -29872,7 +29872,7 @@
   {
    "origin": "optional_areas",
    "id": 857,
-   "name": "Blindwater Burrow",
+   "name": "Pick One",
    "act": 5,
    "kingdom": "Borderland (Nadir/Elowen)",
    "kind": "dungeon",
@@ -29907,7 +29907,7 @@
   {
    "origin": "optional_areas",
    "id": 858,
-   "name": "Gloamwood Verge Fernhole",
+   "name": "What You'll Be",
    "act": 5,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -29942,7 +29942,7 @@
   {
    "origin": "optional_areas",
    "id": 859,
-   "name": "Lightless Deep Rat Run",
+   "name": "The Long Game",
    "act": 5,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -30080,7 +30080,7 @@
   {
    "origin": "optional_areas",
    "id": 862,
-   "name": "Lightless Deep Sump",
+   "name": "Ear to the Wall",
    "act": 5,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -30115,7 +30115,7 @@
   {
    "origin": "optional_areas",
    "id": 863,
-   "name": "Blindwater Grotto",
+   "name": "The Lighthouse",
    "act": 5,
    "kingdom": "Borderland (Nadir/Elowen)",
    "kind": "dungeon",
@@ -30210,7 +30210,7 @@
   {
    "origin": "optional_areas",
    "id": 866,
-   "name": "Gloamwood Verge Den",
+   "name": "Quiet Please",
    "act": 5,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -30245,7 +30245,7 @@
   {
    "origin": "optional_areas",
    "id": 867,
-   "name": "Lightless Deep Rust Hollow",
+   "name": "Up There",
    "act": 5,
    "kingdom": "Nadir",
    "kind": "dungeon",
@@ -30310,7 +30310,7 @@
   {
    "origin": "optional_areas",
    "id": 869,
-   "name": "Wyrmscar Ash Hollow",
+   "name": "How Far",
    "act": 5,
    "kingdom": "Ashkaar",
    "kind": "dungeon",
@@ -30494,7 +30494,7 @@
   {
    "origin": "optional_areas",
    "id": 873,
-   "name": "Thornwar Marches Hollow",
+   "name": "Halfway",
    "act": 5,
    "kingdom": "Borderland (Elowen/Ashkaar)",
    "kind": "dungeon",
@@ -30529,7 +30529,7 @@
   {
    "origin": "optional_areas",
    "id": 874,
-   "name": "Wyrmscar Rift Brand Den",
+   "name": "Again Again",
    "act": 5,
    "kingdom": "Ashkaar",
    "kind": "dungeon",
@@ -30564,7 +30564,7 @@
   {
    "origin": "optional_areas",
    "id": 875,
-   "name": "Gloamwood Burrow",
+   "name": "The Dancing Floor",
    "act": 5,
    "kingdom": "Elowen",
    "kind": "dungeon",
@@ -30599,7 +30599,7 @@
   {
    "origin": "optional_areas",
    "id": 876,
-   "name": "Wyrmscar Rift Ember Den",
+   "name": "Staring It Out",
    "act": 5,
    "kingdom": "Ashkaar",
    "kind": "dungeon",

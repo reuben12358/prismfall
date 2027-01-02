@@ -26,6 +26,7 @@ if ENV["DEMO_PLAN"].to_s == "sights"
       Prismfall::Reboot.act1 = true
       Input.define_singleton_method(:trigger?) { |b| false }
       $game_variables[102] = ENV["MS_CHAPTER"].to_i if ENV["MS_CHAPTER"]       # what's only there from a chapter on
+      (ENV["MS_ON"] || "").split(",").each { |n| $game_switches[n.to_i] = true }        # switches to turn on first (a lit lamp, an opened way)
       (ENV["MS_SPOTS"] || "480,46,38,2").split.each do |s|
         map, x, y, dir = s.split(",").map(&:to_i)
         $game_temp.player_new_map_id = map

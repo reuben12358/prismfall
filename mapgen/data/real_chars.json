@@ -567,5 +567,24 @@
     ]
    ]
   ]
+ },
+ "pf_vigil_candles": {
+  "what": "three candles burning on a dish",
+  "frame": [
+   32,
+   32
+  ],
+  "rows": [
+   [
+    [
+     "tg",
+     113,
+     145,
+     14,
+     15,
+     0
+    ]
+   ]
+  ]
  }
 }

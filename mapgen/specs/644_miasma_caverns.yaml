@@ -506,13 +506,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -526,13 +526,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -546,13 +546,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -566,13 +566,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -586,13 +586,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -606,13 +606,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -626,13 +626,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -646,13 +646,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -666,13 +666,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -686,13 +686,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -706,13 +706,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -726,13 +726,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -746,13 +746,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -766,13 +766,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -786,13 +786,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -807,13 +807,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -828,13 +828,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event
@@ -849,13 +849,13 @@ events:
   - cond: {switch: 804, switch2: 803}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
   - cond: {switch: 301}
     graphic: {tile: 24393}
     trigger: action
-    through: true
+    through: false
     priority: 0
     commands: []
 - type: event

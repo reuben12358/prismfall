@@ -35,7 +35,7 @@ Prismfall::Bosses.register(:WAVE_C01_FIDOUGH, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Misty},
-  :description   => "Boss wave, Chapter 1: suggested for Marram Down Rootway (532); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 1: suggested for The Carters' Ovens (532); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C01_KRICKETUNE, {
@@ -50,7 +50,7 @@ Prismfall::Bosses.register(:WAVE_C01_KRICKETUNE, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:SPEED => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 1: suggested for Windfall Row Burrow (519); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 1: suggested for The Barrel Organ (519); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C01_SKWOVET, {
@@ -64,7 +64,7 @@ Prismfall::Bosses.register(:WAVE_C01_SKWOVET, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
-  :description   => "Boss wave, Chapter 1: suggested for Windfall Row Hollow (517); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 1: suggested for The Long Larder (517); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C01_SQUAWKABILLY, {
@@ -78,7 +78,7 @@ Prismfall::Bosses.register(:WAVE_C01_SQUAWKABILLY, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
-  :description   => "Boss wave, Chapter 1: suggested for Lacecliff Walk Rootway (533); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 1: suggested for The Last Word (533); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C02_DACHSBUN, {
@@ -92,7 +92,7 @@ Prismfall::Bosses.register(:WAVE_C02_DACHSBUN, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Misty},
-  :description   => "Boss wave, Chapter 2: suggested for Gossamer Wood Fernhole (516); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 2: suggested for Nobody's Wheat (516); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C02_GREEDENT, {
@@ -106,7 +106,7 @@ Prismfall::Bosses.register(:WAVE_C02_GREEDENT, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
-  :description   => "Boss wave, Chapter 2: suggested for Gossamer Wood Grotto (515); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 2: suggested for The Count (515); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C02_VOLCARONA, {
@@ -136,7 +136,7 @@ Prismfall::Bosses.register(:WAVE_C03_FLOATZEL, {
   :field         => :CAVE,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Rain},
-  :description   => "Boss wave, Chapter 3: suggested for Gullcry Caves 1F (564); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 3: suggested for Gullcry Caves (564); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C04_EELEKTROSS, {
@@ -165,7 +165,7 @@ Prismfall::Bosses.register(:WAVE_C05_SANDACONDA, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Sandstorm},
-  :description   => "Boss wave, Chapter 5: suggested for Brass Dunes Rootway (616); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 5: suggested for Lost Property (616); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C06_COALOSSAL, {
@@ -194,7 +194,7 @@ Prismfall::Bosses.register(:WAVE_C07_TOEDSCRUEL, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Sandstorm},
-  :description   => "Boss wave, Chapter 7: suggested for Leechman's Walk Sump (639); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 7: suggested for The Cutters' Sump (639); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C08_CENTISKORCH, {
@@ -208,7 +208,7 @@ Prismfall::Bosses.register(:WAVE_C08_CENTISKORCH, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Sun},
-  :description   => "Boss wave, Chapter 8: suggested for Cinderglass Barrens Dune Grotto (674); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 8: suggested for Window Seats (674); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C09_GOGOAT, {
@@ -222,7 +222,7 @@ Prismfall::Bosses.register(:WAVE_C09_GOGOAT, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Grassy},
-  :description   => "Boss wave, Chapter 9: suggested for Royal Chase Rootway (677); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 9: suggested for The Lick (677); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C10_ARBOLIVA, {
@@ -236,7 +236,7 @@ Prismfall::Bosses.register(:WAVE_C10_ARBOLIVA, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Grassy},
-  :description   => "Boss wave, Chapter 10: suggested for Gossamer Heartwood Rootway (697); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 10: suggested for The Old Lady's Garden (697); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C11_LAPRAS, {
@@ -265,7 +265,7 @@ Prismfall::Bosses.register(:WAVE_C12_FLORGES, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Misty},
-  :description   => "Boss wave, Chapter 12: suggested for Wired Wood Hollow (737); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 12: suggested for Spring Bulbs (737); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C13_TYRANITAR, {
@@ -294,7 +294,7 @@ Prismfall::Bosses.register(:WAVE_C14_KOMMOO, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPEED => 1}},
-  :description   => "Boss wave, Chapter 14: suggested for Jawbone Ridge Sand Den (779); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 14: suggested for The Cold Shower (779); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C14_RHYPERIOR, {
@@ -308,7 +308,7 @@ Prismfall::Bosses.register(:WAVE_C14_RHYPERIOR, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Sandstorm},
-  :description   => "Boss wave, Chapter 14: suggested for Jawbone Ridge Tomb Cut (776); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 14: suggested for Open Wide (776); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C15_CHANDELURE, {
@@ -322,7 +322,7 @@ Prismfall::Bosses.register(:WAVE_C15_CHANDELURE, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 15: suggested for Noonless Road Shade Grotto (835); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 15: suggested for It's Only Me (835); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C15_CROBAT, {
@@ -351,7 +351,7 @@ Prismfall::Bosses.register(:WAVE_C15_DUSKNOIR, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 15: suggested for Noonless Road Mirror Den (823); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 15: suggested for On Reflection (823); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C15_HIPPOWDON, {
@@ -365,7 +365,7 @@ Prismfall::Bosses.register(:WAVE_C15_HIPPOWDON, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Sandstorm},
-  :description   => "Boss wave, Chapter 15: suggested for Slag Mesa Grotto (829); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 15: suggested for Mind the Fire (829); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C15_KLINKLANG, {
@@ -379,7 +379,7 @@ Prismfall::Bosses.register(:WAVE_C15_KLINKLANG, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:DEFENSE => 1, :SPECIAL_DEFENSE => 1}},
-  :description   => "Boss wave, Chapter 15: suggested for Slag Mesa Den (837); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 15: suggested for There Is a Switch (837); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C15_KROOKODILE, {
@@ -393,7 +393,7 @@ Prismfall::Bosses.register(:WAVE_C15_KROOKODILE, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :weather => :Sandstorm},
-  :description   => "Boss wave, Chapter 15: suggested for Slag Mesa Fernhole (847); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 15: suggested for The Job (847); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C15_MAGNEZONE, {
@@ -407,7 +407,7 @@ Prismfall::Bosses.register(:WAVE_C15_MAGNEZONE, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Electric},
-  :description   => "Boss wave, Chapter 15: suggested for Slag Mesa Burrow (817); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 15: suggested for Somebody to Look Up To (817); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C15_MANDIBUZZ, {
@@ -421,7 +421,7 @@ Prismfall::Bosses.register(:WAVE_C15_MANDIBUZZ, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 15: suggested for Noonless Road Wraith Den (843); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 15: suggested for And Then It Breathed (843); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C16_DHELMISE, {
@@ -510,7 +510,7 @@ Prismfall::Bosses.register(:WAVE_C17_GARDEVOIR, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Psychic},
-  :description   => "Boss wave, Chapter 17: suggested for Gloamwood Verge Fernhole (858); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 17: suggested for What You'll Be (858); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C17_HATTERENE, {
@@ -524,7 +524,7 @@ Prismfall::Bosses.register(:WAVE_C17_HATTERENE, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Psychic},
-  :description   => "Boss wave, Chapter 17: suggested for Gloamwood Verge Den (866); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 17: suggested for Quiet Please (866); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C17_HYDREIGON, {
@@ -553,7 +553,7 @@ Prismfall::Bosses.register(:WAVE_C17_OBSTAGOON, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPECIAL_ATTACK => 1}},
-  :description   => "Boss wave, Chapter 17: suggested for Blindwater Fernhole (853); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 17: suggested for Growing Up (853); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C17_TOGEKISS, {
@@ -567,7 +567,7 @@ Prismfall::Bosses.register(:WAVE_C17_TOGEKISS, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :terrain => :Misty},
-  :description   => "Boss wave, Chapter 17: suggested for Gloamwood Verge Rootway (854); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 17: suggested for The Big Day (854); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C18_GARCHOMP, {
@@ -596,7 +596,7 @@ Prismfall::Bosses.register(:WAVE_C18_SALAMENCE, {
   :can_lose      => true,
   :break_message => "{1} shrugs off the blow!",
   :on_break      => {:cure_status => true, :reset_stats => :negative, :stats => {:ATTACK => 1, :SPEED => 1}},
-  :description   => "Boss wave, Chapter 18: suggested for Wyrmscar Ash Hollow (869); optional, driven off, not catchable"
+  :description   => "Boss wave, Chapter 18: suggested for How Far (869); optional, driven off, not catchable"
 })
 
 Prismfall::Bosses.register(:WAVE_C19_AERODACTYL, {

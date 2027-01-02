@@ -296,7 +296,7 @@ def build_309():
         [(30, 26), (31, 26), (32, 26), (33, 26), (34, 26)]
     )
     for fi, (fx, fy) in enumerate(_flood_cells):
-        E.append(_thaw_tile_ev(f'Thaw Flood Water {fi}', fx, fy, 144 if (fx + fy) % 2 == 0 else 336, through=False))
+        E.append(_thaw_tile_ev(f'Thaw Flood Water {fi}', fx, fy, 336, through=False))
 
     # (c) Half-sunk timber wreckage obstacle on flooded SE margin (wr_tower_wreck 4x2 at (31..34, 27..28))
     _wreck_t = [[23244, 23245, 23246, 23247], [23248, 23249, 23250, 23251]]

@@ -184,6 +184,8 @@ def fake.move_route_forcing; false; end
 def fake.x; 5; end
 def fake.y; 5; end
 def fake.direction; 2; end
+def fake.busy=(b); @busy = b; end
+def fake.passable?(x, y, d); !@busy && [x, y, d] == [5, 6, 0] && $PokemonGlobal.surfing == true; end
 water = Struct.new(:can_surf_freely).new(true)
 def fake.tag=(t); @tag = t; end
 def fake.pbFacingTerrainTag; @tag; end
@@ -200,11 +202,18 @@ $PokemonSystem.pf_field_help = 1
 FH2.bump_surf_check(fake)
 at_once = FH2.bump_surf_pending
 FH2.bump_surf_pending = false
+fake.busy = true
+FH2.bump_surf_check(fake)
+full = FH2.bump_surf_pending
+fake.busy = false
+FH2.bump_surf_pending = false
 fake.tag = Struct.new(:can_surf_freely).new(false)
 FH2.bump_surf_check(fake)
 dry = FH2.bump_surf_pending
 check("walking into water starts surfing only with Field help at At once, and only at water",
       !asked && at_once && !dry, "ask #{asked}, at once #{at_once}, dry #{dry}")
+check("and not where something already sits on the water in front of you (you'd be surfing on dry land)",
+      !full && $PokemonGlobal.surfing == false, "pending #{full}, surfing #{$PokemonGlobal.surfing}")
 FH2.bump_surf_pending = false
 $PokemonSystem.pf_field_help = 0
 
