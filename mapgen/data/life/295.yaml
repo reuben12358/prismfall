@@ -1,0 +1,9 @@
+# Who lives on map 295.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GROWLITHE, at: [12, 8], does: sleeps, path: [], face: down, shy: 3, why: "sits best in the orange one, and always has"}
+- {who: LOTAD, at: [10, 9], does: stands, path: [], face: down, shy: 3, why: "comes for the blue one.  It says it's damper"}
+- {who: YAMPER, at: [19, 9], does: stands, path: [], face: left, shy: 3, why: "can't keep still in the yellow one, and is trying to"}
+- {who: MACHOP, at: [23, 10], does: stands, path: [], face: down, shy: 3, why: "does the brown one, for an hour, without moving"}
+- {who: RALTS, at: [19, 15], does: stands, path: [], face: down, shy: 3, why: "sits in the pink one.  So does everybody's grandmother"}
+- {who: KRICKETOT, at: [22, 16], does: stands, path: [], face: left, shy: 3, why: "is the choir"}
+- {who: POOCHYENA, at: [5, 24], does: stands, path: [], face: right, shy: 3, why: "likes the dark one.  Wouldn't say so"}
+- {who: TOGEPI, at: [22, 23], does: stands, path: [], face: down, shy: 3, why: "was put down in the rose one while somebody lit a candle, and is perfectly happy"}

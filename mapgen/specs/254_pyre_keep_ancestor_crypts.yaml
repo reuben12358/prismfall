@@ -39,7 +39,7 @@ events:
   dir: right
   sprite: trainer_CHANNELER
   trainer: [CHANNELER, Thessaly]
-  intro: 'Channeler Thessaly: Three centuries of House Ashfall watch from these basalt niches! Prove you belong in their quiet!'
+  intro: 'Channeler Thessaly: Three centuries of House Ashfall are on parade down here! Prove you belong in their quiet!'
   after: 'Channeler Thessaly: The Ashfall dead are proud. You''ve embarrassed several.'
   rules: ['setBattleRule("field", :HOLLOW_CATHEDRAL)']
 - type: event
@@ -49,7 +49,7 @@ events:
   - graphic: {sprite: NPC 28, dir: right}
     trigger: action
     move: fixed
-    commands: ['Crypt Keeper: Ashfall dead lie in basalt niches along both cloisters — rulers to the west, their dragon-riders to the east.', 'Crypt Keeper: The subterranean
+    commands: ['Crypt Keeper: Ashfalls are buried on their feet. Rulers to the west, dragon-riders to the east.', 'Crypt Keeper: The subterranean
         magma keeps the stone dry and warm. We never bury our dead in cold earth.']
 - type: event
   name: Crypt Litwick

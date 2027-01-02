@@ -1,0 +1,8 @@
+# Who lives on map 247.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGCARGO, at: [12, 13], does: flies, path: [[12, 17], [12, 11]], face: down, shy: 3, why: "goes round the pit.  It's heard every oath there is, from underneath"}
+- {who: KLEFKI, at: [5, 11], does: flies, path: [[5, 11]], face: down, shy: 3, why: "has the key of the crypts, and gives it up when it's asked properly"}
+- {who: HOUNDOUR, at: [8, 18], does: stands, path: [], face: left, shy: 3, why: "is under the table as far as anybody's concerned"}
+- {who: CHARMELEON, at: [7, 21], does: flies, path: [[7, 21]], face: left, shy: 3, why: "does the cooking.  Everything's very well done"}
+- {who: BAGON, at: [27, 14], does: stands, path: [], face: left, shy: 3, why: "has been trying to knock that one over since it was a fortnight old.  It's a wedding"}
+- {who: SALANDIT, at: [20, 14], does: flies, path: [[20, 14]], face: left, shy: 3, why: "lies on the edge, where it's hot, and looks as if it's listening"}
+- {who: ROGGENROLA, at: [27, 17], does: flies, path: [[27, 17]], face: left, shy: 3, why: "thinks they're all its relations"}

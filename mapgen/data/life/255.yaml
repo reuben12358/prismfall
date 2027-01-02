@@ -1,0 +1,5 @@
+# Who lives on map 255.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WOOPER, at: [6, 13], does: stands, path: [], face: right, shy: 3, why: "is sitting on the hose.  It's the only thing in here that isn't hot"}
+- {who: CHARJABUG, at: [20, 12], does: flies, path: [[21, 13]], face: left, shy: 3, why: "is the battery.  It's on a contract"}
+- {who: DIGLETT, at: [10, 15], does: stands, path: [], face: up, shy: 3, turns: false, why: "came up to see what all the noise was, and is reconsidering"}
+- {who: SLUGMA, at: [11, 11], does: flies, path: [[11, 12]], face: right, shy: 3, why: "lived in this pool before there was anything in it, and doesn't go near that end"}

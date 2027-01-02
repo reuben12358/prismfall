@@ -1,0 +1,6 @@
+# Who lives on map 254.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLETT, at: [13, 16], does: stands, path: [], face: down, shy: 3, turns: false, why: "is filling in for one that fell over.  That was in AF 250"}
+- {who: RUNERIGUS, at: [21, 8], does: flies, path: [[21, 8]], face: left, shy: 3, why: "is an epitaph.  Nobody's ever asked whose"}
+- {who: SHELGON, at: [28, 17], does: sleeps, path: [], face: left, shy: 3, why: "is waiting to be something you could ride"}
+- {who: SLUGMA, at: [9, 12], does: flies, path: [[9, 13], [10, 12]], face: down, shy: 3, why: "lives in the pit, and keeps them all nice and dry"}
+- {who: MURKROW, at: [17, 2], does: flies, path: [[17, 2]], face: left, shy: 3, why: "sits on the First.  He's been told it's an honour"}

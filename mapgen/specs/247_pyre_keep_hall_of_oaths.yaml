@@ -137,7 +137,7 @@ events:
     move: fixed
     commands:
     - 'Crypt Warden: The west stair drops into the Ancestor Crypts of House Ashfall.'
-    - 'Crypt Warden: Three centuries rest in those basalt niches.'
+    - 'Crypt Warden: Three centuries of them, and we bury them standing up.'
     - 'Crypt Warden: Tread lightly. Channelers keep vigil below, and the dead hate rudeness.'
 - type: event
   name: Oath-Scribe

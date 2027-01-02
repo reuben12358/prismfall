@@ -85,3 +85,4 @@
 845 | GONE | * | people in the way | the same: the seal is the only way on to the rock, and with people counted as walls the seal is one of them
 708 | LOST | * | gates shut or people in the way | the Bleed Veil is the only way in to the Bride Tree now: you could swim round it, and the six root-nodes that lower it were for nothing (Aster, taken in 2027-01-02; Reuben: people are meant to meet our puzzles)
 708 | GONE | * | people in the way | the same: with people counted as walls the Veil's four doors are some of them
+308 | NEW | (IceVault) | , | Kyogre and Reid are scene figures with nothing to say; you can stand beside them on Solis's platform now, which is where Reid comes down (Hawthorn, taken in 2027-01-02)

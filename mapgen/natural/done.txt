@@ -430,3 +430,17 @@
 826 58.5 hand
 838 23.5 hand
 962 8.1 hand
+244 21.0 hand
+246 60.1 hand
+247 21.0 hand
+254 21.8 hand
+255 15.5 hand
+286 16.7 hand
+287 22.6 hand
+288 16.0 hand
+289 22.8 hand
+295 27.6 hand
+306 23.9 hand
+307 25.1 hand
+308 25.2 hand
+318 20.6 hand

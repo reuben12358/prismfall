@@ -1,0 +1,5 @@
+# Who lives on map 244.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: VOLTORB, at: [14, 5], does: flies, path: [[14, 5]], face: left, shy: 3, why: "has heard what he says about chestnuts"}
+- {who: TINKATINK, at: [4, 7], does: stands, path: [], face: right, shy: 3, why: "has borrowed a hammer.  They'll notice when they need it"}
+- {who: CARKOL, at: [3, 10], does: sleeps, path: [], face: right, shy: 3, why: "is the coal.  They take a bit off it when they're short, and it grows back"}
+- {who: SLUGMA, at: [5, 4], does: flies, path: [[5, 4]], face: down, shy: 3, why: "keeps the forge in overnight"}

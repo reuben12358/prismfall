@@ -33,25 +33,13 @@ places:
   220: {floors: {N: mauve}}
   230-233: {trim: moss, walls: {F: moss, T: moss, Q: moss}, floors: {T: flag, Q: grey, N: plank}}
   # Ashkaar
-  244: {trim: saddle, walls: {H: saddle}, floors: {T: taupe, N: plank}}
-  246-247: {trim: mahogany, walls: {H: mahogany}, floors: {T: taupe, H: brick, N: plank, Q: grey}}                # Pyre Keep
-  254: {trim: ruin, walls: {L: ruin, E: ruin}, floors: {T: crypt, Q: grey}}
   250-253: {trim: amber, walls: {H: amber, Q: slate}, floors: {T: brick, Q: tread}}                               # Cindervault Gym
-  255: {trim: slate, walls: {Q: slate, L: slate, E: slate}, floors: {Q: tread}}
   264: {trim: tan, walls: {E: tan}, floors: {Q: tread, T: taupe}}
   260: {floors: {Q: tread, T: taupe}}
   270-274: {floors: {T: taupe, Q: tread, N: plank}}
   # Verdance
-  286-287: {trim: laurel, walls: {H: laurel, Y: laurel, B: laurel}, floors: {H: parquet}}                         # Briar Hall
-  288: {trim: laurel, walls: {H: ivy}, floors: {H: parquet}}
-  289: {trim: laurel, floors: {T: crypt}}
   290-293: {trim: ivy, walls: {F: moss, P: ivy}}
-  295: {trim: olive, walls: {F: olive, N: olive, B: olive}, floors: {A: mauve}}                                   # the Cathedral of the Evergreen
   # Isenmar
-  306: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: grey, N: plank}}                                 # the Mead Hall
-  307: {trim: frost, walls: {T: frost, B: frost}, floors: {T: grey, N: plank}}
-  308: {trim: water, walls: {L: water}, floors: {T: seatile}}
-  318: {trim: water, walls: {L: water}, floors: {T: seatile}}
   310-313: {trim: frost, walls: {T: frost, B: frost}, floors: {T: seatile, N: plank}}                             # Rimeholt Gym
   315: {trim: frost, walls: {T: frost}, floors: {T: seatile, N: plank}}
   923: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: grey, H: parquet, N: plank}}

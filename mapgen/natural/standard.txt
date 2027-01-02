@@ -423,3 +423,17 @@
 827 Feeling Sleepy  open=27 a side cave, and the floor of it is the spiral you walk in on
 835 It's Only Me  open=40 a side cave: the floor is the monster's shadow, and nobody will stand on it
 657 This Year's Ring  open=27 a side cave: the floor is the end of a tree, and everybody's on the ring they were born in
+244 Hearthguild Hall
+246 Pyre Keep - Ember Throne
+247 Pyre Keep - Hall of Oaths
+254 Pyre Keep - Ancestor Crypts
+255 Cindervault - Tap Chamber
+286 Briar Hall - Great Hall
+287 Briar Hall - Throne Room
+288 Briar Hall - Royal Gallery
+289 Briar Hall - Thorn Crypts
+295 Cathedral of the Evergreen
+306 Whalebone Keep - Mead Hall
+307 Whalebone Keep - Thane's Seat
+308 Whalebone Keep - Ice Vault
+318 Whalebone Keep - Ice Vault Depths

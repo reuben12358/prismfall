@@ -763,7 +763,7 @@ def build_246():
             "Lord-Steward Vaelen: In calmer seasons, it is from this very floor that Ashkaar names its Festival delegation and sends its champions west beneath the gold dragon standard.",
         ]),
         _make_npc('Captain of the Throne Guard', (10, 15), 'trainer_ASHKAAR_OFFICER', 'right', [
-            "Captain of the Throne Guard: Stand clear of the lava moats and speak plainly before the brazier.",
+            "Captain of the Throne Guard: Stand clear of the open wall and speak plainly before the brazier.",
             "Captain of the Throne Guard: Lady Sigrun stood on these very tiles as a girl of eleven, arguing policy with her father while a Bagon chewed his cloak.",
         ]),
         _make_npc('Royal Oath-Guard', (16, 15), 'trainer_ASHKAAR_SOLDIER_F', 'left', [
@@ -1162,14 +1162,14 @@ def build_254():
         'dir': 'right',
         'sprite': 'trainer_CHANNELER',
         'trainer': ['CHANNELER', 'Thessaly'],
-        'intro': "Channeler Thessaly: Three centuries of House Ashfall watch from these basalt niches! Prove you belong in their quiet!",
+        'intro': "Channeler Thessaly: Three centuries of House Ashfall are on parade down here! Prove you belong in their quiet!",
         'after': "Channeler Thessaly: The Ashfall dead are proud. You've embarrassed several.",
         'rules': ['setBattleRule("field", :HOLLOW_CATHEDRAL)'],
     })
 
     E += [
         _make_npc('Crypt Keeper', (14, 24), 'NPC 28', 'right', [
-            "Crypt Keeper: Ashfall dead lie in basalt niches along both cloisters — rulers to the west, their dragon-riders to the east.",
+            "Crypt Keeper: Ashfalls are buried on their feet. Rulers to the west, dragon-riders to the east.",
             "Crypt Keeper: The subterranean magma keeps the stone dry and warm. We never bury our dead in cold earth.",
         ]),
         _make_follower('Crypt Litwick', (26, 16), 'LITWICK', 'left',

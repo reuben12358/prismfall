@@ -1,0 +1,9 @@
+# Who lives on map 306.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SPHEAL, at: [9, 13], does: sleeps, path: [], face: up, shy: 3, why: "rolled up to the fire as far as the rib, and that's as far as it's going this winter"}
+- {who: SWINUB, at: [14, 16], does: stands, path: [], face: up, shy: 3, why: "eats what falls off his table.  Nobody's eating, so nothing falls, so it's started on the table"}
+- {who: SWINUB, at: [13, 16], does: stands, path: [], face: up, shy: 3, why: "the same, from the other end"}
+- {who: CUBCHOO, at: [10, 14], does: stands, path: [], face: right, shy: 3, why: "has had three dinners, and is standing where a fourth would come from"}
+- {who: EISCUE, at: [18, 16], does: stands, path: [], face: right, shy: 3, why: "has never been this warm in its life, and is beginning to wonder about its head"}
+- {who: MAGNEMITE, at: [21, 16], does: flies, path: [[21, 16]], face: left, shy: 3, why: "came with the heater.  Reads the meter, and writes it down"}
+- {who: SNEASEL, at: [27, 11], does: stands, path: [], face: left, shy: 3, why: "cuts the notches for Halla, whose hands aren't what they were"}
+- {who: DELIBIRD, at: [12, 19], does: stands, path: [], face: right, shy: 3, why: "takes a dinner out to whoever won't come in"}

@@ -1,0 +1,8 @@
+# Who lives on map 287.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: COTTONEE, at: [12, 9], does: stands, path: [], face: down, shy: 3, why: "is what she puts her feet on.  It was asked"}
+- {who: SUDOWOODO, at: [3, 11], does: flies, path: [[3, 11]], face: right, shy: 3, why: "thinks it's passing for part of the wall.  Everybody's too polite"}
+- {who: TREVENANT, at: [22, 10], does: stands, path: [], face: left, shy: 3, why: "holds the roof up on this side, or says it does"}
+- {who: SHIINOTIC, at: [11, 21], does: stands, path: [], face: right, shy: 3, why: "lights the door.  The other one's gone to get something"}
+- {who: MORELULL, at: [17, 21], does: stands, path: [], face: left, shy: 3, why: "is the other one.  It's shorter"}
+- {who: SPRITZEE, at: [15, 12], does: flies, path: [[15, 12]], face: left, shy: 3, why: "goes along the ribbons, and can tell you whose each one was, and whether they kept it"}
+- {who: BUDEW, at: [8, 15], does: stands, path: [], face: up, shy: 3, why: "has come about a promise, and is next"}

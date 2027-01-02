@@ -1,0 +1,7 @@
+# Who lives on map 307.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CUBONE, at: [9, 9], does: stands, path: [], face: right, shy: 3, why: "sits in here whenever they'll let it.  It's the only place it's ever felt at home"}
+- {who: WALREIN, at: [14, 10], does: sleeps, path: [], face: down, shy: 3, why: "lies over the hole the whale breathed through.  There's a draught"}
+- {who: SNOM, at: [6, 13], does: flies, path: [[6, 13]], face: left, shy: 3, why: "has had the corner off the First Thane, and is starting on the middle"}
+- {who: PILOSWINE, at: [5, 18], does: sleeps, path: [], face: right, shy: 3, why: "is the blanket"}
+- {who: MAGNETON, at: [19, 15], does: flies, path: [[19, 15]], face: left, shy: 3, why: "came with the envoy.  Whatever you say in here, it's heard it"}
+- {who: BERGMITE, at: [15, 20], does: stands, path: [], face: up, shy: 3, why: "has been told about wet boots.  It hasn't got boots.  It's all wet"}
