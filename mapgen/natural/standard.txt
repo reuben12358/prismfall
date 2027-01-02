@@ -289,3 +289,59 @@
 819 The Tide Stair
 864 Wyrmscar Rift
 865 Wyrmscar Depths  open=22 the glass is a court: the old ones sit round it, and nobody stands in the middle who has not come to swear
+156 The Night Landing
+157 The Nodding Bed
+515 The Count
+516 Nobody's Wheat
+517 The Long Larder
+518 Under the Old Well
+519 The Barrel Organ
+532 The Carters' Ovens
+533 The Last Word
+534 The Understudies
+535 The Salt Chapel
+536 Twice a Day
+537 The Lodgers
+538 No Swimming
+539 The Feather Bed
+543 Until the Curtain Call
+549 Seven Tubs
+550 The Mule Way
+551 Out of the Sun
+553 The Thunder Run
+554 The Salt Bough
+555 Under the Madder
+556 The Rubbing Stone
+557 The Rest of the Road
+559 The Live Root
+586 The Last Autumn
+587 The Missing Yard
+589 The Long Slide
+598 The Strongroom
+599 The Tailrace
+607 The Line
+614 Big Sister
+618 The Turntable
+622 The Granary
+623 The Stopper
+627 The Footprint
+629 The Paintbox
+637 Moving Day
+638 The Clay Company
+659 The Airing Cupboard
+667 Cinderhorn Slag Grotto
+669 The Favourite
+676 The Back Door
+683 Made Up
+686 The Loser's Bench
+687 The Big One
+694 An Inch a Year
+695 Second Sitting
+697 The Old Lady's Garden
+757 Lying in State
+758 The Other Half
+759 The Sandcastle
+702 The Hind  open=27 a side cave of one room, and the floor of it is her: nobody stands on the Hind
+762 The Skittle Alley  open=24 a side cave, and the lane has to be clear or he can't bowl
+583 The Watch Bath  open=31 a side cave: a hot room, cold water, and twelve steps you run
+597 Forty Seven  open=23 a side cave of one room, round one lamp

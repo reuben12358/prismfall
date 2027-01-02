@@ -1,0 +1,8 @@
+# Who lives on map 538.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CRABRAWLER, at: [17, 14], does: swims, path: [[17, 15]], face: right, shy: 3, why: "getting the stiffness out.  Lost"}
+- {who: CRABRAWLER, at: [20, 14], does: swims, path: [[20, 15]], face: left, shy: 3, why: "getting the stiffness out.  Won.  Hasn't mentioned it"}
+- {who: BUNEARY, at: [14, 11], does: swims, path: [[23, 11]], face: right, shy: 3, why: "doing lengths"}
+- {who: SURSKIT, at: [21, 9], does: swims, path: [[17, 9]], face: left, shy: 3, why: "doesn't see what the fuss is about.  It does this everywhere"}
+- {who: SQUAWKABILLY, at: [8, 18], does: stands, path: [], face: right, shy: 3, why: "by the sunshade.  There isn't any sun"}
+- {who: SKWOVET, at: [7, 11], does: stands, path: [], face: right, shy: 3, why: "minds the towels.  A copper each"}
+- {who: FIDOUGH, at: [22, 19], does: stands, path: [], face: right, shy: 3, why: "has one paw in the shallow one and isn't sure"}

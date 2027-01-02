@@ -22,8 +22,7 @@ events:
     move: fixed
     through: true
     commands:
-    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 640\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y\
-        \ = 30\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 640\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y = 30\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: item
   at: [11, 24]
   item: EXPCANDYM
@@ -45,19 +44,11 @@ events:
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:TOEDSCRUEL, 0) rescue nil'}
-    - Pale tendrils snap taut across the mire! A towering Toedscruel charges through the sump mist!
+    - {script: 'Prismfall::BossStage.meet(get_self, :TOEDSCRUEL, 0, :hop)'}
     - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C07_TOEDSCRUEL)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
-          wait: true
-      - Shaking off a cloud of spores, the Toedscruel retreats silently into the damp mushroom hollows.
+      - {script: 'Prismfall::BossStage.leave(get_self, :walk)'}
       - {script: 'pfm_set(:wave_c07_toedscruel)'}
       - selfswitch: [A, true]
   - cond: {self: A}

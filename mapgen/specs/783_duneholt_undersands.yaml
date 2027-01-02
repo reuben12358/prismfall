@@ -725,88 +725,53 @@ events:
   story: puzzle_boxes
 - type: event
   name: OA way in Duneholt Undersands Sand Den
-  at: [25, 36]
+  at: [25, 35]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Duneholt Undersands Sand Den: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
-        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 787\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 787\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_ossaria, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 14]
   story: optional_areas
 - type: event
   name: OA way in Duneholt Undersands Tomb Cut
-  at: [27, 39]
+  at: [27, 38]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Duneholt Undersands Tomb Cut: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
-        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 775\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 775\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
+        \ = 29\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_ossaria, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 14]
   story: optional_areas
 - type: event
   name: OA way in Duneholt Undersands Glyph Hollow
-  at: [35, 28]
+  at: [35, 27]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Duneholt Undersands Glyph Hollow: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80,\
-        \ 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 794\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 794\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_ossaria, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 14]
   story: optional_areas
 - type: event
   name: OA way in Duneholt Undersands Sunken Cellar
-  at: [11, 28]
+  at: [11, 27]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Duneholt Undersands Sunken Cellar: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80,\
-        \ 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 799\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 799\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_ossaria, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 14]
   story: optional_areas
 - type: event
   name: OA way in Duneholt Undersands Dune Grotto
-  at: [35, 22]
+  at: [34, 21]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Duneholt Undersands Dune Grotto: a sand-drifted doorway cut into the stone. Go in?\"))\n  pbSEPlay(\"Door enter\", 80,\
-        \ 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 812\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 812\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
+        \ = 25\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_ossaria, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 14]
   story: optional_areas
 - type: event
   name: 'RB Quorum #13 Envoy Dax'

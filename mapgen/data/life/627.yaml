@@ -1,0 +1,8 @@
+# Who lives on map 627.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DIGLETT_1, at: [7, 7], does: stands, path: [], face: down, shy: 3, why: "first toe.  Came in through the floor, which they'll tell you isn't the same as not paying"}
+- {who: DIGLETT_1, at: [9, 8], does: stands, path: [], face: left, shy: 3, why: "the same"}
+- {who: DIGLETT_1, at: [6, 5], does: stands, path: [], face: right, shy: 3, why: "the same.  They've had their hair done"}
+- {who: CACNEA, at: [19, 5], does: stands, path: [], face: up, shy: 3, why: "there's half an hour of sun in the middle toe, and it's stood in it"}
+- {who: CACNEA, at: [20, 7], does: stands, path: [], face: up, shy: 3, why: "behind it, and there's twenty minutes left"}
+- {who: TRAPINCH, at: [32, 7], does: stands, path: [], face: left, shy: 3, turns: false, why: "has the third toe to itself.  It was let to four of them"}
+- {who: SANDSHREW, at: [20, 14], does: stands, path: [], face: up, shy: 3, why: "has been up all three, come back to the middle, and is looking at its own foot"}

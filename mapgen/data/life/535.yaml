@@ -1,0 +1,5 @@
+# Who lives on map 535.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HOOTHOOT, at: [19, 12], does: walks, path: [[19, 20]], face: down, shy: 3, why: "sweeps it.  Up, and then down"}
+- {who: MAWILE, at: [18, 11], does: stands, path: [], face: up, shy: 3, turns: false, why: "front row, with its hat off"}
+- {who: PHANTUMP, at: [22, 19], does: stands, path: [], face: up, shy: 3, turns: false, why: "at the very back, in case it isn't allowed"}
+- {who: WOOBAT, at: [22, 11], does: flies, path: [[16, 11]], face: left, shy: 3, why: "used to hang off the chandelier, until somebody coughed"}

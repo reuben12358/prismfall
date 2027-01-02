@@ -1,0 +1,10 @@
+# Who lives on map 556.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WOOLOO, at: [13, 11], does: stands, path: [], face: right, shy: 3, turns: false, why: "has been at the front since this morning"}
+- {who: WOOLOO, at: [12, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "second.  Is happy for it"}
+- {who: WOOLOO, at: [12, 15], does: stands, path: [], face: up, shy: 3, turns: false, why: "third"}
+- {who: WOOLOO, at: [13, 17], does: stands, path: [], face: up, shy: 3, turns: false, why: "fourth.  Has left a polite gap"}
+- {who: WOOLOO, at: [15, 19], does: stands, path: [], face: left, shy: 3, turns: false, why: "fifth, and has only just seen how long it is"}
+- {who: TAUROS, at: [23, 11], does: stands, path: [], face: left, shy: 3, turns: false, why: "doesn't queue.  Nobody's said anything"}
+- {who: SKIDDO, at: [10, 12], does: stands, path: [], face: right, shy: 3, why: "has been told he's next by everybody he's asked"}
+- {who: SPINARAK, at: [25, 10], does: stands, path: [], face: up, shy: 3, why: "the richest Spinarak on the Rise.  It thinks it's just had a lot of luck"}
+- {who: WOOLOO, at: [7, 16], does: sleeps, path: [], face: right, shy: 3, why: "has had his"}

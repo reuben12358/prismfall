@@ -7,7 +7,7 @@
 - {who: PANCHAM, at: [24, 13], does: stands, path: [], face: down, shy: 3, why: "over the edge, being unimpressed"}
 - {who: CROAGUNK, at: [26, 13], does: stands, path: [], face: left, shy: 3, why: "taking bets"}
 - {who: SCRAGGY, at: [16, 11], does: stands, path: [], face: down, shy: 3, why: "watching from the good seats, over the edge"}
-- {who: MACHAMP, at: [37, 14], does: stands, path: [], face: left, shy: 3, why: "on the door of the Iron Pit"}
+- {who: MACHAMP, at: [38, 15], does: stands, path: [], face: left, shy: 3, why: "on the door of the Iron Pit"}
 - {who: GURDURR, at: [18, 28], does: walks, path: [[28, 28], [28, 26]], face: down, shy: 3, why: "ore to the smelter"}
 - {who: TIMBURR, at: [13, 25], does: walks, path: [[4, 25]], face: down, shy: 3, why: "ore to the smelter, dropping some"}
 - {who: ARON, at: [30, 26], does: grazes, path: [], face: down, shy: 3, why: "picking up what the Timburr drops"}

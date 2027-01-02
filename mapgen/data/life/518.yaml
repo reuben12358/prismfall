@@ -1,0 +1,6 @@
+# Who lives on map 518.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BIDOOF, at: [18, 7], does: stands, path: [], face: down, shy: 3, why: "at the end of it, chest out.  It took all spring"}
+- {who: BIDOOF, at: [12, 15], does: walks, path: [[12, 12]], face: down, shy: 3, why: "fetching the next log"}
+- {who: BIDOOF, at: [14, 7], does: swims, path: [[11, 6], [14, 6]], face: down, shy: 3, why: "on the wet side, looking for leaks.  There aren't any"}
+- {who: LILLIPUP, at: [27, 10], does: stands, path: [], face: up, shy: 3, turns: false, why: "sleeps down here on old ferry tickets.  Looks up whenever it hears somebody on the road"}
+- {who: HOOTHOOT, at: [31, 9], does: sleeps, path: [], face: down, shy: 3, why: "came in to sleep because it's dark in here, and picked the one place it isn't"}

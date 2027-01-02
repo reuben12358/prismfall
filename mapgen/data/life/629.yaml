@@ -1,0 +1,7 @@
+# Who lives on map 629.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SHROODLE, at: [16, 14], does: stands, path: [], face: down, shy: 3, turns: false, why: "on the end of the rock, where it can reach all three.  Has nearly got the one it's after"}
+- {who: FLAAFFY, at: [11, 23], does: stands, path: [], face: up, shy: 3, why: "used to be white.  Fell in the yellow getting away from the red"}
+- {who: TRUBBISH, at: [13, 25], does: stands, path: [], face: up, shy: 3, why: "has been done in yellow"}
+- {who: TRUBBISH, at: [21, 26], does: stands, path: [], face: left, shy: 3, why: "has been done in blue, and prefers it"}
+- {who: TRUBBISH, at: [8, 21], does: stands, path: [], face: right, shy: 3, why: "was done in red, and is waiting to be done again, in something quieter"}
+- {who: GOLETT, at: [27, 21], does: stands, path: [], face: left, shy: 3, turns: false, why: "having its portrait done.  Was told not to move.  That was before the Shroodle went to look for the right blue"}

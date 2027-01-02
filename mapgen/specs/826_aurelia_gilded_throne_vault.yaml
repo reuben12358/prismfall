@@ -338,19 +338,11 @@ events:
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:METAGROSS, 0) rescue nil'}
-    - Four steel legs slam down in unison! An ancient Metagross wakes to defend the gilded throne vault!
+    - {script: 'Prismfall::BossStage.meet(get_self, :METAGROSS, 0, :stamp)'}
     - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C16_METAGROSS)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
-          wait: true
-      - Lowering its gleaming brow, the Metagross steps aside and recedes into the shadowed colonnade.
+      - {script: 'Prismfall::BossStage.leave(get_self, :walk)'}
       - {script: 'pfm_set(:wave_c16_metagross)'}
       - selfswitch: [A, true]
   - cond: {self: A}

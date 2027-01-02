@@ -1,0 +1,8 @@
+# Who lives on map 515.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SEEDOT, at: [9, 14], does: stands, path: [], face: down, shy: 3, turns: false, why: "one of the nuts.  Isn't breathing"}
+- {who: SEEDOT, at: [11, 16], does: stands, path: [], face: down, shy: 3, turns: false, why: "one of the nuts.  Waiting for him to lose his place"}
+- {who: SEEDOT, at: [24, 14], does: stands, path: [], face: down, shy: 3, turns: false, why: "one of the nuts"}
+- {who: SEEDOT, at: [26, 16], does: stands, path: [], face: down, shy: 3, turns: false, why: "one of the nuts, and would like you to stop looking at it"}
+- {who: SEEDOT, at: [10, 12], does: walks, path: [[10, 7]], face: up, shy: 3, why: "out of the ranks, and losing its nerve at the corner"}
+- {who: SEEDOT, at: [20, 4], does: walks, path: [[14, 4]], face: right, shy: 3, why: "nearly there.  Keeps going back for the other one"}
+- {who: SEEDOT, at: [22, 4], does: stands, path: [], face: up, shy: 3, turns: false, why: "has its head out of the hole, seeing if anybody is about"}

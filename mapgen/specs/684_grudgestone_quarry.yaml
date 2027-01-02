@@ -996,34 +996,20 @@ events:
   name: OA way in Grudgestone Quarry Drain Den
   at: [34, 40]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Grudgestone Quarry Drain Den: a grated drain big enough to walk into. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100)\
-        \ rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 683\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 683\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_nadir, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 9]
   story: optional_areas
 - type: event
   name: OA way in Grudgestone Quarry Rat Run
-  at: [33, 32]
+  at: [26, 34]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Grudgestone Quarry Rat Run: a grated drain big enough to walk into. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
-        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 687\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 687\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
+        \ = 29\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_nadir, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 9]
   story: optional_areas
 raw: data/raw/684.npy

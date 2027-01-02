@@ -1,0 +1,10 @@
+# Who lives on map 534.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MEOWTH, at: [15, 9], does: stands, path: [], face: down, shy: 3, why: "is the Ogre.  Does the voice"}
+- {who: LILLIPUP, at: [12, 10], does: stands, path: [], face: right, shy: 3, why: "Hound Number One"}
+- {who: FIDOUGH, at: [13, 9], does: stands, path: [], face: right, shy: 3, why: "Hound Number Two"}
+- {who: SMOLIV, at: [17, 10], does: stands, path: [], face: left, shy: 3, turns: false, why: "Hound Number Three.  They were one short"}
+- {who: KRICKETOT, at: [9, 13], does: stands, path: [], face: right, shy: 3, why: "is the band"}
+- {who: KRICKETOT, at: [19, 13], does: stands, path: [], face: left, shy: 3, why: "is the rest of the band"}
+- {who: GOSSIFLEUR, at: [11, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "front row.  Cries at it every night"}
+- {who: SPINARAK, at: [21, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "only came for the curtain"}
+- {who: HOOTHOOT, at: [6, 17], does: stands, path: [], face: up, shy: 3, turns: false, why: "saw the original, and says so"}

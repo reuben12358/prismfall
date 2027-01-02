@@ -1,0 +1,9 @@
+# Who lives on map 559.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: STANTLER, at: [24, 17], does: sleeps, path: [], face: left, shy: 3, why: "has the corner, between the root and its arm, where it's warm both sides.  It got here in October"}
+- {who: DEERLING_3, at: [23, 18], does: sleeps, path: [], face: right, shy: 3, why: "lies up against the Stantler, which hasn't noticed or is too polite"}
+- {who: BUNEARY, at: [18, 18], does: sleeps, path: [], face: down, shy: 3, why: "ears rolled up over its eyes"}
+- {who: BUNEARY, at: [17, 19], does: sleeps, path: [], face: right, shy: 3, why: "the same, and has most of the leaves"}
+- {who: DEERLING_3, at: [15, 20], does: sleeps, path: [], face: left, shy: 3, why: "its mother's the one that isn't here.  It picked the warmest thing it could find"}
+- {who: DUNSPARCE, at: [12, 21], does: sleeps, path: [], face: left, shy: 3, why: "dug a place for itself under the root, went to sleep half way through, and is half under"}
+- {who: CUBCHOO, at: [14, 23], does: stands, path: [], face: up, shy: 3, why: "came late.  There isn't a gap.  It's going to stand there until somebody turns over"}
+- {who: BERGMITE, at: [16, 11], does: stands, path: [], face: left, shy: 3, why: "has the cold side all to itself and can't see what the fuss is about"}

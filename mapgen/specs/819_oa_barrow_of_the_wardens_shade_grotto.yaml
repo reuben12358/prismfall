@@ -22,8 +22,7 @@ events:
     move: fixed
     through: true
     commands:
-    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 804\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\
-        \ = 20\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 804\n  $game_temp.player_new_x = 20\n  $game_temp.player_new_y = 12\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: item
   at: [17, 5]
   item: EXPCANDYXL

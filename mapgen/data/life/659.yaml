@@ -1,0 +1,7 @@
+# Who lives on map 659.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGCARGO, at: [19, 12], does: walks, path: [[8, 11], [17, 12]], face: left, shy: 3, why: "turns them, a quarter turn every hour, and does the sums about who's next for the top shelf"}
+- {who: CENTISKORCH, at: [15, 12], does: stands, path: [], face: left, shy: 3, turns: false, why: "lying round nine of them.  Only four are hers.  She's stopped trying to work out which"}
+- {who: SLUGMA, at: [23, 8], does: sleeps, path: [], face: left, shy: 3, why: "a hot water bottle.  It's not its idea, but it gets left alone up here"}
+- {who: NUMEL, at: [19, 21], does: stands, path: [], face: up, shy: 3, why: "has just left hers on the bottom shelf, and is going.  She's been going for an hour"}
+- {who: MAGBY, at: [14, 22], does: grazes, path: [], face: down, shy: 3, why: "first one up this morning.  Has said hello to everybody and is wondering which of them's his"}
+- {who: CAMERUPT, at: [26, 17], does: sleeps, path: [], face: right, shy: 3, why: "said he'd wait with it"}

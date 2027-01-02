@@ -1,0 +1,6 @@
+# Who lives on map 687.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HARIYAMA, at: [13, 21], does: stands, path: [], face: up, shy: 3, turns: false, why: "pushing.  It went an inch on Monday"}
+- {who: GRAVELER, at: [13, 13], does: stands, path: [], face: down, shy: 3, turns: false, why: "pushing.  From the other side.  It went an inch the wrong way on Monday, and he's been making up for it since"}
+- {who: SKUNTANK, at: [20, 26], does: sleeps, path: [], face: left, shy: 3, why: "said he'd help when they'd got it round the corner"}
+- {who: PAWMO, at: [17, 24], does: stands, path: [], face: up, shy: 3, turns: false, why: "has read it.  Is still laughing.  The second word's spelt wrong"}
+- {who: BOLDORE, at: [7, 11], does: grazes, path: [], face: down, shy: 3, why: "goes over the chips.  There's years in them"}

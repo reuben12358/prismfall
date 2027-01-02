@@ -1,0 +1,5 @@
+# Who lives on map 694.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CHARJABUG, at: [28, 9], does: stands, path: [], face: left, shy: 3, turns: false, why: "has got on.  It's going to the end"}
+- {who: DOLLIV, at: [26, 11], does: stands, path: [], face: right, shy: 3, turns: false, why: "came to see it off, and is still waving"}
+- {who: ORBEETLE, at: [12, 11], does: stands, path: [], face: up, shy: 3, turns: false, why: "reading it backwards.  Has got as far as the wall"}
+- {who: PARASECT, at: [24, 16], does: stands, path: [], face: down, shy: 3, why: "grows things in the warm by the bend"}

@@ -4,8 +4,8 @@
 - {who: EXEGGCUTE, at: [9, 5], does: stands, path: [], face: down, shy: 3, why: "has just landed"}
 - {who: EXEGGCUTE, at: [27, 28], does: stands, path: [], face: right, shy: 3, why: "looking for somewhere to come up"}
 - {who: TROPIUS, at: [40, 7], does: grazes, path: [], face: down, shy: 3, why: "what is left of the leaves is its"}
-- {who: MANTINE, at: [6, 16], does: swims, path: [[24, 10]], face: down, shy: 3, why: "goes round and round where it is warm"}
-- {who: REMORAID, at: [5, 18], does: swims, path: [[23, 12]], face: down, shy: 3, why: "wherever the Mantine goes"}
+- {who: MANTINE, at: [6, 16], does: swims, path: [[6, 16], [22, 16], [24, 10], [22, 16]], face: down, shy: 3, why: "goes round and round where it is warm"}
+- {who: REMORAID, at: [5, 17], does: swims, path: [[5, 17], [21, 17], [23, 11], [21, 17]], face: down, shy: 3, why: "wherever the Mantine goes"}
 - {who: DONDOZO, at: [24, 17], does: swims, path: [[18, 19]], face: down, shy: 3, why: "too big to come any closer in"}
 - {who: TATSUGIRI, at: [22, 18], does: swims, path: [[17, 21]], face: down, shy: 3, why: "does the talking for the Dondozo"}
 - {who: TATSUGIRI, at: [33, 35], does: stands, path: [], face: down, shy: 3, why: "has nobody to talk for"}

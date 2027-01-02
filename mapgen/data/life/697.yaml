@@ -1,0 +1,6 @@
+# Who lives on map 697.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DOLLIV, at: [17, 20], does: walks, path: [[17, 15]], face: up, shy: 3, why: "has found one more pot"}
+- {who: DOLLIV, at: [10, 10], does: stands, path: [], face: right, shy: 3, turns: false, why: "weeding"}
+- {who: SMOLIV, at: [15, 12], does: sleeps, path: [], face: right, shy: 3, why: "rolled in last week.  Isn't leaving either"}
+- {who: RIBOMBEE, at: [21, 11], does: flies, path: [[13, 8], [21, 7], [22, 14], [13, 13]], face: left, shy: 3, why: "doing the rounds"}
+- {who: SAWSBUCK, at: [28, 17], does: stands, path: [], face: left, shy: 3, turns: false, why: "comes on Sundays.  Doesn't say much"}

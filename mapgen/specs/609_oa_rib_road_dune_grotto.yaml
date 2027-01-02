@@ -21,13 +21,12 @@ events:
     move: fixed
     through: true
     commands:
-    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y\
-        \ = 29\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 29\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: sign
   name: Caravan Water-Mark
   at: [17, 28]
   post: true
-  text: 'RIB ROAD DUNE GROTTO — Caravan chisel-mark in the sandstone: ''Drink before the bone-flats. Leave one lantern dry for the next driver.'''
+  text: 'RIB ROAD CISTERN — Caravan chisel-mark in the sandstone: ''Drink before the bone-flats. Leave one lantern dry for the next driver.'''
 - type: item
   at: [24, 7]
   item: EXPCANDYM

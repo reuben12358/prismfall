@@ -3517,71 +3517,43 @@ events:
   story: puzzle_boxes
 - type: event
   name: OA way in Giratina's Reverse Dusk Hole
-  at: [14, 23]
+  at: [13, 24]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Giratina's Reverse Dusk Hole: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\", 80,\
-        \ 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 816\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 816\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 29\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_antumbra, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 15]
   story: optional_areas
 - type: event
   name: OA way in Giratina's Reverse Shade Grotto
-  at: [30, 39]
+  at: [30, 40]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Giratina's Reverse Shade Grotto: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\"\
-        , 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 827\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 827\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_antumbra, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 15]
   story: optional_areas
 - type: event
   name: OA way in Giratina's Reverse Gloam Cut
   at: [19, 4]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Giratina's Reverse Gloam Cut: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\", 80,\
-        \ 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 836\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 836\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_antumbra, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 15]
   story: optional_areas
 - type: event
   name: OA way in Giratina's Reverse Wraith Den
-  at: [26, 41]
+  at: [22, 41]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Giratina's Reverse Wraith Den: a dark hollow that does not reflect your light. Go in?\"))\n  pbSEPlay(\"Door enter\",\
-        \ 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 846\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 846\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_antumbra, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 15]
   story: optional_areas
 - type: event
   name: RB Spooky Plate (Depths)

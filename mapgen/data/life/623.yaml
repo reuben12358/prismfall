@@ -1,0 +1,7 @@
+# Who lives on map 623.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SWALOT, at: [16, 8], does: flies, path: [[16, 8]], face: down, shy: 3, turns: false, why: "the stopper.  Is exactly the size of the hole, and has been told he's looking well"}
+- {who: GULPIN, at: [6, 9], does: flies, path: [[6, 9]], face: down, shy: 3, turns: false, why: "a nephew, in the small one.  It drips down the back of his neck"}
+- {who: GULPIN, at: [24, 9], does: flies, path: [[24, 9]], face: down, shy: 3, turns: false, why: "the other nephew.  He's got the hang of it"}
+- {who: TRUBBISH, at: [12, 12], does: stands, path: [], face: right, shy: 3, why: "brings the dinner.  Is the dinner, a bit at a time, and doesn't mind"}
+- {who: MUDBRAY, at: [21, 14], does: walks, path: [[19, 15], [17, 18]], face: left, shy: 3, why: "goes up to Charwell for what they'd throw out, and comes back loaded"}
+- {who: MASCHIFF, at: [15, 17], does: sleeps, path: [], face: left, shy: 3, why: "the watchman's.  Asleep across the way out in case he tries"}

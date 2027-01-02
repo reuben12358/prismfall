@@ -27,7 +27,7 @@
 - {who: DOLLIV, at: [17, 18], does: stands, path: [], face: down, shy: 3, why: "opened at once with everything else and is a bit embarrassed about it"}
 - {who: DUSTOX, at: [59, 22], does: flies, path: [[55, 24], [58, 28], [61, 24]], face: left, shy: 3, why: "keeps getting its wings in the threads"}
 - {who: SPINARAK, at: [57, 21], does: stands, path: [], face: up, shy: 3, why: "waits for that"}
-- {who: PARASECT, at: [58, 57], does: grazes, path: [], face: left, shy: 3, why: "came up out of the Rootway for the leaves"}
+- {who: PARASECT, at: [58, 53], does: grazes, path: [], face: left, shy: 3, why: "came up out of the Rootway for the leaves"}
 - {who: PARASECT, at: [54, 58], does: grazes, path: [], face: right, shy: 3, why: "the same"}
 - {who: SHIINOTIC, at: [54, 61], does: sleeps, path: [], face: left, shy: 3, why: "the lamp at the bottom of the steps"}
 - {who: GREEDENT, at: [24, 47], does: walks, path: [[31, 47], [31, 44]], face: right, shy: 3, why: "is burying lumps of amber. It thinks they are nuts, and in a thousand years it will be right about the leaves"}

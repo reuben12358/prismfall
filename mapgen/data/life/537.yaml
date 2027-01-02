@@ -1,0 +1,9 @@
+# Who lives on map 537.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SPEAROW, at: [6, 8], does: stands, path: [], face: right, shy: 3, why: "number five.  Is loud"}
+- {who: HOOTHOOT, at: [13, 7], does: sleeps, path: [], face: down, shy: 3, why: "number six.  Works nights.  Has written to somebody about number five"}
+- {who: KRICKETOT, at: [25, 7], does: stands, path: [], face: down, shy: 3, why: "number seven.  Is learning"}
+- {who: SKWOVET, at: [8, 15], does: stands, path: [], face: right, shy: 3, why: "number three.  Has never thrown anything away"}
+- {who: BIDOOF, at: [10, 20], does: walks, path: [[13, 20]], face: right, shy: 3, why: "number one.  Is putting up a shelf"}
+- {who: SENTRET, at: [33, 15], does: stands, path: [], face: up, shy: 3, turns: false, why: "number two.  Sits at the window all day and knows what time you came in"}
+- {who: DODUO, at: [28, 22], does: stands, path: [], face: down, shy: 3, why: "number four.  Has two of everything"}
+- {who: SUNKERN, at: [17, 22], does: stands, path: [], face: right, shy: 3, why: "does the door"}

@@ -1,0 +1,7 @@
+# Who lives on map 156.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KRABBY, at: [18, 10], does: walks, path: [[15, 10]], face: left, shy: 3, why: "carrying, from the boat to the stack"}
+- {who: KRABBY, at: [15, 11], does: walks, path: [[18, 11], [18, 9], [20, 9]], face: right, shy: 3, why: "going back for the next"}
+- {who: KRABBY, at: [22, 10], does: stands, path: [], face: left, shy: 3, turns: false, why: "hands them up"}
+- {who: KRABBY, at: [24, 9], does: stands, path: [], face: left, shy: 3, why: "counts"}
+- {who: WOOBAT, at: [31, 8], does: flies, path: [[33, 9], [30, 9]], face: right, shy: 3, why: "on lookout for the harbour office"}
+- {who: WIGLETT, at: [18, 19], does: stands, path: [], face: up, shy: 3, turns: false, why: "came up in the soft bit, and has seen too much"}

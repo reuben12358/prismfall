@@ -82,7 +82,7 @@ for x, y in ((30, 15), (31, 14)): h.put('fw_smoke_a', x, y)
 L = h.life
 L('RIOLU', 19, 22, 'stands', face='right', why='copying the one on the left'); L('MAKUHITA', 26, 20, 'stands', face='left', why='next'); L('HARIYAMA', 24, 18, 'stands', face='left', why='referee; nobody argues')
 L('TYROGUE', 19, 27, 'stands', face='up', why='leaning on the rail'); L('MANKEY', 21, 27, 'stands', face='up', why='on the rail, furious about something'); L('PANCHAM', 24, 13, 'stands', face='down', why='over the edge, being unimpressed'); L('CROAGUNK', 26, 13, 'stands', face='left', why='taking bets')
-L('SCRAGGY', 16, 11, 'stands', face='down', why='watching from the good seats, over the edge') ; L('MACHAMP', 37, 14, 'stands', face='left', why='on the door of the Iron Pit')
+L('SCRAGGY', 16, 11, 'stands', face='down', why='watching from the good seats, over the edge') ; L('MACHAMP', 38, 15, 'stands', face='left', why='on the door of the Iron Pit')
 L('GURDURR', 18, 28, 'walks', [(28, 28), (28, 26)], why='ore to the smelter'); L('TIMBURR', 13, 25, 'walks', [(4, 25)], why='ore to the smelter, dropping some'); L('ARON', 30, 26, 'grazes', why='picking up what the Timburr drops'); L('CARKOL', 36, 26, 'grazes', why="the smelter's")
 L('DRILBUR', 37, 23, 'stands', face='down', why='came up in the wrong yard'); L('GRIMER', 40, 34, 'swims', [(42, 34), (42, 36)], why='the sump is his'); L('STUNFISK', 41, 32, 'swims', [(42, 33)], why='under the bench, more or less, waiting to be stepped on')
 L('WOOBAT', 6, 5, 'flies', [(16, 4), (24, 6), (12, 8)], why='round the top of the shaft, where the draught is'); L('NOIBAT', 34, 3, 'flies', [(28, 5), (20, 2), (38, 6)], why='the same, and louder')

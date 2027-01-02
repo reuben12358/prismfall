@@ -1,0 +1,7 @@
+# Who lives on map 614.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: ORTHWORM, at: [15, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "has never met another one her size.  Brings it something every day.  It hasn't woken up yet, but she's sure it's been breathing"}
+- {who: GOLETT, at: [18, 15], does: stands, path: [], face: up, shy: 3, why: "the driver.  He comes to work every morning, stands where he can see the lever, and goes home at night"}
+- {who: PAWMI, at: [12, 17], does: stands, path: [], face: up, shy: 3, why: "has been dared to touch it"}
+- {who: PAWMI, at: [13, 17], does: stands, path: [], face: up, shy: 3, why: "did the daring, from back here"}
+- {who: BRONZOR, at: [17, 10], does: flies, path: [[17, 9]], face: up, shy: 3, why: "has never met anybody else who was round"}
+- {who: ORTHWORM, at: [24, 23], does: sleeps, path: [], face: left, shy: 3, why: "her brother.  He's told her.  She won't hear it"}

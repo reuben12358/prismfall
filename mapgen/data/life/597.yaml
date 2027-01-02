@@ -1,0 +1,10 @@
+# Who lives on map 597.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LUXRAY, at: [23, 16], does: stands, path: [], face: left, shy: 3, why: "hers.  She goes up at four every morning and cleans the glass on 47, so that nobody has a reason to look any further"}
+- {who: SHINX, at: [21, 19], does: sleeps, path: [], face: right, shy: 3, why: "asleep"}
+- {who: SHINX, at: [20, 18], does: sleeps, path: [], face: right, shy: 3, why: "asleep on the first one"}
+- {who: SHINX, at: [18, 18], does: sleeps, path: [], face: left, shy: 3, why: "asleep, and dreaming about running"}
+- {who: SHINX, at: [16, 19], does: stands, path: [], face: up, shy: 3, why: "isn't asleep.  Is looking at the lamp, and has been told not to"}
+- {who: SHINX, at: [9, 20], does: walks, path: [[7, 19], [9, 18]], face: left, shy: 3, why: "isn't even in bed"}
+- {who: SPINARAK, at: [27, 12], does: stands, path: [], face: down, shy: 3, why: "does very well out of the moths"}
+- {who: SKWOVET, at: [16, 14], does: stands, path: [], face: down, shy: 3, why: "brings what it's found down here to count, because it can see it.  It always comes to one more than it ought to"}
+- {who: HOOTHOOT, at: [27, 18], does: stands, path: [], face: left, shy: 3, why: "sits where the light stops, exactly, and looks in"}

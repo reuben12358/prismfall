@@ -146,7 +146,7 @@ fm = FakeMap.new(Prismfall::KaitoDojos::DOJO_MAP_ID, {})
 $PokemonGlobal.pf_dojo_return = { map_id: 261, x: 8, y: 15, dir: 8 }
 DM.place(fm)
 check("in a city's dojo she stands at (16, 13), facing the floor, and talks through DojoMentor.talk",
-      built == [[DM::EVENT_ID, "Mentor Tove", 16, 13, "trainer_COOLTRAINER_M", 4, 0, "Prismfall::DojoMentor.talk"]] &&
+      built == [[DM::EVENT_ID, "Mentor Tove", 16, 13, "TOVE", 4, 0, "Prismfall::DojoMentor.talk"]] &&
       fm.events[DM::EVENT_ID] == [:game_event, Prismfall::KaitoDojos::DOJO_MAP_ID, :rpg], [built, fm.events].inspect)
 fm2 = FakeMap.new(Prismfall::KaitoDojos::DOJO_MAP_ID, {})
 $PokemonGlobal.pf_dojo_return = nil

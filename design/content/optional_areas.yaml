@@ -1,5 +1,5 @@
 # Optional areas: side caves off each chapter's roads (tools/content/plan_areas.py; the layouts are
-# mapgen/layouts/gen_optional_areas.py, procedural stand-ins Gemini may redraw: keep ids, way in and way out).
+# drawn by hand now, mapgen/natural/drawn; the ways in are mapgen/data/cave_doors.txt, and `door` here follows it).
 areas:
 - id: 519
   chapter: 1
@@ -8,7 +8,7 @@ areas:
   host_spec: 521_windfall_row.yaml
   door:
   - 98
-  - 7
+  - 6
   kingdom: Elowen
   seed: 7519
   size:
@@ -42,7 +42,7 @@ areas:
   host_spec: 528_marram_down.yaml
   door:
   - 60
-  - 31
+  - 30
   kingdom: Elowen
   seed: 7532
   size:
@@ -76,7 +76,7 @@ areas:
   host_spec: 527_lacecliff_walk.yaml
   door:
   - 36
-  - 20
+  - 19
   kingdom: Elowen
   seed: 7533
   size:
@@ -111,7 +111,7 @@ areas:
   host_spec: 520_ferrymens_mile.yaml
   door:
   - 17
-  - 53
+  - 52
   kingdom: Elowen
   seed: 7518
   size:
@@ -172,8 +172,8 @@ areas:
   host: 155
   host_spec: 155_saltmere_tidal_cave_b1f.yaml
   door:
-  - 15
   - 20
+  - 21
   kingdom: Elowen
   seed: 7157
   size:
@@ -234,8 +234,8 @@ areas:
   host: 528
   host_spec: 528_marram_down.yaml
   door:
-  - 62
-  - 45
+  - 60
+  - 44
   kingdom: Elowen
   seed: 7534
   size:
@@ -301,7 +301,7 @@ areas:
   host_spec: 540_thistledown_lea.yaml
   door:
   - 104
-  - 40
+  - 41
   kingdom: Elowen
   seed: 7539
   size:
@@ -368,8 +368,8 @@ areas:
   host: 524
   host_spec: 524_gossamer_wood.yaml
   door:
-  - 24
-  - 17
+  - 28
+  - 29
   kingdom: Elowen
   seed: 7516
   size:
@@ -535,7 +535,7 @@ areas:
   host_spec: 540_thistledown_lea.yaml
   door:
   - 80
-  - 24
+  - 23
   kingdom: Elowen
   seed: 7537
   size:
@@ -736,8 +736,8 @@ areas:
   host: 577
   host_spec: 577_frostwick_pass.yaml
   door:
-  - 61
-  - 17
+  - 62
+  - 16
   kingdom: Borderland (Elowen/Isenmar)
   seed: 7583
   size:
@@ -810,7 +810,7 @@ areas:
   host_spec: 564_gullcry_caves.yaml
   door:
   - 17
-  - 8
+  - 2
   kingdom: Isenmar
   seed: 7567
   size:
@@ -844,8 +844,8 @@ areas:
   host: 565
   host_spec: 565_gullcry_caves_b1f.yaml
   door:
-  - 29
-  - 18
+  - 27
+  - 9
   kingdom: Isenmar
   seed: 7558
   size:
@@ -879,7 +879,7 @@ areas:
   host_spec: 561_route6.yaml
   door:
   - 34
-  - 51
+  - 46
   kingdom: Isenmar
   seed: 7557
   size:
@@ -950,7 +950,7 @@ areas:
   host_spec: 566_spinners_rise.yaml
   door:
   - 43
-  - 31
+  - 24
   kingdom: Elowen
   seed: 7556
   size:
@@ -985,7 +985,7 @@ areas:
   host_spec: 581_the_icefall_locks.yaml
   door:
   - 13
-  - 23
+  - 20
   kingdom: Borderland (Isenmar/Elowen)
   seed: 7587
   size:
@@ -1024,7 +1024,7 @@ areas:
   host_spec: 580_the_reedholms.yaml
   door:
   - 100
-  - 54
+  - 51
   kingdom: Isenmar
   seed: 7589
   size:
@@ -1089,8 +1089,8 @@ areas:
   host: 585
   host_spec: 585_sluiceworks_turbine_hall.yaml
   door:
-  - 18
-  - 17
+  - 20
+  - 13
   kingdom: Borderland (Isenmar/Elowen)
   seed: 7598
   size:
@@ -1156,7 +1156,7 @@ areas:
   host_spec: 581_the_icefall_locks.yaml
   door:
   - 59
-  - 26
+  - 35
   kingdom: Borderland (Isenmar/Elowen)
   seed: 7607
   size:
@@ -1266,7 +1266,7 @@ areas:
   host_spec: 604_static_tunnels.yaml
   door:
   - 22
-  - 15
+  - 14
   kingdom: Borderland (Elowen/Ossaria)
   seed: 7615
   size:
@@ -1300,8 +1300,8 @@ areas:
   host: 600
   host_spec: 600_the_brass_dunes.yaml
   door:
-  - 11
-  - 31
+  - 10
+  - 30
   kingdom: Borderland (Elowen/Ossaria)
   seed: 7616
   size:
@@ -1374,7 +1374,7 @@ areas:
   host_spec: 605_static_tunnels_depths.yaml
   door:
   - 10
-  - 16
+  - 14
   kingdom: Borderland (Elowen/Ossaria)
   seed: 7618
   size:
@@ -1444,7 +1444,7 @@ areas:
   host_spec: 620_the_marrow_road.yaml
   door:
   - 121
-  - 8
+  - 5
   kingdom: Ossaria
   seed: 7622
   size:
@@ -1481,7 +1481,7 @@ areas:
   host_spec: 621_the_leach_canyons.yaml
   door:
   - 17
-  - 26
+  - 27
   kingdom: Borderland (Ossaria/Elowen)
   seed: 7623
   size:
@@ -1518,7 +1518,7 @@ areas:
   host_spec: 624_ossuary_of_dunes.yaml
   door:
   - 16
-  - 26
+  - 25
   kingdom: Ossaria
   seed: 7626
   size:
@@ -1554,8 +1554,8 @@ areas:
   host: 620
   host_spec: 620_the_marrow_road.yaml
   door:
-  - 46
-  - 57
+  - 38
+  - 56
   kingdom: Ossaria
   seed: 7627
   size:
@@ -1628,8 +1628,8 @@ areas:
   host: 624
   host_spec: 624_ossuary_of_dunes.yaml
   door:
-  - 23
-  - 32
+  - 24
+  - 31
   kingdom: Ossaria
   seed: 7636
   size:
@@ -1703,7 +1703,7 @@ areas:
   host_spec: 621_the_leach_canyons.yaml
   door:
   - 9
-  - 44
+  - 43
   kingdom: Borderland (Ossaria/Elowen)
   seed: 7638
   size:
@@ -1776,8 +1776,8 @@ areas:
   host: 644
   host_spec: 644_miasma_caverns.yaml
   door:
-  - 24
-  - 11
+  - 22
+  - 10
   kingdom: Nadir
   seed: 7643
   size:
@@ -1847,7 +1847,7 @@ areas:
   host_spec: 645_miasma_caverns_b1f.yaml
   door:
   - 9
-  - 18
+  - 17
   kingdom: Nadir
   seed: 7646
   size:
@@ -1920,7 +1920,7 @@ areas:
   host_spec: 644_miasma_caverns.yaml
   door:
   - 21
-  - 41
+  - 40
   kingdom: Nadir
   seed: 7649
   size:
@@ -1989,8 +1989,8 @@ areas:
   host: 645
   host_spec: 645_miasma_caverns_b1f.yaml
   door:
-  - 9
-  - 32
+  - 6
+  - 30
   kingdom: Nadir
   seed: 7654
   size:
@@ -2062,8 +2062,8 @@ areas:
   host: 665
   host_spec: 665_the_cinderhorn_2f.yaml
   door:
-  - 37
-  - 14
+  - 38
+  - 13
   kingdom: Ashkaar
   seed: 7667
   size:
@@ -2101,7 +2101,7 @@ areas:
   host_spec: 664_the_cinderhorn_1f.yaml
   door:
   - 41
-  - 28
+  - 26
   kingdom: Ashkaar
   seed: 7659
   size:
@@ -2137,7 +2137,7 @@ areas:
   host_spec: 663_the_petrified_ashwood.yaml
   door:
   - 47
-  - 28
+  - 27
   kingdom: Borderland (Ashkaar/Ossaria)
   seed: 7657
   size:
@@ -2175,7 +2175,7 @@ areas:
   host_spec: 661_the_ironway.yaml
   door:
   - 26
-  - 32
+  - 31
   kingdom: Borderland (Elowen/Ashkaar)
   seed: 7656
   size:
@@ -2210,8 +2210,8 @@ areas:
   host: 666
   host_spec: 666_the_cinderhorn_caldera.yaml
   door:
-  - 49
-  - 24
+  - 47
+  - 17
   kingdom: Ashkaar
   seed: 7669
   size:
@@ -2286,8 +2286,8 @@ areas:
   host: 660
   host_spec: 660_the_ashmarch.yaml
   door:
-  - 21
-  - 36
+  - 22
+  - 32
   kingdom: Ashkaar
   seed: 7675
   size:
@@ -2397,8 +2397,8 @@ areas:
   host: 685
   host_spec: 685_grudgestone_quarry_b1f.yaml
   door:
-  - 30
-  - 29
+  - 31
+  - 23
   kingdom: Nadir
   seed: 7686
   size:
@@ -2472,7 +2472,7 @@ areas:
   host_spec: 681_prism_falls.yaml
   door:
   - 113
-  - 40
+  - 29
   kingdom: Elowen
   seed: 7678
   size:
@@ -2511,8 +2511,8 @@ areas:
   host: 682
   host_spec: 682_the_royal_chase.yaml
   door:
-  - 44
-  - 16
+  - 48
+  - 9
   kingdom: Elowen
   seed: 7677
   size:
@@ -2554,8 +2554,8 @@ areas:
   host: 684
   host_spec: 684_grudgestone_quarry.yaml
   door:
-  - 33
-  - 32
+  - 26
+  - 34
   kingdom: Nadir
   seed: 7687
   size:
@@ -2590,8 +2590,8 @@ areas:
   host: 705
   host_spec: 705_frostfang_pass_2f.yaml
   door:
-  - 34
-  - 29
+  - 35
+  - 28
   kingdom: Isenmar
   seed: 7706
   size:
@@ -2629,8 +2629,8 @@ areas:
   host: 700
   host_spec: 700_the_harts_run.yaml
   door:
-  - 63
-  - 35
+  - 66
+  - 29
   kingdom: Elowen
   seed: 7702
   size:
@@ -2707,7 +2707,7 @@ areas:
   host_spec: 703_gossamer_heartwood.yaml
   door:
   - 56
-  - 60
+  - 57
   kingdom: Elowen
   seed: 7697
   size:
@@ -2749,8 +2749,8 @@ areas:
   host: 701
   host_spec: 701_the_hoarwood.yaml
   door:
-  - 36
-  - 49
+  - 35
+  - 38
   kingdom: Borderland (Elowen/Isenmar)
   seed: 7696
   size:
@@ -2786,8 +2786,8 @@ areas:
   host: 705
   host_spec: 705_frostfang_pass_2f.yaml
   door:
-  - 42
-  - 42
+  - 41
+  - 41
   kingdom: Isenmar
   seed: 7709
   size:
@@ -2866,8 +2866,8 @@ areas:
   host: 704
   host_spec: 704_frostfang_pass.yaml
   door:
-  - 34
-  - 36
+  - 35
+  - 35
   kingdom: Isenmar
   seed: 7713
   size:
@@ -2982,8 +2982,8 @@ areas:
   host: 705
   host_spec: 705_frostfang_pass_2f.yaml
   door:
-  - 26
-  - 34
+  - 25
+  - 33
   kingdom: Isenmar
   seed: 7714
   size:
@@ -3021,8 +3021,8 @@ areas:
   host: 724
   host_spec: 724_cloudstair_lower.yaml
   door:
-  - 49
-  - 34
+  - 50
+  - 33
   kingdom: Zenith
   seed: 7722
   size:
@@ -3098,7 +3098,7 @@ areas:
   host_spec: 743_antumbra_threshold.yaml
   door:
   - 73
-  - 12
+  - 11
   kingdom: Borderland (Elowen/Antumbra)
   seed: 7739
   size:
@@ -3135,8 +3135,8 @@ areas:
   host: 740
   host_spec: 740_conductors_causeway.yaml
   door:
-  - 27
-  - 26
+  - 29
+  - 25
   kingdom: Zenith
   seed: 7738
   size:
@@ -3174,8 +3174,8 @@ areas:
   host: 746
   host_spec: 746_stormwatch_spire_roof.yaml
   door:
-  - 19
-  - 9
+  - 22
+  - 10
   kingdom: Zenith
   seed: 7749
   size:
@@ -3212,7 +3212,7 @@ areas:
   host: 741
   host_spec: 741_the_wired_wood.yaml
   door:
-  - 34
+  - 37
   - 23
   kingdom: Borderland (Zenith/Elowen)
   seed: 7737
@@ -3293,8 +3293,8 @@ areas:
   host: 745
   host_spec: 745_stormwatch_spire_2f.yaml
   door:
-  - 20
-  - 20
+  - 18
+  - 19
   kingdom: Zenith
   seed: 7735
   size:
@@ -3332,7 +3332,7 @@ areas:
   host_spec: 743_antumbra_threshold.yaml
   door:
   - 50
-  - 14
+  - 13
   kingdom: Borderland (Elowen/Antumbra)
   seed: 7734
   size:
@@ -3370,7 +3370,7 @@ areas:
   host_spec: 760_the_obsidian_barrows.yaml
   door:
   - 8
-  - 25
+  - 24
   kingdom: Borderland (Antumbra/Ossaria)
   seed: 7759
   size:
@@ -3491,7 +3491,7 @@ areas:
   host_spec: 764_geode_hollow.yaml
   door:
   - 29
-  - 15
+  - 7
   kingdom: Ossaria
   seed: 7763
   size:
@@ -3531,7 +3531,7 @@ areas:
   host_spec: 760_the_obsidian_barrows.yaml
   door:
   - 38
-  - 24
+  - 23
   kingdom: Borderland (Antumbra/Ossaria)
   seed: 7758
   size:
@@ -3613,7 +3613,7 @@ areas:
   host_spec: 761_spinefall_gorge.yaml
   door:
   - 21
-  - 31
+  - 20
   kingdom: Ossaria
   seed: 7757
   size:
@@ -3651,8 +3651,8 @@ areas:
   host: 764
   host_spec: 764_geode_hollow.yaml
   door:
-  - 27
-  - 37
+  - 23
+  - 28
   kingdom: Ossaria
   seed: 7769
   size:
@@ -3734,7 +3734,7 @@ areas:
   host_spec: 784_darkglass_mine.yaml
   door:
   - 16
-  - 29
+  - 28
   kingdom: Ossaria
   seed: 7786
   size:
@@ -3773,7 +3773,7 @@ areas:
   host_spec: 780_the_jawbone_ridge.yaml
   door:
   - 18
-  - 3
+  - 0
   kingdom: Ossaria
   seed: 7779
   size:
@@ -3816,7 +3816,7 @@ areas:
   host_spec: 783_duneholt_undersands.yaml
   door:
   - 25
-  - 36
+  - 35
   kingdom: Ossaria
   seed: 7787
   size:
@@ -3855,7 +3855,7 @@ areas:
   host_spec: 785_darkglass_mine_b1f.yaml
   door:
   - 33
-  - 9
+  - 8
   kingdom: Ossaria
   seed: 7789
   size:
@@ -3938,7 +3938,7 @@ areas:
   host_spec: 784_darkglass_mine.yaml
   door:
   - 34
-  - 8
+  - 7
   kingdom: Ossaria
   seed: 7777
   size:
@@ -3977,7 +3977,7 @@ areas:
   host_spec: 780_the_jawbone_ridge.yaml
   door:
   - 34
-  - 23
+  - 20
   kingdom: Ossaria
   seed: 7776
   size:
@@ -4020,7 +4020,7 @@ areas:
   host_spec: 783_duneholt_undersands.yaml
   door:
   - 27
-  - 39
+  - 38
   kingdom: Ossaria
   seed: 7775
   size:
@@ -4059,7 +4059,7 @@ areas:
   host_spec: 785_darkglass_mine_b1f.yaml
   door:
   - 8
-  - 34
+  - 33
   kingdom: Ossaria
   seed: 7791
   size:
@@ -4142,7 +4142,7 @@ areas:
   host_spec: 784_darkglass_mine.yaml
   door:
   - 22
-  - 28
+  - 27
   kingdom: Ossaria
   seed: 7792
   size:
@@ -4181,7 +4181,7 @@ areas:
   host_spec: 780_the_jawbone_ridge.yaml
   door:
   - 4
-  - 22
+  - 19
   kingdom: Ossaria
   seed: 7793
   size:
@@ -4224,7 +4224,7 @@ areas:
   host_spec: 783_duneholt_undersands.yaml
   door:
   - 35
-  - 28
+  - 27
   kingdom: Ossaria
   seed: 7794
   size:
@@ -4263,7 +4263,7 @@ areas:
   host_spec: 785_darkglass_mine_b1f.yaml
   door:
   - 43
-  - 12
+  - 11
   kingdom: Ossaria
   seed: 7795
   size:
@@ -4346,7 +4346,7 @@ areas:
   host_spec: 784_darkglass_mine.yaml
   door:
   - 16
-  - 8
+  - 7
   kingdom: Ossaria
   seed: 7797
   size:
@@ -4384,8 +4384,8 @@ areas:
   host: 780
   host_spec: 780_the_jawbone_ridge.yaml
   door:
-  - 64
-  - 13
+  - 63
+  - 4
   kingdom: Ossaria
   seed: 7798
   size:
@@ -4428,7 +4428,7 @@ areas:
   host_spec: 783_duneholt_undersands.yaml
   door:
   - 11
-  - 28
+  - 27
   kingdom: Ossaria
   seed: 7799
   size:
@@ -4467,7 +4467,7 @@ areas:
   host_spec: 785_darkglass_mine_b1f.yaml
   door:
   - 7
-  - 40
+  - 39
   kingdom: Ossaria
   seed: 7802
   size:
@@ -4550,7 +4550,7 @@ areas:
   host_spec: 784_darkglass_mine.yaml
   door:
   - 20
-  - 33
+  - 32
   kingdom: Ossaria
   seed: 7807
   size:
@@ -4589,7 +4589,7 @@ areas:
   host_spec: 780_the_jawbone_ridge.yaml
   door:
   - 34
-  - 42
+  - 38
   kingdom: Ossaria
   seed: 7809
   size:
@@ -4631,8 +4631,8 @@ areas:
   host: 783
   host_spec: 783_duneholt_undersands.yaml
   door:
-  - 35
-  - 22
+  - 34
+  - 21
   kingdom: Ossaria
   seed: 7812
   size:
@@ -4671,7 +4671,7 @@ areas:
   host_spec: 785_darkglass_mine_b1f.yaml
   door:
   - 44
-  - 8
+  - 7
   kingdom: Ossaria
   seed: 7813
   size:
@@ -4711,8 +4711,8 @@ areas:
   host: 781
   host_spec: 781_hindmoor.yaml
   door:
-  - 37
-  - 45
+  - 39
+  - 46
   kingdom: Antumbra
   seed: 7814
   size:
@@ -4754,7 +4754,7 @@ areas:
   host_spec: 784_darkglass_mine.yaml
   door:
   - 16
-  - 12
+  - 11
   kingdom: Ossaria
   seed: 7815
   size:
@@ -4792,8 +4792,8 @@ areas:
   host: 806
   host_spec: 806_giratinas_reverse_depths.yaml
   door:
-  - 14
-  - 23
+  - 13
+  - 24
   kingdom: Antumbra
   seed: 7816
   size:
@@ -4830,8 +4830,8 @@ areas:
   host: 801
   host_spec: 801_the_slag_mesa.yaml
   door:
-  - 32
-  - 13
+  - 25
+  - 20
   kingdom: Borderland (Zenith/Elowen)
   seed: 7817
   size:
@@ -4907,8 +4907,8 @@ areas:
   host: 804
   host_spec: 804_barrow_of_the_wardens.yaml
   door:
-  - 19
-  - 19
+  - 20
+  - 11
   kingdom: Antumbra
   seed: 7819
   size:
@@ -4988,7 +4988,7 @@ areas:
   host_spec: 806_giratinas_reverse_depths.yaml
   door:
   - 30
-  - 39
+  - 40
   kingdom: Antumbra
   seed: 7827
   size:
@@ -5025,8 +5025,8 @@ areas:
   host: 801
   host_spec: 801_the_slag_mesa.yaml
   door:
-  - 56
-  - 46
+  - 54
+  - 39
   kingdom: Borderland (Zenith/Elowen)
   seed: 7829
   size:
@@ -5065,8 +5065,8 @@ areas:
   host: 805
   host_spec: 805_barrow_sanctum.yaml
   door:
-  - 19
-  - 27
+  - 20
+  - 26
   kingdom: Antumbra
   seed: 7833
   size:
@@ -5221,7 +5221,7 @@ areas:
   host_spec: 801_the_slag_mesa.yaml
   door:
   - 66
-  - 46
+  - 41
   kingdom: Borderland (Zenith/Elowen)
   seed: 7837
   size:
@@ -5260,8 +5260,8 @@ areas:
   host: 805
   host_spec: 805_barrow_sanctum.yaml
   door:
-  - 11
-  - 10
+  - 15
+  - 6
   kingdom: Antumbra
   seed: 7839
   size:
@@ -5297,8 +5297,8 @@ areas:
   host: 804
   host_spec: 804_barrow_of_the_wardens.yaml
   door:
-  - 31
-  - 13
+  - 30
+  - 11
   kingdom: Antumbra
   seed: 7842
   size:
@@ -5377,7 +5377,7 @@ areas:
   host: 806
   host_spec: 806_giratinas_reverse_depths.yaml
   door:
-  - 26
+  - 22
   - 41
   kingdom: Antumbra
   seed: 7846
@@ -5415,8 +5415,8 @@ areas:
   host: 801
   host_spec: 801_the_slag_mesa.yaml
   door:
-  - 49
-  - 12
+  - 67
+  - 20
   kingdom: Borderland (Zenith/Elowen)
   seed: 7847
   size:
@@ -5456,7 +5456,7 @@ areas:
   host_spec: 845_lightless_deep_b1f.yaml
   door:
   - 10
-  - 29
+  - 28
   kingdom: Nadir
   seed: 7849
   size:
@@ -5495,8 +5495,8 @@ areas:
   host: 840
   host_spec: 840_the_blindwater.yaml
   door:
-  - 65
-  - 28
+  - 69
+  - 17
   kingdom: Borderland (Nadir/Elowen)
   seed: 7853
   size:
@@ -5537,8 +5537,8 @@ areas:
   host: 841
   host_spec: 841_the_gloamwood_verge.yaml
   door:
-  - 37
-  - 62
+  - 39
+  - 45
   kingdom: Elowen
   seed: 7854
   size:
@@ -5581,7 +5581,7 @@ areas:
   host: 844
   host_spec: 844_lightless_deep.yaml
   door:
-  - 12
+  - 17
   - 8
   kingdom: Nadir
   seed: 7855
@@ -5623,8 +5623,8 @@ areas:
   host: 845
   host_spec: 845_lightless_deep_b1f.yaml
   door:
-  - 29
-  - 10
+  - 30
+  - 9
   kingdom: Nadir
   seed: 7856
   size:
@@ -5663,8 +5663,8 @@ areas:
   host: 840
   host_spec: 840_the_blindwater.yaml
   door:
-  - 31
-  - 6
+  - 30
+  - 5
   kingdom: Borderland (Nadir/Elowen)
   seed: 7857
   size:
@@ -5749,8 +5749,8 @@ areas:
   host: 844
   host_spec: 844_lightless_deep.yaml
   door:
-  - 32
-  - 10
+  - 31
+  - 8
   kingdom: Nadir
   seed: 7859
   size:
@@ -5831,8 +5831,8 @@ areas:
   host: 840
   host_spec: 840_the_blindwater.yaml
   door:
-  - 8
-  - 51
+  - 7
+  - 45
   kingdom: Borderland (Nadir/Elowen)
   seed: 7863
   size:
@@ -5918,7 +5918,7 @@ areas:
   host_spec: 844_lightless_deep.yaml
   door:
   - 14
-  - 5
+  - 4
   kingdom: Nadir
   seed: 7867
   size:
@@ -5959,8 +5959,8 @@ areas:
   host: 865
   host_spec: 865_wyrmscar_depths.yaml
   door:
-  - 12
-  - 32
+  - 11
+  - 19
   kingdom: Ashkaar
   seed: 7869
   size:
@@ -6002,8 +6002,8 @@ areas:
   host: 861
   host_spec: 861_the_thornwar_marches.yaml
   door:
-  - 16
-  - 48
+  - 19
+  - 51
   kingdom: Borderland (Elowen/Ashkaar)
   seed: 7873
   size:
@@ -6045,7 +6045,7 @@ areas:
   host_spec: 864_wyrmscar_rift.yaml
   door:
   - 9
-  - 25
+  - 24
   kingdom: Ashkaar
   seed: 7874
   size:
@@ -6087,8 +6087,8 @@ areas:
   host: 772
   host_spec: 772_yesterdays_road.yaml
   door:
-  - 17
-  - 30
+  - 15
+  - 32
   kingdom: Antumbra
   seed: 7729
   size:
@@ -6119,8 +6119,8 @@ areas:
   host: 773
   host_spec: 773_the_vertebrae.yaml
   door:
-  - 17
-  - 98
+  - 21
+  - 97
   kingdom: Ossaria
   seed: 7727
   size:
@@ -6183,8 +6183,8 @@ areas:
   host: 860
   host_spec: 860_the_gloamwood.yaml
   door:
-  - 75
-  - 38
+  - 80
+  - 43
   kingdom: Elowen
   seed: 7875
   size:
@@ -6227,7 +6227,7 @@ areas:
   host_spec: 864_wyrmscar_rift.yaml
   door:
   - 20
-  - 32
+  - 25
   kingdom: Ashkaar
   seed: 7876
   size:

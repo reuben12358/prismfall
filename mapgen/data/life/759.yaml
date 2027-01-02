@@ -1,0 +1,7 @@
+# Who lives on map 759.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SANDYGAST, at: [31, 11], does: stands, path: [], face: down, shy: 3, why: "its fourth.  The first three are over there"}
+- {who: SANDYGAST, at: [29, 17], does: stands, path: [], face: left, shy: 3, why: "has stopped, to look at the big one.  It's quite quiet"}
+- {who: HOUNDSTONE, at: [10, 10], does: sleeps, path: [], face: right, shy: 3, why: "it was his tomb.  They asked him first, and gave him the yard"}
+- {who: INKAY, at: [4, 8], does: flies, path: [[4, 15], [26, 15], [26, 8], [26, 15], [4, 15]], face: down, shy: 3, why: "has been to the sea.  Goes round the moat to show them what it ought to look like"}
+- {who: MISDREAVUS, at: [20, 6], does: flies, path: [[22, 7], [18, 5]], face: down, shy: 3, why: "does the noise of the waves, to be kind"}
+- {who: XATU, at: [24, 17], does: stands, path: [], face: left, shy: 3, turns: false, why: "knows when the tide's coming.  Hasn't told them"}

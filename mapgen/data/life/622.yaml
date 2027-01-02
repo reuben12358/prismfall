@@ -1,0 +1,7 @@
+# Who lives on map 622.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLETT, at: [10, 8], does: walks, path: [[8, 11], [12, 11]], face: down, shy: 3, why: "levels it off.  Nobody's taken any out for a thousand years, so there's not a lot in it, but it's got to be level"}
+- {who: MUDBRAY, at: [10, 20], does: sleeps, path: [], face: left, shy: 3, why: "only came in for a mouthful, and that was in the spring.  Can't get out now.  Doesn't mind"}
+- {who: SANDSHREW, at: [16, 17], does: walks, path: [[16, 24]], face: down, shy: 3, why: "carrying for the winter"}
+- {who: SANDSHREW, at: [15, 20], does: walks, path: [[15, 13]], face: up, shy: 3, why: "going back for more.  Nobody's told them which winter"}
+- {who: MARACTUS, at: [23, 21], does: stands, path: [], face: up, shy: 3, why: "wasn't planted by anybody.  Half the day's sun comes in here, and she's in the middle of it"}
+- {who: DWEBBLE, at: [24, 8], does: stands, path: [], face: down, shy: 3, why: "has swept the empty one, and is waiting for somebody to ask how much"}

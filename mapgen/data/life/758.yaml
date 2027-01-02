@@ -1,0 +1,9 @@
+# Who lives on map 758.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GARDEVOIR, at: [13, 14], does: stands, path: [], face: right, shy: 3, turns: false, why: "doing her hair in the glass.  Hasn't noticed anything"}
+- {who: ZOROARK, at: [17, 14], does: stands, path: [], face: left, shy: 3, turns: false, why: "has got the hand right, and the head on one side.  It's very pleased with itself"}
+- {who: HOUNDSTONE, at: [9, 18], does: sleeps, path: [], face: right, shy: 3, turns: false, why: "asleep with its nose to the glass"}
+- {who: HOUNDSTONE, at: [21, 18], does: sleeps, path: [], face: left, shy: 3, turns: false, why: "asleep with its nose to the glass.  The other one"}
+- {who: GOLURK, at: [12, 22], does: stands, path: [], face: up, shy: 3, turns: false, why: "was told to guard the room.  Nobody said which"}
+- {who: GOLURK, at: [18, 22], does: stands, path: [], face: up, shy: 3, turns: false, why: "was told to guard the room.  Nobody said which.  The other one"}
+- {who: MISDREAVUS, at: [7, 9], does: flies, path: [[12, 12], [8, 15]], face: right, shy: 3, turns: false, why: "goes up and down, and can't ever get the other one to go first"}
+- {who: MISDREAVUS, at: [23, 9], does: flies, path: [[18, 12], [22, 15]], face: left, shy: 3, turns: false, why: "goes up and down, and can't ever get the other one to go first.  The other one"}

@@ -1,0 +1,6 @@
+# Who lives on map 516.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: FIDOUGH, at: [18, 10], does: sleeps, path: [], face: left, shy: 3, why: "one of his, asleep in the corn"}
+- {who: FIDOUGH, at: [19, 11], does: sleeps, path: [], face: right, shy: 3, why: "and another"}
+- {who: FIDOUGH, at: [15, 14], does: stands, path: [], face: down, shy: 3, why: "the third, learning to guard.  Has the face nearly right"}
+- {who: SKWOVET, at: [14, 19], does: stands, path: [], face: up, shy: 3, why: "with its cheeks already full, working out how to ask"}
+- {who: SEWADDLE, at: [23, 17], does: grazes, path: [], face: down, shy: 3, why: "eating its way through the ferns, and not interested in bread"}

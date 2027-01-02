@@ -1,0 +1,7 @@
+# Who lives on map 551.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HOOTHOOT, at: [20, 16], does: stands, path: [], face: down, shy: 3, why: "thought it was night when it came in, and has never been shown otherwise"}
+- {who: SPINARAK, at: [23, 12], does: stands, path: [], face: up, shy: 3, turns: false, why: "mending a hole.  Gets paid"}
+- {who: SENTRET, at: [16, 21], does: stands, path: [], face: up, shy: 3, turns: false, why: "up on its tail, trying to see over"}
+- {who: BIDOOF, at: [16, 10], does: stands, path: [], face: left, shy: 3, why: "has had two of the posts and is looking at a third"}
+- {who: SURSKIT, at: [15, 18], does: walks, path: [[23, 18]], face: right, shy: 3, why: "goes up and down under the drips"}
+- {who: SURSKIT, at: [12, 15], does: grazes, path: [], face: down, shy: 3, why: "standing in the blue"}

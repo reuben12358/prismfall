@@ -279,20 +279,13 @@ events:
   story: glass_horizon
 - type: event
   name: OA way in Gloamwood Burrow
-  at: [75, 38]
+  at: [80, 43]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Gloamwood Burrow: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 875\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n\
-        \    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 875\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 18]
   story: optional_areas
 - type: event
   name: RB Glass Road [5.3] Silene

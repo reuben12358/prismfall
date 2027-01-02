@@ -1,0 +1,8 @@
+# Who lives on map 536.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SQUAWKABILLY, at: [7, 7], does: stands, path: [], face: left, shy: 3, turns: false, why: "the green one.  Isn't looking at the blue one"}
+- {who: BUNEARY, at: [9, 7], does: stands, path: [], face: down, shy: 3, turns: false, why: "was asked to sit between them"}
+- {who: SQUAWKABILLY_1, at: [11, 7], does: stands, path: [], face: right, shy: 3, turns: false, why: "the blue one.  Isn't looking at the green one"}
+- {who: CRABRAWLER, at: [13, 7], does: stands, path: [], face: down, shy: 3, turns: false, why: "will fight anyone here.  After"}
+- {who: FIDOUGH, at: [15, 7], does: stands, path: [], face: down, shy: 3, why: "thinks this is lovely"}
+- {who: HOOTHOOT, at: [17, 6], does: sleeps, path: [], face: down, shy: 3, why: "asleep, and on somebody's foot"}
+- {who: SKWOVET, at: [19, 7], does: stands, path: [], face: left, shy: 3, why: "brought provisions.  Isn't offering"}

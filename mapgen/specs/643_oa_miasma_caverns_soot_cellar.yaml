@@ -22,13 +22,12 @@ events:
     move: fixed
     through: true
     commands:
-    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 644\n  $game_temp.player_new_x = 24\n  $game_temp.player_new_y\
-        \ = 12\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 644\n  $game_temp.player_new_x = 22\n  $game_temp.player_new_y = 11\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: sign
   name: Soot Cellar Sump Ledger
   at: [13, 28]
   post: true
-  text: 'MIASMA SOOT CELLAR — Old Nadir sump note: ''When the upper stacks belch black, the glow-caps down here bloom twice as bright.'''
+  text: 'MIASMA CAVERNS LAMP STORE — Old Nadir sump note: ''When the upper stacks belch black, the glow-caps down here bloom twice as bright.'''
 - type: item
   at: [20, 25]
   item: EXPCANDYM

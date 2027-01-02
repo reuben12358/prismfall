@@ -1,0 +1,9 @@
+# Who lives on map 638.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLETT, at: [14, 22], does: stands, path: [], face: down, shy: 3, turns: false, why: "second man"}
+- {who: GOLETT, at: [17, 22], does: stands, path: [], face: down, shy: 3, turns: false, why: "third man"}
+- {who: GOLETT, at: [20, 22], does: stands, path: [], face: left, shy: 3, why: "fourth man.  Is awake.  Has been for a good while.  Hasn't liked to mention it"}
+- {who: GOLETT, at: [23, 22], does: stands, path: [], face: down, shy: 3, turns: false, why: "fifth man"}
+- {who: GOLETT, at: [26, 22], does: stands, path: [], face: down, shy: 3, turns: false, why: "sixth man"}
+- {who: BALTOY, at: [9, 14], does: walks, path: [[9, 20], [28, 20], [28, 14]], face: down, shy: 3, why: "the foreman.  Goes up and down the ranks and counts them.  It always gets the same number, and it's always one short"}
+- {who: MUDBRAY, at: [18, 6], does: sleeps, path: [], face: right, shy: 3, why: "up to the knees in the clay.  There's no reason.  It's clay"}
+- {who: EKANS, at: [7, 20], does: sleeps, path: [], face: left, shy: 3, why: "by the kiln, which went out in the year he died.  It remembers it, or says it does"}

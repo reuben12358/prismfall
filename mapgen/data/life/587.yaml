@@ -1,0 +1,12 @@
+# Who lives on map 587.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PACHIRISU, at: [15, 14], does: stands, path: [], face: down, shy: 3, turns: false, why: "end of the line.  Has the wire in its teeth"}
+- {who: PLUSLE, at: [16, 14], does: stands, path: [], face: right, shy: 3, turns: false, why: "second.  Is doing this with the Minun, whatever anybody else thinks it's doing"}
+- {who: MINUN, at: [17, 14], does: stands, path: [], face: left, shy: 3, turns: false, why: "third.  The same"}
+- {who: DEDENNE, at: [18, 14], does: stands, path: [], face: down, shy: 3, turns: false, why: "fourth, and stretched as far as it goes"}
+- {who: PAWMI, at: [19, 14], does: stands, path: [], face: right, shy: 3, turns: false, why: "has the other end.  It tickles"}
+- {who: VOLTORB, at: [6, 15], does: sleeps, path: [], face: right, shy: 3, why: "was on from midnight till four"}
+- {who: YAMPER, at: [9, 15], does: sleeps, path: [], face: left, shy: 3, why: "is on next, and has been told to lie down"}
+- {who: TADBULB, at: [5, 16], does: sleeps, path: [], face: right, shy: 3, why: "tried it.  Lit up, and everybody else went out"}
+- {who: SKWOVET, at: [21, 18], does: stands, path: [], face: left, shy: 3, why: "asked if it could have a go.  Had one.  That was Thursday, and its tail's still like that"}
+- {who: BERGMITE, at: [10, 9], does: stands, path: [], face: down, shy: 3, why: "has been moving back from that lamp an inch a week, and is keeping count"}
+- {who: HOOTHOOT, at: [7, 12], does: flies, path: [[7, 12]], face: down, shy: 3, why: "on top of the lamp.  It's the only one here who'd rather it was off"}

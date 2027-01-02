@@ -220,19 +220,11 @@ events:
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:DRAGONITE, 0) rescue nil'}
-    - A powerful Dragonite descends onto the stair landing, testing every challenger bound for the summit!
+    - {script: 'Prismfall::BossStage.meet(get_self, :DRAGONITE, 0, :hop)'}
     - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C19_DRAGONITE)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
-          wait: true
-      - Nodding with calm approval, the Dragonite lifts off cleanly and clears the ascent ahead.
+      - {script: 'Prismfall::BossStage.leave(get_self, :fly)'}
       - {script: 'pfm_set(:wave_c19_dragonite)'}
       - selfswitch: [A, true]
   - cond: {self: A}

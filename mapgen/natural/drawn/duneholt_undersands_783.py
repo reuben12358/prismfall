@@ -77,7 +77,7 @@ T('gd_crack0', (25, 12), (30, 11), (32, 13), (22, 13)); T('gd_crack1', (29, 13),
 # ---- the bottom of the well: what's been dropped down it
 P(('cv_shaft', 26, 46), ('pf_signpost', 24, 48)); T('hb_glint0', (25, 47), (29, 48)); T('hb_glint1', (27, 46), (23, 50), (28, 50)); T('hb_glint3', (26, 50), (30, 49)); T('hb_keg', (29, 47)); T('hb_rope', (29, 50)); T('mn_plinth', (23, 51)); h.planks(31, 47, 33, 48)
 # ---- Drill Nine, and the hole
-P(('hb_crane', 20, 40), ('lm_gen', 20, 46)); T('cv_pit0', (22, 44), (24, 44), (23, 45), (22, 46), (24, 46)); T('cv_pit1', (23, 44), (22, 45), (24, 45), (23, 46)); T('cv_tools', (29, 43)); rubble(E_, (21, 45, 1))
+P(('hb_crane', 20, 40), ('lm_gen', 20, 46)); P(('shaft_slate', 22, 44)); T('cv_tools', (29, 43)); rubble(E_, (21, 45, 1))
 # ---- the crew's camp
 P(('hb_boxes', 28, 41)); T('wr_sacks', (25, 41)); T('wr_firering', (27, 45)); T('hb_cask', (24, 41))
 # ---- the beach

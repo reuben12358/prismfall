@@ -73,6 +73,7 @@ def put(mid, force=False):
     for l in say: print(mid, l)
     if bad and not force: print(mid, 'NOT put in'); return False
     import passguard; a = a or anchor(mid); passguard.guard(out, h.tid, [(e[0], e[1]) for e in a['events']], 'map %d' % mid)
+    import cave_doors; out = cave_doors.stamp(out, mid)                                            # the ways into the side caves (data/cave_doors.txt)
     r = os.path.join(_M, 'data', 'raw', '%d.npy' % mid); old = np.load(r); np.save(r, out.astype(old.dtype))
     sp = spec(mid)[0]; s = open(sp, encoding='utf-8').read(); t = re.sub(r'(?m)^tileset: *\d+', 'tileset: %d' % h.tid, text or s, count=1)
     for (x, y), (a, b) in (mv or {}).items():                                # MOVED = {(old square): (new square)}, and safe to run twice

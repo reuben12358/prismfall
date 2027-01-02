@@ -1,0 +1,5 @@
+# Who lives on map 686.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CRABOMINABLE, at: [10, 17], does: flies, path: [[10, 17]], face: up, shy: 3, turns: false, why: "lost.  Is looking at the water"}
+- {who: PAWMO, at: [16, 19], does: stands, path: [], face: left, shy: 3, why: "won.  Came down to say well fought.  Got this far, and is trying to think how it goes"}
+- {who: WHISCASH, at: [13, 12], does: swims, path: [[18, 10], [10, 13]], face: down, shy: 3, turns: false, why: "always knows who's going to win.  Comes up, looks, and goes down again"}
+- {who: SKUNTANK, at: [25, 14], does: sleeps, path: [], face: left, shy: 3, why: "lost in the spring.  Likes it down here now"}

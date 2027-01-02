@@ -1,0 +1,6 @@
+# Who lives on map 519.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KRICKETOT, at: [14, 16], does: stands, path: [], face: up, shy: 3, turns: false, why: "at a lesson.  Has its arms ready"}
+- {who: KRICKETOT, at: [16, 16], does: stands, path: [], face: up, shy: 3, turns: false, why: "at a lesson.  Came in early again, and hopes nobody noticed"}
+- {who: KRICKETOT, at: [12, 15], does: stands, path: [], face: left, shy: 3, why: "at a lesson, looking at the sea instead"}
+- {who: KRICKETOT, at: [21, 8], does: stands, path: [], face: left, shy: 3, why: "hitting the one on the end, because nobody has ever said not to"}
+- {who: HOOTHOOT, at: [23, 5], does: stands, path: [], face: down, shy: 3, why: "lives here.  Has given up"}

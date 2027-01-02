@@ -532,70 +532,42 @@ events:
   story: errands
 - type: event
   name: OA way in Slag Mesa Burrow
-  at: [32, 13]
+  at: [25, 20]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Slag Mesa Burrow: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 817\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n\
-        \    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 817\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 15]
   story: optional_areas
 - type: event
   name: OA way in Slag Mesa Grotto
-  at: [56, 46]
+  at: [54, 39]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Slag Mesa Grotto: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 829\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n\
-        \    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 829\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 15]
   story: optional_areas
 - type: event
   name: OA way in Slag Mesa Den
-  at: [66, 46]
+  at: [66, 41]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Slag Mesa Den: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 837\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n\
-        \    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 837\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 15]
   story: optional_areas
 - type: event
   name: OA way in Slag Mesa Fernhole
-  at: [49, 12]
+  at: [67, 20]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Slag Mesa Fernhole: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 847\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction = 8\n\
-        \    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 847\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 15]
   story: optional_areas
 raw: data/raw/801.npy

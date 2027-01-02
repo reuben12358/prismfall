@@ -1,0 +1,5 @@
+# Who lives on map 702.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LEAVANNY, at: [12, 13], does: walks, path: [[18, 13]], face: right, shy: 3, why: "going along her back with a handful of leaves, sweeping"}
+- {who: AUDINO, at: [24, 24], does: stands, path: [], face: up, shy: 3, turns: false, why: "doing the front hoof, and being careful at the edge"}
+- {who: SAWSBUCK, at: [24, 12], does: sleeps, path: [], face: left, shy: 3, why: "asleep with his chin by hers.  He's here most nights"}
+- {who: BRAMBLIN, at: [6, 20], does: walks, path: [[6, 15], [14, 17]], face: right, shy: 3, why: "rolls straight over her, and gets looked at"}

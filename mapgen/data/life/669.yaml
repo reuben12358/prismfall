@@ -1,0 +1,8 @@
+# Who lives on map 669.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SALAZZLE, at: [14, 7], does: stands, path: [], face: up, shy: 3, turns: false, why: "looking in the glass.  Knows exactly how many of them there are, and what each of them's holding"}
+- {who: SALANDIT, at: [8, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "brought himself.  It was all he had"}
+- {who: SALANDIT, at: [10, 15], does: stands, path: [], face: up, shy: 3, turns: false, why: "has brought sweets"}
+- {who: SALANDIT, at: [12, 16], does: stands, path: [], face: up, shy: 3, turns: false, why: "has brought a leaf.  He went down to Gutterfall for it, and it took him nine days"}
+- {who: SALANDIT, at: [15, 15], does: stands, path: [], face: up, shy: 3, turns: false, why: "has brought medicine.  She isn't ill.  He panicked"}
+- {who: SALANDIT, at: [17, 13], does: stands, path: [], face: left, shy: 3, turns: false, why: "is looking at what the others have brought, and is going to go home"}
+- {who: DRAMPA, at: [20, 16], does: stands, path: [], face: left, shy: 3, why: "was passing.  Saw everybody with presents and thought it was a birthday.  Is waiting for the cake"}

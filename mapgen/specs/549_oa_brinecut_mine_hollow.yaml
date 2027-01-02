@@ -1,13 +1,13 @@
 # 549: Brinecut Mine Hollow - BESPOKE flagship optional side cave off map 545 (mapgen/layouts/gen_optional_areas.py;
 # Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (17,29)).
 id: 549
-name: Brinecut Mine Hollow
+name: Seven Tubs
 parent: 545
 bgm: Dungeon - Cave
 map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir}
 field: CAVE
 tone: [-6, 4, -4, 4]
-metadata: {Name: Brinecut Mine Hollow, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
+metadata: {Name: "Seven Tubs", Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
 fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}
@@ -22,22 +22,21 @@ events:
     move: fixed
     through: true
     commands:
-    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 545\n  $game_temp.player_new_x = 30\n  $game_temp.player_new_y\
-        \ = 26\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 545\n  $game_temp.player_new_x = 30\n  $game_temp.player_new_y = 26\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: sign
   name: Brinecut Tally Board
   at: [15, 28]
   post: true
-  text: 'BRINECUT MINE HOLLOW — Salt-haulers'' tally: ''Seven tubs to the mule-way; keep lanterns high where the brine seeps through the seam.'''
+  text: 'BRINECUT MINE, THE BRINE LEVEL — Salt-haulers'' tally: ''Seven tubs to the mule-way; keep lanterns high where the brine seeps through the seam.'''
 - type: item
-  at: [10, 6]
+  at: [30, 9]
   item: GREATBALL
   name: OA item 1
 - type: item
-  at: [23, 6]
+  at: [7, 23]
   item: EXPCANDYS
   name: OA item 2
 - type: item
-  at: [6, 15]
+  at: [6, 9]
   item: THUNDERSTONE
   name: OA item 3

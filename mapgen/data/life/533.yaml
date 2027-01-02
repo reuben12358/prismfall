@@ -1,0 +1,7 @@
+# Who lives on map 533.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: KRABBY, at: [8, 14], does: stands, path: [], face: right, shy: 3, turns: false, why: "lives here.  Has heard it"}
+- {who: KRABBY, at: [8, 17], does: stands, path: [], face: right, shy: 3, turns: false, why: "has started joining in, quietly, at the end of each line"}
+- {who: KRABBY, at: [29, 17], does: stands, path: [], face: left, shy: 3, turns: false, why: "has heard it"}
+- {who: KRABBY, at: [28, 19], does: stands, path: [], face: left, shy: 3, turns: false, why: "is with that one"}
+- {who: KRABBY, at: [21, 19], does: stands, path: [], face: left, shy: 3, turns: false, why: "comes specially"}
+- {who: HOOTHOOT, at: [14, 19], does: stands, path: [], face: down, shy: 3, why: "waiting for a gap long enough to get to sleep in"}

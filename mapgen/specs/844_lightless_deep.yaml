@@ -616,54 +616,33 @@ events:
   story: event_wave
 - type: event
   name: OA way in Lightless Deep Gutter Hole
-  at: [12, 8]
+  at: [17, 8]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Lightless Deep Gutter Hole: a grated drain big enough to walk into. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
-        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 855\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 855\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\
+        \ = 29\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_nadir, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 17]
   story: optional_areas
 - type: event
   name: OA way in Lightless Deep Rat Run
-  at: [32, 10]
+  at: [31, 8]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Lightless Deep Rat Run: a grated drain big enough to walk into. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
-        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 859\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 859\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_nadir, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 17]
   story: optional_areas
 - type: event
   name: OA way in Lightless Deep Rust Hollow
-  at: [14, 5]
+  at: [14, 4]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Lightless Deep Rust Hollow: a grated drain big enough to walk into. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
-        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 867\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 867\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
+        \ = 25\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_nadir, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 17]
   story: optional_areas
 - type: event
   name: RB Lightless Hydreigon
@@ -674,19 +653,11 @@ events:
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:HYDREIGON, 0) rescue nil'}
-    - Six glowing eyes flare in the dark crystal vault! A ferocious Hydreigon dives straight at you!
+    - {script: 'Prismfall::BossStage.meet(get_self, :HYDREIGON, 0, :stamp)'}
     - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C17_HYDREIGON)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
-          wait: true
-      - Snarling across all three heads, the Hydreigon beats back into the high crystal chasms.
+      - {script: 'Prismfall::BossStage.leave(get_self, :fly)'}
       - {script: 'pfm_set(:wave_c17_hydreigon)'}
       - selfswitch: [A, true]
   - cond: {self: A}

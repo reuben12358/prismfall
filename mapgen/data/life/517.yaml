@@ -1,0 +1,5 @@
+# Who lives on map 517.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PIDOVE, at: [17, 17], does: stands, path: [], face: up, shy: 3, why: "has brought one berry.  It was two, when it set out"}
+- {who: FIDOUGH, at: [17, 20], does: stands, path: [], face: up, shy: 3, why: "owes him from last winter"}
+- {who: SMOLIV, at: [24, 17], does: stands, path: [], face: left, shy: 3, turns: false, why: "put away with the quinces by mistake in the autumn.  Has been too polite to say"}
+- {who: SKWOVET, at: [11, 6], does: walks, path: [[14, 7]], face: left, shy: 3, why: "digging the next one.  There is always a next one"}

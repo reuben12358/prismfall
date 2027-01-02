@@ -1,0 +1,9 @@
+# Who lives on map 586.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BUNEARY, at: [12, 8], does: flies, path: [[16, 12], [17, 15], [13, 18], [7, 16], [6, 12], [6, 9], [10, 8]], face: right, shy: 3, why: "off the ledge, into the gold, round by the steps and off the ledge again.  It's been at it since breakfast"}
+- {who: BUNEARY, at: [11, 9], does: stands, path: [], face: right, shy: 3, why: "next.  Is thinking about it"}
+- {who: BUNEARY, at: [20, 13], does: bolts, path: [], face: up, shy: 2, why: "in up to the ears, and thinks that nobody can see it"}
+- {who: SAWSBUCK_2, at: [26, 13], does: sleeps, path: [], face: left, shy: 3, why: "all you can see from the door is the antlers.  It came down here to shed them and didn't get round to it"}
+- {who: DEERLING_2, at: [18, 17], does: sleeps, path: [], face: left, shy: 3, why: "came down brown, like every Deerling on the Path, lay down in it, and went orange"}
+- {who: DEERLING_2, at: [20, 18], does: grazes, path: [], face: left, shy: 3, why: "the same.  It keeps turning round to look at itself"}
+- {who: DEERLING_3, at: [12, 20], does: stands, path: [], face: right, shy: 3, why: "still brown.  It's only just got here, and it's wondering what they did"}
+- {who: SEWADDLE, at: [23, 16], does: stands, path: [], face: up, shy: 3, why: "hasn't seen a leaf since October, and is sewing as fast as it can go"}

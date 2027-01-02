@@ -1,0 +1,6 @@
+# Who lives on map 553.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PHANTUMP, at: [7, 6], does: stands, path: [], face: right, shy: 3, turns: false, why: "pushing them off.  One for the lightning, two for the king"}
+- {who: PHANTUMP, at: [27, 6], does: stands, path: [], face: left, shy: 3, turns: false, why: "leaning, to hurry it"}
+- {who: SKWOVET, at: [24, 15], does: stands, path: [], face: left, shy: 3, why: "is supposed to stop them"}
+- {who: MAWILE, at: [20, 16], does: walks, path: [[6, 13], [18, 13]], face: left, shy: 3, why: "carries them back up"}
+- {who: HOOTHOOT, at: [22, 9], does: stands, path: [], face: down, shy: 3, why: "has the book, and does the counting"}

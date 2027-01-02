@@ -28,368 +28,295 @@ tileset: 57
 events:
 - type: warp
   name: Portal to Aurelia Air Halls 1
-  at:
-  - 37
-  - 13
-  to:
-    map: 825
-    x: 24
-    y: 51
-    dir: up
+  at: [37, 13]
+  to: {map: 825, x: 24, y: 51, dir: up}
   se: Door enter
 - type: warp
   name: Portal to Aurelia Air Halls 2
-  at:
-  - 38
-  - 13
-  to:
-    map: 825
-    x: 24
-    y: 51
-    dir: up
+  at: [38, 13]
+  to: {map: 825, x: 24, y: 51, dir: up}
   se: Door enter
 - type: warp
   name: Portal to Aurelia Air Halls 3
-  at:
-  - 39
-  - 13
-  to:
-    map: 825
-    x: 24
-    y: 51
-    dir: up
+  at: [39, 13]
+  to: {map: 825, x: 24, y: 51, dir: up}
   se: Door enter
 - type: warp
   name: Aqueduct to Under the Drownings 1
-  at:
-  - 73
-  - 32
-  to:
-    map: 822
-    x: 3
-    y: 30
-    dir: right
+  at: [73, 32]
+  to: {map: 822, x: 3, y: 30, dir: right}
   se: Door exit
 - type: warp
   name: Aqueduct to Under the Drownings 2
-  at:
-  - 73
-  - 33
-  to:
-    map: 822
-    x: 3
-    y: 30
-    dir: right
+  at: [73, 33]
+  to: {map: 822, x: 3, y: 30, dir: right}
   se: Door exit
 - type: warp
   name: Aqueduct to Under the Drownings 3
-  at:
-  - 73
-  - 34
-  to:
-    map: 822
-    x: 3
-    y: 30
-    dir: right
+  at: [73, 34]
+  to: {map: 822, x: 3, y: 30, dir: right}
   se: Door exit
 - type: warp
   name: Aqueduct to Under the Drownings 4
-  at:
-  - 73
-  - 35
-  to:
-    map: 822
-    x: 3
-    y: 30
-    dir: right
+  at: [73, 35]
+  to: {map: 822, x: 3, y: 30, dir: right}
   se: Door exit
 - type: warp
   name: Aqueduct to Under the Drownings 5
-  at:
-  - 73
-  - 36
-  to:
-    map: 822
-    x: 3
-    y: 30
-    dir: right
+  at: [73, 36]
+  to: {map: 822, x: 3, y: 30, dir: right}
   se: Door exit
 - type: event
   name: Sump Docks Dive-Bell Winch
-  at:
-  - 24
-  - 21
+  at: [24, 21]
   pages:
-  - graphic:
-      sprite: SAHAR
-      dir: down
+  - graphic: {sprite: SAHAR, dir: down}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"SAHAR'S BRASS DIVE-BELL WINCH: Thick steel hawser rises toward Underveil's Sump Docks.\"))\nif pbConfirmMessage(_INTL(\"Signal Edda to winch you back up to Underveil - Sump Docks?\"))\n  pbSEPlay(\"Door exit\", 80, 100)\n  pbFadeOutIn do\n    $PokemonGlobal.diving = false if $PokemonGlobal\n    $PokemonGlobal.surfing = false if $PokemonGlobal\n    pbUpdateVehicle if defined?(pbUpdateVehicle)\n    $game_temp.player_new_map_id = 424\n    $game_temp.player_new_x = 23\n    $game_temp.player_new_y = 27\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"
+    - {script: "pbMessage(_INTL(\"SAHAR'S BRASS DIVE-BELL WINCH: Thick steel hawser rises toward Underveil's Sump Docks.\"))\nif pbConfirmMessage(_INTL(\"Signal Edda\
+        \ to winch you back up to Underveil - Sump Docks?\"))\n  pbSEPlay(\"Door exit\", 80, 100)\n  pbFadeOutIn do\n    $PokemonGlobal.diving = false if $PokemonGlobal\n\
+        \    $PokemonGlobal.surfing = false if $PokemonGlobal\n    pbUpdateVehicle if defined?(pbUpdateVehicle)\n    $game_temp.player_new_map_id = 424\n    $game_temp.player_new_x\
+        \ = 23\n    $game_temp.player_new_y = 27\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"}
 - type: event
   name: West Air Bell Rope (S571)
-  at:
-  - 18
-  - 28
+  at: [18, 28]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "if $game_switches[571]\n  pbMessage(_INTL(\"The sunken bronze West Bell tilts at an angle.\"))\n  pbMessage(_INTL(\"Its air pocket has already surged across to the Middle Spire bell!\"))\nelse\n  pbMessage(_INTL(\"A huge sunken bell holds a shimmering dome of trapped air.\"))\n  pbMessage(_INTL(\"A braided brass bell-rope hangs beside the clapper.\"))\n  if pbConfirmMessage(_INTL(\"Pull the sunken bell-rope to tip its air pocket over to the Middle Spire?\"))\n    pbSEPlay(\"Mining reveal\", 90, 80) rescue nil\n    $game_switches[571] = true\n    $game_variables[571] = 30\n    pbMessage(_INTL(\"BOOOONG... A ribbon of bubbles streams across the chasm into the Middle Spire Air Bell!\"))\n    pbMessage(_INTL(\"The 41-step swim is now split cleanly into 20 + 21 steps.\"))\n  end\nend"
+    - {script: "if $game_switches[571]\n  pbMessage(_INTL(\"The sunken bronze West Bell tilts at an angle.\"))\n  pbMessage(_INTL(\"Its air pocket has already surged\
+        \ across to the Middle Spire bell!\"))\nelse\n  pbMessage(_INTL(\"A huge sunken bell holds a shimmering dome of trapped air.\"))\n  pbMessage(_INTL(\"A braided\
+        \ brass bell-rope hangs beside the clapper.\"))\n  if pbConfirmMessage(_INTL(\"Pull the sunken bell-rope to tip its air pocket over to the Middle Spire?\"\
+        ))\n    pbSEPlay(\"Mining reveal\", 90, 80) rescue nil\n    $game_switches[571] = true\n    Prismfall::Breath.fill\n    pbMessage(_INTL(\"BOOOONG... A ribbon\
+        \ of bubbles streams across the chasm into the Middle Spire Air Bell!\"))\n    pbMessage(_INTL(\"The 41-step swim is now split cleanly into 20 + 21 steps.\"\
+        ))\n  end\nend"}
 - type: event
   name: Middle Spire Air Bell
-  at:
-  - 38
-  - 29
+  at: [38, 29]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "if $game_switches[571]\n  $game_variables[571] = 30\n  pbSEPlay(\"Heal party\", 75, 115) rescue nil\n  pbMessage(_INTL(\"You step under the Middle Spire bell's air pocket and fill your lungs (Breath: 30/30)!\"))\nelse\n  pbMessage(_INTL(\"The Middle Spire bell is completely flooded.\"))\n  pbMessage(_INTL(\"Ring the West Bell's rope across the bridge to send its air pocket over here!\"))\nend"
+    - {script: "if $game_switches[571]\n  Prismfall::Breath.fill\n  pbSEPlay(\"Heal party\", 75, 115) rescue nil\n  pbMessage(_INTL(\"You step under the Middle Spire\
+        \ bell's air pocket and fill your lungs.\"))\nelse\n  pbMessage(_INTL(\"The Middle Spire bell is completely flooded.\"))\n  pbMessage(_INTL(\"Ring the West\
+        \ Bell's rope across the bridge to send its air pocket over here!\"))\nend"}
 - type: event
   name: Teach Air Bell (SW Cloister)
-  at:
-  - 16
-  - 47
+  at: [16, 47]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: '$game_variables[571] = 30
+    - {script: 'Prismfall::Breath.fill
 
         pbSEPlay("Heal party", 75, 115) rescue nil
 
-        pbMessage(_INTL("Warm trapped air fills the SW Cloister bell, a 22-step practice dive from the landing."))
+        pbMessage(_INTL("Warm air, trapped in the cloister bell. The west bell is twenty-one steps from here."))
 
-        pbMessage(_INTL("Breath refilled (30/30)!"))
+        pbMessage(_INTL("You fill your lungs."))
 
-        '
+        '}
 - type: event
   name: Air Halls Floodgate Pocket Shaft
-  at:
-  - 39
-  - 46
+  at: [39, 46]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "n = ($game_switches[572] ? 1 : 0) + ($game_switches[573] ? 1 : 0) + ($game_switches[574] ? 1 : 0)\nif n > 0\n  $game_variables[571] = 30\n  pbMessage(_INTL(\"Drained water from above formed #{n}/3 pressurized air pockets down here! Breath full.\"))\n  if pbConfirmMessage(_INTL(\"Swim straight up the open floodgate shaft into Aurelia - Air Halls?\"))\n    pbSEPlay(\"Door enter\", 80, 100)\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 825\n      $game_temp.player_new_x = 24\n      $game_temp.player_new_y = 34\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  end\nelse\n  pbMessage(_INTL(\"A bronze drainage shaft drops down from the Air Halls overhead.\"))\n  pbMessage(_INTL(\"Opening floodgates above will release pressurized air pockets down here.\"))\nend"
+    - {script: "n = ($game_switches[572] ? 1 : 0) + ($game_switches[573] ? 1 : 0) + ($game_switches[574] ? 1 : 0)\nif n > 0\n  Prismfall::Breath.fill\n  pbMessage(_INTL(\"\
+        Drained water from above formed #{n}/3 pressurized air pockets down here! Breath full.\"))\n  if pbConfirmMessage(_INTL(\"Swim straight up the open floodgate\
+        \ shaft into Aurelia - Air Halls?\"))\n    pbSEPlay(\"Door enter\", 80, 100)\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 825\n      $game_temp.player_new_x\
+        \ = 24\n      $game_temp.player_new_y = 34\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  end\nelse\n  pbMessage(_INTL(\"\
+        A bronze drainage shaft drops down from the Air Halls overhead.\"))\n  pbMessage(_INTL(\"Opening floodgates above will release pressurized air pockets down\
+        \ here.\"))\nend"}
 - type: event
   name: 'Mega Stone: GYARADOSITE'
-  at:
-  - 14
-  - 24
+  at: [14, 24]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "if $game_self_switches[[824, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only corroded bronze chains hang inside the flooded bell tower now.\"))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:GYARADOSITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GYARADOSITE, \"Wedged beneath the bronze clapper of Aurelia's flooded bell tower: a shimmering Gyaradosite!\")\n  else\n    pbMessage(_INTL(\"Wedged beneath the bronze clapper of Aurelia's flooded bell tower: a shimmering Gyaradosite!\"))\n    pbReceiveItem(:GYARADOSITE)\n  end\n  if got\n    $game_self_switches[[824, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:GYARADOSITE)\n  $game_self_switches[[824, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only corroded bronze chains hang inside the flooded bell tower now.\"))\nelse\n  pbMessage(_INTL(\"Something crimson-and-indigo gleams in the flooded bell tower base.\"))\n  pbMessage(_INTL(\"\
-        Requires 15 Warden Badges to claim.\"))\nend"
-  - if:
-      selfswitch: A
+    - {script: "if $game_self_switches[[824, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only corroded bronze chains hang inside the flooded bell tower now.\"))\nelsif\
+        \ $player && $player.badge_count >= 15 && !$bag.has?(:GYARADOSITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GYARADOSITE, \"Wedged beneath the\
+        \ bronze clapper of Aurelia's flooded bell tower: a shimmering Gyaradosite!\")\n  else\n    pbMessage(_INTL(\"Wedged beneath the bronze clapper of Aurelia's\
+        \ flooded bell tower: a shimmering Gyaradosite!\"))\n    pbReceiveItem(:GYARADOSITE)\n  end\n  if got\n    $game_self_switches[[824, @event_id, \"A\"]] =\
+        \ true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:GYARADOSITE)\n  $game_self_switches[[824, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
+        \ = true\n  pbMessage(_INTL(\"Only corroded bronze chains hang inside the flooded bell tower now.\"))\nelse\n  pbMessage(_INTL(\"Something crimson-and-indigo\
+        \ gleams in the flooded bell tower base.\"))\n  pbMessage(_INTL(\"Requires 15 Warden Badges to claim.\"))\nend"}
+  - if: {selfswitch: A}
     trigger: action
     through: true
-    commands:
-    - Only corroded bronze chains hang inside the flooded bell tower now.
+    commands: [Only corroded bronze chains hang inside the flooded bell tower now.]
 - type: event
   name: Relicanth Old Gilder
-  at:
-  - 61
-  - 28
+  at: [61, 28]
   pages:
-  - graphic:
-      sprite: Followers/RELICANTH
-      dir: left
+  - graphic: {sprite: Followers/RELICANTH, dir: left}
     trigger: action
     commands:
-    - script: "if $game_switches[726]\n  pbMessage(_INTL(\"Only the snapped golden Gilder chain sways gently against the marble pillar.\"))\nelse\n  pbMessage(_INTL(\"A scar-plated Relicanth is chained by the tail to a gilded Aurelian pillar.\"))\n  pbMessage(_INTL(\"Still alive, three hundred years old.\"))\n  if pbConfirmMessage(_INTL(\"Break the Gilder chain to free Old Gilder?\"))\n    pbSEPlay(\"Mining reveal\", 85, 95) rescue nil\n    pbMessage(_INTL(\"The corroded gold links snap! Old Gilder turns slowly with calm, ancient eyes.\"))\n    pbMessage(_INTL(\"It rises to challenge you!\"))\n    setBattleRule(\"field\", :UNDERWATER)\n    WildBattle.start(:RELICANTH, 81)\n    $game_switches[726] = true\n    $game_map.need_refresh = true\n  end\nend"
-  - if:
-      switch: 726
+    - {script: "if $game_switches[726]\n  pbMessage(_INTL(\"Only the snapped golden Gilder chain sways gently against the marble pillar.\"))\nelse\n  pbMessage(_INTL(\"\
+        A scar-plated Relicanth is chained by the tail to a gilded Aurelian pillar.\"))\n  pbMessage(_INTL(\"Still alive, three hundred years old.\"))\n  if pbConfirmMessage(_INTL(\"\
+        Break the Gilder chain to free Old Gilder?\"))\n    pbSEPlay(\"Mining reveal\", 85, 95) rescue nil\n    pbMessage(_INTL(\"The corroded gold links snap! Old\
+        \ Gilder turns slowly with calm, ancient eyes.\"))\n    pbMessage(_INTL(\"It rises to challenge you!\"))\n    setBattleRule(\"field\", :UNDERWATER)\n    WildBattle.start(:RELICANTH,\
+        \ 81)\n    $game_switches[726] = true\n    $game_map.need_refresh = true\n  end\nend"}
+  - if: {switch: 726}
     trigger: action
     through: true
-    commands:
-    - Only the snapped golden Gilder chain sways gently against the marble pillar.
+    commands: [Only the snapped golden Gilder chain sways gently against the marble pillar.]
 - type: event
   name: Terrace Warden (Gilder Automaton)
-  at:
-  - 38
-  - 15
+  at: [38, 15]
   pages:
-  - graphic:
-      sprite: Followers/GOLURK
-      dir: down
+  - graphic: {sprite: Followers/GOLURK, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[727]\n  pbMessage(_INTL(\"The coral-crusted Golurk kneels silently by the grand portal, its amber lamps dark at last.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[SAHAR,sad]Sahar: Watch out! That Gilder automaton just woke up!\"))\n  pbMessage(_INTL(\"Sahar: Still guarding the palace gate. Three hundred years, and nobody told it.\"))\n  pbMessage(_INTL(\"The towering gilded Golurk steps forward with a booming metallic chord,\"))\n  pbMessage(_INTL(\"bronze joints trailing turquoise silt!\"))\n  setBattleRule(\"field\", :UNDERWATER)\n  if TrainerBattle.start(:GILDER_AUTOMATON, \"Terrace Warden\")\n    $game_switches[727] = true\n    $game_map.need_refresh = true\n    Pokemon.play_cry(:GOLURK, 0, 80, 75) rescue nil\n    pbSEPlay(\"Anim/Earth4\", 80, 80) rescue nil\n    $game_screen.start_shake(4, 5, 14) rescue nil\n    $game_screen.start_flash(Color.new(255, 210, 110, 140), 16) rescue nil\n    pbWait(0.4)\n    pbMessage(_INTL(\"The Terrace Warden kneels slowly on\
-        \ the drowned marble, its golden lamps fading one by one.\"))\n    pbMessage(_INTL(\"The portal to Aurelia's Air Halls stands open!\"))\n  end\nend"
-  - if:
-      switch: 727
+    - {script: "if $game_switches[727]\n  pbMessage(_INTL(\"The coral-crusted Golurk kneels silently by the grand portal, its amber lamps dark at last.\"))\nelse\n\
+        \  pbMessage(_INTL(\"\\\\pf[SAHAR,sad]Sahar: Watch out! That Gilder automaton just woke up!\"))\n  pbMessage(_INTL(\"Sahar: Still guarding the palace gate.\
+        \ Three hundred years, and nobody told it.\"))\n  pbMessage(_INTL(\"The towering gilded Golurk steps forward with a booming metallic chord,\"))\n  pbMessage(_INTL(\"\
+        bronze joints trailing turquoise silt!\"))\n  setBattleRule(\"field\", :UNDERWATER)\n  if TrainerBattle.start(:GILDER_AUTOMATON, \"Terrace Warden\")\n   \
+        \ $game_switches[727] = true\n    $game_map.need_refresh = true\n    Pokemon.play_cry(:GOLURK, 0, 80, 75) rescue nil\n    pbSEPlay(\"Anim/Earth4\", 80, 80)\
+        \ rescue nil\n    $game_screen.start_shake(4, 5, 14) rescue nil\n    $game_screen.start_flash(Color.new(255, 210, 110, 140), 16) rescue nil\n    pbWait(0.4)\n\
+        \    pbMessage(_INTL(\"The Terrace Warden kneels slowly on the drowned marble, its golden lamps fading one by one.\"))\n    pbMessage(_INTL(\"The portal to\
+        \ Aurelia's Air Halls stands open!\"))\n  end\nend"}
+  - if: {switch: 727}
     trigger: action
     through: true
-    commands:
-    - The coral-crusted Gilder Golurk kneels silently beside the portal, its lamps dark.
+    commands: ['The coral-crusted Gilder Golurk kneels silently beside the portal, its lamps dark.']
 - type: event
   name: Amaria (Deliverer Cameo)
-  at:
-  - 60
-  - 49
+  at: [60, 49]
   pages:
-  - graphic:
-      sprite: AMARIA
-      dir: left
+  - graphic: {sprite: AMARIA, dir: left}
     trigger: action
     commands:
-    - script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded gallery lies still. Amaria and Titania have already gone home.\"))\nelsif !$player || $player.badge_count < 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Leave her be. Come back once Underveil's sixteenth badge is behind you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania. This drowned city isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned stone, Amy. You know what still water does to you.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole, prove it against us first.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\"\
-        )\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Good. You didn't buckle when the footing gave. Take this spare vest.\"))\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: You stood your ground longer than most. Catch your breath and come back.\"))\n    end\n  end\nend"
-  - if:
-      switch: 186
+    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded gallery lies still. Amaria and Titania have already gone home.\"))\nelsif !$player || $player.badge_count\
+        \ < 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song.\"))\n  pbMessage(_INTL(\"\\\\\
+        pf[TITANIA,neutral]Titania: Leave her be. Come back once Underveil's sixteenth badge is behind you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria:\
+        \ Listen to the stone, Titania. This drowned city isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned\
+        \ stone, Amy. You know what still water does to you.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole,\
+        \ prove it against us first.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"))\n    setBattleRule(\"field\"\
+        , :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n      $game_switches[186]\
+        \ = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Good. You didn't buckle when the footing gave. Take\
+        \ this spare vest.\"))\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"\
+        ))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n\
+        \    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: You stood your ground longer than most. Catch your breath and come back.\"))\n    end\n\
+        \  end\nend"}
+  - if: {switch: 186}
     trigger: action
     through: true
-    commands:
-    - Only slow ripples remain in the flooded hall where Amaria sang.
+    commands: [Only slow ripples remain in the flooded hall where Amaria sang.]
 - type: event
   name: Deliverer Lapras
-  at:
-  - 61
-  - 49
+  at: [61, 49]
   pages:
-  - graphic:
-      sprite: Followers/LAPRAS
-      dir: left
+  - graphic: {sprite: Followers/LAPRAS, dir: left}
     trigger: action
     commands:
-    - script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded gallery lies still. Amaria and Titania have already gone home.\"))\nelsif !$player || $player.badge_count < 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Leave her be. Come back once Underveil's sixteenth badge is behind you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania. This drowned city isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned stone, Amy. You know what still water does to you.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole, prove it against us first.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\"\
-        )\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Good. You didn't buckle when the footing gave. Take this spare vest.\"))\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: You stood your ground longer than most. Catch your breath and come back.\"))\n    end\n  end\nend"
-  - if:
-      switch: 186
+    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded gallery lies still. Amaria and Titania have already gone home.\"))\nelsif !$player || $player.badge_count\
+        \ < 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song.\"))\n  pbMessage(_INTL(\"\\\\\
+        pf[TITANIA,neutral]Titania: Leave her be. Come back once Underveil's sixteenth badge is behind you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria:\
+        \ Listen to the stone, Titania. This drowned city isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned\
+        \ stone, Amy. You know what still water does to you.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole,\
+        \ prove it against us first.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"))\n    setBattleRule(\"field\"\
+        , :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n      $game_switches[186]\
+        \ = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Good. You didn't buckle when the footing gave. Take\
+        \ this spare vest.\"))\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"\
+        ))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n\
+        \    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: You stood your ground longer than most. Catch your breath and come back.\"))\n    end\n\
+        \  end\nend"}
+  - if: {switch: 186}
     trigger: action
     through: true
-    commands:
-    - Deliverer's gentle wake has faded.
+    commands: [Deliverer's gentle wake has faded.]
 - type: event
   name: Titania (Deliverer Cameo)
-  at:
-  - 58
-  - 49
+  at: [58, 49]
   pages:
-  - graphic:
-      sprite: TITANIA
-      dir: right
+  - graphic: {sprite: TITANIA, dir: right}
     trigger: action
     commands:
-    - script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded gallery lies still. Amaria and Titania have already gone home.\"))\nelsif !$player || $player.badge_count < 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Leave her be. Come back once Underveil's sixteenth badge is behind you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria: Listen to the stone, Titania. This drowned city isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned stone, Amy. You know what still water does to you.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole, prove it against us first.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"))\n    setBattleRule(\"field\", :WATER_SURFACE)\n    setBattleRule(\"canLose\"\
-        )\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n      $game_switches[186] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Good. You didn't buckle when the footing gave. Take this spare vest.\"))\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: You stood your ground longer than most. Catch your breath and come back.\"))\n    end\n  end\nend"
-  - if:
-      switch: 186
+    - {script: "if $game_switches[186]\n  pbMessage(_INTL(\"The flooded gallery lies still. Amaria and Titania have already gone home.\"))\nelsif !$player || $player.badge_count\
+        \ < 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Hear how calm the arches are down here? Even Deliverer likes the song.\"))\n  pbMessage(_INTL(\"\\\\\
+        pf[TITANIA,neutral]Titania: Leave her be. Come back once Underveil's sixteenth badge is behind you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,neutral]Amaria:\
+        \ Listen to the stone, Titania. This drowned city isn't dead. It's waiting.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Stop speaking to drowned\
+        \ stone, Amy. You know what still water does to you.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: ...You there. If you can cross this place whole,\
+        \ prove it against us first.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria & Titania's Double Battle on Water Surface?\"))\n    setBattleRule(\"field\"\
+        , :WATER_SURFACE)\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA, \"Titania\", 1)\n      $game_switches[186]\
+        \ = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: Good. You didn't buckle when the footing gave. Take\
+        \ this spare vest.\"))\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: And take Deliverer's calf with you. She'll carry you out of a flood someday.\"\
+        ))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:MYSTICWATER)\n      pbAddPokemon(:LAPRAS, [65, Prismfall::EventMons.level_floor].max) if defined?(pbAddPokemon)\n\
+        \    else\n      pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: You stood your ground longer than most. Catch your breath and come back.\"))\n    end\n\
+        \  end\nend"}
+  - if: {switch: 186}
     trigger: action
     through: true
-    commands:
-    - A steel-etched groove marks where Titania paced the shallows.
+    commands: [A steel-etched groove marks where Titania paced the shallows.]
 - type: sign
   name: Defaced Gilded Statue
-  at:
-  - 27
-  - 24
+  at: [27, 24]
   post: false
-  commands:
-  - A colossal marble statue of King Aurelius, its face chiselled off three centuries ago.
-  - 'The plinth still reads: "AURELIA: CROWN OF ALL VELMORA."'
+  commands: ['A colossal marble statue of King Aurelius, its face chiselled off three centuries ago.', 'The plinth still reads: "AURELIA: CROWN OF ALL VELMORA."']
 - type: item
   name: Item 824 RelicCrown
-  at:
-  - 22
-  - 47
+  at: [22, 47]
   item: RELICCROWN
 - type: item
   name: Item 824 SplashPlate
-  at:
-  - 68
-  - 28
+  at: [68, 28]
   item: SPLASHPLATE
 - type: item
   name: Relic Old-World Scale
-  at:
-  - 44
-  - 46
+  at: [44, 46]
   item: OLDWORLDSCALE
   hidden: true
   story: relics
 - type: event
   name: Box c16_rid_4 plaque
-  at:
-  - 35
-  - 42
+  at: [35, 42]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box_plaque(:c16_rid_4)
+    - {script: 'pf_box_plaque(:c16_rid_4)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_plaque
-      dir: down
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 16
+      var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
 - type: event
   name: Box c16_rid_4 0
-  at:
-  - 37
-  - 42
+  at: [37, 42]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c16_rid_4, 0)
+    - {script: 'pf_box(:c16_rid_4, 0)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_veil_shrine
-      dir: down
+    graphic: {sprite: pf_veil_shrine, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 16
+      var: [STORY_CHAPTER, 16]
   story: puzzle_boxes
 - type: event
   name: RB Spire-Anchor Dhelmise
-  at:
-  - 64
-  - 48
+  at: [64, 48]
   pages:
-  - graphic:
-      sprite: Followers/DHELMISE
-      dir: down
+  - graphic: {sprite: Followers/DHELMISE, dir: down}
     trigger: action
     step: true
     move: fixed
     commands:
-    - script: Pokemon.play_cry(:DHELMISE, 0) rescue nil
-    - Heavy iron groans against the flooded spires! A massive Dhelmise heaves its anchor-blade toward you!
-    - script: Prismfall::Bosses.wild_battle(:WAVE_C16_DHELMISE)
+    - {script: 'Prismfall::BossStage.meet(get_self, :DHELMISE, 0, :stamp)'}
+    - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C16_DHELMISE)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump:
-            - 0
-            - -1
-          - opacity: 0
-          wait: true
-      - Its ghostly kelp unwinding from the rubble, the Dhelmise drifts silently into the deeper abyss.
-      - script: pfm_set(:wave_c16_dhelmise)
-      - selfswitch:
-        - A
-        - true
-  - cond:
-      self: A
+      - {script: 'Prismfall::BossStage.leave(get_self, :fade)'}
+      - {script: 'pfm_set(:wave_c16_dhelmise)'}
+      - selfswitch: [A, true]
+  - cond: {self: A}
     trigger: action
     through: true
     commands: []

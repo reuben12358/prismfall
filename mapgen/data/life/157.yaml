@@ -1,0 +1,16 @@
+# Who lives on map 157.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WIGLETT, at: [8, 7], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [12, 7], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [16, 7], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [20, 7], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [6, 9], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [10, 9], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [18, 9], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [8, 11], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [12, 11], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [16, 11], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [20, 11], does: bolts, path: [], face: left, shy: 2, why: "nodding, the way the draught goes.  Down like a shot if you come within two steps"}
+- {who: WIGLETT, at: [14, 9], does: bolts, path: [], face: right, shy: 1, why: "facing the wrong way, and knows, and has left it too long"}
+- {who: KRABBY, at: [13, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "has been meaning to catch one since spring"}
+- {who: KRABBY, at: [15, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "is with that one.  Brought a bag"}
+- {who: WOOBAT, at: [22, 9], does: flies, path: [[6, 8], [22, 12]], face: left, shy: 3, why: "is the draught"}

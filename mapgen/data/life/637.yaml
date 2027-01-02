@@ -1,0 +1,7 @@
+# Who lives on map 637.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: CRUSTLE, at: [8, 11], does: stands, path: [], face: left, shy: 3, turns: false, why: "has the new one.  Is checking it all over before it lets go of the old one"}
+- {who: DWEBBLE, at: [12, 12], does: stands, path: [], face: left, shy: 3, turns: false, why: "next.  Has had its eye on that one since it was little"}
+- {who: DWEBBLE, at: [16, 13], does: stands, path: [], face: left, shy: 3, turns: false, why: "third, and its boxes have been packed since Sunday"}
+- {who: DWEBBLE, at: [19, 14], does: stands, path: [], face: left, shy: 3, turns: false, why: "fourth"}
+- {who: DWEBBLE, at: [22, 14], does: stands, path: [], face: left, shy: 3, turns: false, why: "last, and the smallest.  Whatever it gets is going to be a palace"}
+- {who: KLAWF, at: [18, 17], does: stands, path: [], face: up, shy: 3, why: "has never had a stone.  Has come to see if there's anything going"}

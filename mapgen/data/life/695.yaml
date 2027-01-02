@@ -1,0 +1,8 @@
+# Who lives on map 695.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SAWSBUCK, at: [7, 12], does: stands, path: [], face: right, shy: 3, turns: false, why: "at the head.  Has been shot at nine times, and says grace"}
+- {who: LURANTIS, at: [11, 10], does: stands, path: [], face: down, shy: 3, turns: false, why: "is the only one who knows which fork"}
+- {who: TOEDSCOOL, at: [17, 10], does: stands, path: [], face: down, shy: 3, turns: false, why: "has been told not to start"}
+- {who: CAPSAKID, at: [10, 14], does: stands, path: [], face: up, shy: 3, turns: false, why: "has started"}
+- {who: AUDINO, at: [13, 16], does: walks, path: [[24, 16]], face: right, shy: 3, why: "waiting on them.  Wanted to"}
+- {who: KRICKETUNE, at: [12, 8], does: stands, path: [], face: down, shy: 3, turns: false, why: "was asked for something quiet"}
+- {who: APPLIN, at: [18, 12], does: flies, path: [[18, 12]], face: down, shy: 3, turns: false, why: "asleep on the table where the fruit goes.  Nobody's liked to say"}

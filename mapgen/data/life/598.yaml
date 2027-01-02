@@ -1,0 +1,6 @@
+# Who lives on map 598.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAWILE, at: [17, 18], does: stands, path: [], face: up, shy: 3, why: "the one mark's hers.  She's having five minutes, and then she's going to have another go at it"}
+- {who: ORTHWORM, at: [17, 7], does: sleeps, path: [], face: down, shy: 3, why: "came half a mile through rock for the smell of it, went all the way round, and came back to where it had started.  Has a headache"}
+- {who: CUFANT, at: [11, 12], does: stands, path: [], face: right, shy: 3, why: "leaning.  It's been leaning since the spring.  It thinks it felt something"}
+- {who: PHANTUMP, at: [21, 19], does: stands, path: [], face: left, shy: 3, turns: false, why: "has been in.  It won't say"}
+- {who: TADBULB, at: [28, 18], does: stands, path: [], face: left, shy: 3, why: "does the light, for whoever's trying next"}

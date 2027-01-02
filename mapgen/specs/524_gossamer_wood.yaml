@@ -1859,37 +1859,23 @@ events:
   story: event_wave
 - type: event
   name: OA way in Gossamer Wood Fernhole
-  at: [24, 17]
+  at: [28, 29]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Gossamer Wood Fernhole: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 516\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 516\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\
+        \ = 25\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 2]
   story: optional_areas
 - type: event
   name: OA way in Gossamer Wood Grotto
   at: [74, 64]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Gossamer Wood Grotto: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 515\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 515\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 2]
   story: optional_areas
 - type: event
   name: RB Sun-Loom Volcarona
@@ -1900,19 +1886,11 @@ events:
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:VOLCARONA, 0) rescue nil'}
-    - Embers drift through the silk boughs as a towering Volcarona descends, its six wings blazing like lanterns!
+    - {script: 'Prismfall::BossStage.meet(get_self, :VOLCARONA, 0, :rear)'}
     - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C02_VOLCARONA)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
-          wait: true
-      - With a shower of cooling golden scales, the Volcarona rises smoothly above the high canopy.
+      - {script: 'Prismfall::BossStage.leave(get_self, :fly)'}
       - {script: 'pfm_set(:wave_c02_volcarona)'}
       - selfswitch: [A, true]
   - cond: {self: A}

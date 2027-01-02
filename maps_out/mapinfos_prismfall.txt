@@ -39,8 +39,8 @@
 153	150	Pell Playhouse Backstage - The Trap Room
 154	150	Pell Playhouse - Auditorium
 155	149	Saltmere Sea-Cave - Deep Pool
-156	149	Saltmere Tidal Sea-Cave Fernhole
-157	155	Saltmere Sea-Cave Fernhole
+156	149	The Night Landing
+157	155	The Nodding Bed
 160	0	Ebbmouth
 161	160	Ebbmouth Pokémon Center
 162	160	Ebbmouth Mart
@@ -271,11 +271,11 @@
 497	480	Lower Crownhaven - Pilgrims' Quarter
 498	480	Concordance Spire - Exterior
 499	480	Festival Grounds - Court of Eight Pavilions
-515	524	Gossamer Wood Grotto
-516	524	Gossamer Wood Fernhole
-517	521	Windfall Row Hollow
-518	520	Ferrymen's Mile Grotto
-519	521	Windfall Row Burrow
+515	524	The Count
+516	524	Nobody's Wheat
+517	521	The Long Larder
+518	520	Under the Old Well
+519	521	The Barrel Organ
 520	0	The Ferrymen's Mile
 521	0	Windfall Row
 522	521	The Glassed Orchard
@@ -288,34 +288,34 @@
 529	524	Tessa's Woodland Shrine
 530	524	Fernveil
 531	530	Fernveil - Healing Lodge
-532	528	Marram Down Rootway
-533	527	Lacecliff Walk Rootway
-534	528	Marram Down Hollow
-535	544	Brinecut Mine Den
-536	541	Grey Saltings Den
-537	540	Thistledown Lea Hollow
-538	541	Grey Saltings Rootway
-539	540	Thistledown Lea Burrow
+532	528	The Carters' Ovens
+533	527	The Last Word
+534	528	The Understudies
+535	544	The Salt Chapel
+536	541	Twice a Day
+537	540	The Lodgers
+538	541	No Swimming
+539	540	The Feather Bed
 540	0	Thistledown Lea
 541	0	The Grey Saltings
 542	541	The Brinewife's Rest
-543	546	Thistledown Manor Fernhole
+543	546	Until the Curtain Call
 544	540	Brinecut Mine 1F
 545	544	Brinecut Mine B1F
 546	540	Thistledown Manor
 547	546	Thistledown Manor - Attic
 548	540	Cocoonfall Hollow
-549	545	Brinecut Mine Hollow
-550	544	Brinecut Mine Grotto
-551	552	Dyers' Ford Burrow
+549	545	Seven Tubs
+550	544	The Mule Way
+551	552	Out of the Sun
 552	0	The Dyers' Ford
-553	546	Thistledown Manor Grotto
-554	545	Brinecut Mine Fernhole
-555	552	Dyers' Ford Den
-556	566	Spinners' Rise Fernhole
-557	561	Gullcry Cliffs Ice Hole
+553	546	The Thunder Run
+554	545	The Salt Bough
+555	552	Under the Madder
+556	566	The Rubbing Stone
+557	561	The Rest of the Road
 558	565	The Standing Wave
-559	562	Rimewood Burrow
+559	562	The Live Root
 560	0	Frostflat Causeway
 561	0	Gullcry Cliffs
 562	0	The Rimewood
@@ -339,13 +339,13 @@
 580	0	The Reedholms
 581	0	The Icefall Locks
 582	180	Lumen West Gate
-583	577	Frostwick Pass Fernhole
+583	577	The Watch Bath
 584	580	Voltaic Sluiceworks
 585	584	Sluiceworks Turbine Hall
-586	578	Rimewood Path Burrow
-587	581	Icefall Locks Burrow
+586	578	The Last Autumn
+587	581	The Missing Yard
 588	580	Ebb Hollow
-589	580	Reedholms Drift Hollow
+589	580	The Long Slide
 590	0	Brassfall
 591	590	Brassfall Pokémon Center
 592	0	The Icecutters' Haul
@@ -353,9 +353,9 @@
 594	0	Wallshadow Row
 595	0	Coppice Ride
 596	590	Brassfall Union Hall
-597	593	Arc-Lamp Mile Den
-598	585	Sluiceworks Turbine Hall Burrow
-599	584	Voltaic Sluiceworks Burrow
+597	593	Forty Seven
+598	585	The Strongroom
+599	584	The Tailrace
 600	0	The Brass Dunes
 601	0	The Rib Road
 602	594	Candle Down
@@ -363,29 +363,29 @@
 604	600	Static Tunnels
 605	604	Static Tunnels Depths
 606	613	Temple of the Noon Sun
-607	581	Icefall Locks Den
+607	581	The Line
 608	180	The Lowlight (Shattered)
 609	601	The Dry Lantern
 610	0	Copperdune
 611	610	Copperdune Pokémon Center
 612	0	The Crownland Mainline
 613	0	Sunbleach Flats
-614	605	Static Tunnels Rootway
+614	605	Big Sister
 615	604	First Class
 616	600	Lost Property
 617	601	The Gizzard
-618	605	Static Tunnels Den
+618	605	The Turntable
 619	604	The Sandglass
 620	0	The Marrow Road
 621	630	The Leach Canyons
-622	620	Marrow Road Sunken Cellar
-623	621	Leach Canyons Burrow
+622	620	The Granary
+623	621	The Stopper
 624	620	Ossuary of Dunes
 625	624	Ossuary of Dunes - Script Vault
 626	624	The Spoiled Letters
-627	620	Marrow Road Bone Hole
+627	620	The Footprint
 628	620	Sinkfield
-629	621	Leach Canyons Rootway
+629	621	The Paintbox
 630	621	Charwell
 631	630	Charwell Pokémon Center
 632	620	The Kneeling Stones
@@ -393,8 +393,8 @@
 634	630	Wormwood Lea
 635	661	The Ironway Ore-Bridge
 636	624	Ossuary of Dunes Dune Grotto
-637	620	Marrow Road Sand Den
-638	621	Leach Canyons Fernhole
+637	620	Moving Day
+638	621	The Clay Company
 639	640	The Cutters' Sump
 640	220	Leechman's Walk
 641	650	Lake Sallow
@@ -415,7 +415,7 @@
 656	661	Ironway Grotto
 657	663	Petrified Ashwood Sunken Cellar
 658	641	Lantern Isle
-659	664	Cinderhorn Ember Den
+659	664	The Airing Cupboard
 660	243	The Ashmarch
 661	660	The Ironway
 662	670	The Cinderglass Barrens
@@ -425,40 +425,40 @@
 666	665	The Cinderhorn Caldera
 667	665	Cinderhorn Slag Grotto
 668	660	Emberfall
-669	666	Cinderhorn Caldera Brand Den
+669	666	The Favourite
 670	240	Glasswake
 671	670	Glasswake Pokémon Center
 672	260	The Long Drop
 673	670	The Wyrmtongue
 674	662	Cinderglass Barrens Dune Grotto
 675	660	Ashmarch Brand Den
-676	665	Cinderhorn Brand Den
+676	665	The Back Door
 677	682	The Lick
 678	681	Prism Falls Hollow
 679	680	Rootdeep Hollow
 680	690	The Rootdeep
 681	690	Prism Falls
 682	693	The Royal Chase
-683	684	Grudgestone Quarry Drain Den
+683	684	Made Up
 684	692	Grudgestone Quarry
 685	684	Grudgestone Quarry B1F
-686	685	Grudgestone Quarry Sump
-687	684	Grudgestone Quarry Rat Run
+686	685	The Loser's Bench
+687	684	The Big One
 688	692	Echo Coliseum
 689	701	Hoarwood Burrow
 690	680	Lanternroot
 691	690	Lanternroot Pokémon Center
 692	260	The Tailings
 693	280	The Briarway
-694	703	Gossamer Heartwood Burrow
-695	700	Hart's Run Burrow
+694	703	An Inch a Year
+695	700	Second Sitting
 696	701	Hoarwood Rootway
-697	703	Gossamer Heartwood Rootway
+697	703	The Old Lady's Garden
 698	685	Hollow Sanctuary
 699	680	Directorate Black Site
 700	280	The Hart's Run
 701	710	The Hoarwood
-702	700	Hart's Run Fernhole
+702	700	The Hind
 703	525	Gossamer Heartwood
 704	701	Frostfang Pass
 705	704	Frostfang Pass 2F
@@ -509,12 +509,12 @@
 754	753	Glassmere Pokémon Center
 755	340	Widdershins Walk
 756	594	Kingsmead
-757	761	Spinefall Gorge Tomb Cut
-758	760	Obsidian Barrows Dune Grotto
-759	760	Obsidian Barrows Sand Den
+757	761	Lying in State
+758	760	The Other Half
+759	760	The Sandcastle
 760	770	The Obsidian Barrows
 761	360	Spinefall Gorge
-762	761	Spinefall Gorge Glyph Hollow
+762	761	The Skittle Alley
 763	764	Geode Hollow Glyph Hollow
 764	761	Geode Hollow
 765	764	Geode Hollow B1F

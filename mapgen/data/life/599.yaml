@@ -1,0 +1,9 @@
+# Who lives on map 599.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TADBULB, at: [14, 11], does: swims, path: [[11, 11]], face: left, shy: 3, why: "got here last and got the best one, and it's still trying to work out how"}
+- {who: TADBULB, at: [12, 15], does: swims, path: [[11, 15]], face: down, shy: 3, why: "second biggest"}
+- {who: TADBULB, at: [9, 20], does: swims, path: [[9, 19]], face: down, shy: 3, why: "third.  Can touch both sides"}
+- {who: BELLIBOLT, at: [13, 21], does: swims, path: [[13, 22]], face: down, shy: 3, turns: false, why: "has the smallest.  It fitted when he moved in"}
+- {who: TRUBBISH, at: [10, 17], does: grazes, path: [], face: down, shy: 3, why: "is sorting it.  It's been sorting it since 291"}
+- {who: GRIMER, at: [13, 19], does: stands, path: [], face: right, shy: 3, why: "floated down with the last of the water and is still very slightly moving"}
+- {who: HOOTHOOT, at: [16, 3], does: flies, path: [[16, 3]], face: down, shy: 3, why: "liked the noise.  Is waiting for it to come back on"}
+- {who: PHANTUMP, at: [18, 9], does: stands, path: [], face: left, shy: 3, why: "looks at the wheels.  Used to be one of their trees"}

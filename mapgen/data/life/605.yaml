@@ -4,7 +4,7 @@
 - {who: NOSEPASS, at: [17, 25], does: stands, path: [], face: left, shy: 3, why: "the same.  He's turned round twice to make sure"}
 - {who: PROBOPASS, at: [6, 22], does: stands, path: [], face: right, shy: 3, why: "got here first, years ago, and is wearing what's come since"}
 - {who: GOLETT, at: [11, 21], does: stands, path: [], face: right, shy: 3, why: "walking east.  It's been walking east for some time"}
-- {who: KLINK, at: [18, 23], does: walks, path: [[18, 23], [16, 22], [15, 21], [13, 21], [15, 21], [16, 22]], face: left, shy: 3, why: "rolls down towards the wall, thinks better of it, and winds itself back"}
+- {who: KLINK, at: [18, 23], does: walks, path: [[18, 23], [17, 24], [16, 25], [17, 24]], face: left, shy: 3, why: "rolls down towards the wall, thinks better of it, and winds itself back"}
 - {who: MAGNETON, at: [10, 20], does: stands, path: [], face: left, shy: 3, why: "three who'd never met"}
 - {who: MAGNEMITE, at: [7, 19], does: flies, path: [[7, 19]], face: down, shy: 3, why: "on top of the generator, being carried"}
 - {who: BRONZOR, at: [3, 21], does: flies, path: [[3, 21]], face: right, shy: 3, why: "flat to the rock like a plate on a dresser.  It's quite happy"}

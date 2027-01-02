@@ -1,0 +1,5 @@
+# Who lives on map 683.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GRANBULL, at: [13, 10], does: sleeps, path: [], face: left, shy: 3, turns: false, why: "hates everybody.  Sleeps here because of the other one"}
+- {who: GRANBULL, at: [14, 10], does: sleeps, path: [], face: right, shy: 3, turns: false, why: "hates everybody.  The same"}
+- {who: LIEPARD, at: [21, 10], does: stands, path: [], face: left, shy: 3, turns: false, why: "knows who all of them are.  Hasn't said a word, which is the nicest thing it's ever done"}
+- {who: HARIYAMA, at: [5, 11], does: stands, path: [], face: down, shy: 3, turns: false, why: "has brought his down, and lit the candle, and is listening for somebody on the step"}

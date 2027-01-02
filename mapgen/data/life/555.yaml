@@ -1,0 +1,7 @@
+# Who lives on map 555.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SKIDDO, at: [12, 15], does: stands, path: [], face: left, shy: 3, turns: false, why: "has found out you can eat them.  You can tell by her chin"}
+- {who: SKIDDO, at: [11, 12], does: stands, path: [], face: right, shy: 3, why: "hers.  Red to the ears"}
+- {who: SURSKIT, at: [23, 21], does: swims, path: [[26, 21], [26, 19]], face: right, shy: 3, why: "drawing a line on it"}
+- {who: SURSKIT, at: [22, 23], does: swims, path: [[26, 23]], face: right, shy: 3, why: "drawing the other line"}
+- {who: BIDOOF, at: [26, 11], does: stands, path: [], face: right, shy: 3, turns: false, why: "thinks this is wood, and keeps going"}
+- {who: SMOLIV, at: [17, 22], does: stands, path: [], face: left, shy: 3, why: "fell in.  Is waiting to see if it washes out"}

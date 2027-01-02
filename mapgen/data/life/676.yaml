@@ -1,0 +1,8 @@
+# Who lives on map 676.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HEATMOR, at: [13, 20], does: stands, path: [], face: up, shy: 3, turns: false, why: "in as far as its shoulders, with its tongue down the run.  Reckons it's only a matter of time"}
+- {who: HEATMOR, at: [13, 25], does: sleeps, path: [], face: right, shy: 3, why: "came along with it for the dinner.  Said wake me up"}
+- {who: DURANT, at: [13, 13], does: stands, path: [], face: down, shy: 3, turns: false, why: "stands one step further back than the tongue goes, and every so often lets it touch"}
+- {who: DURANT, at: [22, 7], does: walks, path: [[18, 11], [15, 9], [14, 5]], face: left, shy: 3, why: "has the last of her things"}
+- {who: DURANT, at: [16, 11], does: walks, path: [[14, 5]], face: up, shy: 3, why: "has somebody's egg, held very high"}
+- {who: DURANT, at: [6, 16], does: walks, path: [[9, 15], [12, 12], [15, 9], [14, 5]], face: right, shy: 3, why: "is going back for the iron.  Was told to leave it"}
+- {who: DURANT, at: [13, 4], does: stands, path: [], face: right, shy: 3, turns: false, why: "at the back door, counting them out.  It's one short, and it knows which one"}

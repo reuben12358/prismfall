@@ -126,19 +126,11 @@ events:
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:AERODACTYL, 0) rescue nil'}
-    - A piercing cry cuts the mountain wind! A feral Aerodactyl dives straight onto the summit ledge!
+    - {script: 'Prismfall::BossStage.meet(get_self, :AERODACTYL, 0, :rear)'}
     - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C19_AERODACTYL)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
-          wait: true
-      - Riding the fierce ridge gale, the Aerodactyl climbs back into the high clouds above the peak.
+      - {script: 'Prismfall::BossStage.leave(get_self, :fly)'}
       - {script: 'pfm_set(:wave_c19_aerodactyl)'}
       - selfswitch: [A, true]
   - cond: {self: A}

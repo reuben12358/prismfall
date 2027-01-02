@@ -166,18 +166,11 @@ events:
   name: OA way in Voltaic Sluiceworks Burrow
   at: [24, 27]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Voltaic Sluiceworks Burrow: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue\
-        \ nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 599\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 599\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
+        \ = 25\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 4]
   story: optional_areas
 - type: event
   name: RB Sluice-Coil Eelektross
@@ -188,19 +181,11 @@ events:
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:EELEKTROSS, 0) rescue nil'}
-    - Sparks hiss down the rusted conduits! A huge Eelektross coils out of the dark sluiceway!
+    - {script: 'Prismfall::BossStage.meet(get_self, :EELEKTROSS, 0, :rear)'}
     - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C04_EELEKTROSS)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
-          wait: true
-      - Crackling softly, the Eelektross releases the iron grating and glides back into the flooded turbine channel.
+      - {script: 'Prismfall::BossStage.leave(get_self, :dig)'}
       - {script: 'pfm_set(:wave_c04_eelektross)'}
       - selfswitch: [A, true]
   - cond: {self: A}

@@ -1,0 +1,7 @@
+# Who lives on map 539.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SENTRET, at: [12, 11], does: sleeps, path: [], face: right, shy: 3, why: "flat out.  Came in on Tuesday"}
+- {who: BIDOOF, at: [24, 12], does: sleeps, path: [], face: left, shy: 3, why: "asleep with its back to the other one"}
+- {who: BIDOOF, at: [25, 12], does: sleeps, path: [], face: right, shy: 3, why: "asleep with its back to the first"}
+- {who: DODUO, at: [29, 14], does: stands, path: [], face: left, shy: 3, turns: false, why: "one head's asleep.  The other one's furious"}
+- {who: SPEAROW, at: [20, 13], does: sleeps, path: [], face: down, shy: 3, why: "came in to complain about the noise, and there wasn't any"}
+- {who: SUNKERN, at: [18, 21], does: sleeps, path: [], face: down, shy: 3, why: "only going to shut its eyes"}

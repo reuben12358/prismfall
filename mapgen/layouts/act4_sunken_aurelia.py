@@ -824,7 +824,7 @@ def build_824():
             'script': (
                 f'$game_variables[{V_BREATH}] = 30\n'
                 'pbSEPlay("Heal party", 75, 115) rescue nil\n'
-                'pbMessage(_INTL("Warm trapped air fills the SW Cloister bell — a 22-step practice dive from the landing. Breath refilled (30/30)!"))\n'
+                'pbMessage(_INTL("Warm trapped air fills the SW Cloister bell — a 22-step practice dive from the landing. You fill your lungs."))\n'
             ),
         }]}],
     })

@@ -11028,6 +11028,33 @@
     },
     {
       "ch": 7,
+      "kind": "heal",
+      "id": "FULLHEAL",
+      "n": 1,
+      "road": true,
+      "where": "641 Lake Sallow",
+      "gym": false
+    },
+    {
+      "ch": 7,
+      "kind": "heal",
+      "id": "FULLHEAL",
+      "n": 1,
+      "road": true,
+      "where": "641 Lake Sallow",
+      "gym": false
+    },
+    {
+      "ch": 7,
+      "kind": "heal",
+      "id": "FULLHEAL",
+      "n": 1,
+      "road": true,
+      "where": "641 Lake Sallow",
+      "gym": false
+    },
+    {
+      "ch": 7,
       "kind": "use",
       "id": "HEARTSCALE",
       "n": 1,

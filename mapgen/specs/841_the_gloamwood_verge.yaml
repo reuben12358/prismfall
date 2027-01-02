@@ -445,8 +445,8 @@ events:
     move: fixed
   - commands:
     - if: pfm?(:rb_octave8_done)
-      then: ['Chorister (Ribbon): All eight voices sung cleanly across Velmora.', 'Chorister (Ribbon): When the Festival''s over, Crownhaven will want to
-          hear the whole Choir at once.']
+      then: ['Chorister (Ribbon): All eight voices sung cleanly across Velmora.', 'Chorister (Ribbon): When the Festival''s over, Crownhaven will want to hear the
+          whole Choir at once.']
       else:
       - 'Chorister (Ribbon): The eighth voice of the Choir is the gentlest—and the hardest to keep time with.'
       - 'Chorister (Ribbon): Every ribbon answers a heartbeat. Will you dance the final measure with my Sylveon?'
@@ -676,53 +676,32 @@ events:
   story: errands
 - type: event
   name: OA way in Gloamwood Verge Rootway
-  at: [37, 62]
+  at: [39, 45]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Gloamwood Verge Rootway: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 854\n    $game_temp.player_new_x = 15\n    $game_temp.player_new_y = 25\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 854\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
+        \ = 25\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 17]
   story: optional_areas
 - type: event
   name: OA way in Gloamwood Verge Fernhole
   at: [59, 74]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Gloamwood Verge Fernhole: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 858\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 858\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 29\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 17]
   story: optional_areas
 - type: event
   name: OA way in Gloamwood Verge Den
   at: [23, 20]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Gloamwood Verge Den: a root-choked opening in the bank. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n \
-        \ pbFadeOutIn do\n    $game_temp.player_new_map_id = 866\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 21\n    $game_temp.player_new_direction\
-        \ = 8\n    $scene.transfer_player\n  end\nend"}
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 866\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 21\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic: {sprite: pf_oa_elowen, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 17]
   story: optional_areas
 raw: data/raw/841.npy

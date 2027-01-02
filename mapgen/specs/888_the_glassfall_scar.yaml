@@ -141,19 +141,11 @@ events:
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:MILOTIC, 0) rescue nil'}
-    - Prismatic ripples spread across the scarred pool as a luminous Milotic rises to challenge you!
+    - {script: 'Prismfall::BossStage.meet(get_self, :MILOTIC, 0, :still)'}
     - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C19_MILOTIC)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
-          wait: true
-      - Diving smoothly in a trail of silver foam, the Milotic returns to the quiet depths of the Scar.
+      - {script: 'Prismfall::BossStage.leave(get_self, :splash)'}
       - {script: 'pfm_set(:wave_c19_milotic)'}
       - selfswitch: [A, true]
   - cond: {self: A}

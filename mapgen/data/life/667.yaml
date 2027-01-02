@@ -1,0 +1,8 @@
+# Who lives on map 667.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGCARGO, at: [2, 13], does: flies, path: [[3, 12], [2, 14]], face: right, shy: 3, why: "the first bed.  Up to the neck, and thinks it could do with a drop more hot"}
+- {who: SLUGMA, at: [8, 12], does: sleeps, path: [], face: right, shy: 3, why: "the second bed"}
+- {who: SLUGMA, at: [9, 15], does: sleeps, path: [], face: left, shy: 3, why: "the second bed, the other end"}
+- {who: TURTONATOR, at: [13, 13], does: sleeps, path: [], face: down, shy: 3, why: "the third.  Has it every day at this time, and everybody knows"}
+- {who: DRUDDIGON, at: [18, 13], does: sleeps, path: [], face: left, shy: 3, why: "the fourth.  Came up from the quarry with stiff wings, and was told to lie down"}
+- {who: MAGBY, at: [25, 13], does: stands, path: [], face: left, shy: 3, why: "the fifth's got water in it.  It's been dared, and it's got one toe as far as the edge"}
+- {who: GRAVELER, at: [16, 19], does: stands, path: [], face: up, shy: 3, why: "can't feel it, hot or cold.  Comes for the company"}

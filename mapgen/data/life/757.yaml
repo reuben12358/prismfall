@@ -1,0 +1,8 @@
+# Who lives on map 757.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: URSARING, at: [14, 6], does: flies, path: [[14, 6]], face: down, shy: 3, turns: false, why: "asleep till spring.  Picked the slab because it was flat"}
+- {who: SANDSLASH, at: [11, 10], does: stands, path: [], face: down, shy: 3, turns: false, why: "on the left of the steps.  Nobody asked it to"}
+- {who: SANDSLASH, at: [18, 11], does: stands, path: [], face: down, shy: 3, turns: false, why: "on the right of the steps.  Saw the other one doing it"}
+- {who: GOGOAT, at: [14, 13], does: stands, path: [], face: up, shy: 3, why: "bowing.  It's about to do the other knee"}
+- {who: MUDSDALE, at: [12, 15], does: stands, path: [], face: up, shy: 3, why: "next, and it's brought something, and it can't remember which pocket"}
+- {who: LYCANROC, at: [18, 15], does: stands, path: [], face: left, shy: 3, why: "knows that's only the bear from up the gorge.  Has brought something all the same, to be on the safe side"}
+- {who: HIPPOWDON, at: [12, 17], does: sleeps, path: [], face: right, shy: 3, why: "thought it was that kind of a room"}

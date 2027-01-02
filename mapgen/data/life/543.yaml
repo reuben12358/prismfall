@@ -1,0 +1,6 @@
+# Who lives on map 543.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PHANTUMP, at: [15, 9], does: stands, path: [], face: down, shy: 3, turns: false, why: "in the first chair.  Dead since scene two"}
+- {who: PHANTUMP, at: [18, 9], does: stands, path: [], face: left, shy: 3, why: "dead since the duel, and can't stop talking about it"}
+- {who: MAWILE, at: [12, 15], does: stands, path: [], face: up, shy: 3, turns: false, why: "playing patience, with a pack that hasn't got a queen"}
+- {who: KRICKETOT, at: [10, 10], does: stands, path: [], face: up, shy: 3, turns: false, why: "the call-boy.  Has never had to call anybody yet"}
+- {who: HOOTHOOT, at: [10, 7], does: stands, path: [], face: down, shy: 3, why: "keeping an ear out for the applause"}

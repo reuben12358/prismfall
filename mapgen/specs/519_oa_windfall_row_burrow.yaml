@@ -1,13 +1,13 @@
 # 519: Windfall Row Burrow - BESPOKE flagship optional side cave off map 521 (mapgen/layouts/gen_optional_areas.py;
 # Wave 4C Prismfall v2 grotto: 3-row cliffs, asymmetric terrace + stairs, organic pool/Magma, fog/tone; arrival (15,21)).
 id: 519
-name: Windfall Row Burrow
+name: The Barrel Organ
 parent: 521
 bgm: Dungeon - Cave
 map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir}
 field: CAVE
 tone: [-6, 4, -4, 4]
-metadata: {Name: Windfall Row Burrow, Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
+metadata: {Name: "The Barrel Organ", Outdoor: false, ShowArea: true, BattleBack: cave, SnapEdges: true}
 biome: cave
 encounter_step: 25
 fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}
@@ -22,47 +22,38 @@ events:
     move: fixed
     through: true
     commands:
-    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 521\n  $game_temp.player_new_x = 98\n  $game_temp.player_new_y\
-        \ = 8\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    - {script: "pbSEPlay(\"Door exit\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 521\n  $game_temp.player_new_x = 98\n  $game_temp.player_new_y = 7\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
 - type: sign
   name: Windfall Cider Marker
   at: [13, 20]
   post: true
-  text: WINDFALL ROW BURROW — Orchard pickers used to cool late cider casks beside the tidepool when autumn gales blew off the cove.
+  text: WINDFALL ROW CASK CAVE — The late cider cools in here, by the tidepool, when the gales blow off the cove.
 - type: item
-  at: [15, 7]
+  at: [10, 5]
   item: GREATBALL
   name: OA item 1
 - type: item
-  at: [4, 15]
+  at: [22, 17]
   item: SUPERPOTION
   name: OA item 2
 - type: item
-  at: [21, 11]
+  at: [8, 17]
   item: MYSTICWATER
   name: OA item 3
 - type: event
   name: RB Velmoran Kricketune
-  at: [19, 12]
+  at: [16, 13]
   pages:
   - graphic: {sprite: Followers/KRICKETUNE_1, dir: down}
     trigger: action
     step: true
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:KRICKETUNE, 1) rescue nil'}
-    - A brass-shelled Velmoran Kricketune scrapes its forelegs together, filling the burrow with a ringing challenge!
+    - {script: 'Prismfall::BossStage.meet(get_self, :KRICKETUNE, 1, :call)'}
     - {script: 'Prismfall::Bosses.wild_battle(:WAVE_C01_KRICKETUNE)'}
     - if: $game_variables[1] == 1
       then:
-      - move:
-          who: 0
-          route:
-          - through_on
-          - jump: [0, -1]
-          - {opacity: 0}
-          wait: true
-      - Its cadence broken, the Velmoran Kricketune hums a low retreat and slips deeper into the roots.
+      - {script: 'Prismfall::BossStage.leave(get_self, :walk)'}
       - {script: 'pfm_set(:wave_c01_kricketune)'}
       - selfswitch: [A, true]
   - cond: {self: A}

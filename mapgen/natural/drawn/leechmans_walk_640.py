@@ -93,7 +93,7 @@ L('YANMA', 24, 25, 'flies', [(31, 26), (37, 22), (30, 15), (23, 19)], why='hunti
 L('SEVIPER', 38, 25, 'stands', face='right', why='has been staring at the Zangoose since morning'); L('ZANGOOSE', 41, 25, 'stands', face='left', why='has been staring back; two squares of water, and neither will swim')
 L('WHISCASH', 25, 38, 'swims', [(26, 38), (26, 39)], why="eats Gil's bait and then Gil's float")
 L('WOOPER_1', 52, 38, 'swims', [(53, 38), (53, 39), (52, 39)], why="the Clodsire's youngest"); L('WOOPER_1', 49, 39, 'stands', face='right', why='daring itself to jump in'); L('WOOPER_1', 47, 38, 'grazes', why='won\'t leave its mother')
-L('SKUNTANK', 48, 41, 'sleeps', why='lies next to the gland; it smells of home'); L('STUNKY', 46, 42, 'grazes', why='hers'); L('STUNKY', 50, 43, 'bolts', why='hers, the nervous one')
+L('SKUNTANK', 48, 41, 'sleeps', why='lies next to the gland; it smells of home'); L('STUNKY', 47, 43, 'grazes', why='hers'); L('STUNKY', 50, 43, 'bolts', why='hers, the nervous one')
 L('TOEDSCOOL', 52, 22, 'walks', [(48, 22), (48, 27), (46, 27)], why='two in a file, on an errand of their own'); L('TOEDSCOOL', 53, 22, 'walks', [(49, 22), (48, 26), (47, 26)], why='the second in the file')
 L('GULPIN', 72, 23, 'stands', face='right', why='eating the wagon'); L('GULPIN', 76, 25, 'stands', face='left', why='eating the wagon from the other end'); L('SWALOT', 74, 25, 'sleeps', why='has eaten the Mudsdale\'s harness') if 0 else None
 L('CROAGUNK', 67, 44, 'stands', face='up', why="the neighbour's; it's what you get instead of a doorbell"); L('BELLSPROUT', 23, 52, 'grazes', why='drinking'); L('SHROODLE', 9, 36, 'bolts', face='down', why='painting the new timber')

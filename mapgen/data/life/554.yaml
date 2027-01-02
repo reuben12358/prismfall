@@ -1,0 +1,5 @@
+# Who lives on map 554.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PHANTUMP, at: [16, 17], does: swims, path: [[17, 17]], face: down, shy: 3, why: "in it up to the chin, hoping.  It's been four months"}
+- {who: PHANTUMP, at: [14, 20], does: stands, path: [], face: right, shy: 3, turns: false, why: "telling it that it's starting to show.  It isn't"}
+- {who: MAWILE, at: [26, 18], does: stands, path: [], face: up, shy: 3, turns: false, why: "looking at herself in the water.  Both of her"}
+- {who: WOOBAT, at: [24, 10], does: flies, path: [[20, 9], [26, 9]], face: left, shy: 3, why: "lives in the one in the middle"}

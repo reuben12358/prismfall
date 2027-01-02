@@ -22,259 +22,157 @@ tileset: 60
 events:
 - type: warp
   name: Exit to Skybridge Ward 1
-  at:
-  - 9
-  - 24
-  to:
-    map: 324
-    x: 28
-    y: 1
-    dir: down
+  at: [9, 24]
+  to: {map: 324, x: 28, y: 1, dir: down}
   se: Door exit
 - type: warp
   name: Exit to Skybridge Ward 2
-  at:
-  - 10
-  - 24
-  to:
-    map: 324
-    x: 28
-    y: 1
-    dir: down
+  at: [10, 24]
+  to: {map: 324, x: 28, y: 1, dir: down}
   se: Door exit
 - type: warp
   name: Exit to Skybridge Ward 3
-  at:
-  - 11
-  - 24
-  to:
-    map: 324
-    x: 28
-    y: 1
-    dir: down
+  at: [11, 24]
+  to: {map: 324, x: 28, y: 1, dir: down}
   se: Door exit
 - type: warp
   name: Spiral Stair to 2F 1
-  at:
-  - 9
-  - 5
-  to:
-    map: 745
-    x: 16
-    y: 28
-    dir: up
+  at: [9, 5]
+  to: {map: 745, x: 16, y: 28, dir: up}
   se: Door enter
 - type: warp
   name: Spiral Stair to 2F 2
-  at:
-  - 10
-  - 5
-  to:
-    map: 745
-    x: 16
-    y: 28
-    dir: up
+  at: [10, 5]
+  to: {map: 745, x: 16, y: 28, dir: up}
   se: Door enter
 - type: warp
   name: Spiral Stair to 2F 3
-  at:
-  - 11
-  - 5
-  to:
-    map: 745
-    x: 16
-    y: 28
-    dir: up
+  at: [11, 5]
+  to: {map: 745, x: 16, y: 28, dir: up}
   se: Door enter
 - type: trainer
   name: Storm Chaser Nim
-  at:
-  - 11
-  - 16
+  at: [11, 16]
   sprite: trainer_SUPERNERD
   dir: left
   sight: 3
-  trainer:
-  - SUPERNERD
-  - Nim
+  trainer: [SUPERNERD, Nim]
   intro: I rigged copper probes all down this turbine aisle! Let's see how you take live current!
   after: Readings spiked right off the needle! Wait till you hear what's humming in the upper core!
   field: STORMFRONT
 - type: event
   name: Directorate Guard West
-  at:
-  - 5
-  - 19
+  at: [5, 19]
   pages:
-  - graphic:
-      sprite: trainer_WARDGUARD
-      dir: down
+  - graphic: {sprite: trainer_WARDGUARD, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Directorate Guard: Curfew shift on the lower coil bay. Nobody climbs without rubber soles.'
-    - 'Directorate Guard: Honestly, I''m keeping my eyes on my boots.'
+    commands: ['Directorate Guard: Curfew shift on the lower coil bay. Nobody climbs without rubber soles.', 'Directorate Guard: Honestly, I''m keeping my eyes on
+        my boots.']
 - type: event
   name: Directorate Guard East
-  at:
-  - 15
-  - 19
+  at: [15, 19]
   pages:
-  - graphic:
-      sprite: trainer_WARDGUARD
-      dir: down
+  - graphic: {sprite: trainer_WARDGUARD, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Directorate Guard: Hear that thrum through the ceiling?'
-    - 'Directorate Guard: Engineers swear it''s just the capacitors. Sounds heavier than copper.'
+    commands: ['Directorate Guard: Hear that thrum through the ceiling?', 'Directorate Guard: Engineers swear it''s just the capacitors. Sounds heavier than copper.']
 - type: event
   name: Spire Maintenance Medic
-  at:
-  - 8
-  - 21
+  at: [8, 21]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: right
+  - graphic: {sprite: NPC 18, dir: right}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Relay Medic: Wild Magneton chew through rubber boots down here. Need a quick heal?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Relay Medic: Grounded and topped off! Take the north spiral stair up to the catwalks.\"))\nend"
+    - {script: "pbMessage(_INTL(\"Relay Medic: Wild Magneton chew through rubber boots down here. Need a quick heal?\"))\nif pbConfirmMessage(_INTL(\"Restore your\
+        \ party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Relay Medic:\
+        \ Grounded and topped off! Take the north spiral stair up to the catwalks.\"))\nend"}
 - type: event
   name: Lobby Magneton
-  at:
-  - 5
-  - 14
+  at: [5, 14]
   pages:
-  - graphic:
-      sprite: Followers/MAGNETON
-      dir: right
+  - graphic: {sprite: Followers/MAGNETON, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - Magneton hovers by the copper coil, its three magnets clicking in time with the storm!
+    commands: ['Magneton hovers by the copper coil, its three magnets clicking in time with the storm!']
 - type: event
   name: Spire Directory Monitor
-  at:
-  - 13
-  - 12
+  at: [13, 12]
   pages:
   - trigger: action
     through: true
-    commands:
-    - 'STORMWATCH SPIRE: 1F Copper Turbine Lobby. 2F Capacitor Gallery & Core Housing.'
-    - 'ROOF: Relay Crown & Tempest Beacon.'
+    commands: ['STORMWATCH SPIRE: 1F Copper Turbine Lobby. 2F Capacitor Gallery & Core Housing.', 'ROOF: Relay Crown & Tempest Beacon.']
 - type: item
   name: Item 744 Magnet
-  at:
-  - 3
-  - 20
+  at: [3, 20]
   item: MAGNET
 - type: item
   name: Item 744 ThunderStone
-  at:
-  - 17
-  - 20
+  at: [17, 20]
   item: THUNDERSTONE
 - type: item
   name: Hidden 744 CellBattery
-  at:
-  - 7
-  - 6
+  at: [7, 6]
   item: CELLBATTERY
   hidden: true
 - type: event
   name: RB Mila POV Start
-  at:
-  - 10
-  - 22
+  at: [10, 22]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - tone:
-      - 0
-      - 0
-      - 0
-      - 0
-      - 18
-    - wait: 18
+    - tone: [0, 0, 0, 0, 18]
+    - {wait: 18}
     - '\pf[MILA,serious]Mila: Alright... Tessa''s rubbings tucked dry, Gran''s stove pin on my collar. Two flights to the roof switchboard.'
     - '\pf[MILA,happy]Mila: Hear that gale outside, Frosmoth? Feels just like Frostwick''s ridge. Stay sharp—let''s climb!'
-    - selfswitch:
-      - A
-      - true
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - INTERLUDE_ACTIVE
-      - 8
+      var: [INTERLUDE_ACTIVE, 8]
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   story: reboot_ch11
 - type: event
   name: EW static HELIOLISK
-  at:
-  - 4
-  - 11
+  at: [4, 11]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - se: Cries/HELIOLISK
+    - {se: Cries/HELIOLISK}
     - A Heliolisk flattens itself across the Spire flagstones, wide frill flared wide to drink the ozone crackling through the air.
-    - choices:
-      - Approach it.
-      - Leave it be.
+    - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_5))'
           then:
-          - selfswitch:
-            - A
-            - true
+          - selfswitch: [A, true]
       - []
       cancel: 2
     trigger: action
     move: fixed
-    graphic:
-      sprite: Followers/HELIOLISK
-      dir: down
+    graphic: {sprite: Followers/HELIOLISK, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 12
+      var: [STORY_CHAPTER, 12]
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   story: event_wave
 - type: event
   name: OA way in Stormwatch Spire Cable Cut
-  at:
-  - 15
-  - 5
+  at: [15, 5]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
   - commands:
-    - script: "if pbConfirmMessage(_INTL(\"Stormwatch Spire Cable Cut: a cable-cut tunnel mouth. Go in?\"))\n  pbSEPlay(\"Door enter\", 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 736\n    $game_temp.player_new_x = 17\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nend"
-    trigger: action
+    - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 736\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
+        \ = 29\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
     move: fixed
-    graphic:
-      sprite: pf_oa_zenith
-      dir: down
-    cond:
-      var:
-      - STORY_CHAPTER
-      - 12
   story: optional_areas
 raw: data/raw/744.npy

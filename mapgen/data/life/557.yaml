@@ -1,0 +1,6 @@
+# Who lives on map 557.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DELIBIRD, at: [13, 12], does: stands, path: [], face: left, shy: 3, why: "came down with the post.  The road's closed, so it's waiting for it to open.  It's been told it can't be long"}
+- {who: CHATOT, at: [15, 9], does: flies, path: [[15, 9]], face: down, shy: 3, why: "sits on the sign and says what's on it to whoever comes by.  It can't read.  It's heard it read"}
+- {who: EISCUE, at: [10, 20], does: stands, path: [], face: up, shy: 3, why: "on the ice under the edge, looking up at it.  It was there when it came down.  It was standing a yard to the left"}
+- {who: SNOM, at: [20, 8], does: flies, path: [[20, 8]], face: down, shy: 3, why: "was asleep in the pine when it went, and hasn't been told"}
+- {who: KRABBY, at: [5, 19], does: grazes, path: [], face: down, shy: 3, why: "came in with the last tide.  Is waiting for the next one"}

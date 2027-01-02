@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""The ways into the optional areas (design/content/optional_areas.yaml; the caves are gen_optional_areas.py; Claude, 2026-12-20).
+"""The ways into the side caves (design/content/optional_areas.yaml; where and what each one is: mapgen/data/cave_doors.txt; Claude, 2026-12-20, 2027-01-02).
 
-On each host map, "OA way in <area>" (Gemini's portal pattern from story_reboot_extra_puzzles.py) shows from the area's
-chapter on a story-reboot save (STORY_CHAPTER, V102) and, when you choose to go in, sets you down at the cave's arrival
-facing north. The cave's "OA way out" sets you back on the cell below the way in, facing south.
+On each host map, "OA way in <area>" is the black of a real hole in the ground or the rock (natural/cave_doors.py draws it): you walk into it, like any cave, and come out at the cave's arrival facing north.  No badge on the
+grass and no box that asks.  The cave's "OA way out" sets you back on the square below the way in, facing south; this writes that too, so a door that moves takes its way back with it.
 
-    python3 -I layouts/story_zzz_optional_areas.py && python3 -I build.py <the hosts> --no-preview
+    python3 mapgen/natural/cave_doors.py && python3 -I mapgen/layouts/story_zzz_optional_areas.py --maps && python3 -I mapgen/build.py <the hosts and the caves> --no-preview
 """
 import glob
 import os
@@ -20,27 +19,29 @@ from story_reboot_ch1 import S, page, ev
 
 TAG = 'optional_areas'
 SRC = os.path.join(os.path.dirname(SL.HERE), 'design', 'content', 'optional_areas.yaml')
-LOOK = {'Elowen': 'a root-choked opening in the bank', 'Isenmar': 'a frost-rimed crack in the rock',
-        'Zenith': 'a cable-cut tunnel mouth', 'Ossaria': 'a sand-drifted doorway cut into the stone',
-        'Ashkaar': 'a warm, ash-dusted cleft', 'Nadir': 'a grated drain big enough to walk into',
-        'Antumbra': 'a dark hollow that does not reflect your light', 'Crownhaven': 'an old herald\'s stair going down'}
 
 
 def way_in(a):
-    king = next((k for k in LOOK if k in (a.get('kingdom') or '')), 'Elowen')
     ax, ay = a['arrive']
-    rb = ('if pbConfirmMessage(_INTL("%s: %s. Go in?"))\n'
-          '  pbSEPlay("Door enter", 80, 100) rescue nil\n'
-          '  pbFadeOutIn do\n'
-          '    $game_temp.player_new_map_id = %d\n'
-          '    $game_temp.player_new_x = %d\n'
-          '    $game_temp.player_new_y = %d\n'
-          '    $game_temp.player_new_direction = 8\n'
-          '    $scene.transfer_player\n'
-          '  end\n'
-          'end' % (a['name'].replace('"', "'"), LOOK[king], a['id'], ax, ay))
-    return ev('OA way in %s' % a['name'], a['door'], page([]),
-              page([S(rb)], 'pf_oa_' + king.lower(), 'down', cond={'var': ['STORY_CHAPTER', a['chapter']]}))
+    rb = ('pbSEPlay("Door enter", 80, 100) rescue nil\n'
+          'pbFadeOutIn do\n'
+          '  $game_temp.player_new_map_id = %d\n'
+          '  $game_temp.player_new_x = %d\n'
+          '  $game_temp.player_new_y = %d\n'
+          '  $game_temp.player_new_direction = 8\n'
+          '  $scene.transfer_player\n'
+          'end' % (a['id'], ax, ay))
+    return ev('OA way in %s' % a['name'], a['door'], page([S(rb)], trigger='touch'))
+
+
+def way_out(a):
+    """the cave's own way out, back to the square below the door"""
+    f = os.path.join(SL.HERE, 'specs', a['spec']); t = open(f, encoding='utf-8').read(); k = t.index('name: OA way out'); n = t.find('\n- type: ', k); n = len(t) if n < 0 else n; b = t[k:n]
+    flat = re.sub(r'\\\n\s+(\\ )?', lambda m: ' ' if m.group(1) else '', b)                                    # a long line is folded, with a backslash at each end; put it back on one
+    for what, v in (('map_id', a['host']), ('x', a['door'][0]), ('y', a['door'][1] + 1)):
+        flat, c = re.subn(r'(player_new_%s = )\d+' % what, lambda m: m.group(1) + str(v), flat)
+        if c != 1: raise SystemExit('story_zzz_optional_areas: the way out of %d says %s %d times' % (a['id'], what, c))
+    if flat != b: open(f, 'w', encoding='utf-8').write(t[:k] + flat + t[n:])
 
 
 def stale():
@@ -59,13 +60,13 @@ def main():
     by = {}
     for a in areas:
         if not a.get('arrive'): raise SystemExit('story_zzz_optional_areas: %d has no arrival yet (run gen_optional_areas.py)' % a['id'])
-        by.setdefault((a['host'], a['host_spec']), []).append(way_in(a))
+        by.setdefault((a['host'], a['host_spec']), []).append(way_in(a)); way_out(a)
     for key in stale():
         by.setdefault(key, [])
     for (mid, spec), out in sorted(by.items()):
         SL.patch(spec, mid, out, tag=TAG)
     print('story_zzz_optional_areas: %d ways in on %d maps' % (len(areas), sum(1 for v in by.values() if v)))
-    if '--maps' in sys.argv: print(' '.join(str(m) for m, _ in sorted(by)))
+    if '--maps' in sys.argv: print(' '.join(str(m) for m in sorted({m for m, _ in by} | {a['id'] for a in areas})))
 
 
 if __name__ == '__main__':
