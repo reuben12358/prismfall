@@ -21,137 +21,214 @@ raw: data/raw/194.npy
 tileset: 60
 events:
 - type: door
-  at: [24, 8]
-  gfx: ['', 0, 2]
+  at:
+  - 24
+  - 8
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Zenith Council Hall
   link: LC_COUNCIL
 - type: sign
   name: House plaque 1_0
-  at: [10, 8]
+  at:
+  - 10
+  - 8
   post: false
-  text: 'A brass crest: HOUSE STRADE — FOUNDING HOUSE OF ZENITH. "Tolerance in Steel."'
+  text: 'A brass crest: HOUSE STRADE: FOUNDING HOUSE OF ZENITH. "Tolerance in Steel."'
 - type: sign
   name: House plaque 2_0
   at: [35, 8]
   post: false
-  text: 'A brass crest: HOUSE HALCYON — FOUNDING HOUSE OF ZENITH. "First Light of the Plateau."'
+  text: 'A brass crest: HOUSE HALCYON: FOUNDING HOUSE OF ZENITH. "First Light of the Plateau."'
 - type: sign
   name: House plaque 2_1
-  at: [41, 8]
+  at:
+  - 41
+  - 8
   post: false
-  text: 'A brass crest: HOUSE CALDER — FOUNDING HOUSE OF ZENITH. "Current and Wire."'
+  text: 'A brass crest: HOUSE CALDER: FOUNDING HOUSE OF ZENITH. "Current and Wire."'
 - type: sign
   name: House plaque 3_0
-  at: [9, 23]
+  at:
+  - 9
+  - 23
   post: false
-  text: 'A brass crest: HOUSE CALDER — FOUNDING HOUSE OF ZENITH. "Current and Wire."'
+  text: 'A brass crest: HOUSE CALDER: FOUNDING HOUSE OF ZENITH. "Current and Wire."'
 - type: sign
   name: House plaque 4_0
-  at: [38, 23]
+  at:
+  - 38
+  - 23
   post: false
-  text: 'A brass crest: HOUSE VANCE — FOUNDING HOUSE OF ZENITH. "By Charter of AF 118."'
+  text: 'A brass crest: HOUSE VANCE: FOUNDING HOUSE OF ZENITH. "By Charter of AF 118."'
 - type: sign
   name: House plaque 4_1
-  at: [45, 23]
+  at:
+  - 45
+  - 23
   post: false
   text: Locked. Inside, velvet curtains are drawn for the Tenth Year Council session.
 - type: sign
   name: House plaque 5_0
-  at: [39, 32]
+  at:
+  - 39
+  - 32
   post: false
   text: Locked. Inside, velvet curtains are drawn for the Tenth Year Council session.
 - type: sign
   name: House plaque 5_1
-  at: [45, 32]
+  at:
+  - 45
+  - 32
   post: false
-  text: 'A brass crest: HOUSE SALLOW — FOUNDING HOUSE OF ZENITH. "Wind and Ledger."'
+  text: 'A brass crest: HOUSE SALLOW: FOUNDING HOUSE OF ZENITH. "Wind and Ledger."'
 - type: warp
   name: To Concourse (22)
-  at: [22, 39]
-  to: {map: 180, x: 47, y: 8, dir: down}
+  at:
+  - 22
+  - 39
+  to:
+    map: 180
+    x: 47
+    y: 8
+    dir: down
 - type: warp
   name: To Concourse (23)
-  at: [23, 39]
-  to: {map: 180, x: 47, y: 8, dir: down}
+  at:
+  - 23
+  - 39
+  to:
+    map: 180
+    x: 47
+    y: 8
+    dir: down
 - type: warp
   name: To Concourse (24)
-  at: [24, 39]
-  to: {map: 180, x: 47, y: 8, dir: down}
+  at:
+  - 24
+  - 39
+  to:
+    map: 180
+    x: 47
+    y: 8
+    dir: down
 - type: warp
   name: To Concourse (25)
-  at: [25, 39]
-  to: {map: 180, x: 47, y: 8, dir: down}
+  at:
+  - 25
+  - 39
+  to:
+    map: 180
+    x: 47
+    y: 8
+    dir: down
 - type: warp
   name: To Concourse (26)
-  at: [26, 39]
-  to: {map: 180, x: 47, y: 8, dir: down}
+  at:
+  - 26
+  - 39
+  to:
+    map: 180
+    x: 47
+    y: 8
+    dir: down
 - type: npc
   name: Council Guard W
-  at: [21, 10]
+  at:
+  - 21
+  - 10
   sprite: trainer_MERIDIAN_DIRECTORATE
   dir: down
   text: 'Directorate Guard: Zenith Council Hall. Sessions of the Six Founding Houses are held under Director Orin Vey.'
 - type: npc
   name: Council Guard E
-  at: [27, 10]
+  at:
+  - 27
+  - 10
   sprite: trainer_MERIDIAN_DIRECTORATE
   dir: down
   text: 'Directorate Guard: Keep to the marble walkways. The marble balustrades were polished this morning for the Tenth Year.'
 - type: npc
   name: Council Clerk
-  at: [20, 26]
+  at:
+  - 20
+  - 26
   sprite: NPC 14
   dir: right
   text: 'Council Clerk: Six Founding Houses, six votes — and the Directorate holds the tie-breaker. That is how Mandate politics work.'
 - type: npc
   name: House Sallow Steward
-  at: [12, 25]
+  at:
+  - 12
+  - 25
   sprite: NPC 21
   dir: down
   text: 'Steward: Councillor Sallow''s airships built half this ward before the Directorate ever strung a wire. Remember that when you hear his speeches.'
 - type: npc
   name: Aristocrat Gentleman
-  at: [15, 31]
+  at:
+  - 15
+  - 31
   sprite: trainer_GENTLEMAN
   dir: right
   text: 'Gentleman: Up here on the plateau crown the air is crisp and the lamps never dim. One barely hears the trams below.'
 - type: npc
   name: Aristocrat Lady
-  at: [33, 30]
+  at:
+  - 33
+  - 30
   sprite: trainer_LADY
   dir: left
   text: 'Lady: The Founders'' Orrery turns once every ten years to the minute — or so the brochure insists.'
 - type: sign
   name: Founders' Orrery
-  at: [24, 27]
+  at:
+  - 24
+  - 27
   post: false
-  text: THE FOUNDERS' ORRERY — CAST IN BRONZE, AF 118. Six rings for the Founding Houses of Zenith, turning slowly above the plateau.
+  commands:
+  - THE FOUNDERS' ORRERY, CAST IN BRONZE, AF 118.
+  - Six rings for the Founding Houses of Zenith, turning slowly above the plateau.
 - type: sign
   name: Council Ward Notice
-  at: [28, 36]
+  at:
+  - 28
+  - 36
   post: false
-  text: 'COUNCIL WARD — CROWN OF LUMEN CITY. North: Zenith Council Hall. South Steps: The Concourse.'
+  text: 'COUNCIL WARD: CROWN OF LUMEN CITY. North: Zenith Council Hall. South: The Concourse.'
 - type: sign
   name: West Plateau Overlook
-  at: [5, 25]
+  at:
+  - 5
+  - 25
   post: false
   text: Far below the marble rail, Nadir's orange lamps smoulder through evening haze.
 - type: item
   name: Item
-  at: [43, 35]
+  at:
+  - 43
+  - 35
   item: FULLHEAL
 - type: event
   name: 'Quest: The Laureate''s Prize'
-  at: [22, 18]
+  at:
+  - 22
+  - 18
   pages:
-  - graphic: {sprite: NPC 14, dir: down}
+  - graphic:
+      sprite: NPC 14
+      dir: down
     trigger: action
     move: fixed
     commands:
-    - {script: 'pf_trial_talk(:TRIAL_ZE_LAUREATE)'}
+    - script: pf_trial_talk(:TRIAL_ZE_LAUREATE)
 - type: event
   name: EW Council Messenger
-  at: [19, 22]
+  at:
+  - 19
+  - 22
   pages:
   - commands: []
     trigger: action
@@ -161,37 +238,51 @@ events:
     - 'Council Messenger: It''s burning through grid-tiles from sheer boredom. Give it a real horizon to gallop?'
     - if: Prismfall::EventMons.cost_paid?(:EW_C04_GIFT_1)
       then: []
-      else: ['Council Messenger: Too proud to run messages for a slow trainer. Let it test your team''s pace in a bout first.']
+      else:
+      - 'Council Messenger: Too proud to run messages for a slow trainer. Let it test your team''s pace in a bout first.'
     - if: pf_event_ready(:EW_C04_GIFT_1)
       then:
-      - choices: [Take it., Not now.]
+      - choices:
+        - Take it.
+        - Not now.
         branches:
         - - if: pf_event_gift(:EW_C04_GIFT_1)
             then:
             - 'Council Messenger: Let it stretch its legs on open road—cooped-up Blitzle spark the floorboards.'
-            - selfswitch: [A, true]
-        - ['Council Messenger: Right, back to pacing the marble lobby at forty miles an hour.']
+            - selfswitch:
+              - A
+              - true
+        - - 'Council Messenger: Right, back to pacing the marble lobby at forty miles an hour.'
         cancel: 2
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_COOLTRAINER_M, dir: down}
+    graphic:
+      sprite: trainer_COOLTRAINER_M
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 4]
-  - commands: ['Council Messenger: Memos arrive ten minutes later now, and somehow nobody''s hair is standing on end.']
+      var:
+      - STORY_CHAPTER
+      - 4
+  - commands:
+    - 'Council Messenger: Memos arrive ten minutes later now, and somehow nobody''s hair is standing on end.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_COOLTRAINER_M, dir: down}
-    cond: {self: A}
+    graphic:
+      sprite: trainer_COOLTRAINER_M
+      dir: down
+    cond:
+      self: A
   story: event_wave
 - type: event
   name: The Assessor (Beauty Contest)
-  at: [31, 17]
+  at:
+  - 31
+  - 17
   pages:
-  - graphic: {sprite: trainer_GENTLEMAN, dir: down}
+  - graphic:
+      sprite: trainer_GENTLEMAN
+      dir: down
     trigger: action
     move: fixed
     commands:
-    - {script: "if defined?(Prismfall::Trials::Script) && $player && $player.badge_count >= 12\n  Prismfall::Trials::Script.run_scene(:ZE_BEAUTY_CONTEST, :talk)\n\
-        else\n  pbMessage(_INTL(\"The Assessor: We convene the Salon of the Balance here in Council Ward: zero to a hundred, four seats, four fifths of the mean.\
-        \ Pure poise under pressure.\"))\n  pbMessage(_INTL(\"The Assessor: Return once your Badge Case holds twelve seals, traveller. The table keeps a seat warm\
-        \ for anyone who survives that long.\"))\nend"}
+    - script: "if defined?(Prismfall::Trials::Script) && $player && $player.badge_count >= 12\n  Prismfall::Trials::Script.run_scene(:ZE_BEAUTY_CONTEST, :talk)\nelse\n  pbMessage(_INTL(\"The Assessor: We convene the Salon of the Balance here in Council Ward.\"))\n  pbMessage(_INTL(\"The Assessor: Zero to a hundred, four seats, four fifths of the mean. Pure poise.\"))\n  pbMessage(_INTL(\"The Assessor: Return once your Badge Case holds twelve seals, traveller.\"))\n  pbMessage(_INTL(\"The Assessor: The table keeps a seat warm for anyone who lasts that long.\"))\nend"

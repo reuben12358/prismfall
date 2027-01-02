@@ -116,12 +116,15 @@ def build_170():
             {'cond': {'switch': TL.S_PRACTICE_GATE}, 'graphic': {'tile': P1('cv_lever_r')},
              'commands': [{'script': 'pfp_flip(%d)' % TL.S_PRACTICE_GATE}, {'se': 'Strength push'}, "The lock gate swings open."]}]},
         {'type': 'npc', 'name': 'Lock-keeper', 'at': [17, 15], 'sprite': 'NPC 25', 'dir': 'down', 'commands': [
-            "Lock-keeper: Water lifts what floats. Current takes what's loose. A gate stops what's drifting. That's the whole job, kid; the rest is overtime.",
-            "Lock-keeper: Raise the water and the raft goes inland. Drop it and the chain winds her home. Same in the basins, only bigger."]},
+            "Lock-keeper: Water lifts what floats. Current takes what's loose. A gate stops what's drifting.",
+            "Lock-keeper: That's the whole job, kid; the rest is overtime.",
+            "Lock-keeper: Raise the water and the raft goes inland. Drop it and the chain winds her home.",
+            "Lock-keeper: Same in the basins, only bigger."]},
         trainer((7, 15), 'FISHERMAN', 'Gunnar', 'right', "Mind the locks! And my line!", "Marisol learned to swim in these basins."),
         HK.apprentice('Tove', 'NPC 13', 20, 13, 'g3_practice', "Ma says I'm the lock-keeper's kid, so I know where the raft goes. Want help?"),
-        {'type': 'sign', 'name': 'Union board', 'at': [5, 12], 'post': False, 'text':
-         "EBBMOUTH DOCKERS' UNION, LOCAL 3. TIDELOCK GYM. WARDEN: M. REYES. NO SWIMMING IN THE LOCKS DURING A CHANGE OF WATER."},
+        {'type': 'sign', 'name': 'Union board', 'at': [5, 12], 'post': False, 'commands': [
+            "EBBMOUTH DOCKERS' UNION, LOCAL 3. TIDELOCK GYM. WARDEN: M. REYES.",
+            "NO SWIMMING IN THE LOCKS DURING A CHANGE OF WATER."]},
     ]
     for s, x in TL.PRACTICE_SLOTS.items():
         for i, y in enumerate((9, 10, 11)):
@@ -504,7 +507,7 @@ def build_174():
            {'script': 'Prismfall.award_badge(pfm_gym(:LEADER_MARISOL))'}, {'script': 'pbReceiveItem(:TM03)'},
            "Marisol Reyes: Water Pulse. It hits like a wave and leaves them dizzy.",
            "Later, over smoked eel on the quay:",
-           "Marisol Reyes: Meridian pays my people. Meridian's killing my river. Pick one, kid, I dare you.",
+           "Marisol Reyes: The Directorate pays my people, and it's killing my river. Pick one, kid, I dare you.",
            {'selfswitch': ['A', True]}]
     E += [
         {'type': 'warp', 'name': 'Back to the Basins', 'at': [10, 18], 'to': {'map': 173, 'x': 14, 'y': 4, 'dir': 'down'}, 'se': 'Door exit'},
@@ -515,8 +518,9 @@ def build_174():
                 {'if': 'Prismfall.gym_battle(pfm_gym(:LEADER_MARISOL), double: false)', 'then': win}]},
             {'cond': {'self': 'A'}, 'graphic': {'sprite': 'trainer_SWIMMER_F', 'dir': 'down'},
              'commands': ["Marisol Reyes: Go on. The river's still running. For now."]}]},
-        {'type': 'sign', 'name': 'Intake', 'at': [3, 5], 'post': False, 'text':
-         "A brass Directorate regulator bolted into the old lock wall. It hums faintly, holding the channel water eerily still."},
+        {'type': 'sign', 'name': 'Intake', 'at': [3, 5], 'post': False, 'commands': [
+            "A brass Directorate regulator bolted into the old lock wall.",
+            "It hums faintly, holding the channel water eerily still."]},
     ]
     m.keep_clear |= ({(10, y) for y in range(9, 19)}
                      | {(9, 9), (11, 9), (9, 10), (11, 10), (9, 11), (11, 11), (9, 12), (11, 12),

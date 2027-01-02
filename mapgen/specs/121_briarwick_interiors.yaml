@@ -2580,8 +2580,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("ACCORD BROADCAST — Briarwick Loomhouse Quarter: Silk harvest weaving underway. Warden Tamsin
-        welcomes Accord challengers at the Loomhouse."))'
+    - script: |-
+        pbMessage(_INTL("ACCORD BROADCAST: Briarwick Loomhouse Quarter. Silk harvest weaving is underway."))
+        pbMessage(_INTL("Warden Tamsin welcomes Accord challengers at the Loomhouse."))
 - type: event
   name: Wardens Circular Board
   at:
@@ -2590,8 +2591,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Briarwick Post: Check the Gale Post writing desk by the west bay for
-        dispatches from Tidewatch Station!"))'
+    - script: |-
+        pbMessage(_INTL("WARDENS' CIRCULAR: Briarwick Post. Check the Gale Post desk by the west bay."))
+        pbMessage(_INTL("Fresh dispatches from Tidewatch Station arrive there!"))
 - type: event
   name: Guest Rest Bench
   at:
@@ -2618,8 +2620,8 @@ events:
   name: Trainer
   pages:
   - commands:
-    - 'Trainer: The gym''s all webs. Step on the wrong one and it throws you into the net. Tamsin apologises to you all the
-      way down.'
+    - 'Trainer: The gym''s all webs. Step on the wrong one and it throws you into the net.'
+    - 'Trainer: Tamsin apologises to you all the way down.'
     trigger: action
     move: fixed
     graphic:
@@ -2648,8 +2650,8 @@ events:
     - if: $game_switches[@@CH2_MATRIARCH_DONE] && pfm?(:ch2_close) && !pfm?(:gale2)
       then:
       - GALE POST. A letter is waiting.
-      - '"Heard about the Hollow. Lecture Two enclosed. It is nine pages. Page nine says I''m proud of you. Do not skip to
-        page nine. — I.L."'
+      - '"Heard about Cocoonfall. Lecture Two enclosed. It is nine pages."'
+      - '"Page nine says I''m proud of you. Do not skip to page nine. Signed, I.L."'
       - script: pfm_set(:gale2)
       - var:
         - STORY_CHAPTER
@@ -2658,13 +2660,14 @@ events:
       - if: '!pfm?(:gale1)'
         then:
         - GALE POST. A letter is waiting.
-        - '"Lecture Two is drafted. Do not make me send it. Eat something. — I.L."'
+        - '"Lecture Two is drafted. Do not make me send it. Eat something. Signed, I.L."'
         - script: pfm_item(:POTION, 2)
         - script: pfm_item(:KELPTEABAG, 1, "Kelp Tea Bag")
         - You could throw it away. You don't.
         - script: pfm_set(:gale1)
         else:
-        - GALE POST. Write to Tidewatch Station, Ferrow's Landing. Larch reads every letter twice and answers half.
+        - 'GALE POST: Write to Tidewatch Station, Ferrow''s Landing.'
+        - Larch reads every letter twice and answers half.
     trigger: action
     move: fixed
   at:
@@ -3995,8 +3998,8 @@ events:
   - commands:
     - if: $game_switches[@@CH2_MATRIARCH_DONE] && pfm?(:ledger_read) && !pfm?(:hett_reward)
       then:
-      - 'Hett: From the guild''s teaching chest. Old Mother Loom would''ve wanted a stranger to have it. She never trusted
-        us with it.'
+      - 'Hett: From the guild''s teaching chest. Old Mother Loom would''ve wanted a stranger to have it.'
+      - 'Hett: She never trusted us with it.'
       - script: pfm_money(2000)
       - script: pfm_item(:BIGROOT, 1, "Big Root")
       - script: pfm_set(:hett_reward)
@@ -4004,26 +4007,27 @@ events:
       else:
       - if: pfm_gym_won?(:LEADER_TAMSIN)
         then:
-        - 'Hett: She signed WHAT? Alone? ...Poor fool child. Her gran would''ve made the whole village sign it with her, and
-          then it''d be all our fault. That''s what a guild''s FOR.'
+        - 'Hett: She signed WHAT? Alone? ...Poor fool child.'
+        - 'Hett: Her gran would''ve made the whole village sign it with her. That''s what a guild''s FOR.'
         else:
         - if: pfm?(:ledger_read) && !pfm?(:ledger_told)
           then:
-          - 'Hett: ...Alone. She signed it alone. Don''t say anything yet. Let me think how to say it kindly. I''m out of
-            practice.'
+          - 'Hett: ...Alone. She signed it alone. Don''t say anything yet.'
+          - 'Hett: Let me think how to say it kindly. I''m out of practice.'
           - script: pfm_set(:ledger_told)
           else:
           - if: pfm?(:hett_talked) && !pfm_quest?(:locked_ledger)
             then:
-            - 'Hett: You''re a stranger, so you can do what I can''t. The guild ledger''s in the Warden''s loft and it''s
-              locked. Old Mother Loom kept the key in the gym. "Where the first thread starts," she used to say.'
+            - 'Hett: You''re a stranger, so you can do what I can''t. The guild ledger''s locked in the loft.'
+            - 'Hett: Old Mother Loom kept the key in the gym. "Where the first thread starts," she used to say.'
             - script: pfm_quest(:locked_ledger, "The Locked Ledger", "Find the ledger key in the Loomhouse.")
             else:
             - if: pfm_quest?(:locked_ledger)
               then:
               - 'Hett: Where the first thread starts. In the Loomhouse. Mind the planks.'
               else:
-              - 'Hett: Old Mother Loom ran this guild forty years and never once missed a moth-count. The girl''s missed three.'
+              - 'Hett: Old Mother Loom ran this guild forty years and never once missed a moth-count.'
+              - 'Hett: The girl''s missed three.'
               - 'Hett: I''m not saying she''s hiding something. I''m saying the ledger''s locked and it never used to be.'
               - script: pfm_set(:hett_talked)
     trigger: action
@@ -4038,7 +4042,8 @@ events:
   name: Apprentice (guild)
   pages:
   - commands:
-    - The loft is the Warden's. We're not to go up. I go up to look at the moths' tally board. Don't tell Hett.
+    - The loft is the Warden's. We're not to go up.
+    - I still sneak up to look at the moths' tally board. Don't tell Hett.
     trigger: action
     move: fixed
     graphic:
@@ -4050,16 +4055,18 @@ events:
 - type: sign
   name: Moth tally board
   post: false
-  text: A board of chalk tallies — silk-moth broods fled from the east canopy. Fourteen strokes today, and then the chalk
-    snapped.
+  commands:
+  - 'A board of chalk tallies: silk-moth broods fled from the east canopy.'
+  - Fourteen strokes today, and then the chalk snapped.
   at:
   - 4
   - 5
 - type: sign
   name: Silk bolts
   post: false
-  text: Bolts of Briarwick silk, every shade of green. None of them has ever tangled. Somebody has labelled one "THE QUEEN'S
-    (UNPAID)".
+  commands:
+  - Bolts of Briarwick silk, every shade of green. None of them has ever tangled.
+  - Somebody has labelled one "THE QUEEN'S (UNPAID)".
   at:
   - 3
   - 11
@@ -4080,14 +4087,14 @@ events:
   - commands:
     - if: pfm?(:ledger_read)
       then:
-      - 'The last page: "Ecological Directorate — Canopy Survey Permit, Sector 15: ₽400,000 grant. Signed, T. Loom, Warden."
-        The line for "Guild witnesses" is blank.'
+      - 'The last page: "Ecological Directorate. Canopy Survey Permit, Sector 15: ₽400,000 grant."'
+      - '"Signed, T. Loom, Warden." The line for "Guild witnesses" is blank.'
       else:
       - if: pfm_has?(:LEDGERKEY)
         then:
         - The brass key turns.
-        - 'LEDGER, last page: "Ecological Directorate — Canopy Survey Permit, Sector 15: ₽400,000 grant. Signed, T. Loom,
-          Warden."'
+        - 'LEDGER, last page: "Ecological Directorate. Canopy Survey Permit, Sector 15: ₽400,000 grant."'
+        - '"Signed, T. Loom, Warden."'
         - One signature. The line for "Guild witnesses" is blank.
         - script: pfm_set(:ledger_read)
         else:
@@ -4272,8 +4279,8 @@ events:
   name: Retired Weaver
   pages:
   - commands:
-    - 'Retired Weaver: I wove Old Mother Loom''s shroud. She''d picked the pattern at thirty. "Plan ahead," she said. Tamsin
-      plans ahead too. She plans for everything to go wrong.'
+    - 'Retired Weaver: I wove Old Mother Loom''s shroud. She''d picked the pattern at thirty. "Plan ahead," she said.'
+    - 'Retired Weaver: Tamsin plans ahead too. She plans for everything to go wrong.'
     trigger: action
     move: fixed
     graphic:
@@ -4285,23 +4292,27 @@ events:
 - type: sign
   name: Bookshelf
   post: false
-  text: '"A Child''s Pageant of the Loyal Three." The last page, where the Ogre is driven out, has been torn away. Someone
-    has drawn the Ogre a little house instead.'
+  commands:
+  - '"A Child''s Pageant of the Loyal Three." The page where the Ogre is driven out was torn away.'
+  - Someone has drawn the Ogre a little house instead.
   at:
   - 9
   - 5
 - type: sign
   name: Loom
   post: false
-  text: A narrow tape loom, threaded with a shroud pattern half a century old. Nobody has woven on it since spring.
+  commands:
+  - A narrow tape loom, threaded with a shroud pattern half a century old.
+  - Nobody has woven on it since spring.
   at:
   - 3
   - 8
 - type: sign
   name: Chapel mural
   post: false
-  text: Eighteen colored stones falling from a white sky into green land. Above them, a silver crown with one clear stone.
-    The stone is whole.
+  commands:
+  - Eighteen colored stones falling from a white sky into green land.
+  - Above them sits a silver crown with one clear stone. The stone is whole.
   at:
   - 29
   - 5
@@ -4321,7 +4332,9 @@ events:
 - type: sign
   name: Chapel window
   post: false
-  text: Eighteen panes of colored glass around one clear pane. The clear one has no lead around it, as if it were added first.
+  commands:
+  - Eighteen panes of colored glass set around one clear pane.
+  - The clear one has no lead around it, as if it were added first.
   at:
   - 33
   - 5
@@ -4368,7 +4381,8 @@ events:
       then:
       - if: '!pfm?(:hm_cut)'
         then:
-        - 'Cutter: Right. Here. Cut the dead ones. If you cut a live one I''ll know. I won''t know how. I''ll just know.'
+        - 'Cutter: Right. Here. Cut the dead ones. If you cut a live one I''ll know.'
+        - 'Cutter: I won''t know how. I''ll just know.'
         - script: pfm_item(:HM01, 1)
         - script: pfm_set(:hm_cut)
         else:
@@ -4422,7 +4436,9 @@ events:
   - 6
   post: false
   name: Kitchen table
-  text: Six chairs. One has "JUNO" carved in it. One newer carving beside it says "\PN". The knife is still on the table.
+  commands:
+  - 'Six chairs. One has "JUNO" carved in it, and a newer carving beside it says "\PN".'
+  - The knife is still on the table.
 - type: event
   name: Wenna
   at:
@@ -4444,8 +4460,8 @@ events:
       then:
       - if: $game_variables[102] < 2
         then:
-        - '\pf[WENNA,neutral]Wenna: Going up to the lighthouse? Give Hesper my love, and don''t let her give you any back.
-          Bed''s yours whenever.'
+        - '\pf[WENNA,neutral]Wenna: Going up to the lighthouse? Give the old keeper my love.'
+        - 'Wenna: Don''t let her give you any back, mind. Bed''s yours whenever.'
         else:
         - '\pf[WENNA,happy]Wenna: I had Coll carve it. Don''t make it strange. Sit when you like.'
       else:
@@ -4454,8 +4470,8 @@ events:
       - script: pbReceiveItem(:ORANBERRY, 3)
       - script: pfm_quest_done(:biscuit)
       - script: $game_self_switches[[523, 0, 'BISCUIT']] = true
-      - '\pf[WENNA,neutral]Wenna: Now. It''s getting dark, you''ve glass in your hair, and the inn''s full of people with
-        nowhere to be.'
+      - '\pf[WENNA,neutral]Wenna: Now. It''s getting dark, and you''ve still got glass in your hair.'
+      - 'Wenna: The inn''s full of people with nowhere to be.'
       - 'Wenna: You''re sleeping here tonight. That wasn''t a question. I don''t do questions after sundown.'
       - '\pf[JUNO,happy]Juno: You can have my bed! I''ll take the hayloft. I always take the hayloft when we have guests.'
       - 'Juno: We''ve never had guests. I''m very excited about the hayloft.'
@@ -4493,21 +4509,27 @@ events:
   - 10
   sprite: NPC 25
   dir: left
-  text: 'Farmer Hale: Juno''s dad. Coll''s out in the yard teaching headbutts again. Mind the apple trees, and mind Coll.'
+  commands:
+  - 'Farmer Hale: Juno''s dad. Coll''s out in the yard teaching headbutts again.'
+  - 'Farmer Hale: Mind the apple trees, and mind Coll.'
 - type: sign
   at:
   - 13
   - 5
   post: false
   name: Bookshelf
-  text: '"Berries of the South Coast", annotated in tiny handwriting: "WRONG." "ALSO WRONG." "Ask Uncle Rowan."'
+  commands:
+  - '"Berries of the South Coast", annotated in tiny handwriting: "WRONG." "ALSO WRONG."'
+  - 'And one last note in the margin: "Ask Verdance''s old gardener."'
 - type: sign
   at:
   - 11
   - 5
   post: false
   name: Juno's seed packets
-  text: Seed packets pinned to the wall like butterflies. One is labeled "MYSTERY (do not eat) (I ate one) (do NOT eat)".
+  commands:
+  - Seed packets pinned to the wall like butterflies.
+  - One is labeled "MYSTERY (do not eat) (I ate one) (do NOT eat)".
 - type: event
   name: Bed
   at:
@@ -4557,8 +4579,8 @@ events:
           - wait: 24
           - Crickets. A Skiddo bleats, briefly.
           - '\pf[JUNO,happy]Juno: \PN? You awake? You can see all eighteen from up here tonight.'
-          - '\pf[JUNO,neutral]Juno: Usually it''s only the near ones. Fourteen. Fifteen if Dad''s not snoring. They''re brighter
-            every year. Nobody says why.'
+          - '\pf[JUNO,neutral]Juno: Usually it''s only the near ones. Fourteen. Fifteen if Dad''s not snoring.'
+          - 'Juno: They''re brighter every year, and nobody says why.'
           - '\pf[JUNO,happy]Juno: ...Night! Parsnip says night too. That was Parsnip.'
           - heal: true
           - tone:
@@ -4569,13 +4591,13 @@ events:
             - 20
           - wait: 24
           - Night. Tidewatch Station, one lamp. Larch alone at the bench with a cold cup and the notebook.
-          - '"Subject reads NULL. Calms Bleed-struck fauna on approach. No tint after one day; I do not expect one after a
-            hundred."'
+          - '"Subject reads NULL. Calms Bleed-struck fauna on approach."'
+          - '"No tint after one day; I do not expect one after a hundred."'
           - '"Second such reading in my life."'
           - '"The first was in Crownhaven, AF 290."'
           - '"God help us, Ines."'
-          - She closes the notebook. Across the harbor the lighthouse lamp turns. In its beam, for one frame, a figure in
-            a too-big coat stands on the gallery, looking at the station.
+          - She closes the notebook. Across the harbor, the lighthouse lamp turns.
+          - In its beam, for one frame, a figure in a too-big coat watches the station.
           - var:
             - STORY_CHAPTER
             - 2
@@ -4587,35 +4609,37 @@ events:
             - 20
           - if: '!pfm?(:ch2_sendoff)'
             then:
-            - Morning. Bramble tea, too many tarts, and Parsnip the Skiddo in the doorway, chewing the doormat. Wenna is packing
-              a basket that keeps getting bigger. Coll is reading yesterday's Gale Post upside down. Juno has straw in her
-              blossoms.
+            - Morning. Bramble tea, too many tarts, and Parsnip the Skiddo chewing the doormat.
+            - Wenna packs a basket that keeps getting bigger. Coll reads yesterday's Gale Post upside down.
+            - Juno has straw in her blossoms.
             - '\pf[JUNO,happy]Juno: Morning! Parsnip and I have reached an understanding.'
             - '\pf[WENNA,neutral]Wenna: Eat. You''ve two days of cliff ahead of you, and Saltmere charges for air.'
-            - '\pf[WENNA,sad]Wenna: Rowan was off before the cock crowed. Didn''t even take a tart. Twenty years I''ve known
-              that man and he''s never not taken a tart.'
+            - '\pf[WENNA,sad]Wenna: Verdance''s old Warden was off before the cock crowed. Didn''t even take a tart.'
+            - 'Wenna: Twenty years I''ve known that man, and he''s never once skipped a tart.'
             - '\pf[JUNO,neutral]Juno: Warden business. It''s always Warden business.'
             - '\pf[JUNO,happy]Juno: He''ll turn up in Saltmere, though. He never misses the Pageant.'
             - The door opens. Larch, in yesterday's coat, holding yesterday's cup. She has not slept.
             - '\pf[LARCH,deadpan]Larch: Don''t get up. Nobody ever does.'
             - '\pf[WENNA,happy]Wenna: Imelda! Tart?'
             - '\pf[LARCH,neutral]Larch: Two. ...Three. I''ve been up all night writing about your guest.'
-            - 'Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked
-              across it -- so you go round by the coast.'
-            - 'Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call
-              you "darling" and mean it about a third of the time.'
-            - 'Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two
-              by post.'
-            - 'Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
+            - 'Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off.'
+            - 'Larch: The Glasswood''s walked across it, so you''ll have to go round by the coast.'
+            - 'Larch: Two days on foot. Chalk cliffs, then dunes, then the free port.'
+            - 'Larch: The Warden''s Dorian Pell. He''ll call you "darling" and mean it a third of the time.'
+            - 'Larch: Write to me. I mean it. Gale Post, every town.'
+            - 'Larch: If I don''t hear from you in a week, I start Lecture Two by post.'
+            - 'Juno: I''m coming as far as Saltmere!'
+            - 'Juno: Mum''s promised forty tarts to the Pageant crowd, and I''m the cart!'
             - '\pf[WENNA,deadpan]Wenna: Forty-one. One''s for the cart.'
-            - 'Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use
-              REAL glitter.'
+            - 'Juno: And I''ve wanted to see the Pageant since I was six.'
+            - 'Juno: There''s a bit where the Plates fall and they use REAL glitter.'
             - '\pf[LARCH,deadpan]Larch: They use salt.'
             - '\pf[JUNO,shocked]Juno: ...Why would you tell me that.'
             - script: pfm_item(:TOWNMAP, 1, "Town Map")
-            - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
-            - '\pf[COLL,neutral]Coll: Bell''s on your way. At the fork. I tied the clapper the night they shut the strait.
-              Nothing left to ring for.'
+            - Larch has drawn a skull on the Glassed Orchard and another on the forest road.
+            - There is a smaller skull on her own kettle.
+            - '\pf[COLL,neutral]Coll: Bell''s on your way, at the fork. I tied the clapper the night they shut the strait.'
+            - 'Coll: Nothing left to ring for.'
             - 'Coll: You come back with all eighteen, I''ll untie it.'
             - '\pf[COLL,deadpan]Coll: Don''t make it strange.'
             - '\pf[WENNA,shocked]Wenna: That''s MY line.'
@@ -4694,4 +4718,6 @@ events:
   - 5
   post: false
   name: Bookshelf
-  text: '"Tally of the east trees. Midwinter: 0 glass. Thaw: 40. Spring: 300. I have stopped counting. - W."'
+  commands:
+  - '"Tally of the east trees. Midwinter: 0 glass. Thaw: 40. Spring: 300."'
+  - '"I have stopped counting. Signed, W."'

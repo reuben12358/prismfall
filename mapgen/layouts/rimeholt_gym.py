@@ -585,14 +585,19 @@ def _liv_apprentice_event(at, map_id, room_title, f_pos, e_landing, clear_sw, hi
 
     save_arg = f':{save_key}' if save_key else 'nil'
     homes_rb = '[' + ', '.join(f'["{bn}", {bx}, {by}]' for bn, bx, by in block_homes) + ']'
-    h0, h1, h2 = (_esc(h) for h in hints)
+    def _hblock(h):
+        items = list(h) if isinstance(h, (list, tuple)) else [h]
+        return ''.join(f'    pbMessage(_INTL("Liv: {_esc(it)}"))\n' for it in items)
+
+    b0, b1, b2 = (_hblock(h) for h in hints)
     fx, fy = f_pos
     ex, ey = e_landing
     ruby = (
         f'falls = $game_variables[{V_FALLS}].to_i\n'
         f'cleared = $game_switches[{clear_sw}]\n'
         f'can_skip = $game_switches[{S_PUZZLE_SKIP}] || (defined?(PrismfallPuzzles) && PrismfallPuzzles.skip?)\n'
-        f'pbMessage(_INTL("Liv: Welcome to {room_title}! I\'m Liv — Gran Anja\'s granddaughter. Ice remembers every crack, so call me if you need a fresh freeze or a hint."))\n'
+        f'pbMessage(_INTL("Liv: Welcome to {room_title}! I\'m Liv, Gran Anja\'s granddaughter."))\n'
+        f'pbMessage(_INTL("Liv: Ice remembers every crack, so call me if you need a fresh freeze or a hint."))\n'
         'cmds = [_INTL("Reset the ice"), _INTL("Ask for a hint")]\n'
         'cmds.push(_INTL("Slide to cleared exit")) if cleared\n'
         'cmds.push(_INTL("Skip this room")) if !cleared && can_skip\n'
@@ -605,15 +610,12 @@ def _liv_apprentice_event(at, map_id, room_title, f_pos, e_landing, clear_sw, hi
         '  pbMessage(_INTL("Liv: Fresh coat laid! Every crack is sealed and every block is back on its mark."))\n'
         'elsif picked == _INTL("Ask for a hint")\n'
         '  if falls >= 2\n'
-        f'    pbMessage(_INTL("Liv: {h0}"))\n'
-        f'    pbMessage(_INTL("Liv: {h1}"))\n'
-        f'    pbMessage(_INTL("Liv: {h2}"))\n'
+        + b0 + b1 + b2 +
         '  elsif falls >= 1\n'
-        f'    pbMessage(_INTL("Liv: {h0}"))\n'
-        f'    pbMessage(_INTL("Liv: {h1}"))\n'
+        + b0 + b1 +
         '    pbMessage(_INTL("Hint 2 of 3: Liv shares the full slide sequence after one more fall."))\n'
         '  else\n'
-        f'    pbMessage(_INTL("Liv: {h0}"))\n'
+        + b0 +
         '    pbMessage(_INTL("Hint 1 of 3: deeper hints unlock if you drop through a crack."))\n'
         '  end\n'
         'elsif picked == _INTL("Slide to cleared exit") || picked == _INTL("Skip this room")\n'
@@ -627,7 +629,7 @@ def _liv_apprentice_event(at, map_id, room_title, f_pos, e_landing, clear_sw, hi
         '    $game_map.refresh\n'
         '  end\n'
         '  pbSEPlay("Anim/HealBell", 85, 105)\n'
-        '  pbMessage(_INTL("Liv: Straight across the cleared line — go show Gran what you\'re made of!"))\n'
+        '  pbMessage(_INTL("Liv: Straight across the cleared line. Go show Gran what you\'re made of!"))\n'
         'end'
     )
     return {
@@ -872,9 +874,11 @@ def build_310():
 
     # Gym Guide (South Foyer west, dry planks)
     E.append(_make_npc('Lake Hall Gym Guide', (7, 14), 'NPC 20', 'right', [
-        "Gym Guide: Yo, Champ in the making! Welcome to Rimeholt Lake Hall — Warden Anja Sorrel's Frozen Lake Gym!",
-        "Gym Guide: Step onto the cyan lake ice and you'll slide straight until a rock, wall, or dry plank stops you. Watch for frost cracks: they hold ONCE, and drop you on the second pass!",
-        "Gym Guide: Anja battles with Ice-type powerhouses on the Frozen Lake field — Fire, Fighting, Rock, and Steel moves crack her defenses wide open!",
+        "Gym Guide: Yo, Champ in the making! Welcome to Rimeholt Lake Hall, Anja's Frozen Lake Gym!",
+        "Gym Guide: Step onto the cyan lake ice and you'll slide until a rock, wall, or plank stops you.",
+        "Gym Guide: Watch for frost cracks: they hold ONCE, and drop you on the second pass!",
+        "Gym Guide: Anja fights with Ice-types on the Frozen Lake field.",
+        "Gym Guide: Fire, Fighting, Rock, and Steel moves crack her defenses wide open!",
     ]))
 
     # Anja's Net-Mender (South Foyer east, dry planks — canonical line after any fall + boathouse crack refreeze!)
@@ -883,12 +887,14 @@ def build_310():
         'broken = cr && (PrismfallPuzzles.self_switch(cr, "A") || PrismfallPuzzles.self_switch(cr, "B"))\n'
         f'if $game_variables[{V_FALLS}].to_i >= 1\n'
         '  pbMessage(_INTL("Net-Mender: Told you. It remembers."))\n'
-        '  pbMessage(_INTL("Net-Mender: Every crack in Anja\'s hall stays broken until Liv lays a fresh freeze. Remember that in the rooms ahead!"))\n'
+        '  pbMessage(_INTL("Net-Mender: Every crack in Anja\'s hall stays broken until Liv lays a fresh freeze."))\n'
+        '  pbMessage(_INTL("Net-Mender: Remember that in the rooms ahead."))\n'
         'else\n'
-        '  pbMessage(_INTL("Net-Mender: See that dark hairline frost-crack on the west edge of the boathouse pond? Slide over it once for that Pearl if you like — just remember the lake counts your steps."))\n'
+        '  pbMessage(_INTL("Net-Mender: See that dark hairline crack on the west edge of the boathouse pond?"))\n'
+        '  pbMessage(_INTL("Net-Mender: Slide over it once for that Pearl if you like. Just know the lake counts your steps."))\n'
         'end\n'
         'if broken\n'
-        '  if pbConfirmMessage(_INTL("Net-Mender: Want me to ladle cold lake-water over the boathouse crack and refreeze it fresh?"))\n'
+        '  if pbConfirmMessage(_INTL("Net-Mender: Want me to ladle cold lake-water over the boathouse crack and refreeze it?"))\n'
         '    ["A", "B", "C"].each { |k| PrismfallPuzzles.set_self_switch(cr, k, false) }\n'
         '    cr.refresh\n'
         '    pbSEPlay("Anim/HealBell", 80, 110)\n'
@@ -915,7 +921,7 @@ def build_310():
 
     # Lake Hall Sign on solid pf_roadstone at (7, 13) (cleanly off south pond curb, 0 over_trigger?!)
     E.append(_sign('Lake Hall Plaque', (7, 13),
-                   "RIMEHOLT LAKE HALL — GYM 10\nWarden: ANJA SORREL · 'Ice remembers.'"))
+                   "RIMEHOLT LAKE HALL · GYM 10\nWarden: ANJA SORREL · 'Ice remembers.'"))
 
     # Symmetric Nordic Boathouse architecture around door x=11: columns (7/15), braziers (8/14), intact banners (9/13)!
     _put_stamp(m, 'pf_roadstone', 7, 12, top_rows=1, solid=True)      # solid base (7, 13)
@@ -1033,8 +1039,14 @@ def build_311():
         (22, 22), 311, 'the Ice Hall', (14, 17), (14, 5), S_HALL_DONE,
         hints=[
             "Gran says you get one go over each crack. Plan where you've already been.",
-            "The straight way up crosses the middle crack twice — Gran also says when the lake breathes you run. She says that about my birthday.",
-            "Full 17-slide line from the start tile: Up, Right, Up, Left, Up, Left, Down, Left, Down, Right, Up, Left, Down, Right, Up, Right, Up!",
+            [
+                "The straight way up crosses the middle crack twice.",
+                "Gran also says when the lake breathes, you run. She says that about my birthday.",
+            ],
+            [
+                "17-slide line from start: Up, Right, Up, Left, Up, Left, Down, Left, Down.",
+                "Then Right, Up, Left, Down, Right, Up, Right, Up!",
+            ],
         ],
     ))
 
@@ -1049,12 +1061,12 @@ def build_311():
         'type': 'trainer', 'name': 'Trainer(2)', 'at': [11, 5], 'dir': 'right', 'sight': 2,
         'sprite': 'trainer_SWIMMER_M', 'trainer': ['SWIMMER_M', 'Rurik'],
         'intro': "Rurik: Made it across without dropping into my cold-water beat? Then warm up with a battle!",
-        'after': "Rurik: I dive under the ice for a living. That was colder. Crackwalk lies straight through the north door!",
+        'after': "Rurik: I dive under the ice for a living. That was colder. Crackwalk is straight north!",
     })
 
     # Room plaque on solid stone at (8, 19) (cleanly off south pond curb, 0 over_trigger?!)
     E.append(_sign('Ice Hall Plaque', (8, 19),
-                   "ICE HALL — 'Every crack holds once. Cross it twice and Lake Rime claims your footing.'"))
+                   "ICE HALL: 'Every crack holds once. Cross it twice and Lake Rime claims your footing.'"))
 
     # Add all 5 Crack x,y events from exact GRID_311 @(8, 7)
     for ly, row in enumerate(GRID_311):
@@ -1192,9 +1204,18 @@ def build_312():
     E.append(_liv_apprentice_event(
         (22, 22), 312, 'the Crackwalk', (14, 17), (18, 5), S_CRACKWALK_DONE,
         hints=[
-            "A block's just a rock you can move. Face a cut ice block from a standing tile and press Confirm to shove it across the rink!",
-            "Broke a crack? Shove an ice block right into the broken hole. It freezes in as rough ice and stops your slide!",
-            "Full 16-action line from start: Up, Left, Up, Right, Down, [Push Right], Left, Down, Right, Up, [Push Up], Up, Left, Up, Right, Up!",
+            [
+                "A block's just a rock you can move.",
+                "Face a cut ice block from a standing tile and press Confirm to shove it across the rink!",
+            ],
+            [
+                "Broke a crack? Shove an ice block right into the broken hole.",
+                "It freezes in as rough ice and stops your slide!",
+            ],
+            [
+                "16-action line: Up, Left, Up, Right, Down, [Push Right], Left, Down.",
+                "Then Right, Up, [Push Up], Up, Left, Up, Right, Up!",
+            ],
         ],
         save_key='g10_312',
         block_homes=block_homes,
@@ -1210,15 +1231,15 @@ def build_312():
     E.append({
         'type': 'trainer', 'name': 'Trainer(2)', 'at': [15, 5], 'dir': 'right', 'sight': 2,
         'sprite': 'trainer_COOLTRAINER_M', 'trainer': ['COOLTRAINER_M', 'Jokull'],
-        'intro': "Jokull: You slid the blocks straight into place! Hold your line — one last match before Anja's arena!",
+        'intro': "Jokull: You slid the blocks right into place! Hold your line: one last match before Anja!",
         'after': "Jokull: Caught an edge. Happens to the best. And to me. Warden Anja awaits straight north!",
     })
 
     # Solid Plaques (cleanly off curb & moat rim, 0 over_trigger?!)
     E.append(_sign('Crackwalk Plaque', (8, 19),
-                   "CRACKWALK — 'Face a cut ice block and press Confirm to build new stoppers — or plug a broken hole with rough ice.'"))
+                   "CRACKWALK: Face a cut ice block and press Confirm to make a stopper or plug a broken hole."))
     E.append(_sign('Sounding Door Plaque', (23, 19),
-                   "EAST DOOR: THE SOUNDING (MASTERY) — Anja's optional 3-block deep-ice trial & family sounding-line."))
+                   "EAST DOOR: THE SOUNDING (MASTERY). Anja's optional 3-block deep-ice trial & sounding-line."))
 
     # Architecture
     _put_stamp(m, 'pf_roadstone', 8, 18, top_rows=1, solid=True)     # base (8, 19)
@@ -1323,8 +1344,10 @@ def build_315():
     sounding_claim_ruby = (
         f'$game_switches[{S_SOUNDING_DONE}] = true\n'
         'pbSEPlay("Anim/HealBell", 95, 100)\n'
-        'pbMessage(_INTL("Beside the deep sounding hole coils Anja\'s family sounding-line — a hundred fathoms of braided hemp knotted with carved whalebone tags."))\n'
-        'pbMessage(_INTL("An inscription on the oak reel reads: \'Every name the lake has learned since AF 90.\' Yours is the newest."))\n'
+        'pbMessage(_INTL("Beside the deep sounding hole coils Anja\'s family sounding-line."))\n'
+        'pbMessage(_INTL("A hundred fathoms of braided hemp knotted with carved whalebone tags."))\n'
+        'pbMessage(_INTL("Carved on the oak reel: \'Every name the lake has learned since AF 90.\'"))\n'
+        'pbMessage(_INTL("Yours is the newest."))\n'
         'pbReceiveItem(:ELEMENTALSEED, 2)\n'
         'pbReceiveItem(:NEVERMELTICE)\n'
         '$game_self_switches[[315, @event_id, "A"]] = true\n'
@@ -1342,7 +1365,7 @@ def build_315():
         'end'
     )
     sounding_again_ruby = (
-        'pbMessage(_INTL("Anja\'s family sounding-line: \'Every name the lake has learned since AF 90.\' Yours is the newest."))\n'
+        'pbMessage(_INTL("Anja\'s sounding-line: \'Every name the lake has learned since AF 90.\' Yours is newest."))\n'
         'if pbConfirmMessage(_INTL("Haul the sounding-line back to the entrance?"))\n'
         '  pbFadeOutIn do\n'
         '    $PokemonGlobal.ice_sliding = false if $PokemonGlobal\n'
@@ -1367,9 +1390,18 @@ def build_315():
     E.append(_liv_apprentice_event(
         (7, 17), 315, 'The Sounding', (10, 16), (13, 4), S_SOUNDING_DONE,
         hints=[
-            "Three ice blocks, eight cracks — Gran built The Sounding to need six deliberate block pushes (face a block and press Confirm!) to reach her family's sounding-line!",
-            "Work the middle and lower blocks west first so you can swing up past column 4, then push the top block up and left to align the final run.",
-            "33-action Mastery line: U R U R D L [L] D L [L] L U [U] L D R U [U] [L] U L D R U R [R] D R D R U L U!",
+            [
+                "Three ice blocks, eight cracks. Gran built The Sounding to need six deliberate pushes.",
+                "Face a block and press Confirm to build your line to her family's sounding-line!",
+            ],
+            [
+                "Work the middle and lower blocks west first so you can swing up past column 4.",
+                "Then push the top block up and left to align the final run.",
+            ],
+            [
+                "33-action Mastery line (part 1): U R U R D L [L] D L [L] L U [U] L D R U.",
+                "Part 2: [U] [L] U L D R U R [R] D R D R U L U!",
+            ],
         ],
         save_key='g10_315',
         block_homes=block_homes,
@@ -1378,7 +1410,7 @@ def build_315():
 
     # Sounding Plaque on real carved Nordic stone obelisk pf_roadstone at (14, 17) (0 over_trigger?!)
     E.append(_sign('Sounding Plaque', (14, 17),
-                   "THE SOUNDING — 'Every name the lake has learned since AF 90.' Reach the north coffer to earn Anja's heirloom cache."))
+                   "THE SOUNDING: 'Every name the lake has learned since AF 90.' Reach the north coffer."))
 
     # Nordic whale banners cleanly on y=2..3 matching 310..313 (ZERO green parlor wallpaper!)
     _put_stamp(m, 'wr_ban_ise', 11, 2, top_rows=1, solid=True)
@@ -1493,29 +1525,33 @@ def build_313():
         }],
     })
     E.append(_sign('Boathouse Shortcut Sign', (15, 12),
-                   "BOATHOUSE SHORTCUT — Step onto the glowing frost-rune pad to the right to return straight to the Gym Entrance!"))
+                   "BOATHOUSE SHORTCUT: Step onto the frost-rune pad to the right to return to the Entrance."))
 
     # WARDEN ANJA SORREL (story/30_SCRIPT_CH11.md:240-263 — Single Battle on :FROZEN_LAKE, Badge 10 + TM13!)
     anja_battle_ruby = (
         'pbMessage(_INTL("Anja: Ice remembers. Every crack. Every weight."))\n'
         'pbMessage(_INTL("Anja: You walk on my lake, it knows your name by spring."))\n'
-        'pbMessage(_INTL("Anja: Southerners think the ice is the enemy. It isn\'t. The ice is the only reason we\'re standing up. The water\'s the enemy. Always was."))\n'
-        'pbMessage(_INTL("Anja: Show me how heavy you are."))\n'
+        'pbMessage(_INTL("Anja: Southerners think the ice is the enemy. It isn\'t. Ice is why we\'re standing up."))\n'
+        'pbMessage(_INTL("Anja: The water\'s the enemy. Always was. Show me how heavy you are."))\n'
         'if Prismfall.gym_battle(pfm_gym(:LEADER_ANJA), double: false)\n'
         '  pbMessage(_INTL("Anja: The ice held for you. It doesn\'t hold for many."))\n'
         '  pbMessage(_INTL("Anja: Here. The SOUNDING BADGE."))\n'
         '  Prismfall.award_badge(pfm_gym(:LEADER_ANJA))\n'
         '  pbSEPlay("Anim/HealBell", 95, 100)\n'
-        '  pbMessage(_INTL("Ten notes ring out across the frozen court. Your badge case hums with a clear, deep resonance like wind over sea-ice."))\n'
-        '  pbMessage(_INTL("Anja: My family\'s line is a hundred fathoms of rope with a knot in it for every name the lake\'s ever learned. You\'re the newest knot."))\n'
+        '  pbMessage(_INTL("Ten notes ring out across the frozen court."))\n'
+        '  pbMessage(_INTL("Your badge case hums with a clear, deep resonance like wind over sea-ice."))\n'
+        '  pbMessage(_INTL("Anja: My family\'s line is a hundred fathoms of rope, knotted for every name the lake knows."))\n'
+        '  pbMessage(_INTL("Anja: You\'re the newest knot."))\n'
         '  pbReceiveItem(:TM72)\n'
-        '  pbMessage(_INTL("Anja: TM72 — Avalanche. Wait out the blow, then bring the whole shelf down. And with the Sounding Badge, Pokémon up to level 68 will heed your call."))\n'
+        '  pbMessage(_INTL("Anja: TM72, Avalanche. Wait out the blow, then bring the whole shelf down."))\n'
+        '  pbMessage(_INTL("Anja: With the Sounding Badge, Pokémon up to level 68 will heed your call."))\n'
         f'  if $game_switches[{S_SOUNDING_DONE}]\n'
-        '    pbMessage(_INTL("Anja: ...And Liv told me you solved The Sounding and tied your name onto my grandfather\'s sounding-line. Not one challenger in ten finds that room, let alone crosses it."))\n'
+        '    pbMessage(_INTL("Anja: Liv told me you solved The Sounding and tied your name onto my grandfather\'s line."))\n'
+        '    pbMessage(_INTL("Anja: Not one challenger in ten finds that room, let alone crosses it."))\n'
         '  end\n'
         '  pbMessage(_INTL("Anja: One more thing, and I\'ll say it to you like I say it to the children."))\n'
-        '  pbMessage(_INTL("Anja: When the lake breathes, you run. You don\'t look. You don\'t help. You run, to the towers, and you help from there."))\n'
-        '  pbMessage(_INTL("Anja: ...The towers are the only thing out there with legs in the bedrock."))\n'
+        '  pbMessage(_INTL("Anja: When the lake breathes, you run. You don\'t look. You don\'t help."))\n'
+        '  pbMessage(_INTL("Anja: Run to the towers, and help from there. They\'re all that has legs in bedrock."))\n'
         '  $game_variables[132] = 4 if $game_variables[132].to_i < 4\n'
         '  $game_self_switches[[313, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
@@ -1523,9 +1559,11 @@ def build_313():
     )
     anja_after_ruby = (
         f'if $game_switches[{S_SOUNDING_DONE}]\n'
-        '  pbMessage(_INTL("Anja: You crossed The Sounding and held your footing on my lake. Use the east pier shortcut whenever you\'re ready to head back to Thane\'s Harbour."))\n'
+        '  pbMessage(_INTL("Anja: You crossed The Sounding and held your footing on my lake."))\n'
+        '  pbMessage(_INTL("Anja: Use the east pier shortcut whenever you\'re ready to head back to Thane\'s Harbour."))\n'
         'else\n'
-        '  pbMessage(_INTL("Anja: The Sounding Badge is yours. Take the east pier shortcut back to the Boathouse so you don\'t have to re-skate the halls — and remember what I told you about the towers."))\n'
+        '  pbMessage(_INTL("Anja: The Sounding Badge is yours. Take the east pier shortcut back to the Boathouse."))\n'
+        '  pbMessage(_INTL("Anja: And remember what I told you about the towers."))\n'
         'end'
     )
     E.append({
@@ -1665,8 +1703,10 @@ def build_316():
 
     # Under-Ice Guide NPC beside warm cavern brazier
     E.append(_make_npc('Under-Ice Diver', (6, 7), 'NPC 18', 'right', [
-        "Under-Ice Diver: Dropped straight through a double-crossed crack, eh? Everyone takes the plunge at least once on Lake Rime!",
-        "Under-Ice Diver: Climb the north timber ladder to get right back to your room's start tile. Remember — the cracks stay broken up top until Liv lays a fresh coat!",
+        "Under-Ice Diver: Dropped through a double-crossed crack, eh?",
+        "Under-Ice Diver: Everyone takes the plunge at least once on Lake Rime!",
+        "Under-Ice Diver: Climb the north timber ladder to get right back to your room's start tile.",
+        "Under-Ice Diver: Remember: the cracks stay broken up top until Liv lays a fresh coat!",
     ]))
 
     # Optional Treasure (explicit hidden=False!) + open-sightline Hidden Pearl (L2 == 0!)

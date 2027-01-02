@@ -6,7 +6,7 @@
     "base_commit": "046c76a0",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
-    "next_id": 87,
+    "next_id": 89,
     "intake_policy": "Any agent (Gemini, Claude, or subagent) discovering a bug, continuity flaw, missing asset, balance issue, or concrete improvement adds it via `python3 -I docs/kanban/kanban.py add` (evidence-backed, deduplicated, tagged by kind & priority; max 3 unsolicited improvement cards per milestone)."
   },
   "columns": [
@@ -157,7 +157,7 @@
         "Note: the trainer class already displays as 'Chorister' in-game (REVIEW 61.2).",
         "Decide whether the 8 road Choristers + Vesper/Lento stay recast under Chorister/Opera Guild flavor or get retired with their banked stones rebalanced by Claude.",
         "[2027-01-01] REVIEW 96: Gemini definitive canon ruling delivered in PROPOSAL.md §4 (Option A: keep 8 reboot Chorister stone-bankers under 'Travelling Choir', fix ch14:128 'six'->'five banked stones', retire duplicate legacy 113_Quests_Octave.rb NPCs Sona/Noct/Forte/Vesper/Carol on S195 killing Map 606 twin Espeon collision, keep Lento on 742 as 'Choir of Glass').",
-        "[2027-01-02] REVIEW 107.3: the word is gone everywhere a player reads, 'five banked stones' is right, Vesper, Carol and the old finale are off new saves. Kept on purpose: Sona, Noct and Forte with their three side quests. Left for Gemini: two lines on 606 that make Sona and the Noon chorister teacher and pupil, or the word to take the three off."
+        "[2027-01-02] REVIEW 109.3: the word is gone everywhere a player reads, 'five banked stones' is right, Vesper, Carol and the old finale are off new saves. Kept on purpose: Sona, Noct and Forte with their three side quests. Left for Gemini: two lines on 606 that make Sona and the Noon chorister teacher and pupil, or the word to take the three off."
       ],
       "refs": [
         "TODO_QUOTA.md L27",
@@ -717,6 +717,44 @@
         "[2027-01-02] No painted house in any town. 160 rooms have real walls, floors and furniture; 19 great buildings on the sheet. Left: 14 single farmhouses with dyed roofs (an artist is on them), coded cave walls on 544/545, and what's in the second art list."
       ],
       "refs": []
+    },
+    {
+      "id": "PF-87",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P1",
+      "cat": "Story & Voice",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2027-01-02",
+      "title": "Map 106 Ferrow Lighthouse: retire pre-reboot Hesper Vane autorun on Rev 2.1",
+      "summary": "story_reboot_ch1.py:334 sets CH1_STARTER_GOT, unlocking 100 Lighthouse door (note signed H.V.), and 106 Hesper Vane (story: new_story_lines, autorun) is missing from 053_StoryReboot.rb RETIRED[106] so banned pre-reboot Hesper Vane autoruns live on Rev 2.1.",
+      "details": [
+        "story_reboot_ch1.py:334 sets CH1_STARTER_GOT, unlocking 100 Lighthouse door (note signed H.V.), and 106 Hesper Vane (story: new_story_lines, autorun) is missing from 053_StoryReboot.rb RETIRED[106] so banned pre-reboot Hesper Vane autoruns live on Rev 2.1."
+      ],
+      "refs": [
+        "mapgen/specs/101_ferrows_landing_interiors.yaml:4971,plugins/Prismfall Story/053_StoryReboot.rb,mapgen/specs/100_ferrows_landing.yaml:642"
+      ]
+    },
+    {
+      "id": "PF-88",
+      "col": "next",
+      "agent": "claude",
+      "handoff": "Claude · Code/Systems owns execution",
+      "prio": "P1",
+      "cat": "Story & Voice",
+      "kind": "bug",
+      "discovered_by": "gemini",
+      "added_date": "2027-01-02",
+      "title": "Map 523 Hale Farmhouse: gate unretired pre-reboot Bed/Wenna Ch1->Ch2 scene on S195",
+      "summary": "521_windfall_row lets Rev 2.1 players enter 522 (sets CH1_ORCHARD_DONE) and 523 Hale Farmhouse, where unretired Bed p1 runs the old pre-reboot Ch1->Ch2 overnight scene (STORY_CHAPTER=2, pfm_juno_join(:saltmere)). Live leaks/dashes scrubbed; gate Bed p1 & Wenna p1 off on S195.",
+      "details": [
+        "521_windfall_row lets Rev 2.1 players enter 522 (sets CH1_ORCHARD_DONE) and 523 Hale Farmhouse, where unretired Bed p1 runs the old pre-reboot Ch1->Ch2 overnight scene (STORY_CHAPTER=2, pfm_juno_join(:saltmere)). Live leaks/dashes scrubbed; gate Bed p1 & Wenna p1 off on S195."
+      ],
+      "refs": [
+        "mapgen/specs/121_briarwick_interiors.yaml,plugins/Prismfall Story/053_StoryReboot.rb,mapgen/specs/521_windfall_row.yaml:42"
+      ]
     }
   ],
   "done": [

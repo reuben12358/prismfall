@@ -25,10 +25,10 @@
       Formal judicial square east of 340 (0, 16..18 <-> 340 [44, 24, left]):
       * Glass Court Rotunda (lb_lab cyan glass dome flanked by Chancery & Synod wings), grand judicial steps,
         and dynamic Court Doors event.
-      * Accord Mandate / Broadcast Screens (both halves interactive: Director Voss's V134 >= 8 statement &
+      * Accord Mandate / Broadcast Screens (both halves interactive: Chairman Orin's V134 >= 8 statement &
         post-Fault S137 emergency bulletin!).
-      * Full Tribunal Crowds: Pamphlet Hawker ("ROWAN: MONSTER OR MARTYR?"), Accord Guard ("Won by two"),
-        Court Clerk, Kings' Observers, Meridian Lawyer, Press Reporter, Hierophant Chorister, Wardens' Coaches.
+      * Full Tribunal Crowds: Pamphlet Hawker ("DIRECTORATE: SAVIOURS OR THIEVES?"), Accord Guard ("Won by two"),
+        Court Clerk, Kings' Observers, Directorate Counsel, Press Reporter, Chorister, Wardens' Coaches.
   - 344 Lucent Athenaeum - Great Reading Hall (41x27, TS 59 PF Rejuv Manor, Interior, :MINDSCAPE)
       Cathedral of books with ivory marble elevated reading dais, dark mahogany stacks with ladders & brass
       orreries, twin chandeliers, stained-glass oculus, and serene East Cloister Reflecting Alcove!
@@ -1310,10 +1310,12 @@ def build_341():
 
     screen_ruby = (
         f'if $game_switches[{S_CH13_FAULT}]\n'
-        '  pbMessage(_INTL("ACCORD BROADCAST: ◆ SEISMIC ALERT ◆ Tremors recorded on all eighteen Imprints. Coastal recession reported off Zenith."))\n'
+        '  pbMessage(_INTL("ACCORD BROADCAST: ◆ SEISMIC ALERT ◆ Tremors logged on all seventeen Plates."))\n'
+        '  pbMessage(_INTL("Coastal recession has been reported off Zenith."))\n'
         f'elsif $game_variables[{V_CH13_STEP}].to_i >= 8\n'
-        '  pbMessage(_INTL("\\\\pf[VOSS,sad]Director Voss (Screen): \'If any Meridian contractor acted outside the law, they acted alone. I am appalled. I\'ve ordered a full inquiry.\'"))\n'
-        '  pbMessage(_INTL("TICKER: ◆ MERIDIAN APPROVAL +4 · \'DIRECTOR\'S CANDOUR PRAISED\' ◆"))\n'
+        '  pbMessage(_INTL("\\\\pf[ORIN,sad]Chairman Orin (Screen): \'If any Directorate crew broke orders, they acted alone.\'"))\n'
+        '  pbMessage(_INTL("Chairman Orin (Screen): \'I am appalled. I\'ve already ordered a full inquiry.\'"))\n'
+        '  pbMessage(_INTL("TICKER: ◆ DIRECTORATE APPROVAL +4 · \'CHAIRMAN\'S CANDOUR PRAISED\' ◆"))\n'
         'else\n'
         '  pbMessage(_INTL("ACCORD BROADCAST: Lucent Athenaeum Tribunal convenes in the Glass Court (Tribunal Ward, east). Keep noise below hall threshold."))\n'
         'end'
@@ -1645,13 +1647,17 @@ def build_343():
     # Accord Mandate / Broadcast Screens (ALL 4 screen halves reactive to V134 >= 8 & S137!)
     voss_screen_ruby = (
         f'if $game_switches[{S_CH13_FAULT}]\n'
-        '  pbMessage(_INTL("ACCORD BROADCAST SCREEN: ◆ SEISMIC FAULT BULLETIN ◆ — Tremor recorded across all eighteen Plates. South coast tides receding off Zenith; drowned spires visible in the Sump."))\n'
-        '  pbMessage(_INTL("TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW · SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT ◆"))\n'
+        '  pbMessage(_INTL("ACCORD BROADCAST: ◆ SEISMIC FAULT BULLETIN ◆ Tremor logged across all seventeen Plates."))\n'
+        '  pbMessage(_INTL("South coast tides receding off Zenith; drowned spires visible in the Sump."))\n'
+        '  pbMessage(_INTL("TICKER: ◆ ALL DIRECTORATE OPERATIONS UNDER EMERGENCY REVIEW ◆"))\n'
+        '  pbMessage(_INTL("SPECULUM FRACTURE LINE REPORTED ABOVE LUCENT."))\n'
         f'elsif $game_variables[{V_CH13_STEP}].to_i >= 8\n'
-        '  pbMessage(_INTL("Director Orin Vey (Screen): \'If any Directorate contractor acted outside the charter, they acted alone. A full tribunal review is underway.\'"))\n'
-        '  pbMessage(_INTL("TICKER: ◆ DIRECTORATE APPROVAL +4 · \'DIRECTOR\'S CANDOUR PRAISED\' ◆"))\n'
+        '  pbMessage(_INTL("\\\\pf[ORIN,sad]Chairman Orin (Screen): \'If any Directorate crew broke orders, they acted alone.\'"))\n'
+        '  pbMessage(_INTL("Chairman Orin (Screen): \'I am appalled. I\'ve ordered a full inquiry.\'"))\n'
+        '  pbMessage(_INTL("Chairman Orin (Screen): \'The Directorate will cooperate in every way.\'"))\n'
+        '  pbMessage(_INTL("TICKER: ◆ DIRECTORATE APPROVAL +4 · \'CHAIRMAN\'S CANDOUR PRAISED\' ◆"))\n'
         'else\n'
-        '  pbMessage(_INTL("ACCORD BROADCAST SCREEN: ◆ TRIBUNAL DOCKET ◆ — The People of Velmora & The Accord v. Rowan Ashby, Warden of the Meadow Plate."))\n'
+        '  pbMessage(_INTL("ACCORD BROADCAST: ◆ TODAY IN THE GLASS COURT ◆ A boundary wall and its reflection."))\n'
         '  pbMessage(_INTL("TICKER: ◆ PUBLIC GALLERY OPEN · WARDENS\' ROW SEATING RESERVED ◆"))\n'
         'end'
     )
@@ -1676,7 +1682,7 @@ def build_343():
 
     # Canonical Tribunal Crowds (story/32_SCRIPT_CH13.md!)
     E.append(_make_npc('Pamphlet Hawker', (15, 23), 'NPC 17', 'down', [
-        "Pamphlet Hawker: ROWAN: MONSTER OR MARTYR? Get 'em before the gavel falls!",
+        "Pamphlet Hawker: DIRECTORATE: SAVIOURS OR THIEVES? Get 'em before the gavel falls!",
         "Pamphlet Hawker: Two covers, same pamphlet inside — twice the sales! Don't tell the Accord bailiffs!",
     ]))
     E.append(_make_npc('Accord Guard', (18, 15), 'trainer_WARDGUARD', 'down', [
@@ -1689,25 +1695,25 @@ def build_343():
     ]))
     E.append(_make_npc('Isenmar Observer', (9, 19), 'NPC 26', 'right', [
         "Isenmar Observer: Two thrones in the kings' gallery stand empty — ours and Ashkaar's. Junior observers at the back rail, while the armies march.",
-        "Isenmar Observer: Still, if anybody on the Wardens' row speaks out of turn, Thane Eirik wants every word on his desk by sunrise.",
+        "Isenmar Observer: Still, if a Warden speaks out of turn, Thane Eirik hears by sunrise.",
     ]))
     E.append(_make_npc('Ossarian Observer', (11, 19), 'trainer_GENTLEMAN', 'left', [
         "Ossarian Observer: Our seat in the gallery is full, at least. Somebody has to keep an honest ledger when the Accord puts one of its own in chains.",
     ]))
     E.append(_make_npc('Meridian Lawyer', (31, 19), 'trainer_MERIDIAN_AGENT_M', 'left', [
         "Directorate Counsel: Purely procedural, I assure you. Whatever salvaged brass anybody drags out of Ironreach or Skyreach is wholly circumstantial!",
-        "Directorate Counsel: Director Orin Vey values transparency above all things — provided it stays within the Directorate's charter.",
+        "Directorate Counsel: The Chairman values transparency above all things, within the charter.",
     ]))
     E.append(_make_npc('Press Reporter', (26, 23), 'NPC 14', 'up', [
-        "Press Reporter: Did you hear? Hierophant Ellery brought a full row of white-robed Prism Choir choristers to witness the swearing!",
-        "Press Reporter: Between you and me, the Meadow Warden doesn't look like a man begging for pardon.",
+        "Press Reporter: Something happened up at the Palace of Glass, and nobody will talk.",
+        "Press Reporter: I've asked six people and got seven answers. One of them was true.",
     ]))
     E.append(_make_npc('Hierophant Chorister', (33, 21), 'trainer_CANTOR', 'down', [
         "Chorister: Eighteen voices under clear glass. Provost Ilsa says nobody can lie to Lucent — the glass just holds the shape of it.",
     ]))
     E.append(_make_npc('Warden Coachman', (11, 28), 'NPC 20', 'up', [
         "Coachman: Look at those carriages lined up along the basalt rail — Wardens from half Velmora parked side by side and barely speaking.",
-        "Coachman: Young Warden Juno spent the whole ride muttering over her speech with a Ralts tucked inside her veil.",
+        "Coachman: Young Warden Juno muttered over her speech all ride, Budew in her satchel.",
     ]))
 
     # Visible Items (hidden=False EXPLICIT!) & 1 Hidden Item (L2 == 0!)

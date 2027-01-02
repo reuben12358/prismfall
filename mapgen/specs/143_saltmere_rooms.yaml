@@ -52,7 +52,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - 'THE TIDE BOARD. High water 6:12 and 18:40. Under it in chalk: ''Legion barge expected. Do not stare.'''
+    - THE TIDE BOARD. High water at 6:12 and 18:40.
+    - 'Under it in chalk: "Legion barge expected. Do not stare."'
 - type: event
   name: Seized crates
   at:
@@ -61,7 +62,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - Crates stamped SEIZED - ISENMAR CUSTOMS. Someone has added, in pencil, "...in Saltmere? Seized by whom?"
+    - Crates stamped SEIZED, ISENMAR CUSTOMS.
+    - Someone has added, in pencil, "...in Saltmere? Seized by whom?"
 - type: event
   name: Sailor waiting
   at:
@@ -107,7 +109,8 @@ events:
   dir: down
   commands:
   - script: pfm_audience(:saltwife)
-  - 'Saltwife: Forty years raking the pans. The salt tastes the same as ever. Only place in Velmora that can say so.'
+  - 'Saltwife: Forty years raking the pans, and the salt tastes the same as ever.'
+  - 'Saltwife: Only place in Velmora that can say so.'
 - type: event
   name: Salt crocks
   at:
@@ -116,7 +119,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - Salt crocks, one per year, labelled in a careful hand. The oldest says AF 260. It is still full.
+    - Salt crocks, one per year, labelled in a careful hand.
+    - The oldest says AF 260, and it is still full.
 - type: event
   name: Rake
   at:
@@ -125,7 +129,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - A salt rake worn pale at the grip. The teeth are filed to the exact gap of the Upper Town's pan bunds.
+    - A salt rake worn pale at the grip.
+    - Its teeth are filed to the exact gap of the Upper Town's pan bunds.
 ---
 id: 145
 name: Pageant Hall
@@ -199,19 +204,25 @@ events:
   at: [2, 5]
   pages:
   - trigger: action
-    commands: ['The prop room shelf: crowns, a papier-mache Plate, three identical daggers and a labelled jar of "STAGE BLOOD (JAM)".']
+    commands:
+    - The prop room shelf holds crowns, a papier-mache Plate, and three identical daggers.
+    - Beside them sits a labelled jar of "STAGE BLOOD (JAM)".
 - type: event
   name: Torn backdrop
   at: [34, 4]
   pages:
   - trigger: action
-    commands: ['An old drop, torn top to bottom: a forest on one side, a throne room on the other. Someone has been painting the tear shut, leaf by leaf.']
+    commands:
+    - 'An old drop, torn top to bottom: a forest on one side, a throne room on the other.'
+    - Someone has been painting the tear shut, leaf by leaf.
 - type: event
   name: Dorian's mirror
   at: [31, 3]
   pages:
   - trigger: action
-    commands: ['Dorian''s mirror, ringed with bulbs. Telegrams tucked in the frame: ''BREAK A LEG'', ''BREAK BOTH'', ''PAY YOUR RENT''.']
+    commands:
+    - Dorian's mirror, ringed with bulbs.
+    - 'Telegrams tucked in the frame: "BREAK A LEG", "BREAK BOTH", "PAY YOUR RENT".'
 - type: event
   name: Chorus singer
   at: [4, 6]
@@ -225,7 +236,9 @@ events:
   pages:
   - graphic: {sprite: NPC 17, dir: down}
     trigger: action
-    commands: ['Chorus singer: The Travelling Choir lend us their voices for the Pageant. They make the rest of us sound like gulls.']
+    commands:
+    - 'Chorus singer: The Travelling Choir lend us their voices for the Pageant.'
+    - 'Chorus singer: They make the rest of us sound like gulls.'
 - type: event
   name: Usher
   at: [25, 12]
@@ -324,7 +337,7 @@ events:
   pages:
   - graphic: {sprite: NPC 10, dir: up}
     trigger: action
-    commands: [Psst — the chandelier is new. The rope isn't.]
+    commands: [Psst, the chandelier is new. The rope isn't.]
 - type: event
   name: Audience 6
   at: [22, 16]
@@ -359,7 +372,7 @@ events:
   pages:
   - graphic: {sprite: NPC 21, dir: up}
     trigger: action
-    commands: [Psst — the chandelier is new. The rope isn't.]
+    commands: [Psst, the chandelier is new. The rope isn't.]
 - type: event
   name: Audience 11
   at: [22, 14]
@@ -394,7 +407,7 @@ events:
   pages:
   - graphic: {sprite: NPC 06, dir: up}
     trigger: action
-    commands: [Psst — the chandelier is new. The rope isn't.]
+    commands: [Psst, the chandelier is new. The rope isn't.]
 - type: event
   name: Audience 16
   at: [15, 16]

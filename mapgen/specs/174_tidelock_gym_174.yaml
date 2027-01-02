@@ -136,4 +136,6 @@ events:
   name: Intake
   at: [3, 5]
   post: false
-  text: A brass Directorate regulator bolted into the old lock wall. It hums faintly, holding the channel water eerily still.
+  commands:
+  - A brass Directorate regulator bolted into the old lock wall.
+  - It hums faintly, holding the channel water eerily still.

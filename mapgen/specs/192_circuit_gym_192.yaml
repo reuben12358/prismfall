@@ -536,7 +536,9 @@ events:
 - type: sign
   name: Warning
   post: false
-  text: LIVE WIRE HALL. STRIPS CARRY CURRENT WHEN THE BOARD IS POWERED. ROTOM IS NOT A TOY. (ROTOM IS A WIRE.)
+  commands:
+  - LIVE WIRE HALL. STRIPS CARRY CURRENT WHEN THE BOARD IS POWERED.
+  - ROTOM IS NOT A TOY. (ROTOM IS A WIRE.)
   at: [9, 5]
 - type: trainer
   at: [4, 20]

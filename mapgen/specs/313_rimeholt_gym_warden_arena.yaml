@@ -4,12 +4,23 @@ name: Rimeholt Gym - Warden Arena
 parent: 310
 bgm: Gym
 field: FROZEN_LAKE
-map_audio: {bgm: Gym - Warden Hall, bgs: Wind - Isenmar, bgs_volume: 30, rain: false}
-tone: [-16, -6, 14, 10]
+map_audio:
+  bgm: Gym - Warden Hall
+  bgs: Wind - Isenmar
+  bgs_volume: 30
+  rain: false
+tone:
+- -16
+- -6
+- 14
+- 10
 metadata:
   Name: Rimeholt Lake Hall
   SnapEdges: true
-  MapPosition: [0, 3, 2]
+  MapPosition:
+  - 0
+  - 3
+  - 2
   BattleBack: indoor1
 biome: interior
 tileset: 59
@@ -17,39 +28,64 @@ raw: data/raw/313.npy
 events:
 - type: warp
   name: Back to Crackwalk 9
-  at: [9, 16]
-  to: {map: 312, x: 18, y: 5, dir: down}
+  at:
+  - 9
+  - 16
+  to:
+    map: 312
+    x: 18
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Crackwalk 10
-  at: [10, 16]
-  to: {map: 312, x: 18, y: 5, dir: down}
+  at:
+  - 10
+  - 16
+  to:
+    map: 312
+    x: 18
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Crackwalk 11
-  at: [11, 16]
-  to: {map: 312, x: 18, y: 5, dir: down}
+  at:
+  - 11
+  - 16
+  to:
+    map: 312
+    x: 18
+    y: 5
+    dir: down
   se: Door exit
 - type: event
   name: Boathouse Shortcut to Entrance (310)
-  at: [16, 13]
+  at:
+  - 16
+  - 13
   pages:
-  - graphic: {sprite: pf_ice_warp_pad, dir: down}
+  - graphic:
+      sprite: pf_ice_warp_pad
+      dir: down
     trigger: touch
     through: true
     dir_fix: true
     step_anime: true
     commands:
-    - {script: "pbSEPlay(\"Door slide\", 85, 110)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 310\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y\
-        \ = 15\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
+    - script: "pbSEPlay(\"Door slide\", 85, 110)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 310\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
 - type: sign
   name: Boathouse Shortcut Sign
-  at: [15, 12]
+  at:
+  - 15
+  - 12
   post: false
-  text: BOATHOUSE SHORTCUT — Step onto the glowing frost-rune pad to the right to return straight to the Gym Entrance!
+  text: 'BOATHOUSE SHORTCUT: Step onto the frost-rune pad to the right to return to the Entrance.'
 - type: event
   name: Warden Anja Sorrel
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   pages:
   - commands:
     - '\pf[ANJA,neutral,,Warden Anja Sorrel]Anja: Ice remembers. Every crack. Every weight.'
@@ -61,46 +97,63 @@ events:
     - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_ANJA), double: false)'
       then:
       - '\pf[ANJA,neutral,,Warden Anja Sorrel]Anja: Here. The SOUNDING BADGE.'
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ANJA))'}
-      - {script: '10.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 6); pbWait(0.2) }
+      - script: Prismfall.award_badge(pfm_gym(:LEADER_ANJA))
+      - script: '10.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 6); pbWait(0.2) }
 
-          pfm_flash(200, 230, 255, 10, 80)'}
+          pfm_flash(200, 230, 255, 10, 80)'
       - 'Anja: My family''s line is a hundred fathoms of rope with a knot in it for every name the lake''s ever learned.'
       - 'Anja: You''re the newest knot.'
-      - {script: 'pbReceiveItem(:TM72)'}
+      - script: pbReceiveItem(:TM72)
       - 'Anja: Avalanche. Wait out the blow, then bring the whole shelf down.'
       - 'Anja: One more thing, and I''ll say it to you like I say it to the children.'
       - 'Anja: When the lake breathes, you run. You don''t look. You don''t help. You run, to the towers, and you help from there.'
       - move:
           who: Warden Anja Sorrel
-          route: [turn_left, wait 30]
+          route:
+          - turn_left
+          - wait 30
           wait: true
       - '\pf[ANJA,sad,,Warden Anja Sorrel]Anja: ...The towers are the only thing out there with legs in the bedrock.'
       - move:
           who: Warden Anja Sorrel
-          route: [turn_down]
+          route:
+          - turn_down
           wait: true
       - if: $game_variables[@@CH11_STEP] < 4
         then:
-        - var: [CH11_STEP, 4]
-      - selfswitch: [A, true]
+        - var:
+          - CH11_STEP
+          - 4
+      - selfswitch:
+        - A
+        - true
     trigger: action
     move: fixed
-    graphic: {sprite: ANJA, dir: down}
+    graphic:
+      sprite: ANJA
+      dir: down
     story: ch11
-  - commands: ['Anja: When the lake breathes, you run.']
+  - commands:
+    - 'Anja: When the lake breathes, you run.'
     trigger: action
     move: fixed
-    graphic: {sprite: ANJA, dir: down}
-    cond: {self: A}
+    graphic:
+      sprite: ANJA
+      dir: down
+    cond:
+      self: A
     story: ch11
 - type: event
   name: RB Anja
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   pages:
   - trigger: action
     move: fixed
-    graphic: {sprite: ANJA, dir: down}
+    graphic:
+      sprite: ANJA
+      dir: down
     commands:
     - '\pf[ANJA,neutral,,RB Anja]Anja: Ice remembers. Every crack. Every weight.'
     - 'Anja: You walk on my lake, it knows your name by spring.'
@@ -112,28 +165,43 @@ events:
       then:
       - '\pf[ANJA,neutral,,RB Anja]Anja: Here. The SOUNDING BADGE.'
       - '\pf[ANJA,happy,,RB Anja]Anja: Steady as glacial bedrock. Badge Ten is yours, \PN.'
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ANJA))'}
-      - {script: '10.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 6); pbWait(0.2) }
+      - script: Prismfall.award_badge(pfm_gym(:LEADER_ANJA))
+      - script: '10.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 6); pbWait(0.2) }
 
-          pfm_flash(200, 230, 255, 10, 80)'}
+          pfm_flash(200, 230, 255, 10, 80)'
       - 'Anja: My family''s line is a hundred fathoms of rope with a knot in it for every name the lake''s ever learned.'
       - 'Anja: You''re the newest knot.'
-      - {script: 'pbReceiveItem(:TM72)'}
+      - script: pbReceiveItem(:TM72)
       - 'Anja: Avalanche. Wait out the blow, then bring the whole shelf down.'
       - move:
           who: RB Anja
-          route: [turn_left, wait 30]
+          route:
+          - turn_left
+          - wait 30
           wait: true
       - move:
           who: RB Anja
-          route: [turn_down]
+          route:
+          - turn_down
           wait: true
       - '\pf[ANJA,serious,,RB Anja]Anja: Come quickly—my ward-bell just rang from the Whalebone Keep Ice Vault. Someone''s drilling into Lake Rime!'
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
   - trigger: action
     move: fixed
-    graphic: {sprite: ANJA, dir: down}
-    commands: ['\pf[ANJA,serious,,RB Anja]Anja: Come quickly—my ward-bell just rang from the Whalebone Keep Ice Vault. Someone''s drilling into Lake Rime!']
-    cond: {self: A}
+    graphic:
+      sprite: ANJA
+      dir: down
+    commands:
+    - '\pf[ANJA,serious,,RB Anja]Anja: Come quickly—my ward-bell just rang from the Whalebone Keep Ice Vault. Someone''s drilling into Lake Rime!'
+    cond:
+      self: A
   story: reboot_gyms
-fog: {name: prismfall_seamist, opacity: 22, blend: 1, zoom: 160, sx: -1, sy: 0}
+fog:
+  name: prismfall_seamist
+  opacity: 22
+  blend: 1
+  zoom: 160
+  sx: -1
+  sy: 0

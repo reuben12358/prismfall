@@ -2660,8 +2660,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("ACCORD BROADCAST — Ferrow''s Landing Harbour: Coastal ferry schedules steady. Professor Larch''s
-        Tidewatch Station sits along the west headland."))'
+    - script: |-
+        pbMessage(_INTL("ACCORD BROADCAST: Ferrow's Landing Harbour. Coastal ferry schedules remain steady."))
+        pbMessage(_INTL("Professor Larch's Tidewatch Station sits along the west headland."))
 - type: event
   name: Wardens Circular Board
   at:
@@ -2670,8 +2671,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Ferrow''s Landing: North road leads through Gossamer Wood to Briarwick.
-        Heal your partner and grab Potions at the Mart before leaving town!"))'
+    - script: |-
+        pbMessage(_INTL("WARDENS' CIRCULAR: Ferrow's Landing. North road leads through Gossamer Wood to Briarwick."))
+        pbMessage(_INTL("Heal your partner and grab Potions at the Mart before leaving town!"))
 - type: event
   name: Guest Rest Bench
   at:
@@ -2698,8 +2700,8 @@ events:
   name: Trainer at PC
   pages:
   - commands:
-    - 'Trainer: They put a weather chime on our Center door last week too. Mine rings "gale warning" every time I come in.
-      I KNOW, door.'
+    - 'Trainer: They put a weather chime on our Center door last week too.'
+    - 'Trainer: Mine rings "gale warning" every time I come in. I KNOW, door.'
     trigger: action
     move: fixed
     graphic:
@@ -2720,7 +2722,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Deckhand: Pull up by the timber hearth after a salty crossing — best oak floor in Elowen''s south harbour.'
+    - 'Deckhand: Pull up by the timber hearth after a salty crossing. Best oak floor in Elowen''s south harbour.'
 take_events:
 - template: pokecenter
   name: Nurse
@@ -4023,8 +4025,8 @@ take_events:
     - script: pfm_set(:fellowship_on)
   - if: '!pfm?(:fl_mart_hi)'
     then:
-    - 'Mart Clerk: Potions, Poké Balls, Synthetic Seeds. The Seeds are new. The Directorate grows them in a lab. Don''t plant one.
-      A man planted one. We don''t talk about his garden.'
+    - 'Mart Clerk: Potions, Poké Balls, Synthetic Seeds. The Seeds are new, grown in a Directorate lab.'
+    - 'Mart Clerk: Don''t plant one. A man planted one. We don''t talk about his garden.'
     - script: pfm_set(:fl_mart_hi)
 ---
 id: 103
@@ -4582,12 +4584,12 @@ events:
   name: Innkeeper
   pages:
   - commands:
-    - 'Innkeeper: Rooms are full of people who came home on the last boat with nowhere to be. First time I''ve been full since
-      the wedding of ''91.'
+    - 'Innkeeper: Rooms are full of folks who came home on the last boat with nowhere to be.'
+    - 'Innkeeper: First time I''ve been full since the wedding of ''91.'
     - if: $game_switches[@@CH1_ORCHARD_DONE] && $game_variables[@@STORY_CHAPTER] < 2
       then:
-      - 'Innkeeper: And Wenna Hale''s been in. Said if I find you so much as a cot, she stops selling me tarts. I''m not risking
-        the tarts. Farm''s up the lane.'
+      - 'Innkeeper: And Wenna Hale''s been in. Said if I find you a cot, she stops selling me tarts.'
+      - 'Innkeeper: I''m not risking the tarts. The farmhouse is up the lane.'
       else: []
     trigger: action
     move: fixed
@@ -4614,8 +4616,8 @@ events:
   name: Inn Guest 2
   pages:
   - commands:
-    - 'Inn Guest 2: Folks from the capital say the wild Pokémon are just edgy from autumn storms. It''s not the weather—it''s
-      the ground.'
+    - 'Inn Guest 2: Folks from the capital say the wild Pokémon are just edgy from autumn storms.'
+    - 'Inn Guest 2: It''s not the weather. It''s the ground.'
     trigger: action
     move: fixed
     graphic:
@@ -5260,7 +5262,9 @@ events:
 - type: event
   name: Dockmaster
   pages:
-  - commands: ['Dockmaster: Thirty ferries a month, then one, then none. I''m the Dockmaster of a dock that''s master of nothing.']
+  - commands:
+    - 'Dockmaster: Thirty ferries a month, then one, then none.'
+    - 'Dockmaster: I''m the Dockmaster of a dock that''s master of nothing.'
     trigger: action
     move: fixed
     graphic: {sprite: NPC 12, dir: down}
@@ -5268,9 +5272,10 @@ events:
 - type: sign
   name: Dockmaster's ledger
   post: false
-  text: '"AF 299, night crossing, unscheduled. Capt. Morrow. Six crates, no names on them. Fare: paid in full, in advance."
-
-    The entry has been crossed out twice. You can still read it.'
+  commands:
+  - '"AF 299, night crossing, unscheduled. Capt. Morrow. Six crates, no names on them."'
+  - '"Fare: paid in full, in advance."'
+  - The entry has been crossed out twice. You can still read it.
   at: [7, 5]
 ---
 id: 108

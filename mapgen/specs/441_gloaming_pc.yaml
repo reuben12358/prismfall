@@ -2624,17 +2624,19 @@ events:
   - up
 - type: event
   name: Dispatch Monitor
-  at: [16, 2]
+  at:
+  - 16
+  - 2
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Elowen Twilight Dispatch: The Crownhaven Festival approaches. Only two Warden Seals remain across Velmora: Gloaming
-        and Wyrmrest."))
+    - script: 'pbMessage(_INTL("ACCORD BROADCAST: Elowen Twilight Dispatch. The Crownhaven Festival approaches."))
 
-        pbMessage(_INTL("FIELD BRIEFING (Fairy Tale): Fairy, Steel, and Dragon lore shape Celestine''s Double Battle arena — three Dragon attacks wake the Dragon''s
-        Den beneath the castle!"))
+        pbMessage(_INTL("Only two Warden Seals remain across Velmora: Gloaming and Wyrmrest."))
 
-        '}
+        pbMessage(_INTL("FIELD BRIEFING (Fairy Tale): Fairy, Steel, and Dragon shape Celestine''s Doubles."))
+
+        pbMessage(_INTL("Three Dragon attacks wake the Dragon''s Den beneath the castle!"))'
 - type: event
   name: Wardens Circular Board
   at:
@@ -2643,16 +2645,13 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Gloaming Posting:"))
+    - script: 'pbMessage(_INTL("WARDENS'' CIRCULAR: Gloaming Posting."))
 
-        pbMessage(_INTL("Celestine: \"Every guest who enters the Storybook Cloister leaves a little wiser, or a little further
-        south.\""))
+        pbMessage(_INTL("Celestine: \"Every guest who enters the Cloister leaves wiser, or further south.\""))
 
         pbMessage(_INTL("Juno: \"Please tell everyone my second batch of dusk-honey cakes was genuinely good!\""))
 
-        pbMessage(_INTL("Celestine: \"It was markedly more traditional than the first.\""))
-
-        '
+        pbMessage(_INTL("Celestine: \"It was markedly more traditional than the first.\""))'
 - type: event
   name: Conservatory Bench W
   at:
@@ -2661,9 +2660,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A warm lantern-lit cedar bench beneath the conservatory boughs. Rest with your\
-        \ Pokémon?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Soft moth-light warms the glasshouse.\
-        \ Your Pokémon feel fully restored.\"))\nend"
+    - script: "if pbConfirmMessage(_INTL(\"A warm lantern-lit cedar bench beneath the conservatory boughs. Rest with your Pokémon?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Soft moth-light warms the glasshouse. Your Pokémon feel fully restored.\"))\nend"
 - type: event
   name: Conservatory Bench E
   at:
@@ -2672,9 +2669,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A warm lantern-lit cedar bench beneath the conservatory boughs. Rest with your\
-        \ Pokémon?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Soft moth-light warms the glasshouse.\
-        \ Your Pokémon feel fully restored.\"))\nend"
+    - script: "if pbConfirmMessage(_INTL(\"A warm lantern-lit cedar bench beneath the conservatory boughs. Rest with your Pokémon?\"))\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Soft moth-light warms the glasshouse. Your Pokémon feel fully restored.\"))\nend"
 - type: event
   name: Fairy-Tale Scholar
   at:
@@ -2688,9 +2683,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - Warden Celestine fights a Double Battle on the Fairy Tale Field — 'the knight and the dragon,' she calls it.
-    - Watch out for her Mimikyu's unique Z-Move, Let's Snuggle Forever! A Fairy Feather or Magical Seed from Gloaming's market
-      can turn the page in your favor.
+    - 'Warden Celestine fights Doubles on Fairy Tale Field: ''the knight and the dragon.'''
+    - Watch her Mimikyu's Z-Move, Let's Snuggle Forever!
+    - A Fairy Feather or Magical Seed from Gloaming's market can turn the page for you.
 - type: event
   name: Twilight Wayfarer
   at:
@@ -2704,10 +2699,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - 'Wayfarer: Word of advice before you browse the lantern-moth market outside — NEVER take a glowing glass jar without
-      asking its price first!'
-    - 'Wayfarer: Nobody in Gloaming can lie, so they''ll tell you the truth if you ask. If you don''t ask... well, there are
-      a lot of moths here.'
+    - 'Wayfarer: Word of advice before you browse the lantern-moth market outside.'
+    - 'Wayfarer: NEVER take a glowing glass jar without asking its price first!'
+    - 'Wayfarer: Nobody here can lie, so they''ll tell you if you ask. If you don''t... lots of moths.'
 take_events:
 - template: pokecenter
   name: Nurse

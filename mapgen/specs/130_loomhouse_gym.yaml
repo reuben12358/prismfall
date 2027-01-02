@@ -43,15 +43,17 @@ events:
   sprite: NPC 01
   dir: right
   commands:
-  - 'Gym Guide: Challenger! This is the Loomhouse. Bug-types, and the Silkwood field. Fire and Flying do well. Grass does
-    not. I say this to everyone and half of them bring a Bulbasaur.'
-  - 'Gym Guide: The gym''s up the stair, in the hollow of the elder itself. Tamsin''s Bug Pokémon have strung it with webs.'
-  - 'Gym Guide: Step on a tight one and it throws you, three good bounds, the way you stepped on. Step on a sticky one and
-    it keeps you.'
-  - 'Gym Guide: The Joltik up there feed on the strands. When one sparks, every web on its strand changes its mind.'
+  - 'Gym Guide: Challenger! This is the Loomhouse. Bug-types, and the Silkwood field.'
+  - 'Gym Guide: Fire and Flying do well here. Grass does not. Half of them still bring a Bulbasaur.'
+  - 'Gym Guide: The gym''s up the stair, right inside the hollow of the elder itself.'
+  - 'Gym Guide: Tamsin''s Bug Pokémon have strung the whole place with webs.'
+  - 'Gym Guide: Step on a tight web and it throws you three good bounds, the way you stepped on.'
+  - 'Gym Guide: Step on a sticky one and it keeps you right where you land.'
+  - 'Gym Guide: The Joltik up there feed on the strands.'
+  - 'Gym Guide: When one sparks, every web on its strand changes its mind.'
   - 'Gym Guide: And Tamsin fights two at a time. A thread holds because it''s twisted with others.'
-  - 'Gym Guide: Old Mother Loom never once went up there. Said the Bugs had better hands than hers. Tamsin added the safety
-    nets. And the apology cards.'
+  - 'Gym Guide: Old Mother Loom never once went up there. Said the Bugs had better hands than hers.'
+  - 'Gym Guide: Tamsin added the safety nets herself. And the apology cards.'
 - type: npc
   name: Weaver Tibb
   at:
@@ -61,8 +63,8 @@ events:
   dir: left
   commands:
   - 'Weaver Tibb: The looms down here are Granny Loom''s. The webs up there are the Bugs''.'
-  - 'Weaver Tibb: Tamsin says that''s the difference between a weaver and a Warden: a weaver makes cloth, a Warden makes room
-    for things to make themselves.'
+  - 'Weaver Tibb: Tamsin says that''s the difference between a weaver and a Warden.'
+  - 'Weaver Tibb: A weaver makes cloth. A Warden makes room for things to make themselves.'
 - type: event
   name: Apology card
   at:
@@ -70,7 +72,8 @@ events:
   - 5
   pages:
   - commands:
-    - 'A card pinned by the stair: "The gym is UP. If a web throws you somewhere silly, the nets are soft. Sorry! — T.L."'
+    - 'A card pinned by the stair: "The gym is UP. If a web throws you somewhere silly,"'
+    - '"the nets are soft. Sorry! Signed, T.L."'
 - type: event
   name: Portrait
   at:
@@ -78,7 +81,8 @@ events:
   - 5
   pages:
   - commands:
-    - 'A fierce old woman at a loom. Brass plate: "Mother Loom, Warden AF 247–299. ''Twist it or lose it.''"'
+    - A fierce old woman at a loom. A brass plate sits beneath the frame.
+    - '"Mother Loom, Warden AF 247 to 299. ''Twist it or lose it.''"'
 - type: item
   at:
   - 17
@@ -181,8 +185,8 @@ events:
       - A small brass key is tied into the very first warp thread.
       - script: pfm_item(:LEDGERKEY, 1, "Ledger Key")
       else:
-      - 'Mother Loom''s first loom. The warp stops mid-row: up, down, up, down, up - and then nothing, as if she meant to
-        come back to it.'
+      - 'Mother Loom''s first loom. The warp stops mid-row: up, down, up, down, up.'
+      - And then nothing, as if she meant to come back to it.
 - type: event
   name: RB Tessa (Loomhouse)
   at:
@@ -700,8 +704,8 @@ events:
     - script: 'pfp_cycle(305, 2)
 
         pfp_cycle(306, 2)'
-    - 'The Joltik sparks! The charge runs the whole gold strand, and every web hanging on it flips: slack snaps taut, taut
-      sags slack.'
+    - The Joltik sparks! The charge races down the whole gold strand.
+    - 'Every web hanging on it flips: slack snaps taut, and taut sags slack.'
 - type: event
   name: Joltik 2
   at:
@@ -722,8 +726,8 @@ events:
     - script: 'pfp_cycle(306, 2)
 
         pfp_cycle(307, 2)'
-    - 'The Joltik sparks! The charge runs the whole blue strand, and every web hanging on it flips: slack snaps taut, taut
-      sags slack.'
+    - The Joltik sparks! The charge races down the whole blue strand.
+    - 'Every web hanging on it flips: slack snaps taut, and taut sags slack.'
 - type: warp
   name: Down to the lobby
   at:
@@ -746,7 +750,7 @@ events:
     commands:
     - if: $game_self_switches[[131, 0, 'TRIED']]
       then:
-      - '\pf[TAMSIN,neutral]Tamsin: Again? Good. I mean— sorry. I mean good.'
+      - '\pf[TAMSIN,neutral]Tamsin: Again? Good. I mean, sorry. I mean good.'
       else:
       - if: '!(Prismfall::Reboot.act1? rescue false)'
         then:
@@ -757,20 +761,20 @@ events:
       - if: (Prismfall::Reboot.act1? rescue false)
         then:
         - '\pf[TAMSIN,neutral]Tamsin: Your friend''s been. The loud one. He won, and he said to tell you. He said it twice.'
-      - '\pf[TAMSIN,neutral]Tamsin: Gran wove the looms downstairs. She never came up here. She said the Bugs had better hands
-        than hers, and she was right.'
-      - '\pf[TAMSIN,sad]Tamsin: She held this village together for fifty years with thread and shouting. I''ve had it since
-        spring. I can''t shout.'
-      - '\pf[TAMSIN,neutral]Tamsin: Dorian goes first because he makes people brave. I go second because by then you think
-        you know what a gym is.'
-      - '\pf[TAMSIN,angry]Tamsin: But I can hold a thread. So can they. We spun this whole hollow together, the Bugs and me.
-        Don''t you dare tear it.'
+      - '\pf[TAMSIN,neutral]Tamsin: Gran wove the looms downstairs. She never came up here.'
+      - 'Tamsin: She said the Bugs had better hands than hers, and she was right.'
+      - '\pf[TAMSIN,sad]Tamsin: She held this village together for fifty years with thread and shouting.'
+      - 'Tamsin: I''ve only had it since spring, and I can''t shout.'
+      - '\pf[TAMSIN,neutral]Tamsin: Dorian goes first because he makes people brave.'
+      - 'Tamsin: I go second because by then you think you know what a gym is.'
+      - '\pf[TAMSIN,angry]Tamsin: But I can hold a thread, and so can they.'
+      - 'Tamsin: We spun this whole hollow together, the Bugs and me. Don''t you dare tear it.'
     - script: $game_self_switches[[131, 0, 'TRIED']] = true
     - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_TAMSIN), double: true)'
       then:
       - '\pf[TAMSIN,shocked]Tamsin: ...It held, and you still came through it.'
-      - '\pf[TAMSIN,happy]Tamsin: That''s allowed. Gran said a good web always leaves one way through, for the right one.
-        I didn''t think I''d ever meet one.'
+      - '\pf[TAMSIN,happy]Tamsin: That''s allowed. Gran said a good web always leaves one way through, for the right one.'
+      - 'Tamsin: I didn''t think I''d ever actually meet one.'
       - if: (Prismfall::Reboot.act1? rescue false)
         then:
         - You received the WEFT BADGE.
@@ -785,14 +789,15 @@ events:
         - '\pf[TAMSIN,deadpan]Tamsin: It''s a very sensible box.'
       - script: pbReceiveItem(:TM101)
       - '\pf[TAMSIN,neutral]Tamsin: Struggle Bug. Small threads still pull the loud ones down.'
-      - '\pf[TAMSIN,neutral]Tamsin: That''s the Accord''s word that Pokémon up to level thirty-five will heed you. And the
-        Cutter will give you Cut now. He''ll say no first. Wait for the second answer.'
+      - '\pf[TAMSIN,neutral]Tamsin: That''s the Accord''s word that Pokémon up to level thirty-five will heed you.'
+      - 'Tamsin: The Cutter will give you Cut now too. He''ll say no first, so wait for his second answer.'
       - if: (Prismfall::Reboot.act1? rescue false)
         then:
         - '\pf[TAMSIN,neutral]Tamsin: Briarwick''s north gate will let you through now. Spinners'' Rise climbs up onto the
           Hoar Road.'
-        - '\pf[TAMSIN,neutral]Tamsin: Wait—before you go. Take this. It was Gran''s shuttle. Plain ashwood, nothing fancy,
-          but she never dropped a thread while she held it. If the Deepwood''s silk tries to shut on you, show it that.'
+        - '\pf[TAMSIN,neutral]Tamsin: Wait, before you go. Take this. It was Gran''s shuttle.'
+        - 'Tamsin: Plain ashwood, nothing fancy, but she never dropped a thread while she held it.'
+        - 'Tamsin: If the Deepwood''s silk ever tries to shut on you, show it that.'
         - script: pfm_item(:MOTHERLOOMSSHUTTLE, 1, "Mother Loom's Shuttle")
         - selfswitch:
           - A
@@ -883,12 +888,12 @@ events:
       - 308
       - true
       then:
-      - '\pf[TAMSIN,crying]Tamsin: You finished Gran''s row. ...She''d have shouted. Happily. Sorry — I''m crying, that''s
-        the Silkwood, it''s very dusty.'
-    - '\pf[TAMSIN,neutral]Tamsin: The Cutter in town owes me a favour. Tell him I sent you. And— thank you. Not sorry. Thank
-      you.'
-    - '\pf[TAMSIN,neutral]Tamsin: The stair behind me goes up to Gran''s practice lofts. They''re open to you now. Mind the
-      brass wire. It isn''t hers.'
+      - '\pf[TAMSIN,crying]Tamsin: You finished Gran''s row. ...She''d have shouted. Happily.'
+      - 'Tamsin: Sorry, I''m crying. It''s the Silkwood, it''s very dusty up here.'
+    - '\pf[TAMSIN,neutral]Tamsin: The Cutter in town owes me a favour. Tell him I sent you.'
+    - 'Tamsin: And... thank you. Not sorry. Thank you.'
+    - '\pf[TAMSIN,neutral]Tamsin: The stair behind me goes up to Gran''s practice lofts. They''re open to you now.'
+    - 'Tamsin: Mind the brass wire up there, though. It isn''t hers.'
 - type: event
   name: Safety net 1
   at:
@@ -910,8 +915,8 @@ events:
             x: 12
             y: 33
             dir: up
-        - 'The net lowers you, very gently, all the way back to the bottom of the hollow. A card is pinned to it: "Sorry!
-          — T.L."'
+        - The net lowers you, very gently, all the way back to the bottom of the hollow.
+        - 'A little card is pinned to the weave: "Sorry! Signed, T.L."'
       - []
 - type: event
   name: Safety net 2
@@ -986,7 +991,8 @@ events:
           y: 22
           dir: up
       else:
-      - 'A silk rope across the stair, and a card: "Upper lofts: Gran''s old practice rooms. After your badge. Sorry! — T.L."'
+      - A silk rope stretches across the stair, with a card pinned to it.
+      - '"Upper lofts: Gran''s old practice rooms. After your badge. Sorry! Signed, T.L."'
       - move:
           who: -1
           route:
@@ -1040,7 +1046,8 @@ events:
   - 29
   pages:
   - commands:
-    - 'A card on a twig: "Tight webs THROW you, three bounds, the way you step on. Mind which way you''re facing. — T.L."'
+    - 'A card on a twig: "Tight webs THROW you three bounds, the way you step on."'
+    - '"Mind which way you''re facing. Signed, T.L."'
     graphic:
       tile: 3047
 - type: event
@@ -1050,7 +1057,8 @@ events:
   - 17
   pages:
   - commands:
-    - 'A card: "Sticky webs keep you. You can step off one any way you like. That''s how you turn round up here. — T.L."'
+    - 'A card on a twig: "Sticky webs keep you, and you can step off them any way you like."'
+    - '"That''s how you turn round up here. Signed, T.L."'
     graphic:
       tile: 3047
 - type: event
@@ -1060,8 +1068,9 @@ events:
   - 11
   pages:
   - commands:
-    - 'A card: "The Joltik eat the current in the strands. Spark one and every web on its strand changes. Gold strand here,
-      blue strand on the perch. Sorry about the zaps. — T.L."'
+    - 'A card: "The Joltik eat the current in the strands. Spark one and its strand flips."'
+    - '"Gold strand down here, blue strand up on the perch."'
+    - '"Sorry about the zaps. Signed, T.L."'
     graphic:
       tile: 3026
 - type: npc
@@ -1081,8 +1090,8 @@ events:
   sprite: Followers/LEAVANNY
   dir: down
   commands:
-  - Leavanny is tailoring a challenger's cloak out of leaf and silk. It holds the leaf up against you, decides you're the
-    wrong colour, and starts again.
+  - Leavanny is tailoring a challenger's cloak out of leaf and silk.
+  - It holds the leaf up against you, decides you're the wrong colour, and starts again.
   - se: Cries/LEAVANNY
 - type: event
   name: Reveal helper
@@ -1349,7 +1358,7 @@ events:
       then:
       - The wire hums. Far across the canopy, a plank bridge folds away.
       else:
-      - 'The wire hums. Somewhere ahead, something heavy slides: a plank bridge swings out over the drop.'
+      - The wire hums. Ahead, something heavy slides as a plank bridge swings out over the drop.
 - type: event
   name: Rope ladder P2
   at:
@@ -1753,7 +1762,8 @@ events:
   - 3
   pages:
   - commands:
-    - 'A sampler in Mother Loom''s hand, one row of five threads: UP, down, UP, down, UP. Under it: "Twist it or lose it."'
+    - 'A sampler in Mother Loom''s hand, one row of five threads: UP, down, UP, down, UP.'
+    - 'Stitched right underneath it: "Twist it or lose it."'
 - type: event
   name: T1
   at:
@@ -1831,7 +1841,8 @@ events:
         - 308
         - true
       - se: Door exit
-      - Up, down, up, down, up. The row Granny Loom never finished is finished. A knot on the chest lets go.
+      - Up, down, up, down, up. The row Granny Loom never finished is finished at last.
+      - With a soft click, a knot on the chest lets go.
 - type: event
   name: Treadle 2
   at:
@@ -1849,7 +1860,8 @@ events:
         - 308
         - true
       - se: Door exit
-      - Up, down, up, down, up. The row Granny Loom never finished is finished. A knot on the chest lets go.
+      - Up, down, up, down, up. The row Granny Loom never finished is finished at last.
+      - With a soft click, a knot on the chest lets go.
 - type: event
   name: Treadle 3
   at:
@@ -1867,7 +1879,8 @@ events:
         - 308
         - true
       - se: Door exit
-      - Up, down, up, down, up. The row Granny Loom never finished is finished. A knot on the chest lets go.
+      - Up, down, up, down, up. The row Granny Loom never finished is finished at last.
+      - With a soft click, a knot on the chest lets go.
 - type: event
   name: Treadle 4
   at:
@@ -1885,7 +1898,8 @@ events:
         - 308
         - true
       - se: Door exit
-      - Up, down, up, down, up. The row Granny Loom never finished is finished. A knot on the chest lets go.
+      - Up, down, up, down, up. The row Granny Loom never finished is finished at last.
+      - With a soft click, a knot on the chest lets go.
 - type: event
   name: Treadle 5
   at:
@@ -1903,7 +1917,8 @@ events:
         - 308
         - true
       - se: Door exit
-      - Up, down, up, down, up. The row Granny Loom never finished is finished. A knot on the chest lets go.
+      - Up, down, up, down, up. The row Granny Loom never finished is finished at last.
+      - With a soft click, a knot on the chest lets go.
 - type: event
   name: Granny's chest
   at:

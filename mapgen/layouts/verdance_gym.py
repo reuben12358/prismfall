@@ -290,6 +290,8 @@ def _make_npc(name, at, sprite, d, lines, move='fixed'):
 
 
 def _sign(name, at, text):
+    if isinstance(text, (list, tuple)):
+        return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'commands': list(text)}
     return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'text': text}
 
 
@@ -373,7 +375,8 @@ def _ruby_plot_inspect(plot_id, label, s0, ev0, nbrs, spigot_hint):
     return (
         'st_names = ["Bare Soil", "Sprouts", "Vine Bridge", "Rose Hedge"]\n'
         f'cur_st = ({s0} + pfp_state_of("{ev0}")) % 4\n'
-        f'pbMessage(_INTL("{label} — Stage {{1}} ({{2}}). Neighbours: {nbr_desc}. Turn {spigot_hint} to water this bed!", cur_st, st_names[cur_st]))'
+        f'pbMessage(_INTL("{label}: Stage {{1}} ({{2}}). Neighbours: {nbr_desc}.", cur_st, st_names[cur_st]))\n'
+        f'pbMessage(_INTL("Turn {spigot_hint} to water this bed."))'
     )
 
 
@@ -399,7 +402,7 @@ def _ruby_water_action(plot_id, label, room_defs, nbrs, room_mode):
     pbSEPlay("Anim/HealBell", 85, 105)
     pbMessage(_INTL("Vines weave across the canal into a sturdy bridge! Beside it, the neighbour bed sprouted too!"))
   elsif p0_st == 3
-    pbMessage(_INTL("Plot P0 burst into a dense flowering rose hedge! Water it once more to collapse it back to bare soil."))
+    pbMessage(_INTL("Plot P0 burst into a dense rose hedge! Water it once more to collapse it back to bare soil."))
   else
     pbMessage(_INTL("Plot P0 is now {{1}}; its neighbour shifted to {{2}}.", st_names[p0_st], st_names[cur["P0N"]]))
   end'''
@@ -413,7 +416,7 @@ def _ruby_water_action(plot_id, label, room_defs, nbrs, room_mode):
   $game_map.need_refresh = true
   if done && !was_done
     pbSEPlay("Anim/HealBell", 90, 100)
-    pbMessage(_INTL("P1, P3, and P5 are all woven into vine bridges! The path north is open — hedges left in this room: {{1}}.", h291))
+    pbMessage(_INTL("P1, P3, and P5 are all vine bridges! Path north is open. Hedges left here: {{1}}.", h291))
   else
     pbMessage(_INTL("Water ripples along the ring! {{1}} is now {{2}}. (Room hedges: {{3}})", "{label}", st_names[cur["{plot_id}"]], h291))
   end'''
@@ -427,7 +430,8 @@ def _ruby_water_action(plot_id, label, room_defs, nbrs, room_mode):
   $game_map.need_refresh = true
   if done && !was_done
     pbSEPlay("Anim/HealBell", 90, 100)
-    pbMessage(_INTL("All five crossing beds (A2, A3, J, B2, B3) hold as vine bridges! Total Gym hedges: {{1}} (Arena stage {{2}}/5).", $game_variables[{V_HEDGES}], [1 + $game_variables[{V_HEDGES}], 5].min))
+    pbMessage(_INTL("All five crossing beds (A2, A3, J, B2, B3) now hold as vine bridges!"))
+    pbMessage(_INTL("Total Gym hedges: {{1}} (Arena stage {{2}}/5).", $game_variables[{V_HEDGES}], [1 + $game_variables[{V_HEDGES}], 5].min))
   else
     pbMessage(_INTL("Water spreads through the glasshouse! {{1}} is now {{2}}. (Total Gym hedges: {{3}})", "{label}", st_names[cur["{plot_id}"]], $game_variables[{V_HEDGES}]))
   end'''
@@ -439,7 +443,8 @@ def _ruby_water_action(plot_id, label, room_defs, nbrs, room_mode):
   if ok && !was_ok
     pbSEPlay("Anim/HealBell", 95, 105)
     pfm_shake(3, 8, 6) if defined?(pfm_shake)
-    pbMessage(_INTL("Bridge — Hedge — Bridge — Hedge — Bridge! The Bride Bower's alternating arch blooms in perfect cadence! The heirloom coffer clicks open!"))
+    pbMessage(_INTL("Bridge, Hedge, Bridge, Hedge, Bridge! The Bride Bower arch blooms in cadence!"))
+    pbMessage(_INTL("Across the reflecting pool, the heirloom coffer clicks open!"))
   else
     pbMessage(_INTL("{{1}} grew to {{2}}! (Bower beds: {{3}})", "{label}", st_names[cur["{plot_id}"]], ["M1","M2","M3","M4","M5"].map {{ |k| cur[k] }}.join("-")))
   end'''
@@ -457,7 +462,7 @@ else
   plots.each do |pid, s0, evs|
     cur_st = (s0 + pfp_state_of(evs[0])) % 4 if pid == "{plot_id}"
   end
-  msg = _INTL("{label} — Stage {{1}} ({{2}}). Neighbours: {nbr_desc}. Water it?", cur_st, st_names[cur_st])
+  msg = _INTL("{label}: Stage {{1}} ({{2}}). Neighbours: {nbr_desc}. Water it?", cur_st, st_names[cur_st])
   if pbConfirmMessage(msg)
     pbSEPlay("Anim/Water1", 80, 105)
     cur = {{}}
@@ -724,25 +729,33 @@ def build_290():
     # Juno's Sign mounted on solid pf_signpost at (12, 11..12) -> base (12, 12) pas=0xf (leaves y=10 aqua conduit clear!)
     E.append(_sign(
         "Juno's Sign", (12, 12),
-        "JUNO'S SIGN — \"Gardens are gossips. Water one and the neighbours hear about it.\n— J.H., Warden (it still feels weird to write that).\""
+        [
+            "JUNO'S SIGN: \"Gardens are gossips. Water one and the neighbours hear about it.\"",
+            "Signed: J.H., Warden (it still feels weird to write that).",
+        ]
     ))
 
     # Canonical Ch10 Gym Guide (story/28_SCRIPT_CH10.md:533-538)
     E.append(_make_npc('Gym Guide', (6, 13), 'NPC 12', 'right', [
-        "Gym Guide: Yo, champ in the making! Welcome to the Heartgarden Gym — Grass-types on a Flower Garden that grows while you fight!",
-        "Gym Guide: Fire, Ice, Flying, Poison, and Bug go straight through them. Be honest with yourself about Fire: you'll burn the garden down at full bloom, and that's a strategy.",
-        "Gym Guide: Here's the catch — every flowering hedge (Stage 3) you leave behind in the puzzle beds starts Juno's arena garden one stage taller (Stage 1 + hedges, up to Stage 5)!",
-        "Gym Guide: Fewer waterings, harder fight. Clean pruning, calmer arena. Your call — she told me to say 'your call'. She feels very strongly about it being your call.",
+        "Gym Guide: Yo, champ in the making! Welcome to the Heartgarden Gym!",
+        "Gym Guide: Grass-types here fight on a Flower Garden that grows while you battle.",
+        "Gym Guide: Fire, Ice, Flying, Poison, and Bug go straight through them.",
+        "Gym Guide: Be honest about Fire: you'll burn the garden down at full bloom, and that's a strategy.",
+        "Gym Guide: Here's the catch: every flowering hedge (Stage 3) left in the puzzle beds...",
+        "Gym Guide: ...starts Juno's arena garden one stage taller (Stage 1 + hedges, up to Stage 5)!",
+        "Gym Guide: Fewer waterings, harder fight. Clean pruning, calmer arena. Your call.",
+        "Gym Guide: She told me to say 'your call'. She feels very strongly about it being your call.",
     ]))
 
     # Conservatory Botanist Healer (full heal!)
-    heal_ruby = '''pbMessage(_INTL("Conservatory Botanist: Pollen thick in the air today? Let me mist your team with Heartgarden springwater!"))
+    heal_ruby = '''pbMessage(_INTL("Conservatory Botanist: Pollen thick in the air today? Let me mist your team with springwater!"))
 pbFadeOutIn do
   $player.heal_party
   pbMEPlay("Pkmn healing")
   pbWait(0.8)
 end
-pbMessage(_INTL("Conservatory Botanist: Fresh as dawn petals! Remember: Stage 0 is bare soil, Stage 1 sprouts, Stage 2 a walkable vine bridge, and Stage 3 a flowering rose hedge — watering a hedge collapses it back to soil."))'''
+pbMessage(_INTL("Conservatory Botanist: Fresh as dawn petals! Stage 0 is bare soil, Stage 1 sprouts."))
+pbMessage(_INTL("Conservatory Botanist: Stage 2 is a vine bridge, and Stage 3 a rose hedge. Watering a hedge resets it."))'''
     E.append({
         'type': 'event',
         'name': 'Conservatory Botanist',
@@ -985,7 +998,7 @@ def build_291():
             'name': f'Portal Lamp {lx}',
             'at': [lx, 4],
             'pages': [
-                {'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ['A conservatory ring lamp — it blooms bright when P1, P3, and P5 all hold as vine bridges.']},
+                {'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ['A conservatory ring lamp. It blooms bright when P1, P3, and P5 hold as vine bridges.']},
                 {'cond': {'switch': S_RING_DONE}, 'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ['The ring lamp shines bright emerald! All three crossing bridges (P1, P3, P5) are woven!']},
             ],
         })
@@ -1006,7 +1019,12 @@ def build_291():
     # Ring Blueprint Plaque (solid pf_signpost at (12, 19..20) -> base (12, 20) pas=0xf!)
     E.append(_sign(
         'Ring of Six Blueprint', (12, 20),
-        "HEDGE GARDEN — THE RING OF SIX\nClockwise Ring: P1 (SW) — P2 (W) — P3 (NW Pier) — P4 (NW) — P5 (NE Pier) — P6 (E) — P1.\nFollow the glowing aqua floor conduits to each Brass Spigot! Watering any bed advances it + both ring neighbours (+1 mod 4: 0 Soil -> 1 Sprouts -> 2 Bridge -> 3 Hedge -> 0).\nCrossings needed: P1, P3, P5 = Stage 2. Every Stage 3 Hedge left raises Juno's arena!"
+        [
+            "HEDGE GARDEN: THE RING OF SIX. Follow the glowing aqua conduits to each Brass Spigot!",
+            "Clockwise: P1 (SW) -> P2 (W) -> P3 (NW Pier) -> P4 (NW) -> P5 (NE Pier) -> P6 (E) -> P1.",
+            "Watering advances a bed + both neighbours (+1 mod 4: 0 Soil, 1 Sprouts, 2 Bridge, 3 Hedge).",
+            "Crossings needed: P1, P3, P5 = Stage 2. Every Stage 3 Hedge left raises Juno's arena!",
+        ]
     ))
 
     # Apprentice Bram (Juno's cousin): Status readout, Reset (w/ on-plot guard!), 3-Tier Hints (V348), puzzleskip (S301)!
@@ -1017,25 +1035,28 @@ defs.each {{ |pid, s0, evs| vals[pid] = (s0 + pfp_state_of(evs[0])) % 4 }}
 h291 = vals.values.count(3)
 $game_variables[{V_HEDGES_291}] = h291
 $game_variables[{V_HEDGES}] = h291 + $game_variables[{V_HEDGES_292}].to_i
-summary = defs.map {{ |pid, _, _| "#{{pid}}=#{{vals[pid]}}" }}.join("  ")
+summary = defs.map {{ |pid, _, _| "#{{pid}}=#{{vals[pid]}}" }}.join(" ")
 cmds = [_INTL("Check beds & hedge count"), _INTL("Ask for a hint"), _INTL("Reset all six beds")]
 cmds.push(_INTL("Skip room (Puzzle Skip)")) if $game_switches[{S_PUZZLE_SKIP}]
 cmds.push(_INTL("Never mind"))
-ch = pbMessage(_INTL("Bram: Juno's cousin, at your service! [#{{summary}}] | Hedges here: {{1}} (Total: {{2}})", h291, $game_variables[{V_HEDGES}]), cmds, cmds.length)
+ch = pbMessage(_INTL("Bram: Juno's cousin! [#{{summary}}] Hedges: {{1}} (Total: {{2}})", h291, $game_variables[{V_HEDGES}]), cmds, cmds.length)
 case ch
 when 0
-  pbMessage(_INTL("Bram: Current stages — P1={{1}}, P2={{2}}, P3={{3}}, P4={{4}}, P5={{5}}, P6={{6}}.", st_n[vals["P1"]], st_n[vals["P2"]], st_n[vals["P3"]], st_n[vals["P4"]], st_n[vals["P5"]], st_n[vals["P6"]]))
-  pbMessage(_INTL("Bram: You need P1, P3, and P5 at Stage 2 (Bridge) to cross north. Every Stage 3 Hedge raises Juno's arena Flower Garden stage by +1!"))
+  pbMessage(_INTL("Bram: Stages: P1={{1}}, P2={{2}}, P3={{3}}, P4={{4}}, P5={{5}}, P6={{6}}.", st_n[vals["P1"]], st_n[vals["P2"]], st_n[vals["P3"]], st_n[vals["P4"]], st_n[vals["P5"]], st_n[vals["P6"]]))
+  pbMessage(_INTL("Bram: You need P1, P3, and P5 at Stage 2 (Bridge) to cross north."))
+  pbMessage(_INTL("Bram: Every Stage 3 Hedge raises Juno's arena Flower Garden stage by +1!"))
 when 1
   tier = $game_variables[{V_HINT_291}].to_i
   if tier == 0
-    pbMessage(_INTL("Bram (Hint 1/3): Water the plot NEXT to the one you want. Neighbours hear everything along the ring!"))
+    pbMessage(_INTL("Bram (Hint 1/3): Water the plot NEXT to the one you want. Neighbours hear along the ring!"))
     $game_variables[{V_HINT_291}] = 1
   elsif tier == 1
-    pbMessage(_INTL("Bram (Hint 2/3): P6 is already a bridge — one watering turns it into a hedge (fast, +1 arena stage), while two waterings collapse it cleanly while feeding P1 and P5!"))
+    pbMessage(_INTL("Bram (Hint 2/3): P6 is already a bridge. One watering turns it to a hedge (+1 arena stage)."))
+    pbMessage(_INTL("Bram: Two waterings collapse P6 cleanly while still feeding P1 and P5!"))
     $game_variables[{V_HINT_291}] = 2
   else
-    pbMessage(_INTL("Bram (Hint 3/3): From a fresh reset — FAST (2 waterings, 1 hedge): water P2 once, P6 once. CLEAN (5 waterings, 0 hedges): water P4 once, P5 twice, P6 twice!"))
+    pbMessage(_INTL("Bram (Hint 3/3): From a fresh reset, FAST (2 waterings, 1 hedge): water P2 once, P6 once."))
+    pbMessage(_INTL("Bram: CLEAN (5 waterings, 0 hedges): water P4 once, P5 twice, P6 twice!"))
   end
 when 2
   on_plot = defs.any? {{ |_, _, evs| evs.any? {{ |en| (e = pfp_ev(en)) && e.x == $game_player.x && e.y == $game_player.y }} }}
@@ -1080,8 +1101,8 @@ end'''
     # Canonical PBS Trainers (pbs/trainers.txt:19172 & 19234 — 100% OPEN 4-tile sightlines!)
     E.append(_trainer(
         (21, 21), 'AROMALADY', 'Clover', 'left',
-        "Aroma Lady Clover: Smell that? Six beds breathing together — and my team's been waiting for a challenger!",
-        "Aroma Lady Clover: The whole garden leaned in to watch that. Mind the hedges if you want an easier fight with Juno!",
+        "Aroma Lady Clover: Smell that? Six beds breathing together, and my team's ready to battle!",
+        "Aroma Lady Clover: The whole garden leaned in to watch. Prune the hedges for a calmer Juno fight!",
         sight=4,
     ))
     E.append(_trainer(
@@ -1401,7 +1422,7 @@ end'''
             'name': f'Arena Portal Lamp {lx}',
             'at': [lx, 4],
             'pages': [
-                {'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ['An arena lantern — it lights up once all five Figure-Eight bridges (A2, A3, J, B2, B3) are woven.']},
+                {'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ['An arena lantern. It lights up once all five bridges (A2, A3, J, B2, B3) are woven.']},
                 {'cond': {'switch': S_EIGHT_DONE}, 'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ['The arena lantern gleams gold! Warden Juno awaits beyond the rose-glass archway!']},
             ],
         })
@@ -1430,7 +1451,7 @@ end'''
 on_plot = bw_evs.any? { |en| (e = pfp_ev(en)) && e.x == $game_player.x && e.y == $game_player.y }
 if on_plot
   pbMessage(_INTL("Step onto dry stone before resetting the Bride Bower beds!"))
-elsif pbConfirmMessage(_INTL("Bower Pruning Valve — Reset the five Bride Bower beds (M1..M5) back to 0-2-1-3-1?"))
+elsif pbConfirmMessage(_INTL("Bower Pruning Valve: Reset the five Bride Bower beds (M1..M5) back to 0-2-1-3-1?"))
   bw_evs.each { |en| pfp_state(en, 0) }
   $game_map.need_refresh = true
   pbSEPlay("Anim/Water2", 80, 100)
@@ -1440,21 +1461,28 @@ end'''
 
     E.append(_sign(
         'Bride Bower Plaque', (11, 5),
-        "THE BRIDE BOWER (OPTIONAL MASTERY) — Five observational beds across the reflecting pool (M1–M5), each linked only to left and right.\nTurn the five matching brass valves along the south curb to braid 2-3-2-3-2 (Bridge — Hedge — Bridge — Hedge — Bridge), Aunt Elin's bridal arch.\nHedges grown here are for remembrance — they NEVER raise Juno's arena stage!"
+        [
+            "THE BRIDE BOWER (MASTERY): Five beds across the pool (M1-M5), linked left and right.",
+            "Turn the south brass valves to braid 2-3-2-3-2 (Bridge-Hedge-Bridge-Hedge-Bridge).",
+            "From Juno's Greenhouse Archive: hedges grown here NEVER raise Juno's arena stage!",
+        ]
     ))
 
     # P0-3 FIX: Verified existing SE "Anim/HealBell" (pbReceiveItem already plays official Audio/ME/Item get fanfare!)
     bower_chest_ruby = f'''if $game_switches[{S_BOWER_DONE}]
   pbSEPlay("Anim/HealBell", 85, 110)
-  pbMessage(_INTL("Inside the heirloom coffer lies a single pressed white petal from the Bride Tree, still cool with morning dew."))
+  pbMessage(_INTL("Inside the heirloom coffer lies a single pressed white petal from the Bride Tree."))
+  pbMessage(_INTL("It is still cool with morning dew."))
   pbReceiveItem(:TELLURICSEED, 2)
   pbReceiveItem(:MIRACLESEED)
   pbReceiveItem(:GRASSYSEED)
-  pbMessage(_INTL("A note in Rowan's neat gardener's hand reads: 'For whoever braided the arch properly — Elin planted hers in twos and threes so the bees had both path and shelter.'"))
+  pbMessage(_INTL("A note from Verdance's Old Gardener sits inside, filed from Juno's Greenhouse Archive:"))
+  pbMessage(_INTL("'For whoever braided the arch: plant in twos and threes so bees have path and shelter.'"))
   $game_self_switches[[292, @event_id, "A"]] = true
   $game_map.need_refresh = true
 else
-  pbMessage(_INTL("A rose-carved heirloom coffer, sealed tight. Braid the five Bride Bower beds into 2-3-2-3-2 (Bridge-Hedge-Bridge-Hedge-Bridge) to unlatch it."))
+  pbMessage(_INTL("A rose-carved heirloom coffer, sealed tight."))
+  pbMessage(_INTL("Braid the five Bride Bower beds into 2-3-2-3-2 (Bridge-Hedge-Bridge-Hedge-Bridge) to open it."))
 end'''
     E.append({
         'type': 'event',
@@ -1470,7 +1498,11 @@ end'''
     # Figure-Eight Blueprint Plaque (solid pf_signpost at (11, 20..21) -> base (11, 21) pas=0xf, leaves Aqueduct Pier (13,20) wide open!)
     E.append(_sign(
         'Figure-Eight Blueprint', (11, 21),
-        "GLASSHOUSE — TWO RINGS, ONE HEART\nRing A (West): J — A1 — A2 — A3 — A4 — J.\nRing B (East): J — B1 — B2 — B3 — B4 — J.\nWalk north along the central aqua conduit pier to reach Junction Spigot J (linked to A1, A4, B1, B4)! Crossings needed: A2, A3, J, B2, B3 = Stage 2."
+        [
+            "GLASSHOUSE: TWO RINGS, ONE HEART. Ring A (West): J-A1-A2-A3-A4-J.",
+            "Ring B (East): J-B1-B2-B3-B4-J. Walk north along the center pier to Junction Spigot J.",
+            "Spigot J links to A1, A4, B1, B4. Crossings needed: A2, A3, J, B2, B3 = Stage 2.",
+        ]
     ))
 
     # Apprentice Bram in 292 (story/28_SCRIPT_CH10.md:540-541 + status/reset/3-tier hints/puzzleskip!)
@@ -1484,21 +1516,26 @@ stage = [1 + $game_variables[{V_HEDGES}], 5].min
 cmds = [_INTL("Check beds & Arena stage"), _INTL("Ask for a hint"), _INTL("Reset Figure-Eight beds")]
 cmds.push(_INTL("Skip room (Puzzle Skip)")) if $game_switches[{S_PUZZLE_SKIP}]
 cmds.push(_INTL("Never mind"))
-ch = pbMessage(_INTL("Bram: She's my cousin. She used to make me be the bee in games. I'm still the bee. | Hedges here: {{1}}, Total: {{2}} (Arena Stage {{3}}/5)", h292, $game_variables[{V_HEDGES}], stage), cmds, cmds.length)
+pbMessage(_INTL("Bram: She's my cousin. She used to make me be the bee in games. I'm still the bee."))
+ch = pbMessage(_INTL("Bram: Hedges here: {{1}}, Total: {{2}} (Arena Stage {{3}}/5). Need a hand?", h292, $game_variables[{V_HEDGES}], stage), cmds, cmds.length)
 case ch
 when 0
   pbMessage(_INTL("Bram: J={{1}} | Ring A: A1={{2}}, A2={{3}}, A3={{4}}, A4={{5}} | Ring B: B1={{6}}, B2={{7}}, B3={{8}}, B4={{9}}.", vals["J"], vals["A1"], vals["A2"], vals["A3"], vals["A4"], vals["B1"], vals["B2"], vals["B3"], vals["B4"]))
-  pbMessage(_INTL("Bram: Crossings needed: A2, A3, J, B2, B3 = Stage 2. Leave hedges if you want fewer waterings, or prune clean to keep Juno's arena calm!"))
+  pbMessage(_INTL("Bram: Crossings needed: A2, A3, J, B2, B3 = Stage 2."))
+  pbMessage(_INTL("Bram: Leave hedges for fewer waterings, or prune clean to keep Juno's arena calm!"))
 when 1
   tier = $game_variables[{V_HINT_292}].to_i
   if tier == 0
-    pbMessage(_INTL("Bram (Hint 1/3): Junction J feeds FOUR neighbours (A1, A4, B1, B4). Decide J's waterings first, then balance Ring A and Ring B!"))
+    pbMessage(_INTL("Bram (Hint 1/3): Junction J feeds FOUR neighbours (A1, A4, B1, B4)."))
+    pbMessage(_INTL("Bram: Decide J's waterings first, then balance Ring A and Ring B!"))
     $game_variables[{V_HINT_292}] = 1
   elsif tier == 1
-    pbMessage(_INTL("Bram (Hint 2/3): You can solve this in 7 waterings (leaving 2 hedges on A4 & B1) — OR spend just ONE extra watering (8 total) for ZERO hedges!"))
+    pbMessage(_INTL("Bram (Hint 2/3): You can solve this in 7 waterings, leaving 2 hedges on A4 & B1."))
+    pbMessage(_INTL("Bram: Or spend just ONE extra watering (8 total) for ZERO hedges!"))
     $game_variables[{V_HINT_292}] = 2
   else
-    pbMessage(_INTL("Bram (Hint 3/3): From a fresh reset — FAST (7w, 2 hedges): A1 x2, A3 x1, B1 x1, B3 x1, B4 x2. CLEAN (8w, 0 hedges): J x2, A1 x2, A3 x1, B3 x2, B4 x1!"))
+    pbMessage(_INTL("Bram (Hint 3/3): Fresh reset, FAST (7w, 2 hedges): A1 x2, A3 x1, B1 x1, B3 x1, B4 x2."))
+    pbMessage(_INTL("Bram: CLEAN (8w, 0 hedges): J x2, A1 x2, A3 x1, B3 x2, B4 x1!"))
   end
 when 2
   on_plot = defs.any? {{ |_, _, evs| evs.any? {{ |en| (e = pfp_ev(en)) && e.x == $game_player.x && e.y == $game_player.y }} }}
@@ -1525,7 +1562,7 @@ when 3
     $game_switches[{S_EIGHT_DONE}] = true
     $game_map.need_refresh = true
     pbSEPlay("Anim/HealBell", 90, 100)
-    pbMessage(_INTL("Bram: Puzzle Skip active! All five Figure-Eight bridges are woven cleanly with zero hedges."))
+    pbMessage(_INTL("Bram: Puzzle Skip active! All five Figure-Eight bridges are woven with zero hedges."))
   end
 end'''
     E.append({
@@ -1543,14 +1580,14 @@ end'''
     # Canonical PBS Trainers (pbs/trainers.txt:19296 & 19358 — 100% OPEN sightlines!)
     E.append(_trainer(
         (11, 16), 'AROMALADY', 'Lavender', 'left',
-        "Aroma Lady Lavender: Two rings linked at one heart — steady your breath before you face my Grass-types!",
+        "Aroma Lady Lavender: Two rings linked at one heart. Steady your breath before facing my Grass-types!",
         "Aroma Lady Lavender: Breathe in. Now out. Now go and win.",
         sight=2,
     ))
     E.append(_trainer(
         (16, 13), 'POKEMONBREEDER', 'Flora', 'up',
-        "Pokémon Breeder Flora: Right past the central junction! Let's test your squad against seedlings raised in this glasshouse!",
-        "Pokémon Breeder Flora: Raised every one from seed. They'll grow back. Juno's waiting just north!",
+        "Pokémon Breeder Flora: Right past the central junction! Let's test your squad on my glasshouse seedlings!",
+        "Pokémon Breeder Flora: Raised every one from seed. They'll grow back. Juno's just north!",
         sight=3,
     ))
 
@@ -1781,44 +1818,50 @@ def build_293():
     # Lift Sign on solid pf_signpost (15, 11..12 -> base (15, 12) pas=0xf, readable from non-warp (15, 13)!)
     E.append(_sign(
         'Conservatory Lift Sign', (15, 12),
-        "HEARTGARDEN FAST-EXIT LIFT — Step onto the bolted conservatory lift grate directly to the right to ride straight back to the Gym Entrance!"
+        "HEARTGARDEN FAST-EXIT LIFT: Step onto the lift grate to the right to return to the Entrance."
     ))
 
     # WARDEN JUNO HALE (story/28_SCRIPT_CH10.md:545-575 + GYM_PUZZLES.md:1206-1210, V345 fieldStage + S347 Mastery!)
     juno_battle_ruby = f'''hedges = $game_variables[{V_HEDGES}].to_i
 stage = [1 + hedges, 5].min
 if hedges >= 3
-  pbMessage(_INTL("Juno: You let it grow? For me? ({{1}} hedges — Flower Garden Stage {{2}}!)", hedges, stage))
+  pbMessage(_INTL("Juno: You let it grow? For me? ({{1}} hedges, Flower Garden Stage {{2}}!)", hedges, stage))
   pbMessage(_INTL("Juno: ...That's either kind or tactical and I'm too nervous to ask which."))
 elsif hedges == 0
-  pbMessage(_INTL("Juno: Not a single hedge left overgrown out there! You really did listen to the guide — Stage 1 it is."))
+  pbMessage(_INTL("Juno: Not a single hedge left overgrown! You really listened to the guide. Stage 1 it is."))
 else
-  pbMessage(_INTL("Juno: {{1}} hedge(s) still blooming in the glasshouse — my garden's already at Stage {{2}}!", hedges, stage))
+  pbMessage(_INTL("Juno: {{1}} hedge(s) still blooming out there. My garden's already at Stage {{2}}!", hedges, stage))
 end
 pbMessage(_INTL("Juno: I didn't want this seat. I wanted him in it."))
 pbMessage(_INTL("Juno: But the city's drowning in flowers and nobody else is coming, so."))
-pbMessage(_INTL("Juno: Hi. I'm the Warden of Verdance. Please don't go easy on me — I'll cry either way."))
+pbMessage(_INTL("Juno: Hi. I'm the Warden of Verdance. Please don't go easy on me. I'll cry either way."))
 setBattleRule("fieldStage", stage)
 if Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)
   pbMessage(_INTL("Juno: I'm crying. I said I would."))
   pbMessage(_INTL("Juno: ...Take it. The Meadow Badge is yours."))
   Prismfall.award_badge(pfm_gym(:LEADER_JUNO))
   pbSEPlay("Anim/HealBell", 95, 100)
-  pbMessage(_INTL("Nine clear notes ring out from your badge case. Light runs along its seams and doesn't fade — it stays, softly, like a pilot light."))
-  pbMessage(_INTL("Juno: It's singing. Mine never sang. I wrote to Uncle Rowan after Briarwick about your case doing a chord — he wrote back: 'That one'll sing in every gym in the realm, Juno, mark me.'"))
+  pbMessage(_INTL("Nine clear notes ring out from your badge case."))
+  pbMessage(_INTL("Light runs along its seams and doesn't fade. It stays, softly, like a pilot light."))
+  pbMessage(_INTL("Juno: It's singing. Mine never sang. Even Verdance's Old Gardener only saw that once."))
+  pbMessage(_INTL("Juno: He wrote in the Greenhouse Archive: 'A case like that will sing in every gym.'"))
   pbReceiveItem(:TM53)
-  pbMessage(_INTL("Juno: Energy Ball. It's the first move I ever taught anything. And that badge means Pokémon up to level sixty-four will listen to you — I checked twice!"))
+  pbMessage(_INTL("Juno: Energy Ball. It's the first move I ever taught anything."))
+  pbMessage(_INTL("Juno: And that badge means Pokémon up to level sixty-four will listen. I checked twice!"))
   if $game_switches[{S_BOWER_DONE}]
-    pbMessage(_INTL("Juno: ...And Bram told me you braided the Bride Bower's alternating arch too! Aunt Elin planted those five beds in twos and threes every spring. Thank you — really."))
+    pbMessage(_INTL("Juno: And Bram told me you braided the Bride Bower's alternating arch too!"))
+    pbMessage(_INTL("Juno: Our Old Gardener planted those five beds in twos and threes every spring. Thank you."))
   end
   $game_variables[131] = 9 if $game_variables[131].to_i < 9
   $game_self_switches[[293, @event_id, "A"]] = true
   $game_map.need_refresh = true
 end'''
     juno_after_ruby = f'''if $game_switches[{S_BOWER_DONE}]
-  pbMessage(_INTL("Juno: You braided the Bride Bower and earned the Meadow Badge fairly. Come visit me under the Bride Tree in the Heartgarden whenever you have a minute!"))
+  pbMessage(_INTL("Juno: You braided the Bride Bower and earned the Meadow Badge fairly."))
+  pbMessage(_INTL("Juno: Come visit me under the Bride Tree in the Heartgarden whenever you have a minute!"))
 else
-  pbMessage(_INTL("Juno: The Meadow Badge is yours — and take the east lift if you want a quick ride straight down to the entrance. Meet me by the Bride Tree in the Heartgarden soon!"))
+  pbMessage(_INTL("Juno: The Meadow Badge is yours. Take the east lift for a quick ride down to the entrance."))
+  pbMessage(_INTL("Juno: Meet me by the Bride Tree in the Heartgarden soon!"))
 end'''
 
     E.append({

@@ -121,6 +121,8 @@ def _make_npc(name, at, sprite, d, lines, move='fixed'):
 
 
 def _sign(name, at, text):
+    if isinstance(text, (list, tuple)):
+        return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'commands': list(text)}
     return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'text': text}
 
 
@@ -162,22 +164,22 @@ def _paint_trough_curbs(m, cols, ys):
 
 
 _EMPTY_TRENCH_EXAMS = (
-    "An empty forged-iron casting trench drops toward the lower moulds. Tip a crucible to fill it first.",
-    "Soot-black slag lines this deep casting trough — cold and hollow until molten iron runs down the chute.",
-    "A recessed foundry channel grooved into volcanic basalt. Too wide to jump until iron is poured and cooled.",
-    "Heat still rises from the empty iron trough below, waiting on the next pour from the crucible.",
+    "An empty iron casting trench drops toward the moulds. Tip a crucible to fill it first.",
+    "Soot-black slag lines this deep trough, cold and bare until molten iron runs down it.",
+    "A recessed foundry channel in volcanic basalt. Too wide to jump until iron is cast.",
+    "Heat still rises from the empty iron trough below, waiting on the next crucible pour.",
 )
 
 _MOLTEN_TRENCH_EXAMS = (
-    "White-hot molten iron surges through the trench — too blistering to step across! Turn a quench valve to harden it.",
-    "Liquid iron pulses bright amber along the channel. Hit a quench wheel to cool it into a walkable bridge.",
-    "Blinding heat shimmers off the brimming iron trough — quench it solid before putting a boot on it.",
+    "White-hot molten iron surges in the trench! Turn a quench valve to harden it solid.",
+    "Liquid iron pulses bright amber along the channel. Quench it to cool a walkable bridge.",
+    "Blinding heat shimmers off the brimming trough. Quench it solid before stepping across.",
 )
 
 _MOULD_PIT_EXAMS = (
-    "An empty cast-iron mould pit beneath the Pour Floor. Whatever drains molten from above will harden into a bridge here.",
-    "A recessed sub-foundry mould channel smelling of hot coke. Fill and quench the trough upstairs to cast this span.",
-    "Cold slag crumbs rattle in the sunken mould bed — waiting for a fresh pour from the upper crucible floor.",
+    "An empty mould pit below the Pour Floor. Molten iron drained from above casts a bridge.",
+    "A sunken mould pit smelling of hot coke. Drain molten iron from upstairs to cast it.",
+    "Cold slag crumbs rattle in the sunken mould bed, waiting on a pour from upstairs.",
 )
 
 
@@ -440,7 +442,7 @@ def build_250():
             E.append(_channel_tile_event(
                 f'Teach X {x},{y}', x, y, V_TEACH,
                 _trough_tile_for(x, 10, 14, y == 10), T_IRON_GRATE,
-                "White-hot molten iron glows in the casting trench! Turn the Quench Wheel on the east deck to harden it into a walkable bridge."
+                "Molten iron glows in the trench. Turn the Quench Wheel on the east deck to harden it."
             ))
 
     # TEACH Crucible Lever (West Deck, (7, 13))
@@ -451,12 +453,12 @@ def build_250():
         '  pfm_shake(3, 8, 12)\n'
         f'  $game_variables[{V_TEACH}] = 1\n'
         '  $game_map.need_refresh = true\n'
-        '  pbMessage(_INTL("CLANK! The crucible tips — glowing molten iron surges across the casting trench!"))\n'
-        '  pbMessage(_INTL("Too hot to walk across yet. Turn the Quench Wheel on the east deck to cool it into solid iron."))\n'
+        '  pbMessage(_INTL("CLANK! The crucible tips, sending glowing molten iron surging across the trench!"))\n'
+        '  pbMessage(_INTL("Too hot to walk across yet. Turn the Quench Wheel on the east deck to cool it solid."))\n'
         'elsif v == 1\n'
-        '  pbMessage(_INTL("The trench is already brimming with molten iron! Turn the Quench Wheel on the east side to harden it."))\n'
+        '  pbMessage(_INTL("The trench is already molten! Turn the Quench Wheel on the east side to harden it."))\n'
         'else\n'
-        '  pbMessage(_INTL("The crucible lever is locked — the bridge ahead is already quenched solid."))\n'
+        '  pbMessage(_INTL("The crucible lever is locked: the bridge ahead is already quenched solid."))\n'
         'end'
     )
     E.append({
@@ -474,14 +476,14 @@ def build_250():
         f'v = $game_variables[{V_TEACH}].to_i\n'
         'if v == 0\n'
         '  pbSEPlay("GUI sel buzzer", 80, 100)\n'
-        '  pbMessage(_INTL("Nothing in the trench to quench! Pull the Crucible Lever on the west deck to pour molten iron first."))\n'
+        '  pbMessage(_INTL("Nothing in the trench to quench! Pull the west Crucible Lever to pour iron first."))\n'
         'elsif v == 1\n'
         '  pbSEPlay("Anim/Water3", 95, 90)\n'
         '  pbSEPlay("Anim/metal", 85, 85)\n'
         f'  $game_variables[{V_TEACH}] = 2\n'
         f'  $game_switches[{S_TEACH_DONE}] = true\n'
         '  $game_map.need_refresh = true\n'
-        '  pbMessage(_INTL("HISS! Cold quench water floods the iron — steam roars up, and the molten stream hardens into a solid iron bridge!"))\n'
+        '  pbMessage(_INTL("HISS! Cold water floods the iron. Steam roars up as it hardens into a solid bridge!"))\n'
         'else\n'
         '  pbMessage(_INTL("The iron bridge is quenched and cool enough to cross."))\n'
         'end'
@@ -498,20 +500,23 @@ def build_250():
 
     # Gym Guide (canonical story/29_SCRIPT_CH8.md lines 200-206!)
     E.append(_make_npc('Gym Guide', (9, 19), 'NPC 21', 'right', [
-        "Gym Guide: Yo, challenger! Welcome to The Foundry — Fire-types on the Volcanic field!",
-        "Gym Guide: Rock moves hit like Fire here, and everybody leans on Lava Plume. Bring Water. Bring a lot of Water.",
-        "Gym Guide: The puzzle's simple: Pour, then quench. Molten's a wall, iron's a bridge, and what you don't quench runs down to the moulds below.",
+        "Gym Guide: Yo, challenger! Welcome to The Foundry: Fire-types on the Volcanic field!",
+        "Gym Guide: Rock moves hit like Fire here, and everybody leans on Lava Plume.",
+        "Gym Guide: Bring Water. Bring a lot of Water.",
+        "Gym Guide: The puzzle's simple: pour, then quench. Molten's a wall, iron's a bridge.",
+        "Gym Guide: Anything you don't quench runs down to the moulds below.",
         "Gym Guide: Warden Brann says the bridge you don't finish is the one that carries you. He says it a lot.",
     ]))
 
     # Lobby Healer / Foundry Medic (Prismfall Gym Lobby Standard!)
     heal_ruby = (
-        'pbMessage(_INTL("Foundry Medic: The caldera heat takes it out of a team fast. Let me patch your Pokémon up before you step onto the casting floor!"))\n'
+        'pbMessage(_INTL("Foundry Medic: The caldera heat takes it out of a team fast."))\n'
+        'pbMessage(_INTL("Foundry Medic: Let me patch your Pokémon up before you hit the casting floor!"))\n'
         'pbMEPlay("Pkmn healing")\n'
         'pbFadeOutIn do\n'
         '  $player.heal_party\n'
         'end\n'
-        'pbMessage(_INTL("Foundry Medic: Good as tempered steel! Come right back here whenever you need a cool compress and a breather."))'
+        'pbMessage(_INTL("Foundry Medic: Good as tempered steel! Come right back whenever you need a cool compress."))'
     )
     E.append({
         'type': 'event',
@@ -527,26 +532,33 @@ def build_250():
 
     # Canonical Foreman beside floor drain grate (story/29_SCRIPT_CH8.md line 207!)
     E.append(_make_npc('Foundry Foreman', (15, 14), 'trainer_HIKER', 'down', [
-        "Foreman: Pull the west lever to pour molten iron into the trench, then turn the east wheel to quench it solid.",
-        "Foreman: And remember on the Pour Floor upstairs: what you don't quench runs down to the moulds below. Waste not.",
+        "Foreman: Pull the west lever to pour molten iron, then turn the east wheel to quench it.",
+        "Foreman: On the Pour Floor upstairs, what you don't quench runs down to the moulds below.",
+        "Foreman: Waste not.",
     ]))
 
     # Canonical PBS Trainer #1: [CAMPER, Flint] (pbs/trainers.txt:15731, # Map 250 Cindervault Gym - Entrance)
     E.append(_trainer(
         (7, 16), 'CAMPER', 'Flint', 'right',
-        "Kindler Flint: Warden Brann says every challenger needs a spark before they touch a crucible. Let's strike one!",
+        "Kindler Flint: Brann says every challenger needs a spark before touching a crucible. Let's strike!",
         "Kindler Flint: Kindler's job is to start the fire. You put me out.",
         sight=3,
     ))
 
     # Gym Statues / Plaques & North Alcove Pickup
     E += [
-        _sign('Foundry Statue West', (10, 21),
-              "CINDERVAULT GYM — THE FOUNDRY · WARDEN: BRANN HOLLOWAY · TYPE: FIRE · FIELD: VOLCANIC · BADGE: QUENCH BADGE."),
-        _sign('Foundry Statue East', (14, 21),
-              "FOUNDRY RULE OF CASTING: EMPTY TRENCH -> POUR (MOLTEN) -> QUENCH (IRON BRIDGE). UNQUENCHED MOLTEN DRAINS DOWN TO THE MOULDS BELOW."),
-        _sign('Floor Drain Grate', (14, 14),
-              "A heavy cast-iron floor drain vent humming with heat from the Mould Floor underneath. Molten runoff trickles down through channels like this."),
+        _sign('Foundry Statue West', (10, 21), [
+            "CINDERVAULT GYM: THE FOUNDRY · WARDEN: BRANN HOLLOWAY",
+            "TYPE: FIRE · FIELD: VOLCANIC · BADGE: QUENCH BADGE.",
+        ]),
+        _sign('Foundry Statue East', (14, 21), [
+            "FOUNDRY RULE: EMPTY TRENCH -> POUR (MOLTEN) -> QUENCH (IRON BRIDGE).",
+            "UNQUENCHED MOLTEN IRON DRAINS DOWN TO THE MOULDS BELOW.",
+        ]),
+        _sign('Floor Drain Grate', (14, 14), [
+            "A heavy cast-iron floor drain humming with heat from the Mould Floor underneath.",
+            "Unquenched molten runoff trickles down through channels like this.",
+        ]),
         {'type': 'item', 'at': [7, 6], 'item': 'HYPERPOTION', 'name': 'Foundry Hyper Potion'},
     ]
 
@@ -667,7 +679,7 @@ def build_250():
 def _crucible_ruby(name, aim_var, pour_sw, ch_a, ch_b, lbl_a, lbl_b):
     """Self-contained RMXP Ruby for an aimable single-pour crucible."""
     return f'''if $game_switches[{pour_sw}]
-  pbMessage(_INTL("{name} is empty — its iron has already been poured. Ask Apprentice Hessa to reset the foundry if you want a fresh cast."))
+  pbMessage(_INTL("{name} is empty. Ask Apprentice Hessa to reset the foundry for a fresh cast."))
 else
   aim = $game_variables[{aim_var}].to_i
   tgt_lbl = (aim == 0) ? "{lbl_a}" : "{lbl_b}"
@@ -678,7 +690,7 @@ else
     pbSEPlay("Strength push", 85, 100)
     $game_variables[{aim_var}] = (aim == 0) ? 1 : 0
     $game_map.need_refresh = true
-    pbMessage(_INTL("The bronze spout grinds round — {name} now aims at Channel {{1}}.", alt_lbl))
+    pbMessage(_INTL("The bronze spout grinds round. {name} now aims at Channel {{1}}.", alt_lbl))
   elsif c == 1
     tgt_var = (aim == 0) ? {ch_a} : {ch_b}
     cur = $game_variables[tgt_var].to_i
@@ -705,14 +717,15 @@ def _quench_ruby(q_label, ch_var, ch_label):
     """Self-contained RMXP Ruby for Quench Valve Q1/Q2/Q3 sharing ONE cistern charge (V338: 0 ready, 1 dry)."""
     return f'''if $game_variables[{V_QUENCH_DRY}].to_i >= 1
   pbSEPlay("GUI sel buzzer", 80, 100)
-  pbMessage(_INTL("{q_label} ({ch_label}): The quench cistern is dry — the foundry only holds ONE quench charge per cast! Ask Hessa to reset."))
+  pbMessage(_INTL("{q_label} ({ch_label}): The cistern is dry! Only ONE quench per cast. Ask Hessa to reset."))
 elsif $game_variables[{ch_var}].to_i == 1
   pbSEPlay("Anim/Water3", 95, 90)
   pbSEPlay("Anim/metal", 85, 85)
   $game_variables[{ch_var}] = 2
   $game_variables[{V_QUENCH_DRY}] = 1
   $game_map.need_refresh = true
-  pbMessage(_INTL("HISS! Quench water surges into {ch_label} — steam billows as it hardens into a walkable iron bridge! (Cistern is now dry.)"))
+  pbMessage(_INTL("HISS! Quench water floods {ch_label}, hardening it into an iron bridge!"))
+  pbMessage(_INTL("The quench cistern is now dry."))
 elsif $game_variables[{ch_var}].to_i == 2
   pbMessage(_INTL("{ch_label} is already cast in solid iron."))
 else
@@ -723,7 +736,7 @@ end'''
 
 def _chute_drain_ruby(chute_label, dest_x, dest_y, dest_dir=2):
     """Player-Touch chute confirm: drains molten channels (V43k==1 -> 0, S43k=true) & drops to 252, or steps cleanly back."""
-    return f'''if pbConfirmMessage(_INTL("Drop down {chute_label} to the Mould Floor? (Any molten iron upstairs will drain into the moulds below!)"))
+    return f'''if pbConfirmMessage(_INTL("Drop down {chute_label} to the Mould Floor? Any molten iron upstairs will drain below!"))
   drained = []
   [[{V_X1}, {S_M1}, "M1"], [{V_X2}, {S_M2}, "M2"], [{V_X3}, {S_M3}, "M3"]].each do |v, s, nm|
     if $game_variables[v].to_i == 1
@@ -736,7 +749,7 @@ def _chute_drain_ruby(chute_label, dest_x, dest_y, dest_dir=2):
     pbSEPlay("Anim/Earth4", 90, 80)
     pbSEPlay("Anim/metal", 85, 85)
     pfm_shake(3, 8, 12)
-    pbMessage(_INTL("A deep roar shakes the floor below! Unquenched molten iron drains straight into mould(s): {{1}}!", drained.join(", ")))
+    pbMessage(_INTL("A deep roar shakes the floor! Unquenched iron drains into mould(s): {{1}}!", drained.join(", ")))
   end
   pbSEPlay("Door exit", 85, 100)
   pbFadeOutIn do
@@ -788,8 +801,9 @@ if c == 0
   k2 = $game_switches[{S_POUR_K2}] ? "Spent" : ($game_variables[{V_AIM_K2}].to_i == 0 ? "aimed X2" : "aimed X3")
   k3 = $game_switches[{S_POUR_K3}] ? "Spent" : ($game_variables[{V_AIM_K3}].to_i == 0 ? "aimed X1" : "aimed X3")
   pbMessage(_INTL("Crucibles: K1={{1}}, K2={{2}}, K3={{3}}. Quench cistern: {{4}}.", k1, k2, k3, q))
-  pbMessage(_INTL("Upstairs channels: X1={{1}}, X2={{2}}, X3={{3}}.\\nMoulds below: M1={{4}}, M2={{5}}, M3={{6}}.",
-                  st_fn.call({V_X1}), st_fn.call({V_X2}), st_fn.call({V_X3}),
+  pbMessage(_INTL("Upstairs channels: X1={{1}}, X2={{2}}, X3={{3}}.",
+                  st_fn.call({V_X1}), st_fn.call({V_X2}), st_fn.call({V_X3})))
+  pbMessage(_INTL("Moulds below: M1={{1}}, M2={{2}}, M3={{3}}.",
                   m_fn.call({S_M1}), m_fn.call({S_M2}), m_fn.call({S_M3})))
 elsif c == 1
   if pbConfirmMessage(_INTL("Reset all crucibles, channels, moulds, and refill the quench cistern?"))
@@ -798,11 +812,17 @@ elsif c == 1
 elsif c == 2
   h = (pfm_get(:g7_hint).to_i rescue 0)
   if h == 0
-    pbMessage(_INTL("Hessa (Hint 1): Brann never wastes a pour. Whatever channel is still MOLTEN when you drop down a chute drains down and casts the matching mould below!"))
+    pbMessage(_INTL("Hessa (Hint 1): Brann never wastes a pour. Whatever channel is still MOLTEN..."))
+    pbMessage(_INTL("Hessa: ...drains down when you drop a chute and casts the matching mould below!"))
   elsif h == 1
-    pbMessage(_INTL("Hessa (Hint 2): You only get ONE quench upstairs. Look at the floor below: M1 and M3 can carry you across, but M2 only leads to Brann's side vault — NOT to the second chute! So which single channel MUST be quenched upstairs?"))
+    pbMessage(_INTL("Hessa (Hint 2): You only get ONE quench upstairs. Look at the floor below."))
+    pbMessage(_INTL("Hessa: M1 and M3 carry you across, while M2 only leads to Brann's side vault."))
+    pbMessage(_INTL("Hessa: M2 won't reach the second chute. So which single channel MUST you quench?"))
   else
-    pbMessage(_INTL("Hessa (Full Solution): 1) Aim K1->X2, K2->X3, K3->X1 and pour all three. 2) Pull Quench Valve Q2 ONLY (X2 becomes iron). 3) Drop down Chute C1 (X1 and X3 drain to cast M1 and M3 below!). 4) Cross M1 -> climb Ladder H -> cross X2 -> drop Chute C2 -> cross M3 -> climb North Ladder to Brann!"))
+    pbMessage(_INTL("Hessa (Full Solution): 1) Aim K1->X2, K2->X3, K3->X1 and pour all three."))
+    pbMessage(_INTL("Hessa: 2) Pull Quench Valve Q2 ONLY so X2 becomes iron. 3) Drop down Chute C1."))
+    pbMessage(_INTL("Hessa: X1 and X3 drain to cast M1 and M3! 4) Cross M1, climb Ladder H, cross X2."))
+    pbMessage(_INTL("Hessa: Drop down Chute C2, cross M3, and climb the North Ladder up to Brann!"))
   end
   (pfm_set(:g7_hint, [h + 1, 2].min) rescue nil)
 elsif can_skip && c == 3
@@ -817,7 +837,8 @@ elsif can_skip && c == 3
   $game_switches[{S_M1}] = true
   $game_switches[{S_M3}] = true
   $game_map.need_refresh = true
-  pbMessage(_INTL("Hessa throws the master bypass! M1 and M3 are cast below, and X2 is quenched upstairs — head down Chute C1!"))
+  pbMessage(_INTL("Hessa throws the master bypass! M1 and M3 are cast below, and X2 is quenched upstairs."))
+  pbMessage(_INTL("Head down Chute C1!"))
 end'''
 
 
@@ -892,7 +913,7 @@ def build_251():
                 E.append(_channel_tile_event(
                     f'{ch_lbl} {x},{y}', x, y, var_id,
                     _trough_tile_for(x, 12, 16, y == rows[0]), T_IRON_GRATE,
-                    f"Channel {ch_lbl} is roaring with molten iron! Quench it with Q{ch_lbl[1]} — or drop down a chute to drain it into Mould M{ch_lbl[1]} below."
+                    f"Channel {ch_lbl} is molten! Quench it with Q{ch_lbl[1]}, or drop a chute to cast Mould M{ch_lbl[1]} below."
                 ))
 
     # Three Aimable Single-Pour Crucibles (West Control Deck: K1=(5,19), K2=(8,19), K3=(11,19))
@@ -978,23 +999,27 @@ def build_251():
     # Canonical PBS Trainers for Map 251 (pbs/trainers.txt:15780 & 15829 — 0 duplicates!)
     E.append(_trainer(
         (17, 20), 'ENGINEER', 'Garran', 'left',
-        "Foundry Engineer Garran: Bellows up, crucibles hot! Let's test if you can handle the heat before touching Brann's valves!",
+        "Foundry Engineer Garran: Bellows up, crucibles hot! Let's test your grit before you touch Brann's valves!",
         "Foundry Engineer Garran: Bellows up, bellows down. I'm winded either way.",
         sight=2,
     ))
     E.append(_trainer(
         (19, 14), 'BLACKBELT', 'Ivar', 'left',
-        "Black Belt Ivar: Made it up Ladder H? Good footwork — now test your grip against my team!",
+        "Black Belt Ivar: Made it up Ladder H? Good footwork. Now test your grip against my team!",
         "Black Belt Ivar: I hold the tongs. I couldn't hold you.",
         sight=3,
     ))
 
     # Plaques (backed by real solid pf_signposts!) & Mid1 Pickup
     E += [
-        _sign('Crucible Schematic', (7, 22),
-              "POUR FLOOR SCHEMATIC: K1 aims X1/X2 · K2 aims X2/X3 · K3 aims X1/X3. ONE quench charge per cast (Q1/Q2/Q3). Step onto Slag Chute C1 or C2 to drain molten channels into the Mould Floor below!"),
-        _sign('Upper Chute Plaque', (8, 8),
-              "UPPER POUR DECK (MID 2): Slag Chute C2 on the east iron bay drops directly above Mould M3 below. Any iron left molten in X3 casts M3 solid!"),
+        _sign('Crucible Schematic', (7, 22), [
+            "POUR FLOOR SCHEMATIC: K1 aims X1/X2 · K2 aims X2/X3 · K3 aims X1/X3.",
+            "ONE quench charge per cast (Q1/Q2/Q3). Step onto Chute C1 or C2 to drain molten iron.",
+        ]),
+        _sign('Upper Chute Plaque', (8, 8), [
+            "UPPER POUR DECK (MID 2): Slag Chute C2 on the east bay drops right above Mould M3.",
+            "Any iron left molten in X3 drains down and casts M3 solid!",
+        ]),
         {'type': 'item', 'at': [23, 14], 'item': 'FULLHEAL', 'name': 'Pour Floor Full Heal'},
     ]
 
@@ -1187,8 +1212,9 @@ def build_252():
     # MASTERY VAULT CHEST ("forge to break right", GYM_PUZZLES.md lines 1049-1055!)
     vault_ruby = (
         'pbSEPlay("Mining reveal", 95, 100)\n'
-        'pbMessage(_INTL("The cracked iron mould split cleanly under the pour, revealing a recessed stone coffer!"))\n'
-        'pbMessage(_INTL("Engraved on a blackened iron smithing hammer inside: \'BRANN HOLLOWAY — AF 280 FESTIVAL MATCH vs. VALEN. SOME THINGS YOU FORGE TO BREAK RIGHT.\'"))\n'
+        'pbMessage(_INTL("The cracked iron mould split cleanly under the pour, revealing a stone coffer!"))\n'
+        'pbMessage(_INTL("Inside lies a blackened smithing hammer. Engraved on the head: \'BRANN HOLLOWAY.\'"))\n'
+        'pbMessage(_INTL("\'AF 280 FESTIVAL QUARTER-FINAL. SOME THINGS YOU FORGE TO BREAK RIGHT.\'"))\n'
         'pbReceiveItem(:ELEMENTALSEED, 2)\n'
         'pbReceiveItem(:CHARCOAL, 1)\n'
         f'$game_switches[{S_VAULT_DONE}] = true\n'
@@ -1213,7 +1239,8 @@ def build_252():
 
     # Safety Mould-Runner Apprentice on 252 South Band (lets player reset straight back to 251 anytime!)
     runner_ruby = (
-        'c = pbMessage(_INTL("Mould-Runner: Down here we catch whatever Brann\'s crucibles didn\'t quench upstairs. Want me to clear the moulds and send you back to the Pour Floor?"),\n'
+        'pbMessage(_INTL("Mould-Runner: Down here we catch whatever Brann\'s crucibles didn\'t quench upstairs."))\n'
+        'c = pbMessage(_INTL("Mould-Runner: Want me to clear the moulds and send you back to the Pour Floor?"),\n'
         '              [_INTL("Reset foundry & return upstairs"), _INTL("Leave it")], 2)\n'
         'if c == 0\n'
         f'  {_reset_foundry_ruby(True).replace(chr(10), chr(10) + "  ")}\n'
@@ -1247,10 +1274,14 @@ def build_252():
 
     # Plaques (backed by real solid pf_signposts!)
     E += [
-        _sign('Cracked-Mould Plaque', (7, 8),
-              "BRANN'S APPRENTICE VAULT — 'A mould that breaks on the seam frees the blade inside. Drain X2 unquenched to split the stone.'"),
-        _sign('Mould Floor Notice', (11, 22),
-              "MOULD FLOOR (SUB-LEVEL): Mould M1 links to Ladder H (west) · Mould M2 opens Brann's Cracked-Mould Vault · Mould M3 crosses from Chute C2 to the North Ladder."),
+        _sign('Cracked-Mould Plaque', (7, 8), [
+            "BRANN'S APPRENTICE VAULT: 'A mould that breaks on the seam frees the blade inside.'",
+            "Drain X2 unquenched from the Pour Floor to split the stone.",
+        ]),
+        _sign('Mould Floor Notice', (11, 22), [
+            "MOULD FLOOR: M1 links to Ladder H (west) · M2 opens Brann's Cracked-Mould Vault.",
+            "Mould M3 crosses from Chute C2 straight to the North Ladder.",
+        ]),
     ]
 
     for x in range(12, 17):
@@ -1408,31 +1439,34 @@ def build_253():
         'se': 'Door slide',
     })
     E.append(_sign('Foundry Lift Sign', (16, 14),
-                   "FOUNDRY FAST-EXIT LIFT — Step onto the bolted steel lift plate directly below to ride straight back to the Gym Entrance!"))
+                   "FOUNDRY FAST-EXIT LIFT: Step onto the steel lift plate below to return to the Entrance."))
 
     # WARDEN BRANN HOLLOWAY (story/29_SCRIPT_CH8.md lines 214-233 + GYM_PUZZLES.md S339 Mastery reaction!)
     brann_battle_ruby = f'''pbMessage(_INTL("Brann: Some things you forge to last."))
-pbMessage(_INTL("Brann: Some things you forge to BREAK right. That's the harder craft. Took me thirty years to learn the second one."))
-pbMessage(_INTL("Brann: Let's see which one you are!"))
+pbMessage(_INTL("Brann: Some things you forge to BREAK right. That's the harder craft."))
+pbMessage(_INTL("Brann: Took me thirty years to learn the second one. Let's see which one you are!"))
 if Prismfall.gym_battle(pfm_gym(:LEADER_BRANN), double: false)
   pbMessage(_INTL("Brann: HA! Broke me right! That's the harder craft!"))
   Prismfall.award_badge(pfm_gym(:LEADER_BRANN))
   pbSEPlay("Anim/HealBell", 90, 100)
-  pbMessage(_INTL("Seven clear notes ring out as the Quench Badge settles in. A thin, bright light runs along every seam of your badge case."))
-  pbMessage(_INTL("Brann: ...Your case sings. Huh. Don't let Imelda take it apart."))
+  pbMessage(_INTL("Seven clear notes ring out as the Quench Badge settles in."))
+  pbMessage(_INTL("A thin, bright light runs along every seam of your badge case."))
+  pbMessage(_INTL("Brann: ...Your case sings. Huh. Don't let any Crownhaven clerk take it apart."))
   pbReceiveItem(:TM61)
-  pbMessage(_INTL("Brann: Flamethrower — honest heat, no tricks. And the Quench Badge: quench is the moment a blade decides what it's going to be. Too slow, it's soft. Too fast, it cracks."))
+  pbMessage(_INTL("Brann: Honest heat, no tricks. And the Quench Badge is yours."))
+  pbMessage(_INTL("Brann: Quench is when a blade decides what it'll be. Too slow, it's soft. Too fast, it cracks."))
   if $game_switches[{S_VAULT_DONE}]
-    pbMessage(_INTL("Brann: Ha! And I hear you found my cracked mould down in the vault too! Aye — some things you break ON PURPOSE."))
+    pbMessage(_INTL("Brann: Ha! Heard you found my cracked mould down in the vault too!"))
+    pbMessage(_INTL("Brann: Aye. Some things you break ON PURPOSE."))
   end
   $game_variables[129] = 5 if $game_variables[129].to_i < 5
   $game_self_switches[[253, @event_id, "A"]] = true
   $game_map.need_refresh = true
 end'''
     brann_after_ruby = f'''if $game_switches[{S_VAULT_DONE}]
-  pbMessage(_INTL("Brann: Ha! Found the cracked one down in the Mould Floor, did you? Aye — some things you break on purpose."))
+  pbMessage(_INTL("Brann: Ha! Found the cracked one on the Mould Floor, did you? Some things you break on purpose."))
 end
-pbMessage(_INTL("Brann: You earned the Quench Badge clean and honest! Take the east Foundry Lift if you want a quick ride back to the lobby."))'''
+pbMessage(_INTL("Brann: You earned the Quench Badge honest! Take the east Foundry Lift back to the lobby."))'''
 
     E.append({
         'type': 'event',

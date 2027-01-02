@@ -55,9 +55,10 @@ events:
   sprite: trainer_GENTLEMAN
   dir: down
   commands:
-  - 'Usher: Ah, our challenger! Tonight''s bill: Dorian Pell, in person. Through the doors, up the aisle, onto the stage.'
-  - script: 'pbMessage(_INTL("Usher: And tonight we have {1}. Everyone you shake hands with in Saltmere ends up in a seat,
-      you know. It''s that sort of town.", pf_house_name))'
+  - 'Usher: Ah, our challenger! Tonight''s bill: Dorian Pell, in person.'
+  - 'Usher: Through the doors, up the aisle, and right onto the stage.'
+  - script: 'pbMessage(_INTL("Usher: And tonight we have {1}. It''s that sort of town.", pf_house_name))'
+  - 'Usher: Everyone you shake hands with in Saltmere ends up in a seat, you know.'
   - 'Usher: The cast may want a word on your way. Actors. They always want a word.'
 - type: npc
   name: Gym guide
@@ -68,10 +69,10 @@ events:
   dir: left
   commands:
   - 'Gym Guide: Your first Warden! Dorian uses Normal-types, on the Grand Stage field.'
-  - 'Gym Guide: Here''s the trick of a field: the house loves a show. Sound moves and dances get a cheer, and the cheer makes
-    the next move hit harder. It works for you too.'
-  - 'Gym Guide: Normal-types don''t fear much. Fighting-types, they fear. Rock shrugs them off. And Ghosts just don''t care,
-    which Dorian finds very rude.'
+  - 'Gym Guide: Here''s the trick of a field: the house loves a show. Sound moves and dances get a cheer.'
+  - 'Gym Guide: That cheer makes the next move hit harder, and it works for you too.'
+  - 'Gym Guide: Normal-types don''t fear much. Fighting-types, they fear. Rock shrugs them off.'
+  - 'Gym Guide: And Ghosts just don''t care at all, which Dorian finds very rude.'
 - type: npc
   name: Lady
   at:
@@ -96,7 +97,9 @@ events:
   - 8
   sprite: trainer_BEAUTY
   dir: left
-  text: We saw the matinee. He did the whole second act as a Ditto. Nobody knew what was happening. It was wonderful.
+  commands:
+  - We saw the matinee. He did the whole second act as a Ditto.
+  - Nobody knew what was happening. It was wonderful.
 - type: npc
   name: Theatregoer 2
   at:
@@ -128,7 +131,9 @@ events:
   - 12
   sprite: NPC 16
   dir: right
-  text: Sound moves get a cheer in there. My Jigglypuff got a standing ovation once. Then everyone fell asleep.
+  commands:
+  - Sound moves get a cheer in there. My Jigglypuff got a standing ovation once.
+  - Then everyone fell asleep.
 - type: event
   name: Old poster
   at:
@@ -136,8 +141,8 @@ events:
   - 5
   pages:
   - commands:
-    - 'An old poster, under the others. A title has been pasted over, years ago. Where the paste has lifted, two letters show
-      through: "...ED K..."'
+    - An old poster, layered beneath the others. A title was pasted over years ago.
+    - 'Where the paste has lifted, two letters show through: "...ED K..."'
 - type: event
   name: 'Poster: The Lady in Red'
   at:
@@ -145,7 +150,8 @@ events:
   - 5
   pages:
   - commands:
-    - 'A poster: "THE LADY IN RED. Dorian Pell, Rosalind Vane. Held over by popular demand." (Popular demand: D. Pell.)'
+    - 'A poster: "THE LADY IN RED. Dorian Pell, Rosalind Vane."'
+    - '"Held over by popular demand." (Popular demand: D. Pell.)'
 - type: event
   name: 'Poster: Rain Fall'
   at:
@@ -161,8 +167,8 @@ events:
   - 5
   pages:
   - commands:
-    - 'A poster: "THE LOYAL THREE - the Festival-year companion piece to the Pageant of the Prismfall. Three faithful hounds!
-      One wicked Ogre! Bring the children!"'
+    - 'A poster: "THE LOYAL THREE, the Festival-year companion to the Pageant of the Prismfall."'
+    - '"Three faithful hounds! One wicked Ogre! Bring the children!"'
 ---
 id: 154
 name: Pell Playhouse - Auditorium
@@ -1751,7 +1757,7 @@ events:
       sprite: trainer_PICNICKER
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
 - type: event
   name: Audience 3
   at:
@@ -1850,7 +1856,7 @@ events:
       sprite: trainer_SCIENTIST
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -1896,7 +1902,7 @@ events:
       sprite: NPC 23
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2032,7 +2038,7 @@ events:
       sprite: NPC 14
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2124,7 +2130,7 @@ events:
       sprite: NPC 24
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2246,7 +2252,7 @@ events:
       sprite: trainer_LADY
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2394,7 +2400,7 @@ events:
       sprite: trainer_PICNICKER
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2426,7 +2432,7 @@ events:
       sprite: NPC 23
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2442,7 +2448,7 @@ events:
       sprite: trainer_BEAUTY
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2742,7 +2748,7 @@ events:
       sprite: NPC 17
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -2758,7 +2764,7 @@ events:
       sprite: trainer_SAILOR
       dir: up
     commands:
-    - My seat's the best in the house. Everyone's seat is the best in the house. He wrote that on the tickets.
+    - My seat's the best in the house. Every seat is. He printed that right on the tickets.
     cond:
       var:
       - STAGE_AUDIENCE
@@ -3150,8 +3156,10 @@ events:
   sprite: trainer_GENTLEMAN
   dir: up
   commands:
-  - 'Conductor: The orchestra is tuning. Someone in the brass is playing the Wingull Shanty, very quietly, as a joke.'
-  - 'Conductor: When Dorian''s Pokémon sing, we play under them. The house goes wild for it. It''s in the field notes, apparently.'
+  - 'Conductor: The orchestra is tuning up. Someone in the brass is playing the Wingull Shanty.'
+  - 'Conductor: Very quietly, as a joke. I can still hear them.'
+  - 'Conductor: When Dorian''s Pokémon sing, we play under them and the house goes wild.'
+  - 'Conductor: It''s in the field notes, apparently.'
 - type: npc
   name: Box 0
   at:
@@ -3222,7 +3230,8 @@ events:
   - 10
   pages:
   - commands:
-    - 'A door in the wings, gilt letters on black: "DRESSING ROOMS. Company only." Someone inside is warming up: "Mi-mi-mi-MEE."'
+    - 'A door in the wings, gilt letters on black: "DRESSING ROOMS. Company only."'
+    - 'Someone inside is warming up: "Mi-mi-mi-MEE."'
 - type: event
   name: Dorian
   at:
@@ -3251,10 +3260,10 @@ events:
       - if: '!(Prismfall::Reboot.act1? rescue false)'
         then:
         - The audience applauds, thunderously.
-      - '\pf[DORIAN,neutral]Dorian: Your first Warden. Your first field. Your first audience. I envy you, darling. You only
-        get one of each.'
-      - '\pf[DORIAN,smug]Dorian: On my stage the house loves a show. Sing, dance, dazzle them, and they''ll carry you. Bore
-        them, and they''ll let you fall.'
+      - '\pf[DORIAN,neutral]Dorian: Your first Warden. Your first field. Your first audience.'
+      - '\pf[DORIAN,neutral]Dorian: I envy you, darling. You only ever get one of each.'
+      - '\pf[DORIAN,smug]Dorian: On my stage the house loves a show. Sing, dance, dazzle them, and they''ll carry you.'
+      - '\pf[DORIAN,smug]Dorian: Bore them, and they''ll let you fall.'
       - '\pf[DORIAN,happy]Dorian: Shall we give them something to remember?'
     - if: pf_house_stage >= 3
       then:
@@ -3295,10 +3304,11 @@ events:
 
             pbMessage(_INTL("The box office sends up your share of the takings: ${1}.", n.to_s_formatted))'
       - script: pbReceiveItem(:TM10)
-      - '\pf[DORIAN,neutral]Dorian: Work Up. Every great performance begins before the curtain rises. Warm up well — the second
-        act only gets louder.'
-      - '\pf[DORIAN,neutral]Dorian: That badge is the Accord''s word that Pokémon up to level thirty will heed you. Briarwick''s
-        will let you cut the dead wood, when you''ve earned it. They have a man for that.'
+      - '\pf[DORIAN,neutral]Dorian: Work Up. Every great performance begins before the curtain rises.'
+      - '\pf[DORIAN,neutral]Dorian: Warm up well, darling. The second act only gets louder.'
+      - '\pf[DORIAN,neutral]Dorian: That badge is the Accord''s word that Pokémon up to level thirty will heed you.'
+      - '\pf[DORIAN,neutral]Dorian: Briarwick''s will let you cut the dead wood, when you''ve earned it. They have a man for
+        that.'
       - if: '!(defined?(Prismfall::Reboot) && Prismfall::Reboot.act1?)'
         then:
         - The troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.
@@ -3333,8 +3343,8 @@ events:
       - '\pf[DORIAN,happy]Dorian: Rehearsal at the Lantern Theatre, darling! Opening night at eight!'
     - if: pfm_gym_won?(:LEADER_TAMSIN)
       then:
-      - '\pf[DORIAN,smug]Dorian: And a second badge! Then the old stage-left wing is yours. The revolve back there hasn''t
-        turned since my debut. Get it through all three acts.'
+      - '\pf[DORIAN,smug]Dorian: And a second badge! Then the old stage-left wing is yours.'
+      - '\pf[DORIAN,smug]Dorian: The revolve back there hasn''t turned since my debut. Get it through all three acts.'
       - '\pf[DORIAN,smug]Dorian: There''s a prompt-book in the prop room I''d rather you found than the Crown''s inspectors.'
 - type: event
   name: Stage-left wing
@@ -3353,7 +3363,8 @@ events:
           y: 18
           dir: up
       else:
-      - 'A door in the wings, chalked: "OLD REVOLVE - CREW ONLY. Come back with a second badge, darling. - D.P."'
+      - 'A door in the wings, chalked: "OLD REVOLVE. CREW ONLY."'
+      - '"Come back with a second badge, darling. Signed, D.P."'
 - type: event
   name: Field Notes
   at:
@@ -3365,8 +3376,8 @@ events:
     - if: '!pfm?(:fn_grand_stage) && $game_player.y <= 27 && !$game_temp.message_window_showing'
       then:
       - script: pfm_set(:fn_grand_stage)
-      - 'FIELD NOTES: GRAND STAGE - the audience reacts. Sound moves and dances earn applause, and applause lifts the next
-        move. Nothing on this stage is real, which is the point.'
+      - 'FIELD NOTES: GRAND STAGE. The audience reacts to sound moves and dances with applause.'
+      - Applause lifts the next move. Nothing on this stage is real, which is the point.
       - if: '!(Prismfall::Reboot.act1? rescue false)'
         then:
         - 'Larch, in the margin: ''Saltmere. The one place I never worry about you. Don''t make me start.'''
@@ -3555,7 +3566,7 @@ events:
             - 8
             - 12
         - wait: 12
-        - 'Cue: the Throne! The revolve groans round, and the whole set changes.'
+        - 'CUE: the Throne! The revolve groans round, and the whole set changes.'
 - type: warp
   name: Ladder K
   at:
@@ -3947,7 +3958,7 @@ events:
             - 8
             - 12
         - wait: 12
-        - 'Cue: the Forest! The revolve groans round, and the whole set changes.'
+        - 'CUE: the Forest! The revolve groans round, and the whole set changes.'
 - type: event
   name: B 15,10
   at:
@@ -4318,7 +4329,7 @@ events:
             - 8
             - 12
         - wait: 12
-        - 'Cue: the Shipwreck! The revolve groans round, and the whole set changes.'
+        - 'CUE: the Shipwreck! The revolve groans round, and the whole set changes.'
 - type: event
   name: Upstage door
   at:
@@ -4329,9 +4340,10 @@ events:
     commands:
     - if: '!pfm?(:backstage_done)'
       then:
-      - 'Behind the dais, a prop room no one has opened in years. On the throne''s cushion: an old Pageant prompt-book. Every
-        line about the old capital has been struck out in red. In the margin, in Dorian''s hand: "The stage tells the truth
-        the throne won''t."'
+      - Behind the dais lies a prop room no one has opened in years.
+      - On the throne's cushion rests an old Pageant prompt-book.
+      - Every line about the old capital has been struck out in red ink.
+      - 'In the margin, in Dorian''s hand: "The stage tells the truth the throne won''t."'
       - script: pfm_item(:MAGICALSEED, 2, "Magical Seed")
       - script: pfm_item(:PPUP, 1, "PP Up")
       - script: pfm_set(:backstage_done)
@@ -4388,7 +4400,7 @@ events:
   trainer:
   - LADY
   - Odette
-  intro: 'Act Two: the Forest. I play a tree with opinions.'
+  intro: Act Two, the Forest! I play a tree with opinions.
   after: Timber.
   rules:
   - setBattleRule("field", :GRAND_STAGE)
@@ -4564,7 +4576,8 @@ events:
     commands:
     - se: Door exit
     - script: pfp_flip(310)
-    - 'Counterweight rope 1: flat A. Whatever was on the stage flies up here, and whatever hung here drops back in.'
+    - 'Counterweight rope 1: flat A.'
+    - Whatever stood on the stage flies up here, and whatever hung here drops back in.
 - type: event
   name: Loft rope 2 L
   at:
@@ -4578,7 +4591,8 @@ events:
     - script: 'pfp_flip(311)
 
         pfp_flip(312)'
-    - 'Counterweight rope 2: flats B and C. Whatever was on the stage flies up here, and whatever hung here drops back in.'
+    - 'Counterweight rope 2: flats B and C.'
+    - Whatever stood on the stage flies up here, and whatever hung here drops back in.
 - type: event
   name: Loft rope 3 L
   at:
@@ -4592,7 +4606,8 @@ events:
     - script: 'pfp_flip(310)
 
         pfp_flip(312)'
-    - 'Counterweight rope 3: flats A and C. Whatever was on the stage flies up here, and whatever hung here drops back in.'
+    - 'Counterweight rope 3: flats A and C.'
+    - Whatever stood on the stage flies up here, and whatever hung here drops back in.
 - type: event
   name: a 6,6
   at:
@@ -4637,7 +4652,8 @@ events:
     commands:
     - se: Door exit
     - script: pfp_flip(310)
-    - 'Counterweight rope 1: flat A. Whatever was on the stage flies up here, and whatever hung here drops back in.'
+    - 'Counterweight rope 1: flat A.'
+    - Whatever stood on the stage flies up here, and whatever hung here drops back in.
 - type: event
   name: Loft rope 2 R
   at:
@@ -4651,7 +4667,8 @@ events:
     - script: 'pfp_flip(311)
 
         pfp_flip(312)'
-    - 'Counterweight rope 2: flats B and C. Whatever was on the stage flies up here, and whatever hung here drops back in.'
+    - 'Counterweight rope 2: flats B and C.'
+    - Whatever stood on the stage flies up here, and whatever hung here drops back in.
 - type: event
   name: Loft rope 3 R
   at:
@@ -4665,7 +4682,8 @@ events:
     - script: 'pfp_flip(310)
 
         pfp_flip(312)'
-    - 'Counterweight rope 3: flats A and C. Whatever was on the stage flies up here, and whatever hung here drops back in.'
+    - 'Counterweight rope 3: flats A and C.'
+    - Whatever stood on the stage flies up here, and whatever hung here drops back in.
 - type: warp
   name: Trapdoor
   at:
@@ -5302,7 +5320,8 @@ events:
     commands:
     - script: pfm_item(:MAGICALSEED, 2, "Magical Seed")
     - script: pfm_item(:PPUP, 1, "PP Up")
-    - 'Under the seeds: the old Crown prop. Its paste jewels are long gone, but the centre stone is real, and whole.'
+    - Tucked beneath the seeds lies the old Crown prop. Its paste jewels are long gone.
+    - The centre stone, though, is real, and whole.
     - script: pfm_set(:old_crown_prop)
     - switch:
       - STAGE_TRAP_DONE

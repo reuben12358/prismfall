@@ -4,12 +4,23 @@ name: Ironreach Gym - Warden Arena
 parent: 270
 bgm: Gym
 field: COLOSSEUM
-map_audio: {bgm: Gym - Warden Hall, bgs: Drip - Nadir, bgs_volume: 25, rain: false}
-tone: [-4, -6, -4, 6]
+map_audio:
+  bgm: Gym - Warden Hall
+  bgs: Drip - Nadir
+  bgs_volume: 25
+  rain: false
+tone:
+- -4
+- -6
+- -4
+- 6
 metadata:
   Name: Ironreach Gym
   SnapEdges: true
-  MapPosition: [0, 16, 13]
+  MapPosition:
+  - 0
+  - 16
+  - 13
   BattleBack: indoor3
 biome: interior
 tileset: 57
@@ -17,174 +28,249 @@ raw: data/raw/274.npy
 events:
 - type: warp
   name: Back to Gauntlet 9
-  at: [9, 16]
-  to: {map: 273, x: 10, y: 6, dir: down}
+  at:
+  - 9
+  - 16
+  to:
+    map: 273
+    x: 10
+    y: 6
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Gauntlet 10
-  at: [10, 16]
-  to: {map: 273, x: 10, y: 6, dir: down}
+  at:
+  - 10
+  - 16
+  to:
+    map: 273
+    x: 10
+    y: 6
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Gauntlet 11
-  at: [11, 16]
-  to: {map: 273, x: 10, y: 6, dir: down}
+  at:
+  - 11
+  - 16
+  to:
+    map: 273
+    x: 10
+    y: 6
+    dir: down
   se: Door exit
 - type: warp
   name: Fast-Exit Lift 16 to Entrance (270)
-  at: [16, 13]
-  to: {map: 270, x: 10, y: 14, dir: down}
+  at:
+  - 16
+  - 13
+  to:
+    map: 270
+    x: 10
+    y: 14
+    dir: down
   se: Door slide
 - type: warp
   name: Fast-Exit Lift 17 to Entrance (270)
-  at: [17, 13]
-  to: {map: 270, x: 10, y: 14, dir: down}
+  at:
+  - 17
+  - 13
+  to:
+    map: 270
+    x: 10
+    y: 14
+    dir: down
   se: Door slide
 - type: sign
   name: Pit Fast-Exit Lift Sign
-  at: [15, 13]
+  at:
+  - 15
+  - 13
   post: false
-  text: PIT FAST-EXIT CAGE LIFT — Step onto the bolted iron lift deck directly to the right to ride straight back to Ironreach Gym's Entrance!
+  text: 'PIT FAST-EXIT CAGE LIFT: Step onto the iron lift deck to the right to return to the Entrance.'
 - type: event
   name: Kaito's Lucario (Memory)
-  at: [12, 5]
+  at:
+  - 12
+  - 5
   pages:
-  - graphic: {sprite: Followers/LUCARIO, dir: down}
+  - graphic:
+      sprite: Followers/LUCARIO
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Kaito''s Lucario sits cross-legged against the far rope with its eyes shut, listening to the stillness of the Pit.']
+    commands:
+    - Kaito's Lucario sits cross-legged against the far rope, eyes shut, listening to the Pit.
   - cond:
-      var: [130, 6]
-    graphic: {sprite: Followers/LUCARIO, dir: down}
+      var:
+      - 130
+      - 6
+    graphic:
+      sprite: Followers/LUCARIO
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Memory''s eyes are open now. It watches you calmly — not your badge case, but the quiet warmth in your chest.']
+    commands:
+    - Memory's eyes are open now. It watches you calmly.
+    - Not your badge case, but the quiet warmth in your chest.
 - type: event
   name: Warden Kaito Ren
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   pages:
-  - graphic: {sprite: KAITO, dir: down}
+  - graphic:
+      sprite: KAITO
+      dir: down
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"Kaito: You made it through the Pit.\"))\npbMessage(_INTL(\"Kaito: The Open upstairs is for the crowd. This isn't. There's nobody\
-        \ watching this one.\"))\npbMessage(_INTL(\"Kaito: Ironreach's Warden is whoever wins the Iron Trial. I won it nine years ago. Every year somebody tries to\
-        \ take it off me. Every year I'm still here.\"))\npbMessage(_INTL(\"Kaito: Stand up. Again. That's all I teach. Ready?\"))\nif Prismfall.gym_battle(pfm_gym(:LEADER_KAITO),\
-        \ double: false)\n  pbMessage(_INTL(\"Kaito: ...Good. Your Pokémon fight like they remember why.\"))\n  Prismfall.award_badge(pfm_gym(:LEADER_KAITO))\n  pbSEPlay(\"\
-        Anim/HealBell\", 95, 100)\n  pbMessage(_INTL(\"Eight deep notes ring out from your badge case. Light runs along its seams and pools in the corners, like water\
-        \ finding the low places.\"))\n  pbMessage(_INTL(\"Kaito: It sings. Memory heard it too. Look — Lucario feel what's alive in a room. Sometimes what's alive\
-        \ in a room is more than the people in it.\"))\n  pbReceiveItem(:TM31)\n  pbMessage(_INTL(\"Kaito: Brick Break. It goes through walls. And that badge says\
-        \ Pokémon up to level fifty-nine will heed you.\"))\n  if $game_switches[343]\n    pbMessage(_INTL(\"Kaito: ...And Hiro told me you opened the Marrowgate\
-        \ door back in the Gauntlet. It was empty, wasn't it.\"))\n    pbMessage(_INTL(\"Kaito: ...I always hoped it would be.\"))\n  end\n  pbMessage(_INTL(\"Kaito:\
-        \ A fist is a promise. Don't make one you won't keep.\"))\n  $game_variables[130] = 6 if $game_variables[130].to_i < 6\n  $game_self_switches[[274, @event_id,\
-        \ \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
-    graphic: {sprite: KAITO, dir: down}
+    - script: "pbMessage(_INTL(\"Kaito: You made it through the Pit.\"))\npbMessage(_INTL(\"Kaito: The Open upstairs is for the crowd. This isn't. There's nobody watching this one.\"))\npbMessage(_INTL(\"Kaito: Ironreach's Warden is whoever wins the Iron Trial. I won it nine years ago.\"))\npbMessage(_INTL(\"Kaito: Every year somebody tries to take it off me. Every year I'm still here.\"))\npbMessage(_INTL(\"Kaito: Stand up. Again. That's all I teach. Ready?\"))\nif Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)\n  pbMessage(_INTL(\"Kaito: ...Good. Your Pokémon fight like they remember why.\"))\n  Prismfall.award_badge(pfm_gym(:LEADER_KAITO))\n  pbSEPlay(\"Anim/HealBell\", 95, 100)\n  pbMessage(_INTL(\"Eight deep notes ring out from your badge case.\"))\n  pbMessage(_INTL(\"Light runs along its seams and pools in the corners, like water finding low places.\"))\n  pbMessage(_INTL(\"Kaito: It sings. Memory heard it too. Lucario feel what's alive in a room.\"))\n  pbMessage(_INTL(\"\
+        Kaito: Sometimes what's alive in a room is more than the people in it.\"))\n  pbReceiveItem(:TM31)\n  pbMessage(_INTL(\"Kaito: Brick Break. It goes through walls.\"))\n  pbMessage(_INTL(\"Kaito: And that badge says Pokémon up to level fifty-nine will heed you.\"))\n  if $game_switches[343]\n    pbMessage(_INTL(\"Kaito: Hiro told me you opened the Marrowgate door back in the Gauntlet.\"))\n    pbMessage(_INTL(\"Kaito: It was empty, wasn't it. ...I always hoped it would be.\"))\n  end\n  pbMessage(_INTL(\"Kaito: A fist is a promise. Don't make one you won't keep.\"))\n  $game_variables[130] = 6 if $game_variables[130].to_i < 6\n  $game_self_switches[[274, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"
+  - cond:
+      self: A
+    graphic:
+      sprite: KAITO
+      dir: down
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[343]\n  pbMessage(_INTL(\"Kaito: You opened the Marrowgate door. It was empty, wasn't it. ...I always hoped it would be.\"))\n \
-        \ pbMessage(_INTL(\"Kaito: Stand up. Again. Take the east cage lift back to the entrance — Odessa's waiting on the doorstep with something for your eighth\
-        \ badge.\"))\nelse\n  pbMessage(_INTL(\"Kaito: The Promise Badge is yours. A fist is a promise — don't make one you won't keep.\"))\n  pbMessage(_INTL(\"\
-        Kaito: Take the east cage lift back to the entrance. Odessa's waiting on the doorstep with HM02 Fly for your eighth badge.\"))\nend"}
-  - commands: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: Not yet. The Open comes first. The whole Pit''s waiting on the bracket.', 'Kaito: Win your way through
-        it. Then come down here.']
+    - script: "if $game_switches[343]\n  pbMessage(_INTL(\"Kaito: You opened the Marrowgate door. It was empty, wasn't it. ...I always hoped it would be.\"))\n  pbMessage(_INTL(\"Kaito: Stand up. Again. Take the east cage lift back to the entrance.\"))\n  pbMessage(_INTL(\"Kaito: Odessa's waiting on the doorstep with something for your eighth badge.\"))\nelse\n  pbMessage(_INTL(\"Kaito: The Promise Badge is yours. A fist is a promise. Don't make one you won't keep.\"))\n  pbMessage(_INTL(\"Kaito: Take the east cage lift back to the entrance.\"))\n  pbMessage(_INTL(\"Kaito: Odessa's waiting on the doorstep with HM02 Fly for your eighth badge.\"))\nend"
+  - commands:
+    - '\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: Not yet. The Open comes first. The whole Pit''s waiting on the bracket.'
+    - 'Kaito: Win your way through it. Then come down here.'
     trigger: action
     move: fixed
-    graphic: {sprite: KAITO, dir: down}
+    graphic:
+      sprite: KAITO
+      dir: down
     story: ch9
   - commands:
     - if: pfm?(:ch9_kaito_lost)
-      then: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: Stand up. Again.']
-      else: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: You won the Open.', 'Kaito: There''s nobody watching this one. No rookies, either.', 'Kaito: Ironreach''s
-          pit is where I brought my real squad nine years ago.', 'Kaito: Stand up. Again. Show me what seven badges made of you. Ready?']
+      then:
+      - '\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: Stand up. Again.'
+      else:
+      - '\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: You won the Open.'
+      - 'Kaito: There''s nobody watching this one. No rookies, either.'
+      - 'Kaito: Ironreach''s pit is where I brought my real squad nine years ago.'
+      - 'Kaito: Stand up. Again. Show me what seven badges made of you. Ready?'
     - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)'
       then:
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_KAITO))'}
-      - {script: '8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }
+      - script: Prismfall.award_badge(pfm_gym(:LEADER_KAITO))
+      - script: '8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }
 
-          pfm_glow(60, 44, 10, 20, 20)'}
+          pfm_glow(60, 44, 10, 20, 20)'
       - 'Kaito: It sings.'
       - 'Kaito: Memory heard it too. Look.'
-      - {script: 'pfm_face("Kaito''s Lucario (Memory)", :player)'}
-      - {script: 'pbSEPlay("Cries/LUCARIO", 50, 90)'}
-      - {wait: 40}
+      - script: pfm_face("Kaito's Lucario (Memory)", :player)
+      - script: pbSEPlay("Cries/LUCARIO", 50, 90)
+      - wait: 40
       - 'Kaito: Lucario feel what''s alive in a room.'
       - 'Kaito: Sometimes what''s alive in a room is more than the people in it.'
-      - {script: 'pbReceiveItem(:TM31)'}
+      - script: pbReceiveItem(:TM31)
       - 'Kaito: Brick Break. It goes through walls.'
       - 'Kaito: You''ve come a long way since Ferrow''s Landing, kid.'
       - if: $game_switches[343]
-        then: ['\pf[KAITO,sad,,Warden Kaito Ren]Kaito: You opened it. It was empty, wasn''t it.', 'Kaito: ...I always hoped it would be.']
+        then:
+        - '\pf[KAITO,sad,,Warden Kaito Ren]Kaito: You opened it. It was empty, wasn''t it.'
+        - 'Kaito: ...I always hoped it would be.'
       - move:
           who: player
-          route: [turn_down]
+          route:
+          - turn_down
           wait: true
-      - {wait: 20}
+      - wait: 20
       - '\pf[KAITO,sad,,Warden Kaito Ren]Kaito: A fist is a promise.'
       - 'Kaito: Don''t make one you won''t keep.'
-      - {script: '$game_variables[@@CH9_STEP] = 6 if $game_variables[@@CH9_STEP] < 6'}
-      - selfswitch: [A, true]
+      - script: $game_variables[@@CH9_STEP] = 6 if $game_variables[@@CH9_STEP] < 6
+      - selfswitch:
+        - A
+        - true
       else:
-      - {script: 'pfm_set(:ch9_kaito_lost)'}
+      - script: pfm_set(:ch9_kaito_lost)
     trigger: action
     move: fixed
-    graphic: {sprite: KAITO, dir: down}
+    graphic:
+      sprite: KAITO
+      dir: down
     cond:
-      var: [CH9_STEP, 5]
+      var:
+      - CH9_STEP
+      - 5
     story: ch9
   - commands:
     - if: $game_switches[343]
-      then: ['\pf[KAITO,sad,,Warden Kaito Ren]Kaito: You opened it. It was empty, wasn''t it.', 'Kaito: ...I always hoped it would be.']
-      else: ['\pf[KAITO,sad,,Warden Kaito Ren]Kaito: A fist is a promise.', 'Kaito: Don''t make one you won''t keep.']
+      then:
+      - '\pf[KAITO,sad,,Warden Kaito Ren]Kaito: You opened it. It was empty, wasn''t it.'
+      - 'Kaito: ...I always hoped it would be.'
+      else:
+      - '\pf[KAITO,sad,,Warden Kaito Ren]Kaito: A fist is a promise.'
+      - 'Kaito: Don''t make one you won''t keep.'
     trigger: action
     move: fixed
-    graphic: {sprite: KAITO, dir: down}
+    graphic:
+      sprite: KAITO
+      dir: down
     cond:
-      var: [CH9_STEP, 5]
+      var:
+      - CH9_STEP
+      - 5
       self: A
     story: ch9
 - type: event
   name: RB Kaito
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   pages:
   - trigger: action
     move: fixed
-    graphic: {sprite: KAITO, dir: down}
+    graphic:
+      sprite: KAITO
+      dir: down
     commands:
     - if: pfm?(:ch9_kaito_lost)
-      then: ['\pf[KAITO,neutral,,RB Kaito]Kaito: Stand up. Again.']
-      else: ['\pf[KAITO,neutral,,RB Kaito]Kaito: Ironreach''s pit is where I brought my real squad nine years ago.', 'Kaito: Stand up. Again. Show me what seven badges
-          made of you. Ready?']
+      then:
+      - '\pf[KAITO,neutral,,RB Kaito]Kaito: Stand up. Again.'
+      else:
+      - '\pf[KAITO,neutral,,RB Kaito]Kaito: Ironreach''s pit is where I brought my real squad nine years ago.'
+      - 'Kaito: Stand up. Again. Show me what seven badges made of you. Ready?'
     - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)'
       then:
       - '\pf[KAITO,happy,,RB Kaito]Kaito: Solid center, clean footwork. Badge Eight is yours—halfway across Velmora!'
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_KAITO))'}
-      - {script: '8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }
+      - script: Prismfall.award_badge(pfm_gym(:LEADER_KAITO))
+      - script: '8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }
 
-          pfm_glow(60, 44, 10, 20, 20)'}
-      - {wait: 40}
-      - {script: 'pbReceiveItem(:TM31)'}
+          pfm_glow(60, 44, 10, 20, 20)'
+      - wait: 40
+      - script: pbReceiveItem(:TM31)
       - 'Kaito: Brick Break. It goes through walls.'
       - 'Kaito: You''ve come a long way since Ferrow''s Landing, kid.'
       - move:
           who: player
-          route: [turn_down]
+          route:
+          - turn_down
           wait: true
-      - {wait: 20}
+      - wait: 20
       - '\pf[KAITO,sad,,RB Kaito]Kaito: A fist is a promise.'
       - 'Kaito: Don''t make one you won''t keep.'
       - 'Kaito: You didn''t budge an inch when my team leaned in. That''s the kind of root a miner respects.'
       - '\pf[KAITO,serious,,RB Kaito]Kaito: Wait—my quarry foreman just flagged the Ore-Bridge signal box. Someone pulled the deep-rail codes after dark.'
       - 'Kaito: Run back up the Long Drop and east to the Ore-Bridge! If Hollis''s people get those codes, the Fist Plate is exposed!'
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
       else:
-      - {script: 'pfm_set(:ch9_kaito_lost)'}
+      - script: pfm_set(:ch9_kaito_lost)
   - trigger: action
     move: fixed
-    graphic: {sprite: KAITO, dir: down}
-    commands: ['Kaito: You didn''t budge an inch when my team leaned in. That''s the kind of root a miner respects.', '\pf[KAITO,serious,,RB Kaito]Kaito: Wait—my
-        quarry foreman just flagged the Ore-Bridge signal box. Someone pulled the deep-rail codes after dark.', 'Kaito: Run back up the Long Drop and east to the
-        Ore-Bridge! If Hollis''s people get those codes, the Fist Plate is exposed!']
-    cond: {self: A}
+    graphic:
+      sprite: KAITO
+      dir: down
+    commands:
+    - 'Kaito: You didn''t budge an inch when my team leaned in. That''s the kind of root a miner respects.'
+    - '\pf[KAITO,serious,,RB Kaito]Kaito: Wait—my quarry foreman just flagged the Ore-Bridge signal box. Someone pulled the deep-rail codes after dark.'
+    - 'Kaito: Run back up the Long Drop and east to the Ore-Bridge! If Hollis''s people get those codes, the Fist Plate is exposed!'
+    cond:
+      self: A
   story: reboot_gyms

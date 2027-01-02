@@ -16,9 +16,11 @@ events:
 - type: event
   name: Plate cradle
   pages:
-  - commands: ['PLATE CRADLE: A cradle of brass and crystal on a plinth, where the Zap Plate should sit. It''s cold and dusty—a thick Directorate cable runs past
-        it straight down toward the Vault.', 'A brass inspection tag hangs from the cable: ''REDIRECTED TO SPIRE VAULT — DIRECTORATE ORDER.''', The empty cradle feels
-        colder than the rest of the arena.]
+  - commands:
+    - 'PLATE CRADLE: A brass-and-crystal plinth where the Zap Plate should sit.'
+    - It's cold and dusty. A thick Directorate cable runs past it straight toward the Vault.
+    - 'A brass inspection tag hangs from the cable: ''REDIRECTED TO SPIRE VAULT. DIRECTORATE ORDER.'''
+    - The empty cradle feels colder than the rest of the arena.
     trigger: action
     move: fixed
   at: [5, 15]
@@ -26,7 +28,8 @@ events:
   name: Splice node
   pages:
   - commands:
-    - You turn the last node onto the Spire main. The arena door opens. In the corner of the ceiling, the drone's red light has been on the whole time.
+    - You turn the last node onto the Spire main. The arena door clicks open.
+    - In the corner of the ceiling, the drone's red light has been on the whole time.
     - switch: [422, true]
     - {se: Battle ball shake}
     - 'PA (Rook): Rotom. Cut the feed. ...That bit''s not for chat, buddy. Cut it.'

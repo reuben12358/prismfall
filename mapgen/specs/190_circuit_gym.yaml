@@ -246,9 +246,11 @@ events:
 - type: event
   name: Gym Guide
   pages:
-  - commands: ['Gym Guide: The Circuit Gym! Electric-types on the Neon Grid. Ground-types laugh at Rook. He knows. He''s made three videos about it.', 'Gym
-        Guide: The puzzle''s power: turn the nodes, light the doors. The tees split power three ways, so make sure the third way''s a wall. And never, ever
-        light the camera lamp. Rook''s camera is the alarm.']
+  - commands:
+    - 'Gym Guide: The Circuit Gym! Electric-types on the Neon Grid.'
+    - 'Gym Guide: Ground-types laugh at Rook. He knows. He''s made three videos about it.'
+    - 'Gym Guide: The puzzle''s power: turn the nodes, light the doors. Tees split power three ways.'
+    - 'Gym Guide: Make sure the third way''s a wall, and never light the camera lamp. It''s the alarm.'
     trigger: action
     move: fixed
     graphic: {sprite: NPC 21, dir: down}
@@ -271,7 +273,9 @@ events:
 - type: sign
   name: Studio sign
   post: false
-  text: 'THE CIRCUIT GYM - WARDEN: ROOK CALDER - LIVE EVERY NIGHT AT NINE - PLEASE DO NOT LICK THE WIRES.'
+  commands:
+  - 'THE CIRCUIT GYM. WARDEN: ROOK CALDER.'
+  - LIVE EVERY NIGHT AT NINE. PLEASE DO NOT LICK THE WIRES.
   at: [7, 5]
 - type: trainer
   at: [16, 12]

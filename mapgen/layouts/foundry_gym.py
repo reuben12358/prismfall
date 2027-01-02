@@ -156,7 +156,7 @@ def build_251():
           {'type': 'warp', 'name': 'Up to the Warden Arena', 'at': list(F.EXIT_251),
            'to': {'map': 253, 'x': 10, 'y': 15, 'dir': 'up'}, 'se': 'Door exit'},
           HK.apprentice('Sooty', SOOTY_SPR, F.SOOTY[0], F.SOOTY[1], 'g7_foundry',
-                        "Hessa. Everyone calls me Sooty. Brann says pour where it hurts, not where it's easy. Want a hint?", 'down'),
+                        "Hessa, though folks call me Sooty. Brann says pour where it hurts, not easy. Want a hint?", 'down'),
           trainer((8, 14), 'ENGINEER', 'Garran', 'left', "Bellows up, bellows down! Let's see if you keep up!",
                   "Bellows up, bellows down. I'm winded either way."),
           trainer((22, 8), 'BLACKBELT', 'Ivar', 'left', "I hold the tongs. Hold still and I'll hold you!",
@@ -209,7 +209,7 @@ def build_252():
               "The mould has split clean down the middle where the pour hit it. Inside, a smith's hoard.",
               S('pbReceiveItem(:ELEMENTALSEED, 2)'), S('pbReceiveItem(:CHARCOAL)'),
               S('pfm_item(:BRANNSHAMMER, 1, "Brann\'s first hammer") rescue nil'),
-              "Brann's first hammer. A brass tag on the haft: FESTIVAL, AF 280. QUARTER-FINAL. LOST TO V.C.",
+              "Brann's first hammer. A brass tag on the haft: FESTIVAL, AF 280. QUARTER-FINAL.",
               {'switch': [F.S_VAULT, True]}])], tile=P1('cv_pit1'))), cx, cy),    # solid: a passable tile event can't be used from beside it
           trainer((20, 21), 'ENGINEER', 'Oda', 'left', "Mould floor! It's cooler down here. Slightly.",
                   "The forge wants an hour to cool. So do I."),
@@ -239,14 +239,14 @@ def build_253():
            S('7.times { |i| pbSEPlay("Anim/HealBell", 70, 70 + i * 9); pbWait(0.22) }\npfm_flash(255, 250, 230, 10, 80)'),
            MV('Brann', ['turn_down']), {'wait': 30},                       # his hand half-raised for a slap on the back
            P('BRANN', 'shocked', "...Your case sings. Huh.", 'dots', 'Brann'), {'wait': 30},
-           N('Brann', "Don't let Imelda take it apart."),
+           N('Brann', "Don't let any clerk take it apart."),
            S('pbReceiveItem(:TM35)'),
            N('Brann', "The Quench Badge. Quench is the moment a blade decides what it's going to be."),
            N('Brann', "Too slow, it's soft. Too fast, it cracks."),
            N('Brann', "There's a joke in there about Wardens."),
-           N('Brann', "I'm not going to make it, there's a Sovereign's man in town."),
+           N('Brann', "I'm not going to make it, there's a Directorate man in town."),
            IF('$game_switches[%d]' % F.S_VAULT, [P('BRANN', 'happy', "Ha! Found the cracked one. Aye. Some things you break on purpose.", '', 'Brann')]),
-           S('pfm_quest(:eighteen_roads, "Eighteen Roads", "Seven badges. The road west goes down to Ironreach and the Conclave.")'),
+           S('pfm_quest(:eighteen_roads, "Eighteen Roads", "Seven badges. The road west goes down to Ironreach.")'),
            {'var': [STEP, 5]}, {'selfswitch': ['A', True]},
            S('pfm_fade_out(20)'),                                                # out of the Foundry into the square (the Five Bells, 240)
            {'transfer': {'map': 240, 'x': 21, 'y': 3, 'dir': 'down'}}, S('pfm_fade_in(10)')]

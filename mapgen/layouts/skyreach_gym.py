@@ -267,6 +267,8 @@ def _make_npc(name, at, sprite, d, lines, move='fixed'):
 
 
 def _sign(name, at, text):
+    if isinstance(text, (list, tuple)):
+        return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'commands': list(text)}
     return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'text': text}
 
 
@@ -299,10 +301,10 @@ def _lamp_event(name, at, sw, lit_when_on=True):
         'at': list(at),
         'pages': [
             {'graphic': {'tile': t0}, 'trigger': 'action', 'commands': [
-                "A brass gust-indicator lamp. Cyan means the wind blows FROM this mouth (rideable!); dim means headwind."
+                "A brass wind lamp. Cyan means tailwind from this mouth (rideable!); dim means headwind."
             ]},
             {'cond': {'switch': sw}, 'graphic': {'tile': t1}, 'trigger': 'action', 'commands': [
-                "A brass gust-indicator lamp. Cyan means the wind blows FROM this mouth (rideable!); dim means headwind."
+                "A brass wind lamp. Cyan means tailwind from this mouth (rideable!); dim means headwind."
             ]},
         ],
     }
@@ -538,14 +540,14 @@ def build_330():
     # TEACH Gust Lane Mouths (x=10, chasm y=7..9): S458 OFF = blows South; S458 ON = blows North!
     south_headwind = (
         'pbSEPlay("Anim/gust", 85, 110)\n'
-        'pbMessage(_INTL("The gale roars southward straight into your coat! Flip the brass Weather Vane right beside the lane to reverse the wind."))\n'
+        'pbMessage(_INTL("The gale roars south into your coat! Flip the brass Weather Vane beside you to reverse it."))\n'
         'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'
     )
     south_tailwind = 'pbSEPlay("Anim/Wind1", 90, 108)\npfp_ride(10, 5)'
     north_tailwind = 'pbSEPlay("Anim/Wind1", 90, 108)\npfp_ride(10, 11)'
     north_headwind = (
         'pbSEPlay("Anim/gust", 85, 110)\n'
-        'pbMessage(_INTL("The gale is blowing north! Flip the North Weather Vane beside you if you want to ride back to the lobby."))\n'
+        'pbMessage(_INTL("The gale blows north! Flip the North Weather Vane beside you to ride back to the lobby."))\n'
         'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'
     )
     E.append({
@@ -569,9 +571,9 @@ def build_330():
         'pbSEPlay("Mining iron", 85, 115)\n'
         'pbSEPlay("Anim/Wind1", 80, 110)\n'
         f'if $game_switches[{S_TEACH_VANE}]\n'
-        '  pbMessage(_INTL("CLANG! The brass Weather Vane snaps round — the gust lane now roars NORTH (Lobby -> Hangar Deck)!"))\n'
+        '  pbMessage(_INTL("CLANG! The brass vane snaps round: the lane roars NORTH (Lobby -> Hangar Deck)!"))\n'
         'else\n'
-        '  pbMessage(_INTL("CLANG! The brass Weather Vane snaps round — the gust lane now roars SOUTH (Hangar Deck -> Lobby)!"))\n'
+        '  pbMessage(_INTL("CLANG! The brass vane snaps round: the lane roars SOUTH (Hangar Deck -> Lobby)!"))\n'
         'end'
     )
     for vname, vat in (('Brass Weather Vane S', [8, 10]), ('Brass Weather Vane N', [8, 6])):
@@ -587,12 +589,14 @@ def build_330():
 
     # Gym Guide, Hangar Medic, Rule Plaque, Visible Item & Canonical PBS Trainer [GAMBLER, Rafe]!
     E.append(_make_npc('Gym Guide', (6, 14), 'NPC 15', 'right', [
-        "Gym Guide: Yo, Champ in the making! Welcome to the Gale Post — Skyreach's flying gym!",
-        "Gym Guide: Skyreach's got one law: the wind doesn't care. Ride with the current (glowing cyan); flip brass vanes to reverse their linked lanes!",
-        "Gym Guide: Every battle in here fights under the Stormfront field — Flying and Electric moves hit extra hard, Hurricane and Thunder never miss, and Tailwind holds for six turns. Pack Rock or Ice!",
+        "Gym Guide: Yo, Champ in the making! Welcome to the Gale Post, Skyreach's Flying Gym!",
+        "Gym Guide: Skyreach's got one law: the wind doesn't care.",
+        "Gym Guide: Ride with the tailwind (cyan lamp), and flip brass vanes to reverse linked lanes!",
+        "Gym Guide: Every battle fights on the Stormfront field: Flying and Electric hit harder.",
+        "Gym Guide: Hurricane and Thunder never miss, and Tailwind holds six turns. Pack Rock or Ice!",
     ]))
     medic_ruby = (
-        'pbMessage(_INTL("Hangar Medic: Crosswinds knocking your team around? Hold still — I\'ll patch everyone up right here."))\n'
+        'pbMessage(_INTL("Hangar Medic: Crosswinds knocking your team around? Hold still, I\'ll patch everyone up."))\n'
         'pbMEPlay("Pkmn healing")\n'
         '$player.heal_party if $player\n'
         'pbWait(0.5)\n'
@@ -604,12 +608,15 @@ def build_330():
     })
     E.append(_sign(
         'Hangar Wind Plaque', (4, 12),
-        "GALE POST HANGAR RULES — 1. Ride ONLY with the tailwind (cyan lamp). 2. A headwind (dim lamp) shoves you back. 3. Flip a brass Weather Vane to reverse its linked lanes!"
+        [
+            "GALE POST RULES: 1. Ride ONLY with the tailwind (cyan lamp). 2. Headwinds shove you back.",
+            "3. Flip a brass Weather Vane to reverse all of its linked lanes!",
+        ]
     ))
     E.append(_visible_item((4, 5), 'HYPERPOTION'))
     E.append(_trainer(
         (15, 5), 'GAMBLER', 'Rafe', 'left',
-        "Rafe: Fifty credits says you step into a headwind on the Gust Deck upstairs! Let's settle the odds first!",
+        "Rafe: Fifty credits says you step into a headwind on the Gust Deck! Let's settle the odds first!",
         "Rafe: Wind goes one way at a time. You don't argue with it; you just wait at the right end.",
         sight=3
     ))
@@ -783,7 +790,8 @@ def build_331():
         'pbSEPlay("Anim/Wind1", 80, 108)\n'
         f'd4 = $game_switches[{S_L4}] ? "P4 -> P3 (blocked)" : "P3 -> P4 (EXIT OPEN!)"\n'
         f'd6 = $game_switches[{S_L6}] ? "P1 -> P3 (EAST)" : "P3 -> P1 (WEST)"\n'
-        'pbMessage(_INTL("VANE V1 flipped! Linked rods reverse:\\n• L4 (Summit): {1}\\n• L6 (Upper Bridge): {2}", d4, d6))'
+        'pbMessage(_INTL("VANE V1 flipped! L4 (Summit): {1}.", d4))\n'
+        'pbMessage(_INTL("Linked rod L6 (Upper Bridge): {1}.", d6))'
     )
     v2_ruby = (
         f'pfp_flip({S_L3})\n'
@@ -792,7 +800,8 @@ def build_331():
         'pbSEPlay("Anim/Wind1", 80, 108)\n'
         f'd3 = $game_switches[{S_L3}] ? "P2 -> P3 (NORTH)" : "P3 -> P2 (SOUTH)"\n'
         f'd6 = $game_switches[{S_L6}] ? "P1 -> P3 (EAST)" : "P3 -> P1 (WEST)"\n'
-        'pbMessage(_INTL("VANE V2 flipped! Linked rods reverse:\\n• L3 (East Shaft): {1}\\n• L6 (Upper Bridge): {2}", d3, d6))'
+        'pbMessage(_INTL("VANE V2 flipped! L3 (East Shaft): {1}.", d3))\n'
+        'pbMessage(_INTL("Linked rod L6 (Upper Bridge): {1}.", d6))'
     )
     v3_ruby = (
         f'pfp_flip({S_L1})\n'
@@ -801,7 +810,8 @@ def build_331():
         'pbSEPlay("Anim/Wind1", 80, 108)\n'
         f'd1 = $game_switches[{S_L1}] ? "P0 -> P1 (NORTH)" : "P1 -> P0 (SOUTH)"\n'
         f'd5 = $game_switches[{S_L5}] ? "P2 -> P0 (WEST)" : "P0 -> P2 (EAST)"\n'
-        'pbMessage(_INTL("VANE V3 flipped! Linked rods reverse:\\n• L1 (West Shaft): {1}\\n• L5 (Lower Bridge): {2}", d1, d5))'
+        'pbMessage(_INTL("VANE V3 flipped! L1 (West Shaft): {1}.", d1))\n'
+        'pbMessage(_INTL("Linked rod L5 (Lower Bridge): {1}.", d5))'
     )
     E.append({
         'type': 'event', 'name': 'Vane V1 (L4+L6)', 'at': [3, 19],
@@ -825,10 +835,10 @@ def build_331():
         ],
     })
 
-    E.append(_sign('Vane V1 Plaque', (2, 19), "VANE V1 (SW Deck P0) — Brass linkage rods run to L4 (P3–P4 Summit) and L6 (P1–P3 Upper Bridge)."))
-    E.append(_sign('Vane V2 Plaque', (25, 8), "VANE V2 (NE Deck P3) — Brass linkage rods run to L3 (P2–P3 East Shaft) and L6 (P1–P3 Upper Bridge)."))
-    E.append(_sign('Vane V3 Plaque', (25, 22), "VANE V3 (SE Deck P2) — Brass linkage rods run to L1 (P0–P1 West Shaft) and L5 (P0–P2 Lower Bridge)."))
-    E.append(_sign('Express L2 Plaque', (9, 11), "EXPRESS CHUTE L2 (FIXED) — One-way tailwind straight from NW Deck (P1) down to SE Deck (P2)!"))
+    E.append(_sign('Vane V1 Plaque', (2, 19), "VANE V1 (SW P0): Linkage rods run to L4 (P3-P4 Summit) and L6 (P1-P3 Upper Bridge)."))
+    E.append(_sign('Vane V2 Plaque', (25, 8), "VANE V2 (NE P3): Linkage rods run to L3 (P2-P3 East Shaft) and L6 (P1-P3 Upper Bridge)."))
+    E.append(_sign('Vane V3 Plaque', (25, 22), "VANE V3 (SE P2): Linkage rods run to L1 (P0-P1 West Shaft) and L5 (P0-P2 Lower Bridge)."))
+    E.append(_sign('Express L2 Plaque', (9, 11), "EXPRESS CHUTE L2 (FIXED): One-way tailwind from NW Deck (P1) down to SE Deck (P2)!"))
 
     kit_331_ruby = f'''loop do
   l1 = $game_switches[{S_L1}] ? "P0->P1" : "P1->P0"
@@ -842,7 +852,8 @@ def build_331():
   ch = pbMessage(_INTL("Kit: Welcome to the Gust Deck! Every vane works two fans at once. Need a hand?"), cmds, cmds.length)
   case ch
   when 0
-    pbMessage(_INTL("Kit's Wind Board:\\nL1: {{1}} | L2: P1->P2 (fixed) | L3: {{2}}\\nL4: {{3}} | L5: {{4}} | L6: {{5}}", l1, l3, l4, l5, l6))
+    pbMessage(_INTL("Wind Board: L1 {{1}} | L2 P1->P2 (fixed) | L3 {{2}}.", l1, l3))
+    pbMessage(_INTL("Wind Board: L4 {{1}} | L5 {{2}} | L6 {{3}}.", l4, l5, l6))
   when 1
     [{S_L1}, {S_L3}, {S_L4}, {S_L5}, {S_L6}].each {{ |sw| $game_switches[sw] = false }}
     $game_map.need_refresh = true
@@ -852,11 +863,15 @@ def build_331():
     tier = $game_variables[{V_HINT_331}].to_i + 1
     $game_variables[{V_HINT_331}] = [tier, 3].min
     if tier == 1
-      pbMessage(_INTL("Kit (Hint 1/3): Every vane works two fans — V1 flips L4 & L6, V2 flips L3 & L6, V3 flips L1 & L5. Check the plaques!"))
+      pbMessage(_INTL("Kit (Hint 1/3): Every vane works two fans. Check the plaques by each post!"))
+      pbMessage(_INTL("Kit: V1 flips L4 & L6, V2 flips L3 & L6, and V3 flips L1 & L5."))
     elsif tier == 2
-      pbMessage(_INTL("Kit (Hint 2/3): The upper bridge L6 (P1–P3) is linked to TWO vanes (V1 and V2)! You need L4 AND L6 forward together — flip V2 once, then loop back via L2 to flip V1 a second time!"))
+      pbMessage(_INTL("Kit (Hint 2/3): The upper bridge L6 (P1-P3) is linked to TWO vanes: V1 and V2!"))
+      pbMessage(_INTL("Kit: You need L4 and L6 forward together. Flip V2 once, then loop via L2 to flip V1 again!"))
     else
-      pbMessage(_INTL("Kit (Hint 3/3): Captain says I'm not allowed to just tell you... (whispers) V1 -> ride L5 -> V3 -> ride L5 -> L1 -> L6 -> V2 -> ride L6 -> L2 -> L5 -> V1 -> L1 -> L6 -> L4 to the summit!"))
+      pbMessage(_INTL("Kit (Hint 3/3): Captain says I can't just tell you, so keep your voice down:"))
+      pbMessage(_INTL("Kit: V1 -> ride L5 -> V3 -> ride L5 -> L1 -> L6 -> V2 -> ride L6 -> L2 -> L5."))
+      pbMessage(_INTL("Kit: Then V1 -> L1 -> L6 -> L4 straight to the summit! You didn't hear it from me."))
     end
   when 3
     if $game_switches[{S_PUZZLE_SKIP}]
@@ -881,12 +896,12 @@ end'''
     E.append(_trainer(
         (3, 8), 'BIRDKEEPER', 'Piers', 'right',
         "Piers: Caught the updraft all the way up to Deck P1? Let's see if your team flies as well as you do!",
-        "Piers: Tailwind's yours now. Use it — and watch how L6 hooks into both north vanes.",
+        "Piers: Tailwind's yours now. Use it, and watch how L6 hooks into both north vanes.",
         sight=3
     ))
     E.append(_trainer(
         (25, 20), 'COOLTRAINER_M', 'Avery', 'left',
-        "Avery: Clear skies, they said. Light chop, they said. Nobody told me challengers would drop straight off L2!",
+        "Avery: Clear skies, they said. Light chop, they said. Nobody warned me folks drop off L2!",
         "Avery: Clear skies, they said... At least V3's right behind me if you need L1 reversed!",
         sight=3
     ))
@@ -1085,14 +1100,15 @@ def build_332():
     # North Chute Shutter Gate at (10, 7): SOLID bumper when S456 OFF, one-way north-arrival guard when S456 ON (P1-332-2!)
     shutter_oneway_rb = (
         'pbSEPlay("Anim/gust", 85, 110)\n'
-        'pbMessage(_INTL("The North Chute is blowing hard northward! Step onto the Return Chute at the west edge of this deck to drop back to the hub."))\n'
+        'pbMessage(_INTL("The North Chute blows hard northward!"))\n'
+        'pbMessage(_INTL("Step onto the Return Chute at the west edge of this deck to drop back to the hub."))\n'
         'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'
     )
     E.append({
         'type': 'event', 'name': 'North Chute Shutter', 'at': [10, 7],
         'pages': [
             {'graphic': {'tile': T_PDOOR_SHUT}, 'trigger': 'action',
-             'commands': ["Heavy steel Mail Chute shutter — sealed until all three Pigeonholes (A, B, and C) hold a mail sack!"]},
+             'commands': ["Heavy steel shutter: sealed until all three Pigeonholes (A, B, and C) hold a sack!"]},
             {'cond': {'switch': S_CHUTE_DONE}, 'graphic': {'tile': T_PDOOR_OPEN}, 'trigger': 'touch', 'through': True,
              'commands': [{'script': shutter_oneway_rb}]},
         ],
@@ -1109,7 +1125,8 @@ if !$game_switches[{S_CHUTE_DONE}] && pos.include?([18, 16]) && pos.include?([3,
   pbSEPlay("Mining iron", 95, 110)
   pbSEPlay("Anim/HealBell", 92, 108)
   pfm_shake(2, 8, 8)
-  pbMessage(_INTL("CLANG! All three Pigeonholes (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight up to Odessa's Captain's Deck!"))
+  pbMessage(_INTL("CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!"))
+  pbMessage(_INTL("Ride the North Lane straight up to Odessa's Captain's Deck!"))
 end'''
 
     sack_push_rb = f'''ev = get_self
@@ -1221,14 +1238,14 @@ if $game_variables[{V_CHUTE_N}] == 0
       PrismfallPuzzles.shift(ev, 8); PrismfallPuzzles.wait_while {{ ev.moving? }}
     end
   end
-  pbMessage(_INTL("NORTH VANE set NORTH ^! Sacks pushed into the North Lane ride north and stack against the shutter!"))
+  pbMessage(_INTL("NORTH VANE set NORTH ^! Sacks in the North Lane ride north and stack by the shutter."))
 else
   sacks.select {{ |e| e.x == 10 && e.y >= 8 && e.y <= 13 }}.sort_by {{ |e| -e.y }}.each do |ev|
     while ev.y < 16 && PrismfallPuzzles.can_shift?(ev, 2)
       PrismfallPuzzles.shift(ev, 2); PrismfallPuzzles.wait_while {{ ev.moving? }}
     end
   end
-  pbMessage(_INTL("NORTH VANE set SOUTH v! Stacked sacks in the North Lane blow cleanly down to rows 15 & 16 on the hub."))
+  pbMessage(_INTL("NORTH VANE set SOUTH v! Stacked sacks blow back down to rows 15 & 16 on the hub."))
 end
 {check_chute_rb}'''
 
@@ -1269,13 +1286,15 @@ else
     pbSEPlay("Anim/Wind1", 90, 110)
     if stop_y == 10
       pfp_ride(10, 10)
-      pbMessage(_INTL("The two stacked mail sacks cushion your stop right beside the Mid-Lane Ledge! Step east to reach Pigeonhole C!"))
+      pbMessage(_INTL("The two stacked mail sacks cushion your stop right beside the Mid-Lane Ledge!"))
+      pbMessage(_INTL("Step east to reach Pigeonhole C!"))
     else
       pfp_ride(10, stop_y)
       pbWait(0.25)
       pbSEPlay("Anim/gust", 85, 105)
       if stop_y < 10
-        pbMessage(_INTL("Whoosh! You shot right past the Mid-Lane Ledge — the downdraft drops you back at the hub. Try stacking TWO mail sacks in the north lane to shorten your ride!"))
+        pbMessage(_INTL("Whoosh! You shot right past the Mid-Lane Ledge, and the downdraft drops you at the hub."))
+        pbMessage(_INTL("Try stacking TWO mail sacks in the north lane to shorten your ride!"))
       else
         pbMessage(_INTL("A mail sack is blocking the mouth! Flip the North Vane to clear the lane first."))
       end
@@ -1319,10 +1338,11 @@ $game_map.need_refresh = true'''
   cmds = [_INTL("Check Pigeonholes"), _INTL("Reset Sacks & Vanes"), _INTL("Ask for a Hint")]
   cmds.push(_INTL("Skip Puzzle (Puzzle Skip)")) if $game_switches[{S_PUZZLE_SKIP}]
   cmds.push(_INTL("Never mind"))
-  ch = pbMessage(_INTL("Kit: Welcome to the Mail Chute! Sacks ride the wind just like you do — and they stack!"), cmds, cmds.length)
+  ch = pbMessage(_INTL("Kit: Welcome to the Mail Chute! Sacks ride the wind just like you do, and they stack!"), cmds, cmds.length)
   case ch
   when 0
-    pbMessage(_INTL("Pigeonholes: East A ({{1}}) · West B ({{2}}) · Mid-Ledge C ({{3}}).\\nOptional East Wing: Dead-Letter Archive ({{4}}).", a_ok, b_ok, c_ok, $game_switches[{S_ARCHIVE_DONE}] ? "COMPLETE" : "open"))
+    pbMessage(_INTL("Pigeonholes: East A ({{1}}) · West B ({{2}}) · Mid-Ledge C ({{3}}).", a_ok, b_ok, c_ok))
+    pbMessage(_INTL("Optional East Wing: Dead-Letter Archive ({{1}}).", $game_switches[{S_ARCHIVE_DONE}] ? "COMPLETE" : "open"))
   when 1
     {reset_sacks_rb}
     pbMessage(_INTL("Kit: Sacks and vanes all back to square one!"))
@@ -1330,11 +1350,15 @@ $game_map.need_refresh = true'''
     tier = $game_variables[{V_HINT_332}].to_i + 1
     $game_variables[{V_HINT_332}] = [tier, 3].min
     if tier == 1
-      pbMessage(_INTL("Kit (Hint 1/3): Sacks pushed into the North Lane stack against the shutter — AND any sack in a lane stops YOU one tile before it!"))
+      pbMessage(_INTL("Kit (Hint 1/3): Sacks pushed into the North Lane stack against the shutter."))
+      pbMessage(_INTL("Kit: And any sack in a lane stops YOU one tile before it!"))
     elsif tier == 2
-      pbMessage(_INTL("Kit (Hint 2/3): Stack BOTH hub sacks into the North Lane first! Then ride north — you'll stop right beside the Mid-Lane Ledge to push Sack 3 into Pigeonhole C!"))
+      pbMessage(_INTL("Kit (Hint 2/3): Stack BOTH hub sacks into the North Lane first!"))
+      pbMessage(_INTL("Kit: Ride north and you'll stop right by the Mid-Lane Ledge to push Sack 3 into C!"))
     else
-      pbMessage(_INTL("Kit (Hint 3/3): Push Sack 1 and Sack 2 north into the North Lane -> ride North -> stop at Ledge -> push Sack 3 east into C -> take Ledge Return Chute -> flip North Vane South to recover both sacks -> push one east into A, one west into B -> flip North Vane North and ride straight through the open shutter!"))
+      pbMessage(_INTL("Kit (Hint 3/3): Push Sack 1 and Sack 2 into the North Lane, ride North, stop at the Ledge."))
+      pbMessage(_INTL("Kit: Push Sack 3 east into C, take the Return Chute, then flip North Vane South to recover both."))
+      pbMessage(_INTL("Kit: Push one east into A, one west into B, flip North Vane North, and ride through!"))
     end
   when 3
     if $game_switches[{S_PUZZLE_SKIP}]
@@ -1345,7 +1369,7 @@ $game_map.need_refresh = true'''
       pfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])
       $game_map.need_refresh = true
       pbSEPlay("Anim/HealBell", 90, 105)
-      pbMessage(_INTL("Kit: Puzzle Skip engaged! All three Pigeonholes are filled and the North Chute Shutter is open!"))
+      pbMessage(_INTL("Kit: Puzzle Skip engaged! All three Pigeonholes are filled and the Shutter is open!"))
     else
       break
     end
@@ -1367,13 +1391,13 @@ end'''
     ))
     E.append(_trainer(
         (20, 22), 'COOLTRAINER_M', 'Wilbur', 'left',
-        "Wilbur: Flight check! Altitude, pressure, and one very fast double-wing sweep — ready for takeoff?",
+        "Wilbur: Flight check! Altitude, pressure, and one fast double-wing sweep. Ready for takeoff?",
         "Wilbur: Mayday. Mayday. ...Never mind, I've landed.",
         sight=3
     ))
     E.append(_trainer(
         (18, 19), 'COOLTRAINER_F', 'Wrenna', 'left',
-        "Wrenna: Gale Post delivers in sleet, hail, or hurricane — and today I'm delivering a battle straight to your boots!",
+        "Wrenna: Gale Post delivers in sleet, hail, or hurricane. Today I'm delivering a battle!",
         "Wrenna: Gale Post delivers in any weather. You're the weather.",
         sight=3
     ))
@@ -1381,15 +1405,20 @@ end'''
     # ---- OPTIONAL EAST WING: DEAD-LETTER ARCHIVE MASTERY (x=21..26, y=5..19 -> S457!) ----
     E.append(_sign(
         'Gale Post Slang Glossary', (21, 17),
-        "GALE POST ARCHIVE GLOSSARY — 'The Silk Looms' = ELOWEN · 'The Whalebone Fjord' = ISENMAR · 'The Ember Caldera' = ASHKAAR · 'Behind the Glass' = ANTUMBRA · 'Abroad — Quarantine' = UNDELIVERABLE (keep safe in carousel!)."
+        [
+            "GALE POST GLOSSARY: 'The Silk Looms' = ELOWEN · 'The Whalebone Fjord' = ISENMAR.",
+            "'The Ember Caldera' = ASHKAAR · 'Behind the Glass' = ANTUMBRA.",
+            "'Abroad: Quarantine' = UNDELIVERABLE (keep safe in the carousel!).",
+        ]
     ))
-    E.append(_sign('Pigeonhole Elowen', (21, 6), "KINGDOM PIGEONHOLE: ELOWEN — 'The Silk Looms beneath the Elder Tree.'"))
-    E.append(_sign('Pigeonhole Isenmar', (23, 6), "KINGDOM PIGEONHOLE: ISENMAR — 'The Whalebone Fjord by the Icewall.'"))
-    E.append(_sign('Pigeonhole Ashkaar', (25, 6), "KINGDOM PIGEONHOLE: ASHKAAR — 'The Ember Caldera beneath volcanic ash.'"))
-    E.append(_sign('Pigeonhole Antumbra', (26, 10), "KINGDOM PIGEONHOLE: ANTUMBRA — 'The Mirror Scholar-City behind the glass.'"))
+    E.append(_sign('Pigeonhole Elowen', (21, 6), "KINGDOM PIGEONHOLE: ELOWEN · 'The Silk Looms beneath the Elder Tree.'"))
+    E.append(_sign('Pigeonhole Isenmar', (23, 6), "KINGDOM PIGEONHOLE: ISENMAR · 'The Whalebone Fjord by the Icewall.'"))
+    E.append(_sign('Pigeonhole Ashkaar', (25, 6), "KINGDOM PIGEONHOLE: ASHKAAR · 'The Ember Caldera beneath volcanic ash.'"))
+    E.append(_sign('Pigeonhole Antumbra', (26, 10), "KINGDOM PIGEONHOLE: ANTUMBRA · 'The Mirror Scholar-City behind the glass.'"))
 
     carousel_rb = f'''if $game_switches[{S_ARCHIVE_DONE}]
-  pbMessage(_INTL("Dead-Letter Carousel: All four kingdom parcels are sorted cleanly, and the black-ribbon bundle rests untouched in Quarantine."))
+  pbMessage(_INTL("Dead-Letter Carousel: All four kingdom parcels are sorted cleanly."))
+  pbMessage(_INTL("The black-ribbon bundle rests untouched in Quarantine."))
 else
   riddles = [
     [1, "Parcel #1: 'Deliver where the loom-shuttles sing beneath the Elder Tree.'", 0],
@@ -1400,23 +1429,26 @@ else
   bits = $game_variables[{V_ARCHIVE_BITS}].to_i
   pending = riddles.select {{ |b, _, _| (bits & b) == 0 }}
   if pending.empty?
-    pbMessage(_INTL("Dead-Letter Carousel: All four kingdom dead letters are routed! Only ONE black-ribbon letter remains in the 'ABROAD — QUARANTINE' shelf on the east wall. Inspect it to finish the Archive."))
+    pbMessage(_INTL("Dead-Letter Carousel: All four kingdom dead letters are routed!"))
+    pbMessage(_INTL("Only ONE black-ribbon letter remains on the east Quarantine shelf. Inspect it to finish."))
   else
     bit, txt, ans = pending[0]
-    pbMessage(_INTL("Dead-Letter Carousel ({{1}}/4 sorted):\\n{{2}}", 4 - pending.length, txt))
+    pbMessage(_INTL("Dead-Letter Carousel ({{1}}/4 sorted):", 4 - pending.length))
+    pbMessage(_INTL("{{1}}", txt))
     ch = pbMessage(_INTL("Which Kingdom Pigeonhole should receive this letter?"), [_INTL("Elowen"), _INTL("Isenmar"), _INTL("Ashkaar"), _INTL("Antumbra"), _INTL("Leave it")], 5)
     if ch == ans
       $game_variables[{V_ARCHIVE_BITS}] = bits | bit
       $game_map.need_refresh = true
       pbSEPlay("Anim/HealBell", 85, 115)
       if ($game_variables[{V_ARCHIVE_BITS}] & 15) == 15
-        pbMessage(_INTL("WHOOSH! That's all four kingdom parcels delivered! Check the black-ribbon Quarantine pigeonhole on the east wall for the fifth and final letter."))
+        pbMessage(_INTL("WHOOSH! That's all four kingdom parcels delivered!"))
+        pbMessage(_INTL("Check the black-ribbon Quarantine shelf on the east wall for the fifth letter."))
       else
         pbMessage(_INTL("WHOOSH! The parcel snaps straight into its kingdom pigeonhole!"))
       end
     elsif ch >= 0 && ch < 4
       pbSEPlay("GUI sel buzzer", 80, 100)
-      pbMessage(_INTL("The wind kicks that parcel right back onto the carousel! Check the Gale Post Slang Glossary by the doorway."))
+      pbMessage(_INTL("The wind kicks that parcel back onto the carousel! Check the Slang Glossary by the door."))
     end
   end
 end'''
@@ -1425,22 +1457,25 @@ end'''
         'pages': [{'graphic': {'tile': T_DIAL}, 'trigger': 'action', 'commands': [{'script': carousel_rb}]}],
     })
 
-    quarantine_rb = f'''pbMessage(_INTL("PIGEONHOLE: ABROAD — CLOSED BY QUARANTINE. Inside sits an old bundle tied in black ribbon."))
-pbMessage(_INTL("Postmark: Crownhaven, AF 290. Addressed to 'I.' — \\"Keep wilting, love. Keep them small and safe and far. I'll carry the name. — M.\\""))
+    quarantine_rb = f'''pbMessage(_INTL("PIGEONHOLE: ABROAD (CLOSED BY QUARANTINE). Inside sits an old bundle in black ribbon."))
+pbMessage(_INTL("Postmark: Crownhaven, AF 290. Addressed to 'I.':"))
+pbMessage(_INTL("\\"Keep wilting, love. Keep them small and safe and far. I'll carry the name.\\""))
 if $game_switches[{S_ARCHIVE_DONE}]
   pbMessage(_INTL("The black-ribbon bundle rests safely in the quarantine slot. Some letters you keep."))
 elsif ($game_variables[{V_ARCHIVE_BITS}].to_i & 15) < 15
-  pbMessage(_INTL("Four deliverable kingdom parcels still wait on the Dead-Letter Carousel in the center of the Archive. Route those first!"))
+  pbMessage(_INTL("Four deliverable kingdom parcels still wait on the Dead-Letter Carousel. Route those first!"))
 else
   ch = pbMessage(_INTL("What will you do with the undeliverable quarantine letter?"), [_INTL("Leave it safely in the carousel"), _INTL("Force it down the sealed chute")], 0)
   if ch == 0
     $game_switches[{S_ARCHIVE_DONE}] = true
     $game_map.need_refresh = true
     pbSEPlay("Anim/HealBell", 95, 105)
-    pbMessage(_INTL("You retie the black ribbon gently and leave the letter safe in its slot. ...A brass latch clicks open on the Archive Mastery Coffer to the north!"))
+    pbMessage(_INTL("You retie the black ribbon gently and leave the letter safe in its slot."))
+    pbMessage(_INTL("A brass latch clicks open on the Archive Mastery Coffer to the north!"))
   else
     pbSEPlay("GUI sel buzzer", 80, 100)
-    pbMessage(_INTL("The quarantine chute is sealed with Crownhaven wax. Kit's voice echoes from the foyer: 'Captain says some letters you don't force — you keep them safe.'"))
+    pbMessage(_INTL("The quarantine chute is sealed with Crownhaven wax."))
+    pbMessage(_INTL("Kit calls from the foyer: 'Captain says some letters you don't force. You keep them safe.'"))
   end
 end'''
     E.append({
@@ -1451,7 +1486,8 @@ end'''
     coffer_rb = (
         'pbReceiveItem(:ELEMENTALSEED, 2)\n'
         'pbReceiveItem(:SHARPBEAK, 1)\n'
-        'pbMessage(_INTL("Inside the Gale Post Archive Coffer: Elemental Seed x2 and a Sharp Beak — plus a margin note in Odessa\'s hand: \'Some letters you keep.\'"))\n'
+        'pbMessage(_INTL("Inside the Archive Coffer: Elemental Seed x2 and a Sharp Beak."))\n'
+        'pbMessage(_INTL("A margin note in Odessa\'s hand reads: \'Some letters you keep.\'"))\n'
         '$game_self_switches[[332, @event_id, "A"]] = true\n'
         '$game_map.need_refresh = true'
     )
@@ -1459,11 +1495,11 @@ end'''
         'type': 'event', 'name': 'Archive Mastery Coffer', 'at': [25, 8],
         'pages': [
             {'graphic': {'tile': T_CHEST_SHUT}, 'trigger': 'action',
-             'commands': ["A brass-bound Dead-Letter Archive Coffer. Locked until the Archive Carousel is properly sorted!"]},
+             'commands': ["A brass-bound Dead-Letter Archive Coffer. Locked until the Archive Carousel is sorted!"]},
             {'cond': {'switch': S_ARCHIVE_DONE}, 'graphic': {'tile': T_CHEST_SHUT}, 'trigger': 'action',
              'commands': [{'script': coffer_rb}]},
             {'cond': {'self': 'A'}, 'graphic': {'tile': T_CHEST_OPEN}, 'trigger': 'action',
-             'commands': ["The Dead-Letter Archive Coffer is empty. Odessa's note still rests inside: 'Some letters you keep.'"]},
+             'commands': ["The Archive Coffer is empty. Odessa's note still rests inside: 'Some letters you keep.'"]},
         ],
     })
 
@@ -1734,40 +1770,44 @@ def build_333():
         })
     E.append(_sign(
         'Gale Post Fast-Exit Lift Sign', (15, 12),
-        "GALE POST FAST-EXIT LIFT — Step onto the bolted steel lift deck directly below and right to drop straight back to Skyreach Gym's Entrance!"
+        "GALE POST LIFT: Step onto the steel lift deck below and right to return to the Entrance."
     ))
 
     E.append(_make_npc("Odessa's Pidgeot (Post)", (8, 5), 'Followers/PIDGEOT', 'down', [
-        "Pidgeot ('Post') spreads its wind-ruffled crest, eyes gleaming keenly into the Stormfront squall!",
+        "Pidgeot ('Post') spreads its wind-ruffled crest, eyes fixed keenly on the Stormfront squall.",
     ]))
     E.append(_make_npc("Odessa's Corviknight (Taxi)", (12, 5), 'Followers/CORVIKNIGHT', 'down', [
-        "Corviknight ('Taxi') clicks its steel beak with calm amusement — ready to carry anyone straight through the storm wall.",
+        "Corviknight ('Taxi') clicks its steel beak, ready to carry anyone straight through the storm.",
     ]))
 
     odessa_battle_ruby = f'''pbMessage(_INTL("Odessa: Hold onto something. No, really."))
-pbMessage(_INTL("Odessa: I've flown letters through three storms and a Bleed. People write things in letters they'd never say. Love. Sorry. Goodbye."))
-pbMessage(_INTL("Odessa: I carry them. I don't read them. I don't hand them to a clerk because he said please. Let's see if you can keep your feet!"))
+pbMessage(_INTL("Odessa: I've flown letters through three storms and a Bleed."))
+pbMessage(_INTL("Odessa: People write things they'd never say aloud. Love. Sorry. Goodbye."))
+pbMessage(_INTL("Odessa: I carry them. I don't read them, and I don't hand them to a clerk because he asked."))
+pbMessage(_INTL("Odessa: Let's see if you can keep your feet!"))
 if Prismfall.gym_battle(pfm_gym(:LEADER_ODESSA), double: true)
   pbMessage(_INTL("Odessa: You kept your feet! Nobody keeps their feet."))
   Prismfall.award_badge(pfm_gym(:LEADER_ODESSA))
-  pbMessage(_INTL("Odessa: The POSTMARK BADGE. Every letter that goes through Skyreach gets one. Means it got here. Means somebody carried it."))
+  pbMessage(_INTL("Odessa: The POSTMARK BADGE. Every letter through Skyreach gets one."))
+  pbMessage(_INTL("Odessa: Means it got here. Means somebody carried it."))
   pbReceiveItem(:TM51)
-  pbMessage(_INTL("Odessa: TM51 Roost — because even the fastest flyers need a ledge to catch their breath. And go see the sky-river guides down in Lower Gantries for HM05 Waterfall!"))
+  pbMessage(_INTL("Odessa: TM51, Roost. Even the fastest flyers need a ledge to catch their breath."))
+  pbMessage(_INTL("Odessa: Go see the sky-river guides down in Lower Gantries for HM05 Waterfall!"))
   if $game_switches[{S_ARCHIVE_DONE}]
-    pbMessage(_INTL("Odessa: ...And Kit told me you sorted the Dead-Letter Archive upstairs — and left that black-ribbon bundle untouched in Quarantine instead of forcing it."))
+    pbMessage(_INTL("Odessa: Kit told me you sorted the Archive upstairs and left the black-ribbon bundle safe."))
     pbMessage(_INTL("Odessa: Good call, flyer. Some letters you keep."))
   end
-  pbMessage(_INTL("Odessa (looking up at the storm, quieter): Get some sleep. Not too much. Midnight."))
+  pbMessage(_INTL("Odessa: Get some sleep. Not too much. Midnight."))
   $game_variables[{V_CH12_STEP}] = 5 if $game_variables[{V_CH12_STEP}].to_i < 5
   $game_self_switches[[333, @event_id, "A"]] = true
   $game_map.need_refresh = true
 end'''
     odessa_after_ruby = f'''if $game_switches[{S_ARCHIVE_DONE}]
   pbMessage(_INTL("Odessa: You kept your feet AND respected the Dead-Letter Archive. Some letters you keep."))
-  pbMessage(_INTL("Odessa: Take the east fast-exit lift back to the Hangar — and stop by Lower Gantries for the sky-river guides' HM05 Waterfall!"))
+  pbMessage(_INTL("Odessa: Take the east lift back to the Hangar, and visit Lower Gantries for HM05 Waterfall!"))
 else
   pbMessage(_INTL("Odessa: The Postmark Badge is yours, flyer. Means it got here. Means somebody carried it."))
-  pbMessage(_INTL("Odessa: Take the east fast-exit lift back to the Hangar, and check in with the sky-river guides down in Lower Gantries for HM05 Waterfall!"))
+  pbMessage(_INTL("Odessa: Take the east lift back to the Hangar, and visit Lower Gantries for HM05 Waterfall!"))
 end'''
     E.append({
         'type': 'event', 'name': 'Warden Odessa Gale', 'at': [10, 5],
