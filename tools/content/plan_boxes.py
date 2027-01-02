@@ -45,7 +45,7 @@ SPRITES = {'dials': 'Object rock', 'sequence': 'pf_g14_bell', 'levers': 'Object 
 PLAQUE = 'Object rock'
 
 THEMES = {
-    'Elowen':     {'types': ['GRASS', 'BUG', 'FAIRY', 'NORMAL'], 'lamp': 'lantern-cocoons', 'sprite': 'pf_lantern_cocoon',
+    'Elowen':     {'types': ['GRASS', 'BUG', 'FAIRY', 'NORMAL'], 'lamp': 'leaf-lamps', 'sprite': 'pf_lamp_green',
                    'symbols': ['Leaf', 'Bloom', 'Seed', 'Root'], 'tokens': ['acorn', 'feather', 'pebble', 'shell', 'pinecone'],
                    'place': 'wayshrine'},
     'Isenmar':    {'types': ['ICE', 'WATER'], 'lamp': 'rune-lamps', 'sprite': 'Object rock',
@@ -57,16 +57,16 @@ THEMES = {
     'Ossaria':    {'types': ['GROUND', 'PSYCHIC', 'ROCK'], 'lamp': 'glyph-lamps', 'sprite': 'Object rock',
                    'symbols': ['Sun', 'Eye', 'Bone', 'Dune'], 'tokens': ['scarab', 'shard', 'scroll', 'amber', 'tablet'],
                    'place': 'obelisk'},
-    'Ashkaar':    {'types': ['FIRE', 'FIGHTING'], 'lamp': 'braziers', 'sprite': 'pf_suncourt_lamp',
+    'Ashkaar':    {'types': ['FIRE', 'FIGHTING'], 'lamp': 'ember-lamps', 'sprite': 'pf_lamp_ember',
                    'symbols': ['Flame', 'Ember', 'Ash', 'Blade'], 'tokens': ['ingot', 'tooth', 'brand', 'coal', 'horn'],
                    'place': 'war-shrine'},
-    'Nadir':      {'types': ['POISON', 'DARK'], 'lamp': 'gutter-lamps', 'sprite': 'pf_g14_bell',
+    'Nadir':      {'types': ['POISON', 'DARK'], 'lamp': 'gutter-lamps', 'sprite': 'pf_lamp_violet',
                    'symbols': ['Coin', 'Key', 'Rat', 'Lamp'], 'tokens': ['button', 'bottle cap', 'key', 'coin', 'marble'],
                    'place': 'sump-gate'},
-    'Antumbra':   {'types': ['GHOST', 'PSYCHIC', 'DARK'], 'lamp': 'mirror-lamps', 'sprite': 'pf_veil_shrine',
+    'Antumbra':   {'types': ['GHOST', 'PSYCHIC', 'DARK'], 'lamp': 'mirror-lamps', 'sprite': 'pf_lamp_mirror',
                    'symbols': ['Moon', 'Veil', 'Eye', 'Star'], 'tokens': ['mask', 'candle', 'mirror', 'bell', 'thread'],
                    'place': 'mirror-shrine'},
-    'Crownhaven': {'types': ['FAIRY', 'DRAGON', 'NORMAL'], 'lamp': 'crown-lamps', 'sprite': 'pf_g14_bell',
+    'Crownhaven': {'types': ['FAIRY', 'DRAGON', 'NORMAL'], 'lamp': 'crown-lamps', 'sprite': 'pf_lamp_amber',
                    'symbols': ['Crown', 'Rose', 'Shield', 'Star'], 'tokens': ['crown', 'rose', 'seal', 'ribbon', 'medal'],
                    'place': 'herald-stone'},
 }

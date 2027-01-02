@@ -25,298 +25,202 @@ tileset: 59
 events:
 - type: warp
   name: Up to Great Reading Hall 16
-  at:
-  - 16
-  - 28
-  to:
-    map: 344
-    x: 6
-    y: 8
-    dir: down
+  at: [16, 28]
+  to: {map: 344, x: 6, y: 8, dir: down}
   se: Door exit
 - type: warp
   name: Up to Great Reading Hall 17
-  at:
-  - 17
-  - 28
-  to:
-    map: 344
-    x: 6
-    y: 8
-    dir: down
+  at: [17, 28]
+  to: {map: 344, x: 6, y: 8, dir: down}
   se: Door exit
 - type: warp
   name: Up to Great Reading Hall 18
-  at:
-  - 18
-  - 28
-  to:
-    map: 344
-    x: 6
-    y: 8
-    dir: down
+  at: [18, 28]
+  to: {map: 344, x: 6, y: 8, dir: down}
   se: Door exit
 - type: trainer
   name: Trainer(3)
-  at:
-  - 17
-  - 19
+  at: [17, 19]
   sight: 3
   dir: down
   sprite: trainer_SUPERNERD
-  trainer:
-  - SUPERNERD
-  - Lorimer
+  trainer: [SUPERNERD, Lorimer]
   intro: 'Lorimer: Shh! No one reads the Sealed Stacks without a stamp and a Mindscape bout!'
   after: 'Lorimer: Shh. Go on, I lost. The Concordance vitrine is up the north steps.'
-  rules:
-  - setBattleRule("field", :MINDSCAPE)
+  rules: ['setBattleRule("field", :MINDSCAPE)']
 - type: sign
   name: Concordance Original Vitrine West
-  at:
-  - 16
-  - 7
+  at: [16, 7]
   post: false
-  commands:
-  - 'THE CONCORDANCE ORIGINAL (AF 1): Seventeen Plates, and who was to keep each of them.'
-  - Inked in silver on vellum that never yellows. Near the back, two leaves were razored out.
+  commands: ['THE CONCORDANCE ORIGINAL (AF 1): Seventeen Plates, and who was to keep each of them.', 'Inked in silver on vellum that never yellows. Near the back,
+      two leaves were razored out.']
 - type: sign
   name: Concordance Original Vitrine
-  at:
-  - 17
-  - 7
+  at: [17, 7]
   post: false
-  commands:
-  - 'THE CONCORDANCE ORIGINAL (AF 1): Seventeen Plates, and who was to keep each of them.'
-  - Inked in silver on vellum that never yellows. Near the back, two leaves were razored out.
+  commands: ['THE CONCORDANCE ORIGINAL (AF 1): Seventeen Plates, and who was to keep each of them.', 'Inked in silver on vellum that never yellows. Near the back,
+      two leaves were razored out.']
 - type: sign
   name: Concordance Original Vitrine East
-  at:
-  - 18
-  - 7
+  at: [18, 7]
   post: false
-  commands:
-  - 'THE CONCORDANCE ORIGINAL (AF 1): Seventeen Plates, and who was to keep each of them.'
-  - Inked in silver on vellum that never yellows. Near the back, two leaves were razored out.
+  commands: ['THE CONCORDANCE ORIGINAL (AF 1): Seventeen Plates, and who was to keep each of them.', 'Inked in silver on vellum that never yellows. Near the back,
+      two leaves were razored out.']
 - type: sign
   name: Secret Articles Plaque
-  at:
-  - 21
-  - 8
+  at: [21, 8]
   post: false
-  commands:
-  - 'SEALED ARCHIVE TABLET: ''Article XIX ("One in Keeping"): Reserved strictly to the'
-  - High Council's Desk and the Provost of Lucent. No transcript shall leave these vaults.'
+  commands: ['SEALED ARCHIVE TABLET: ''Article XIX ("One in Keeping"): Reserved strictly to the', High Council's Desk and the Provost of Lucent. No transcript shall
+      leave these vaults.']
 - type: sign
   name: Unread Shelf Plaque
-  at:
-  - 6
-  - 12
+  at: [6, 12]
   post: false
-  commands:
-  - 'THE UNREAD SHELF: ''Every volume here was catalogued backwards'
-  - so no reader could ever finish the final chapter.'
+  commands: ['THE UNREAD SHELF: ''Every volume here was catalogued backwards', so no reader could ever finish the final chapter.']
 - type: event
   name: 'Mega Stone: ALAKAZITE'
-  at:
-  - 8
-  - 12
+  at: [8, 12]
   pages:
-  - graphic:
-      sprite: Object ball
-      dir: down
+  - graphic: {sprite: Object ball, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $player && $player.badge_count >= 16\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:ALAKAZITE, \"Behind the last book nobody ever read, a stone that seems to read you.\")\n  else\n    pbReceiveItem(:ALAKAZITE)\n  end\n  if got\n    $game_self_switches[[345, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelse\n  pbMessage(_INTL(\"Behind the last uncut folio pulses a faint violet Mega Stone.\"))\n  pbMessage(_INTL(\"It resists your grasp, waiting for Lucent's Candour Badge (16 Badges).\"))\nend"
-  - cond:
-      self: A
+    - {script: "if $player && $player.badge_count >= 16\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:ALAKAZITE, \"Behind the last book nobody ever read,\
+        \ a stone that seems to read you.\")\n  else\n    pbReceiveItem(:ALAKAZITE)\n  end\n  if got\n    $game_self_switches[[345, @event_id, \"A\"]] = true\n  \
+        \  $game_map.need_refresh = true\n  end\nelse\n  pbMessage(_INTL(\"Behind the last uncut folio pulses a faint violet Mega Stone.\"))\n  pbMessage(_INTL(\"\
+        It resists your grasp, waiting for Lucent's Candour Badge (16 Badges).\"))\nend"}
+  - cond: {self: A}
     trigger: touch
     commands: []
 - type: event
   name: Vault Sinistea
-  at:
-  - 28
-  - 13
+  at: [28, 13]
   pages:
-  - graphic:
-      sprite: Followers/SINISTEA
-      dir: left
+  - graphic: {sprite: Followers/SINISTEA, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Sinistea drifts silently over an antique silver saucer,
-    - keeping watch over centuries of sealed parchment.
+    commands: ['Sinistea drifts silently over an antique silver saucer,', keeping watch over centuries of sealed parchment.]
 - type: item
   name: Item
-  at:
-  - 5
-  - 22
+  at: [5, 22]
   item: SPELLTAG
   hidden: false
 - type: item
   name: Item
-  at:
-  - 29
-  - 22
+  at: [29, 22]
   item: TWISTEDSPOON
   hidden: false
 - type: item
   name: Item
-  at:
-  - 25
-  - 12
+  at: [25, 12]
   item: EXPCANDYL
   hidden: false
 - type: item
   name: HiddenItem
-  at:
-  - 13
-  - 10
+  at: [13, 10]
   item: STARPIECE
   hidden: true
 - type: event
   name: Box c12_seq_10 plaque
-  at:
-  - 12
-  - 15
+  at: [12, 15]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box_plaque(:c12_seq_10)
+    - {script: 'pf_box_plaque(:c12_seq_10)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_box_plaque
-      dir: down
+    graphic: {sprite: pf_box_plaque, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 12
+      var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
 - type: event
   name: Box c12_seq_10 0
-  at:
-  - 14
-  - 15
+  at: [14, 15]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c12_seq_10, 0)
+    - {script: 'pf_box(:c12_seq_10, 0)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_g14_bell
-      dir: down
+    graphic: {sprite: pf_g14_bell, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 12
+      var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
 - type: event
   name: Box c12_seq_10 1
-  at:
-  - 16
-  - 15
+  at: [16, 15]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c12_seq_10, 1)
+    - {script: 'pf_box(:c12_seq_10, 1)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_g14_bell
-      dir: down
+    graphic: {sprite: pf_g14_bell, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 12
+      var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
 - type: event
   name: Box c12_seq_10 2
-  at:
-  - 18
-  - 15
+  at: [18, 15]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c12_seq_10, 2)
+    - {script: 'pf_box(:c12_seq_10, 2)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_g14_bell
-      dir: down
+    graphic: {sprite: pf_g14_bell, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 12
+      var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
 - type: event
   name: Box c12_seq_10 3
-  at:
-  - 20
-  - 15
+  at: [20, 15]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - script: pf_box(:c12_seq_10, 3)
+    - {script: 'pf_box(:c12_seq_10, 3)'}
     trigger: action
     move: fixed
-    graphic:
-      sprite: pf_g14_bell
-      dir: down
+    graphic: {sprite: pf_g14_bell, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 12
+      var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
 - type: event
   name: EW static COFAGRIGUS
-  at:
-  - 12
-  - 7
+  at: [12, 7]
   pages:
   - commands: []
     trigger: action
     move: fixed
   - commands:
-    - se: Cries/COFAGRIGUS
+    - {se: Cries/COFAGRIGUS}
     - A Cofagrigus sprawls across the sealed Athenaeum aisles, gilded shadow-arms reaching slowly for any hand bold enough to touch the spines.
-    - choices:
-      - Approach it.
-      - Leave it be.
+    - choices: [Approach it., Leave it be.]
       branches:
       - - if: '[:won, :caught].include?(pf_event_battle(:EW_C12_STATIC_2))'
           then:
-          - selfswitch:
-            - A
-            - true
+          - selfswitch: [A, true]
       - []
       cancel: 2
     trigger: action
     move: fixed
-    graphic:
-      sprite: Followers/COFAGRIGUS
-      dir: down
+    graphic: {sprite: Followers/COFAGRIGUS, dir: down}
     cond:
-      var:
-      - STORY_CHAPTER
-      - 12
+      var: [STORY_CHAPTER, 12]
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      self: A
+    cond: {self: A}
   story: event_wave
 raw: data/raw/345.npy

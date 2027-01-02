@@ -1,0 +1,9 @@
+# Who lives on map 836.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DUSCLOPS, at: [16, 5], does: flies, path: [[16, 5]], face: down, shy: 3, turns: false, why: "the attendant.  Has never had to go in after anybody.  Wouldn't know where to start"}
+- {who: REUNICLUS, at: [11, 10], does: flies, path: [[21, 10], [11, 10]], face: right, shy: 3, turns: false, why: "forty a day"}
+- {who: SIGILYPH, at: [22, 13], does: flies, path: [[9, 13], [22, 13]], face: left, shy: 3, turns: false, why: "sixty, and mentions it"}
+- {who: BANETTE, at: [18, 9], does: flies, path: [[18, 9]], face: down, shy: 3, turns: false, why: "is keeping hold of the ring"}
+- {who: GENGAR, at: [12, 8], does: flies, path: [[12, 8]], face: down, shy: 3, turns: false, why: "says it's lovely once you're in"}
+- {who: MALAMAR, at: [24, 10], does: flies, path: [[24, 10]], face: left, shy: 3, turns: false, why: "on the end of the board, looking over.  Has been since lunch"}
+- {who: BEHEEYEM, at: [6, 11], does: stands, path: [], face: right, shy: 3, turns: false, why: "is finding out how deep it is.  Has sent out for more rope"}
+- {who: HOUNDSTONE, at: [14, 16], does: stands, path: [], face: up, shy: 3, turns: false, why: "won't go out of his depth"}

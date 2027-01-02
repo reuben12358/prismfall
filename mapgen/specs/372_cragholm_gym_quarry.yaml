@@ -1406,7 +1406,7 @@ events:
   name: Boulder 1
   at: [11, 12]
   pages:
-  - graphic: {sprite: pf_g13_boulder, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     dir_fix: true
     commands:
@@ -1415,7 +1415,7 @@ events:
   name: Boulder 2
   at: [19, 12]
   pages:
-  - graphic: {sprite: pf_g13_boulder, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     dir_fix: true
     commands:
@@ -1424,7 +1424,7 @@ events:
   name: Boulder 3
   at: [16, 12]
   pages:
-  - graphic: {sprite: pf_g13_boulder, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     dir_fix: true
     commands:

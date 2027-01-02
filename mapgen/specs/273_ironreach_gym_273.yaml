@@ -165,7 +165,7 @@ events:
   - 14
   pages:
   - graphic:
-      sprite: pf_cave_boulder_L
+      sprite: Object boulder
       dir: down
     trigger: action
     dir_fix: true
@@ -180,7 +180,7 @@ events:
   - 7
   pages:
   - graphic:
-      sprite: pf_cave_boulder_L
+      sprite: Object boulder
       dir: down
     trigger: action
     dir_fix: true
@@ -195,7 +195,7 @@ events:
   - 14
   pages:
   - graphic:
-      sprite: pf_cave_boulder_L
+      sprite: Object boulder
       dir: down
     trigger: action
     dir_fix: true
@@ -290,7 +290,7 @@ events:
   - 14
   pages:
   - graphic:
-      sprite: pf_cave_boulder_L
+      sprite: Object boulder
       dir: down
     trigger: action
     dir_fix: true

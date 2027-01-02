@@ -72,7 +72,7 @@ S_TUN_BREAKER = 579  # 605 Deep Conduit Breaker toggled -> opens 604 South Condu
 
 
 def _strength_boulder_touch(name, at):
-    """Pushable desert sandstone Strength boulder (pf_cave_boulder_E) with smooth touch trigger."""
+    """Pushable desert sandstone Strength boulder (Object boulder) with smooth touch trigger."""
     b = _strength_boulder(name, at)
     b['pages'][0]['trigger'] = 'touch'
     return b

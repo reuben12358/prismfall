@@ -392,28 +392,28 @@
 633	220	The Gutterfall
 634	630	Wormwood Lea
 635	661	The Ironway Ore-Bridge
-636	624	Ossuary of Dunes Dune Grotto
+636	624	Funny Bone
 637	620	Moving Day
 638	621	The Clay Company
 639	640	The Cutters' Sump
 640	220	Leechman's Walk
 641	650	Lake Sallow
-642	641	Lake Sallow Burrow
+642	641	Stand Well Back
 643	644	The Soot Cellar
 644	640	Miasma Caverns
 645	644	Miasma Caverns B1F
-646	645	Miasma Caverns Rust Hollow
-647	641	Lake Sallow Den
+646	645	Wipe Your Feet
+647	641	The Ferry's In
 648	220	The Weeping Fen
 649	644	The Swallet
 650	240	Scaldwater
 651	650	Scaldwater Pokémon Center
 652	243	The Pyre Road
 653	640	The Coil
-654	645	Miasma Caverns Gutter Hole
-655	641	Lake Sallow Grotto
-656	661	Ironway Grotto
-657	663	Petrified Ashwood Sunken Cellar
+654	645	Best in Show
+655	641	Wants Salt
+656	661	After You
+657	663	This Year's Ring
 658	641	Lantern Isle
 659	664	The Airing Cupboard
 660	243	The Ashmarch
@@ -430,8 +430,8 @@
 671	670	Glasswake Pokémon Center
 672	260	The Long Drop
 673	670	The Wyrmtongue
-674	662	Cinderglass Barrens Dune Grotto
-675	660	Ashmarch Brand Den
+674	662	Window Seats
+675	660	Nothing to Report
 676	665	The Back Door
 677	682	The Lick
 678	681	Where It Comes Down
@@ -527,7 +527,7 @@
 772	770	Yesterday's Road
 773	360	The Vertebrae
 774	781	The Stone's Foot
-775	783	Duneholt Undersands Tomb Cut
+775	783	Where Were We
 776	780	Open Wide
 777	784	No Naked Lights
 778	781	The Skylight
@@ -539,19 +539,19 @@
 784	360	Darkglass Mine
 785	784	Darkglass Mine B1F
 786	784	The Canary
-787	783	Duneholt Undersands Sand Den
+787	783	Pending
 788	360	Stonesleep
 789	785	Crocodile Tears
 790	380	Downflame Road
 791	785	Start Small
 792	784	One More
 793	780	Every Little Helps
-794	783	Duneholt Undersands Glyph Hollow
+794	783	The Bottom Line
 795	785	Breakages
 796	781	The Shepherd's Howff
 797	784	Five Opinions
 798	780	Tools Down
-799	783	Duneholt Undersands Sunken Cellar
+799	783	The Last Drop
 800	380	The Noonless Road
 801	400	The Slag Mesa
 802	785	Nine Holes
@@ -564,42 +564,42 @@
 809	780	The Pip
 810	200	The Dry Tide
 811	400	The Smokestack Parade
-812	783	Duneholt Undersands Dune Grotto
+812	783	Breakfast for One
 813	785	Off Ground
 814	781	Under the Planks
 815	784	The Middle
-816	806	Giratina's Reverse Dusk Hole
-817	801	Slag Mesa Burrow
+816	806	How Many Does It Take
+817	801	Somebody to Look Up To
 818	805	Night Fishing
 819	804	The Tide Stair
 820	832	The Hanging Stair
 821	820	The Drownings
 822	821	Under the Drownings
-823	800	Noonless Road Mirror Den
+823	800	On Reflection
 824	822	Aurelia - Drowned Spires
 825	824	Aurelia - Air Halls
 826	825	Aurelia - Gilded Throne Vault
-827	806	Giratina's Reverse Shade Grotto
+827	806	Feeling Sleepy
 828	832	Ironbloom
-829	801	Slag Mesa Grotto
+829	801	Mind the Fire
 830	820	Midstair
 831	830	Midstair Pokémon Center
 832	400	The Brink
 833	805	Many Happy Returns
 834	804	The Third Ship
-835	800	Noonless Road Shade Grotto
-836	806	Giratina's Reverse Gloam Cut
-837	801	Slag Mesa Den
+835	800	It's Only Me
+836	806	The Deep End
+837	801	There Is a Switch
 838	821	Accord Archive
 839	805	The Last Piece
 840	850	The Blindwater
 841	440	The Gloamwood Verge
 842	804	Ready or Not
-843	800	Noonless Road Wraith Den
+843	800	And Then It Breathed
 844	840	Lightless Deep
 845	844	Lightless Deep B1F
-846	806	Giratina's Reverse Wraith Den
-847	801	Slag Mesa Fernhole
+846	806	Any Day Now
+847	801	The Job
 848	840	The Inverted Ward
 849	845	The Scarecrows
 850	440	Mothwell

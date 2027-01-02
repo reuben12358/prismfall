@@ -429,7 +429,7 @@ events:
   name: Ossuary Boulder W
   at: [5, 28]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     dir_fix: true
     commands:
@@ -440,7 +440,7 @@ events:
   name: Ossuary Boulder E
   at: [38, 28]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     dir_fix: true
     commands:
@@ -450,11 +450,11 @@ events:
 - type: rock_smash
   at: [5, 20]
   name: Cracked Sandstone W
-  sprite: pf_cave_rock_E
+  sprite: Object rock
 - type: rock_smash
   at: [38, 20]
   name: Cracked Sandstone E
-  sprite: pf_cave_rock_E
+  sprite: Object rock
 - type: item
   at: [3, 20]
   item: ULTRABALL

@@ -2,7 +2,7 @@
 # Standing about in the redrawn maps (mapgen/natural), in the real engine (dev tool, Claude 2026-12-27; PF-72).
 #   RUN=/home/claude/run_real2 DISPLAY_NUM=178 bash tools/harness/visual/intro/run_intro.sh \
 #     --capture "$PWD/tools/harness/visual/places/011_MapSightsCapture.rb" --plan sights
-# MS_SPOTS="480,46,38,2 420,30,30,2 ..." (map,x,y,direction), MS_HOUR=11 for the light. Frames: $RUN/frames/intro_sights/<map>_<x>_<y>.png; RESULT lines in demo.log.
+# MS_SPOTS="480,46,38,2 420,30,30,2 ..." (map,x,y,direction), MS_HOUR=11 for the light, MS_CHAPTER=20 for what comes later in the story. Frames: $RUN/frames/intro_sights/<map>_<x>_<y>.png; RESULT lines in demo.log.
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s == "sights"
   if ENV["MS_HOUR"]                                                       # by daylight, whatever the clock says
@@ -25,6 +25,7 @@ if ENV["DEMO_PLAN"].to_s == "sights"
       $player.name = "Wren"
       Prismfall::Reboot.act1 = true
       Input.define_singleton_method(:trigger?) { |b| false }
+      $game_variables[102] = ENV["MS_CHAPTER"].to_i if ENV["MS_CHAPTER"]       # what's only there from a chapter on
       (ENV["MS_SPOTS"] || "480,46,38,2").split.each do |s|
         map, x, y, dir = s.split(",").map(&:to_i)
         $game_temp.player_new_map_id = map
@@ -32,11 +33,13 @@ if ENV["DEMO_PLAN"].to_s == "sights"
         $game_temp.player_new_y = y
         $game_temp.player_new_direction = dir
         $scene.transfer_player(false)
+        ($game_variables[102] = ENV["MS_CHAPTER"].to_i; $game_map.need_refresh = true; $game_map.refresh) if ENV["MS_CHAPTER"]     # again: walking in sets it by the story
         $game_map.events.each_value { |e| e.erase if [3, 4].include?(e.trigger) }      # the place, not its scenes
         $game_system.map_interpreter.clear
         Graphics.transition(0)
         50.times { Graphics.update; $scene.miniupdate }
         Graphics.screenshot("#{MS_DIR}/#{map}_#{x}_#{y}.png")
+        $game_map.events.each_value { |e| log("RESULT event #{e.name} at #{e.x},#{e.y} picture #{e.character_name.inspect} dir #{e.direction} opacity #{e.opacity} erased #{e.instance_variable_get(:@erased)} V102=#{$game_variables[102]} page #{e.instance_variable_get(:@page) ? e.instance_variable_get(:@event).pages.index(e.instance_variable_get(:@page)) : nil} of #{e.instance_variable_get(:@event).pages.length}") if e.name.start_with?(ENV["MS_LOOK"]) } if ENV["MS_LOOK"]
         log("RESULT sights #{map}: on foot at #{$game_player.x},#{$game_player.y}, #{$game_map.passable?(x, y, dir) ? 'free' : 'shut in'}")
       rescue StandardError => e
         log("RESULT sights #{s}: FAIL #{e.class}: #{e.message}\n  " + (e.backtrace || []).first(6).join("\n  "))

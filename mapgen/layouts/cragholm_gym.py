@@ -305,7 +305,7 @@ def generate_gym13_sprites():
         ('pf_g13_prism.png', draw_prism),
         ('pf_g13_filter.png', draw_filter),
         ('pf_g13_beam.png', draw_beam),
-        ('pf_g13_boulder.png', draw_boulder),
+        ('Object boulder.png', draw_boulder),
     ):
         hashes[fname] = _save_charset_both(fname, _make_16x16_sheet(fn))
     print('VERIFIED 6 CUSTOM GYM 13 SPRITES (SHA256-identical both dirs):', hashes)
@@ -984,7 +984,7 @@ def _boulder_event(name, at):
         'name': name,
         'at': list(at),
         'pages': [{
-            'graphic': {'sprite': 'pf_g13_boulder', 'dir': 'down'},
+            'graphic': {'sprite': 'Object boulder', 'dir': 'down'},
             'trigger': 'action',
             'dir_fix': True,
             'commands': [{'script': 'PrismfallGym13.push_boulder(@event_id)'}],

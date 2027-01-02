@@ -1,0 +1,12 @@
+# Who lives on map 657.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SUDOWOODO, at: [14, 14], does: stands, path: [], face: down, shy: 3, why: "in the very middle.  Wasn't born then.  Just feels he belongs"}
+- {who: COALOSSAL, at: [12, 17], does: stands, path: [], face: down, shy: 3, why: "remembers it being a tree"}
+- {who: MAGCARGO, at: [19, 12], does: stands, path: [], face: left, shy: 3, why: "three hundred and something.  Had to ask its mother"}
+- {who: TURTONATOR, at: [8, 13], does: stands, path: [], face: right, shy: 3, why: "knows to the day"}
+- {who: CAMERUPT, at: [11, 25], does: stands, path: [], face: right, shy: 3, why: "says this one"}
+- {who: NUMEL, at: [12, 21], does: stands, path: [], face: down, shy: 3, why: "is her son.  Is stood on his own ring, and it's two further in than hers, and he's been told to stop looking at her"}
+- {who: DRUDDIGON, at: [20, 22], does: stands, path: [], face: left, shy: 3, why: "has lost his place"}
+- {who: SALANDIT, at: [4, 15], does: stands, path: [], face: right, shy: 3, why: "last year's.  Won't stop telling the new one what it's like"}
+- {who: HEATMOR, at: [26, 11], does: stands, path: [], face: up, shy: 3, why: "cuts it.  It's all in the tongue"}
+- {who: GOLETT, at: [25, 19], does: stands, path: [], face: down, shy: 3, why: "takes it out in the barrow"}
+- {who: SIZZLIPEDE, at: [26, 15], does: stands, path: [], face: left, shy: 3, why: "this one's his.  He's stood on it before it's finished, so nobody else can"}

@@ -117,7 +117,7 @@ T_RAIL_W, T_RAIL_M, T_RAIL_E = P1('qy_rail_w'), P1('qy_rail_m'), P1('qy_rail_e')
 T_WALL_V = P1('nr_wall_v')           # 22719, pas=0xf (seamless vertical ironstone brick divider wall!)
 T_PAL_V = P1('wr_pal_v')             # 23254, pas=0xf (seamless vertical timber spectator-gallery rail!)
 
-BOULDER_SPRITE = 'pf_cave_boulder_L'   # Verified on disk: dark Nadir ironstone Strength boulder!
+BOULDER_SPRITE = 'Object boulder'   # Verified on disk: dark Nadir ironstone Strength boulder!
 
 
 # =================================================================================================
@@ -388,7 +388,7 @@ def _build_plate_eval_ruby(map_id, plates, heavy_names, done_sw, unlock_msg, unl
 
 def _boulder_event(name, at, map_id, ropes, plates, heavy_names, done_sw=None, unlock_msg=None, unlock_flash=False,
                    bell_announce_msg=None, blocked_pts=()):
-    """Pushable iron-banded Strength boulder (pf_cave_boulder_L) strictly gated on pbStrength return value!
+    """Pushable iron-banded Strength boulder (Object boulder) strictly gated on pbStrength return value!
     Also blocks pushing onto golden rope lines OR protected doorway/warp sills (blocked_pts).
     """
     ropes_rb = _ruby_pts(ropes)

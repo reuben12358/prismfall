@@ -968,7 +968,7 @@ def build_470():
         return {
             'type': 'event', 'name': name, 'at': list(at),
             'pages': [
-                {'graphic': {'sprite': 'pf_cave_boulder_E', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+                {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                  'commands': [{'script': rb}]},
                 {'cond': {'switch': S_G18_TEACH}, 'trigger': 'touch', 'through': True, 'commands': []},
             ],
@@ -1054,7 +1054,7 @@ def build_470():
         'end'
     )
     E.append({'type': 'event', 'name': 'Heir 3-Ton Weight', 'at': [21, 16],
-              'pages': [{'graphic': {'sprite': 'pf_cave_boulder_E', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+              'pages': [{'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                          'commands': [{'script': heir_3_rb}]}]})
 
     heir_pan_rb = (
@@ -1244,7 +1244,7 @@ def build_471():
     E.append({
         'type': 'event', 'name': 'Cracked Basalt (Rock Smash)', 'at': [13, 19],
         'pages': [
-            {'graphic': {'sprite': 'pf_cave_rock_E', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+            {'graphic': {'sprite': 'Object rock', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
              'commands': [{'script': smash_rb}]},
             {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
         ],
@@ -1266,7 +1266,7 @@ def build_471():
         'end'
     )
     E.append({'type': 'event', 'name': 'Strength Counterweight Boulder', 'at': [6, 13],
-              'pages': [{'graphic': {'sprite': 'pf_cave_boulder_E', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+              'pages': [{'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                          'commands': [{'script': strength_rb}]}]})
 
     # Stage 3: Rock Climb Cliff between (14, 12) and (14, 9) — uses canonical pbRockClimb(3) + iron-rung handhold!
@@ -1777,7 +1777,7 @@ def build_473():
             )
             return {
                 'type': 'event', 'name': f'Hoard Pile ({w}-Ton)', 'at': list(at),
-                'pages': [{'graphic': {'sprite': 'pf_cave_boulder_E', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+                'pages': [{'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                            'commands': [{'script': rb}]}],
             }
 

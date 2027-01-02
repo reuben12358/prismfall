@@ -1,0 +1,6 @@
+# Who lives on map 775.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: COFAGRIGUS, at: [10, 16], does: flies, path: [[10, 16]], face: right, shy: 3, turns: false, why: "had just got to the point.  Would like it to be known that he had just got to the point"}
+- {who: RUNERIGUS, at: [20, 16], does: flies, path: [[20, 16]], face: left, shy: 3, turns: false, why: "thinks it was about a goat"}
+- {who: CARBINK, at: [15, 15], does: flies, path: [[15, 15]], face: down, shy: 3, turns: false, why: "does the candles.  Was in the middle of the table, and is still exactly where it was, and hasn't looked down"}
+- {who: DUGTRIO, at: [15, 20], does: stands, path: [], face: up, shy: 3, why: "have come to see the hole.  Square, they notice"}
+- {who: GOLURK, at: [19, 25], does: stands, path: [], face: left, shy: 3, why: "was sent to find out who did it.  Has found out.  Doesn't like to say how big it is"}

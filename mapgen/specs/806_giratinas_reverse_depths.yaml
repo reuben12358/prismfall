@@ -3690,7 +3690,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_rock_L, dir: down, opacity: 0}
+    graphic: {sprite: Object rock, dir: down, opacity: 0}
     cond:
       var: [RB_CH14_STEP, 2]
     through: true
@@ -3710,7 +3710,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_rock_L, dir: down, opacity: 0}
+    graphic: {sprite: Object rock, dir: down, opacity: 0}
     cond:
       var: [RB_CH14_STEP, 2]
     through: true
@@ -3730,7 +3730,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_rock_L, dir: down, opacity: 0}
+    graphic: {sprite: Object rock, dir: down, opacity: 0}
     cond:
       var: [RB_CH14_STEP, 2]
     through: true
@@ -3750,7 +3750,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_rock_L, dir: down, opacity: 0}
+    graphic: {sprite: Object rock, dir: down, opacity: 0}
     cond:
       var: [RB_CH14_STEP, 2]
     through: true

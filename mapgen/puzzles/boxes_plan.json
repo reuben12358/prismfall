@@ -41,7 +41,7 @@
     ],
     "moves": 3
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -69,12 +69,12 @@
     "solved_plaque": "The Saltmere Sea-Cave Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Saltmere Sea-Cave Lamps: 4 lantern-cocoons, wired so that touching one switches it and the ones beside it, and the two ends count as neighbours.",
+     "The Saltmere Sea-Cave Lamps: 4 leaf-lamps, wired so that touching one switches it and the ones beside it, and the two ends count as neighbours.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 4: {2}",
+    "device": "Leaf-lamp {1} of 4: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C01_TOG_1",
    "mon_species": "DUDUNSPARCE",
@@ -222,7 +222,7 @@
     ],
     "moves": 3
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -250,12 +250,12 @@
     "solved_plaque": "The Grey Saltings Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Grey Saltings Lamps: 4 lantern-cocoons, wired so that touching one switches it and the ones beside it.",
+     "The Grey Saltings Lamps: 4 leaf-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 4: {2}",
+    "device": "Leaf-lamp {1} of 4: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C02_TOG_1",
    "mon_species": "WYRDEER",
@@ -498,7 +498,7 @@
     ],
     "moves": 3
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -526,12 +526,12 @@
     "solved_plaque": "The Rimewood Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Rimewood Lamps: 4 lantern-cocoons, wired so that touching one switches it and the ones beside it.",
+     "The Rimewood Lamps: 4 leaf-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 4: {2}",
+    "device": "Leaf-lamp {1} of 4: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C03_TOG_1",
    "mon_species": "ANORITH",
@@ -700,7 +700,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -732,12 +732,12 @@
     "solved_plaque": "The Sluiceworks Turbine Hall Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Sluiceworks Turbine Hall Lamps: 5 lantern-cocoons, wired so that touching one switches it and the ones beside it, and the two ends count as neighbours.",
+     "The Sluiceworks Turbine Hall Lamps: 5 leaf-lamps, wired so that touching one switches it and the ones beside it, and the two ends count as neighbours.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 5: {2}",
+    "device": "Leaf-lamp {1} of 5: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C04_TOG_1",
    "mon_species": "LEDYBA",
@@ -975,7 +975,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_lamp_amber",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -1276,7 +1276,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_lamp_amber",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -1620,7 +1620,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_g14_bell",
+   "sprite": "pf_lamp_violet",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -2049,7 +2049,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -2268,7 +2268,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -2300,12 +2300,12 @@
     "solved_plaque": "The Scaldwater Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Scaldwater Lamps: 5 lantern-cocoons, wired so that touching one switches it and the ones beside it, and the two ends count as neighbours.",
+     "The Scaldwater Lamps: 5 leaf-lamps, wired so that touching one switches it and the ones beside it, and the two ends count as neighbours.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 5: {2}",
+    "device": "Leaf-lamp {1} of 5: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "reward": {
     "items": [
@@ -2708,7 +2708,7 @@
     ],
     "moves": 6
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -2926,7 +2926,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_g14_bell",
+   "sprite": "pf_lamp_violet",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -3263,7 +3263,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_g14_bell",
+   "sprite": "pf_lamp_violet",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -3669,7 +3669,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -3879,7 +3879,7 @@
     ],
     "moves": 4
    },
-   "sprite": "pf_suncourt_lamp",
+   "sprite": "pf_lamp_ember",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -3911,12 +3911,12 @@
     "solved_plaque": "The Cinderhorn Caldera Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Cinderhorn Caldera Lamps: 5 braziers, wired so that touching one switches it and the ones beside it, and the two ends count as neighbours.",
+     "The Cinderhorn Caldera Lamps: 5 ember-lamps, wired so that touching one switches it and the ones beside it, and the two ends count as neighbours.",
      "Light them all."
     ],
-    "device": "Brazier {1} of 5: {2}",
+    "device": "Ember-lamp {1} of 5: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the braziers burns at once, and something clicks open."
+    "win": "Every one of the ember-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C08_TOG_8",
    "mon_species": "STUFFUL",
@@ -4086,7 +4086,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -4122,12 +4122,12 @@
     "solved_plaque": "The Verdance Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Verdance Lamps: 6 lantern-cocoons, wired so that touching one switches it and the ones beside it.",
+     "The Verdance Lamps: 6 leaf-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 6: {2}",
+    "device": "Leaf-lamp {1} of 6: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C09_TOG_1",
    "mon_species": "DIPPLIN",
@@ -4523,7 +4523,7 @@
     ],
     "moves": 6
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -4741,7 +4741,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -4777,12 +4777,12 @@
     "solved_plaque": "The Hollow Sanctuary Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Hollow Sanctuary Lamps: 6 lantern-cocoons, wired so that touching one switches it and the ones beside it.",
+     "The Hollow Sanctuary Lamps: 6 leaf-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 6: {2}",
+    "device": "Leaf-lamp {1} of 6: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "reward": {
     "items": [
@@ -4949,7 +4949,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -4985,12 +4985,12 @@
     "solved_plaque": "The Gossamer Heartwood Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Gossamer Heartwood Lamps: 6 lantern-cocoons, wired so that touching one switches it and the ones beside it.",
+     "The Gossamer Heartwood Lamps: 6 leaf-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 6: {2}",
+    "device": "Leaf-lamp {1} of 6: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C10_TOG_1",
    "mon_species": "NATU",
@@ -5397,7 +5397,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -5617,7 +5617,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_lamp_rune",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -6043,7 +6043,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -6148,7 +6148,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -6184,12 +6184,12 @@
     "solved_plaque": "The Antumbra Threshold Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Antumbra Threshold Lamps: 6 lantern-cocoons, wired so that touching one switches it and the ones beside it.",
+     "The Antumbra Threshold Lamps: 6 leaf-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 6: {2}",
+    "device": "Leaf-lamp {1} of 6: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C12_TOG_1",
    "mon_species": "AIPOM",
@@ -6578,7 +6578,7 @@
     ],
     "moves": 6
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -6793,7 +6793,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -6829,12 +6829,12 @@
     "solved_plaque": "The Glassmere Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Glassmere Lamps: 6 lantern-cocoons, wired so that touching one switches it and the ones beside it.",
+     "The Glassmere Lamps: 6 leaf-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 6: {2}",
+    "device": "Leaf-lamp {1} of 6: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C12_TOG_8",
    "mon_species": "GRUBBIN",
@@ -7100,7 +7100,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_veil_shrine",
+   "sprite": "pf_lamp_mirror",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -7535,7 +7535,7 @@
     ],
     "moves": 6
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -7769,7 +7769,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_veil_shrine",
+   "sprite": "pf_lamp_mirror",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -8219,7 +8219,7 @@
     ],
     "moves": 6
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -8461,7 +8461,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_lamp_amber",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -8704,7 +8704,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_veil_shrine",
+   "sprite": "pf_lamp_mirror",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -9168,7 +9168,7 @@
     ],
     "moves": 6
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -9411,7 +9411,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_veil_shrine",
+   "sprite": "pf_lamp_mirror",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -9540,7 +9540,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_g14_bell",
+   "sprite": "pf_lamp_violet",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -10001,7 +10001,7 @@
     ],
     "moves": 7
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -10252,7 +10252,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -10292,12 +10292,12 @@
     "solved_plaque": "The Blindwater Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Blindwater Lamps: 7 lantern-cocoons, wired so that touching one switches it and the ones beside it.",
+     "The Blindwater Lamps: 7 leaf-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 7: {2}",
+    "device": "Leaf-lamp {1} of 7: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C17_TOG_1",
    "mon_species": "LARVESTA",
@@ -10709,7 +10709,7 @@
     ],
     "moves": 6
    },
-   "sprite": "pf_box_pedestal",
+   "sprite": "pf_box_lever",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -10950,7 +10950,7 @@
     ],
     "moves": 5
    },
-   "sprite": "pf_lantern_cocoon",
+   "sprite": "pf_lamp_green",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -10990,12 +10990,12 @@
     "solved_plaque": "The Gloaming Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Gloaming Lamps: 7 lantern-cocoons, wired so that touching one switches it and the ones beside it.",
+     "The Gloaming Lamps: 7 leaf-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Lantern-cocoon {1} of 7: {2}",
+    "device": "Leaf-lamp {1} of 7: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the lantern-cocoons burns at once, and something clicks open."
+    "win": "Every one of the leaf-lamps burns at once, and something clicks open."
    },
    "reward": {
     "items": [
@@ -11267,7 +11267,7 @@
     ],
     "moves": 6
    },
-   "sprite": "pf_suncourt_lamp",
+   "sprite": "pf_lamp_ember",
    "plaque_sprite": "pf_box_plaque",
    "cells": [
     [
@@ -11307,12 +11307,12 @@
     "solved_plaque": "The Wyrmrest Lamps has given up its prize.",
     "solved_device": "It is quiet now. The puzzle is solved.",
     "plaque": [
-     "The Wyrmrest Lamps: 7 braziers, wired so that touching one switches it and the ones beside it.",
+     "The Wyrmrest Lamps: 7 ember-lamps, wired so that touching one switches it and the ones beside it.",
      "Light them all."
     ],
-    "device": "Brazier {1} of 7: {2}",
+    "device": "Ember-lamp {1} of 7: {2}",
     "ask": "Touch it?",
-    "win": "Every one of the braziers burns at once, and something clicks open."
+    "win": "Every one of the ember-lamps burns at once, and something clicks open."
    },
    "mon": "BOX_C18_TOG_1",
    "mon_species": "MACHOP",

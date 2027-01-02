@@ -1,0 +1,571 @@
+{
+ "pf_box_plaque": {
+  "what": "a stone tablet on a foot; candles round it once the puzzle is solved",
+  "frame": [
+   48,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "tg",
+     33,
+     8,
+     15,
+     23,
+     0
+    ]
+   ],
+   [
+    [
+     "tg",
+     7,
+     67,
+     20,
+     29,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_box_statue": {
+  "what": "a stone bust on a carved block",
+  "frame": [
+   48,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "tg",
+     112,
+     275,
+     17,
+     28,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_box_dial": {
+  "what": "a stone post with a gem on it, one colour for each thing it can say",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "tg",
+     112,
+     248,
+     16,
+     24,
+     0
+    ],
+    [
+     "tg",
+     147,
+     357,
+     10,
+     7,
+     36
+    ]
+   ],
+   [
+    [
+     "tg",
+     112,
+     248,
+     16,
+     24,
+     0
+    ],
+    [
+     "tg",
+     164,
+     357,
+     8,
+     8,
+     36
+    ]
+   ],
+   [
+    [
+     "tg",
+     112,
+     248,
+     16,
+     24,
+     0
+    ],
+    [
+     "tg",
+     164,
+     340,
+     8,
+     8,
+     36
+    ]
+   ],
+   [
+    [
+     "tg",
+     112,
+     248,
+     16,
+     24,
+     0
+    ],
+    [
+     "tg",
+     180,
+     341,
+     8,
+     8,
+     36
+    ]
+   ]
+  ]
+ },
+ "pf_veil_shrine": {
+  "what": "a small roofed shrine",
+  "frame": [
+   48,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "tg",
+     102,
+     34,
+     21,
+     30,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_road_plate": {
+  "what": "a loose slab",
+  "frame": [
+   32,
+   32
+  ],
+  "rows": [
+   [
+    [
+     "tg",
+     97,
+     224,
+     15,
+     16,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_road_gate_stone": {
+  "what": "a standing stone in the way",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "tg",
+     129,
+     1,
+     15,
+     29,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_lamp_green": {
+  "what": "a prism crystal, grey, and green when it is lit",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     128,
+     160,
+     32,
+     64,
+     0
+    ]
+   ],
+   [
+    [
+     "jc",
+     192,
+     16,
+     32,
+     48,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_lamp_amber": {
+  "what": "a prism crystal, grey, and yellow when it is lit",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     128,
+     160,
+     32,
+     64,
+     0
+    ]
+   ],
+   [
+    [
+     "jc",
+     160,
+     16,
+     32,
+     48,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_lamp_violet": {
+  "what": "a prism crystal, grey, and purple when it is lit",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     128,
+     160,
+     32,
+     64,
+     0
+    ]
+   ],
+   [
+    [
+     "jc",
+     32,
+     16,
+     32,
+     48,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_lamp_ember": {
+  "what": "a prism crystal, grey, and red when it is lit",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     128,
+     160,
+     32,
+     64,
+     0
+    ]
+   ],
+   [
+    [
+     "jc",
+     96,
+     16,
+     32,
+     48,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_lamp_rune": {
+  "what": "a prism crystal, grey, and blue when it is lit",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     128,
+     160,
+     32,
+     64,
+     0
+    ]
+   ],
+   [
+    [
+     "jc",
+     0,
+     16,
+     32,
+     48,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_lamp_mirror": {
+  "what": "a prism crystal, grey, and pink when it is lit",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     128,
+     160,
+     32,
+     64,
+     0
+    ]
+   ],
+   [
+    [
+     "jc",
+     64,
+     16,
+     32,
+     48,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_road_lantern_off": {
+  "what": "a prism crystal that is out",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     128,
+     160,
+     32,
+     64,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_road_lantern_lit": {
+  "what": "a prism crystal that is lit",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     160,
+     16,
+     32,
+     48,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_road_gate_blue_shut": {
+  "what": "a tall blue crystal in the way",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     0,
+     64,
+     32,
+     64,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_road_gate_blue_open": {
+  "what": "the same, sunk to its points",
+  "frame": [
+   32,
+   32
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     0,
+     128,
+     32,
+     32,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_road_gate_red_shut": {
+  "what": "a tall red crystal in the way",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     96,
+     64,
+     32,
+     64,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_road_gate_red_open": {
+  "what": "the same, sunk to its points",
+  "frame": [
+   32,
+   32
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     96,
+     128,
+     32,
+     32,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_road_crate": {
+  "what": "a wooden crate",
+  "frame": [
+   32,
+   32
+  ],
+  "rows": [
+   [
+    [
+     "tq",
+     2,
+     160,
+     13,
+     16,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_sweetrot_cot": {
+  "what": "a hospital bed, made",
+  "frame": [
+   64,
+   80
+  ],
+  "rows": [
+   [
+    [
+     "research/reference_images/assets/da_aveontrainer/Hospital Tileset.png",
+     102,
+     28,
+     50,
+     68,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_wenlow_bed": {
+  "what": "a hospital bed, made",
+  "frame": [
+   64,
+   80
+  ],
+  "rows": [
+   [
+    [
+     "research/reference_images/assets/da_aveontrainer/Hospital Tileset.png",
+     102,
+     28,
+     50,
+     68,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_minecart": {
+  "what": "a mine cart",
+  "frame": [
+   48,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "rj",
+     78,
+     1324,
+     36,
+     52,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_neutrality_notice": {
+  "what": "a stone notice on a post",
+  "frame": [
+   48,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "tg",
+     86,
+     242,
+     19,
+     28,
+     0
+    ]
+   ]
+  ]
+ }
+}

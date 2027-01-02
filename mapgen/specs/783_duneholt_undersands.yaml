@@ -218,7 +218,7 @@ events:
   name: Magma Seal Boulder Gate A 34
   at: [32, 34]
   pages:
-  - graphic: {sprite: pf_cave_boulder_S, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands: [Fused magma-sandstone boulders choke the iron catwalk! Attune the West Telluric Unown Obelisk in the western gallery to drop the seal.]
@@ -234,7 +234,7 @@ events:
   name: Magma Seal Boulder Gate A 35
   at: [32, 35]
   pages:
-  - graphic: {sprite: pf_cave_boulder_S, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands: [Fused magma-sandstone boulders choke the iron catwalk! Attune the West Telluric Unown Obelisk in the western gallery to drop the seal.]
@@ -250,7 +250,7 @@ events:
   name: Magma Seal Boulder Gate A 36
   at: [32, 36]
   pages:
-  - graphic: {sprite: pf_cave_boulder_S, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands: [Fused magma-sandstone boulders choke the iron catwalk! Attune the West Telluric Unown Obelisk in the western gallery to drop the seal.]

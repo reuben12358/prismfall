@@ -1,0 +1,9 @@
+# Who lives on map 827.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HYPNO, at: [18, 11], does: stands, path: [], face: down, shy: 3, turns: false, why: "says you're feeling sleepy.  Has been saying it since he was"}
+- {who: GOTHITELLE, at: [7, 11], does: stands, path: [], face: right, shy: 3, turns: false, why: "stars, hundreds of them"}
+- {who: MALAMAR, at: [17, 6], does: stands, path: [], face: down, shy: 3, turns: false, why: "lights, all down the front.  They've never gone out"}
+- {who: BEHEEYEM, at: [27, 12], does: stands, path: [], face: left, shy: 3, turns: false, why: "three colours, over and over"}
+- {who: REUNICLUS, at: [15, 18], does: stands, path: [], face: up, shy: 3, turns: false, why: "only meant to watch"}
+- {who: SIGILYPH, at: [12, 4], does: flies, path: [[25, 4], [29, 8], [30, 14], [25, 20], [18, 20], [25, 20], [30, 14], [29, 8], [25, 4]], face: right, shy: 3, turns: false, why: "only put his head round the door"}
+- {who: HOUNDSTONE, at: [11, 14], does: sleeps, path: [], face: right, shy: 3, why: "lay down"}
+- {who: GENGAR, at: [24, 18], does: stands, path: [], face: down, shy: 3, turns: false, why: "came in to laugh.  Thinks he's a Torchic"}

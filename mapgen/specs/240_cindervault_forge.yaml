@@ -342,8 +342,8 @@ events:
   - graphic: {sprite: trainer_LASS, dir: right}
     trigger: action
     move: fixed
-    commands: ['Forte: I''m Forte—of the Travelling Choir! And that''s Bellows, if he''d stop trying to chew the brazier!', 'Forte: The Crucible won''t hear a Choir orphan
-        without a second to stand for her. I''m louder than every bell on this mountain, and I''m NOT sorry!']
+    commands: ['Forte: I''m Forte—of the Travelling Choir! And that''s Bellows, if he''d stop trying to chew the brazier!', 'Forte: The Crucible won''t hear a Choir
+        orphan without a second to stand for her. I''m louder than every bell on this mountain, and I''m NOT sorry!']
 - type: event
   name: Terrace Smith
   at: [26, 33]

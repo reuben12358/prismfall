@@ -1,0 +1,9 @@
+# Who lives on map 655.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BALTOY, at: [17, 8], does: flies, path: [[16, 8], [17, 8], [18, 8]], face: down, shy: 3, why: "stirring.  It's his stone.  Says it's nearly there"}
+- {who: BUNEARY, at: [4, 15], does: stands, path: [], face: right, shy: 3, why: "had an onion"}
+- {who: SANDSHREW, at: [5, 21], does: stands, path: [], face: right, shy: 3, why: "brought the sack"}
+- {who: SANDSHREW, at: [7, 23], does: stands, path: [], face: up, shy: 3, why: "doesn't know what's in the sack"}
+- {who: NUMEL, at: [26, 15], does: stands, path: [], face: left, shy: 3, why: "has got a turnip he was saving"}
+- {who: PANSEAR, at: [12, 23], does: stands, path: [], face: up, shy: 3, why: "the taster.  Has had eleven goes at being sure"}
+- {who: CAPSAKID, at: [18, 23], does: stands, path: [], face: up, shy: 3, why: "was told he was needed for the soup.  Has come in his best"}
+- {who: GRIMER, at: [24, 23], does: stands, path: [], face: right, shy: 3, turns: false, why: "only wanted to help.  They've had to have a word with him"}

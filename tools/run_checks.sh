@@ -96,6 +96,7 @@ check road_rooms             300 "[1-9][0-9]* failure" "$PY" -I tools/audit/road
 check map_ways               900 "^map_ways: FAIL" "$PY" -I tools/audit/map_ways.py
 check map_strips             900 "^map_strips: FAIL" "$PY" -I tools/audit/map_strips.py                 # the squares that start a scene still reach from wall to wall
 check built_tables           60 "^built_tables: FAIL" "$PY" -I tools/audit/built_tables.py            # names, tints and fogs in the built tables are the specs', and every place has its plate
+check real_chars             60 "^real_chars: FAIL" "$PY" -I tools/art/real_chars.py --check              # the levers, lamps and tablets of the puzzles are what is on the artists' sheets
 # side content per chapter against Reborn / Rejuvenation (design/CONTENT_BY_CHAPTER.md): never below what we had
 check optional_areas         300 "[1-9][0-9]* failure" "$PY" -I tools/audit/optional_areas.py
 check content_by_chapter     900 "^BELOW BASELINE" env PRISM_RUN_DIR="$RUN_DIR" "$PY" -I tools/audit/content_by_chapter.py --check
@@ -141,7 +142,7 @@ record script_lines_in_game INFO "$(timeout 240 "$PY" -I tools/script_sync.py 2>
 
 if [ $STATIC = 0 ]; then
   echo "== headless suites ($RUN_DIR)"
-  SUITES="base_sync all break_guards bag_cap shedinja walls boss_ai mega kestrel_k5 ruin_route ruin_rules tipping_point who_you_become nameplate roads new_story_reach new_story_text festival_web every_scene drowned_faces gift_costs ruin_patrols ruin_returns seventeen_plates altar_floor finale_bosses boss_ko boss_moments warden_sigils boss_wave familiar_faces early_faces bob cap_lock dojo_mentor sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest glass_horizon spire pavilion items move_hints battle_info map_life map_edges breath side_caves place_plates trainers"
+  SUITES="base_sync all break_guards bag_cap shedinja walls boss_ai mega kestrel_k5 ruin_route ruin_rules tipping_point who_you_become nameplate roads new_story_reach new_story_text festival_web every_scene drowned_faces gift_costs ruin_patrols ruin_returns seventeen_plates altar_floor finale_bosses boss_ko boss_moments warden_sigils boss_wave familiar_faces early_faces bob cap_lock dojo_mentor sakuga velmora_forms relics prism_arena starlight chess_board deep_earth streets glitch mirror_arena eclipse_finalis swamp field_combos field_trainers glass_dunes war_legends weather_cells story_hooks trials beauty_contest glass_horizon spire pavilion items move_hints battle_info map_life map_edges breath side_caves place_plates box_looks trainers"
   if [ ! -d "$RUN_DIR/Data/Scripts" ] && [ ! -f "$RUN_DIR/Data/Scripts.rxdata" ]; then
     for s in $SUITES; do record "run_$s" SKIP "no engine test folder at $RUN_DIR (set PRISM_RUN_DIR)"; done
   else

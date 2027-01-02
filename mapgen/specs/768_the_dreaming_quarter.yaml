@@ -165,7 +165,7 @@ events:
     - {script: 'pf_box(:c13_tog_1, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic: {sprite: pf_lamp_mirror, dir: down}
     cond:
       var: [STORY_CHAPTER, 13]
   story: puzzle_boxes
@@ -180,7 +180,7 @@ events:
     - {script: 'pf_box(:c13_tog_1, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic: {sprite: pf_lamp_mirror, dir: down}
     cond:
       var: [STORY_CHAPTER, 13]
   story: puzzle_boxes
@@ -195,7 +195,7 @@ events:
     - {script: 'pf_box(:c13_tog_1, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic: {sprite: pf_lamp_mirror, dir: down}
     cond:
       var: [STORY_CHAPTER, 13]
   story: puzzle_boxes
@@ -210,7 +210,7 @@ events:
     - {script: 'pf_box(:c13_tog_1, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic: {sprite: pf_lamp_mirror, dir: down}
     cond:
       var: [STORY_CHAPTER, 13]
   story: puzzle_boxes
@@ -225,7 +225,7 @@ events:
     - {script: 'pf_box(:c13_tog_1, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic: {sprite: pf_lamp_mirror, dir: down}
     cond:
       var: [STORY_CHAPTER, 13]
   story: puzzle_boxes
@@ -240,7 +240,7 @@ events:
     - {script: 'pf_box(:c13_tog_1, 5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic: {sprite: pf_lamp_mirror, dir: down}
     cond:
       var: [STORY_CHAPTER, 13]
   story: puzzle_boxes
@@ -255,7 +255,7 @@ events:
     - {script: 'pf_box(:c13_tog_1, 6)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_veil_shrine, dir: down}
+    graphic: {sprite: pf_lamp_mirror, dir: down}
     cond:
       var: [STORY_CHAPTER, 13]
   story: puzzle_boxes

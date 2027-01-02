@@ -5483,7 +5483,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_rock_L, dir: down, opacity: 0}
+    graphic: {sprite: Object rock, dir: down, opacity: 0}
     cond:
       var: [RB_CH12_STEP, 1]
     through: true
@@ -5503,7 +5503,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_boulder_L, dir: down, opacity: 0}
+    graphic: {sprite: Object boulder, dir: down, opacity: 0}
     cond:
       var: [RB_CH12_STEP, 1]
     through: true
@@ -5523,7 +5523,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_rock_L, dir: down, opacity: 0}
+    graphic: {sprite: Object rock, dir: down, opacity: 0}
     cond:
       var: [RB_CH12_STEP, 1]
     through: true

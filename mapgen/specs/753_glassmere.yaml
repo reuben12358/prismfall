@@ -73,8 +73,8 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 742\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y\
           \ = 22\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Mere-Watch Lanterner: The Mirror Mere west of Glassmere froze solid in midsummer — Lento of the Choir of Glass won''t leave the ice. Read Lector Saffi''s pool east
-        first!'
+      - 'Mere-Watch Lanterner: The Mirror Mere west of Glassmere froze solid in midsummer — Lento of the Choir of Glass won''t leave the ice. Read Lector Saffi''s
+        pool east first!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Trail to Mirror Mere 2
@@ -88,8 +88,8 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 742\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y\
           \ = 22\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Mere-Watch Lanterner: The Mirror Mere west of Glassmere froze solid in midsummer — Lento of the Choir of Glass won''t leave the ice. Read Lector Saffi''s pool east
-        first!'
+      - 'Mere-Watch Lanterner: The Mirror Mere west of Glassmere froze solid in midsummer — Lento of the Choir of Glass won''t leave the ice. Read Lector Saffi''s
+        pool east first!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Trail to Mirror Mere 3
@@ -103,8 +103,8 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 742\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y\
           \ = 22\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Mere-Watch Lanterner: The Mirror Mere west of Glassmere froze solid in midsummer — Lento of the Choir of Glass won''t leave the ice. Read Lector Saffi''s pool east
-        first!'
+      - 'Mere-Watch Lanterner: The Mirror Mere west of Glassmere froze solid in midsummer — Lento of the Choir of Glass won''t leave the ice. Read Lector Saffi''s
+        pool east first!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Trail to Mirror Mere 4
@@ -118,8 +118,8 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 742\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y\
           \ = 22\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Mere-Watch Lanterner: The Mirror Mere west of Glassmere froze solid in midsummer — Lento of the Choir of Glass won''t leave the ice. Read Lector Saffi''s pool east
-        first!'
+      - 'Mere-Watch Lanterner: The Mirror Mere west of Glassmere froze solid in midsummer — Lento of the Choir of Glass won''t leave the ice. Read Lector Saffi''s
+        pool east first!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Lector Saffi Ivarne
@@ -310,7 +310,7 @@ events:
     - {script: 'pf_box(:c12_tog_8, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -325,7 +325,7 @@ events:
     - {script: 'pf_box(:c12_tog_8, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -340,7 +340,7 @@ events:
     - {script: 'pf_box(:c12_tog_8, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -355,7 +355,7 @@ events:
     - {script: 'pf_box(:c12_tog_8, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -370,7 +370,7 @@ events:
     - {script: 'pf_box(:c12_tog_8, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes
@@ -385,7 +385,7 @@ events:
     - {script: 'pf_box(:c12_tog_8, 5)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 12]
   story: puzzle_boxes

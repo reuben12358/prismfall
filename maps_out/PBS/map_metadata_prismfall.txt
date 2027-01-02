@@ -2437,8 +2437,8 @@ MapPosition = 0,19,8
 BattleBack = mountain
 SnapEdges = true
 #-------------------------------
-[636]   # Ossuary of Dunes Dune Grotto
-Name = Ossuary of Dunes Dune Grotto
+[636]   # Funny Bone
+Name = Funny Bone
 Outdoor = false
 ShowArea = true
 BattleBack = rocky
@@ -2481,8 +2481,8 @@ Bicycle = true
 MapPosition = 0,22,10
 BattleBack = water
 #-------------------------------
-[642]   # Lake Sallow Burrow
-Name = Lake Sallow Burrow
+[642]   # Stand Well Back
+Name = Stand Well Back
 Outdoor = false
 ShowArea = true
 BattleBack = cave
@@ -2511,15 +2511,15 @@ Bicycle = false
 MapPosition = 0,22,13
 BattleBack = cave1
 #-------------------------------
-[646]   # Miasma Caverns Rust Hollow
-Name = Miasma Caverns Rust Hollow
+[646]   # Wipe Your Feet
+Name = Wipe Your Feet
 Outdoor = false
 ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[647]   # Lake Sallow Den
-Name = Lake Sallow Den
+[647]   # The Ferry's In
+Name = The Ferry's In
 Outdoor = false
 ShowArea = true
 BattleBack = cave
@@ -2569,29 +2569,29 @@ ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[654]   # Miasma Caverns Gutter Hole
-Name = Miasma Caverns Gutter Hole
+[654]   # Best in Show
+Name = Best in Show
 Outdoor = false
 ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[655]   # Lake Sallow Grotto
-Name = Lake Sallow Grotto
+[655]   # Wants Salt
+Name = Wants Salt
 Outdoor = false
 ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[656]   # Ironway Grotto
-Name = Ironway Grotto
+[656]   # After You
+Name = After You
 Outdoor = false
 ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[657]   # Petrified Ashwood Sunken Cellar
-Name = Petrified Ashwood Sunken Cellar
+[657]   # This Year's Ring
+Name = This Year's Ring
 Outdoor = false
 ShowArea = true
 BattleBack = rocky
@@ -2719,15 +2719,15 @@ Bicycle = true
 MapPosition = 0,24,3
 BattleBack = volcano
 #-------------------------------
-[674]   # Cinderglass Barrens Dune Grotto
-Name = Cinderglass Barrens Dune Grotto
+[674]   # Window Seats
+Name = Window Seats
 Outdoor = false
 ShowArea = true
 BattleBack = rocky
 SnapEdges = true
 #-------------------------------
-[675]   # Ashmarch Brand Den
-Name = Ashmarch Brand Den
+[675]   # Nothing to Report
+Name = Nothing to Report
 Outdoor = false
 ShowArea = true
 BattleBack = cave
@@ -3440,8 +3440,8 @@ ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[775]   # Duneholt Undersands Tomb Cut
-Name = Duneholt Undersands Tomb Cut
+[775]   # Where Were We
+Name = Where Were We
 Outdoor = false
 ShowArea = true
 BattleBack = rocky
@@ -3529,8 +3529,8 @@ ShowArea = true
 BattleBack = rocky
 SnapEdges = true
 #-------------------------------
-[787]   # Duneholt Undersands Sand Den
-Name = Duneholt Undersands Sand Den
+[787]   # Pending
+Name = Pending
 Outdoor = false
 ShowArea = true
 BattleBack = rocky
@@ -3580,8 +3580,8 @@ ShowArea = true
 BattleBack = rocky
 SnapEdges = true
 #-------------------------------
-[794]   # Duneholt Undersands Glyph Hollow
-Name = Duneholt Undersands Glyph Hollow
+[794]   # The Bottom Line
+Name = The Bottom Line
 Outdoor = false
 ShowArea = true
 BattleBack = rocky
@@ -3615,8 +3615,8 @@ ShowArea = true
 BattleBack = rocky
 SnapEdges = true
 #-------------------------------
-[799]   # Duneholt Undersands Sunken Cellar
-Name = Duneholt Undersands Sunken Cellar
+[799]   # The Last Drop
+Name = The Last Drop
 Outdoor = false
 ShowArea = true
 BattleBack = rocky
@@ -3709,8 +3709,8 @@ Bicycle = true
 MapPosition = 0,20,14
 BattleBack = city
 #-------------------------------
-[812]   # Duneholt Undersands Dune Grotto
-Name = Duneholt Undersands Dune Grotto
+[812]   # Breakfast for One
+Name = Breakfast for One
 Outdoor = false
 ShowArea = true
 BattleBack = rocky
@@ -3737,15 +3737,15 @@ ShowArea = true
 BattleBack = rocky
 SnapEdges = true
 #-------------------------------
-[816]   # Giratina's Reverse Dusk Hole
-Name = Giratina's Reverse Dusk Hole
+[816]   # How Many Does It Take
+Name = How Many Does It Take
 Outdoor = false
 ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[817]   # Slag Mesa Burrow
-Name = Slag Mesa Burrow
+[817]   # Somebody to Look Up To
+Name = Somebody to Look Up To
 Outdoor = false
 ShowArea = true
 BattleBack = cave
@@ -3785,8 +3785,8 @@ ShowArea = true
 Underwater = true
 MapPosition = 0,17,19
 #-------------------------------
-[823]   # Noonless Road Mirror Den
-Name = Noonless Road Mirror Den
+[823]   # On Reflection
+Name = On Reflection
 Outdoor = false
 ShowArea = true
 BattleBack = cave
@@ -3808,8 +3808,8 @@ Name = Aurelia - Gilded Throne Vault
 ShowArea = true
 MapPosition = 0,16,19
 #-------------------------------
-[827]   # Giratina's Reverse Shade Grotto
-Name = Giratina's Reverse Shade Grotto
+[827]   # Feeling Sleepy
+Name = Feeling Sleepy
 Outdoor = false
 ShowArea = true
 BattleBack = cave
@@ -3821,8 +3821,8 @@ ShowArea = true
 Outdoor = true
 MapPosition = 0,21,16
 #-------------------------------
-[829]   # Slag Mesa Grotto
-Name = Slag Mesa Grotto
+[829]   # Mind the Fire
+Name = Mind the Fire
 Outdoor = false
 ShowArea = true
 BattleBack = cave
@@ -3862,22 +3862,22 @@ ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[835]   # Noonless Road Shade Grotto
-Name = Noonless Road Shade Grotto
+[835]   # It's Only Me
+Name = It's Only Me
 Outdoor = false
 ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[836]   # Giratina's Reverse Gloam Cut
-Name = Giratina's Reverse Gloam Cut
+[836]   # The Deep End
+Name = The Deep End
 Outdoor = false
 ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[837]   # Slag Mesa Den
-Name = Slag Mesa Den
+[837]   # There Is a Switch
+Name = There Is a Switch
 Outdoor = false
 ShowArea = true
 BattleBack = cave
@@ -3920,8 +3920,8 @@ ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[843]   # Noonless Road Wraith Den
-Name = Noonless Road Wraith Den
+[843]   # And Then It Breathed
+Name = And Then It Breathed
 Outdoor = false
 ShowArea = true
 BattleBack = cave
@@ -3943,15 +3943,15 @@ Bicycle = false
 MapPosition = 0,20,17
 BattleBack = cave
 #-------------------------------
-[846]   # Giratina's Reverse Wraith Den
-Name = Giratina's Reverse Wraith Den
+[846]   # Any Day Now
+Name = Any Day Now
 Outdoor = false
 ShowArea = true
 BattleBack = cave
 SnapEdges = true
 #-------------------------------
-[847]   # Slag Mesa Fernhole
-Name = Slag Mesa Fernhole
+[847]   # The Job
+Name = The Job
 Outdoor = false
 ShowArea = true
 BattleBack = cave

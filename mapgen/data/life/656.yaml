@@ -1,0 +1,10 @@
+# Who lives on map 656.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SAWK, at: [17, 11], does: stands, path: [], face: down, shy: 3, turns: false, why: "no, no.  After you"}
+- {who: THROH, at: [17, 20], does: stands, path: [], face: up, shy: 3, turns: false, why: "no, please.  After you"}
+- {who: GOLETT, at: [17, 9], does: stands, path: [], face: down, shy: 3, why: "next.  Has rusted a bit"}
+- {who: DRUDDIGON, at: [17, 7], does: stands, path: [], face: down, shy: 3, why: "has made a remark"}
+- {who: SALANDIT, at: [20, 6], does: stands, path: [], face: left, shy: 3, why: "has asked what they're queueing for.  Nobody at this end knows"}
+- {who: FLAMIGO, at: [17, 22], does: stands, path: [], face: up, shy: 3, why: "next.  Is on his other leg now"}
+- {who: CYCLIZAR, at: [17, 24], does: stands, path: [], face: up, shy: 3, why: "has got to be somewhere.  Had got to be"}
+- {who: BALTOY, at: [17, 26], does: stands, path: [], face: up, shy: 3, why: "the back of it.  You're behind him"}
+- {who: DRIFLOON, at: [21, 15], does: flies, path: [[21, 11], [21, 19]], face: down, shy: 3, why: "over and back, over and back.  Can't see the difficulty"}

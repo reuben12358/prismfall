@@ -6545,7 +6545,7 @@ events:
     - {script: 'pf_box(:c14_swa_6, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_pedestal, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -6560,7 +6560,7 @@ events:
     - {script: 'pf_box(:c14_swa_6, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_pedestal, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -6575,7 +6575,7 @@ events:
     - {script: 'pf_box(:c14_swa_6, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_pedestal, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -6590,7 +6590,7 @@ events:
     - {script: 'pf_box(:c14_swa_6, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_pedestal, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 14]
   story: puzzle_boxes
@@ -7670,7 +7670,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_rock_L, dir: down}
+    graphic: {sprite: Object rock, dir: down}
     cond:
       var: [RB_CH13_STEP, 2]
   - commands: []
@@ -7689,7 +7689,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_rock_L, dir: down}
+    graphic: {sprite: Object rock, dir: down}
     cond:
       var: [RB_CH13_STEP, 2]
   - commands: []
@@ -7708,7 +7708,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_excadrill_collar, dir: right}
+    graphic: {sprite: Followers/EXCADRILL, dir: right}
     cond:
       var: [RB_CH13_STEP, 2]
     through: true
@@ -7729,7 +7729,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: pf_excadrill_collar, dir: left}
+    graphic: {sprite: Followers/EXCADRILL, dir: left}
     cond:
       var: [RB_CH13_STEP, 2]
     through: true
@@ -7870,7 +7870,7 @@ events:
     - {comment: 'Condition: choice(:ch12_ruin_ponr) != :ruin && choice(:ch8_reids_bridge) == :let_cross'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_cave_boulder_L, dir: down, opacity: 0}
+    graphic: {sprite: Object boulder, dir: down, opacity: 0}
     cond:
       var: [RB_CH13_STEP, 2]
     through: true

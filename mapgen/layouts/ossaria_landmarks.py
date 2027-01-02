@@ -30,7 +30,7 @@
       * ALL 4 canonical Chapter 6 Murals (Gilded King, Year of Two Weathers, Eighteen-Lit Beast, Falling Lights)
         on solid sandstone frieze walls (pas=0xf -> 0 over_trigger?), Sundial Capstone (V551) + Sanctum Seal (S553),
         Sahar Ostrand at Mural IV (Duneholt Rubbing lore beat, S116 CH6_OSSUARY_DONE = true, V126 >= 7),
-        pushable Strength sandstone boulders (pf_cave_boulder_E) & rock_smash rocks (pf_cave_rock_E).
+        pushable Strength sandstone boulders (Object boulder) & rock_smash rocks (Object rock).
       * ALL 3 canonical PBS # Map 624 trainers ([RUINMANIAC, Anwar], [CHANNELER, Shirin], [POKEMANIAC, Faisal] —
         0 duplicates, 100% unobstructed sightlines, field :CAVE!), 100% intact burning fw_brazier flames!
   - Map 625: Ossuary of Dunes - Script Vault  (34x30, TS 57 PF Rejuv Cave cvE, field :CAVE)
@@ -116,8 +116,8 @@ T_PDOOR = P1('lm_pdoor')
 T_PDOOR_OPEN = P1('lm_pdoor_open')
 T_LEVER_L = P1('cv_lever_l')
 T_LEVER_R = P1('cv_lever_r')
-T_STRENGTH_BOULDER_SPRITE = 'pf_cave_boulder_E'
-T_ROCK_SMASH_SPRITE = 'pf_cave_rock_E'
+T_STRENGTH_BOULDER_SPRITE = 'Object boulder'
+T_ROCK_SMASH_SPRITE = 'Object rock'
 
 
 # =================================================================================================
@@ -200,7 +200,7 @@ def _trainer_cave(at, ttype, name, d, intro, after, sight=3):
 
 
 def _strength_boulder(name, at):
-    """Pushable desert sandstone Strength boulder (pf_cave_boulder_E) using native Essentials pbStrength / pfp_push."""
+    """Pushable desert sandstone Strength boulder (Object boulder) using native Essentials pbStrength / pfp_push."""
     ruby = (
         'if $PokemonMap && $PokemonMap.strengthUsed\n'
         '  if defined?(pbPushThisEvent)\n'

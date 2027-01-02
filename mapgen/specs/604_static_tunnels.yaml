@@ -169,12 +169,12 @@ events:
 - type: rock_smash
   at: [9, 29]
   name: Cracked Conduit Rock
-  sprite: pf_cave_rock_E
+  sprite: Object rock
 - type: event
   name: Tunnel Boulder
   at: [34, 29]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: touch
     dir_fix: true
     commands:

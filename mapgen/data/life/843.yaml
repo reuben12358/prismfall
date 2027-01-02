@@ -1,0 +1,11 @@
+# Who lives on map 843.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LITWICK, at: [16, 12], does: flies, path: [[16, 12]], face: down, shy: 3, turns: false, why: "is a third of the fire"}
+- {who: LITWICK, at: [17, 12], does: flies, path: [[17, 12]], face: left, shy: 3, turns: false, why: "is a third of the fire"}
+- {who: LITWICK, at: [17, 13], does: flies, path: [[17, 13]], face: down, shy: 3, turns: false, why: "is a third of the fire"}
+- {who: BANETTE, at: [12, 14], does: flies, path: [[12, 14]], face: right, shy: 3, turns: false, why: "can't look"}
+- {who: DRIFBLIM, at: [11, 14], does: flies, path: [[11, 14]], face: right, shy: 3, turns: false, why: "can't either.  Has got hold of the Banette"}
+- {who: HONCHKROW, at: [22, 14], does: flies, path: [[22, 14]], face: left, shy: 3, turns: false, why: "says it's only the draught"}
+- {who: TREVENANT, at: [24, 14], does: stands, path: [], face: left, shy: 3, why: "is sitting a long way back from the fire, thank you"}
+- {who: MIMIKYU, at: [13, 16], does: bolts, path: [], face: up, shy: 3, why: "was all right until it turned round"}
+- {who: MISDREAVUS, at: [20, 16], does: bolts, path: [], face: up, shy: 3, why: "likes being frightened.  Not by this"}
+- {who: PHANTUMP, at: [17, 17], does: bolts, path: [], face: up, shy: 3, why: "was on the end, by the door"}

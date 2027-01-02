@@ -182,7 +182,7 @@ events:
   name: Cracked Basalt (Rock Smash)
   at: [13, 19]
   pages:
-  - graphic: {sprite: pf_cave_rock_E, dir: down}
+  - graphic: {sprite: Object rock, dir: down}
     trigger: action
     move: fixed
     commands:
@@ -197,7 +197,7 @@ events:
   name: Strength Counterweight Boulder
   at: [6, 13]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands:

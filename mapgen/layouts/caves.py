@@ -240,7 +240,7 @@ def events_544(m, paths, off):
         {'type': 'item', 'at': [4, 6], 'item': 'HARDSTONE'},
         {'type': 'item', 'at': [37, 29], 'item': 'ESCAPEROPE'},
         {'type': 'item', 'at': [45, 13], 'item': 'REVIVE', 'hidden': True},
-        {'type': 'rock_smash', 'name': 'Rock', 'at': [43, 32], 'sprite': 'pf_cave_rock_S'},
+        {'type': 'rock_smash', 'name': 'Rock', 'at': [43, 32], 'sprite': 'Object rock'},
         {'type': 'item', 'at': [43, 34], 'item': 'ETHER'},
     ]
     m.keep_clear |= ({(20, 26), (10, 36), (10, 35), (42, 1), (42, 2), (6, 11), (34, 11), (40, 11),

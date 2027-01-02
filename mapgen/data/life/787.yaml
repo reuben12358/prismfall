@@ -1,0 +1,7 @@
+# Who lives on map 787.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: COFAGRIGUS, at: [18, 9], does: stands, path: [], face: down, shy: 3, why: "on his own, and has been since the other one retired.  Four hands, and a stamp in each"}
+- {who: DUGTRIO, at: [14, 11], does: walks, path: [[16, 11], [14, 11]], face: left, shy: 3, why: "fetches the next one.  Three at a time, which isn't helping"}
+- {who: TRAPINCH, at: [24, 15], does: stands, path: [], face: left, shy: 3, why: "wished for wings"}
+- {who: MAROWAK, at: [26, 15], does: stands, path: [], face: left, shy: 3, why: "would rather not say"}
+- {who: GOLETT, at: [28, 15], does: stands, path: [], face: left, shy: 3, why: "wished it could have a sit down.  Has just noticed"}
+- {who: FLYGON, at: [29, 12], does: stands, path: [], face: up, shy: 3, why: "it was his.  It took forty years, and he's nearly sure it would have happened anyway"}

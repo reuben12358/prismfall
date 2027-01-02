@@ -1257,7 +1257,7 @@ events:
     - {script: 'pf_box(:c07_swa_13, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_pedestal, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -1272,7 +1272,7 @@ events:
     - {script: 'pf_box(:c07_swa_13, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_pedestal, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -1287,7 +1287,7 @@ events:
     - {script: 'pf_box(:c07_swa_13, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_box_pedestal, dir: down}
+    graphic: {sprite: pf_box_lever, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes

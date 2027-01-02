@@ -824,7 +824,7 @@ def build_308():
     ]))
 
     # West Rock-Smash Gate at exact 1-tile choke (7, 16) -> seals West Reliquary NEVERMELTICE!
-    E.append({'type': 'rock_smash', 'name': 'Cracked Glacial Slate', 'at': [7, 16], 'sprite': 'pf_cave_rock_L'})
+    E.append({'type': 'rock_smash', 'name': 'Cracked Glacial Slate', 'at': [7, 16], 'sprite': 'Object rock'})
 
     # East Native Essentials v21.1 StrengthBoulder Gate at exact 1-tile choke (25, 16) -> seals East Reliquary ICYROCK!
     # Naming 'StrengthBoulder' hooks Essentials :on_player_interact :strength_event cleanly (0 duplicate messages),
@@ -834,7 +834,7 @@ def build_308():
         'name': 'StrengthBoulder',
         'at': [25, 16],
         'pages': [{
-            'graphic': {'sprite': 'pf_cave_boulder_L', 'dir': 'down'},
+            'graphic': {'sprite': 'Object boulder', 'dir': 'down'},
             'trigger': 'touch',
             'dir_fix': True,
             'commands': [{'script': 'pbPushThisBoulder'}],

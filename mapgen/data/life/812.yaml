@@ -1,0 +1,9 @@
+# Who lives on map 812.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAROWAK, at: [12, 8], does: stands, path: [], face: down, shy: 3, why: "did all of it.  Is very pleased with the eggs"}
+- {who: GARGANACL, at: [21, 20], does: stands, path: [], face: left, shy: 3, why: "the salt"}
+- {who: SANDYGAST, at: [15, 5], does: stands, path: [], face: up, shy: 3, why: "drew the short straw.  Has been about to knock since Tuesday"}
+- {who: KROOKODILE, at: [15, 22], does: stands, path: [], face: left, shy: 3, why: "says there was only ever the one sausage"}
+- {who: CARBINK, at: [20, 14], does: flies, path: [[20, 14]], face: right, shy: 3, why: "sugar"}
+- {who: CARBINK, at: [20, 13], does: flies, path: [[20, 12]], face: right, shy: 3, why: "the other sugar.  They've been told he might take two"}
+- {who: GOLURK, at: [25, 6], does: stands, path: [], face: up, shy: 3, turns: false, why: "was going to carry it in.  Has found something very interesting on this bit of wall"}
+- {who: FLYGON, at: [8, 22], does: stands, path: [], face: right, shy: 3, why: "says it's going cold"}

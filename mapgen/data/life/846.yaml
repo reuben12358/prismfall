@@ -1,0 +1,10 @@
+# Who lives on map 846.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: BRONZONG, at: [17, 2], does: flies, path: [[17, 2]], face: down, shy: 3, turns: false, why: "it was quite a big splash.  He's starting to think it's a long way"}
+- {who: GOTHITELLE, at: [12, 13], does: stands, path: [], face: right, shy: 3, turns: false, why: "north west corner.  Knew he'd jump.  Did say"}
+- {who: DUSKNOIR, at: [21, 13], does: stands, path: [], face: left, shy: 3, turns: false, why: "north east corner.  Has caught people before, but not like this"}
+- {who: HYPNO, at: [12, 17], does: stands, path: [], face: right, shy: 3, turns: false, why: "south west corner.  Mustn't swing anything"}
+- {who: REUNICLUS, at: [21, 17], does: stands, path: [], face: left, shy: 3, turns: false, why: "south east corner.  Stronger than he looks"}
+- {who: CLAYDOL, at: [25, 15], does: flies, path: [[25, 15]], face: up, shy: 3, turns: false, why: "has worked out where he'll come down.  Has worked it out again"}
+- {who: BANETTE, at: [15, 18], does: stands, path: [], face: up, shy: 3, turns: false, why: "has brought a flask"}
+- {who: HOUNDSTONE, at: [9, 16], does: sleeps, path: [], face: right, shy: 3, why: "asleep.  It's where the last sum says"}
+- {who: GENGAR, at: [30, 14], does: stands, path: [], face: left, shy: 3, turns: false, why: "has just thought what a Bronzong weighs"}

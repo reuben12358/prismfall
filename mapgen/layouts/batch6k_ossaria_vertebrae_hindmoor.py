@@ -1435,7 +1435,7 @@ def build_783():
         E.append({
             'type': 'event', 'name': f'Magma Seal Boulder Gate A {gy}', 'at': [32, gy],
             'pages': [
-                {'graphic': {'sprite': 'pf_cave_boulder_S', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+                {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                  'commands': ['Fused magma-sandstone boulders choke the iron catwalk! Attune the West Telluric Unown Obelisk in the western gallery to drop the seal.']},
                 {'cond': {'switch': S_SEAL_A_783}, 'trigger': 'action', 'through': True, 'commands': []},
                 {'cond': {'switch': S_PUZZLE_SKIP}, 'trigger': 'action', 'through': True, 'commands': []},

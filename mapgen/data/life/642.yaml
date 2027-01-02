@@ -1,0 +1,8 @@
+# Who lives on map 642.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: NUMEL, at: [6, 16], does: flies, path: [[6, 16]], face: right, shy: 3, turns: false, why: "came for the day.  Brought lunch.  That was the spring before last"}
+- {who: SALANDIT, at: [32, 15], does: flies, path: [[32, 15]], face: left, shy: 3, turns: false, why: "thinks it's lovely here, and would like to know who to write to"}
+- {who: BUNEARY, at: [14, 23], does: stands, path: [], face: up, shy: 3, why: "has got her ears down, for when it goes"}
+- {who: FLAAFFY, at: [18, 23], does: stands, path: [], face: up, shy: 3, why: "has had it explained to him about water.  Is stood by the ladder"}
+- {who: GOLETT, at: [20, 20], does: stands, path: [], face: down, shy: 3, why: "sees to the rope.  Hasn't looked behind him"}
+- {who: DRIFLOON, at: [18, 8], does: flies, path: [[18, 7], [18, 8]], face: down, shy: 3, turns: false, why: "has found a spot with a wonderful view"}
+- {who: SANDSHREW, at: [20, 9], does: stands, path: [], face: left, shy: 3, turns: false, why: "has gone up to have a look down it"}

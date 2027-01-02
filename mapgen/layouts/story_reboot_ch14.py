@@ -436,7 +436,7 @@ def reverse_depths():
         extra(GIR[3:], (27, 10), 'Followers/GIRATINA_1', 'down', on, off, step=True),
         extra(MIRROR[3:], (27, 9), 'pf_reflection_pc', 'down', on, off),
     ] + [extra(r[3:], at, 'pf_hush_ripple', 'down', on, off, step=True) for r, at in zip(RIPPLES, ((26, 9), (28, 9), (25, 11), (29, 11)))
-    ] + [extra(n[3:], at, 'pf_cave_rock_L', 'down', on, off) for n, at in zip(STONES, ((24, 12), (30, 13), (24, 17), (30, 17)))] + [
+    ] + [extra(n[3:], at, 'Object rock', 'down', on, off) for n, at in zip(STONES, ((24, 12), (30, 13), (24, 17), (30, 17)))] + [
         extra(JUNO[3:], (27, 20), 'JUNO', 'up', on, off),
         extra(TSAR[3:], (28, 11), 'Followers/TSAREENA', 'left', on, off),
     ]

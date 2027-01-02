@@ -416,7 +416,7 @@ events:
     - {script: 'pf_box(:c07_tog_8, 0)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -431,7 +431,7 @@ events:
     - {script: 'pf_box(:c07_tog_8, 1)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -446,7 +446,7 @@ events:
     - {script: 'pf_box(:c07_tog_8, 2)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -461,7 +461,7 @@ events:
     - {script: 'pf_box(:c07_tog_8, 3)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes
@@ -476,7 +476,7 @@ events:
     - {script: 'pf_box(:c07_tog_8, 4)'}
     trigger: action
     move: fixed
-    graphic: {sprite: pf_lantern_cocoon, dir: down}
+    graphic: {sprite: pf_lamp_green, dir: down}
     cond:
       var: [STORY_CHAPTER, 7]
   story: puzzle_boxes

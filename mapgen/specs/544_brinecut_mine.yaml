@@ -209,7 +209,7 @@ events:
 - type: rock_smash
   name: Rock
   at: [43, 32]
-  sprite: pf_cave_rock_S
+  sprite: Object rock
 - type: item
   at: [43, 34]
   item: ETHER

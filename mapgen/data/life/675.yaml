@@ -1,0 +1,10 @@
+# Who lives on map 675.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGBY, at: [10, 6], does: flies, path: [[10, 6]], face: up, shy: 3, turns: false, why: "on watch.  Rock"}
+- {who: MAGBY, at: [14, 6], does: flies, path: [[14, 6]], face: up, shy: 3, turns: false, why: "on watch.  Has the spyglass.  Rock, but closer"}
+- {who: MAGBY, at: [26, 6], does: flies, path: [[26, 6]], face: up, shy: 3, turns: false, why: "on watch.  Thought it saw something on Tuesday, and it was a different bit of rock"}
+- {who: TURTONATOR, at: [23, 9], does: stands, path: [], face: left, shy: 3, why: "on the gate.  Nobody's come in, and nobody's getting out, so it's been a good week"}
+- {who: NUMEL, at: [19, 13], does: stands, path: [], face: up, shy: 3, why: "loaded, and waiting for the gate to clear"}
+- {who: NUMEL, at: [20, 18], does: stands, path: [], face: up, shy: 3, why: "next after that"}
+- {who: CARKOL, at: [10, 16], does: stands, path: [], face: right, shy: 3, why: "loads it.  Has asked what at"}
+- {who: HEATMOR, at: [27, 19], does: stands, path: [], face: right, shy: 3, why: "does the dinner.  It's been the same dinner"}
+- {who: MAGMAR, at: [11, 12], does: stands, path: [], face: down, shy: 3, why: "writes it up.  Three words.  He used to put more"}

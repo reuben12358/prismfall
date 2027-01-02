@@ -413,7 +413,7 @@ events:
   name: Hoard Pile (1-Ton)
   at: [12, 14]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands:
@@ -433,7 +433,7 @@ events:
   name: Hoard Pile (2-Ton)
   at: [16, 14]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands:
@@ -453,7 +453,7 @@ events:
   name: Hoard Pile (3-Ton)
   at: [12, 18]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands:
@@ -473,7 +473,7 @@ events:
   name: Hoard Pile (5-Ton)
   at: [16, 18]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands:

@@ -1,0 +1,9 @@
+# Who lives on map 829.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MEOWTH_2, at: [13, 11], does: flies, path: [[13, 11]], face: right, shy: 3, turns: false, why: "has the good chair.  Has his toes out"}
+- {who: GARBODOR, at: [21, 11], does: flies, path: [[21, 11]], face: left, shy: 3, turns: false, why: "has the other one.  It's always free"}
+- {who: SANDACONDA, at: [16, 12], does: sleeps, path: [], face: right, shy: 3, why: "all along the rug.  Thinks everybody's been very quiet about it, and they have been, they're behind her"}
+- {who: EXCADRILL, at: [19, 8], does: stands, path: [], face: left, shy: 3, why: "puts a log on, once an hour, at arm's length"}
+- {who: DURANT, at: [14, 9], does: stands, path: [], face: right, shy: 3, why: "has a crust on a stick"}
+- {who: DURANT, at: [15, 9], does: stands, path: [], face: up, shy: 3, why: "has a crust on a stick"}
+- {who: DURANT, at: [14, 13], does: stands, path: [], face: up, shy: 3, why: "has just got the stick"}
+- {who: COPPERAJAH, at: [18, 18], does: stands, path: [], face: up, shy: 3, why: "it's the way to her house.  Has only come to ask if he could move, and can't find the right moment"}

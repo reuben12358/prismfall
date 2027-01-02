@@ -1,0 +1,7 @@
+# Who lives on map 799.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: GOLURK, at: [12, 15], does: stands, path: [], face: right, shy: 3, turns: false, why: "on guard.  Has been told not to blink"}
+- {who: GOLURK, at: [18, 15], does: stands, path: [], face: left, shy: 3, turns: false, why: "the other one.  Watches the water, and him"}
+- {who: HIPPOWDON, at: [15, 19], does: stands, path: [], face: up, shy: 3, why: "is only looking"}
+- {who: KROOKODILE, at: [22, 15], does: stands, path: [], face: left, shy: 3, why: "behind the boat, with a straw"}
+- {who: FLYGON, at: [10, 13], does: stands, path: [], face: right, shy: 3, why: "used to dive off the end of this.  Has the sense not to"}
+- {who: CLAYDOL, at: [19, 8], does: flies, path: [[16, 8]], face: down, shy: 3, why: "comes every day and measures it.  Hasn't told anybody what he gets"}

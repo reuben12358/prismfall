@@ -25,6 +25,7 @@ cp "$KIT"/fonts/*.ttf "$G/Fonts/" 2>/dev/null || true
 # current maps and tilesets (the assembled copy may predate them): tileset registry, map data, MapInfos
 cp -r "$KIT/maps_out/Graphics/." "$G/Graphics/" 2>/dev/null || true
 cp -r "$KIT/maps_out/Plugins/." "$G/Plugins/" 2>/dev/null || true   # map helpers (Prismfall Maps)
+cp "$KIT/graphics/Characters/"*.png "$G/Graphics/Characters/"                # who and what stands on the maps, as they are now
 python3 -I "$KIT/mapgen/merge_tilesets.py" "$G" --force | tail -1
 # ...then Gemini's Gen 5 reskin of those sheets on top, as tools/package.sh ships it (stale sheets are skipped);
 # after merge_tilesets, which copies the mapgen sheets in again. PF_NO_GEN5=1 captures the plain mapgen look.

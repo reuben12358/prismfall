@@ -164,7 +164,7 @@ events:
   name: Hoard Weight (2-Ton)
   at: [7, 15]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands:
@@ -183,7 +183,7 @@ events:
   name: Hoard Weight (3-Ton)
   at: [15, 15]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands:
@@ -285,7 +285,7 @@ events:
   name: Heir 3-Ton Weight
   at: [21, 16]
   pages:
-  - graphic: {sprite: pf_cave_boulder_E, dir: down}
+  - graphic: {sprite: Object boulder, dir: down}
     trigger: action
     move: fixed
     commands:
