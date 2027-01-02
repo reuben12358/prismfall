@@ -105,8 +105,10 @@ class << DemoRun
     [:darkreid, 13, 2, 785, "RB Darkglass vault 2", { :set => { :ch8_reids_bridge => :let_cross } }],
     [:banner,   13, 0, 930, "RB Bone-Carters White Banner"],
     [:gate14,   14, 0, 380, "RB Gravenmoor gate 2"],
-    [:mara,     14, 0, 380, "RB Hospice forecourt 2"],
-    [:hospice,  14, 0, 384, nil, { :stand => [12, 14] }],
+    [:mara,     14, 0, 380, "RB Hospice forecourt 2", { :flags => [:rb_ilana_ch6_seen, :rb_ilana_ch7_sallow] }],       # with the stray from Lake Sallow
+    [:hospice,  14, 0, 384, nil, { :stand => [12, 14] }],                                                                 # the Gate order: warn them, wire it, seal it
+    [:hospwire, 14, 0, 384, nil, { :stand => [12, 14], :pick => "Wire it to Mila" }],
+    [:hospseal, 14, 0, 384, nil, { :stand => [12, 14], :pick => "Seal the paper" }],
     [:biscuits, 14, 1, 384, "RB Ysolde (Hospice)", { :badges => 13 }],                    # before the gym: with the badge she has gone
     [:bells14,  14, 2, 380, "RB Cathedral steps 2"],
     [:mirror,   14, 2, 806, "RB Mirror trial 2"],
