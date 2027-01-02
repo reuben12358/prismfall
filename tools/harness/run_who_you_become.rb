@@ -633,7 +633,7 @@ begin
     fresh(held, 102 => 4, 153 => 3)
     %i[rb_ch4_vault rb_ch4_square rb_ch4_night_over rb_ch4_reid_bench].each { |f| pfm_set(f, true) }
     t = words(play(180, "RB Morning after"))
-    [say, [B.leaning, early.keys.select { |k| t.include?(k) }, t.scan(/Mila: (Good! If I'm|Roman would clap|About time somebody|Means Orin can't)/).length]]
+    [say, [B.leaning, early.keys.select { |k| t.include?(k) }, t.scan(/Mila: (Glad you held|Glad you're in one piece|Roman would clap|Gutsy, kicking|Honestly, )/).length]]
   end
   check("the morning after Chapter 4: Tessa says one thing and Mila doesn't quite agree", got.all? { |say, (_l, said, mila)| said == [say] && mila == 1 }, got.inspect)
   late = { "you still go to whoever's right in front of you" => carer, "You keep cutting the deal that wins" => count, "daring every town to stand on its own spine" => wilds, "can't agree if you're a hero or a mercenary" => {} }

@@ -33,25 +33,29 @@ from story_zzz_early_faces import spec_of
 # Gemini's (PROPOSAL 2026-12-28, section 1, over SCRIPTBOOK A.1). Every line has to be true of everybody who can hear it: `land` after Chapter 4 is always
 # both the docks and the woods. After Chapter 8 `people` and `sums` are still the scriptbook's: the new ones have Tessa answer something Rook said about
 # you on the phone, and he doesn't say it (nor would he, in most of those stories: Mirefen's barges came home to Lumen empty). They're waiting for his line.
+# Mila's four are the ones of REVIEW 94: she used to cheer for you, and now she minds. Two places changed so they're true of everybody who hears them: you can lean
+# towards people without having held the square (the moths are enough), and nobody has heard of Hollis before Chapter 8.
 YOU = lambda d: TURN('player', d)
 MILA_IN = [YOU('right'), TURN('RB Mila (morning)', 'left')]                 # she's on your other side
 LINES = {
     'after Chapter 4': {
         'people': [P('TESSA', 'neutral', "Someone's pinned in front of you, and you dive straight in. Doesn't matter who slips out."),
-                   *MILA_IN, P('MILA', 'happy', "Good! If I'm trapped under a beam, I don't want someone checking the scoreboard first."), YOU('left')],
+                   *MILA_IN, IF('pf_chose?(:ch4_lumen_split, :hold_square)',
+                                [P('MILA', 'angry', "Glad you held that square, \\PN. Stop diving under falling beams like we have spares!")],
+                                [P('MILA', 'angry', "Glad you're in one piece, \\PN. Stop diving under falling beams like we have spares!")]), YOU('left')],
         'sums': [P('TESSA', 'deadpan', "You didn't blink once back there. Proof first, clean cut, swallow the mess after."),
-                 *MILA_IN, P('MILA', 'sad', "Roman would clap for that. Just promise you won't forget who lives under those lamps."), YOU('left')],
-        'land': [P('TESSA', 'serious', "Docks, woods, both times you kicked the lock off and told the locals to hold their own turf."),
-                 *MILA_IN, P('MILA', 'happy', "About time somebody backed the towns instead of Crownhaven. Even if Orin puts a mark on us."), YOU('left')],
+                 *MILA_IN, P('MILA', 'sad', "Roman would clap for that. Just promise me you won't leave Frostwick off the math."), YOU('left')],
+        'land': [P('TESSA', 'deadpan', "Docks, woods, both times you kicked the lock off and told the locals to hold their own turf."),
+                 *MILA_IN, P('MILA', 'serious', "Gutsy, kicking Crownhaven's locks off. Just know they take that out on the towns, not you."), YOU('left')],
         'level': [P('TESSA', 'neutral', "Still can't pin you down. Half reckless sprint, half cold ledger."),
-                  *MILA_IN, P('MILA', 'smug', "Means Orin can't read you either. Honestly? Best armor we've got heading west."), YOU('left')],
+                  *MILA_IN, P('MILA', 'angry', "Honestly, \\PN? Half reckless, half cold. I can't tell who shows up if Frostwick calls!"), YOU('left')],
     },
     'after Chapter 8': {
-        'people': [P('TESSA', 'serious', "Eight towns in, and you still go to whoever's right in front of you. Nearly every time."),
+        'people': [P('TESSA', 'neutral', "Eight towns in, and you still go to whoever's right in front of you. Nearly every time."),
                    N('Tessa', "Gets harder to catch everybody once the boots march. Don't snap your own spine doing it.")],
         'sums': [P('TESSA', 'deadpan', "You keep cutting the deal that wins, and you swallow the fallout. Cold math, steady hands."),
                  N('Tessa', "Scares me how close that looks to Orin's desk. Don't start sounding like him up ahead.")],
-        'land': [P('TESSA', 'serious', "You keep burning the Directorate's scripts and daring every town to stand on its own spine."),
+        'land': [P('TESSA', 'deadpan', "You keep burning the Directorate's scripts and daring every town to stand on its own spine."),
                  N('Tessa', "Guts for days, \\PN. Just remember, Hollis brings columns when a town says no.")],      # "armored columns": nobody has any here
         'level': [P('TESSA', 'neutral', "Eight badges in, and Rook's chat still can't agree if you're a hero or a mercenary."),
                   N('Tessa', "Good. Keep Hollis guessing till we reach Verdance's bridge.")],

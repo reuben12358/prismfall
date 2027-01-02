@@ -1648,7 +1648,7 @@ events:
         then: ['Tessa: I got as far as the Rootdeep on my own. Don''t say anything. We''ll do this, and then we''ll talk about the bridge.']
       - '\pf[TESSA,angry]Tessa: Tamsin didn''t even get a warning... Orin''s done pretending the Festival Council is a partnership.'
       - if: Prismfall::Beliefs.leaning == :people
-        then: ['\pf[TESSA,serious]Tessa: Eight towns in, and you still go to whoever''s right in front of you. Nearly every time.', 'Tessa: Gets harder to catch everybody
+        then: ['\pf[TESSA,neutral]Tessa: Eight towns in, and you still go to whoever''s right in front of you. Nearly every time.', 'Tessa: Gets harder to catch everybody
             once the boots march. Don''t snap your own spine doing it.']
         else:
         - if: Prismfall::Beliefs.leaning == :sums
@@ -1656,7 +1656,7 @@ events:
               that looks to Orin''s desk. Don''t start sounding like him up ahead.']
           else:
           - if: Prismfall::Beliefs.leaning == :land
-            then: ['\pf[TESSA,serious]Tessa: You keep burning the Directorate''s scripts and daring every town to stand on its own spine.', 'Tessa: Guts for days,
+            then: ['\pf[TESSA,deadpan]Tessa: You keep burning the Directorate''s scripts and daring every town to stand on its own spine.', 'Tessa: Guts for days,
                 \PN. Just remember, Hollis brings columns when a town says no.']
             else: ['\pf[TESSA,neutral]Tessa: Eight badges in, and Rook''s chat still can''t agree if you''re a hero or a mercenary.', 'Tessa: Good. Keep Hollis guessing
                 till we reach Verdance''s bridge.']

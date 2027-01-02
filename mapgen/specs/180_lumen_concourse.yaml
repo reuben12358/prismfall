@@ -1404,7 +1404,9 @@ events:
             who: RB Mila (morning)
             route: [turn_left]
             wait: true
-        - '\pf[MILA,happy]Mila: Good! If I''m trapped under a beam, I don''t want someone checking the scoreboard first.'
+        - if: pf_chose?(:ch4_lumen_split, :hold_square)
+          then: ['\pf[MILA,angry]Mila: Glad you held that square, \PN. Stop diving under falling beams like we have spares!']
+          else: ['\pf[MILA,angry]Mila: Glad you''re in one piece, \PN. Stop diving under falling beams like we have spares!']
         - move:
             who: player
             route: [turn_left]
@@ -1421,7 +1423,7 @@ events:
               who: RB Mila (morning)
               route: [turn_left]
               wait: true
-          - '\pf[MILA,sad]Mila: Roman would clap for that. Just promise you won''t forget who lives under those lamps.'
+          - '\pf[MILA,sad]Mila: Roman would clap for that. Just promise me you won''t leave Frostwick off the math.'
           - move:
               who: player
               route: [turn_left]
@@ -1429,7 +1431,7 @@ events:
           else:
           - if: Prismfall::Beliefs.leaning == :land
             then:
-            - '\pf[TESSA,serious]Tessa: Docks, woods, both times you kicked the lock off and told the locals to hold their own turf.'
+            - '\pf[TESSA,deadpan]Tessa: Docks, woods, both times you kicked the lock off and told the locals to hold their own turf.'
             - move:
                 who: player
                 route: [turn_right]
@@ -1438,7 +1440,7 @@ events:
                 who: RB Mila (morning)
                 route: [turn_left]
                 wait: true
-            - '\pf[MILA,happy]Mila: About time somebody backed the towns instead of Crownhaven. Even if Orin puts a mark on us.'
+            - '\pf[MILA,serious]Mila: Gutsy, kicking Crownhaven''s locks off. Just know they take that out on the towns, not you.'
             - move:
                 who: player
                 route: [turn_left]
@@ -1453,7 +1455,7 @@ events:
                 who: RB Mila (morning)
                 route: [turn_left]
                 wait: true
-            - '\pf[MILA,smug]Mila: Means Orin can''t read you either. Honestly? Best armor we''ve got heading west.'
+            - '\pf[MILA,angry]Mila: Honestly, \PN? Half reckless, half cold. I can''t tell who shows up if Frostwick calls!'
             - move:
                 who: player
                 route: [turn_left]
