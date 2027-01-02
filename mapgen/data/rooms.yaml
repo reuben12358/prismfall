@@ -27,17 +27,18 @@ places:
   # Ossaria
   206: {trim: harvest, walls: {H: harvest, B: harvest}, floors: {H: clay, G: sunset}}                             # the Elector's Palace
   207: {trim: harvest, walls: {H: harvest}, floors: {H: clay, G: sunset}}
-  211-212: {floors: {G: sunset}}
-  606: {floors: {G: yellow}}
+  211-213: {trim: tan, walls: {E: tan}, floors: {G: sunset, E: cream}}
+  606: {trim: tan, walls: {E: tan}, floors: {G: yellow}}
   # Mirefen
   220: {floors: {N: mauve}}
   230-233: {trim: moss, walls: {F: moss, T: moss, Q: moss}, floors: {T: flag, Q: grey, N: plank}}
   # Ashkaar
   244: {trim: saddle, walls: {H: saddle}, floors: {T: taupe, N: plank}}
   246-247: {trim: mahogany, walls: {H: mahogany}, floors: {T: taupe, H: brick, N: plank, Q: grey}}                # Pyre Keep
-  254: {trim: mahogany, floors: {T: crypt, Q: grey}}
+  254: {trim: ruin, walls: {L: ruin, E: ruin}, floors: {T: crypt, Q: grey}}
   250-253: {trim: amber, walls: {H: amber, Q: slate}, floors: {T: brick, Q: tread}}                               # Cindervault Gym
-  255: {trim: slate, walls: {Q: slate}, floors: {Q: tread}}
+  255: {trim: slate, walls: {Q: slate, L: slate, E: slate}, floors: {Q: tread}}
+  264: {trim: tan, walls: {E: tan}, floors: {Q: tread, T: taupe}}
   260: {floors: {Q: tread, T: taupe}}
   270-274: {floors: {T: taupe, Q: tread, N: plank}}
   # Verdance
@@ -49,8 +50,8 @@ places:
   # Isenmar
   306: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: grey, N: plank}}                                 # the Mead Hall
   307: {trim: frost, walls: {T: frost, B: frost}, floors: {T: grey, N: plank}}
-  308: {floors: {T: grey}}
-  318: {floors: {T: grey}}
+  308: {trim: water, walls: {L: water}, floors: {T: seatile}}
+  318: {trim: water, walls: {L: water}, floors: {T: seatile}}
   310-313: {trim: frost, walls: {T: frost, B: frost}, floors: {T: seatile, N: plank}}                             # Rimeholt Gym
   315: {trim: frost, walls: {T: frost}, floors: {T: seatile, N: plank}}
   923: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: grey, H: parquet, N: plank}}
@@ -63,12 +64,12 @@ places:
   345: {trim: regency, walls: {Y: regency, H: mahogany, B: regency}, floors: {H: plank, Q: grey}}
   348: {trim: glass, walls: {Y: glass}, floors: {Y: diamond, Z: lattice}}                                         # the Palace of Glass
   349: {trim: glass, walls: {Y: glass}, floors: {Y: diamond}}
-  355: {trim: glass, floors: {T: crypt, Z: lattice}}
+  355: {trim: water, walls: {L: water, S: water}, floors: {T: seatile, Z: lattice}}
   350-354: {trim: velvet, walls: {Z: tent, Y: velvet}, floors: {Z: amethyst}}                                     # Lucent Gym
   953: {trim: glass, walls: {Y: glass}, floors: {T: grey, Z: lattice, Y: diamond}}
   954: {trim: slate, walls: {Z: slate}, floors: {T: grey, Z: lattice}}
   # Cragholm
-  370-374: {floors: {Z: umber, Q: taupe}}
+  370-374: {trim: tan, walls: {E: tan}, floors: {Z: umber, Q: taupe}}
   # Gravenmoor
   383: {trim: night, walls: {H: night, B: night, N: slate, P: parchment, F: slate}, floors: {H: plank, N: dark, T: crypt, P: mauve}}   # Vane Hall
   384: {trim: taupewall, walls: {F: taupewall, H: taupewall}, floors: {H: mauve, N: plank}}                       # the Hospice
@@ -94,10 +95,12 @@ places:
   # Gloaming
   450-454: {trim: ivy, walls: {P: ivy, F: tent, G: parlour}, floors: {F: rose, H: parquet, P: pink, N: plank}}
   # Wyrmrest
-  470-474: {trim: mahogany, walls: {H: mahogany}, floors: {T: taupe, A: mauve}}
+  470-471: {trim: ruin, walls: {H: mahogany, L: ruin, E: ruin}, floors: {T: crypt, A: mauve}}
+  472: {trim: mahogany, walls: {H: mahogany}, floors: {T: taupe, A: mauve}}
+  473-474: {trim: ruin, walls: {H: mahogany, L: ruin, E: ruin}, floors: {T: crypt, A: mauve}}
   # Crownhaven
   484: {trim: cream, walls: {Y: cream, H: cream}, floors: {H: cream}}                                             # the Basilica
-  485: {trim: slate, walls: {Y: slate}, floors: {T: crypt, F: flag}}
+  485: {trim: ruin, walls: {Y: slate, L: ruin}, floors: {T: crypt, F: flag}}
   487: {trim: regency, walls: {H: velvet, Y: regency}, floors: {T: cream, H: carpet, Y: tancheck}}                # the Sovereign's throne
   488: {trim: regency, walls: {Y: regency}, floors: {T: cream, H: carpet}}
   492: {trim: regency, walls: {Y: regency, B: regency, H: velvet}, floors: {Y: tancheck, H: carpet}}
@@ -113,7 +116,7 @@ places:
   826: {trim: gold, walls: {Y: gold}, floors: {T: cream}}
   804-805: {trim: night, floors: {T: crypt, N: plank, A: mauve}}
   960: {trim: parchment, walls: {Z: parchment}, floors: {T: flag}}
-  961: {trim: slate, walls: {Z: slate}, floors: {T: flag}}
+  961: {trim: slate, walls: {Z: slate, S: slate}, floors: {T: flag}}
   699: {trim: steel, walls: {Q: steel}, floors: {Q: grey}}
   976: {trim: slate, walls: {Q: slate}, floors: {Q: tread}}
   910: {trim: night, walls: {Z: night}, floors: {Z: crypt}}

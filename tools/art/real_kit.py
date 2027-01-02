@@ -34,6 +34,7 @@ SHEETS = {
     'pc': ('da_peekychew/Medieval Castle.png', 2, (), 'PeekyChew'), 'ph': ('da_phyromatical/DoT Day9 - BW2 Houses edites.png', 2, (), 'Phyromatical'),
     'cc': ('da_magiscarf/Crystal Caves Tiles.png', 2, ((255, 255, 255), (229, 236, 232)), 'Magiscarf'), 'us': ('../../../graphics/Tilesets/PF Rejuv.png', 1, (), 'the game our ground and trees are from'),
     'em': ('da_phyromatical/DoT Day24 - Evolina Mountains - Full Set.png', 2, (), 'Phyromatical'), 'mc': ('da_phyromatical/DoT Day19 - Mixed Cave-Tileset.png', 2, (), 'Phyromatical'), 'at': ('../../../graphics/Autotiles', 1, (), 'the path sets of the game our ground is from'),
+    'dr': ('da_phyromatical/DoT Day18 - Dark Ruins tileset.png', 2, (), 'Phyromatical'), 'wd': ('da_phyromatical/DoT Day4 - Water Dungeon Tileset.png', 2, (), 'Phyromatical'),
     'in': ('da_akizakura16/4th gen Indoor Tileset.png', 1, (), 'HeartGold and SoulSilver style rooms, AkizaKura16'), 'ul': ('../../../art/tilesets/PF Landmarks.png', 2, (), 'Pokemon Uranium (our copy of it was at half size)'), 'jq': ('../../../art/tilesets/PF Houses.png', 1, (), 'community packs, docs/CREDITS.md'), 'tp': ('../../../art/tilesets/PF Town Props.png', 1, (), 'community packs, docs/CREDITS.md')}
 SHADOW = {'mm': (177, 191, 195), 'mz': (111, 117, 120), 'u1': (120, 120, 120), 'u2': (120, 120, 120), 'u3': (127, 127, 127)}
 _C = {}
