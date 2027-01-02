@@ -121,7 +121,7 @@ def _ruby_flask_bench(allow_fill=True, v_small=V_FLASK_3, cap_s=3, v_big=V_FLASK
     _INTL("Tip out {cap_b}-Flask"),
     _INTL("Step away")
   ]
-  ch = pbMessage(_INTL("{title} — [{cap_s}-Flask: {{1}}/{cap_s} | {cap_b}-Flask: {{2}}/{cap_b}]", s, b), cmds, cmds.length)
+  ch = pbMessage(_INTL("{title}: [{cap_s}-Flask: {{1}}/{cap_s} | {cap_b}-Flask: {{2}}/{cap_b}]", s, b), cmds, cmds.length)
   case ch
   when 0
     $game_variables[{v_small}] = {cap_s}
@@ -168,7 +168,7 @@ end'''
     _INTL("Tip out {cap_b}-Flask"),
     _INTL("Step away")
   ]
-  ch = pbMessage(_INTL("{title} (No Tap Here) — [{cap_s}-Flask: {{1}}/{cap_s} | {cap_b}-Flask: {{2}}/{cap_b}]", s, b), cmds, cmds.length)
+  ch = pbMessage(_INTL("{title} (No Tap): [{cap_s}-Flask: {{1}}/{cap_s} | {cap_b}-Flask: {{2}}/{cap_b}]", s, b), cmds, cmds.length)
   case ch
   when 0
     amt = [s, {cap_b} - b].min
@@ -203,7 +203,7 @@ end'''
 def _ruby_exact_funnel(target_val, sw_id, name, success_msg):
     unit = 'measure' if target_val == 1 else 'measures'
     return f'''if $game_switches[{sw_id}]
-  pbMessage(_INTL("{name}: Already dosed with exact {target_val} {unit}. The iron crossing is open!"))
+  pbMessage(_INTL("{name}: Already dosed with exactly {target_val} {unit}. The iron crossing is open!"))
 else
   s = $game_variables[{V_FLASK_3}].to_i
   b = $game_variables[{V_FLASK_5}].to_i
@@ -212,7 +212,7 @@ else
     _INTL("Pour 5-Flask ({{1}} {{2}})", b, b == 1 ? "measure" : "measures"),
     _INTL("Step back")
   ]
-  ch = pbMessage(_INTL("{name} — Needs EXACTLY {target_val} {unit}. [3-Flask: {{1}}/3 | 5-Flask: {{2}}/5]", s, b), cmds, 3)
+  ch = pbMessage(_INTL("{name}: Needs EXACTLY {target_val} {unit}. [3-Flask: {{1}}/3 | 5-Flask: {{2}}/5]", s, b), cmds, 3)
   if ch == 0 || ch == 1
     amt = (ch == 0) ? s : b
     $game_variables[(ch == 0) ? {V_FLASK_3} : {V_FLASK_5}] = 0
@@ -228,7 +228,7 @@ else
     else
       pbSEPlay("GUI sel buzzer", 85, 95)
       pbMessage(_INTL("The funnel hisses and drains!"))
-      pbMessage(_INTL("Wenlow: That was {{1}}! The funnel wants {target_val}. 'Dose makes the cure,' sir says. Sir says it a lot!", amt))
+      pbMessage(_INTL("Wenlow: That was {{1}}! It wants {target_val}. 'Dose makes the cure,' sir says. Sir says it a lot!", amt))
     end
   end
 end'''
@@ -302,7 +302,8 @@ def _drawbridge_event(name, x, y, sw_id, closed_msg, closed_tile=None):
       - sw OFF: unmistakable locked iron barrier bar / steel shutter (closed_tile, pas=0xf) OR open impassable mire chasm (closed_tile=None)
       - sw ON: walkable cast-iron grate bridge (lm_grate, pas=0x0 -> overrides mire -> WALKABLE!)
     """
-    pg0 = {'trigger': 'action', 'commands': [closed_msg]}
+    cmds0 = list(closed_msg) if isinstance(closed_msg, (list, tuple)) else [closed_msg]
+    pg0 = {'trigger': 'action', 'commands': cmds0}
     if closed_tile is not None:
         pg0['graphic'] = {'tile': closed_tile}
     return {
@@ -336,6 +337,8 @@ def _make_npc(name, at, sprite, d, lines, move='fixed'):
 
 
 def _sign(name, at, text):
+    if isinstance(text, (list, tuple)):
+        return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'commands': list(text)}
     return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'text': text}
 
 
@@ -532,7 +535,10 @@ def build_230():
         for by in (6, 7):
             E.append(_drawbridge_event(
                 f'Teach Bridge {bx},{by}', bx, by, S_TEACH_DONE,
-                "A locked iron sluice-gate bars the open corrosive mire channel. Fill the 3-flask at the west Tap Bench and pour exact 3 measures into the east Teach Funnel to extend the bridge!",
+                [
+                    "A locked iron sluice-gate bars the corrosive mire channel.",
+                    "Fill the 3-flask at the west Tap Bench and pour 3 measures into the east Teach Funnel!",
+                ],
                 closed_tile=bars_row[bx] if by == 7 else None,
             ))
 
@@ -559,7 +565,7 @@ def build_230():
             'commands': [{
                 'script': _ruby_exact_funnel(
                     3, S_TEACH_DONE, 'Ward Teach Funnel',
-                    "Three exact measures fizz green-gold! The ward's sluice drawbridge clanks down over the Corrosive Mire!",
+                    "Three measures fizz green-gold! The sluice drawbridge clanks down over the mire!",
                 ),
             }],
         }],
@@ -568,18 +574,24 @@ def build_230():
     # Corvin's Sign (backed by solid pf_signpost at (10, 9..10) -> base (10, 10)!)
     E.append(_sign(
         "Corvin's Sign", (10, 10),
-        "WARDEN CORVIN MOTT'S RULE: 'If you can count to three, you can count to anything. Measure, don't guess.' (Fill the 3-flask at the west tap, then pour it into the east funnel!)",
+        [
+            "WARDEN CORVIN MOTT: 'If you can count to three, you can count to anything.'",
+            "'Measure, don't guess.' Fill the 3-flask at the west tap, then pour into the east funnel.",
+        ],
     ))
 
     # Canonical Gym Guide & Apothecary Medic (full heal!)
     E.append(_make_npc('Gym Guide', (7, 13), 'NPC 14', 'right', [
-        "Gym Guide: Yo, champ in the making! Welcome to the Mirefen Infirmary Gym — Poison-types on the Corrosive Mire!",
-        "Gym Guide: Ground and Psychic cut right through it. Fairies melt fast, and Poison moves even corrode Steel-types down here.",
-        "Gym Guide: Doctor Mott fights two Pokémon at once — says it's because patients in Nadir never have only one thing wrong with them. Good luck!",
+        "Gym Guide: Yo, champ in the making! Welcome to Mirefen Infirmary: Poison on Corrosive Mire!",
+        "Gym Guide: Ground and Psychic cut right through it. Fairies melt fast down here.",
+        "Gym Guide: Watch out: Poison moves even corrode Steel-types on this mire!",
+        "Gym Guide: Doctor Mott fights two Pokémon at once.",
+        "Gym Guide: Says patients in Nadir never have only one thing wrong with them. Good luck!",
     ]))
     medic_ruby = '''pbSEPlay("Anim/HealBell", 85, 100)
 $player.heal_party
-pbMessage(_INTL("Apothecary Medic: Fresh wormwood salve and a quick tonic for your team! All patched up — total bill: zero Pokédollars."))'''
+pbMessage(_INTL("Apothecary Medic: Fresh wormwood salve and a tonic for your team!"))
+pbMessage(_INTL("Apothecary Medic: All patched up. Total bill: zero Pokédollars."))'''
     E.append({
         'type': 'event',
         'name': 'Apothecary Medic',
@@ -595,7 +607,7 @@ pbMessage(_INTL("Apothecary Medic: Fresh wormwood salve and a quick tonic for yo
     # Canonical PBS Trainer for Map 230: [AROMALADY, Rue] (pbs/trainers.txt:14154 — 0 duplicates!)
     E.append(_trainer(
         (4, 11), 'AROMALADY', 'Rue', 'right',
-        "Aroma Lady Rue: Doctor Mott's bitters keep the mire at bay — let's test whether you can stomach the first dose!",
+        "Aroma Lady Rue: Doctor Mott's bitters keep the mire at bay. Let's test if you can stomach a dose!",
         "Aroma Lady Rue: The Warden's herbs sting before they heal. Like that did.",
         sight=2,
     ))
@@ -738,7 +750,10 @@ def build_231():
         for by in (7, 8):
             E.append(_drawbridge_event(
                 f'Dispensary Bridge {bx},{by}', bx, by, S_VALVE_4,
-                "The purge gate is locked above the open Corrosive Mire. Measure EXACTLY 4 units using your 3- and 5-flasks and pour it into the crimson Purge Funnel!",
+                [
+                    "The purge gate is locked above the open Corrosive Mire.",
+                    "Measure EXACTLY 4 units with your 3- and 5-flasks, then pour into the Purge Funnel!",
+                ],
                 closed_tile=bars_row[bx] if by == 8 else None,
             ))
 
@@ -765,7 +780,7 @@ def build_231():
             'commands': [{
                 'script': _ruby_exact_funnel(
                     4, S_VALVE_4, 'Dispensary Purge Funnel',
-                    "Four exact measures neutralize the purge lock! With a heavy iron clang, the drawbridge swings down across the mire!",
+                    "Four measures neutralize the purge lock! The iron drawbridge swings down over the mire!",
                 ),
             }],
         }],
@@ -774,7 +789,10 @@ def build_231():
     # Solid Plaque beside Purge Funnel (pf_signpost at (12, 10..11) -> base (12, 11)!)
     E.append(_sign(
         'Dispensary Formula Plaque', (12, 11),
-        "DISPENSARY PURGE FUNNEL — REQUIRES EXACTLY 4 MEASURES. Unmarked flasks: 3 and 5. Fill at the west tap; pour or tip until one flask holds 4.",
+        [
+            "DISPENSARY PURGE FUNNEL: Needs EXACTLY 4 measures. Unmarked flasks hold 3 and 5.",
+            "Fill at the west tap, then pour or tip until one flask holds 4.",
+        ],
     ))
 
     # Apprentice Wenlow (Status, Zero-Softlock Reset, 3-Tier Progressive Hints, puzzleskip!)
@@ -785,10 +803,10 @@ def build_231():
   cmds = [_INTL("Check flasks"), _INTL("Reset flasks & step back"), _INTL("Ask for a hint")]
   cmds.push(_INTL("Skip room (puzzleskip)")) if $game_switches[301]
   cmds.push(_INTL("Never mind"))
-  ch = pbMessage(_INTL("Wenlow: Hi! Mind the bottles — I nearly dropped three just now! [3-Flask: {{1}}/3 | 5-Flask: {{2}}/5 | Funnel: {{3}}]", s, b, done), cmds, cmds.length)
+  ch = pbMessage(_INTL("Wenlow: Mind the bottles! [3-Flask: {{1}}/3 | 5-Flask: {{2}}/5 | Funnel: {{3}}]", s, b, done), cmds, cmds.length)
   case ch
   when 0
-    pbMessage(_INTL("Wenlow: You've got {{1}} in the little 3-flask and {{2}} in the big 5-flask. The Purge Funnel wants exactly 4!", s, b))
+    pbMessage(_INTL("Wenlow: You've got {{1}} in the 3-flask and {{2}} in the 5-flask. The Purge Funnel wants 4!", s, b))
   when 1
     $game_variables[{V_FLASK_3}] = 0
     $game_variables[{V_FLASK_5}] = 0
@@ -802,11 +820,13 @@ def build_231():
   when 2
     t = $game_variables[{V_HINT_TIER}].to_i
     if t == 0
-      pbMessage(_INTL("Wenlow (Hint 1/3): Sir always says: the empty space inside a flask is a measure too!"))
+      pbMessage(_INTL("Wenlow (Hint 1/3): Sir always says the empty space inside a flask is a measure too!"))
     elsif t == 1
-      pbMessage(_INTL("Wenlow (Hint 2/3): Try getting exactly 2 measures into the little 3-flask first — then think about how much empty room is left in it!"))
+      pbMessage(_INTL("Wenlow (Hint 2/3): Try getting 2 measures into the little 3-flask first."))
+      pbMessage(_INTL("Wenlow: Then think about how much empty room is left in it!"))
     else
-      pbMessage(_INTL("Wenlow (Hint 3/3): Full recipe! Fill 5 -> Pour 5 to 3 (5 holds 2) -> Tip out 3 -> Pour 5 to 3 (3 holds 2) -> Fill 5 -> Pour 5 to 3 (5 holds EXACTLY 4!) -> Pour the 5-flask into the Purge Funnel!"))
+      pbMessage(_INTL("Wenlow (Hint 3/3): Fill 5, pour 5 to 3 (5 holds 2), tip out 3, pour 5 to 3 (3 holds 2)."))
+      pbMessage(_INTL("Wenlow: Fill 5 again, pour 5 to 3: the 5-flask holds 4! Pour it into the Purge Funnel."))
     end
     $game_variables[{V_HINT_TIER}] = t + 1
   when 3
@@ -814,7 +834,7 @@ def build_231():
       $game_switches[{S_VALVE_4}] = true
       $game_map.need_refresh = true
       pbSEPlay("Anim/HealBell", 85, 100)
-      pbMessage(_INTL("Wenlow: Done! I dosed the Purge Funnel for you — the north drawbridge is open!"))
+      pbMessage(_INTL("Wenlow: Done! I dosed the Purge Funnel for you. The north drawbridge is open!"))
     end
     break
   else
@@ -842,7 +862,7 @@ end'''
     ))
     E.append(_trainer(
         (21, 18), 'BURGLAR', 'Finch', 'left',
-        "Scavenger Finch: Doctor Mott lets me watch the Dispensary shelves so long as I keep my fingers off the pure flasks!",
+        "Scavenger Finch: Doctor Mott lets me watch the shelves if I keep my hands off the pure flasks!",
         "Scavenger Finch: I only scavenge what the ward throws out. Like me, now.",
         sight=3,
     ))
@@ -967,7 +987,7 @@ def build_232():
     })
     E.append(_sign(
         'Dispensary Return Sign', (2, 12),
-        "← EXIT TO DISPENSARY (ROOM 1) — Step onto the doorway mat directly south to return to the Dispensary.",
+        "EXIT TO DISPENSARY (ROOM 1): Step onto the doorway mat south to return.",
     ))
     E.append({
         'type': 'warp',
@@ -981,7 +1001,10 @@ def build_232():
     for gy in (12, 13, 14):
         E.append(_drawbridge_event(
             f'Sludge Sluice Gate {gy}', 16, gy, S_SOCKET_A,
-            "The east steel sluice gate is bolted shut! Measure EXACTLY 1 unit at the west Tap Bench and pour it into Socket A on this island to open the gate.",
+            [
+                "The east steel sluice gate is bolted shut!",
+                "Measure EXACTLY 1 unit at the west Tap Bench and pour it into Socket A on this island.",
+            ],
             closed_tile=T_LATCH if gy == 13 else T_PDOOR,
         ))
 
@@ -990,7 +1013,10 @@ def build_232():
         for by in (7, 8):
             E.append(_drawbridge_event(
                 f'Arena Bridge {bx},{by}', bx, by, S_BASIN_B,
-                "The Arena bridge is retracted above the open corrosive mire! Basin B on East Dais B needs a cumulative total of EXACTLY 7 measures.",
+                [
+                    "The Arena bridge is retracted above the corrosive mire!",
+                    "Basin B on East Dais B needs a cumulative total of EXACTLY 7 measures.",
+                ],
                 closed_tile=(T_BARS_L if bx == 25 else T_BARS_M) if by == 8 else None,
             ))
 
@@ -1009,7 +1035,7 @@ def build_232():
     # Mask Filter Refill Station #1 (West Tap End, (5, 10)) & #2 (Island A, (13, 16))
     refill_ruby = f'''$game_variables[{V_FILTER}] = 0
 pbSEPlay("Anim/Smokescreen", 75, 125)
-pbMessage(_INTL("Mask Filter Station: Fresh bone-char cartridge seated! Rebreather restored to 10/10 sludge steps."))'''
+pbMessage(_INTL("Mask Filter Station: Fresh cartridge seated! Rebreather restored to 10/10 sludge steps."))'''
     E.append({
         'type': 'event',
         'name': 'Mask Filter Refill 1',
@@ -1048,7 +1074,7 @@ pbMessage(_INTL("Mask Filter Station: Fresh bone-char cartridge seated! Rebreath
             'commands': [{
                 'script': _ruby_exact_funnel(
                     1, S_SOCKET_A, 'Socket A',
-                    "One exact measure clicks the relay! The east sluice gate slides open over the second sludge span!",
+                    "One exact measure clicks the relay! The east sluice gate slides open!",
                 ),
             }],
         }],
@@ -1056,7 +1082,7 @@ pbMessage(_INTL("Mask Filter Station: Fresh bone-char cartridge seated! Rebreath
 
     # Basin B (East Dais B (25, 10) — CUMULATIVE EXACTLY 7 -> S332 ON; >7 overflows to 0!)
     basin_b_ruby = f'''if $game_switches[{S_BASIN_B}]
-  pbMessage(_INTL("Basin B: Balanced at exactly 7/7 measures! The north Arena bridge is wide open!"))
+  pbMessage(_INTL("Basin B: Balanced at 7/7 measures! The north Arena bridge is wide open!"))
 else
   s = $game_variables[{V_FLASK_3}].to_i
   b = $game_variables[{V_FLASK_5}].to_i
@@ -1066,7 +1092,7 @@ else
     _INTL("Pour 5-Flask ({{1}} {{2}})", b, b == 1 ? "measure" : "measures"),
     _INTL("Step back")
   ]
-  ch = pbMessage(_INTL("Basin B (Cumulative) — Currently {{1}}/7 measures. [3-Flask: {{2}}/3 | 5-Flask: {{3}}/5]", cur, s, b), cmds, 3)
+  ch = pbMessage(_INTL("Basin B (Cumulative): {{1}}/7 measures. [3-Flask: {{2}}/3 | 5-Flask: {{3}}/5]", cur, s, b), cmds, 3)
   if ch == 0 || ch == 1
     amt = (ch == 0) ? s : b
     $game_variables[(ch == 0) ? {V_FLASK_3} : {V_FLASK_5}] = 0
@@ -1085,11 +1111,11 @@ else
       elsif tot > 7
         $game_variables[{V_BASIN}] = 0
         pbSEPlay("GUI sel buzzer", 85, 90)
-        pbMessage(_INTL("{{1}} measures — too much! Basin B overflows and drains completely back to 0/7!", tot))
+        pbMessage(_INTL("{{1}} measures is too much! Basin B overflows and drains back to 0/7!", tot))
       else
         $game_variables[{V_BASIN}] = tot
         pbSEPlay("Anim/Water2", 80, 100)
-        pbMessage(_INTL("Basin B absorbs the dose — now holding {{1}}/7 measures.", tot))
+        pbMessage(_INTL("Basin B absorbs the dose. Now holding {{1}}/7 measures.", tot))
       end
     end
   end
@@ -1102,7 +1128,7 @@ end'''
     })
 
     # Emergency Filter Recall Cord on Dais B (27, 15) — safe fast return to Tap End keeping flasks & Basin B!
-    recall_ruby = f'''if pbConfirmMessage(_INTL("Pull the Emergency Filter Recall cord to return safely to the West Tap End? (Flasks and delivered doses are kept!)"))
+    recall_ruby = f'''if pbConfirmMessage(_INTL("Pull the Filter Recall cord back to the West Tap End? Flasks and doses stay safe."))
   $game_variables[{V_FILTER}] = 0
   pbSEPlay("Anim/Smokescreen", 75, 115)
   pbFadeOutIn do
@@ -1122,7 +1148,8 @@ end'''
 rem = 10 - $game_variables[{V_FILTER}].to_i
 if rem <= 0
   pbSEPlay("Poison step", 95, 95)
-  pbMessage(_INTL("Your mask filter is spent! Corrosive fumes drive you back to the Tap End. (Your flasks and delivered doses are kept!)"))
+  pbMessage(_INTL("Your mask filter is spent! Corrosive fumes drive you back to the Tap End."))
+  pbMessage(_INTL("Your flasks and delivered doses stayed safe."))
   $game_variables[{V_FILTER}] = 0
   pbFadeOutIn do
     $game_player.moveto(4, 13)
@@ -1130,7 +1157,7 @@ if rem <= 0
   end
 elsif rem == 2
   pbSEPlay("Poison step", 75, 105)
-  pbMessage(_INTL("Your mask filter hisses softly — only 2 sludge steps left!"))
+  pbMessage(_INTL("Your mask filter hisses softly: only 2 sludge steps left!"))
 else
   pbSEPlay("Poison step", 45, 100)
 end'''
@@ -1153,10 +1180,10 @@ end'''
   cmds = [_INTL("Check status"), _INTL("Reset flasks & filter"), _INTL("Ask for a hint")]
   cmds.push(_INTL("Skip room (puzzleskip)")) if $game_switches[301]
   cmds.push(_INTL("Back to work"))
-  ch = pbMessage(_INTL("Wenlow: Mind your mask! Sir says I'll run this place one day — I say not till I can carry a tray! [3F:{{1}} 5F:{{2}} Filter:{{3}}/10 | A:{{4}} | B:{{5}}]", s, b, rem, sa, bb), cmds, cmds.length)
+  ch = pbMessage(_INTL("Wenlow: Mind your mask! [3F:{{1}} 5F:{{2}} Filter:{{3}}/10 | A:{{4}} | B:{{5}}]", s, b, rem, sa, bb), cmds, cmds.length)
   case ch
   when 0
-    pbMessage(_INTL("Wenlow: 3-Flask={{1}}/3, 5-Flask={{2}}/5, Filter={{3}}/10 steps left. Socket A: {{4}}. Basin B: {{5}}.", s, b, rem, sa, bb))
+    pbMessage(_INTL("Wenlow: 3-Flask={{1}}/3, 5-Flask={{2}}/5, Filter={{3}}/10. Socket A: {{4}}. Basin B: {{5}}.", s, b, rem, sa, bb))
   when 1
     $game_variables[{V_FLASK_3}] = 0
     $game_variables[{V_FLASK_5}] = 0
@@ -1166,16 +1193,21 @@ end'''
       $game_player.moveto(4, 13)
       $game_player.turn_right
     end
-    pbMessage(_INTL("Wenlow: Fresh filter cartridge and rinsed flasks — your delivered Socket A & Basin B doses stayed safe!"))
+    pbMessage(_INTL("Wenlow: Fresh filter and rinsed flasks! Your Socket A & Basin B doses stayed safe."))
     break
   when 2
     t = $game_variables[{V_HINT_TIER}].to_i
     if t == 0
-      pbMessage(_INTL("Wenlow (Hint 1/3): You can pour between flasks at the island trays, sir lets me — you can only FILL at this west tap! And always hit the glowing filter station on Island A!"))
+      pbMessage(_INTL("Wenlow (Hint 1/3): You can pour between flasks at the island trays, sir lets me."))
+      pbMessage(_INTL("Wenlow: You can only FILL at this west tap, so always recharge your filter on Island A!"))
     elsif t == 1
-      pbMessage(_INTL("Wenlow (Hint 2/3): Basin B adds up cumulatively! On trip two, fill both flasks at the tap so they hold 2 + 5 = 7 together, refill on Island A, then pour both into Basin B!"))
+      pbMessage(_INTL("Wenlow (Hint 2/3): Basin B adds up cumulatively! On trip two, fill both flasks at the tap."))
+      pbMessage(_INTL("Wenlow: Carry 2 + 5 = 7 together, refill your filter on Island A, then pour both into Basin B!"))
     else
-      pbMessage(_INTL("Wenlow (Hint 3/3): Trip 1: Fill 3 -> Pour 3 to 5 -> Fill 3 -> Pour 3 to 5 (3-Flask holds 1!). Cross to Island A, pour 1 into Socket A, refill filter, return! Trip 2: Make 2 in 3-Flask (Fill 5->3, Tip 3, 5->3), then Fill 5 (you carry 2 + 5!). Cross to A, refill filter, cross to B, pour BOTH flasks = 7!"))
+      pbMessage(_INTL("Wenlow (Hint 3/3): Trip 1: Fill 3, pour 3->5, fill 3, pour 3->5. Your 3-flask holds 1!"))
+      pbMessage(_INTL("Wenlow: Cross to Island A, pour 1 into Socket A, refill your filter, and head back west."))
+      pbMessage(_INTL("Wenlow: Trip 2: Make 2 in 3-Flask (fill 5->3, tip 3, 5->3), then fill 5 to carry 2 + 5."))
+      pbMessage(_INTL("Wenlow: Cross to A, refill your filter, cross to Dais B, and pour BOTH flasks for 7!"))
     end
     $game_variables[{V_HINT_TIER}] = t + 1
   when 3
@@ -1216,7 +1248,8 @@ end'''
         }],
     })
     mastery_vat_ruby = f'''if $game_switches[{S_QUIET_DONE}]
-  pbMessage(_INTL("Quiet Alcove Vat: All three sedative doses (1, 3, and 6) measured perfectly. Wenlow's note rests beside the clean phials."))
+  pbMessage(_INTL("Quiet Alcove Vat: All three sedative doses (1, 3, and 6) are balanced."))
+  pbMessage(_INTL("Wenlow's note still rests beside the clean phials."))
 else
   targets = [1, 3, 6]
   st = $game_variables[{V_QUIET_STEP}].to_i
@@ -1228,7 +1261,7 @@ else
     _INTL("Pour 9-Flask ({{1}} {{2}})", b, b == 1 ? "measure" : "measures"),
     _INTL("Step back")
   ]
-  ch = pbMessage(_INTL("Quiet Alcove Vat (Dose {{1}}/3 — Needs EXACTLY {{2}}) [4-Flask: {{3}}/4 | 9-Flask: {{4}}/9]", st + 1, want, s, b), cmds, 3)
+  ch = pbMessage(_INTL("Quiet Alcove Vat (Dose {{1}}/3, Needs {{2}}): [4-Flask: {{3}}/4 | 9-Flask: {{4}}/9]", st + 1, want, s, b), cmds, 3)
   if ch == 0 || ch == 1
     amt = (ch == 0) ? s : b
     $game_variables[(ch == 0) ? {V_FLASK_4} : {V_FLASK_9}] = 0
@@ -1241,13 +1274,14 @@ else
         pbMessage(_INTL("Exact dose 6! All three Quiet Ward formulas are balanced!"))
         pbReceiveItem(:SYNTHETICSEED, 2)
         pbReceiveItem(:BLACKSLUDGE, 1)
-        pbMessage(_INTL("Tucked under the tray is a slip in Wenlow's round handwriting: 'Thanks for helping with the Quiet ones. Sir pretends he doesn't cry. — W.'"))
+        pbMessage(_INTL("Tucked under the tray is a slip in Wenlow's round hand:"))
+        pbMessage(_INTL("'Thanks for helping with the Quiet ones. Sir pretends he doesn't cry.' Signed, W."))
       else
         pbMessage(_INTL("Exact dose {{1}}! Next Quiet Ward dose requires EXACTLY {{2}}.", want, targets[st]))
       end
     else
       pbSEPlay("GUI sel buzzer", 80, 95)
-      pbMessage(_INTL("That was {{1}} {{2}} — the quiet formula requires EXACTLY {{3}}.", amt, amt == 1 ? "measure" : "measures", want))
+      pbMessage(_INTL("That was {{1}} {{2}}. The quiet formula requires EXACTLY {{3}}.", amt, amt == 1 ? "measure" : "measures", want))
     end
   end
 end'''
@@ -1260,16 +1294,20 @@ end'''
 
     # Solid Plaques (backed by real solid pf_signposts!)
     E += [
-        _sign('Island A Plaque', (15, 16),
-              "ISLAND A — Socket A requires EXACTLY 1 measure to raise the east sluice gate. Always recharge your mask filter at the glowing lamp before crossing the 7-step sludge span!"),
-        _sign('Quiet Alcove Plaque', (18, 22),
-              "OPTIONAL MASTERY: THE QUIET ALCOVE — Measure doses of 1, 3, and 6 in order using unmarked 4- and 9-measure flasks to earn Corvin's Corrosive Mire field hoard!"),
+        _sign('Island A Plaque', (15, 16), [
+            "ISLAND A: Socket A needs EXACTLY 1 measure to raise the east sluice gate.",
+            "Always recharge your mask filter at the glowing lamp before the 7-step sludge span!",
+        ]),
+        _sign('Quiet Alcove Plaque', (18, 22), [
+            "OPTIONAL MASTERY: THE QUIET ALCOVE. Measure doses of 1, 3, and 6 in order.",
+            "Use the unmarked 4- and 9-measure flasks to earn Corvin's Corrosive Mire field hoard!",
+        ]),
     ]
 
     # Canonical PBS Trainers for Map 232: Lorcan guards south wing; Mudge at (20,4) facing down (sight=2) guards ENTIRE north corridor!
     E.append(_trainer(
         (7, 21), 'SCIENTIST', 'Lorcan', 'right',
-        "Scientist Lorcan: Careful with those unmarked flasks — one drop too many and the whole gallery fumes over!",
+        "Scientist Lorcan: Careful with those unmarked flasks. One drop too many and the gallery fumes!",
         "Scientist Lorcan: Mind the sludge. It's had a longer day than you.",
         sight=3,
     ))
@@ -1413,7 +1451,7 @@ def build_233():
     })
     E.append(_sign(
         'Operating Lift Sign', (16, 12),
-        "INFIRMARY FAST-EXIT LIFT — Step onto the bolted steel lift plate directly below to return straight to the Gym Entrance!",
+        "INFIRMARY FAST-EXIT LIFT: Step onto the steel lift plate below to return to the Entrance.",
     ))
 
     # WARDEN CORVIN MOTT (story/26_SCRIPT_CH7.md:328-347 + GYM_PUZZLES.md double: true + S333 Mastery line!)
@@ -1424,22 +1462,28 @@ if Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)
   pbMessage(_INTL("Corvin: ...Well. That's the correct dose."))
   Prismfall.award_badge(pfm_gym(:LEADER_CORVIN))
   pbSEPlay("Anim/HealBell", 90, 100)
-  pbMessage(_INTL("Six clear notes ring out as the Remedy Badge settles in. Light runs along your badge case's seams like water in a channel."))
+  pbMessage(_INTL("Six clear notes ring out as the Remedy Badge settles in."))
+  pbMessage(_INTL("Light runs along your badge case's seams like water in a channel."))
   pbMessage(_INTL("Corvin: Your case sings. I'd have that looked at. Not by me. I'm busy."))
   pbReceiveItem(:TM06)
-  pbMessage(_INTL("Corvin: Poison Jab. Close in, quick, and they go home feeling worse. It's the bedside manner I was never taught."))
-  pbMessage(_INTL("Corvin: The ferrymen down on Mirefen's south steps will give you Surf now. Lake Sallow's east, past Leechman's Walk. Cindervault's past it. Don't drink the lake either."))
+  pbMessage(_INTL("Corvin: Toxic. A small dose that grows every turn. They go home feeling worse."))
+  pbMessage(_INTL("Corvin: It's the bedside manner I was never taught."))
+  pbMessage(_INTL("Corvin: The ferrymen on Mirefen's south steps will give you Surf now."))
+  pbMessage(_INTL("Corvin: Lake Sallow's east, past Leechman's Walk. Cindervault's past it. Don't drink it."))
   if $game_switches[{S_QUIET_DONE}]
-    pbMessage(_INTL("Corvin: ...And Wenlow told me you measured for the Quiet Alcove too. Four and nine isn't easy. Thank you. Don't tell him I said that."))
+    pbMessage(_INTL("Corvin: Wenlow told me you measured for the Quiet Alcove too. Four and nine isn't easy."))
+    pbMessage(_INTL("Corvin: Thank you. Don't tell him I said that."))
   end
   $game_variables[127] = 5 if $game_variables[127].to_i < 5
   $game_self_switches[[233, @event_id, "A"]] = true
   $game_map.need_refresh = true
 end'''
     corvin_after_ruby = f'''if $game_switches[{S_QUIET_DONE}]
-  pbMessage(_INTL("Corvin: Four and nine in the Quiet Alcove, and clean work in the Theatre. You'd make a passable apothecary if you weren't busy collecting Badges."))
+  pbMessage(_INTL("Corvin: Four and nine in the Quiet Alcove, and clean work in the Theatre."))
+  pbMessage(_INTL("Corvin: You'd make a passable apothecary if you weren't busy collecting Badges."))
 end
-pbMessage(_INTL("Corvin: Take the east lift if you want a quick ride down to the lobby — and mind the ferrymen for Surf before heading east to Ashkaar."))'''
+pbMessage(_INTL("Corvin: Take the east lift for a quick ride down to the lobby."))
+pbMessage(_INTL("Corvin: Mind the ferrymen for Surf before heading east to Ashkaar."))'''
 
     E.append({
         'type': 'event',

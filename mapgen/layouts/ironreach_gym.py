@@ -247,6 +247,8 @@ def _make_npc(name, at, sprite, d, lines, move='fixed'):
 
 
 def _sign(name, at, text):
+    if isinstance(text, (list, tuple)):
+        return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'commands': list(text)}
     return {'type': 'sign', 'name': name, 'at': list(at), 'post': False, 'text': text}
 
 
@@ -302,8 +304,8 @@ def _lamp_event(name, at, lit_sw):
         'name': name,
         'at': list(at),
         'pages': [
-            {'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ["An iron signal lamp — unlit until the ring's trial is cleared."]},
-            {'cond': {'switch': lit_sw}, 'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["The iron signal lamp blazes bright — the gate stands open!"]},
+            {'graphic': {'tile': T_LAMP_OFF}, 'trigger': 'action', 'commands': ["An iron signal lamp, unlit until the ring's trial is cleared."]},
+            {'cond': {'switch': lit_sw}, 'graphic': {'tile': T_LAMP_ON}, 'trigger': 'action', 'commands': ["The iron signal lamp blazes bright: the gate stands open!"]},
         ],
     }
 
@@ -379,8 +381,8 @@ def _build_plate_eval_ruby(map_id, plates, heavy_names, done_sw, unlock_msg, unl
         f'        pfm_shake(3, 10, 10)\n'
         f'{flash_line}'
         f'        $game_map.need_refresh = true\n'
-        f'        pbMessage(_INTL({unlock_msg!r}))\n'
-        f'      end\n'
+        + ''.join(f'        pbMessage(_INTL({m!r}))\n' for m in (unlock_msg if isinstance(unlock_msg, (list, tuple)) else [unlock_msg]))
+        + f'      end\n'
     )
 
 
@@ -415,8 +417,8 @@ def _boulder_event(name, at, map_id, ropes, plates, heavy_names, done_sw=None, u
             f'      $game_map.need_refresh = true\n'
             f'      if _all_held && _new_latch\n'
             f'        pfm_shake(3, 10, 8)\n'
-            f'        pbMessage(_INTL({bell_announce_msg!r}))\n'
-            f'      end\n'
+            + ''.join(f'        pbMessage(_INTL({m!r}))\n' for m in (bell_announce_msg if isinstance(bell_announce_msg, (list, tuple)) else [bell_announce_msg]))
+            + f'      end\n'
         )
     ruby = (
         f'_ev = get_self\n'
@@ -641,8 +643,16 @@ def _hiro_event(at, map_id, room_title, status_ruby, reset_code, hint_var, hints
             f'    _loop = false\n'
         )
 
+    def _hint_lines(idx, h):
+        parts = list(h) if isinstance(h, (list, tuple)) else [h]
+        out = []
+        for pi, part in enumerate(parts):
+            prefix = f'Apprentice Hiro (Hint {idx}/3): ' if pi == 0 else 'Apprentice Hiro: '
+            out.append(f'      pbMessage(_INTL("{prefix}{part}"))\n')
+        return ''.join(out)
+
     ruby = (
-        f'pbMessage(_INTL("Apprentice Hiro: Welcome to {room_title}! Discipline over rage — need a ring reset or a coaching tip?"))\n'
+        f'pbMessage(_INTL("Apprentice Hiro: Welcome to {room_title}! Discipline over rage. Need a reset or a tip?"))\n'
         f'_loop = true\n'
         f'while _loop\n'
         f'  _cmds = [_INTL("Room Status"), _INTL("Reset the Room"), _INTL("Coaching Hint")]\n'
@@ -658,12 +668,12 @@ def _hiro_event(at, map_id, room_title, status_ruby, reset_code, hint_var, hints
         f'    $game_variables[{hint_var}] = $game_variables[{hint_var}].to_i + 1\n'
         f'    _tier = [$game_variables[{hint_var}].to_i, 3].min\n'
         f'    if _tier == 1\n'
-        f'      pbMessage(_INTL("Apprentice Hiro (Hint 1/3): {h1}"))\n'
-        f'    elsif _tier == 2\n'
-        f'      pbMessage(_INTL("Apprentice Hiro (Hint 2/3): {h2}"))\n'
-        f'    else\n'
-        f'      pbMessage(_INTL("Apprentice Hiro (Hint 3/3): {h3}"))\n'
-        f'    end\n'
+        + _hint_lines(1, h1)
+        + f'    elsif _tier == 2\n'
+        + _hint_lines(2, h2)
+        + f'    else\n'
+        + _hint_lines(3, h3)
+        + f'    end\n'
         f'  when _INTL("Skip this Room")\n'
         f'    if pbConfirmMessage(_INTL("Have Apprentice Hiro open this room\'s gate for you?"))\n'
         + '\n'.join('      ' + ln for ln in skip_ruby.splitlines()) + '\n'
@@ -1023,15 +1033,21 @@ def build_270():
     # Kaito's Plaque on solid pf_signpost base (8, 12)
     E.append(_sign(
         "Kaito's Iron Plaque", (8, 12),
-        "IRONREACH GYM — THE PIT. Carved in steel by Warden Kaito Ren: 'Don't fight the one in front of you. Move it. Every step you take, they take.'"
+        [
+            "IRONREACH GYM: THE PIT. Carved in steel by Warden Kaito Ren:",
+            "'Don't fight the one in front of you. Move it. Every step you take, they take.'",
+        ]
     ))
 
     # Gym Guide (canonical Ch9 rules briefing — explicitly explains the golden rope-break safety rule!)
     E.append(_make_npc('Gym Guide', (7, 13), 'NPC 15', 'right', [
-        "Gym Guide: Yo, champ-in-the-making! Welcome to Kaito's Pit — Fighting-types on the Colosseum field!",
-        "Gym Guide: Every knockout gets the crowd going, and a roused crowd hits harder. Psychic and Flying go over their heads, and Fairies don't care how loud it gets.",
-        "Gym Guide: Listen close to Kaito's ring rules: Every step you take, the sparring partners take one. Step onto a golden rope line — they can't cross ropes, and the ring judges call a rope break so they can't tag you while you're standing on one!",
-        "Gym Guide: And remember: Strength boulders hold down iron pressure plates — and so do sparring partners!",
+        "Gym Guide: Yo, champ-in-the-making! Welcome to Kaito's Pit: Fighting on the Colosseum field!",
+        "Gym Guide: Every knockout gets the crowd going, and a roused crowd hits harder.",
+        "Gym Guide: Psychic and Flying go over their heads, and Fairies don't care how loud it gets.",
+        "Gym Guide: Kaito's ring rules: every step you take, the sparring partners take one.",
+        "Gym Guide: Step onto a golden rope line. They can't cross ropes, and judges call a rope break.",
+        "Gym Guide: That means they can't tag you while you stand on a rope!",
+        "Gym Guide: And remember: Strength boulders hold down iron pressure plates, and so do partners!",
     ]))
 
     # Ring Medic (free full party heal!)
@@ -1056,7 +1072,8 @@ pbMessage(_INTL("Your party was restored to full health!"))'''
   pbMessage(_INTL("Odessa: There you are! Eight badges, says the board."))
   pbMessage(_INTL("Odessa: Fly's allowed at eight, and I don't trust the post to deliver it."))
   pbReceiveItem(:HM02)
-  pbMessage(_INTL("Odessa: Courier's privilege. I deliver in person when I like the address. Come to Skyreach sometime: we've got a gym, a storm, and the best dead-letter office in the realm!"))
+  pbMessage(_INTL("Odessa: Courier's privilege. I deliver in person when I like the address."))
+  pbMessage(_INTL("Odessa: Come to Skyreach sometime: we've got a gym, a storm, and the best dead-letter office!"))
   $game_self_switches[[270, @event_id, "A"]] = true
   $game_map.need_refresh = true
 else
@@ -1231,9 +1248,9 @@ if !$game_switches[{S_BELL_1}]
   $game_switches[{S_BELL_1}] = true
   pfm_shake(4, 12, 10)
   $game_map.need_refresh = true
-  pbMessage(_INTL("DONG!! The East Rope-Line Bell echoes across the pit! The steel gate to Puzzle Room 2 unlocks!"))
+  pbMessage(_INTL("DONG! The East Rope-Line Bell echoes across the pit! The gate to Puzzle Room 2 unlocks!"))
 else
-  pbMessage(_INTL("DONG! Room 1 is cleared — step through the north-east gate to Puzzle Room 2!"))
+  pbMessage(_INTL("DONG! Room 1 is cleared. Step through the north-east gate to Puzzle Room 2!"))
 end'''
     E.append({
         'type': 'event',
@@ -1246,17 +1263,17 @@ end'''
     E.append(_pursuer_event(
         'Spar_271_W', (7, 7), 'Followers/MACHOP', S_TEACH_BELL,
         "Machop bounces on its heels, matching your stance step for step!",
-        "Machop bows respectfully — you outmaneuvered it around the pillar!"
+        "Machop bows respectfully. You outmaneuvered it around the pillar!"
     ))
     E.append(_pursuer_event(
         'Spar_271_E1', (20, 7), 'Followers/MAKUHITA', S_BELL_1,
         "Makuhita slaps its palms together, watching the golden rope line!",
-        "Makuhita nods proudly — it couldn't cross the ropes to stop you!"
+        "Makuhita nods proudly. It couldn't cross the ropes to stop you!"
     ))
     E.append(_pursuer_event(
         'Spar_271_E2', (22, 7), 'Followers/HITMONLEE', S_BELL_1,
         "Hitmonlee stretches its legs, ready to intercept your rush!",
-        "Hitmonlee lowers its guard — clean footwork!"
+        "Hitmonlee lowers its guard. Clean footwork!"
     ))
 
     ropes_271e_h = [(x, 12) for x in range(16, 27) if x != 21]
@@ -1303,9 +1320,20 @@ end'''
     E.append(_hiro_event(
         (12, 21), 271, 'the Sparring Floor', status_271, reset_271, V_HINT_271,
         (
-            "Sparring partners always close the larger gap first. Use the 3x3 stone pillar in the West ring to pull Machop to one side, then circle past it!",
-            "In the East ring, YOU can step right onto the golden rope lines — the ring judges call a rope break while you're standing on a rope, so sparring partners can't cross ropes OR tag you there! Hold them on the ropes to split them apart!",
-            "West: walk up the right side of the pillar until Machop commits east, circle clockwise around the pillar and dash to the West Bell. East: step onto the west golden rope at (19,12) — remember you're safe from tags while standing on a rope! — lure Makuhita and Hitmonlee into the rope pockets, then cut north around the center post to the East Bell!"
+            [
+                "Sparring partners always close the larger gap first.",
+                "Use the 3x3 stone pillar in the West ring to pull Machop to one side, then circle past!",
+            ],
+            [
+                "In the East ring, YOU can step onto the golden rope lines.",
+                "Judges call a rope break there, so partners can't cross ropes or tag you on one!",
+                "Hold them against the ropes to split them apart.",
+            ],
+            [
+                "West: walk up the pillar's right side till Machop goes east, circle clockwise to the West Bell.",
+                "East: step onto the west golden rope at (19,12), where you're safe from tags.",
+                "Lure Makuhita and Hitmonlee into the rope pockets, then cut north around the post to the Bell!",
+            ],
         ),
         skip_271,
     ))
@@ -1320,14 +1348,18 @@ end'''
     })
     E.append(_sign(
         "Kaito's Sparring Sign", (5, 20),
-        "KAITO'S RULE #1: 'Don't fight the one in front of you. Move it. Step onto a golden rope line — the ring judges call a rope break, so sparring partners can neither cross ropes nor tag you while you stand on one.'"
+        [
+            "KAITO'S RULE #1: 'Don't fight the one in front of you. Move it.'",
+            "Step onto a golden rope line: judges call a rope break.",
+            "Sparring partners can neither cross ropes nor tag you while you stand on one.",
+        ]
     ))
 
     # BOTH Canonical PBS Trainers in 271 (100% open sightlines in Safe South Foyer!)
     E.append(_trainer(
         (8, 22), 'CRUSHGIRL', 'Mika', 'right',
         "Crush Girl Mika: Footwork check before you hit Kaito's sand! Let's see if you can keep your balance!",
-        "Crush Girl Mika: You stepped where I stepped — then right past me! Go ring that West Bell!",
+        "Crush Girl Mika: You stepped where I stepped, then right past me! Go ring that West Bell!",
         sight=3,
     ))
     E.append(_trainer(
@@ -1483,7 +1515,7 @@ def build_272():
     })
     E.append(_gate_event(
         'Room 2 North Gate', (14, 5), S_BELL_2,
-        "A heavy steel sluice shutter seals the path to the Gauntlet! Hold BOTH iron plates down and ring the Central Bell!",
+        "A steel shutter seals the Gauntlet! Hold BOTH iron plates down and ring the Central Bell!",
         tile_id=T_GATE_SHUT,
     ))
     E.append(_lamp_event('Lamp Room 2 West', (12, 6), S_BELL_2))
@@ -1506,7 +1538,10 @@ def build_272():
     for pnm, px, py in plates_272:
         E.append(_plate_event(pnm, (px, py)))
 
-    bell_ready_msg = "CLICK-CLANG!! Both iron pressure plates locked — the Central Ring Bell's iron clasp drops! Step into the center ring and ring the bell!"
+    bell_ready_msg = [
+        "CLICK-CLANG! Both iron plates locked, dropping the Central Ring Bell's iron clasp!",
+        "Step into the center ring and ring the bell!",
+    ]
     E.append(_boulder_event(
         'Boulder_272_W', (6, 15), 272, ropes_272, plates_272, heavy_272,
         bell_announce_msg=bell_ready_msg, blocked_pts=[(14, 5), (14, 4)],
@@ -1519,12 +1554,12 @@ def build_272():
     E.append(_pursuer_event(
         'Spar_272_W', (6, 7), 'Followers/HITMONCHAN', S_BELL_2,
         "Hitmonchan bob-and-weaves behind the west golden rope line, waiting for an opening!",
-        "Hitmonchan taps its gloves together in respect — solid boulder work!"
+        "Hitmonchan taps its gloves together in respect. Solid boulder work!"
     ))
     E.append(_pursuer_event(
         'Spar_272_E', (22, 7), 'Followers/HARIYAMA', S_BELL_2,
         "Hariyama stomps the sand behind the east golden rope line!",
-        "Hariyama gives a deep nod — cleanly boxed out!"
+        "Hariyama gives a deep nod. Cleanly boxed out!"
     ))
 
     bell_272_ruby = f'''if $game_switches[{S_BELL_2}]
@@ -1539,10 +1574,12 @@ else
     pbSEPlay("Mining iron", 95, 90)
     pfm_shake(4, 12, 10)
     $game_map.need_refresh = true
-    pbMessage(_INTL("DONG!! Both iron plates hold steady as the Central Ring Bell thunders! The steel gate to Puzzle Room 3 opens!"))
+    pbMessage(_INTL("DONG! Both iron plates hold steady as the Central Ring Bell thunders!"))
+    pbMessage(_INTL("The steel gate to Puzzle Room 3 slides open!"))
   else
     pbSEPlay("Player bump", 80, 100)
-    pbMessage(_INTL("An iron clasp holds the bell clapper silent! Hold down BOTH the West (6,11) and East (22,11) iron plates with Strength boulders first!"))
+    pbMessage(_INTL("An iron clasp holds the bell clapper silent!"))
+    pbMessage(_INTL("Hold BOTH the West (6,11) and East (22,11) iron plates with Strength boulders first!"))
   end
 end'''
     E.append({
@@ -1580,9 +1617,20 @@ end'''
     E.append(_hiro_event(
         (11, 21), 272, 'the Boulder & Rope Ring', status_272, reset_272, V_HINT_272,
         (
-            "Strength boulders do two jobs at once in this ring: they hold down iron pressure plates AND plug the 1-tile gaps in the golden rope lines so sparring partners can't get out!",
-            "If you walk straight up behind a boulder, the sparring partner rushes down through the rope gap. Bait each partner sideways into its corner rope pocket first, then shove the boulder straight north onto the gap plate!",
-            "Walk to the far-left golden rope (x=4) to pull Hitmonchan into the west corner pocket, then rush under the west boulder and push it 4 tiles north onto the West Plate (6,11) — trapping it! Repeat on the east side for Hariyama and the East Plate (22,11), then step into the central rope ring and ring the bell!"
+            [
+                "Strength boulders do two jobs here: they hold down iron pressure plates...",
+                "...AND plug the 1-tile gaps in the golden ropes so sparring partners can't get out!",
+            ],
+            [
+                "Walk straight up behind a boulder and the sparring partner rushes through the gap.",
+                "Bait each partner sideways into its corner rope pocket first.",
+                "Then shove the boulder straight north onto the gap plate!",
+            ],
+            [
+                "Walk to the far-left rope (x=4) to pull Hitmonchan into the west corner pocket.",
+                "Rush under the west boulder and push it 4 tiles north onto West Plate (6,11) to trap it!",
+                "Repeat on the east side for Hariyama and East Plate (22,11), then ring the center bell!",
+            ],
         ),
         skip_272,
     ))
@@ -1599,7 +1647,7 @@ end'''
     E.append(_trainer(
         (5, 21), 'CRUSHGIRL', 'Aiko', 'right',
         "Crush Girl Aiko: Strength and timing go hand-in-hand in Kaito's Pit! Let's see your form!",
-        "Crush Girl Aiko: Kaito says losing is a lesson. I'm very educated. Try plugging those rope gaps with the boulders!",
+        "Crush Girl Aiko: Kaito says losing is a lesson. I'm very educated. Plug those rope gaps with boulders!",
         sight=3,
     ))
     E.append(_trainer(
@@ -1609,7 +1657,8 @@ end'''
         sight=3, double=True, sprite_override='trainer_BLACKBELT',
     ))
     E.append(_make_npc('Crush Kin Rei', (23, 21), 'trainer_CRUSHGIRL', 'left', [
-        "Rei: Jin and I train side-by-side every morning in the Iron Pit. Talk to Jin right beside me if you haven't fought us yet!",
+        "Rei: Jin and I train side-by-side every morning in the Iron Pit.",
+        "Rei: Talk to Jin right beside me if you haven't fought us yet!",
     ]))
 
     _place_stamp_over(m, 'pf_bellpost', 14, 9, base_z=1, top_z=2, top_rows=2, solid=True)   # Base (14, 11)
@@ -1748,7 +1797,7 @@ def build_273():
     })
     E.append(_gate_event(
         'Arena Gate', (10, 5), S_GAUNTLET,
-        "The steel sluice gate to Warden Kaito's Arena is sealed! Hold down BOTH Gauntlet pressure plates (P1 and P2) simultaneously!",
+        "Warden Kaito's Arena Gate is sealed! Hold BOTH Gauntlet plates (P1 and P2) down at once!",
         tile_id=T_GATE_SHUT,
     ))
     E.append(_lamp_event('Lamp Arena W', (8, 5), S_GAUNTLET))
@@ -1761,7 +1810,10 @@ def build_273():
     # Plate_273_P1 moved cleanly OFF the 1-tile Arena Gate axis (10,6) -> (8,6) so solving leaves (10,6)->(10,5)->(10,4) 100% UNPLUGGED!
     plates_g = [('Plate_273_P1', 8, 6), ('Plate_273_P2', 10, 14)]
     heavy_g = ['Boulder_273_1', 'Boulder_273_2', 'Boulder_273_3', 'Spar_273_W', 'Spar_273_E']
-    unlock_g_msg = "CLANG-THOOM!! Both Gauntlet iron plates hold firm — the steel Arena Gate to Warden Kaito's Pit slides open clear ahead!"
+    unlock_g_msg = [
+        "CLANG-THOOM! Both Gauntlet iron plates hold firm!",
+        "The steel Arena Gate to Warden Kaito's Pit slides open clear ahead!",
+    ]
 
     for pnm, px, py in plates_g:
         E.append(_plate_event(pnm, (px, py)))
@@ -1774,19 +1826,22 @@ def build_273():
     E.append(_pursuer_event(
         'Spar_273_W', (4, 10), 'Followers/MACHAMP', S_GAUNTLET,
         "Machamp flexes all four arms across the west golden rope bar!",
-        "Machamp crosses its arms with an approving grunt — the Arena Gate is open!"
+        "Machamp crosses its arms with an approving grunt. The Arena Gate is open!"
     ))
     E.append(_pursuer_event(
         'Spar_273_E', (16, 10), 'Followers/CONKELDURR', S_GAUNTLET,
         "Conkeldurr hefts its concrete pillars behind the east golden rope bar!",
-        "Conkeldurr rests its pillars — worthy of Warden Kaito!"
+        "Conkeldurr rests its pillars. Worthy of Warden Kaito!"
     ))
 
     ropes_m_h = [(24, 12), (25, 12), (26, 12)]
     ropes_m = set(ropes_m_h)
     plates_m = [('Plate_273_M1', 22, 9), ('Plate_273_M2', 25, 11)]
     heavy_m = ['Boulder_273_M', 'Spar_273_M']
-    unlock_m_msg = "Three hollow knocks sound behind the iron seal... then silence. Blue aura flickers across the stone wall as Kaito's Marrowgate Mastery Coffer unlocks!"
+    unlock_m_msg = [
+        "Three muffled knocks sound behind the iron seal... then silence.",
+        "Blue aura flickers across the stone wall as Kaito's Marrowgate Coffer unlocks!",
+    ]
 
     for pnm, px, py in plates_m:
         E.append(_plate_event(pnm, (px, py)))
@@ -1795,7 +1850,7 @@ def build_273():
     ))
     E.append(_pursuer_event(
         'Spar_273_M', (25, 8), 'Followers/MACHOKE', S_MARROWGATE,
-        "Machoke stands heavy and silent beside the sealed Marrowgate plaque, ready to mirror your steps.",
+        "Machoke stands silent beside the Marrowgate plaque, ready to mirror your steps.",
         "Machoke bows its head softly beside the unlatched Marrowgate coffer."
     ))
 
@@ -1805,7 +1860,7 @@ pbMessage(_INTL("Behind the sealed iron door lies only cold stone and dust. Empt
 pbReceiveItem(:TELLURICSEED, 2)
 pbReceiveItem(:BLACKBELT, 1)
 pbReceiveItem(:EXPERTBELT, 1)
-pbMessage(_INTL("A folded order slip rests at the bottom: 'MARROWGATE — SEALED AF 285 — BY ORDER. Forgive me.'"))
+pbMessage(_INTL("A folded order slip rests at the bottom: 'MARROWGATE. SEALED AF 285. BY ORDER. Forgive me.'"))
 $game_self_switches[[273, @event_id, "A"]] = true
 $game_map.need_refresh = true'''
     E.append({
@@ -1818,7 +1873,8 @@ $game_map.need_refresh = true'''
                 'trigger': 'action',
                 'commands': [
                     {'script': 'pbSEPlay("Mining iron", 70, 80)'},
-                    "MARROWGATE COFFER (SEALED) — Faint knocking sounds from behind the iron gate: three knocks... a pause... three knocks. Hold down BOTH alcove plates simultaneously to unseal it!",
+                    "MARROWGATE COFFER (SEALED): Faint knocking sounds from behind the iron gate.",
+                    "Three knocks... a pause... three knocks. Hold BOTH alcove plates at once to unseal it!",
                 ],
             },
             {
@@ -1831,7 +1887,7 @@ $game_map.need_refresh = true'''
                 'cond': {'switch': S_MARROWGATE, 'self': 'A'},
                 'graphic': {'tile': T_CHEST_OPEN},
                 'trigger': 'action',
-                'commands': ["The Marrowgate Mastery coffer stands open and empty — only cool air and old dust remain."],
+                'commands': ["The Marrowgate Mastery coffer stands open and empty. Only cool air and old dust remain."],
             },
         ],
     })
@@ -1891,9 +1947,23 @@ $game_map.need_refresh = true'''
     E.append(_hiro_event(
         (6, 21), 273, 'the Pit Gauntlet', status_273, reset_g, V_HINT_273,
         (
-            "Discipline over rage. Push the lower-west boulder onto the south plate P2 (10,14) first — both sparring partners are greedy, so let them snag on the golden rope bars!",
-            "After pushing (7,14) east onto P2 (10,14), use the west golden rope line to lure both partners south of the ropes, then circle up x=4 to push the upper-west boulder (5,7) onto P1 (8,6) — leaving the Arena Gate at (10,5) wide open! In the east Marrowgate alcove, remember a sparring partner weighs as much as a boulder!",
-            "Main Gauntlet: push (7,14) east 3 tiles onto P2 (10,14). Walk up the center aisle to (8,9), step onto the west rope at (4,11) and weave south-north twice to draw both partners below the ropes, then climb x=4 to (5,8), push (5,7) north 1 tile to (5,6), step to (4,6), and push east 3 tiles onto P1 (8,6) — the Arena Gate (10,5) opens unobstructed! Marrowgate: push (22,14) north 5 tiles onto M1 (22,9), then stand south of the rope at (25,13) to pull Machoke onto M2 (25,11)!"
+            [
+                "Discipline over rage. Push the lower-west boulder onto south plate P2 (10,14) first.",
+                "Both sparring partners are greedy, so let them snag on the golden rope bars!",
+            ],
+            [
+                "After pushing (7,14) onto P2 (10,14), use the west rope to lure both partners south.",
+                "Circle up x=4 to push (5,7) onto P1 (8,6). The Arena Gate at (10,5) stays wide open!",
+                "In the east Marrowgate alcove, remember a sparring partner weighs as much as a boulder.",
+            ],
+            [
+                "Main: push (7,14) east 3 tiles onto P2 (10,14), then walk up the aisle to (8,9).",
+                "Step on west rope (4,11) and weave south-north twice to draw both partners below.",
+                "Climb x=4 to (5,8), push (5,7) north to (5,6), step to (4,6), push east 3 onto P1 (8,6).",
+                "That opens the Arena Gate at (10,5) unobstructed!",
+                "Marrowgate: push (22,14) north 5 tiles onto M1 (22,9).",
+                "Then stand south of the rope at (25,13) to pull Machoke onto M2 (25,11)!",
+            ],
         ),
         skip_273,
         reset_choices=[
@@ -1922,13 +1992,17 @@ $game_map.need_refresh = true'''
     })
     E.append(_sign(
         'Marrowgate Plaque', (20, 21),
-        "MARROWGATE — SEALED AF 285 — BY ORDER. (Optional Mastery Alcove: Two iron plates, one boulder, one sparring partner. A partner weighs as much as a boulder.)"
+        [
+            "MARROWGATE: SEALED AF 285, BY ORDER.",
+            "Optional Mastery Alcove: two iron plates, one boulder, one sparring partner.",
+            "Remember: a sparring partner weighs as much as a boulder.",
+        ]
     ))
 
     E.append(_trainer(
         (15, 22), 'CUEBALL', 'Tetsu', 'right',
         "Cue Ball Tetsu: Pit Brawler born and bred! You don't step into Kaito's final Gauntlet without getting past me!",
-        "Cue Ball Tetsu: Pit Brawler. Was. Give me a minute. Don't miss that east alcove if you want to know what Kaito's carrying.",
+        "Cue Ball Tetsu: Pit Brawler. Was. Give me a minute. Check the east alcove to see what Kaito carries.",
         sight=3,
     ))
 
@@ -2110,7 +2184,7 @@ def build_274():
     # Solid readable Lift Signpost at (15, 13) — literally DIRECTLY LEFT of the bolted lift deck (16..17, 13) (fixes P1-274-1!)
     E.append(_sign(
         'Pit Fast-Exit Lift Sign', (15, 13),
-        "PIT FAST-EXIT CAGE LIFT — Step onto the bolted iron lift deck directly to the right to ride straight back to Ironreach Gym's Entrance!"
+        "PIT FAST-EXIT CAGE LIFT: Step onto the iron lift deck to the right to return to the Entrance."
     ))
 
     # Kaito's Lucario ("Memory") sitting quietly on the dais at (12, 5)!
@@ -2123,14 +2197,17 @@ def build_274():
                 'graphic': {'sprite': 'Followers/LUCARIO', 'dir': 'down'},
                 'trigger': 'action',
                 'move': 'fixed',
-                'commands': ["Kaito's Lucario sits cross-legged against the far rope with its eyes shut, listening to the stillness of the Pit."],
+                'commands': ["Kaito's Lucario sits cross-legged against the far rope, eyes shut, listening to the Pit."],
             },
             {
                 'cond': {'var': [V_CH9_STEP, 6]},
                 'graphic': {'sprite': 'Followers/LUCARIO', 'dir': 'down'},
                 'trigger': 'action',
                 'move': 'fixed',
-                'commands': ["Memory's eyes are open now. It watches you calmly — not your badge case, but the quiet warmth in your chest."],
+                'commands': [
+                    "Memory's eyes are open now. It watches you calmly.",
+                    "Not your badge case, but the quiet warmth in your chest.",
+                ],
             },
         ],
     })
@@ -2138,19 +2215,23 @@ def build_274():
     # WARDEN KAITO REN (canonical story/27_SCRIPT_CH9.md:410-439 & GYM_PUZZLES.md:1129-1142!)
     kaito_battle_ruby = f'''pbMessage(_INTL("Kaito: You made it through the Pit."))
 pbMessage(_INTL("Kaito: The Open upstairs is for the crowd. This isn't. There's nobody watching this one."))
-pbMessage(_INTL("Kaito: Ironreach's Warden is whoever wins the Iron Trial. I won it nine years ago. Every year somebody tries to take it off me. Every year I'm still here."))
+pbMessage(_INTL("Kaito: Ironreach's Warden is whoever wins the Iron Trial. I won it nine years ago."))
+pbMessage(_INTL("Kaito: Every year somebody tries to take it off me. Every year I'm still here."))
 pbMessage(_INTL("Kaito: Stand up. Again. That's all I teach. Ready?"))
 if Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)
   pbMessage(_INTL("Kaito: ...Good. Your Pokémon fight like they remember why."))
   Prismfall.award_badge(pfm_gym(:LEADER_KAITO))
   pbSEPlay("Anim/HealBell", 95, 100)
-  pbMessage(_INTL("Eight deep notes ring out from your badge case. Light runs along its seams and pools in the corners, like water finding the low places."))
-  pbMessage(_INTL("Kaito: It sings. Memory heard it too. Look — Lucario feel what's alive in a room. Sometimes what's alive in a room is more than the people in it."))
+  pbMessage(_INTL("Eight deep notes ring out from your badge case."))
+  pbMessage(_INTL("Light runs along its seams and pools in the corners, like water finding low places."))
+  pbMessage(_INTL("Kaito: It sings. Memory heard it too. Lucario feel what's alive in a room."))
+  pbMessage(_INTL("Kaito: Sometimes what's alive in a room is more than the people in it."))
   pbReceiveItem(:TM31)
-  pbMessage(_INTL("Kaito: Brick Break. It goes through walls. And that badge says Pokémon up to level forty-seven will heed you."))
+  pbMessage(_INTL("Kaito: Brick Break. It goes through walls."))
+  pbMessage(_INTL("Kaito: And that badge says Pokémon up to level forty-seven will heed you."))
   if $game_switches[{S_MARROWGATE}]
-    pbMessage(_INTL("Kaito: ...And Hiro told me you opened the Marrowgate door back in the Gauntlet. It was empty, wasn't it."))
-    pbMessage(_INTL("Kaito: ...I always hoped it would be."))
+    pbMessage(_INTL("Kaito: Hiro told me you opened the Marrowgate door back in the Gauntlet."))
+    pbMessage(_INTL("Kaito: It was empty, wasn't it. ...I always hoped it would be."))
   end
   pbMessage(_INTL("Kaito: A fist is a promise. Don't make one you won't keep."))
   $game_variables[{V_CH9_STEP}] = 6 if $game_variables[{V_CH9_STEP}].to_i < 6
@@ -2159,10 +2240,12 @@ if Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)
 end'''
     kaito_after_ruby = f'''if $game_switches[{S_MARROWGATE}]
   pbMessage(_INTL("Kaito: You opened the Marrowgate door. It was empty, wasn't it. ...I always hoped it would be."))
-  pbMessage(_INTL("Kaito: Stand up. Again. Take the east cage lift back to the entrance — Odessa's waiting on the doorstep with something for your eighth badge."))
+  pbMessage(_INTL("Kaito: Stand up. Again. Take the east cage lift back to the entrance."))
+  pbMessage(_INTL("Kaito: Odessa's waiting on the doorstep with something for your eighth badge."))
 else
-  pbMessage(_INTL("Kaito: The Promise Badge is yours. A fist is a promise — don't make one you won't keep."))
-  pbMessage(_INTL("Kaito: Take the east cage lift back to the entrance. Odessa's waiting on the doorstep with HM02 Fly for your eighth badge."))
+  pbMessage(_INTL("Kaito: The Promise Badge is yours. A fist is a promise. Don't make one you won't keep."))
+  pbMessage(_INTL("Kaito: Take the east cage lift back to the entrance."))
+  pbMessage(_INTL("Kaito: Odessa's waiting on the doorstep with HM02 Fly for your eighth badge."))
 end'''
     E.append({
         'type': 'event',

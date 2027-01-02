@@ -4,462 +4,475 @@ name: Skyreach Gym - Puzzle Room 2
 parent: 330
 bgm: Gym
 field: STORMFRONT
-map_audio: {bgm: Gym - Warden Hall, bgs: Wind - Isenmar, bgs_volume: 55, rain: false}
-tone: [-2, 0, 8, 2]
+map_audio:
+  bgm: Gym - Warden Hall
+  bgs: Wind - Isenmar
+  bgs_volume: 55
+  rain: false
+tone:
+- -2
+- 0
+- 8
+- 2
 metadata:
   Name: Skyreach Gym
   SnapEdges: true
-  MapPosition: [0, 19, 14]
+  MapPosition:
+  - 0
+  - 19
+  - 14
   BattleBack: indoor3
 biome: interior
 tileset: 60
 walk_from:
-- [12, 10]
-- [12, 5]
+- - 12
+  - 10
+- - 12
+  - 5
 events:
 - type: warp
   name: Back to Gust Deck 13
-  at: [13, 24]
-  to: {map: 331, x: 14, y: 5, dir: down}
+  at:
+  - 13
+  - 24
+  to:
+    map: 331
+    x: 14
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Gust Deck 14
-  at: [14, 24]
-  to: {map: 331, x: 14, y: 5, dir: down}
+  at:
+  - 14
+  - 24
+  to:
+    map: 331
+    x: 14
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Gust Deck 15
-  at: [15, 24]
-  to: {map: 331, x: 14, y: 5, dir: down}
+  at:
+  - 15
+  - 24
+  to:
+    map: 331
+    x: 14
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: To Warden Arena (333)
-  at: [14, 4]
-  to: {map: 333, x: 10, y: 15, dir: up}
+  at:
+  - 14
+  - 4
+  to:
+    map: 333
+    x: 10
+    y: 15
+    dir: up
   se: Door enter
 - type: event
   name: North Deck Return Chute
-  at: [9, 5]
+  at:
+  - 9
+  - 5
   pages:
   - commands:
-    - {script: 'spot = [[8, 17], [9, 17], [7, 17], [8, 18], [9, 18], [7, 18], [10, 17]].find { |x, y| !PrismfallPuzzles.blocked_by_event?(x, y) } || [8, 17]
+    - script: 'spot = [[8, 17], [9, 17], [7, 17], [8, 18], [9, 18], [7, 18], [10, 17]].find { |x, y| !PrismfallPuzzles.blocked_by_event?(x, y) } || [8, 17]
 
         pbSEPlay("Anim/Wind1", 90, 108)
 
-        pfp_ride(*spot)'}
+        pfp_ride(*spot)'
     trigger: touch
     move: fixed
-    graphic: {sprite: '', dir: down, tile: 25926}
+    graphic:
+      sprite: ''
+      dir: down
+      tile: 25926
     story: ch12
 - type: event
   name: Ledge Return Chute
-  at: [12, 11]
+  at:
+  - 12
+  - 11
   pages:
   - commands:
-    - {script: 'spot = [[12, 14], [13, 14], [11, 14], [12, 15], [13, 15], [11, 15], [12, 16]].find { |x, y| !PrismfallPuzzles.blocked_by_event?(x, y) } || [12, 14]
+    - script: 'spot = [[12, 14], [13, 14], [11, 14], [12, 15], [13, 15], [11, 15], [12, 16]].find { |x, y| !PrismfallPuzzles.blocked_by_event?(x, y) } || [12, 14]
 
         pbSEPlay("Anim/Wind1", 90, 108)
 
-        pfp_ride(*spot)'}
+        pfp_ride(*spot)'
     trigger: touch
     move: fixed
-    graphic: {sprite: '', dir: down, tile: 25926}
+    graphic:
+      sprite: ''
+      dir: down
+      tile: 25926
     story: ch12
 - type: event
   name: North Chute Shutter
-  at: [10, 7]
+  at:
+  - 10
+  - 7
   pages:
-  - graphic: {tile: 25935}
+  - graphic:
+      tile: 25935
     trigger: action
-    commands: ['Heavy steel Mail Chute shutter — sealed until all three Pigeonholes (A, B, and C) hold a mail sack!']
-  - cond: {switch: 456}
-    graphic: {tile: 25936}
+    commands:
+    - 'Heavy steel shutter: sealed until all three Pigeonholes (A, B, and C) hold a sack!'
+  - cond:
+      switch: 456
+    graphic:
+      tile: 25936
     trigger: touch
     through: true
     commands:
-    - {script: 'pbSEPlay("Anim/gust", 85, 110)
+    - script: 'pbSEPlay("Anim/gust", 85, 110)
 
-        pbMessage(_INTL("The North Chute is blowing hard northward! Step onto the Return Chute at the west edge of this deck to drop back to the hub."))
+        pbMessage(_INTL("The North Chute blows hard northward!"))
 
-        pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+        pbMessage(_INTL("Step onto the Return Chute at the west edge of this deck to drop back to the hub."))
+
+        pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'
 - type: event
   name: Chute Gate Lamp W
-  at: [9, 6]
+  at:
+  - 9
+  - 6
   pages:
-  - graphic: {tile: 25931}
+  - graphic:
+      tile: 25931
     trigger: action
-    commands: [A brass gust-indicator lamp. Cyan means the wind blows FROM this mouth (rideable!); dim means headwind.]
-  - cond: {switch: 456}
-    graphic: {tile: 25932}
+    commands:
+    - A brass wind lamp. Cyan means tailwind from this mouth (rideable!); dim means headwind.
+  - cond:
+      switch: 456
+    graphic:
+      tile: 25932
     trigger: action
-    commands: [A brass gust-indicator lamp. Cyan means the wind blows FROM this mouth (rideable!); dim means headwind.]
+    commands:
+    - A brass wind lamp. Cyan means tailwind from this mouth (rideable!); dim means headwind.
 - type: event
   name: Chute Gate Lamp E
-  at: [11, 6]
+  at:
+  - 11
+  - 6
   pages:
-  - graphic: {tile: 25931}
+  - graphic:
+      tile: 25931
     trigger: action
-    commands: [A brass gust-indicator lamp. Cyan means the wind blows FROM this mouth (rideable!); dim means headwind.]
-  - cond: {switch: 456}
-    graphic: {tile: 25932}
+    commands:
+    - A brass wind lamp. Cyan means tailwind from this mouth (rideable!); dim means headwind.
+  - cond:
+      switch: 456
+    graphic:
+      tile: 25932
     trigger: action
-    commands: [A brass gust-indicator lamp. Cyan means the wind blows FROM this mouth (rideable!); dim means headwind.]
+    commands:
+    - A brass wind lamp. Cyan means tailwind from this mouth (rideable!); dim means headwind.
 - type: event
   name: Sack1
-  at: [12, 16]
+  at:
+  - 12
+  - 16
   pages:
-  - graphic: {tile: 23266}
+  - graphic:
+      tile: 23266
     trigger: action
     move: fixed
     commands:
-    - {script: "ev = get_self\nif ev\n  dir = $game_player.direction\n  if PrismfallPuzzles.can_shift?(ev, dir)\n    pbSEPlay(\"Strength push\", 80, 105)\n    PrismfallPuzzles.shift(ev,\
-        \ dir)\n    PrismfallPuzzles.wait_while { ev.moving? }\n    moved_wind = false\n    if ev.y == 16 && ev.x >= 14 && ev.x <= 18\n      wdir = ($game_variables[357].to_i\
-        \ == 0) ? 6 : 4\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 6 ? 1 : -1)\n        break if wdir == 6 && nx > 18\n    \
-        \    break if wdir == 4 && nx < 13\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n\
-        \        break if wdir == 4 && ev.x == 13\n      end\n    elsif ev.y == 15 && ev.x >= 3 && ev.x <= 7\n      wdir = ($game_variables[359].to_i == 0) ? 4 :\
-        \ 6\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 4 ? -1 : 1)\n        break if wdir == 4 && nx < 3\n        break if wdir\
-        \ == 6 && nx > 8\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if\
-        \ wdir == 6 && ev.x == 8\n      end\n    elsif ev.x == 10 && ev.y >= 8 && ev.y <= 13\n      wdir = ($game_variables[358].to_i == 0) ? 8 : 2\n      while PrismfallPuzzles.can_shift?(ev,\
-        \ wdir)\n        ny = ev.y + (wdir == 8 ? -1 : 1)\n        break if wdir == 8 && ny < 8\n        break if wdir == 2 && ny > 16\n        PrismfallPuzzles.shift(ev,\
-        \ wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 2 && ev.y == 16\n      end\n    end\n   \
-        \ pbSEPlay(\"Anim/Wind1\", 85, 112) if moved_wind\n    sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\n\
-        pos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456]\
-        \ = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"\
-        CLANG! All three Pigeonholes (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight up to Odessa's Captain's Deck!\"\
-        ))\nend\n  else\n    pbSEPlay(\"Player bump\", 70, 100)\n  end\nend"}
+    - script: "ev = get_self\nif ev\n  dir = $game_player.direction\n  if PrismfallPuzzles.can_shift?(ev, dir)\n    pbSEPlay(\"Strength push\", 80, 105)\n    PrismfallPuzzles.shift(ev, dir)\n    PrismfallPuzzles.wait_while { ev.moving? }\n    moved_wind = false\n    if ev.y == 16 && ev.x >= 14 && ev.x <= 18\n      wdir = ($game_variables[357].to_i == 0) ? 6 : 4\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 6 ? 1 : -1)\n        break if wdir == 6 && nx > 18\n        break if wdir == 4 && nx < 13\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 4 && ev.x == 13\n      end\n    elsif ev.y == 15 && ev.x >= 3 && ev.x <= 7\n      wdir = ($game_variables[359].to_i == 0) ? 4 : 6\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 4 ? -1 : 1)\n        break if wdir == 4 && nx < 3\n        break if wdir == 6 && nx > 8\n        PrismfallPuzzles.shift(ev,\
+        \ wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 6 && ev.x == 8\n      end\n    elsif ev.x == 10 && ev.y >= 8 && ev.y <= 13\n      wdir = ($game_variables[358].to_i == 0) ? 8 : 2\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        ny = ev.y + (wdir == 8 ? -1 : 1)\n        break if wdir == 8 && ny < 8\n        break if wdir == 2 && ny > 16\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 2 && ev.y == 16\n      end\n    end\n    pbSEPlay(\"Anim/Wind1\", 85, 112) if moved_wind\n    sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n\
+        \  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!\"))\n  pbMessage(_INTL(\"Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend\n  else\n    pbSEPlay(\"Player bump\", 70, 100)\n  end\nend"
 - type: event
   name: Sack2
-  at: [9, 15]
+  at:
+  - 9
+  - 15
   pages:
-  - graphic: {tile: 23266}
+  - graphic:
+      tile: 23266
     trigger: action
     move: fixed
     commands:
-    - {script: "ev = get_self\nif ev\n  dir = $game_player.direction\n  if PrismfallPuzzles.can_shift?(ev, dir)\n    pbSEPlay(\"Strength push\", 80, 105)\n    PrismfallPuzzles.shift(ev,\
-        \ dir)\n    PrismfallPuzzles.wait_while { ev.moving? }\n    moved_wind = false\n    if ev.y == 16 && ev.x >= 14 && ev.x <= 18\n      wdir = ($game_variables[357].to_i\
-        \ == 0) ? 6 : 4\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 6 ? 1 : -1)\n        break if wdir == 6 && nx > 18\n    \
-        \    break if wdir == 4 && nx < 13\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n\
-        \        break if wdir == 4 && ev.x == 13\n      end\n    elsif ev.y == 15 && ev.x >= 3 && ev.x <= 7\n      wdir = ($game_variables[359].to_i == 0) ? 4 :\
-        \ 6\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 4 ? -1 : 1)\n        break if wdir == 4 && nx < 3\n        break if wdir\
-        \ == 6 && nx > 8\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if\
-        \ wdir == 6 && ev.x == 8\n      end\n    elsif ev.x == 10 && ev.y >= 8 && ev.y <= 13\n      wdir = ($game_variables[358].to_i == 0) ? 8 : 2\n      while PrismfallPuzzles.can_shift?(ev,\
-        \ wdir)\n        ny = ev.y + (wdir == 8 ? -1 : 1)\n        break if wdir == 8 && ny < 8\n        break if wdir == 2 && ny > 16\n        PrismfallPuzzles.shift(ev,\
-        \ wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 2 && ev.y == 16\n      end\n    end\n   \
-        \ pbSEPlay(\"Anim/Wind1\", 85, 112) if moved_wind\n    sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\n\
-        pos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456]\
-        \ = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"\
-        CLANG! All three Pigeonholes (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight up to Odessa's Captain's Deck!\"\
-        ))\nend\n  else\n    pbSEPlay(\"Player bump\", 70, 100)\n  end\nend"}
+    - script: "ev = get_self\nif ev\n  dir = $game_player.direction\n  if PrismfallPuzzles.can_shift?(ev, dir)\n    pbSEPlay(\"Strength push\", 80, 105)\n    PrismfallPuzzles.shift(ev, dir)\n    PrismfallPuzzles.wait_while { ev.moving? }\n    moved_wind = false\n    if ev.y == 16 && ev.x >= 14 && ev.x <= 18\n      wdir = ($game_variables[357].to_i == 0) ? 6 : 4\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 6 ? 1 : -1)\n        break if wdir == 6 && nx > 18\n        break if wdir == 4 && nx < 13\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 4 && ev.x == 13\n      end\n    elsif ev.y == 15 && ev.x >= 3 && ev.x <= 7\n      wdir = ($game_variables[359].to_i == 0) ? 4 : 6\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 4 ? -1 : 1)\n        break if wdir == 4 && nx < 3\n        break if wdir == 6 && nx > 8\n        PrismfallPuzzles.shift(ev,\
+        \ wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 6 && ev.x == 8\n      end\n    elsif ev.x == 10 && ev.y >= 8 && ev.y <= 13\n      wdir = ($game_variables[358].to_i == 0) ? 8 : 2\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        ny = ev.y + (wdir == 8 ? -1 : 1)\n        break if wdir == 8 && ny < 8\n        break if wdir == 2 && ny > 16\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 2 && ev.y == 16\n      end\n    end\n    pbSEPlay(\"Anim/Wind1\", 85, 112) if moved_wind\n    sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n\
+        \  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!\"))\n  pbMessage(_INTL(\"Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend\n  else\n    pbSEPlay(\"Player bump\", 70, 100)\n  end\nend"
 - type: event
   name: Sack3
-  at: [13, 10]
+  at:
+  - 13
+  - 10
   pages:
-  - graphic: {tile: 23266}
+  - graphic:
+      tile: 23266
     trigger: action
     move: fixed
     commands:
-    - {script: "ev = get_self\nif ev\n  dir = $game_player.direction\n  if PrismfallPuzzles.can_shift?(ev, dir)\n    pbSEPlay(\"Strength push\", 80, 105)\n    PrismfallPuzzles.shift(ev,\
-        \ dir)\n    PrismfallPuzzles.wait_while { ev.moving? }\n    moved_wind = false\n    if ev.y == 16 && ev.x >= 14 && ev.x <= 18\n      wdir = ($game_variables[357].to_i\
-        \ == 0) ? 6 : 4\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 6 ? 1 : -1)\n        break if wdir == 6 && nx > 18\n    \
-        \    break if wdir == 4 && nx < 13\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n\
-        \        break if wdir == 4 && ev.x == 13\n      end\n    elsif ev.y == 15 && ev.x >= 3 && ev.x <= 7\n      wdir = ($game_variables[359].to_i == 0) ? 4 :\
-        \ 6\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 4 ? -1 : 1)\n        break if wdir == 4 && nx < 3\n        break if wdir\
-        \ == 6 && nx > 8\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if\
-        \ wdir == 6 && ev.x == 8\n      end\n    elsif ev.x == 10 && ev.y >= 8 && ev.y <= 13\n      wdir = ($game_variables[358].to_i == 0) ? 8 : 2\n      while PrismfallPuzzles.can_shift?(ev,\
-        \ wdir)\n        ny = ev.y + (wdir == 8 ? -1 : 1)\n        break if wdir == 8 && ny < 8\n        break if wdir == 2 && ny > 16\n        PrismfallPuzzles.shift(ev,\
-        \ wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 2 && ev.y == 16\n      end\n    end\n   \
-        \ pbSEPlay(\"Anim/Wind1\", 85, 112) if moved_wind\n    sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\n\
-        pos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456]\
-        \ = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"\
-        CLANG! All three Pigeonholes (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight up to Odessa's Captain's Deck!\"\
-        ))\nend\n  else\n    pbSEPlay(\"Player bump\", 70, 100)\n  end\nend"}
+    - script: "ev = get_self\nif ev\n  dir = $game_player.direction\n  if PrismfallPuzzles.can_shift?(ev, dir)\n    pbSEPlay(\"Strength push\", 80, 105)\n    PrismfallPuzzles.shift(ev, dir)\n    PrismfallPuzzles.wait_while { ev.moving? }\n    moved_wind = false\n    if ev.y == 16 && ev.x >= 14 && ev.x <= 18\n      wdir = ($game_variables[357].to_i == 0) ? 6 : 4\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 6 ? 1 : -1)\n        break if wdir == 6 && nx > 18\n        break if wdir == 4 && nx < 13\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 4 && ev.x == 13\n      end\n    elsif ev.y == 15 && ev.x >= 3 && ev.x <= 7\n      wdir = ($game_variables[359].to_i == 0) ? 4 : 6\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        nx = ev.x + (wdir == 4 ? -1 : 1)\n        break if wdir == 4 && nx < 3\n        break if wdir == 6 && nx > 8\n        PrismfallPuzzles.shift(ev,\
+        \ wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 6 && ev.x == 8\n      end\n    elsif ev.x == 10 && ev.y >= 8 && ev.y <= 13\n      wdir = ($game_variables[358].to_i == 0) ? 8 : 2\n      while PrismfallPuzzles.can_shift?(ev, wdir)\n        ny = ev.y + (wdir == 8 ? -1 : 1)\n        break if wdir == 8 && ny < 8\n        break if wdir == 2 && ny > 16\n        PrismfallPuzzles.shift(ev, wdir)\n        PrismfallPuzzles.wait_while { ev.moving? }\n        moved_wind = true\n        break if wdir == 2 && ev.y == 16\n      end\n    end\n    pbSEPlay(\"Anim/Wind1\", 85, 112) if moved_wind\n    sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n\
+        \  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!\"))\n  pbMessage(_INTL(\"Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend\n  else\n    pbSEPlay(\"Player bump\", 70, 100)\n  end\nend"
 - type: event
   name: East Chute Vane
-  at: [14, 15]
+  at:
+  - 14
+  - 15
   pages:
-  - graphic: {tile: 23910}
+  - graphic:
+      tile: 23910
     trigger: action
     commands:
-    - {script: "$game_variables[357] = 1 - $game_variables[357].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\",\
-        \ 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[357] == 0\n  sacks.select { |e| e.y == 16 && e.x >= 14 && e.x\
-        \ <= 18 }.sort_by { |e| -e.x }.each do |ev|\n    while ev.x < 18 && PrismfallPuzzles.can_shift?(ev, 6)\n      PrismfallPuzzles.shift(ev, 6); PrismfallPuzzles.wait_while\
-        \ { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"EAST VANE set EAST -> Pigeonhole A! Push a sack east into the chute to send it home.\"))\nelse\n  sacks.select\
-        \ { |e| e.y == 16 && e.x >= 14 && e.x <= 18 }.sort_by { |e| e.x }.each do |ev|\n    while ev.x > 13 && PrismfallPuzzles.can_shift?(ev, 4)\n      PrismfallPuzzles.shift(ev,\
-        \ 4); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"EAST VANE set WEST <- Hub! Any mail sacks in the east chute blow back\
-        \ onto the hub.\"))\nend\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e|\
-        \ [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh\
-        \ = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes\
-        \ (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"}
+    - script: "$game_variables[357] = 1 - $game_variables[357].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\", 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[357] == 0\n  sacks.select { |e| e.y == 16 && e.x >= 14 && e.x <= 18 }.sort_by { |e| -e.x }.each do |ev|\n    while ev.x < 18 && PrismfallPuzzles.can_shift?(ev, 6)\n      PrismfallPuzzles.shift(ev, 6); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"EAST VANE set EAST -> Pigeonhole A! Push a sack east into the chute to send it home.\"))\nelse\n  sacks.select { |e| e.y == 16 && e.x >= 14 && e.x <= 18 }.sort_by { |e| e.x }.each do |ev|\n    while ev.x > 13 && PrismfallPuzzles.can_shift?(ev, 4)\n      PrismfallPuzzles.shift(ev, 4); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"EAST VANE set WEST <- Hub! Any mail sacks in the east chute blow back onto the hub.\"))\nend\nsacks = %w[Sack1\
+        \ Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!\"))\n  pbMessage(_INTL(\"Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"
   - cond:
-      var: [357, 1]
-    graphic: {tile: 23911}
+      var:
+      - 357
+      - 1
+    graphic:
+      tile: 23911
     trigger: action
     commands:
-    - {script: "$game_variables[357] = 1 - $game_variables[357].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\",\
-        \ 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[357] == 0\n  sacks.select { |e| e.y == 16 && e.x >= 14 && e.x\
-        \ <= 18 }.sort_by { |e| -e.x }.each do |ev|\n    while ev.x < 18 && PrismfallPuzzles.can_shift?(ev, 6)\n      PrismfallPuzzles.shift(ev, 6); PrismfallPuzzles.wait_while\
-        \ { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"EAST VANE set EAST -> Pigeonhole A! Push a sack east into the chute to send it home.\"))\nelse\n  sacks.select\
-        \ { |e| e.y == 16 && e.x >= 14 && e.x <= 18 }.sort_by { |e| e.x }.each do |ev|\n    while ev.x > 13 && PrismfallPuzzles.can_shift?(ev, 4)\n      PrismfallPuzzles.shift(ev,\
-        \ 4); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"EAST VANE set WEST <- Hub! Any mail sacks in the east chute blow back\
-        \ onto the hub.\"))\nend\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e|\
-        \ [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh\
-        \ = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes\
-        \ (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"}
+    - script: "$game_variables[357] = 1 - $game_variables[357].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\", 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[357] == 0\n  sacks.select { |e| e.y == 16 && e.x >= 14 && e.x <= 18 }.sort_by { |e| -e.x }.each do |ev|\n    while ev.x < 18 && PrismfallPuzzles.can_shift?(ev, 6)\n      PrismfallPuzzles.shift(ev, 6); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"EAST VANE set EAST -> Pigeonhole A! Push a sack east into the chute to send it home.\"))\nelse\n  sacks.select { |e| e.y == 16 && e.x >= 14 && e.x <= 18 }.sort_by { |e| e.x }.each do |ev|\n    while ev.x > 13 && PrismfallPuzzles.can_shift?(ev, 4)\n      PrismfallPuzzles.shift(ev, 4); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"EAST VANE set WEST <- Hub! Any mail sacks in the east chute blow back onto the hub.\"))\nend\nsacks = %w[Sack1\
+        \ Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!\"))\n  pbMessage(_INTL(\"Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"
 - type: event
   name: West Chute Vane
-  at: [7, 14]
+  at:
+  - 7
+  - 14
   pages:
-  - graphic: {tile: 23910}
+  - graphic:
+      tile: 23910
     trigger: action
     commands:
-    - {script: "$game_variables[359] = 1 - $game_variables[359].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\",\
-        \ 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[359] == 0\n  sacks.select { |e| e.y == 15 && e.x >= 3 && e.x <=\
-        \ 7 }.sort_by { |e| e.x }.each do |ev|\n    while ev.x > 3 && PrismfallPuzzles.can_shift?(ev, 4)\n      PrismfallPuzzles.shift(ev, 4); PrismfallPuzzles.wait_while\
-        \ { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"WEST VANE set WEST <- Pigeonhole B! Push a sack west into the chute to send it home.\"))\nelse\n  sacks.select\
-        \ { |e| e.y == 15 && e.x >= 3 && e.x <= 7 }.sort_by { |e| -e.x }.each do |ev|\n    while ev.x < 8 && PrismfallPuzzles.can_shift?(ev, 6)\n      PrismfallPuzzles.shift(ev,\
-        \ 6); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"WEST VANE set EAST -> Hub! Any mail sacks in the west chute blow back\
-        \ onto the hub.\"))\nend\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e|\
-        \ [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh\
-        \ = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes\
-        \ (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"}
+    - script: "$game_variables[359] = 1 - $game_variables[359].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\", 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[359] == 0\n  sacks.select { |e| e.y == 15 && e.x >= 3 && e.x <= 7 }.sort_by { |e| e.x }.each do |ev|\n    while ev.x > 3 && PrismfallPuzzles.can_shift?(ev, 4)\n      PrismfallPuzzles.shift(ev, 4); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"WEST VANE set WEST <- Pigeonhole B! Push a sack west into the chute to send it home.\"))\nelse\n  sacks.select { |e| e.y == 15 && e.x >= 3 && e.x <= 7 }.sort_by { |e| -e.x }.each do |ev|\n    while ev.x < 8 && PrismfallPuzzles.can_shift?(ev, 6)\n      PrismfallPuzzles.shift(ev, 6); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"WEST VANE set EAST -> Hub! Any mail sacks in the west chute blow back onto the hub.\"))\nend\nsacks = %w[Sack1\
+        \ Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!\"))\n  pbMessage(_INTL(\"Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"
   - cond:
-      var: [359, 1]
-    graphic: {tile: 23911}
+      var:
+      - 359
+      - 1
+    graphic:
+      tile: 23911
     trigger: action
     commands:
-    - {script: "$game_variables[359] = 1 - $game_variables[359].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\",\
-        \ 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[359] == 0\n  sacks.select { |e| e.y == 15 && e.x >= 3 && e.x <=\
-        \ 7 }.sort_by { |e| e.x }.each do |ev|\n    while ev.x > 3 && PrismfallPuzzles.can_shift?(ev, 4)\n      PrismfallPuzzles.shift(ev, 4); PrismfallPuzzles.wait_while\
-        \ { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"WEST VANE set WEST <- Pigeonhole B! Push a sack west into the chute to send it home.\"))\nelse\n  sacks.select\
-        \ { |e| e.y == 15 && e.x >= 3 && e.x <= 7 }.sort_by { |e| -e.x }.each do |ev|\n    while ev.x < 8 && PrismfallPuzzles.can_shift?(ev, 6)\n      PrismfallPuzzles.shift(ev,\
-        \ 6); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"WEST VANE set EAST -> Hub! Any mail sacks in the west chute blow back\
-        \ onto the hub.\"))\nend\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e|\
-        \ [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh\
-        \ = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes\
-        \ (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"}
+    - script: "$game_variables[359] = 1 - $game_variables[359].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\", 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[359] == 0\n  sacks.select { |e| e.y == 15 && e.x >= 3 && e.x <= 7 }.sort_by { |e| e.x }.each do |ev|\n    while ev.x > 3 && PrismfallPuzzles.can_shift?(ev, 4)\n      PrismfallPuzzles.shift(ev, 4); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"WEST VANE set WEST <- Pigeonhole B! Push a sack west into the chute to send it home.\"))\nelse\n  sacks.select { |e| e.y == 15 && e.x >= 3 && e.x <= 7 }.sort_by { |e| -e.x }.each do |ev|\n    while ev.x < 8 && PrismfallPuzzles.can_shift?(ev, 6)\n      PrismfallPuzzles.shift(ev, 6); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"WEST VANE set EAST -> Hub! Any mail sacks in the west chute blow back onto the hub.\"))\nend\nsacks = %w[Sack1\
+        \ Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!\"))\n  pbMessage(_INTL(\"Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"
 - type: event
   name: North Chute Vane
-  at: [8, 14]
+  at:
+  - 8
+  - 14
   pages:
-  - graphic: {tile: 23910}
+  - graphic:
+      tile: 23910
     trigger: action
     commands:
-    - {script: "$game_variables[358] = 1 - $game_variables[358].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\",\
-        \ 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[358] == 0\n  sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <=\
-        \ 13 }.sort_by { |e| e.y }.each do |ev|\n    while ev.y > 8 && PrismfallPuzzles.can_shift?(ev, 8)\n      PrismfallPuzzles.shift(ev, 8); PrismfallPuzzles.wait_while\
-        \ { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"NORTH VANE set NORTH ^! Sacks pushed into the North Lane ride north and stack against the shutter!\"\
-        ))\nelse\n  sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 13 }.sort_by { |e| -e.y }.each do |ev|\n    while ev.y < 16 && PrismfallPuzzles.can_shift?(ev,\
-        \ 2)\n      PrismfallPuzzles.shift(ev, 2); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"NORTH VANE set SOUTH v! Stacked\
-        \ sacks in the North Lane blow cleanly down to rows 15 & 16 on the hub.\"))\nend\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute,\
-        \ %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15,\
-        \ 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2,\
-        \ 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight\
-        \ up to Odessa's Captain's Deck!\"))\nend"}
+    - script: "$game_variables[358] = 1 - $game_variables[358].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\", 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[358] == 0\n  sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 13 }.sort_by { |e| e.y }.each do |ev|\n    while ev.y > 8 && PrismfallPuzzles.can_shift?(ev, 8)\n      PrismfallPuzzles.shift(ev, 8); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"NORTH VANE set NORTH ^! Sacks in the North Lane ride north and stack by the shutter.\"))\nelse\n  sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 13 }.sort_by { |e| -e.y }.each do |ev|\n    while ev.y < 16 && PrismfallPuzzles.can_shift?(ev, 2)\n      PrismfallPuzzles.shift(ev, 2); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"NORTH VANE set SOUTH v! Stacked sacks blow back down to rows 15 & 16 on the hub.\"))\nend\nsacks = %w[Sack1\
+        \ Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!\"))\n  pbMessage(_INTL(\"Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"
   - cond:
-      var: [358, 1]
-    graphic: {tile: 23911}
+      var:
+      - 358
+      - 1
+    graphic:
+      tile: 23911
     trigger: action
     commands:
-    - {script: "$game_variables[358] = 1 - $game_variables[358].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\",\
-        \ 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[358] == 0\n  sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <=\
-        \ 13 }.sort_by { |e| e.y }.each do |ev|\n    while ev.y > 8 && PrismfallPuzzles.can_shift?(ev, 8)\n      PrismfallPuzzles.shift(ev, 8); PrismfallPuzzles.wait_while\
-        \ { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"NORTH VANE set NORTH ^! Sacks pushed into the North Lane ride north and stack against the shutter!\"\
-        ))\nelse\n  sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 13 }.sort_by { |e| -e.y }.each do |ev|\n    while ev.y < 16 && PrismfallPuzzles.can_shift?(ev,\
-        \ 2)\n      PrismfallPuzzles.shift(ev, 2); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"NORTH VANE set SOUTH v! Stacked\
-        \ sacks in the North Lane blow cleanly down to rows 15 & 16 on the hub.\"))\nend\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute,\
-        \ %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15,\
-        \ 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2,\
-        \ 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down — the North Chute Shutter slides wide open! Ride the North Lane straight\
-        \ up to Odessa's Captain's Deck!\"))\nend"}
+    - script: "$game_variables[358] = 1 - $game_variables[358].to_i\n$game_map.need_refresh = true\npbSEPlay(\"Mining iron\", 85, 115)\npbSEPlay(\"Anim/Wind1\", 85, 110)\nsacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\nif $game_variables[358] == 0\n  sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 13 }.sort_by { |e| e.y }.each do |ev|\n    while ev.y > 8 && PrismfallPuzzles.can_shift?(ev, 8)\n      PrismfallPuzzles.shift(ev, 8); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"NORTH VANE set NORTH ^! Sacks in the North Lane ride north and stack by the shutter.\"))\nelse\n  sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 13 }.sort_by { |e| -e.y }.each do |ev|\n    while ev.y < 16 && PrismfallPuzzles.can_shift?(ev, 2)\n      PrismfallPuzzles.shift(ev, 2); PrismfallPuzzles.wait_while { ev.moving? }\n    end\n  end\n  pbMessage(_INTL(\"NORTH VANE set SOUTH v! Stacked sacks blow back down to rows 15 & 16 on the hub.\"))\nend\nsacks = %w[Sack1\
+        \ Sack2 Sack3].map { |n| pfp_ev(n) }.compact\npfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\npos = sacks.map { |e| [e.x, e.y] }\nif !$game_switches[456] && pos.include?([18, 16]) && pos.include?([3, 15]) && pos.include?([15, 10])\n  $game_switches[456] = true\n  $game_map.need_refresh = true\n  pbSEPlay(\"Mining iron\", 95, 110)\n  pbSEPlay(\"Anim/HealBell\", 92, 108)\n  pfm_shake(2, 8, 8)\n  pbMessage(_INTL(\"CLANG! All three Pigeonholes (A, B, and C) lock down! The North Chute Shutter opens!\"))\n  pbMessage(_INTL(\"Ride the North Lane straight up to Odessa's Captain's Deck!\"))\nend"
 - type: event
   name: North Gale Chute Mouth
-  at: [10, 13]
+  at:
+  - 10
+  - 13
   pages:
-  - graphic: {tile: 25926}
+  - graphic:
+      tile: 25926
     trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[358].to_i != 0\n  pbSEPlay(\"Anim/gust\", 85, 110)\n  pbMessage(_INTL(\"The North Chute is blowing south! Flip the North Vane at\
-        \ the hub to blow north.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nelse\n  sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\n\
-        \  lane_ys = sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 12 }.map { |e| e.y }\n  if lane_ys.empty? && $game_switches[456]\n    pbSEPlay(\"Anim/Wind1\"\
-        , 92, 112)\n    pfp_ride(10, 6)\n  else\n    stop_y = lane_ys.empty? ? 8 : (lane_ys.max + 1)\n    pbSEPlay(\"Anim/Wind1\", 90, 110)\n    if stop_y == 10\n\
-        \      pfp_ride(10, 10)\n      pbMessage(_INTL(\"The two stacked mail sacks cushion your stop right beside the Mid-Lane Ledge! Step east to reach Pigeonhole\
-        \ C!\"))\n    else\n      pfp_ride(10, stop_y)\n      pbWait(0.25)\n      pbSEPlay(\"Anim/gust\", 85, 105)\n      if stop_y < 10\n        pbMessage(_INTL(\"\
-        Whoosh! You shot right past the Mid-Lane Ledge — the downdraft drops you back at the hub. Try stacking TWO mail sacks in the north lane to shorten your ride!\"\
-        ))\n      else\n        pbMessage(_INTL(\"A mail sack is blocking the mouth! Flip the North Vane to clear the lane first.\"))\n      end\n      pfp_ride(10,\
-        \ 14)\n    end\n  end\nend"}
+    - script: "if $game_variables[358].to_i != 0\n  pbSEPlay(\"Anim/gust\", 85, 110)\n  pbMessage(_INTL(\"The North Chute is blowing south! Flip the North Vane at the hub to blow north.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nelse\n  sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\n  lane_ys = sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 12 }.map { |e| e.y }\n  if lane_ys.empty? && $game_switches[456]\n    pbSEPlay(\"Anim/Wind1\", 92, 112)\n    pfp_ride(10, 6)\n  else\n    stop_y = lane_ys.empty? ? 8 : (lane_ys.max + 1)\n    pbSEPlay(\"Anim/Wind1\", 90, 110)\n    if stop_y == 10\n      pfp_ride(10, 10)\n      pbMessage(_INTL(\"The two stacked mail sacks cushion your stop right beside the Mid-Lane Ledge!\"))\n      pbMessage(_INTL(\"Step east to reach Pigeonhole C!\"))\n    else\n      pfp_ride(10, stop_y)\n      pbWait(0.25)\n      pbSEPlay(\"Anim/gust\", 85, 105)\n      if stop_y < 10\n        pbMessage(_INTL(\"Whoosh! You shot right past the Mid-Lane\
+        \ Ledge, and the downdraft drops you at the hub.\"))\n        pbMessage(_INTL(\"Try stacking TWO mail sacks in the north lane to shorten your ride!\"))\n      else\n        pbMessage(_INTL(\"A mail sack is blocking the mouth! Flip the North Vane to clear the lane first.\"))\n      end\n      pfp_ride(10, 14)\n    end\n  end\nend"
   - cond:
-      var: [358, 1]
-    graphic: {tile: 24394}
+      var:
+      - 358
+      - 1
+    graphic:
+      tile: 24394
     trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[358].to_i != 0\n  pbSEPlay(\"Anim/gust\", 85, 110)\n  pbMessage(_INTL(\"The North Chute is blowing south! Flip the North Vane at\
-        \ the hub to blow north.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nelse\n  sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\n\
-        \  lane_ys = sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 12 }.map { |e| e.y }\n  if lane_ys.empty? && $game_switches[456]\n    pbSEPlay(\"Anim/Wind1\"\
-        , 92, 112)\n    pfp_ride(10, 6)\n  else\n    stop_y = lane_ys.empty? ? 8 : (lane_ys.max + 1)\n    pbSEPlay(\"Anim/Wind1\", 90, 110)\n    if stop_y == 10\n\
-        \      pfp_ride(10, 10)\n      pbMessage(_INTL(\"The two stacked mail sacks cushion your stop right beside the Mid-Lane Ledge! Step east to reach Pigeonhole\
-        \ C!\"))\n    else\n      pfp_ride(10, stop_y)\n      pbWait(0.25)\n      pbSEPlay(\"Anim/gust\", 85, 105)\n      if stop_y < 10\n        pbMessage(_INTL(\"\
-        Whoosh! You shot right past the Mid-Lane Ledge — the downdraft drops you back at the hub. Try stacking TWO mail sacks in the north lane to shorten your ride!\"\
-        ))\n      else\n        pbMessage(_INTL(\"A mail sack is blocking the mouth! Flip the North Vane to clear the lane first.\"))\n      end\n      pfp_ride(10,\
-        \ 14)\n    end\n  end\nend"}
+    - script: "if $game_variables[358].to_i != 0\n  pbSEPlay(\"Anim/gust\", 85, 110)\n  pbMessage(_INTL(\"The North Chute is blowing south! Flip the North Vane at the hub to blow north.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nelse\n  sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\n  lane_ys = sacks.select { |e| e.x == 10 && e.y >= 8 && e.y <= 12 }.map { |e| e.y }\n  if lane_ys.empty? && $game_switches[456]\n    pbSEPlay(\"Anim/Wind1\", 92, 112)\n    pfp_ride(10, 6)\n  else\n    stop_y = lane_ys.empty? ? 8 : (lane_ys.max + 1)\n    pbSEPlay(\"Anim/Wind1\", 90, 110)\n    if stop_y == 10\n      pfp_ride(10, 10)\n      pbMessage(_INTL(\"The two stacked mail sacks cushion your stop right beside the Mid-Lane Ledge!\"))\n      pbMessage(_INTL(\"Step east to reach Pigeonhole C!\"))\n    else\n      pfp_ride(10, stop_y)\n      pbWait(0.25)\n      pbSEPlay(\"Anim/gust\", 85, 105)\n      if stop_y < 10\n        pbMessage(_INTL(\"Whoosh! You shot right past the Mid-Lane\
+        \ Ledge, and the downdraft drops you at the hub.\"))\n        pbMessage(_INTL(\"Try stacking TWO mail sacks in the north lane to shorten your ride!\"))\n      else\n        pbMessage(_INTL(\"A mail sack is blocking the mouth! Flip the North Vane to clear the lane first.\"))\n      end\n      pfp_ride(10, 14)\n    end\n  end\nend"
 - type: event
   name: Chute Reset Valve
-  at: [16, 21]
+  at:
+  - 16
+  - 21
   pages:
-  - graphic: {tile: 23029}
+  - graphic:
+      tile: 23029
     trigger: action
     commands:
-    - {script: "if pbConfirmMessage(_INTL(\"Pull the Brass Reset Valve to return all Mail Sacks and Vanes to their starting spots?\"))\npbSEPlay(\"Mining iron\",\
-        \ 90, 100)\n$game_variables[357] = 0\n$game_variables[358] = 0\n$game_variables[359] = 0\npfp_forget(:g11_chute)\ns1, s2, s3 = pfp_ev(\"Sack1\"), pfp_ev(\"\
-        Sack2\"), pfp_ev(\"Sack3\")\ns1.moveto(12, 16) if s1\ns2.moveto(9, 15) if s2\ns3.moveto(13, 10) if s3 && !$game_switches[456]\n$game_map.need_refresh = true\n\
-        \  pbMessage(_INTL(\"CLANK! Every mail sack drops cleanly back to its starting chute berth.\"))\nend"}
+    - script: "if pbConfirmMessage(_INTL(\"Pull the Brass Reset Valve to return all Mail Sacks and Vanes to their starting spots?\"))\npbSEPlay(\"Mining iron\", 90, 100)\n$game_variables[357] = 0\n$game_variables[358] = 0\n$game_variables[359] = 0\npfp_forget(:g11_chute)\ns1, s2, s3 = pfp_ev(\"Sack1\"), pfp_ev(\"Sack2\"), pfp_ev(\"Sack3\")\ns1.moveto(12, 16) if s1\ns2.moveto(9, 15) if s2\ns3.moveto(13, 10) if s3 && !$game_switches[456]\n$game_map.need_refresh = true\n  pbMessage(_INTL(\"CLANK! Every mail sack drops cleanly back to its starting chute berth.\"))\nend"
 - type: event
   name: Courier Kit (332)
-  at: [11, 21]
+  at:
+  - 11
+  - 21
   pages:
-  - graphic: {sprite: NPC 05, dir: right}
+  - graphic:
+      sprite: NPC 05
+      dir: right
     trigger: action
     move: fixed
     commands:
-    - {script: "loop do\n  sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\n  pos = sacks.map { |e| [e.x, e.y] }\n  a_ok = pos.include?([18, 16]) ? \"\
-        FILLED\" : \"empty\"\n  b_ok = pos.include?([3, 15])  ? \"FILLED\" : \"empty\"\n  c_ok = pos.include?([15, 10]) ? \"FILLED\" : \"empty\"\n  cmds = [_INTL(\"\
-        Check Pigeonholes\"), _INTL(\"Reset Sacks & Vanes\"), _INTL(\"Ask for a Hint\")]\n  cmds.push(_INTL(\"Skip Puzzle (Puzzle Skip)\")) if $game_switches[301]\n\
-        \  cmds.push(_INTL(\"Never mind\"))\n  ch = pbMessage(_INTL(\"Kit: Welcome to the Mail Chute! Sacks ride the wind just like you do — and they stack!\"), cmds,\
-        \ cmds.length)\n  case ch\n  when 0\n    pbMessage(_INTL(\"Pigeonholes: East A ({1}) · West B ({2}) · Mid-Ledge C ({3}).\\nOptional East Wing: Dead-Letter\
-        \ Archive ({4}).\", a_ok, b_ok, c_ok, $game_switches[457] ? \"COMPLETE\" : \"open\"))\n  when 1\n    pbSEPlay(\"Mining iron\", 90, 100)\n$game_variables[357]\
-        \ = 0\n$game_variables[358] = 0\n$game_variables[359] = 0\npfp_forget(:g11_chute)\ns1, s2, s3 = pfp_ev(\"Sack1\"), pfp_ev(\"Sack2\"), pfp_ev(\"Sack3\")\n\
-        s1.moveto(12, 16) if s1\ns2.moveto(9, 15) if s2\ns3.moveto(13, 10) if s3 && !$game_switches[456]\n$game_map.need_refresh = true\n    pbMessage(_INTL(\"Kit:\
-        \ Sacks and vanes all back to square one!\"))\n  when 2\n    tier = $game_variables[356].to_i + 1\n    $game_variables[356] = [tier, 3].min\n    if tier ==\
-        \ 1\n      pbMessage(_INTL(\"Kit (Hint 1/3): Sacks pushed into the North Lane stack against the shutter — AND any sack in a lane stops YOU one tile before\
-        \ it!\"))\n    elsif tier == 2\n      pbMessage(_INTL(\"Kit (Hint 2/3): Stack BOTH hub sacks into the North Lane first! Then ride north — you'll stop right\
-        \ beside the Mid-Lane Ledge to push Sack 3 into Pigeonhole C!\"))\n    else\n      pbMessage(_INTL(\"Kit (Hint 3/3): Push Sack 1 and Sack 2 north into the\
-        \ North Lane -> ride North -> stop at Ledge -> push Sack 3 east into C -> take Ledge Return Chute -> flip North Vane South to recover both sacks -> push one\
-        \ east into A, one west into B -> flip North Vane North and ride straight through the open shutter!\"))\n    end\n  when 3\n    if $game_switches[301]\n \
-        \     s1, s2, s3 = pfp_ev(\"Sack1\"), pfp_ev(\"Sack2\"), pfp_ev(\"Sack3\")\n      s1.moveto(18, 16) if s1; s2.moveto(3, 15) if s2; s3.moveto(15, 10) if s3\n\
-        \      $game_variables[358] = 0\n      $game_switches[456] = true\n      pfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\n      $game_map.need_refresh = true\n\
-        \      pbSEPlay(\"Anim/HealBell\", 90, 105)\n      pbMessage(_INTL(\"Kit: Puzzle Skip engaged! All three Pigeonholes are filled and the North Chute Shutter\
-        \ is open!\"))\n    else\n      break\n    end\n  else\n    break\n  end\nend"}
+    - script: "loop do\n  sacks = %w[Sack1 Sack2 Sack3].map { |n| pfp_ev(n) }.compact\n  pos = sacks.map { |e| [e.x, e.y] }\n  a_ok = pos.include?([18, 16]) ? \"FILLED\" : \"empty\"\n  b_ok = pos.include?([3, 15])  ? \"FILLED\" : \"empty\"\n  c_ok = pos.include?([15, 10]) ? \"FILLED\" : \"empty\"\n  cmds = [_INTL(\"Check Pigeonholes\"), _INTL(\"Reset Sacks & Vanes\"), _INTL(\"Ask for a Hint\")]\n  cmds.push(_INTL(\"Skip Puzzle (Puzzle Skip)\")) if $game_switches[301]\n  cmds.push(_INTL(\"Never mind\"))\n  ch = pbMessage(_INTL(\"Kit: Welcome to the Mail Chute! Sacks ride the wind just like you do, and they stack!\"), cmds, cmds.length)\n  case ch\n  when 0\n    pbMessage(_INTL(\"Pigeonholes: East A ({1}) · West B ({2}) · Mid-Ledge C ({3}).\", a_ok, b_ok, c_ok))\n    pbMessage(_INTL(\"Optional East Wing: Dead-Letter Archive ({1}).\", $game_switches[457] ? \"COMPLETE\" : \"open\"))\n  when 1\n    pbSEPlay(\"Mining iron\", 90, 100)\n$game_variables[357] = 0\n$game_variables[358] = 0\n$game_variables[359]\
+        \ = 0\npfp_forget(:g11_chute)\ns1, s2, s3 = pfp_ev(\"Sack1\"), pfp_ev(\"Sack2\"), pfp_ev(\"Sack3\")\ns1.moveto(12, 16) if s1\ns2.moveto(9, 15) if s2\ns3.moveto(13, 10) if s3 && !$game_switches[456]\n$game_map.need_refresh = true\n    pbMessage(_INTL(\"Kit: Sacks and vanes all back to square one!\"))\n  when 2\n    tier = $game_variables[356].to_i + 1\n    $game_variables[356] = [tier, 3].min\n    if tier == 1\n      pbMessage(_INTL(\"Kit (Hint 1/3): Sacks pushed into the North Lane stack against the shutter.\"))\n      pbMessage(_INTL(\"Kit: And any sack in a lane stops YOU one tile before it!\"))\n    elsif tier == 2\n      pbMessage(_INTL(\"Kit (Hint 2/3): Stack BOTH hub sacks into the North Lane first!\"))\n      pbMessage(_INTL(\"Kit: Ride north and you'll stop right by the Mid-Lane Ledge to push Sack 3 into C!\"))\n    else\n      pbMessage(_INTL(\"Kit (Hint 3/3): Push Sack 1 and Sack 2 into the North Lane, ride North, stop at the Ledge.\"))\n      pbMessage(_INTL(\"Kit: Push\
+        \ Sack 3 east into C, take the Return Chute, then flip North Vane South to recover both.\"))\n      pbMessage(_INTL(\"Kit: Push one east into A, one west into B, flip North Vane North, and ride through!\"))\n    end\n  when 3\n    if $game_switches[301]\n      s1, s2, s3 = pfp_ev(\"Sack1\"), pfp_ev(\"Sack2\"), pfp_ev(\"Sack3\")\n      s1.moveto(18, 16) if s1; s2.moveto(3, 15) if s2; s3.moveto(15, 10) if s3\n      $game_variables[358] = 0\n      $game_switches[456] = true\n      pfp_save(:g11_chute, %w[Sack1 Sack2 Sack3])\n      $game_map.need_refresh = true\n      pbSEPlay(\"Anim/HealBell\", 90, 105)\n      pbMessage(_INTL(\"Kit: Puzzle Skip engaged! All three Pigeonholes are filled and the Shutter is open!\"))\n    else\n      break\n    end\n  else\n    break\n  end\nend"
 - type: trainer
   name: Trainer(3)
-  at: [3, 21]
+  at:
+  - 3
+  - 21
   sight: 3
   dir: right
   sprite: trainer_BIRDKEEPER
-  trainer: [BIRDKEEPER, Robin]
+  trainer:
+  - BIRDKEEPER
+  - Robin
   intro: 'Robin: Every parcel through Skyreach clears my wing first! Let''s see if you handle a real Stormfront!'
   after: 'Robin: Odessa flies in worse than this for fun. Watch how those sacks stack in the north shaft!'
-  rules: ['setBattleRule("field", :STORMFRONT)']
+  rules:
+  - setBattleRule("field", :STORMFRONT)
 - type: trainer
   name: Trainer(3)
-  at: [20, 22]
+  at:
+  - 20
+  - 22
   sight: 3
   dir: left
   sprite: trainer_COOLTRAINER_M
-  trainer: [COOLTRAINER_M, Wilbur]
-  intro: 'Wilbur: Flight check! Altitude, pressure, and one very fast double-wing sweep — ready for takeoff?'
+  trainer:
+  - COOLTRAINER_M
+  - Wilbur
+  intro: 'Wilbur: Flight check! Altitude, pressure, and one fast double-wing sweep. Ready for takeoff?'
   after: 'Wilbur: Mayday. Mayday. ...Never mind, I''ve landed.'
-  rules: ['setBattleRule("field", :STORMFRONT)']
+  rules:
+  - setBattleRule("field", :STORMFRONT)
 - type: trainer
   name: Trainer(3)
-  at: [18, 19]
+  at:
+  - 18
+  - 19
   sight: 3
   dir: left
   sprite: trainer_COOLTRAINER_F
-  trainer: [COOLTRAINER_F, Wrenna]
-  intro: 'Wrenna: Gale Post delivers in sleet, hail, or hurricane — and today I''m delivering a battle straight to your boots!'
+  trainer:
+  - COOLTRAINER_F
+  - Wrenna
+  intro: 'Wrenna: Gale Post delivers in sleet, hail, or hurricane. Today I''m delivering a battle!'
   after: 'Wrenna: Gale Post delivers in any weather. You''re the weather.'
-  rules: ['setBattleRule("field", :STORMFRONT)']
+  rules:
+  - setBattleRule("field", :STORMFRONT)
 - type: sign
   name: Gale Post Slang Glossary
-  at: [21, 17]
+  at:
+  - 21
+  - 17
   post: false
-  text: GALE POST ARCHIVE GLOSSARY — 'The Silk Looms' = ELOWEN · 'The Whalebone Fjord' = ISENMAR · 'The Ember Caldera' = ASHKAAR · 'Behind the Glass' = ANTUMBRA ·
-    'Abroad — Quarantine' = UNDELIVERABLE (keep safe in carousel!).
+  commands:
+  - 'GALE POST GLOSSARY: ''The Silk Looms'' = ELOWEN · ''The Whalebone Fjord'' = ISENMAR.'
+  - '''The Ember Caldera'' = ASHKAAR · ''Behind the Glass'' = ANTUMBRA.'
+  - '''Abroad: Quarantine'' = UNDELIVERABLE (keep safe in the carousel!).'
 - type: sign
   name: Pigeonhole Elowen
-  at: [21, 6]
+  at:
+  - 21
+  - 6
   post: false
-  text: 'KINGDOM PIGEONHOLE: ELOWEN — ''The Silk Looms beneath the Elder Tree.'''
+  text: 'KINGDOM PIGEONHOLE: ELOWEN · ''The Silk Looms beneath the Elder Tree.'''
 - type: sign
   name: Pigeonhole Isenmar
-  at: [23, 6]
+  at:
+  - 23
+  - 6
   post: false
-  text: 'KINGDOM PIGEONHOLE: ISENMAR — ''The Whalebone Fjord by the Icewall.'''
+  text: 'KINGDOM PIGEONHOLE: ISENMAR · ''The Whalebone Fjord by the Icewall.'''
 - type: sign
   name: Pigeonhole Ashkaar
-  at: [25, 6]
+  at:
+  - 25
+  - 6
   post: false
-  text: 'KINGDOM PIGEONHOLE: ASHKAAR — ''The Ember Caldera beneath volcanic ash.'''
+  text: 'KINGDOM PIGEONHOLE: ASHKAAR · ''The Ember Caldera beneath volcanic ash.'''
 - type: sign
   name: Pigeonhole Antumbra
-  at: [26, 10]
+  at:
+  - 26
+  - 10
   post: false
-  text: 'KINGDOM PIGEONHOLE: ANTUMBRA — ''The Mirror Scholar-City behind the glass.'''
+  text: 'KINGDOM PIGEONHOLE: ANTUMBRA · ''The Mirror Scholar-City behind the glass.'''
 - type: event
   name: Dead-Letter Carousel
-  at: [23, 12]
+  at:
+  - 23
+  - 12
   pages:
-  - graphic: {tile: 23029}
+  - graphic:
+      tile: 23029
     trigger: action
     commands:
     - if: '[5, 6, 7].include?($game_variables[@@CH12_STEP])'
       then:
-      - {script: 'pbSEPlay("Player bump", 70, 90)'}
+      - script: pbSEPlay("Player bump", 70, 90)
       - 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."'
       else:
-      - {script: "if $game_switches[457]\n  pbMessage(_INTL(\"Dead-Letter Carousel: All four kingdom parcels are sorted cleanly, and the black-ribbon bundle rests\
-          \ untouched in Quarantine.\"))\nelse\n  riddles = [\n    [1, \"Parcel #1: 'Deliver where the loom-shuttles sing beneath the Elder Tree.'\", 0],\n    [2,\
-          \ \"Parcel #2: 'Deliver where the sea freezes hard and harpoons lean against the icewall.'\", 1],\n    [4, \"Parcel #3: 'Deliver where the hearth-forges\
-          \ roar beneath volcanic ash.'\", 2],\n    [8, \"Parcel #4: 'Deliver where the scholar-city hangs upside down in the mirror sky.'\", 3]\n  ]\n  bits = $game_variables[455].to_i\n\
-          \  pending = riddles.select { |b, _, _| (bits & b) == 0 }\n  if pending.empty?\n    pbMessage(_INTL(\"Dead-Letter Carousel: All four kingdom dead letters\
-          \ are routed! Only ONE black-ribbon letter remains in the 'ABROAD — QUARANTINE' shelf on the east wall. Inspect it to finish the Archive.\"))\n  else\n\
-          \    bit, txt, ans = pending[0]\n    pbMessage(_INTL(\"Dead-Letter Carousel ({1}/4 sorted):\\n{2}\", 4 - pending.length, txt))\n    ch = pbMessage(_INTL(\"\
-          Which Kingdom Pigeonhole should receive this letter?\"), [_INTL(\"Elowen\"), _INTL(\"Isenmar\"), _INTL(\"Ashkaar\"), _INTL(\"Antumbra\"), _INTL(\"Leave\
-          \ it\")], 5)\n    if ch == ans\n      $game_variables[455] = bits | bit\n      $game_map.need_refresh = true\n      pbSEPlay(\"Anim/HealBell\", 85, 115)\n\
-          \      if ($game_variables[455] & 15) == 15\n        pbMessage(_INTL(\"WHOOSH! That's all four kingdom parcels delivered! Check the black-ribbon Quarantine\
-          \ pigeonhole on the east wall for the fifth and final letter.\"))\n      else\n        pbMessage(_INTL(\"WHOOSH! The parcel snaps straight into its kingdom\
-          \ pigeonhole!\"))\n      end\n    elsif ch >= 0 && ch < 4\n      pbSEPlay(\"GUI sel buzzer\", 80, 100)\n      pbMessage(_INTL(\"The wind kicks that parcel\
-          \ right back onto the carousel! Check the Gale Post Slang Glossary by the doorway.\"))\n    end\n  end\nend"}
+      - script: "if $game_switches[457]\n  pbMessage(_INTL(\"Dead-Letter Carousel: All four kingdom parcels are sorted cleanly, and the black-ribbon bundle rests untouched in Quarantine.\"))\nelse\n  riddles = [\n    [1, \"Parcel #1: 'Deliver where the loom-shuttles sing beneath the Elder Tree.'\", 0],\n    [2, \"Parcel #2: 'Deliver where the sea freezes hard and harpoons lean against the icewall.'\", 1],\n    [4, \"Parcel #3: 'Deliver where the hearth-forges roar beneath volcanic ash.'\", 2],\n    [8, \"Parcel #4: 'Deliver where the scholar-city hangs upside down in the mirror sky.'\", 3]\n  ]\n  bits = $game_variables[455].to_i\n  pending = riddles.select { |b, _, _| (bits & b) == 0 }\n  if pending.empty?\n    pbMessage(_INTL(\"Dead-Letter Carousel: All four kingdom dead letters are routed! Only ONE black-ribbon letter remains in the 'ABROAD — QUARANTINE' shelf on the east wall. Inspect it to finish the Archive.\"))\n  else\n    bit, txt, ans = pending[0]\n    pbMessage(_INTL(\"Dead-Letter\
+          \ Carousel ({1}/4 sorted):\\n{2}\", 4 - pending.length, txt))\n    ch = pbMessage(_INTL(\"Which Kingdom Pigeonhole should receive this letter?\"), [_INTL(\"Elowen\"), _INTL(\"Isenmar\"), _INTL(\"Ashkaar\"), _INTL(\"Antumbra\"), _INTL(\"Leave it\")], 5)\n    if ch == ans\n      $game_variables[455] = bits | bit\n      $game_map.need_refresh = true\n      pbSEPlay(\"Anim/HealBell\", 85, 115)\n      if ($game_variables[455] & 15) == 15\n        pbMessage(_INTL(\"WHOOSH! That's all four kingdom parcels delivered! Check the black-ribbon Quarantine pigeonhole on the east wall for the fifth and final letter.\"))\n      else\n        pbMessage(_INTL(\"WHOOSH! The parcel snaps straight into its kingdom pigeonhole!\"))\n      end\n    elsif ch >= 0 && ch < 4\n      pbSEPlay(\"GUI sel buzzer\", 80, 100)\n      pbMessage(_INTL(\"The wind kicks that parcel right back onto the carousel! Check the Gale Post Slang Glossary by the doorway.\"))\n    end\n  end\nend"
     story: ch12
 - type: event
   name: Quarantine Pigeonhole (Morwen)
-  at: [26, 14]
+  at:
+  - 26
+  - 14
   pages:
   - commands:
-    - {script: "if $game_variables[@@CH12_STEP] >= 8\n  pbMessage(_INTL(\"PIGEONHOLE: ABROAD — CLOSED BY QUARANTINE. It's empty.\"))\n  if !$game_switches[457] &&\
-        \ ($game_variables[455].to_i & 15) == 15\n    $game_switches[457] = true\n    $game_map.need_refresh = true\n    pbSEPlay(\"Anim/HealBell\", 95, 105)\n  \
-        \  pbMessage(_INTL(\"Odessa: Some letters you keep.\"))\n  end\nelse\n  pbMessage(_INTL(\"PIGEONHOLE: ABROAD — CLOSED BY QUARANTINE. A bundle of old letters,\
-        \ tied in black ribbon, stuffed into the hole.\"))\n  pbMessage(_INTL(\"Kit: Don't touch that one. Captain says those are the saddest letters in the world.\
-        \ Nobody knows who 'I.' is.\"))\n  if !$game_switches[457] && ($game_variables[455].to_i & 15) == 15 && !(5..7).include?($game_variables[@@CH12_STEP])\n \
-        \   $game_switches[457] = true\n    $game_map.need_refresh = true\n    pbSEPlay(\"Anim/HealBell\", 95, 105)\n    pbMessage(_INTL(\"You leave the bundle where\
-        \ it is. A brass latch clicks open on the Archive Mastery Coffer to the north.\"))\n  end\nend"}
+    - script: "if $game_variables[@@CH12_STEP] >= 8\n  pbMessage(_INTL(\"PIGEONHOLE: ABROAD — CLOSED BY QUARANTINE. It's empty.\"))\n  if !$game_switches[457] && ($game_variables[455].to_i & 15) == 15\n    $game_switches[457] = true\n    $game_map.need_refresh = true\n    pbSEPlay(\"Anim/HealBell\", 95, 105)\n    pbMessage(_INTL(\"Odessa: Some letters you keep.\"))\n  end\nelse\n  pbMessage(_INTL(\"PIGEONHOLE: ABROAD — CLOSED BY QUARANTINE. A bundle of old letters, tied in black ribbon, stuffed into the hole.\"))\n  pbMessage(_INTL(\"Kit: Don't touch that one. Captain says those are the saddest letters in the world. Nobody knows who 'I.' is.\"))\n  if !$game_switches[457] && ($game_variables[455].to_i & 15) == 15 && !(5..7).include?($game_variables[@@CH12_STEP])\n    $game_switches[457] = true\n    $game_map.need_refresh = true\n    pbSEPlay(\"Anim/HealBell\", 95, 105)\n    pbMessage(_INTL(\"You leave the bundle where it is. A brass latch clicks open on the Archive Mastery Coffer to the\
+        \ north.\"))\n  end\nend"
     trigger: action
     move: fixed
     story: ch12
 - type: event
   name: Archive Mastery Coffer
-  at: [25, 8]
+  at:
+  - 25
+  - 8
   pages:
-  - graphic: {tile: 24344}
+  - graphic:
+      tile: 24344
     trigger: action
     commands:
     - if: '[5, 6, 7].include?($game_variables[@@CH12_STEP])'
       then:
-      - {script: 'pbSEPlay("Player bump", 70, 90)'}
-      - 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."'
-      else: [A brass-bound Dead-Letter Archive Coffer. Locked until the Archive Carousel is properly sorted!]
-    story: ch12
-  - cond: {switch: 457}
-    graphic: {tile: 24344}
-    trigger: action
-    commands:
-    - if: '[5, 6, 7].include?($game_variables[@@CH12_STEP])'
-      then:
-      - {script: 'pbSEPlay("Player bump", 70, 90)'}
+      - script: pbSEPlay("Player bump", 70, 90)
       - 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."'
       else:
-      - {script: 'pbReceiveItem(:ELEMENTALSEED, 2)
+      - A brass-bound Dead-Letter Archive Coffer. Locked until the Archive Carousel is properly sorted!
+    story: ch12
+  - cond:
+      switch: 457
+    graphic:
+      tile: 24344
+    trigger: action
+    commands:
+    - if: '[5, 6, 7].include?($game_variables[@@CH12_STEP])'
+      then:
+      - script: pbSEPlay("Player bump", 70, 90)
+      - 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."'
+      else:
+      - script: 'pbReceiveItem(:ELEMENTALSEED, 2)
 
           pbReceiveItem(:SHARPBEAK, 1)
 
@@ -467,17 +480,20 @@ events:
 
           $game_self_switches[[332, @event_id, "A"]] = true
 
-          $game_map.need_refresh = true'}
+          $game_map.need_refresh = true'
     story: ch12
-  - cond: {self: A}
-    graphic: {tile: 24345}
+  - cond:
+      self: A
+    graphic:
+      tile: 24345
     trigger: action
     commands:
     - if: '[5, 6, 7].include?($game_variables[@@CH12_STEP])'
       then:
-      - {script: 'pbSEPlay("Player bump", 70, 90)'}
+      - script: pbSEPlay("Player bump", 70, 90)
       - 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."'
-      else: ['The Dead-Letter Archive Coffer is empty. Odessa''s note still rests inside: ''Some letters you keep.''']
+      else:
+      - 'The Dead-Letter Archive Coffer is empty. Odessa''s note still rests inside: ''Some letters you keep.'''
     story: ch12
 - type: event
   name: K5
@@ -486,39 +502,43 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - {script: 'pfm_tone(-36, -40, -20, 40, 20)'}
-    - {script: '4.times { |i| pbSEPlay("GUI storage put down", 50, 70 + i * 15); pbWait(0.25) }'}
+    - script: pfm_tone(-36, -40, -20, 40, 20)
+    - script: 4.times { |i| pbSEPlay("GUI storage put down", 50, 70 + i * 15); pbWait(0.25) }
     - move:
         who: player
-        route: [up, up, up]
+        route:
+        - up
+        - up
+        - up
         wait: true
-    - {script: 'pbSEPlay("Ring Glass Harmonic", 50, 60)'}
-    - {wait: 20}
+    - script: pbSEPlay("Ring Glass Harmonic", 50, 60)
+    - wait: 20
     - move:
         who: Kestrel (archive)
-        route: [turn_left]
+        route:
+        - turn_left
         wait: true
-    - {script: 'pfm_face(:player, "Kestrel (archive)")'}
+    - script: pfm_face(:player, "Kestrel (archive)")
     - '\pf[KESTREL,neutral,,Kestrel (archive)]Kestrel: You. Of course you.'
     - 'Kestrel: Don''t. I know what you''re going to say. "That''s not yours."'
     - 'Kestrel: It is. It''s hers. It''s the only thing of hers left in the world that isn''t a lie somebody else told.'
     - '\pf[KESTREL,angry,,Kestrel (archive)]Kestrel: He''s going to give me the file. All of it. AF 290.'
     - 'Kestrel: What really happened to her.'
     - 'Kestrel: All I had to do was walk in here while the Directorate made a noise.'
-    - {script: 'pbSEPlay("Ring Glass Harmonic", 70, 50)
+    - script: 'pbSEPlay("Ring Glass Harmonic", 70, 50)
 
-        pfm_glow(10, 14, 30, 8, 8)'}
+        pfm_glow(10, 14, 30, 8, 8)'
     - 'Kestrel: And he gave me this, so nobody stops me.'
     - 'Kestrel: Want to see what it does?'
     - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 5, field: :STORMFRONT)'
       then:
-      - {script: 'pbSEPlay("Glitch Tear Static", 40, 140)'}
+      - script: pbSEPlay("Glitch Tear Static", 40, 140)
       - '\pf[KESTREL,panic,,Kestrel (archive)]Kestrel: No— no, that''s— it''s supposed to—'
       - move:
           who: Kestrel (archive)
           route:
           - through_on
-          - {speed: 5}
+          - speed: 5
           - up
           - up
           - up
@@ -530,110 +550,133 @@ events:
           - up
           - up
           wait: false
-      - {wait: 30}
-      - {script: '5.times { |i| pbSEPlay("Player jump", 40, 90 + i * 6); pbWait(0.16) }'}
-      - {waitmove: true}
-      - {script: 'pbSEPlay("Door exit", 70, 80)'}
+      - wait: 30
+      - script: 5.times { |i| pbSEPlay("Player jump", 40, 90 + i * 6); pbWait(0.16) }
+      - waitmove: true
+      - script: pbSEPlay("Door exit", 70, 80)
       - move:
           who: Kestrel (archive)
           route:
-          - {opacity: 0}
+          - opacity: 0
           wait: true
-      - {wait: 20}
-      - {script: '6.times { |i| pbSEPlay("GUI storage put down", 25 + i * 4, 150 - i * 6); pbWait(0.4) }'}
+      - wait: 20
+      - script: 6.times { |i| pbSEPlay("GUI storage put down", 25 + i * 4, 150 - i * 6); pbWait(0.4) }
       - move:
           who: player
-          route: [turn_down]
+          route:
+          - turn_down
           wait: true
-      - {wait: 30}
+      - wait: 30
       - move:
           who: player
-          route: [turn_up]
+          route:
+          - turn_up
           wait: true
-      - {wait: 30}
-      - switch: [CH12_K5_DONE, true]
-      - var: [KESTREL_STAGE, 2]
-      - 'ENVELOPE: Postmarked Crownhaven, AF 290, and stamped over it: UNDELIVERABLE — QUARANTINE. Addressed to "I.", and under that a street the rain got to long
-        ago, in a country across the sea.'
-      - {script: 'pbSEPlay("GUI storage pick up", 50, 90)'}
-      - 'LETTER: "I. — You must not let the child come back. Not for my sake, not for anything. If Valen learns what lodged in that little chest, he will put a crown
-        on it."'
+      - wait: 30
+      - switch:
+        - CH12_K5_DONE
+        - true
+      - var:
+        - KESTREL_STAGE
+        - 2
+      - 'ENVELOPE: Postmarked Crownhaven, AF 290, and stamped over it: UNDELIVERABLE — QUARANTINE. Addressed to "I.", and under that a street the rain got to long ago, in a country across the sea.'
+      - script: pbSEPlay("GUI storage pick up", 50, 90)
+      - 'LETTER: "I. — You must not let the child come back. Not for my sake, not for anything. If Valen learns what lodged in that little chest, he will put a crown on it."'
       - 'LETTER: "Keep wilting, love. Keep them small and safe and far. I''ll carry the name. — M."'
       - 'LETTER: Under the M, a tiny drawing: a sprig of something, three leaves.'
-      - {label: letter}
-      - choices: [Keep the letter., Send it to Kestrel by Gale Post., Burn it.]
+      - label: letter
+      - choices:
+        - Keep the letter.
+        - Send it to Kestrel by Gale Post.
+        - Burn it.
         branches:
-        - - {script: 'pf_choose(:ch12_letter, :keep)'}
-          - {script: 'pbSEPlay("GUI storage put down", 60, 80)'}
-          - {wait: 16}
-          - {script: 'pbSEPlay("Anim/HealBell", 45, 45)
+        - - script: pf_choose(:ch12_letter, :keep)
+          - script: pbSEPlay("GUI storage put down", 60, 80)
+          - wait: 16
+          - script: 'pbSEPlay("Anim/HealBell", 45, 45)
 
-              pfm_glow(16, 14, 6, 8, 8)'}
-          - {script: 'pfm_item(:MORWENS_LETTER, 1, "Morwen''s Letter")'}
-        - - {script: 'pf_choose(:ch12_letter, :send)'}
+              pfm_glow(16, 14, 6, 8, 8)'
+          - script: pfm_item(:MORWENS_LETTER, 1, "Morwen's Letter")
+        - - script: pf_choose(:ch12_letter, :send)
           - move:
               who: Kit (archive)
               route:
-              - graphic: [NPC 05, 0, 8, 0]
-              - {opacity: 255}
-              - {script: 'moveto(24, 19)'}
+              - graphic:
+                - NPC 05
+                - 0
+                - 8
+                - 0
+              - opacity: 255
+              - script: moveto(24, 19)
               - up
               - up
               wait: true
-          - {script: 'pf_emote("Kit (archive)", :exclaim)'}
+          - script: pf_emote("Kit (archive)", :exclaim)
           - 'Kit: Kestrel Vane, Meridian Spire, Lumen.'
           - 'Kit: That''s easy. That''s a real address.'
-          - {wait: 30}
+          - wait: 30
           - 'Kit: It''s been undeliverable for ten years. Not any more.'
-          - {script: 'pbSEPlay("Mining hammer", 40, 130)'}
-          - {wait: 12}
+          - script: pbSEPlay("Mining hammer", 40, 130)
+          - wait: 12
           - move:
               who: Kit (archive)
               route:
               - through_on
-              - {speed: 5}
+              - speed: 5
               - down
               - down
               - down
               - down
-              - {opacity: 0}
+              - opacity: 0
               wait: true
-        - - choices: [Burn it., No.]
+        - - choices:
+            - Burn it.
+            - No.
             branches:
-            - - {script: 'pf_choose(:ch12_letter, :burn)'}
-              - {script: 'pbSEPlay("Anim/Fire1", 60, 110)
+            - - script: pf_choose(:ch12_letter, :burn)
+              - script: 'pbSEPlay("Anim/Fire1", 60, 110)
 
-                  pfm_glow(60, 30, -10, 12, 30)'}
-              - {wait: 20}
-              - {script: 'pbSEPlay("Anim/Fire2", 35, 140)'}
-              - {wait: 30}
+                  pfm_glow(60, 30, -10, 12, 30)'
+              - wait: 20
+              - script: pbSEPlay("Anim/Fire2", 35, 140)
+              - wait: 30
               - move:
                   who: Odessa (archive)
                   route:
-                  - graphic: [ODESSA, 0, 8, 0]
-                  - {opacity: 255}
-                  - {script: 'moveto(24, 19)'}
+                  - graphic:
+                    - ODESSA
+                    - 0
+                    - 8
+                    - 0
+                  - opacity: 255
+                  - script: moveto(24, 19)
                   - up
                   wait: true
-              - {script: 'pfm_face(:player, "Odessa (archive)")'}
-              - {wait: 20}
+              - script: pfm_face(:player, "Odessa (archive)")
+              - wait: 20
               - '\pf[ODESSA,sad,,Odessa (archive)]Odessa: Dead letters are the last thing some people ever said.'
-              - {wait: 40}
-            - - {jump_label: letter}
+              - wait: 40
+            - - jump_label: letter
             cancel: 2
         cancel: 0
-      - var: [CH12_STEP, 8]
+      - var:
+        - CH12_STEP
+        - 8
       - if: pf_choice(:ch12_letter) != :burn
         then:
-        - {script: 'pbSEPlay("Door exit", 60, 90)'}
+        - script: pbSEPlay("Door exit", 60, 90)
         - move:
             who: Odessa (archive)
             route:
-            - graphic: [ODESSA, 0, 2, 0]
-            - {opacity: 255}
-            - {script: 'moveto(25, 5)'}
+            - graphic:
+              - ODESSA
+              - 0
+              - 2
+              - 0
+            - opacity: 255
+            - script: moveto(25, 5)
             - through_on
-            - {speed: 4}
+            - speed: 4
             - down
             - down
             - down
@@ -647,30 +690,40 @@ events:
             - turn_down
             - through_off
             wait: true
-        - {script: 'pfm_face(:player, "Odessa (archive)")'}
+        - script: pfm_face(:player, "Odessa (archive)")
         - '\pf[ODESSA,neutral,,Odessa (archive)]Odessa: She''s out. Cragholm by now, under a mountain with a lot of miners who owe me favours.'
         - 'Odessa: She was sick twice over the Mast Glacier and lectured me the whole way.'
         - 'Odessa: Lecture fourteen. It''s about wind shear. It''s actually very good.'
       - '\pf[ODESSA,neutral,,Odessa (archive)]Odessa: They''ll shut the Post, you know. Not today. Some day soon. "Pending review."'
       - '\pf[ODESSA,smug,,Odessa (archive)]Odessa: Let them. The wind doesn''t care.'
-      - {script: pfm_fade_out(30)}
+      - script: pfm_fade_out(30)
       - move:
           who: Odessa (archive)
           route:
-          - {opacity: 0}
+          - opacity: 0
           wait: true
-      - transfer: {map: 325, x: 12, y: 12, dir: down}
-      - {script: pfm_fade_in(20)}
+      - transfer:
+          map: 325
+          x: 12
+          y: 12
+          dir: down
+      - script: pfm_fade_in(20)
     trigger: autorun
     move: fixed
     cond:
-      var: [CH12_STEP, 7]
+      var:
+      - CH12_STEP
+      - 7
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [CH12_STEP, 8]
-  at: [21, 3]
+      var:
+      - CH12_STEP
+      - 8
+  at:
+  - 21
+  - 3
   story: ch12
 - type: event
   name: Kestrel (archive)
@@ -681,15 +734,23 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: KESTREL, dir: right}
+    graphic:
+      sprite: KESTREL
+      dir: right
     cond:
-      var: [CH12_STEP, 7]
+      var:
+      - CH12_STEP
+      - 7
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [CH12_STEP, 8]
-  at: [25, 14]
+      var:
+      - CH12_STEP
+      - 8
+  at:
+  - 25
+  - 14
   story: ch12
 - type: event
   name: Kit (archive)
@@ -698,7 +759,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [24, 20]
+  at:
+  - 24
+  - 20
   story: ch12
 - type: event
   name: Odessa (archive)
@@ -707,7 +770,15 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [26, 5]
+  at:
+  - 26
+  - 5
   story: ch12
 raw: data/raw/332.npy
-fog: {name: prismfall_seamist, opacity: 22, blend: 1, zoom: 160, sx: -1, sy: 0}
+fog:
+  name: prismfall_seamist
+  opacity: 22
+  blend: 1
+  zoom: 160
+  sx: -1
+  sy: 0

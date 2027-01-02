@@ -5,126 +5,189 @@ name: Mirefen Gym - Warden Arena
 parent: 230
 bgm: Gym
 field: CORROSIVE_MIRE
-map_audio: {bgm: Gym - Warden Hall, bgs: Drip - Nadir, bgs_volume: 55, rain: false}
+map_audio:
+  bgm: Gym - Warden Hall
+  bgs: Drip - Nadir
+  bgs_volume: 55
+  rain: false
 metadata:
   Name: Mirefen Gym
   SnapEdges: true
-  MapPosition: [0, 20, 13]
+  MapPosition:
+  - 0
+  - 20
+  - 13
   BattleBack: water
-tone: [-16, 4, -8, 12]
+tone:
+- -16
+- 4
+- -8
+- 12
 raw: data/raw/233.npy
 tileset: 58
 events:
 - type: warp
   name: Back to Sludge Gallery 9
-  at: [9, 16]
-  to: {map: 232, x: 14, y: 5, dir: down}
+  at:
+  - 9
+  - 16
+  to:
+    map: 232
+    x: 14
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Sludge Gallery 10
-  at: [10, 16]
-  to: {map: 232, x: 14, y: 5, dir: down}
+  at:
+  - 10
+  - 16
+  to:
+    map: 232
+    x: 14
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Sludge Gallery 11
-  at: [11, 16]
-  to: {map: 232, x: 14, y: 5, dir: down}
+  at:
+  - 11
+  - 16
+  to:
+    map: 232
+    x: 14
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Fast-Exit Lift to Entrance (230)
-  at: [16, 13]
-  to: {map: 230, x: 10, y: 14, dir: down}
+  at:
+  - 16
+  - 13
+  to:
+    map: 230
+    x: 10
+    y: 14
+    dir: down
   se: Door slide
 - type: sign
   name: Operating Lift Sign
-  at: [16, 12]
+  at:
+  - 16
+  - 12
   post: false
-  text: INFIRMARY FAST-EXIT LIFT — Step onto the bolted steel lift plate directly below to return straight to the Gym Entrance!
+  text: 'INFIRMARY FAST-EXIT LIFT: Step onto the steel lift plate below to return to the Entrance.'
 - type: event
   name: Warden Corvin Mott
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   pages:
   - commands:
     - if: pfm_get(:ch7_g6_tried)
-      then: ['Corvin: Back on the table. Good. Second opinions are healthy.']
+      then:
+      - 'Corvin: Back on the table. Good. Second opinions are healthy.'
       else:
-      - {script: 'pbSEPlay("Battle ball shake", 60, 90)'}
-      - {wait: 12}
+      - script: pbSEPlay("Battle ball shake", 60, 90)
+      - wait: 12
       - '\pf[CORVIN,neutral,,Warden Corvin Mott]Corvin: Everything''s poison, dear. Dose makes the cure.'
       - 'Corvin: Two at once, because nobody in Nadir ever has only one thing wrong with them.'
       - '\pf[CORVIN,smug,,Warden Corvin Mott]Corvin: Don''t worry. I''m a doctor. I know exactly how much this hurts.'
-    - {script: 'pfm_set(:ch7_g6_tried)'}
-    - {script: 'EliteBattle.set(:nextBattleScript, { "lastOpp" => "Ward. The patient one. Hold them." }) if defined?(EliteBattle)'}
+    - script: pfm_set(:ch7_g6_tried)
+    - script: EliteBattle.set(:nextBattleScript, { "lastOpp" => "Ward. The patient one. Hold them." }) if defined?(EliteBattle)
     - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)'
       then:
       - '\pf[CORVIN,deadpan,dots,Warden Corvin Mott]Corvin: ...Well. That''s the correct dose.'
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_CORVIN))'}
-      - {script: '6.times { |i| pbSEPlay("Anim/HealBell", 70, 76 + i * 9); pbWait(0.24) }
+      - script: Prismfall.award_badge(pfm_gym(:LEADER_CORVIN))
+      - script: '6.times { |i| pbSEPlay("Anim/HealBell", 70, 76 + i * 9); pbWait(0.24) }
 
-          pfm_glow(30, 60, 90, 16, 12)'}
+          pfm_glow(30, 60, 90, 16, 12)'
       - 'Corvin: Your case sings. I''d have that looked at.'
       - 'Corvin: Not by me. I''m busy.'
-      - {script: 'pbReceiveItem(:TM06)'}
+      - script: pbReceiveItem(:TM06)
       - 'Corvin: Poison Jab. Close in, quick, and they go home feeling worse.'
       - 'Corvin: It''s the bedside manner I was never taught. And that badge says Pokémon up to level fifty-two will heed you.'
       - 'Corvin: The ferrymen will teach yours Surf. Lake Sallow''s that way.'
       - 'Corvin: Cindervault''s past it. Don''t drink the lake either.'
       - if: $game_switches[333]
-        then: ['Corvin: ...And Wenlow told me you measured for the Quiet Alcove too. Four and nine isn''t easy. Thank you. Don''t tell him I said that.']
-      - {script: '$game_variables[@@CH7_STEP] = 5 if $game_variables[@@CH7_STEP] < 5'}
-      - selfswitch: [A, true]
+        then:
+        - 'Corvin: ...And Wenlow told me you measured for the Quiet Alcove too. Four and nine isn''t easy. Thank you. Don''t tell him I said that.'
+      - script: $game_variables[@@CH7_STEP] = 5 if $game_variables[@@CH7_STEP] < 5
+      - selfswitch:
+        - A
+        - true
     trigger: action
     move: fixed
-    graphic: {sprite: CORVIN, dir: down}
+    graphic:
+      sprite: CORVIN
+      dir: down
     story: ch7
-  - cond: {self: A}
-    graphic: {sprite: CORVIN, dir: down}
+  - cond:
+      self: A
+    graphic:
+      sprite: CORVIN
+      dir: down
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[333]\n  pbMessage(_INTL(\"Corvin: Four and nine in the Quiet Alcove, and clean work in the Theatre. You'd make a passable apothecary\
-        \ if you weren't busy collecting Badges.\"))\nend\npbMessage(_INTL(\"Corvin: Take the east lift if you want a quick ride down to the lobby — and mind the\
-        \ ferrymen for Surf before heading east to Ashkaar.\"))"}
+    - script: "if $game_switches[333]\n  pbMessage(_INTL(\"Corvin: Four and nine in the Quiet Alcove, and clean work in the Theatre. You'd make a passable apothecary if you weren't busy collecting Badges.\"))\nend\npbMessage(_INTL(\"Corvin: Take the east lift if you want a quick ride down to the lobby — and mind the ferrymen for Surf before heading east to Ashkaar.\"))"
     story: ch7
 - type: event
   name: RB Corvin
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   pages:
   - trigger: action
     move: fixed
-    graphic: {sprite: CORVIN, dir: down}
+    graphic:
+      sprite: CORVIN
+      dir: down
     commands:
     - if: pfm_get(:ch7_g6_tried)
-      then: ['Corvin: Back on the table. Good. Second opinions are healthy.']
+      then:
+      - 'Corvin: Back on the table. Good. Second opinions are healthy.'
       else:
-      - {script: 'pbSEPlay("Battle ball shake", 60, 90)'}
-      - {wait: 12}
+      - script: pbSEPlay("Battle ball shake", 60, 90)
+      - wait: 12
       - '\pf[CORVIN,neutral,,RB Corvin]Corvin: Everything''s poison, dear. Dose makes the cure.'
       - 'Corvin: Two at once, because nobody in Nadir ever has only one thing wrong with them.'
       - '\pf[CORVIN,smug,,RB Corvin]Corvin: Don''t worry. I''m a doctor. I know exactly how much this hurts.'
-    - {script: 'pfm_set(:ch7_g6_tried)'}
-    - {script: 'EliteBattle.set(:nextBattleScript, { "lastOpp" => "Ward. The patient one. Hold them." }) if defined?(EliteBattle)'}
+    - script: pfm_set(:ch7_g6_tried)
+    - script: EliteBattle.set(:nextBattleScript, { "lastOpp" => "Ward. The patient one. Hold them." }) if defined?(EliteBattle)
     - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)'
       then:
       - '\pf[CORVIN,deadpan,dots,RB Corvin]Corvin: ...Well. That''s the correct dose.'
       - '\pf[CORVIN,happy,,RB Corvin]Corvin: Clean antidote work—didn''t let the bog wear you down. Badge Six is yours!'
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_CORVIN))'}
-      - {script: '6.times { |i| pbSEPlay("Anim/HealBell", 70, 76 + i * 9); pbWait(0.24) }
+      - script: Prismfall.award_badge(pfm_gym(:LEADER_CORVIN))
+      - script: '6.times { |i| pbSEPlay("Anim/HealBell", 70, 76 + i * 9); pbWait(0.24) }
 
-          pfm_glow(30, 60, 90, 16, 12)'}
-      - {script: 'pbReceiveItem(:TM06)'}
+          pfm_glow(30, 60, 90, 16, 12)'
+      - script: pbReceiveItem(:TM06)
       - 'Corvin: Toxic. A small dose that grows every turn. They go home feeling worse.'
       - 'Corvin: It''s the bedside manner I was never taught.'
       - 'Corvin: The ferrymen will teach yours Surf. Lake Sallow''s that way.'
       - 'Corvin: Cindervault''s past it. Don''t drink the lake either.'
       - '\pf[CORVIN,deadpan,,RB Corvin]Corvin: Most challengers swing harder once the venom sets in. You actually measured the dose.'
       - '\pf[CORVIN,serious,,RB Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault''s vents. Take the Sulfur Road east—and pack Burn Heals.'
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
   - trigger: action
     move: fixed
-    graphic: {sprite: CORVIN, dir: down}
-    commands: ['\pf[CORVIN,deadpan,,RB Corvin]Corvin: Most challengers swing harder once the venom sets in. You actually measured the dose.', '\pf[CORVIN,serious,,RB
-        Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault''s vents. Take the Sulfur Road east—and pack Burn Heals.']
-    cond: {self: A}
+    graphic:
+      sprite: CORVIN
+      dir: down
+    commands:
+    - '\pf[CORVIN,deadpan,,RB Corvin]Corvin: Most challengers swing harder once the venom sets in. You actually measured the dose.'
+    - '\pf[CORVIN,serious,,RB Corvin]Corvin: Word from Ashkaar says radicals are massing outside Cindervault''s vents. Take the Sulfur Road east—and pack Burn Heals.'
+    cond:
+      self: A
   story: reboot_gyms
-fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 150, sx: 1, sy: 0}
+fog:
+  name: prismfall_cave
+  opacity: 24
+  blend: 0
+  zoom: 150
+  sx: 1
+  sy: 0

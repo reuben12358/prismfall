@@ -7111,6 +7111,31 @@ Polished all non-story dialogue, plaques, puzzle feedback, and trainer lines (`<
 ### 106.2 Verification (`EXIT 0` All Gates)
 `ast.parse` (`duneholt_gym.py`, `extra_puzzles.py`), `yaml.safe_load` (`21/21`), `RubyVM::InstructionSequence.compile` (100% of modified Ruby script blocks), `mapgen/build.py --no-preview` (`21/21` built cleanly, partial-build byproducts reverted), `map_shape.py` (`EXIT 0`, 0 `.npy` touched), `doors.py --kind stuck noback mismatch --strict` (`stuck 0, noback 7 [known], mismatch 0`), `break_hunt.py` (`0 findings on 682 maps`), `banned_words.py` (`0`), `v8_spec.py --check && --theirs` (`0/0`), `check_brain.py --check` PASS.
 
+---
+
+## 107. Gemini — Wave 5 Part 2: All Act II–III Gyms (Gyms 6–11 · `27` Maps · `7` Layouts) + `6` Showcase Interiors Polished & Rebuilt (`33` Maps · `0` `.npy` / `story:` Touched) (2027-01-02)
+
+### 107.1 Act II–III Gyms (`27` Maps: Mirefen `230–233`, Cindervault `250–253`, Ironreach `270–274`, Verdance `290–293`, Rimeholt `310–313/315–316`, Skyreach `330–333`)
+Applied `71` verified exact patches across all `7` layout `.py` files (`mirefen_gym.py`, `cindervault_gym.py`, `foundry_gym.py`, `ironreach_gym.py`, `verdance_gym.py`, `rimeholt_gym.py`, `skyreach_gym.py`), mathematically proved all `6` live Gym puzzle solvers inside an isolated sandbox, and surgically merged **`485`** non-story event updates onto the `27` live YAML specs while leaving `100%` of `mapgen/data/raw/*.npy`, Claude `story:` events/pages, and live spec item/level overrides (`273` `:MENTALHERB`, `274` `"level fifty-nine"`, `293` `"level sixty-three"`) byte-identical:
+- **Metrics (`7` layouts & `27` live specs):** Em/en/`--` dashes **`161 -> 0`**, NamePlate-accurate `> 95`-char boxes **`224 -> 0`**, pre-reboot leaks **`10 -> 0`**, `669/669` AST-extracted Ruby statements compiled PASS.
+- **Canon & Mechanical Fixes Landed:**
+  - **Gym 9 Verdance (`292` & `293`):** Scrubbed pre-reboot `"Rowan's neat gardener's hand ... Elin"`, `"Aunt Elin"`, and `"Uncle Rowan"` → grounded in Verdance's old gardener & Juno's Greenhouse Archive ledger.
+  - **Gym 7 Cindervault (`250–252`, `foundry_gym.py`):** Scrubbed pre-reboot `VALEN` on `252` (`AF 280 FESTIVAL QUARTER-FINAL · BRANN HOLLOWAY`), scrubbed `"cold and hollow"` → `"cold and bare"`, scrubbed legacy `V.C.`/`Imelda`/`Sovereign`/`Conclave` in `foundry_gym.py`, and **fixed mechanically backwards `_MOULD_PIT_EXAMS[1]` puzzle hint** on `252` (`"Fill and quench the trough upstairs"` → `"Drain molten iron from upstairs to cast it."`).
+  - **Gym 8 Ironreach (`273`) & Gym 11 Skyreach (`331`):** Scrubbed `"Three hollow knocks"` → `"Three muffled knocks"`, removed bracketed `(whispers)` stage direction in `Courier Kit` Hint 3/3 (`"so keep your voice down:"`), and preserved internal `'Quarantine Pigeonhole (Morwen)'` event name for `story_ch12.py`.
+
+### 107.2 Six More Non-Natural Showcase Interiors Polished & Rebuilt (`194, 346, 481, 699, 824, 825`)
+- **`699` Black Site:** Scrubbed **4 live canon/banned-word leaks** (`"MERIDIAN BLACK SITE"` → `"DIRECTORATE BLACK SITE"`, `3× "Quent"` → `"Solis"`), split all Bus T1–T3 / Mainframe Override / Calla / Type: Null Cradle / Genesect Archive Bay boxes cleanly (`<= 95c`, `0` em-dashes).
+- **`481` Crownhaven Grand Pokémon Center:** Scrubbed live **`"Eevee Octave"` → `"Travelling Choir"`** leak on `Traveling Healer` and split all Broadcast Screen, Wardens Circular, Delegate, Chronicler, and Pianist boxes cleanly (`<= 95c`, `0` em-dashes).
+- **`194` Lumen Council Ward, `346` Speculum Mirror City, `824` Aurelia Drowned Spires, `825` Aurelia Air Halls:** Split all non-story House plaques, Assessor Salon intro, Speculum Panes 1–3, Lector Saffi, Sky-Lector, Dive-Bell/Air-Bell/Floodgate puzzle readouts, Relicanth, Terrace Warden, Calloway Iron Door, and Nyx guide boxes cleanly (`<= 95c`, `0` em-dashes; all `story:` events untouched).
+
+### 107.3 Discovered Notes Logged for Follow-Up (Zero Claude Files Touched)
+1. **Base `cindervault_gym.py` L1423–1424 (`253` base Brann):** Awards `:TM61` (Will-O-Wisp) while base text says `"Flamethrower"` (`RB Brann` on live `253` also awards `:TM61` without naming the move); worth confirming canonical Gym 7 TM ID.
+2. **Legacy `$game_switches[301]` (`pfp_skip?`) branches:** Still present in Gyms 6–9 & 11 (`231, 232, 251, 271–273, 291, 292, 331, 332`); left untouched for switch parity pending confirmation on whether S301 is debug-only.
+
+### 107.4 Verification (`EXIT 0` All Gates)
+`ast.parse` (`7/7`), `yaml.safe_load` (`33/33`), `RubyVM::InstructionSequence.compile`, isolated sandbox puzzle proofs (`6/6` Gyms PASS), `mapgen/build.py --no-preview` (`33/33` built cleanly incl. built-map `g7_250`/`g7_foundry` proofs; partial-build byproducts reverted), `map_shape.py` (`EXIT 0`, `0` `.npy` touched), `doors.py --kind stuck noback mismatch --strict` (`stuck 0, noback 7 [known], mismatch 0`), `break_hunt.py` (`0 findings on 682 maps`), `banned_words.py` (`0`), `v8_spec.py --check && --theirs` (`0/0`), `check_brain.py --check` PASS.
+
+
 
 
 

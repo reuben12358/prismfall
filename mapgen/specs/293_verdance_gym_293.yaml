@@ -4,154 +4,217 @@ name: Verdance Gym - Warden Arena
 parent: 290
 bgm: Gym
 field: FLOWER_GARDEN
-map_audio: {bgm: Gym - Warden Hall, bgs: Gossamer Deepwood, bgs_volume: 25, rain: false}
+map_audio:
+  bgm: Gym - Warden Hall
+  bgs: Gossamer Deepwood
+  bgs_volume: 25
+  rain: false
 metadata:
   Name: Verdance Gym
   SnapEdges: true
-  MapPosition: [0, 14, 12]
+  MapPosition:
+  - 0
+  - 14
+  - 12
   BattleBack: field
-tone: [10, 12, -2, 0]
-fog: {name: prismfall_spores, opacity: 20, blend: 1, zoom: 100, sx: 1, sy: 0}
+tone:
+- 10
+- 12
+- -2
+- 0
+fog:
+  name: prismfall_spores
+  opacity: 20
+  blend: 1
+  zoom: 100
+  sx: 1
+  sy: 0
 biome: interior
 tileset: 60
 raw: data/raw/293.npy
 events:
 - type: warp
   name: Back to Glasshouse 9
-  at: [9, 16]
-  to: {map: 292, x: 14, y: 5, dir: down}
+  at:
+  - 9
+  - 16
+  to:
+    map: 292
+    x: 14
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Glasshouse 10
-  at: [10, 16]
-  to: {map: 292, x: 14, y: 5, dir: down}
+  at:
+  - 10
+  - 16
+  to:
+    map: 292
+    x: 14
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Back to Glasshouse 11
-  at: [11, 16]
-  to: {map: 292, x: 14, y: 5, dir: down}
+  at:
+  - 11
+  - 16
+  to:
+    map: 292
+    x: 14
+    y: 5
+    dir: down
   se: Door exit
 - type: warp
   name: Fast-Exit Lift to Entrance (290)
-  at: [16, 13]
-  to: {map: 290, x: 10, y: 14, dir: down}
+  at:
+  - 16
+  - 13
+  to:
+    map: 290
+    x: 10
+    y: 14
+    dir: down
   se: Door slide
 - type: sign
   name: Conservatory Lift Sign
-  at: [15, 12]
+  at:
+  - 15
+  - 12
   post: false
-  text: HEARTGARDEN FAST-EXIT LIFT — Step onto the bolted conservatory lift grate directly to the right to ride straight back to the Gym Entrance!
+  text: 'HEARTGARDEN FAST-EXIT LIFT: Step onto the lift grate to the right to return to the Entrance.'
 - type: event
   name: Warden Juno Hale
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   pages:
-  - graphic: {sprite: JUNO, dir: down}
+  - graphic:
+      sprite: JUNO
+      dir: down
     trigger: action
     move: fixed
     commands:
-    - {script: "hedges = $game_variables[345].to_i\nstage = [1 + hedges, 5].min\nif hedges >= 3\n  pbMessage(_INTL(\"Juno: You let it grow? For me? ({1} hedges —\
-        \ Flower Garden Stage {2}!)\", hedges, stage))\n  pbMessage(_INTL(\"Juno: ...That's either kind or tactical and I'm too nervous to ask which.\"))\nelsif hedges\
-        \ == 0\n  pbMessage(_INTL(\"Juno: Not a single hedge left overgrown out there! You really did listen to the guide — Stage 1 it is.\"))\nelse\n  pbMessage(_INTL(\"\
-        Juno: {1} hedge(s) still blooming in the glasshouse — my garden's already at Stage {2}!\", hedges, stage))\nend\npbMessage(_INTL(\"Juno: I didn't want this\
-        \ seat. I wanted him in it.\"))\npbMessage(_INTL(\"Juno: But the city's drowning in flowers and nobody else is coming, so.\"))\npbMessage(_INTL(\"Juno: Hi.\
-        \ I'm the Warden of Verdance. Please don't go easy on me — I'll cry either way.\"))\nsetBattleRule(\"fieldStage\", stage)\nif Prismfall.gym_battle(pfm_gym(:LEADER_JUNO),\
-        \ double: false)\n  pbMessage(_INTL(\"Juno: I'm crying. I said I would.\"))\n  pbMessage(_INTL(\"Juno: ...Take it. The Meadow Badge is yours.\"))\n  Prismfall.award_badge(pfm_gym(:LEADER_JUNO))\n\
-        \  pbSEPlay(\"Anim/HealBell\", 95, 100)\n  pbMessage(_INTL(\"Nine clear notes ring out from your badge case. Light runs along its seams and doesn't fade —\
-        \ it stays, softly, like a pilot light.\"))\n  pbMessage(_INTL(\"Juno: It's singing. Mine never sang. I wrote to Uncle Rowan after Briarwick about your case\
-        \ doing a chord — he wrote back: 'That one'll sing in every gym in the realm, Juno, mark me.'\"))\n  pbReceiveItem(:TM53)\n  pbMessage(_INTL(\"Juno: Energy\
-        \ Ball. It's the first move I ever taught anything. And that badge means Pokémon up to level sixty-three will listen to you — I checked twice!\"))\n  if $game_switches[347]\n\
-        \    pbMessage(_INTL(\"Juno: ...And Bram told me you braided the Bride Bower's alternating arch too! Aunt Elin planted those five beds in twos and threes\
-        \ every spring. Thank you — really.\"))\n  end\n  $game_variables[131] = 9 if $game_variables[131].to_i < 9\n  $game_self_switches[[293, @event_id, \"A\"\
-        ]] = true\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
-    graphic: {sprite: JUNO, dir: down}
+    - script: "hedges = $game_variables[345].to_i\nstage = [1 + hedges, 5].min\nif hedges >= 3\n  pbMessage(_INTL(\"Juno: You let it grow? For me? ({1} hedges, Flower Garden Stage {2}!)\", hedges, stage))\n  pbMessage(_INTL(\"Juno: ...That's either kind or tactical and I'm too nervous to ask which.\"))\nelsif hedges == 0\n  pbMessage(_INTL(\"Juno: Not a single hedge left overgrown! You really listened to the guide. Stage 1 it is.\"))\nelse\n  pbMessage(_INTL(\"Juno: {1} hedge(s) still blooming out there. My garden's already at Stage {2}!\", hedges, stage))\nend\npbMessage(_INTL(\"Juno: I didn't want this seat. I wanted him in it.\"))\npbMessage(_INTL(\"Juno: But the city's drowning in flowers and nobody else is coming, so.\"))\npbMessage(_INTL(\"Juno: Hi. I'm the Warden of Verdance. Please don't go easy on me. I'll cry either way.\"))\nsetBattleRule(\"fieldStage\", stage)\nif Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)\n  pbMessage(_INTL(\"Juno: I'm crying. I said I would.\"\
+        ))\n  pbMessage(_INTL(\"Juno: ...Take it. The Meadow Badge is yours.\"))\n  Prismfall.award_badge(pfm_gym(:LEADER_JUNO))\n  pbSEPlay(\"Anim/HealBell\", 95, 100)\n  pbMessage(_INTL(\"Nine clear notes ring out from your badge case.\"))\n  pbMessage(_INTL(\"Light runs along its seams and doesn't fade. It stays, softly, like a pilot light.\"))\n  pbMessage(_INTL(\"Juno: It's singing. Mine never sang. Even Verdance's Old Gardener only saw that once.\"))\n  pbMessage(_INTL(\"Juno: He wrote in the Greenhouse Archive: 'A case like that will sing in every gym.'\"))\n  pbReceiveItem(:TM53)\n  pbMessage(_INTL(\"Juno: Energy Ball. It's the first move I ever taught anything.\"))\n  pbMessage(_INTL(\"Juno: And that badge means Pokémon up to level sixty-three will listen. I checked twice!\"))\n  if $game_switches[347]\n    pbMessage(_INTL(\"Juno: And Bram told me you braided the Bride Bower's alternating arch too!\"))\n    pbMessage(_INTL(\"Juno: Our Old Gardener planted those five beds in twos\
+        \ and threes every spring. Thank you.\"))\n  end\n  $game_variables[131] = 9 if $game_variables[131].to_i < 9\n  $game_self_switches[[293, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"
+  - cond:
+      self: A
+    graphic:
+      sprite: JUNO
+      dir: down
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[347]\n  pbMessage(_INTL(\"Juno: You braided the Bride Bower and earned the Meadow Badge fairly. Come visit me under the Bride Tree\
-        \ in the Heartgarden whenever you have a minute!\"))\nelse\n  pbMessage(_INTL(\"Juno: The Meadow Badge is yours — and take the east lift if you want a quick\
-        \ ride straight down to the entrance. Meet me by the Bride Tree in the Heartgarden soon!\"))\nend"}
+    - script: "if $game_switches[347]\n  pbMessage(_INTL(\"Juno: You braided the Bride Bower and earned the Meadow Badge fairly.\"))\n  pbMessage(_INTL(\"Juno: Come visit me under the Bride Tree in the Heartgarden whenever you have a minute!\"))\nelse\n  pbMessage(_INTL(\"Juno: The Meadow Badge is yours. Take the east lift for a quick ride down to the entrance.\"))\n  pbMessage(_INTL(\"Juno: Meet me by the Bride Tree in the Heartgarden soon!\"))\nend"
   - commands:
     - if: pfm?(:ch10_j3_lost)
-      then: ['\pf[JUNO,happy,,Warden Juno Hale]Juno: Again! Sorry. That came out bossy. I''m practising being in charge.']
+      then:
+      - '\pf[JUNO,happy,,Warden Juno Hale]Juno: Again! Sorry. That came out bossy. I''m practising being in charge.'
       else:
       - if: $game_variables[345] >= 3
-        then: ['\pf[JUNO,shocked,,Warden Juno Hale]Juno: You let it grow? For me?', 'Juno: ...That''s either kind or tactical and I''m too nervous to ask which.']
+        then:
+        - '\pf[JUNO,shocked,,Warden Juno Hale]Juno: You let it grow? For me?'
+        - 'Juno: ...That''s either kind or tactical and I''m too nervous to ask which.'
       - '\pf[JUNO,sad,,Warden Juno Hale]Juno: I didn''t want this seat. I wanted him in it.'
       - '\pf[JUNO,neutral,,Warden Juno Hale]Juno: But the city''s drowning in flowers and nobody else is coming, so.'
       - '\pf[JUNO,happy,,Warden Juno Hale]Juno: Hi. I''m the Warden of Verdance.'
       - 'Juno: Please don''t go easy on me. I''ll cry either way.'
-    - {script: 'setBattleRule("fieldStage", 1 + [$game_variables[345], 4].min)'}
+    - script: setBattleRule("fieldStage", 1 + [$game_variables[345], 4].min)
     - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)'
       then:
       - '\pf[JUNO,crying,,Warden Juno Hale]Juno: I''m crying. I said I would.'
       - '\pf[JUNO,happy,,Warden Juno Hale]Juno: ...Take it. The Meadow badge is yours.'
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_JUNO))'}
+      - script: Prismfall.award_badge(pfm_gym(:LEADER_JUNO))
       - You received the MEADOW BADGE!
-      - {script: '9.times { |i| pbSEPlay("Anim/HealBell", 70, 62 + i * 8); pbWait(0.22) }
+      - script: '9.times { |i| pbSEPlay("Anim/HealBell", 70, 62 + i * 8); pbWait(0.22) }
 
-          pfm_tone(30, 40, 10, 0, 20)'}
+          pfm_tone(30, 40, 10, 0, 20)'
       - '\pf[JUNO,neutral,,Warden Juno Hale]Juno: It''s singing. Mine never sang.'
       - 'Juno: I wrote to Uncle Rowan after Briarwick, about your case doing a chord.'
       - 'Juno: He wrote back: "That one''ll sing in every gym in the realm, Juno, mark me."'
       - 'Juno: I didn''t know what he meant.'
       - '\pf[JUNO,sad,,Warden Juno Hale]Juno: I still don''t.'
-      - {script: pfm_fade_in(30)}
-      - {script: 'pbReceiveItem(:TM53)'}
+      - script: pfm_fade_in(30)
+      - script: pbReceiveItem(:TM53)
       - '\pf[JUNO,neutral,,Warden Juno Hale]Juno: Energy Ball. It''s the first move I ever taught anything.'
       - 'Juno: And that badge means Pokémon up to level sixty-three will listen to you.'
       - 'Juno: I checked. Twice. I''m very nervous about getting the numbers wrong.'
-      - {script: '$game_variables[@@CH10_STEP] = 9 if $game_variables[@@CH10_STEP] < 9'}
-      - selfswitch: [A, true]
+      - script: $game_variables[@@CH10_STEP] = 9 if $game_variables[@@CH10_STEP] < 9
+      - selfswitch:
+        - A
+        - true
       else:
-      - {script: 'pfm_set(:ch10_j3_lost)'}
+      - script: pfm_set(:ch10_j3_lost)
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
+    graphic:
+      sprite: JUNO
+      dir: down
     cond:
-      var: [CH10_STEP, 8]
+      var:
+      - CH10_STEP
+      - 8
     story: ch10
-  - commands: ['\pf[JUNO,neutral,,Warden Juno Hale]Juno: Energy Ball. It''s the first move I ever taught anything.']
+  - commands:
+    - '\pf[JUNO,neutral,,Warden Juno Hale]Juno: Energy Ball. It''s the first move I ever taught anything.'
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
+    graphic:
+      sprite: JUNO
+      dir: down
     cond:
-      var: [CH10_STEP, 8]
+      var:
+      - CH10_STEP
+      - 8
       self: A
     story: ch10
 - type: event
   name: RB Juno
-  at: [10, 5]
+  at:
+  - 10
+  - 5
   pages:
   - trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
+    graphic:
+      sprite: JUNO
+      dir: down
     commands:
     - if: pfm?(:ch10_j3_lost)
-      then: ['\pf[JUNO,happy,,RB Juno]Juno: Again! Sorry. That came out bossy. I''m practising being in charge.']
-      else: ['\pf[JUNO,happy,,RB Juno]Juno: Please don''t go easy on me. I''ll cry either way.']
-    - {script: 'setBattleRule("fieldStage", 1 + [$game_variables[345], 4].min)'}
+      then:
+      - '\pf[JUNO,happy,,RB Juno]Juno: Again! Sorry. That came out bossy. I''m practising being in charge.'
+      else:
+      - '\pf[JUNO,happy,,RB Juno]Juno: Please don''t go easy on me. I''ll cry either way.'
+    - script: setBattleRule("fieldStage", 1 + [$game_variables[345], 4].min)
     - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)'
       then:
       - '\pf[JUNO,crying,,RB Juno]Juno: I''m crying. I said I would.'
       - '\pf[JUNO,happy,,RB Juno]Juno: You fought like the wind through the canopy! Take Badge Nine—you''ve outgrown every lesson I ever gave you!'
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_JUNO))'}
+      - script: Prismfall.award_badge(pfm_gym(:LEADER_JUNO))
       - You received the MEADOW BADGE!
-      - {script: '9.times { |i| pbSEPlay("Anim/HealBell", 70, 62 + i * 8); pbWait(0.22) }
+      - script: '9.times { |i| pbSEPlay("Anim/HealBell", 70, 62 + i * 8); pbWait(0.22) }
 
-          pfm_tone(30, 40, 10, 0, 20)'}
-      - {script: pfm_fade_in(30)}
-      - {script: 'pbReceiveItem(:TM53)'}
+          pfm_tone(30, 40, 10, 0, 20)'
+      - script: pfm_fade_in(30)
+      - script: pbReceiveItem(:TM53)
       - '\pf[JUNO,neutral,,RB Juno]Juno: Energy Ball. It''s the first move I ever taught anything.'
       - '\pf[JUNO,serious,,RB Juno]Juno: Word from the north: Hollis''s columns are already massing on Whalebone Road outside Rimeholt.'
       - 'Juno: Take the Hart Road north—Anja and Mila are going to need you!'
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
       else:
-      - {script: 'pfm_set(:ch10_j3_lost)'}
+      - script: pfm_set(:ch10_j3_lost)
   - trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
-    commands: ['\pf[JUNO,serious,,RB Juno]Juno: Word from the north: Hollis''s columns are already massing on Whalebone Road outside Rimeholt.', 'Juno: Take the Hart
-        Road north—Anja and Mila are going to need you!']
-    cond: {self: A}
+    graphic:
+      sprite: JUNO
+      dir: down
+    commands:
+    - '\pf[JUNO,serious,,RB Juno]Juno: Word from the north: Hollis''s columns are already massing on Whalebone Road outside Rimeholt.'
+    - 'Juno: Take the Hart Road north—Anja and Mila are going to need you!'
+    cond:
+      self: A
   story: reboot_gyms
