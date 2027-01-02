@@ -16,7 +16,7 @@ T = lambda cls, name, at, face, field, intro, after, sprite=None: dict(type='tra
 ROAD = {
     760: [T('CHANNELER', 'Marenne', (39, 29), 'up', 'INVERSE', 'Walk softly between the barrow stones. The embers here answer every footstep.', "Keep to the basalt ridge south if you're bound for Spinefall."),
           T('HIKER', 'Torben', (34, 50), 'right', 'INVERSE', "Barrow slate cuts boots to ribbons! Let's see if your team holds better leather.", "My pack-donkey won't go past Yesterday's Road. Smart beast."),
-          T('HEXMANIAC', 'Hettie', (45, 38), 'up', 'INVERSE', "Did you hear the bell ring before you crossed the stile? It wasn't the cathedral.", "Antumbra keeps its echoes stacked neat, if you don't kick the cairns.")],
+          T('PSYCHIC_F', 'Hettie', (45, 38), 'up', 'INVERSE', "Did you hear the bell ring before you crossed the stile? It wasn't the cathedral.", "Antumbra keeps its echoes stacked neat, if you don't kick the cairns.")],
     761: [T('BLACKBELT', 'Halrik', (21, 58), 'right', 'DESERT', 'Wind cuts straight down Spinefall! Spar with me or freeze in your tracks!', 'Careful on the narrow bridge ahead; gusts push sideways.'),
           T('POKEMONRANGER_F', 'Maelle', (54, 36), 'left', 'DESERT', "Gorge patrol! Every trainer headed for Antumbra's crypts gets a readiness check.", 'Watch the scree slopes; wild packs hunt along the ledges.'),
           T('RUINMANIAC', 'Ewart', (53, 40), 'left', 'DESERT', 'These gorge pillars predate the Concord by five centuries! Care to test old stone?', 'Most folks hurry past without looking up at the relief carvings.')],

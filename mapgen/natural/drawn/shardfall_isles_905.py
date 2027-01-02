@@ -57,7 +57,7 @@ h.flight(23, 10, 3, 2, 'night'); h.flight(8, 23, 3, 2, 'night'); h.flight(37, 23
 for i, (x, y) in enumerate(((28, 14), (28, 15), (14, 25), (15, 25), (16, 25), (17, 25), (18, 25), (30, 24), (31, 24), (32, 24), (32, 25), (33, 25), (34, 25), (27, 28), (27, 29))): h.tile('pf_stepstone%d' % (i % 2), (x, y))
 h.planks(9, 45, 11, 49, 'pier')
 # ---- the prism, and at the edge of the floor a crystal of each colour where its crack begins
-for n, x, y in (('gd_spire_rose', 24, 15), ('cr_clear_t', 23, 16), ('cr_clear_e', 26, 16), ('cr_clear_c', 23, 18), ('cr_clear_c', 27, 17),
+for n, x, y in (('cr_pink_t', 24, 16), ('cr_pink_e', 25, 16), ('cr_clear_t', 23, 16), ('cr_clear_e', 26, 16), ('cr_clear_c', 23, 18), ('cr_clear_c', 27, 17),
                 ('cr_orange_e', 19, 25), ('cr_orange_c', 20, 26), ('cr_yellow_e', 19, 17), ('cr_yellow_c', 18, 19), ('cr_green_e', 30, 17), ('cr_green_c', 30, 19), ('cr_blue_e', 30, 22), ('cr_blue_c', 29, 24), ('cr_purple_e', 24, 26), ('cr_purple_c', 25, 27),
                 ('wr_tent_r', 21, 21), ('wr_tripod', 27, 22), ('hb_boxes', 23, 24),                                              # Larch, who has moved in
                 # north

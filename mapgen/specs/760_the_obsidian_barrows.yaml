@@ -383,10 +383,10 @@ events:
 - type: trainer
   name: RB Road Hettie
   at: [45, 38]
-  sprite: trainer_HEXMANIAC
+  sprite: trainer_PSYCHIC_F
   dir: up
   sight: 3
-  trainer: [HEXMANIAC, Hettie]
+  trainer: [PSYCHIC_F, Hettie]
   intro: Did you hear the bell ring before you crossed the stile? It wasn't the cathedral.
   after: Antumbra keeps its echoes stacked neat, if you don't kick the cairns.
   field: INVERSE

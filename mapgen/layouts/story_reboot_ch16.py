@@ -129,7 +129,7 @@ def underveil():
     def off(who): return MV(AT_PILLAR[who], ['down'] * (1 if who == 'ROMAN' else 2) + ['left'] * 7 + [{'opacity': 0}], wait=False)
     puzzled = MV(ENFORCER, ['turn_down', 'wait 3', 'turn_left', 'wait 3', 'turn_right', 'wait 3', 'turn_up'], wait=False)
     slay_roman = glance('ROMAN') + [
-        P('NYX', 'deadpan', "Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?"),
+        P('NYX', 'deadpan', "Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?"),
         P('ROMAN', 'deadpan', "And signed by a clerk who transferred to Ossaria three weeks ago. Also, you're both standing on a trapdoor."),
         puzzled,
         N('Ledger Enforcer', "W-what?! That warrant was verified by—wait, what trapdoor—?!"),
@@ -144,7 +144,7 @@ def underveil():
         off('ROMAN'),
     ]
     slay_tessa = glance('TESSA') + [
-        P('NYX', 'deadpan', "Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?"),
+        P('NYX', 'deadpan', "Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?"),
         P('TESSA', 'deadpan', "And Section Twelve expired Tuesday. That's a Mirefen dock-stamp, not a warrant—I photographed the real one."),
         puzzled,
         N('Ledger Enforcer', "W-what?! Impossible—who even are you two—?!"),

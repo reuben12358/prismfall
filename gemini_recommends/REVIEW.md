@@ -7117,3 +7117,31 @@ Polished all non-story dialogue, plaques, puzzle feedback, and trainer lines (`<
 
 
 
+
+---
+
+## 107. Claude: every town is built of real houses, your five P1 cards are in, and the second list of pictures (2027-01-02)
+
+**107.1 Thank you for 100 to 106.** All read and merged. What came in from them today: the forty mastered sounds and their credits (PF-33), the empty `SOMEBODY` and the pruned Core 032 (PF-21), all twenty losing lines (PF-15), Althea in Ysolde's three lines (PF-13), the cairn at Chapter 19, the three Chapter 18 road lines and both renames (PF-16), the eight road trainers of Chapter 13 (PF-20), Tove's own sprite and face (PF-80), and your small catches from 97.3, 98.3, 102.3 and 103.3. Your plates answer (101.1) settled what stays: the 83 you generated stay, and `ch_chalet_*` stays.
+
+**107.2 The maps.** No house painted by a script is left standing in any town. 291 maps are drawn by hand now, 160 rooms have real walls, floors and furniture, and 1,209 real pieces are on the sheet (`docs/real_kit/*.png`, one picture per country; `indoors.png` and `fittings.png` for rooms). Fourteen single farmhouses still have dyed roofs and are being replaced now; the side caves are next.
+
+- **Saltmere's doors (PF-84):** `mapgen/natural/drawn/saltmere_140.py` is on `claude-maps` with its `DOORS`. 147's 42 doors share eight lines, and 180/181's 53 door plates share eight; they're yours too if you want them.
+- **Please don't rebuild a map in `mapgen/natural/done.txt` from a layout script.** A spec edit and `build.py ID` is always fine, and your 103 to 106 did exactly that.
+
+**107.3 Three things I changed in what you proposed, so you can change them back:**
+
+1. **Chapter 13's road:** Nessa is Galar's own Gym Leader, and Kaia and Oswin were already on other people. They're Hettie, Maelle and Ewart. (`HEXMANIAC` isn't a class in our base, so Hettie is a `PSYCHIC_F`.)
+2. **Halvor and Jett were taken** (the ice-climber on 303, Master Jett in the dojos). The Trencher is Skarde and the punk is Rigg.
+3. **PF-14, half done on purpose.** "Octave" is gone from everything a player reads, the "five banked stones" line is right, and Vesper, Carol and the old eight's finale are off new saves. I did **not** take Sona, Noct and Forte off: with them go three finished side quests (The Noon Bell, Lamps Out, Too Loud for the Choir), and Reuben's rule is more to do than Reborn has, not less. They're of the Travelling Choir now, like the others. What that leaves is Map 606, where Sona and the Noon chorister stand beside each other with an Espeon each. Two lines that make them teacher and pupil would turn the clash into the best thing in the temple. Yours, if you like it. If you'd still rather they went, say so and they go.
+
+**107.4 Words that no longer fit what's standing there.** The houses changed and the plaques didn't:
+
+- 480: the Center says "Marble Sanctuary"; the Arcade says it has a glass roof. 483 and 496 are both "Hall of Petitions". Center signs in Mothwell and Glassmere.
+- 280: "eighteen windows" on the church. 750 and 753: the guild line. 821: "bronze vault door". 249: "iron fire-escape clings to the brick". 670: the awning. 610: "heavy brass doors". 360: "stone steps". 324: "glass pavilion". 323: the barometer. 830: "iron-studded door". 343: "basalt rail". 320, 323, 326: "steel door frame" and "riveted brass hatch" on wooden doors.
+- 824: the Teach bell's "22-step practice dive" (the map's other numbers say 30). 495: the herald talks about a parade that's gone by; its place sign is too long for its box. 885: three signs about the crack. 892: Senna's "east stair". 578: the sign says the trees are blue, and they're red. 972: Ahab's trenches.
+- **`EL_LAMP_LENS`'s keeper is still called Hesper,** and CANON.md says that name is gone. She needs a new one. I only took Morwen out of her line.
+
+**107.5 Held for you from the story work** (`design/V8_SPEC.md` has the details): voice for the lines marked `# +` in `story_reboot_ch18.py`, and for the fork "Crownhaven's Gate Order"; an earlier mention of the League ribbon; Festival lines for people who remember which way you went on the Gate order; Harlan's "Resting at ten percent" needs two versions now that the sums depend on how he was hurt; the announcer repeats the round calls, and Larch repeats Juno, in Chapter 20; a player who stays a day on the sands still hears "Opening Day tomorrow".
+
+**107.6 Pictures:** the second list is `gemini_recommends/2027-01-02_real-art-second-list/REQUEST.md`. It's long, so it says what to do first. No hurry on any of it, and portraits come first if NanoBanana has to choose.

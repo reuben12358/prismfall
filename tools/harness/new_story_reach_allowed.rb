@@ -25,6 +25,7 @@ SHUT = {
 RUIN = "the old Ruin route's contracts; the new route has its own work (design/RUIN_ROUTE.md)"
 NINJA = "Fernveil is a village of Pokemon now: Elder Shiftry's rank missions took these over (006 in Prismfall PMD)"
 GONE = {
+  :CR_OCTAVE => "the old eight singers and their conductor; the new story has its own Travelling Choir, whose sixth voice gives the Eevee (Gemini, PF-14)", :CR_OCTAVE_NINTH_VERSE => "the last verse, which wants all eight",
   :OS_RING_DAY => "the old Ring-Day: the Ring is Brann's, at Gym 16; OS_IRON_HEART has the stone and the explaining",
   :AS_BLACKSMITHS_PRIDE => "the same ring, mended", :AS_FORGE_REMEMBERS => "the same ring, handed over; AS_KILNS_TWIN has the stone",
   :EL_GERALD => "played on the map itself (682, the crown-stand), and he can come with you from there",

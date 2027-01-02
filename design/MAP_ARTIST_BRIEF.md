@@ -77,7 +77,7 @@ together at different depths, never in a level row unless it's a planned street.
 - **No two big buildings alike in one view.** The narrow ones may stand in pairs, like a terrace.
 - A town gets **one building nobody else has**, big enough to see from the gate. Ask the lead which are taken: `opera light_small` Saltmere, `cathedral museum grand bank ap_rosehall clocktower` Crownhaven, `ap_castle gl_tower hg71` Gravenmoor, `cooling factory hg96` Cogsworth, `hg73 hg75` Wyrmrest, `glass_tower ap_gold neo_*` Lumen,
   `dp66 ap_lab` Lucent, `tl3 mm17` Verdance, `ca0 ca3 kf_long` Isenmar, `td10 ga28` Ossaria, `dp91` Ashkaar.
-- No room on the sheet yet for the ones marked `later` in `real_kit.json` (`grand factory museum deco manor_pink temple_moon neo_hotel neo_hospital bc_gym …`): when the painted houses are off every map there is. Want one now? Say so.
+- The nineteen great buildings are on the sheet now (`grand museum neo_tower hq glass neo_hospital bc_gym mm221 dp58 dp36 dp51 …`, all in the country pictures). Rooms have real walls and floors by themselves (`mapgen/natural/rooms.py` reads `mapgen/data/rooms.yaml`), and real furniture takes the old pieces' places by their names.
 
 ## Towns and cities
 
@@ -184,6 +184,13 @@ with names like "Rat Run" and "Glyph Hollow 3". They're the very thing Reuben sa
   A big Pokémon that's an event ("RB ...") can move the same way: give it the room it deserves.
 - **No puzzles unless there was one.** A ledge, a bit of ice or a squeeze is fine if nobody can get stuck.
 - Hand them in three or four at a time, a line or two on each. A cave takes a tenth of the time a road does, not a tenth of the care.
+
+**What went wrong in the last thirty, so yours don't.**
+
+- **One rock a cave.** A wall that changes colour along a straight line half way up reads as a mistake, however good the reason (ice creeping in, a stone hall in an earth bank). Let the floor, the water and the things in it say so. `h.dyed` is for a shape with an edge of its own: a vein, a root, a slab that fell.
+- **An arena needs an audience.** A big bare floor where a fight happens is still a room somebody uses. In the Wyrmscar (`wyrmscar_depths_865.py`) the old dragons sit round the glass.
+- **Gates stay gates.** Before you hand a map in, walk it with every gate shut: nobody may get round one, and a row of trigger squares has to reach from wall to wall. Saltmere's wall ran across its own north road for two days and no single-square check saw it.
+- **Three soils, all real:** `E_floorpatch_` pinkish-tan earth, `L_floorpatch_` grey grit, `S_floorpatch_` dark trodden brown. Ores and crystals: `cr_COLOUR_t`, `_e`, `_c` (tall, egg, cluster) in eleven colours.
 
 **Traps other people fell into.**
 

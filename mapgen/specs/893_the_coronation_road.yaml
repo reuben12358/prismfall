@@ -119,9 +119,9 @@ events:
   name: Statue XII. Sovereign Val
   at: [66, 12]
   post: false
-  text: 'XII. SOVEREIGN VALEN CORRIGAN (AF 290)
+  text: 'XII. THE LAST SOVEREIGN (AF 290)
 
-    The last Sovereign crowned before the Glassfall. Carved with one hand resting on the railing, looking south.'
+    Crowned before the Glassfall. Carved with one hand resting on the railing, looking south.'
 - type: sign
   name: Coronation Road South Plaque
   at: [48, 49]

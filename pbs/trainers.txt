@@ -85472,7 +85472,7 @@ Pokemon = GARGANACL,70
     IV = 0
     EV = 0
 #-------------------------------
-[HEXMANIAC,Hettie]
+[PSYCHIC_F,Hettie]
 LoseText = Oh, lovely. You didn't even flinch when the shadow shifted.
 Pokemon = GOTHITELLE,68
     Moves = PSYCHIC,THUNDERBOLT,SHADOWBALL,CALMMIND
@@ -85497,7 +85497,7 @@ Pokemon = MIMIKYU,71
     Nature = ADAMANT
     IV = 15
 #-------------------------------
-[HEXMANIAC,Hettie,100]
+[PSYCHIC_F,Hettie,100]
 LoseText = Oh, lovely. You didn't even flinch when the shadow shifted.
 Pokemon = GOTHITELLE,69
     Moves = PSYCHIC,THUNDERBOLT,SHADOWBALL,CALMMIND
@@ -85522,7 +85522,7 @@ Pokemon = MIMIKYU,72
     Nature = ADAMANT
     IV = 31
 #-------------------------------
-[HEXMANIAC,Hettie,200]
+[PSYCHIC_F,Hettie,200]
 LoseText = Oh, lovely. You didn't even flinch when the shadow shifted.
 Pokemon = GOTHITELLE,67
     Moves = PSYCHIC,THUNDERBOLT,SHADOWBALL,CALMMIND
@@ -85790,7 +85790,7 @@ Pokemon = DURALUDON,68
     Ability = STALWART
     Nature = MODEST
     IV = 15
-Pokemon = KLINGKLANG,69
+Pokemon = KLINKLANG,69
     Moves = GEARGRIND,WILDCHARGE,THUNDERWAVE,SHIFTGEAR
     Ability = CLEARBODY
     Nature = ADAMANT
@@ -85814,7 +85814,7 @@ Pokemon = DURALUDON,69
     Ability = STALWART
     Nature = MODEST
     IV = 31
-Pokemon = KLINGKLANG,70
+Pokemon = KLINKLANG,70
     Moves = GEARGRIND,WILDCHARGE,THUNDERWAVE,SHIFTGEAR
     Ability = CLEARBODY
     Nature = ADAMANT
@@ -85839,7 +85839,7 @@ Pokemon = DURALUDON,67
     Nature = MODEST
     IV = 0
     EV = 0
-Pokemon = KLINGKLANG,68
+Pokemon = KLINKLANG,68
     Moves = GEARGRIND,WILDCHARGE,THUNDERWAVE,SHIFTGEAR
     Ability = CLEARBODY
     Nature = ADAMANT

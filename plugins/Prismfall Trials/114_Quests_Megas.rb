@@ -244,7 +244,7 @@ tr.quest(:EL_LAMP_LENS, {
              [:HESPER, :shocked, "...It's you it's humming at."],
              [:HESPER, :deadpan, "Take it. Take it out of my lamp before it hums me into the sea. Some Warden down the road can tell you what it's for. I won't."],
              { :complete => true }, mega_teaser,
-             [:HESPER, :sad, "Morwen's ring used to make it glow. I'd forgotten that."]]],
+             [:HESPER, :sad, "Her ring used to make it glow. I'd forgotten that."]]],
           ["Not now.", [[:HESPER, :deadpan, "Then don't stand in my light."]]]] }
     ]
   }

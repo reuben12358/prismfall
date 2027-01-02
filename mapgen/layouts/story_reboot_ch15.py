@@ -252,7 +252,7 @@ def drafting_vault():
                P('MAGNUS', 'angry', "Four millimeters! Your friend's last match put a four-millimeter bow in my walkway rail!"),
                P('ROMAN', 'deadpan', "Send the invoice to Orin, Warden. Consider it a durability test."),
                {'wait': 6}, MV('self', ['turn_right']),
-           ], [P('MAGNUS', 'serious', "Touch my calipers without asking, kid, and I'll weld your boots down. These are my relays—speak plainly.")])],
+           ], [P('MAGNUS', 'serious', "Touch my calipers again, kid, and I'll weld your boots down. My relays. Speak plainly.")])],
                 'MAGNUS', 'right', cond=INTER9),
            page(HIDE, cond=AT(2))),
         # all three on the table at (13,9), a little to the right, where Roman's head isn't in the way: the sheet, the folder under

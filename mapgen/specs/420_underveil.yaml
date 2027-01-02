@@ -1018,7 +1018,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -1162,7 +1162,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -1713,7 +1713,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -1857,7 +1857,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -2439,7 +2439,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -2583,7 +2583,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -3135,7 +3135,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -3279,7 +3279,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -3831,7 +3831,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -3975,7 +3975,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -4527,7 +4527,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -4671,7 +4671,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -5343,7 +5343,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -5487,7 +5487,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -6038,7 +6038,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -6182,7 +6182,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -6874,7 +6874,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -7018,7 +7018,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -7569,7 +7569,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -7713,7 +7713,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -8264,7 +8264,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -8408,7 +8408,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer
@@ -8959,7 +8959,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Roman (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[ROMAN,deadpan]Roman: And signed by a clerk who transferred to Ossaria three weeks ago. Also, you''re both standing on a trapdoor.'
           - move:
               who: RB Ledger Enforcer
@@ -9103,7 +9103,7 @@ events:
           - {script: 'pf_emote("RB Nyx (Lantern tiers)", :dots) rescue nil'}
           - {script: 'pf_emote("RB Tessa (Lantern tiers)", :dots) rescue nil'}
           - {wait: 26}
-          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Tell me, did Crownhaven forget to mention your wax seal is upside down?'
+          - '\pf[NYX,deadpan]Nyx: Triple-stamped. How terrifying. Did nobody tell you your wax seal is upside down?'
           - '\pf[TESSA,deadpan]Tessa: And Section Twelve expired Tuesday. That''s a Mirefen dock-stamp, not a warrant—I photographed the real one.'
           - move:
               who: RB Ledger Enforcer

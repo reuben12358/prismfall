@@ -524,7 +524,7 @@ events:
           who: self
           route: [turn_right]
           wait: true
-      else: ['\pf[MAGNUS,serious]Magnus: Touch my calipers without asking, kid, and I''ll weld your boots down. These are my relays—speak plainly.']
+      else: ['\pf[MAGNUS,serious]Magnus: Touch my calipers again, kid, and I''ll weld your boots down. My relays. Speak plainly.']
     trigger: action
     move: fixed
     graphic: {sprite: MAGNUS, dir: right}

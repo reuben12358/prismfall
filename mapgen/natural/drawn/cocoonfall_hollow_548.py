@@ -35,7 +35,7 @@ h.put('kf_aframe', 10, -1); h.put('kf_aframe', 26, -1)
 h.put('gl_flat1', 20, 25); h.put('turn_shed', 30, 26); h.wild[0:3, 14:16] = h.wild[0:3, 24:26] = h.wild[0:2, 8:10] = h.wild[0:2, 31:33] = True
 for n, x, y in (
 # ---- the nest: what it's wound round, and the glass either side
-                ('cr_orange_e', 17, 4), ('cr_yellow_e', 21, 4), ('gd_spire_rose', 15, 3) if 0 else ('cr_yellow_t', 22, 1) if 0 else ('cr_orange_c', 21, 6), ('cr_yellow_c', 17, 7), ('pf_p_web1', 17, 5), ('pf_p_web1', 20, 5),
+                ('cr_orange_e', 17, 4), ('cr_yellow_e', 21, 4), ('cr_pink_t', 15, 4), ('cr_pink_e', 16, 4) if 0 else ('cr_yellow_t', 22, 1) if 0 else ('cr_orange_c', 21, 6), ('cr_yellow_c', 17, 7), ('pf_p_web1', 17, 5), ('pf_p_web1', 20, 5),
 # ---- the two cottages on the ledges, wound right over
                 ('gw_cocoons', 9, 5), ('cr_clear_c', 8, 7), ('cr_clear_e', 30, 7), ('gw_cocoons', 24, 6),
 # ---- the veil
@@ -49,7 +49,7 @@ for n, x, y in (
 # ---- the two houses nobody has wound over yet, half done
                 ('gw_cocoons', 27, 27), ('hb_barrel2', 26, 29), ('fw_wood', 28, 30), ('hb_barrel2', 34, 30),
 # ---- the road south
-                ('gd_spire_rose', 15, 31), ('gd_spire_rose', 19, 31), ('cr_teal_t', 17, 31) if 0 else ('cr_pink_t', 21, 31) if 0 else ('cr_pink_e', 20, 30) if 0 else ('cr_pink_c', 16, 33), ('cr_pink_c', 20, 33), ('cr_pink_e', 18, 29),
+                ('cr_pink_t', 15, 32), ('cr_pink_e', 16, 32), ('cr_pink_t', 19, 32), ('cr_pink_e', 20, 32), ('cr_teal_t', 17, 31) if 0 else ('cr_pink_t', 21, 31) if 0 else ('cr_pink_e', 20, 30) if 0 else ('cr_pink_c', 16, 33), ('cr_pink_c', 20, 33), ('cr_pink_e', 18, 29),
 # ---- what has come up out of the ground since
                 ('cr_clear_e', 24, 12), ('cr_clear_c', 14, 13), ('cr_clear_c', 25, 14), ('cr_clear_e', 34, 16), ('cr_clear_e', 6, 21), ('cr_clear_c', 6, 24)): h.put(n, x, y)
 for n, x, y in (('gw_drape0', 10, 3), ('gw_cocoons', 14, 3), ('gw_drape1', 29, 3), ('gw_cocoons', 26, 4), ('gw_drape1', 20, 28), ('gw_drape0', 24, 28), ('pf_p_web1', 22, 28), ('gw_drape0', 32, 29)): h.put(n, x, y, 60)      # over the front of the house, not behind it

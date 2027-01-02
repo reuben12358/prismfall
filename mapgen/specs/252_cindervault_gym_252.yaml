@@ -346,7 +346,7 @@ events:
 
         pbMessage(_INTL("The cracked iron mould split cleanly under the pour, revealing a recessed stone coffer!"))
 
-        pbMessage(_INTL("Engraved on a blackened iron smithing hammer inside: ''BRANN HOLLOWAY — AF 280 FESTIVAL MATCH vs. VALEN. SOME THINGS YOU FORGE TO BREAK RIGHT.''"))
+        pbMessage(_INTL("Engraved on a blackened iron smithing hammer inside: ''BRANN HOLLOWAY — AF 280 FESTIVAL MATCH vs. THE SOVEREIGN. SOME THINGS YOU FORGE TO BREAK RIGHT.''"))
 
         pbReceiveItem(:ELEMENTALSEED, 2)
 

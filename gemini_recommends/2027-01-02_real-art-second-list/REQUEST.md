@@ -16,6 +16,7 @@ Small things can come several to a picture, on one flat magenta ground, each in 
 | `power_floor.png`, about 20 squares | Lumen's gym floor: a light strip across and down, lit and dark; a turning node (straight, bend, three ways); a round socket; a cable box open and joined; a barred hatch shut and open; an alarm quiet and ringing; a fuse box whole and burning; a roller shutter down and up | Gym 2 and the Grid, 26 maps |
 | `glow_crack.png`, 2 | A glowing crack in dark ground, left to right | 20 maps |
 | `chain.png`, 1 | A hanging iron chain | 29 maps |
+| `glass_edge.png`, 2 | A pane of thick glass seen end on, upright and across | The Air Halls, 825 |
 | `snow_trench.png` 2, `silk_bridge.png` 3 (far edge, middle, near edge), `snow_planks.png` 3 (left end, middle, right end), `rope.png` 3 (level, dipping, low) | | The war in the north, Silkwood, Skaldfast, the Horizon |
 
 ## 2. Lights and cloth
@@ -60,6 +61,11 @@ Small things can come several to a picture, on one flat magenta ground, each in 
 | `sky_skiff.png` | 4 x 3 | Odessa's skiff: a wing, a basket, a rope | 326 |
 | `mirror_arch.png` | 5 x 5 | The arch in Lucent that shows the other side | 340 |
 | `observatory_house.png` | 4 x 7 | A narrow house with a telescope out of the roof | Moon Market 423 |
+| `professors_lab.png` | 7 x 7 | A professor's laboratory by the sea | Ferrow's Landing, 100: the first building in the game anybody walks up to |
+| `council_hall.png` | 12 x 8 | Lumen's council hall, glass and pale stone | 194 |
+| `drowned_tower.png` | 2 x 6 | A round white tower whose foot fades into deep water | Aurelia, 824 and 825 |
+| `arch_bell.png`, `gate_sun.png` | 3 x 3, 3 x 2 | A bronze bell hanging in a white arch; a gold sun for over a gate | 824 |
+| `fallen_sails.png` | 4 x 2 | Broken windmill sails lying in the grass | Windfall Row, 521 |
 | ruined twins of `hg110` to `hg113`, `dp39`, `dp72`, `dp73` | same sizes | Lumen's Lowlight after the city fell on it | 608 |
 
 If a list this long is no use to you, do section 1, then the crystal people, then the Spire and the temple. Those are what players stand in front of.

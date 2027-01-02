@@ -16,7 +16,6 @@ tr::SPEAKERS.merge!({
   :ROOK_SQ            => "Warden Rook",
   :TAMSIN_SQ          => "Warden Tamsin",
   :JUNO_SQ            => "Juno",
-  :KESTREL_SQ         => "Kestrel",
   :CORVIN_SQ          => "Dr. Corvin",
   :ANJA_SQ            => "Warden Anja",
   :EDDA_SQ            => "Captain Edda",

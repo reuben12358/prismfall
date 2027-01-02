@@ -234,8 +234,8 @@ module Prismfall
 
     # Voiced (Gemini, REVIEW 26): 7.7 when the Atlas still has blank pages (the voice pack's lines have it finished).
     ATLAS_OPEN = {
-      :opening   => ["\\pf[LARCH,happy]Professor Larch: Look at that board, \\PN. Still a few blank leaves pinned along the bottom row, and every one of them deserves a proper field entry.",
-                     "\\pf[LARCH,neutral]Professor Larch: They'll keep. Arch-Auditor Falk won't wait for my index cards—finish the wall once the sky stops shaking."],
+      :opening   => ["\\pf[LARCH,happy]Professor Larch: Look at that board, \\PN. A few leaves along the bottom are still blank.",
+                     "\\pf[LARCH,neutral]Professor Larch: They'll keep. Falk won't. Finish the wall once the sky's stopped shaking."],
       :climax    => ["\\pf[REID,serious]Reid: Good. Let's get up to the Prism Arena and hear what Orin Vey makes of his own Chief Actuary."],
       :aftermath => nil
     }.freeze
@@ -808,7 +808,7 @@ if defined?(Prismfall::GlassHorizonVoice)
 
   {
     :PG_CHAIN_ATLAS   => ["The Living Atlas", "Professor Larch", 970, "1.6"],
-    :PG_CHAIN_LEDGER  => ["The Unfiled Ledger", "Broker Maren", 973, "2.5"],
+    :PG_CHAIN_LEDGER  => ["The Unfiled Ledger", "Maren", 973, "2.5"],
     :PG_CHAIN_HEARTHS => ["The Seven Hearths", "Marisol", 140, "2.5"],
     :PG_CHAIN_VIGIL   => ["The Quiet Vigil", "Harlan", 970, "1.6"]
   }.each do |id, (title, giver, map, _after)|

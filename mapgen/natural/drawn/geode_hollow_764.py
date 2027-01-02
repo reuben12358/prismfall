@@ -50,7 +50,7 @@ def cr(colour, *at):
     """a crystal: t tall, e a small one, c a cluster; y is the row it stands on"""
     for k, x, y in at: h.put('cr_%s_%s' % (colour, k), x, y - (k != 'c'))
 # ---- rose: nothing much on the shore, more by the steps, and up there a wall of it
-h.put('gd_spire_rose', 8, 25); h.put('gd_spire_rose', 14, 23)
+h.put('cr_pink_t', 8, 26); h.put('cr_pink_e', 9, 26); h.put('cr_pink_t', 14, 24); h.put('cr_pink_e', 15, 24)
 cr('pink', ('t', 11, 23), ('t', 12, 23), ('t', 10, 25), ('e', 13, 25), ('t', 16, 25), ('t', 17, 26), ('e', 18, 27), ('t', 6, 27), ('e', 7, 28), ('c', 5, 28), ('c', 16, 27), ('t', 19, 28), ('e', 5, 31), ('e', 4, 32), ('c', 6, 34), ('t', 5, 35), ('c', 19, 30), ('e', 7, 38), ('c', 17, 38), ('c', 20, 34), ('e', 19, 41))
 # ---- and the other
 h.put('gd_spire', 41, 20); h.put('gd_spire', 46, 22)

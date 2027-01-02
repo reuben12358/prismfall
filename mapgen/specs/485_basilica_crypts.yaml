@@ -45,7 +45,7 @@ events:
   name: Ninth Sovereign Tomb
   at: [12, 20]
   post: false
-  text: 'SOVEREIGN CORRIGAN IX (AF 238 – AF 270) — ''Last Sovereign before Valen. Left one sentence on his stone: Every ten years we buy ten more years of winter.'''
+  text: 'SOVEREIGN CORRIGAN IX (AF 238 – AF 270) — ''The last but one. Left one sentence on his stone: Every ten years we buy ten more years of winter.'''
 - type: sign
   name: Old Wardens Cenotaph
   at: [4, 15]
@@ -73,7 +73,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: ['Crypt Keeper: Every Sovereign before Valen rests down here in cool silence. Valen was the last, and he isn''t down here. The Council never could agree
+    commands: ['Crypt Keeper: Every Sovereign rests down here in cool silence but the last one, and he isn''t down here. The Council never could agree
         on the stone. They''ve not agreed on another Sovereign, either.', 'Crypt Keeper: Princess Maren lies at the southern spring. Beyond her tomb lies an old sunken
         basin where the water never ripples — hardly a soul walks down that causeway anymore.']
 - type: event
