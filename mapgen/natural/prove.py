@@ -39,7 +39,7 @@ def check(h, mid, moved=None, waive=(), a=None):
         if s not in got: g = walk(L, h.tid, s); parts.append((len(g), s)); got |= g
     parts.sort(reverse=True); was, _n = ND.label(a['land']); big = parts[0][1] if parts else None; old = {v: k for k, v in mv.items()}; wl = lambda s: was[old.get(s, s)[1], old.get(s, s)[0]]
     live = {(e[0], e[1]) for e in a['events']}
-    small = [(n, s) for n, s in parts[1:] if wl(s) == wl(big) and (n > 40 or walk(L, h.tid, s) & live)]                                    # only what hung together before
+    small = [(n, s) for n, s in parts[1:] if s not in waive and wl(s) == wl(big) and (n > 40 or walk(L, h.tid, s) & live)]                                    # only what hung together before
     if small: msg.append('APART from the rest: %s' % ' '.join('%d,%d(%d)' % (*s, n) for n, s in small))
     must = [(int(x), int(y)) for y, x in np.argwhere(a['must'])]
     gone = {p for p in mv}; must = [p for p in must if p not in gone and p not in waive]

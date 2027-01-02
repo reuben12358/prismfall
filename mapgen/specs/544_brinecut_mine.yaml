@@ -67,7 +67,7 @@ events:
   name: Ride cart
   at: [0, 0]
   pages:
-  - graphic: {sprite: pf_minecart, dir: up}
+  - graphic: {sprite: pf_minecart, dir: up, opacity: 0}
     through: true
 - type: event
   name: Cart at A
@@ -318,7 +318,7 @@ events:
   story: event_wave
 - type: event
   name: OA way in Brinecut Mine Grotto
-  at: [33, 28]
+  at: [34, 28]
   pages:
   - commands:
     - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 550\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
@@ -328,7 +328,7 @@ events:
   story: optional_areas
 - type: event
   name: OA way in Brinecut Mine Den
-  at: [14, 28]
+  at: [10, 27]
   pages:
   - commands:
     - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 535\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\

@@ -13,10 +13,10 @@
 539 540 pit_dark 104 41
 536 541 mouth_chalk 48 64
 538 541 pit_snow 15 97
-535 544 pit_snow 14 28
-550 544 pit_snow 33 28
-549 545 pit_snow 30 25
-554 545 pit_snow 12 24
+535 544 mouth_snow 10 27
+550 544 mouth_snow 34 28
+549 545 mouth_snow 30 24
+554 545 mouth_snow 11 12
 543 546 cv_hole 13 31
 553 546 cv_hole 26 34
 551 552 mouth_clay 16 68

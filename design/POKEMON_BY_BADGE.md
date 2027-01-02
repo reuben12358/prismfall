@@ -323,17 +323,17 @@
 |---|---|---|---|---|---|---|
 | Bombirdier | Flying/Dark | 485 | event | The egg ledges of the Gullcry Cliffs (boss, Lv 24; quest IS_EGG_THIEF) |  |  |
 | Corsola (form 1) | Ghost | 410 | event | Ebb Hollow, over the last boundary stone by the eel-weir (Bleed) (battle, Lv 24; quest IS_EBB_HOLLOW) |  |  |
-| Dedenne | Electric/Fairy | 431 | wild | Icefall Locks Burrow (cave, 6%, Lv 34-38) |  |  |
+| Dedenne | Electric/Fairy | 431 | wild | The Missing Yard (cave, 6%, Lv 34-38) |  |  |
 | Espurr | Psychic | 355 | event | Lumen Concourse, the north planters (battle, Lv 34; quest None) |  |  |
 | Flamigo | Flying/Fighting | 500 | wild | Gullcry Cliffs (grass, 3%, Lv 34-37, after Badge 3) |  |  |
 | Fomantis | Grass | 250 | wild | Gossamer Deepwood (grass, 3%, Lv 34-37, after Badge 3) |  |  |
 | Grimer | Poison | 325 | wild | Voltaic Sluiceworks (cave, 8%, Lv 34-38) |  |  |
 | Maractus | Grass | 461 | wild | Marram Down (grass, 3%, Lv 34-37, after Badge 3) |  |  |
-| Minun | Electric | 405 | wild | Icefall Locks Burrow (cave, 4%, Lv 34-38) |  |  |
+| Minun | Electric | 405 | wild | The Missing Yard (cave, 4%, Lv 34-38) |  |  |
 | Orthworm | Steel | 480 | wild | Voltaic Sluiceworks (cave, 13%, Lv 34-38) |  |  |
-| Pachirisu | Electric | 405 | wild | Icefall Locks Burrow (cave, 6%, Lv 34-38) |  |  |
+| Pachirisu | Electric | 405 | wild | The Missing Yard (cave, 6%, Lv 34-38) |  |  |
 | Pawmi | Electric | 240 | wild | The Arc-Lamp Mile (grass, 15%, Lv 34-37) |  |  |
-| Plusle | Electric | 405 | wild | Icefall Locks Burrow (cave, 4%, Lv 34-38) |  |  |
+| Plusle | Electric | 405 | wild | The Missing Yard (cave, 4%, Lv 34-38) |  |  |
 | Ponyta | Fire | 410 | wild | Spinners' Rise (grass, 3%, Lv 34-37, after Badge 3) |  |  |
 | Relicanth | Water/Rock | 485 | wild | Gullcry Cliffs (Good Rod, 25%, Lv 30-34) |  |  |
 | Shieldon | Rock/Steel | 350 | event | The Lumen City Dials, Lumen City - Lowlight (gift, Lv 32; quest None) |  |  |
@@ -342,7 +342,7 @@
 | Trubbish | Poison | 329 | wild | Voltaic Sluiceworks (cave, 8%, Lv 34-38) |  |  |
 | Veluza | Water/Psychic | 478 | wild | The Grey Saltings (grass, 3%, Lv 34-37, after Badge 3) |  |  |
 | Voltorb | Electric | 330 | wild | The Arc-Lamp Mile (grass, 12%, Lv 34-38) |  |  |
-| Wattrel | Electric/Flying | 280 | wild | Icefall Locks Burrow (cave, 10%, Lv 34-37) |  |  |
+| Wattrel | Electric/Flying | 280 | wild | The Missing Yard (cave, 10%, Lv 34-37) |  |  |
 | Yamper | Electric | 270 | wild | The Arc-Lamp Mile (grass, 20%, Lv 34-37) |  |  |
 | Armaldo | Rock/Bug | 495 | evolution | from Anorith | Lv 40 |  |
 | Avalugg | Ice | 514 | evolution | from Bergmite | Lv 37 |  |
@@ -1032,8 +1032,8 @@
 
 | Pokémon | Types | BST | How | Where / from | Evolves by | Answers |
 |---|---|---|---|---|---|---|
-| Appletun | Grass/Dragon | 485 | wild | Thornwar Marches Hollow (cave, 4%, Lv 85-87) |  | hits |
-| Flapple | Grass/Dragon | 485 | wild | Thornwar Marches Hollow (cave, 4%, Lv 85-87) |  | hits |
+| Appletun | Grass/Dragon | 485 | wild | Halfway (cave, 4%, Lv 85-87) |  | hits |
+| Flapple | Grass/Dragon | 485 | wild | Halfway (cave, 4%, Lv 85-87) |  | hits |
 | Goomy | Dragon | 300 | gift | The Thornwar Marches (story gift) |  | hits |
 | Kingambit | Dark/Steel | 550 | event | The Rimed Sands, holding the mine road (battle, Lv 86; quest None) |  |  |
 

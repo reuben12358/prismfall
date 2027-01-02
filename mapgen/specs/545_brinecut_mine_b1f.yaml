@@ -320,7 +320,7 @@ events:
   story: errands
 - type: event
   name: OA way in Brinecut Mine Hollow
-  at: [30, 25]
+  at: [30, 24]
   pages:
   - commands:
     - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 549\n  $game_temp.player_new_x = 17\n  $game_temp.player_new_y\
@@ -330,7 +330,7 @@ events:
   story: optional_areas
 - type: event
   name: OA way in Brinecut Mine Fernhole
-  at: [12, 24]
+  at: [11, 12]
   pages:
   - commands:
     - {script: "pbSEPlay(\"Door enter\", 80, 100) rescue nil\npbFadeOutIn do\n  $game_temp.player_new_map_id = 554\n  $game_temp.player_new_x = 19\n  $game_temp.player_new_y\

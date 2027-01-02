@@ -406,7 +406,7 @@ areas:
   host_spec: 545_brinecut_mine_b1f.yaml
   door:
   - 30
-  - 25
+  - 24
   kingdom: Borderland (Elowen/Ossaria)
   seed: 7549
   size:
@@ -437,7 +437,7 @@ areas:
   host: 544
   host_spec: 544_brinecut_mine.yaml
   door:
-  - 33
+  - 34
   - 28
   kingdom: Borderland (Elowen/Ossaria)
   seed: 7550
@@ -639,8 +639,8 @@ areas:
   host: 545
   host_spec: 545_brinecut_mine_b1f.yaml
   door:
+  - 11
   - 12
-  - 24
   kingdom: Borderland (Elowen/Ossaria)
   seed: 7554
   size:
@@ -671,8 +671,8 @@ areas:
   host: 544
   host_spec: 544_brinecut_mine.yaml
   door:
-  - 14
-  - 28
+  - 10
+  - 27
   kingdom: Borderland (Elowen/Ossaria)
   seed: 7535
   size:

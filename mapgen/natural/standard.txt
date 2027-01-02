@@ -437,3 +437,5 @@
 307 Whalebone Keep - Thane's Seat
 308 Whalebone Keep - Ice Vault
 318 Whalebone Keep - Ice Vault Depths
+544 Brinecut Mine 1F
+545 Brinecut Mine B1F

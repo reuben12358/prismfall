@@ -40,6 +40,14 @@ if ENV["DEMO_PLAN"].to_s == "sights"
         Graphics.transition(0)
         50.times { Graphics.update; $scene.miniupdate }
         Graphics.screenshot("#{MS_DIR}/#{map}_#{x}_#{y}.png")
+        if ENV["MS_DO"]                                                                     # then do this (Ruby), with a picture every MS_EVERY frames: a cart ride, a drop, a door
+          every = (ENV["MS_EVERY"] || "30").to_i; n = 0; k = 0; up = Graphics.method(:update)
+          define_singleton_method(:steps) { |str| str.each_char { |c| $game_player.send({ "U" => :move_up, "D" => :move_down, "L" => :move_left, "R" => :move_right }[c]); 24.times { Graphics.update; $scene.miniupdate } } }
+          Graphics.define_singleton_method(:update) { up.call; n += 1; (Graphics.screenshot("#{MS_DIR}/do_#{map}_#{x}_#{y}_%03d.png" % (k += 1)) if n % every == 0) }
+          instance_eval(ENV["MS_DO"])
+          Graphics.define_singleton_method(:update) { up.call }
+          log("RESULT did it on #{$game_map.map_id}: now at #{$game_player.x},#{$game_player.y}, switches 516-520 #{(516..520).map { |q| $game_switches[q] ? 1 : 0 }.join}")
+        end
         $game_map.events.each_value { |e| log("RESULT event #{e.name} at #{e.x},#{e.y} picture #{e.character_name.inspect} dir #{e.direction} opacity #{e.opacity} erased #{e.instance_variable_get(:@erased)} V102=#{$game_variables[102]} page #{e.instance_variable_get(:@page) ? e.instance_variable_get(:@event).pages.index(e.instance_variable_get(:@page)) : nil} of #{e.instance_variable_get(:@event).pages.length}") if e.name.start_with?(ENV["MS_LOOK"]) } if ENV["MS_LOOK"]
         log("RESULT sights #{map}: on foot at #{$game_player.x},#{$game_player.y}, #{$game_map.passable?(x, y, dir) ? 'free' : 'shut in'}")
       rescue StandardError => e

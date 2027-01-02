@@ -1,0 +1,9 @@
+# Who lives on map 545.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: LAPRAS, at: [30, 19], does: swims, path: [[32, 19], [28, 19]], face: left, shy: 3, why: "is what sings.  It turned up in here the night of the Prismfall, and it can't think how, and it's hoping somebody'll hear"}
+- {who: WOOBAT, at: [29, 12], does: flies, path: [[29, 12]], face: down, shy: 3, why: "has come down to listen.  Comes every night"}
+- {who: CHINCHOU, at: [17, 14], does: swims, path: [[18, 14], [17, 13]], face: left, shy: 3, why: "has taken over from the lamps"}
+- {who: CHINCHOU, at: [21, 13], does: swims, path: [[22, 13], [21, 14]], face: down, shy: 3, why: "does the next two"}
+- {who: CHINCHOU, at: [15, 17], does: swims, path: [[16, 17], [17, 17]], face: right, shy: 3, why: "does the other side, and is late"}
+- {who: NACLSTACK, at: [9, 17], does: stands, path: [], face: left, shy: 3, turns: false, why: "has been leaned on by everybody who ever worked that pump"}
+- {who: NACLI, at: [15, 24], does: stands, path: [], face: down, shy: 3, why: "thinks it's holding the roof up"}
+- {who: PHANTUMP, at: [36, 19], does: stands, path: [], face: down, shy: 3, why: "minds the boxes.  Nobody's told it they aren't starting again"}

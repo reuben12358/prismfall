@@ -59,7 +59,7 @@ def pfm_cart_ride(paths, off)
   pbMoveRoute(pl, [PBMoveRoute::OPACITY, 0])
   PrismfallCaves.wait_moves(pl)
   path = paths[key] || ""
-  pbMoveRoute(ride, PrismfallCaves.route(path))
+  pbMoveRoute(ride, [PBMoveRoute::OPACITY, 255] + PrismfallCaves.route(path))   # between rides it waits in the map's corner, unseen
   pbMoveRoute(pl, PrismfallCaves.route(path))
   PrismfallCaves.wait_moves(pl, ride)
   if key == "D"
@@ -70,11 +70,13 @@ def pfm_cart_ride(paths, off)
     pbMoveRoute(ride, PrismfallCaves.route(back, 4))
     pbMoveRoute(pl, PrismfallCaves.route(back, 4))
     PrismfallCaves.wait_moves(pl, ride)
+    pbMoveRoute(ride, [PBMoveRoute::OPACITY, 0])
     ride.moveto(0, 0)
     pl.moveto(home[0], home[1])
     pl.direction = home[2]
     pbMoveRoute(pl, [PBMoveRoute::OPACITY, 255])
   else
+    pbMoveRoute(ride, [PBMoveRoute::OPACITY, 0])
     ride.moveto(0, 0)
     pbSet(516, { "A" => 1, "B" => 2, "C" => 3 }[key])
     s[519] = (key == "B")
@@ -95,12 +97,27 @@ def pfm_light_lamp(key)
   return true
 end
 
+# The lake under Brinecut glows ("a soft, cold blue-white"), so you see further beside it: this many dots more.
+PFM_BRINE_GLOW = { 545 => 56 }
+
 def pfm_cave_light
   ds = $game_temp.darkness_sprite
   return if !ds || ds.disposed? || $PokemonGlobal.flashUsed
   n = pfm_count(:"cave_lamps_#{$game_map.map_id}")
-  r = [ds.radiusMin + (26 * n), ds.radiusMax].min
-  ds.radius = r if ds.radius != r
+  r = ds.radiusMin + (26 * n)
+  r += PFM_BRINE_GLOW[$game_map.map_id] if PFM_BRINE_GLOW[$game_map.map_id] && pfm_by_water?
+  r = [r, ds.radiusMax].min
+  ds.radius += (r - ds.radius).clamp(-10, 10) if ds.radius != r      # it opens up, and closes in behind you; it doesn't jump
+end
+
+# Is there water within four squares of you?
+def pfm_by_water?
+  x, y = $game_player.x, $game_player.y
+  return [1, 2, 3, 4].any? do |d|
+    [[d, 0], [-d, 0], [0, d], [0, -d], [d, d], [d, -d], [-d, d], [-d, -d]].any? do |i, j|
+      $game_map.valid?(x + i, y + j) && $game_map.terrain_tag(x + i, y + j).can_surf
+    end
+  end
 end
 
 TIDE_PERIOD = 24
