@@ -144,7 +144,7 @@ begin
   puts "== and the Dawn, for the other two (Gemini, PF-78 section 3.4)"
   $who = :tamsin
   _r, tx = fight(3, [mine.call], [arceus(:SPLASHPLATE, :hp => 1), arceus(:STONEPLATE)], %i[TACKLE SURF SPLASH], %i[SPLASH SPLASH SPLASH])
-  check("kept it wild: the same as if you'd never been asked", !tx.include?("crosses the ring") && !tx.include?("Dawn reads"))
+  check("kept it wild: the same as if you'd never been asked", !tx.include?("crosses the ring") && !tx.include?("Dawn steadies"))
   $who = :them
   bench = mine.call; bench.calc_stats; bench.hp = 20                                          # a real one: the party is worked out afresh when a fight starts
   hurt2 = mine.call; hurt2.calc_stats; hurt2.hp = 150
@@ -161,7 +161,12 @@ begin
   seen_coming, tx = read.call
   $who = :tamsin
   plain, = read.call
-  check("the count: you see its hardest hit coming", tx.include?("Dawn reads the opposing Arceus's Judgment, steadying your guard!"), tx[-900..])
+  check("the count: the floor steadies your side, and doesn't say what the foe will use", tx.include?("Dawn steadies your side against the next two strikes!") && tx !~ /Dawn (reads|reveals)/, tx[-900..])
+  stages = lambda { |f| [f[:backdrop]] + [2, 3].map { |n| f[:stages][n][:backdrop] } }
+  reg = FieldEffects.instance_variable_get(:@registry)[:ALTAR_FLOOR]
+  pics = ([stages.call(reg), stages.call(reg.merge(reg[:ruin]))] + reg[:by_belief].values.map { |v| stages.call(reg.merge(v)) })
+  check("a picture of its own for each team, whoever you've been; and on Ruin the Dawn's floor keeps the cold one", pics[0] == %w[field_altar_floor field_altar_floor_2 field_altar_floor_3] && pics[2..].all? { |x| x == pics[0] } &&
+        pics[1] == %w[field_altar_floor field_altar_floor_2 field_altar_floor] && pics.flatten.uniq.all? { |n| File.exist?(File.expand_path("../../graphics/EBDX/Battlebacks/battlebg/#{n}.png", __dir__)) }, pics.inspect)
   check("  and the next two blows do nearly a third less, those two and no more", seen_coming.length == 3 && seen_coming.zip(plain, [0.7, 0.7, 1.0]).all? { |a, b, k| (a.to_f / b - k).abs < 0.03 }, [seen_coming, plain].inspect)
   notes = %i[them proof tamsin].map { |w| $who = w; fight(3, [mine.call], [arceus(:STONEPLATE)], %i[SPLASH], %i[SPLASH]); FieldEffects::FieldNotes.effect_lines(:ALTAR_FLOOR).find { |l| l.include?("The Dawn") } }
   check("  and the Field Notes say what yours is", notes[0].include?("hurt worst") && notes[1].include?("a third less") && notes[2].include?("it gets a quarter") && notes.uniq.length == 3, notes.inspect)

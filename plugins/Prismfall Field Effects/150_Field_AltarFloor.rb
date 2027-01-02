@@ -14,8 +14,10 @@
 #   stage 3, the Dawn      it depends on who you've been (Core 085; Gemini, PF-78 section 3.4, 2026-12-30). Nobody says so; the Field Notes say what yours is:
 #       kept it wild (or never asked)     the floor's warmth runs into it: a quarter of its HP
 #       went to the nearest hand          the warmth crosses the ring to whoever is hurt worst, on the bench or not: a quarter of theirs
-#       kept the count                    you see the foe's hardest hit coming, and the next two blows on your side do nearly a third less (the script had
-#                                         one, at x0.65. That kept 9% of an HP bar on average, where the other two gifts are worth 22%)
+#       kept the count                    the floor steadies your side: the next two blows on it do nearly a third less. Measured level with the other two
+#                                         (22% of an HP bar a gift). One blow at x0.65, as first written, kept 9%; one at x0.75 (REVIEW 94) is in
+#                                         design/THE_EIGHTEEN.md beside it. It used to name the foe's hardest move as well: a person can use that and
+#                                         the 180 fights it was measured on can't, so it's gone (2026-12-31)
 # Each Plate is taken up once. Which one, when, and by whom is up to you: a Splash Plate is no use to a team with no Water
 # move, and a Tide of six leaves you five to choose from. Arceus never takes one up: they have theirs.
 #
@@ -28,7 +30,8 @@
 # and 1% of the time there, and it was 4, 12 and 1% with the floor still giving (180 fights each on Standard, the same seeds, on Ruin).
 #
 # Prismfall::Eighteen (Bosses 122) starts it, on the stage that belongs to the team.
-# Family: Magical. Backdrop: the Prism Arena's until Gemini's is drawn. Test: tools/harness/run_altar_floor.rb.
+# Family: Magical. Backdrops: Gemini's three, one a team (REVIEW 95; on Ruin the Dawn's floor keeps the Tide's, because it stays cold).
+# Test: tools/harness/run_altar_floor.rb.
 #===============================================================================
 module FieldEffects
   module AltarFloor
@@ -107,13 +110,7 @@ module FieldEffects
         battle.pbDisplay(FieldEffects.format("Dawn warmth crosses the ring to mend {1}!", out ? out.pbThis(true) : hurt.name))
       when :sums
         state(battle)[:read] = READS
-        foe = battle.allOtherSideBattlers(battler.index).find { |b| b && !b.fainted? }
-        hit = foe&.moves&.select { |m| m && m.damagingMove? }&.max_by { |m| m.power.to_i }
-        if hit
-          battle.pbDisplay(FieldEffects.format("Dawn reads {1}'s {2}, steadying your guard!", foe.pbThis(true), hit.name))
-        else                                                                        # the one you took it up on has just fallen
-          battle.pbDisplay(FieldEffects.format("Dawn reads the next turn, steadying your guard!"))
-        end
+        battle.pbDisplay(FieldEffects.format("Dawn steadies your side against the next two strikes!"))      # Gemini's, for two blows and a side; it names no move
       else
         return if !battler.canHeal?
         battler.pbRecoverHP((battler.totalhp * HEAL).ceil)
@@ -149,7 +146,7 @@ end
 FieldEffects.register(:ALTAR_FLOOR,
   {
     :name          => "The Altar Floor",
-    :backdrop      => "field_prism_arena",                 # until Gemini's own is drawn (PF-60)
+    :backdrop      => "field_altar_floor",                 # Gemini's (PF-63, REVIEW 95): the Tide's cold blue; the Eclipse's and the Dawn's are on their stages
     :family        => :magical,
     :intro_message => "The floor runs cold and blue. The Tide holds the Plates of sea, storm and soil.",
     :description   => "Under the Eighteen. When an Arceus falls its Plate lies on the floor, and the first of yours to land a move of that type takes it up: x1.5, and the floor gives that Pokemon something too. Arceus keeps its own type here.",
@@ -170,15 +167,15 @@ FieldEffects.register(:ALTAR_FLOOR,
     },
     :seed => { :item => :MAGICALSEED, :stats => { :SPECIAL_DEFENSE => 1 }, :message => "{1}'s {2} caught the light off the floor!" },
     :stages => {
-      2 => { :description => "The Eclipse: a Plate taken up closes the dark round the Pokemon, and the next blow does half.",
+      2 => { :backdrop => "field_altar_floor_2", :description => "The Eclipse: a Plate taken up closes the dark round the Pokemon, and the next blow does half.",
              :intro_message => "The light drains out of the floor. The Eclipse holds the Plates of night and steel." },
-      3 => { :description => "The Dawn: a Plate taken up gives the Pokemon a quarter of its HP.",
+      3 => { :backdrop => "field_altar_floor_3", :description => "The Dawn: a Plate taken up gives the Pokemon a quarter of its HP.",
              :intro_message => "The floor warms to gold. The Dawn holds the last Plates, and Arceus's own heart." }
     },
     # who you've been changes what the Dawn gives, and the Field Notes say what yours is
     :by_belief => {
       :people => ["a quarter of its HP to whichever of yours is hurt worst, on the bench or not.", "it gives a quarter of its HP back to whichever of yours is hurt worst, on the bench or not."],
-      :sums   => ["sight of the foe's hardest hit: the next two blows on your side do nearly a third less.", "you see the foe's hardest hit coming, and the next two blows on your side do nearly a third less."]
+      :sums   => ["your side a steadier stance: the next two blows on it do nearly a third less.", "the floor steadies your side, and the next two blows on it do nearly a third less."]
     }.transform_values { |stage, note|
       { :notes  => ["When an Arceus falls, its Plate lies on the floor.",
                     "The first of your Pokemon to land a move of that Plate's type takes it up: that move does x1.5. Each Plate is taken up once.",
@@ -188,9 +185,9 @@ FieldEffects.register(:ALTAR_FLOOR,
                     "Arceus keeps the type of its own Plate, and never takes one up.",
                     "Magical Seed: +1 Sp. Def."],
         :stages => {
-          2 => { :description => "The Eclipse: a Plate taken up closes the dark round the Pokemon, and the next blow does half.",
+          2 => { :backdrop => "field_altar_floor_2", :description => "The Eclipse: a Plate taken up closes the dark round the Pokemon, and the next blow does half.",
                  :intro_message => "The light drains out of the floor. The Eclipse holds the Plates of night and steel." },
-          3 => { :description => "The Dawn: a Plate taken up gives " + stage,
+          3 => { :backdrop => "field_altar_floor_3", :description => "The Dawn: a Plate taken up gives " + stage,
                  :intro_message => "The floor warms to gold. The Dawn holds the last Plates, and Arceus's own heart." }
         } } },
     :ruin => {                                                                                # what the Field Notes say of it there, and the Dawn's first line
@@ -199,8 +196,8 @@ FieldEffects.register(:ALTAR_FLOOR,
                        "Arceus keeps the type of its own Plate.",
                        "Magical Seed: +1 Sp. Def."],
       :stages      => {
-        2 => { :intro_message => "The light drains out of the floor. The Eclipse holds the Plates of night and steel." },
-        3 => { :intro_message => "The floor stays cold. The Dawn holds the last Plates, and Arceus's own heart." }    # Gemini's "warms to gold", which it doesn't
+        2 => { :backdrop => "field_altar_floor_2", :intro_message => "The light drains out of the floor. The Eclipse holds the Plates of night and steel." },
+        3 => { :backdrop => "field_altar_floor", :intro_message => "The floor stays cold. The Dawn holds the last Plates, and Arceus's own heart." }    # Gemini's "warms to gold", which it doesn't: so not the gold picture either
       }
     }
   }

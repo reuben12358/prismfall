@@ -502,6 +502,16 @@ if ENV["PRISM_FOE_NOMEGA"] == "1"
 end
 # PRISM_PLATES=1: the player's team always has the move for a Plate that's lying on the Altar Floor. The engine's AI takes one up in one fight out of
 # five, when it happens to have the type; a person who has read the Field Notes brings the types. For comparing what the floor gives, not for a win rate.
+# PRISM_READ=0.75 PRISM_READS=1: try another size of the Dawn's gift for somebody who keeps the count (150_Field_AltarFloor.rb), without changing the build.
+if ENV["PRISM_READ"] || ENV["PRISM_READS"]
+  af = FieldEffects::AltarFloor
+  { "PRISM_READ" => [:READ, :to_f], "PRISM_READS" => [:READS, :to_i] }.each do |env, (name, as)|
+    next if !ENV[env]
+    af.send(:remove_const, name)
+    af.const_set(name, ENV[env].send(as))
+  end
+  puts "the Dawn's gift for sums, for this run only: #{af::READS} blow(s) at x#{af::READ}"
+end
 if ENV["PRISM_PLATES"] == "1"
   module FieldEffects
     module AltarFloor
