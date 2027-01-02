@@ -18,16 +18,60 @@ def shift(t, x, y, a, b):
     B[k[0]] = re.sub(at, '  at: [%d, %d]' % (a, b), B[k[0]], count=1); return ''.join(B)
 
 
+DOOR = re.compile(r" Door \((\d+),(\d+)\)$")
+
+
+def furnish(mid, doors, signs):
+    """a town drawn with other houses has its doors elsewhere.  In the drawing: DOORS = {(x, y): (new x, new y)}, keyed by the numbers in the door's own name ("Saltmere Door (4,6)"), for the doors with nothing behind
+    them but a line; one that isn't in it goes, with its house.  SIGNS = {'Bell tower': (x, y)}: a sign, by its name.  Real doors and everything else stay where the story has them.  -> the spec's new text, the anchors as they
+    will be; safe to run twice"""
+    import copy
+    f = spec(mid)[0]; s = open(f, encoding='utf-8').read(); B = re.split(r'(?m)^(?=- type: )', s); out = []; a = copy.deepcopy(anchor(mid)); left = dict(signs or {})
+    for b in B:
+        n = re.search(r"(?m)^  name: *['\"]?(.*?)['\"]?$", b); n = n[1] if n else ''; m = DOOR.search(n); to = None
+        if m and doors is not None and b.startswith('- type: event'):
+            k = (int(m[1]), int(m[2])); to = doors.get(k)
+            if to is None: continue
+        elif b.startswith('- type: sign') and n in left: to = left.pop(n)
+        out.append(re.sub(r'(?m)^  at: *\[ *\d+, *\d+ *\]', '  at: [%d, %d]' % to, b, count=1) if to else b)
+    if left: raise SystemExit('no such sign on %d: %s' % (mid, ', '.join(left)))
+    E = []; beside = dict(((tuple(q), nb) for q, nb in a['beside'])); must = a['must']
+    for x, y, kind, n, g in a['events']:
+        m = DOOR.search(n); to = doors.get((int(m[1]), int(m[2]))) if m and doors is not None else (signs or {}).get(n) if kind == 'spot' else (x, y)
+        if (m and doors is not None) or (kind == 'spot' and n in (signs or {})): must[y, x] = False; nb = beside.pop((x, y), None)
+        else: to = (x, y)
+        if to: E.append((*to, kind, n, g))
+    a['events'] = E; a['beside'] = list(beside.items()); return ''.join(out), a
+
+
+def shut_doorways(h, out, events):
+    """a doorway with no door event in it is drawn and shut, or you could stand in it"""
+    live = {(e[0], e[1]) for e in events}
+    for x, y in getattr(h, 'doorways', ()):
+        if (x, y) not in live and 0 <= x < out.shape[2] and 0 <= y < out.shape[1]:
+            for L in {id(h.out): h.out, id(out): out}.values():
+                if L[2, y, x] != 505: L[1, y, x] = L[2, y, x] or L[1, y, x]; L[2, y, x] = 505
+
+
+def painted(h):
+    """the buildings on a drawing that code painted: none, once a town is re-housed"""
+    import json
+    J = json.load(open(os.path.join(_M, 'data', 'art_inventory.json'))); bad = {o['name'] for o in J['pieces'] if o['cls'] in ('houses', 'roofs')} - {'vb_bell', 'vb_rack'}
+    return sorted({i[3] for i in h.items if len(i) > 3 and i[3] in bad})
+
+
 def put(mid, force=False):
     f = glob.glob(os.path.join(_M, 'natural', 'drawn', '*_%d.py' % mid))[0]; m = importlib.import_module(os.path.basename(f)[:-3]); h = m.h; out = h.paint(); import house_swap; out = house_swap.at_home(out, mid)
     mv, new = getattr(m, 'MOVED', None), getattr(m, 'NAME', None)
     if (mv or new) and '_oa_' not in ''.join(spec(mid)): raise SystemExit('%d moves or renames things, and only the side caves may (their specs are ours, no story layer reads them)' % mid)
-    msg, _ = check(h, mid, mv, getattr(m, 'WAIVE', ())); say = [l for l in msg if not l.startswith(('SHUT 0', 'CUT OFF 0'))]; bad = [l for l in say if not l.startswith('NOTHING TO SEE')]
+    doors, signs = getattr(m, 'DOORS', None), getattr(m, 'SIGNS', None); text, a = furnish(mid, doors, signs) if doors is not None or signs else (None, None)
+    shut_doorways(h, out, (a or anchor(mid))['events'])
+    msg, _ = check(h, mid, mv, getattr(m, 'WAIVE', ()), a); say = [l for l in msg if not l.startswith(('SHUT 0', 'CUT OFF 0'))]; bad = [l for l in say if not l.startswith('NOTHING TO SEE')]
     for l in say: print(mid, l)
     if bad and not force: print(mid, 'NOT put in'); return False
-    import passguard; a = anchor(mid); passguard.guard(out, h.tid, [(e[0], e[1]) for e in a['events']], 'map %d' % mid)
+    import passguard; a = a or anchor(mid); passguard.guard(out, h.tid, [(e[0], e[1]) for e in a['events']], 'map %d' % mid)
     r = os.path.join(_M, 'data', 'raw', '%d.npy' % mid); old = np.load(r); np.save(r, out.astype(old.dtype))
-    sp = spec(mid)[0]; s = open(sp, encoding='utf-8').read(); t = re.sub(r'(?m)^tileset: *\d+', 'tileset: %d' % h.tid, s, count=1)
+    sp = spec(mid)[0]; s = open(sp, encoding='utf-8').read(); t = re.sub(r'(?m)^tileset: *\d+', 'tileset: %d' % h.tid, text or s, count=1)
     for (x, y), (a, b) in (mv or {}).items():                                # MOVED = {(old square): (new square)}, and safe to run twice
         if re.search(r'(?m)^  at: *\[ *%d, *%d *\]' % (x, y), t): t = shift(t, x, y, a, b)
     if new: old = re.search(r'(?m)^name: *(.+)$', t)[1]; t = re.sub(r'(?m)^name: .+$', lambda _: 'name: ' + new, t, count=1); t = t.replace('{Name: %s,' % old, '{Name: "%s",' % new)

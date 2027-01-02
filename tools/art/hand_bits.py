@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Small things the hand-drawn maps needed (Claude 2026-12-27).  The bells are a stand-in until Gemini's comes: the timber gate of Sheridan without its
+"""Retired 2027-01-02.  Reuben: "no pixel art to be made by code... no using code to do pixel art, period."  Nothing here may be run again: real drawings come in through tools/art/real_kit.py, new ones from Gemini.
+
+Small things the hand-drawn maps needed (Claude 2026-12-27).  The bells are a stand-in until Gemini's comes: the timber gate of Sheridan without its
 board, and bells hung in it.  The crystals are our own in another colour, so a lock can be the colour of its key.
 
     python3 -I tools/art/hand_bits.py
 
 cw_*: the old stone wall made solid.  gd_spire_rose (2x3): the green spire in rose quartz.  vb_bell (4x3): the town's big bell, gone green.  vb_rack (5x3): three bells on one beam in the spray of the fall, one just cast, one half turned, one green.
 Takes blank cells of the PF Rejuv sheet from 27000; writes both copies of the sheet, the walk flags of every PF Rejuv tileset, mapgen/data/house_roofs.json."""
+import sys
+if __name__ == '__main__': sys.exit('retired: no pixel art by code (see the top of this file)')
+
 import json
 import os
 import sys

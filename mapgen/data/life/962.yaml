@@ -1,0 +1,12 @@
+# Who lives on map 962.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MAGMAR, at: [27, 7], does: stands, path: [], face: up, shy: 3, turns: false, why: "has its hands out to the furnace mouth, like anybody on a cold morning"}
+- {who: CARKOL, at: [31, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "pushing the charcoal up to the furnace; one push from moving it"}
+- {who: CARKOL, at: [30, 12], does: stands, path: [], face: right, shy: 3, turns: false, why: "steadying the cart"}
+- {who: MACHOKE, at: [9, 12], does: stands, path: [], face: up, shy: 3, turns: false, why: "on the hoist's rope, and it hasn't let go"}
+- {who: MACHOKE, at: [10, 13], does: stands, path: [], face: up, shy: 3, turns: false, why: "on the rope behind it"}
+- {who: BRONZOR, at: [22, 27], does: stands, path: [], face: up, shy: 3, turns: false, why: "came out of the same sand as the bells; waiting to be hung up with them"}
+- {who: BRONZOR, at: [24, 27], does: stands, path: [], face: up, shy: 3, turns: false, why: "the same; nobody said it was something else"}
+- {who: FROSMOTH, at: [29, 7], does: stands, path: [], face: up, shy: 3, why: "the woodpile's the coldest thing in the foundry, and it's found it"}
+- {who: SNOM, at: [21, 20], does: grazes, path: [], face: down, shy: 3, why: "eats the white off the bank of the gold"}
+- {who: SNOM, at: [23, 20], does: grazes, path: [], face: down, shy: 3, why: "eats the white off the bank"}
+- {who: SNOM, at: [24, 21], does: grazes, path: [], face: down, shy: 3, why: "behind the other two"}

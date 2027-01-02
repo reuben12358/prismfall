@@ -1,0 +1,11 @@
+# Who lives on map 487.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: AEGISLASH, at: [14, 7], does: stands, path: [], face: down, shy: 3, why: "can tell who ought to be sitting there.  It has not moved for anybody yet"}
+- {who: SANDILE, at: [3, 16], does: stands, path: [], face: left, shy: 3, why: "is Ossaria's, and is not looking at the Isenmar one"}
+- {who: SNOM, at: [5, 16], does: stands, path: [], face: right, shy: 3, why: "is Isenmar's, and is not looking at the Ossarian one"}
+- {who: NUMEL, at: [3, 21], does: sleeps, path: [], face: down, shy: 3, why: "is Ashkaar's, and slept through the business"}
+- {who: CROAGUNK, at: [2, 22], does: stands, path: [], face: up, shy: 3, why: "is Nadir's, started it, and has gone to stand by the sofa"}
+- {who: MAGNEMITE, at: [4, 20], does: flies, path: [[3, 20], [5, 20]], face: down, shy: 3, why: "is Zenith's, and is minuting everything"}
+- {who: DEERLING, at: [5, 21], does: stands, path: [], face: up, shy: 3, why: "is Elowen's, and wants to go out"}
+- {who: SINISTEA, at: [27, 21], does: stands, path: [], face: left, shy: 3, why: "puts itself down on the desk when nobody is in, and leaves a ring"}
+- {who: GLAMEOW, at: [28, 18], does: sleeps, path: [], face: down, shy: 3, why: "was the last Sovereign's, and has kept the rug warm"}
+- {who: WIMPOD, at: [9, 28], does: bolts, path: [], face: right, shy: 3, why: "has got in, and has gone straight to the sea"}

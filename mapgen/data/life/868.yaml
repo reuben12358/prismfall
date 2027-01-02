@@ -1,0 +1,22 @@
+# Who lives on map 868.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MEOWTH, at: [6, 34], does: stands, path: [], face: down, shy: 3, turns: false, why: "has been told there's gold at the end of it, and is digging.  This is the second hole"}
+- {who: GIMMIGHOUL, at: [34, 26], does: stands, path: [], face: down, shy: 3, turns: false, why: "the gold.  It's at the other end"}
+- {who: FLABEBE, at: [2, 20], does: stands, path: [], face: right, shy: 3, why: "has found a red flower"}
+- {who: FLABEBE_2, at: [11, 9], does: stands, path: [], face: down, shy: 3, why: "has found an orange one"}
+- {who: FLABEBE_1, at: [38, 21], does: stands, path: [], face: left, shy: 3, why: "yellow"}
+- {who: FLABEBE_3, at: [10, 22], does: stands, path: [], face: down, shy: 3, why: "blue"}
+- {who: FLABEBE_4, at: [18, 36], does: stands, path: [], face: right, shy: 3, why: "and white, and wouldn't swap"}
+- {who: KECLEON, at: [9, 18], does: walks, path: [[4, 17]], face: left, shy: 3, turns: false, why: "has walked this way eleven times and still can't get it right"}
+- {who: SMEARGLE, at: [16, 11], does: stands, path: [], face: down, shy: 3, turns: false, why: "brought every colour it has, and sat down here, and hasn't started"}
+- {who: CLEFABLE, at: [20, 23], does: walks, path: [[23, 22], [24, 19], [21, 18], [19, 20]], face: right, shy: 3, why: "dancing, all the way round and back"}
+- {who: CLEFAIRY, at: [19, 24], does: stands, path: [], face: up, shy: 3, why: "learning it"}
+- {who: TOGEKISS, at: [10, 13], does: flies, path: [[16, 7], [23, 5], [31, 8], [37, 14], [31, 8], [23, 5], [16, 7]], face: right, shy: 3, why: "goes over the top of it, along the green, and back"}
+- {who: DEDENNE, at: [31, 10], does: sleeps, path: [], face: left, shy: 3, why: "by the Scholar's fire"}
+- {who: MIMIKYU, at: [39, 5], does: stands, path: [], face: left, shy: 3, why: "outside it, in the dark.  Its cloth would fade"}
+- {who: AZUMARILL, at: [31, 32], does: swims, path: [[37, 31], [41, 33], [35, 35]], face: right, shy: 3, why: "goes in blue and comes out red"}
+- {who: RIBOMBEE, at: [35, 24], does: grazes, path: [], face: left, shy: 3, why: "does the yellow ones, and only the yellow ones"}
+- {who: SLURPUFF, at: [20, 2], does: stands, path: [], face: left, shy: 3, why: "can smell red"}
+- {who: HATTERENE, at: [10, 36], does: stands, path: [], face: right, shy: 3, why: "where it's quiet and there's only one colour"}
+- {who: GRANBULL, at: [28, 23], does: sleeps, path: [], face: down, shy: 3, why: "among the violets.  Don't mention it"}
+- {who: COMFEY, at: [21, 30], does: walks, path: [[22, 27], [22, 32]], face: up, shy: 3, why: "going up for the coloured ones and coming back with white"}
+- {who: PONYTA_1, at: [27, 25], does: stands, path: [], face: left, shy: 3, why: "has a mane like this place and has come to see what it's standing next to"}

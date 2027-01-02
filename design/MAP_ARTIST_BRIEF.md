@@ -62,8 +62,22 @@ This is what "out of place" was. Before you put a thing down, finish the sentenc
 ## Houses
 
 A house never stands bare on open ground like a cutout. It has its back to something (a bank, trees, another house), a path to its door, and a yard: a fence, a garden bed, a woodpile, washing, a well. Two or three sit
-together at different depths, never in a level row unless it's a planned street. The house pieces are being redone with real depth right now at the same size, so use the names that exist.
-Best ones for out-of-town places: `gl_cot gl_ell gl_flat1 gl_flat2 gl_shed sh_cot sh_small sh_inn kf_aframe ch_chalet_a ch_chalet_b wb_long wb_hut cu_cot cu_ell red_cot blue_cot cv_little`. Look at `/home/claude/scratch/hand/ref/bld.png`.
+together at different depths, never in a level row unless it's a planned street.
+
+**Every building is a real drawing now** (`mapgen/data/real_kit.json`, put on the sheet by `tools/art/real_kit.py`, 2027-01-02). The ones code painted (`th_ sp_ wh_ lb_ gt_ cv_` and the `wb_ ch_ cu_ red_ blue_` roofs) come off every map.
+
+- **Look first:** `docs/real_kit/COUNTRY.png`, one picture per country, with every name, its size in squares and its door in red: `saltmere free ossaria ashkaar verdance isenmar skyreach lucent cragholm gravenmoor cogsworth lowlight wyrmrest crownhaven lumen`.
+  Stay in your country's picture; a few pieces are in two. That's how each country gets its own architecture, so don't borrow from a neighbour because it's handy.
+- **`h.house('hg98', x, y)`** sets a building down with its door on (x, y). `h.put('opera', x, y)` sets its top left corner. They are bigger than what was there (five or six squares across, six high, and a column of shadow on the right), so a street takes fewer of them. Plan the row; don't squeeze.
+- **Shadows come with them.** They're the artists' own, see-through, and lie under whatever you put on top.
+- **Doors.** A real door (a `warp` in `python3 /home/claude/scripts/squares.py ID`) stays on its square, always. A door that only has a line behind it (`python3 /home/claude/scripts/doors.py ID`, "Saltmere Door (4,6)") may move with its house: write
+  `DOORS = {(4, 6): (5, 6), ...}` in your file, from the numbers in its name to its new square; one you leave out goes, with its line. Give each line to a house it fits. `SIGNS = {'Bell tower': (41, 54)}` moves a sign. Doorways with nothing behind them are drawn shut by themselves.
+- **Walls, gates, towers, stairs, arches, bridges, water channels** in real stone, white (`stw_`) and tan (`stt_`): `h.wall(x0, x1, y, 'w')` runs one across (three rows), `h.wall_away(x, y0, y1, 'w', side='w')` runs one away from you, `h.bit('stw_arch_flat', column, row, (x, y))` sets down one square of any piece, so an
+  arch can be as wide as your road. Read the gate in `mapgen/natural/drawn/saltmere_140.py`, the pattern for all of this.
+- **No two big buildings alike in one view.** The narrow ones may stand in pairs, like a terrace.
+- A town gets **one building nobody else has**, big enough to see from the gate. Ask the lead which are taken: `opera light_small` Saltmere, `cathedral museum grand bank ap_rosehall clocktower` Crownhaven, `ap_castle gl_tower hg71` Gravenmoor, `cooling factory hg96` Cogsworth, `hg73 hg75` Wyrmrest, `glass_tower ap_gold neo_*` Lumen,
+  `dp66 ap_lab` Lucent, `tl3 mm17` Verdance, `ca0 ca3 kf_long` Isenmar, `td10 ga28` Ossaria, `dp91` Ashkaar.
+- No room on the sheet yet for the ones marked `later` in `real_kit.json` (`grand factory museum deco manor_pink temple_moon neo_hotel neo_hospital bc_gym …`): when the painted houses are off every map there is. Want one now? Say so.
 
 ## Towns and cities
 
@@ -146,9 +160,8 @@ round a puzzle, shut it: people are meant to meet our puzzles.
 - **Real art comes from two places only:** assets that already exist (the other games' sheets we hold, asset packs), used as they are; and new assets, which Gemini makes with image generation.
 - **If the piece you need doesn't exist, name it.** Put the nearest real piece there, and list what you wanted under "Art to ask for" in your report: what it is, how big in squares, where it goes. That list goes to Gemini.
 - **What is drawing a map and stays yours:** laying kit tiles on the map's own three layers, in any combination. One tile of a bigger piece, a table top over a wall base, a dye tile over paving are all fine.
-- **The kit itself is being replaced.** Most of our own pieces (town houses, cave rock, manor rooms, Lumen, the Glass Dunes) were made by code before this ruling. Each one will be swapped for real art on the same squares of the sheet,
-  so a map drawn with today's kit keeps its shape and gets the new pictures by itself. Keep drawing with the kit; don't add to it. Where a real piece and one of ours would both do, choose the real one
-  (`gl_`, `sh_`, `kf_`, `ak_`, `nt_`, `tr_` and the trees, cliffs, water and ground of the other games' sheets).
+- **The kit itself is being replaced.** Most of our own pieces were made by code before this ruling. Buildings, town walls, gates and towers are replaced now (see Houses). Cave rock, manor rooms and small things follow. Where a real piece and one of ours would both do, take the real one
+  (everything in `docs/real_kit/`, and `gl_ sh_ kf_ ak_ nt_ tr_` and the trees, cliffs, water and ground of the other games' sheets). `python3 /home/claude/scripts/made.py ID` lists what on a map was made by code.
 
 ## Edges of the map
 

@@ -1,5 +1,5 @@
 #===============================================================================
-# Prismfall Core - 087 Who came to watch (Claude, 2026-12-23)
+# Prismfall Core - 087 Who came to watch (Claude, 2026-12-23; voiced by Gemini PF-40, 2027-01-01)
 #-------------------------------------------------------------------------------
 # The Festival was fought in an empty hall. Now the people of the road are in the seats, and who's there is up to you: nobody
 # from the Glass Dunes if you held the line there, no baker if you never caught his thief. An empty seat is somebody
@@ -10,7 +10,7 @@
 # ensemble/cast of 8 give a shit". The 29 who can enter are Core 083's; these are everybody else.
 #
 # The events are on 491, one a person, "RB Stands: MINA" (mapgen/layouts/story_zzz_festival_stands.py), each there while
-# `Condition: in_stands(:MINA)`. To add somebody: a line here, a seat there. All lines are stand-ins for Gemini.
+# `Condition: in_stands(:MINA)`. To add somebody: a line here, a seat there. Voiced by Gemini (PF-40).
 #===============================================================================
 module Prismfall
   module FestivalStands
@@ -28,59 +28,59 @@ module Prismfall
       case who
       when :MINA
         return ["Mina", ["He told me what you said on that bridge. You LIED! To a Warden!", "...Thank you. Now WIN!"], true] if deed?(:cover)
-        return ["Mina", ["I asked you to look after him!", "...You're still the ferry kid. Go ON, then!"], true] if deed?(:let_cross)
-        return ["Mina", ["He says you were right to tell on him. He says it really slowly.", "I'm still cheering! Hit them with everything!"], true]
+        return ["Mina", ["I asked you to look out for him!", "...Still the ferry kid, though. Go ON, then!"], true] if deed?(:let_cross)
+        return ["Mina", ["He says you were right to turn him in. Says it real slow.", "Still cheering! Knock 'em flat!"], true]
       when :EDDA
-        return ["Captain Edda", ["Nine hundred rookies I've had over that water, and I've never once come to see how it ended!", "Don't you dare send me home early!"], false]
+        return ["Captain Edda", ["Nine hundred rookies I've ferried across, and I never once came to watch the finish!", "Don't you dare send me back to the pier early!"], false]
       when :GRAN
-        return ["Mila's Grandmother", ["Mila says I'm not to be nice to you.", "There's a blanket under your seat. I don't know how it got there."], true] if deed?(:stop_solis)
-        return ["Mila's Grandmother", ["Forty years, and I've never once shut that waystation. I shut it for this.", "If anybody freezes tonight it's your fault, child. So be quick."], true]
+        return ["Mila's Grandmother", ["Mila told me I'm not allowed to be nice to you today.", "Wool blanket under your seat. No idea how it got there."], true] if deed?(:stop_solis)
+        return ["Mila's Grandmother", ["Forty winters, never once shut that waystation. Shut it for this.", "Anyone freezes tonight, it's on your head, child. Be quick!"], true]
       when :NURSE
-        return ["Lowlight Nurse", ["It's warm in here. That's all. That's why I brought them."], true] if deed?(:vex_lumen)
-        return ["Lowlight Nurse", ["We got the coats! All forty! Nobody's been ill since the new year!", "I've got nothing to do! It's marvellous!"], true]
+        return ["Lowlight Nurse", ["It's warm in here, that's all. That's why I brought the little ones."], true] if deed?(:vex_lumen)
+        return ["Lowlight Nurse", ["All forty winter coats arrived! Not one cough since the new year!", "Got nobody to patch up! It's marvellous!"], true]
       when :PERRIN
-        return ["Perrin", ["You owe me an oven!", "I mean it nicely! Mostly! Come on!"], true] if deed?(:vault)
-        return ["Perrin", ["I've baked for the whole row! Nobody's allowed to cry on it!"], false]
+        return ["Perrin", ["You still owe me a brick oven!", "Said it nicely! Mostly! Now win!"], true] if deed?(:vault)
+        return ["Perrin", ["Baked rye loaves for the whole row! Nobody's allowed to cry on the crust!"], false]
       when :HASK
-        return ["Foreman Hask", ["Never seen you before in my life!", "Go on, stranger!"], true] if deed?(:deal)
-        return ["Foreman Hask", ["That survey of yours is up on my wall! I throw darts at it!", "I've got very good! You'd better be, too!"], true]
+        return ["Foreman Hask", ["Never laid eyes on you before in my life!", "Tear the roof off, total stranger!"], true] if deed?(:deal)
+        return ["Foreman Hask", ["Pinned your Harbour survey to my wall! I throw darts at it!", "My aim got sharp! Yours better be too!"], true]
       when :TIBB
-        return ["Weaver Tibb", ["The moth wouldn't stay at home. It's under my hat.", "It's never seen a fight. Do a good one."], true] if deed?(:moths_them)
-        return ["Weaver Tibb", ["There's five moths sat on my best wool who won't come out. I said I'd tell them who won."], true] if deed?(:moths_proof)
-        return ["Weaver Tibb", ["Tamsin left me in charge of the Loomhouse. She said it was my wool too.", "So I've shut it. I'm here."], true]
+        return ["Weaver Tibb", ["That moth wouldn't stay home. Curled up right under my hat.", "Never seen a match before. Give it a good one!"], true] if deed?(:moths_them)
+        return ["Weaver Tibb", ["Five moths parked on my best wool won't budge. Promised I'd bring back who won."], true] if deed?(:moths_proof)
+        return ["Weaver Tibb", ["Tamsin left me watching the Loomhouse. Said it was my wool too.", "So I locked the bolt and caught the cart!"], true]
       when :UNCLE
-        return ["Kettle Uncle", ["They said no kettles in the arena!", "Does anybody want tea?"], false]
+        return ["Kettle Uncle", ["Stewards said no brass kettles past the gate!", "Anyone in row four want hot tea?"], false]
       when :GIRL
-        return ["Refugee Girl", ["He wanted to see! He's never seen a Champion! He's a Skiddo!"], false]
+        return ["Refugee Girl", ["He wanted to watch! Never seen a real Champion! He's a Skiddo!"], false]
       when :SKIPPER
-        return ["Rimeholt Skipper", ["We've got no harbour left, so we came by sled! Thirty-one of us! It was one sled!"], true] if deed?(:kyogre_sea)
-        return ["Rimeholt Skipper", ["We take turns sitting out on the ice, in case it's lonely under there.", "Somebody's doing my Wednesday. Don't waste it!"], true] if deed?(:kyogre_sleep)
-        return ["Rimeholt Skipper", ["It's sat right where the boats go, so nobody's working! So we've all come!", "What are the sausages like?"], true]
+        return ["Rimeholt Skipper", ["No harbour left, so thirty-one of us rode in by sled! One sled!"], true] if deed?(:kyogre_sea)
+        return ["Rimeholt Skipper", ["We take turns sitting out on the ice, case it gets lonely down there.", "Mate's covering my Wednesday. Don't waste it!"], true] if deed?(:kyogre_sleep)
+        return ["Rimeholt Skipper", ["Big fella's parked right in the slipway, so nobody's fishing! We all came!", "How are the stadium sausages?"], true]
       when :SOLDIERS
         return nil if !deed?(:ceasefire)
-        return ["Ashkaar Soldier", ["This is Ulla! We spent six days at opposite ends of a sled!", "Isenmar Soldier: He's wearing my boots. I want them back after."], true]
+        return ["Ashkaar Soldier", ["Meet Ulla! Six days staring down opposite ends of a sled!", "Isenmar Soldier: He's wearing my dry boots. I want them back after."], true]
       when :CLERK
-        return ["Directorate Clerk", ["I'm off sick!", "I walked right past Commander Hollis at the gates, and I coughed, and he saluted me!"], false]
+        return ["Directorate Clerk", ["I called in sick!", "Coughed right past Commander Hollis at the gate, and he saluted me!"], false]
       when :MINER
         d = FestivalWeb.draw
-        return ["Ironreach Miner", ["We've shut the pit for this! KAITO! KAITO! Sorry. You too! KAITO!"], false] if d[:foes].include?(:KAITO)
-        return ["Ironreach Miner", ["We shut the whole pit to watch Kaito, and he's only gone and lost!", "So we had a vote. You've got us."], false] if d[:seeds].include?(:KAITO)
-        return ["Ironreach Miner", ["We shut the whole pit to watch Kaito, and he's not even in it!", "So we had a vote. You've got us."], false]
+        return ["Ironreach Miner", ["Shut the whole pit for this! KAITO! KAITO! Sorry, you too! KAITO!"], false] if d[:foes].include?(:KAITO)
+        return ["Ironreach Miner", ["Shut the whole pit for Kaito, and he went and got knocked out!", "Took a show of hands. You're our pick now!"], false] if d[:seeds].include?(:KAITO)
+        return ["Ironreach Miner", ["Shut the whole pit for Kaito, and he didn't even make the draw!", "Took a show of hands. You're our pick now!"], false]
       when :BAKER
         return nil if !deed?(:nickit)
-        return ["Saltmere Baker", ["That fox you caught? I gave it a job! It does deliveries!", "Half of them arrive!"], true]
+        return ["Saltmere Baker", ["That fox you nabbed? Put it on the payroll! Runs my deliveries!", "Half the pies even arrive!"], true]
       when :ORCHARD
         return nil if !FestivalWeb.did?(:sq08_heracross_driven)
-        return ["Orchard Keeper", ["Best pressing in thirty years, thanks to you! I brought you a barrel!", "They took the barrel!"], true]
+        return ["Orchard Keeper", ["Best cider pressing in thirty years, thanks to you! Brought a keg!", "Stewards confiscated the keg!"], true]
       when :OCTAVE
         return nil if !deed?(:octave_four)
-        return ["Octave Singer", ["You came to hear every one of us, so we've all come to hear you!", "Hit something! We'll do the tune!"], true]
+        return ["Chorister", ["You chased the Travelling Choir across Velmora, so we came for you!", "Land a clean hit! We'll hold the harmony!"], true]
       when :LUMEN
-        return ["Lumen Shopkeeper", ["You stood on my foot in that square the night it went dark!", "I've never been so glad of anything! Do it to them!"], true] if deed?(:hold_square)
-        return ["Lumen Shopkeeper", ["We were four hours in that square in the dark. We sang. We were awful.", "Our turn to be loud again! COME ON!"], true]
+        return ["Lumen Shopkeeper", ["You stepped straight on my boot the night the grid died!", "Best bruise of my life! Give 'em one too!"], true] if deed?(:hold_square)
+        return ["Lumen Shopkeeper", ["Four hours singing in that pitch-black square. We sounded dreadful.", "Time to make proper noise! COME ON!"], true]
       when :HERDER
         return nil if !deed?(:banner)
-        return ["Bone-Carter", ["That's our banner! That one, on the bag! We LENT it!", "No, we didn't. It's yours. WIN!"], true]
+        return ["Bone-Carter", ["That's our banner on your pack! We only LENT it!", "Ah, forget it. It's yours. WIN!"], true]
       when :WOOPER
         return nil if deed?(:strike)              # Corvin's patients (Ch6): well again once the water's clean
         return ["Wooper", nil, false]

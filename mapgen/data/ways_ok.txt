@@ -79,3 +79,7 @@
 885 | NEW | * | gates shut | the south-west bridge is back: from the first floor you reach the west gallery, its lever and the Scar's door. Before, the room at the top of the stairs had no way on and nobody could climb the Ascent
 885 | LOST | * | gates shut | the crack parts the west gallery from the rest: from the summit you throw the east lever, from the Scar the west one, and then the gates are the only way across (the lead, 2026-12-31: a lever on each side, no way round)
 548 | both | * | gates shut | the Veil runs wall to wall now: you could step round the end of its five squares and miss Juno and Tamsin's goodbye (Aster, 2026-12-31; Reuben: people are meant to meet what we built)
+885 | NEW | * | gates shut | the south-west bridge is back: from the first floor you reach the west gallery, its lever and the Scar's door. Before, the room at the top of the stairs had no way on and nobody could climb the Ascent
+885 | LOST | * | gates shut | the crack parts the west gallery from the rest: from the summit you throw the east lever, from the Scar the west one, and then the gates are the only way across (the lead, 2026-12-31: a lever on each side, no way round)
+845 | LOST | * | swimming or climbing falls | you could swim round the Peach-Chain Seal on to the sanctum; the rock stands out of the water now, sheer all round (Reuben: people are meant to meet our puzzles)
+845 | GONE | * | people in the way | the same: the seal is the only way on to the rock, and with people counted as walls the seal is one of them
