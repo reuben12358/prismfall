@@ -83,10 +83,7 @@ S_SLIVER_848 = 920         # 848 The Inverted Ward: Ch18 Glassfall Sliver #3 on 
 S_BED_NINE_848 = 921       # 848 The Inverted Ward: Bed Nine Choir ledger + TM92 Trick Room
 S_LATE_CLEARING_841 = 922  # 841 The Gloamwood Verge: Canon Secret "always one hour later" sundial clearing
 
-PROOF_257_PATH = (
-    '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/'
-    '35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0/previews/257_batch6l_final_velmora_100pct_proof.png'
-)
+PROOF_257_PATH = os.path.join(os.environ.get('PF_PROOF_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'previews')), '257_batch6l_final_velmora_100pct_proof.png')
 
 # Register Prismfall v2 4- and 5-row cliff kits for Batch 6L Part C
 for _base, _rows, _name in (

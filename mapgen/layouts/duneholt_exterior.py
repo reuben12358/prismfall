@@ -899,7 +899,7 @@ def build_203():
                 'through': True,
                 'commands': _guarded_unbuilt_transfer(
                     613, 55, 2, 'down',
-                    "(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside the outer arch.)"
+                    "Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside the outer arch."
                 ),
             }],
         }))
@@ -965,7 +965,7 @@ def build_203():
                 'trigger': 'autorun',
                 'commands': [
                     '(A canyon mouth walled across in sandstone, with gate-towers carved straight out of the cliff.)',
-                    '(Beyond the Sandgate: terraces of sandstone houses climbing the canyon sides round an enormous round well.)',
+                    'Beyond the Sandgate: terraces of sandstone houses climbing the canyon sides round an enormous round well.',
                     {'script': '$game_variables[126] = 3 if $game_variables[126] == 2'},
                     {'script': 'pfm_quest(:ch6_eighteen_roads, "Eighteen Roads", "Earn the fifth badge at the Dig, Duneholt\'s gym.") rescue nil'},
                     {'selfswitch': ['A', True]},

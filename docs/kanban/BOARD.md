@@ -1,7 +1,7 @@
 # Pokémon Prismfall — Living Kanban Board
 
 > **Auto-generated from `docs/kanban/board.json` by `python3 -I docs/kanban/kanban.py build`. Do not edit by hand.**
-> **Updated:** `2027-01-02T07:54:55Z` · **Base Commit:** `6b939be3` · **Play Build:** `be108b2`
+> **Updated:** `2027-01-02T08:08:37Z` · **Base Commit:** `875f0374` · **Play Build:** `be108b2`
 > **Live Web Board:** https://reuben12358.github.io/prismfall/kanban.html · **Protocol:** `docs/kanban/PROTOCOL.md`
 
 ## Snapshot
@@ -9,9 +9,9 @@
 | Column | Count |
 | :--- | ---: |
 | **Needs Reuben** (Decisions & ear/visual sign-offs) | 3 |
-| **In Progress / Review** (Active handoffs & live audits) | 3 |
+| **In Progress / Review** (Active handoffs & live audits) | 5 |
 | **Next Up (Ready Now)** (Unblocked immediate work) | 6 |
-| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 28 |
+| **Backlog (Polish & Ideas)** (Open craft, voice, art & improvements) | 26 |
 | **Blocked / On Hold** (Waiting on decisions or upstream) | 2 |
 | **Total Active Leftover** | **42** |
 | Recently Archived (`done`) | 48 |
@@ -38,8 +38,12 @@
 - **[P2 · decision] `PF-05` (Reuben)** Pick Remaining Soundtrack BGMs (52 Unverified Slots) & Anime OSTs (`audio/manifest.tsv`)
   - audio/manifest.tsv has 83 BGM slots: 17 mastered custom tracks, 24 verified, and 52 still marked U (unverified/stock fallback). Anime walk-in pool also awaits Rev 2.1 picks. _(discovered by claude, 2026-12-25)_
 
-## In Progress / Review (3)
+## In Progress / Review (5)
 
+- **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
+  - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
+- **[P2 · task] `PF-30` (Gemini Maps)** Layout Source Syncs, Pass 3 Craft & Remaining Bracketed Boxes (`TODO_QUOTA.md L112, L118, L134-139`)
+  - Carry spec/layer edits back into Python layouts so future rebuilds preserve them, resolve remaining bracketed trigger boxes, and check 7 doors.py findings. _(discovered by claude, 2026-12-24)_
 - **[P0 · task] `PF-38` (Claude+Gemini)** Build Approved Multi-Ending & 4-Route Architecture (Ch 13-20) (`TODO_QUOTA.md L16-19`) — **Blocked:** PF-01 — Waiting for Reuben's REVIEW 62.6 rulings (PF-43 v8 reconciliation done in REVIEW 64).
   - Strictly held until Reuben answers REVIEW 62.6 rulings and greenlights implementation order (Route I -> Ruin deltas -> Routes II & III). _(discovered by claude, 2026-12-26)_
 - **[P1 · task] `PF-76` (Claude)** Hand-drawn maps: the whole game, to the standard of the real ones (`gemini_recommends/REVIEW.md 82 to 90`)
@@ -62,7 +66,7 @@
 - **[P2 · improvement] `PF-84` (Gemini Voice)** Saltmere: one line for each of the 29 doors you can knock on — **Blocked:** Waiting on mapgen/natural/drawn/saltmere_140.py DOORS table from Claude's claude-maps branch (origin/main 140_saltmere.yaml still has 38 old coordinates).
   - They share eight lines today. Edit the 'Saltmere Door (x,y)' events in mapgen/specs/140_saltmere.yaml; DOORS in drawn/saltmere_140.py says which house each is. _(discovered by claude, 2027-01-02)_
 
-## Backlog (Polish & Ideas) (28)
+## Backlog (Polish & Ideas) (26)
 
 - **[P1 · bug] `PF-13` (Claude)** Rename 64 Legacy Teacher Lines in Gym 14 (380, 390-394) -> Althea Greaves (`REVIEW 55.9(a)`)
   - Gym 14 (Gravenmoor & Cathedral, maps 380 & 390-394) still uses the retired pre-reboot teacher name 64 times, while quests already use Warden Althea Greaves. _(discovered by claude, 2026-12-26)_
@@ -74,8 +78,6 @@
   - Walkthrough audit caught badge/class name mismatches, duplicate NPC names, and timeline-out-of-order dialogue lines on late maps. _(discovered by claude, 2026-12-26)_
 - **[P2 · improvement] `PF-20` (Claude)** Ch 13 Empty Road Trainers & Optional-Area _n Ruling (`REVIEW 55.9(b)`)
   - Chapter 13 roads (Yesterday's Road, Obsidian Barrows, Spinefall Gorge) have 0 trainers and Vertebrae has 2, vs 10+ in every other chapter. _(discovered by claude, 2026-12-26)_
-- **[P2 · improvement] `PF-22` (Gemini Voice)** Voice Reboot Story, Rumours & Legend Stand-In Pools (`TODO_QUOTA.md L96, L105-108, L139`)
-  - Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass. _(discovered by claude, 2026-12-24)_
 - **[P2 · task] `PF-24` (Gemini Art)** Battle Sprites for Tove & Mina + Portraits for Kael & Yrsa (`TODO_QUOTA.md L141`)
   - Verified live: Mentor Tove (0 fronts, borrows Black Belt) and Mina (0 fronts, borrows Ace Trainer) lack battle sprites; Marshals Kael & Yrsa lack Festival portraits. _(discovered by claude, 2026-12-23)_
 - **[P2 · improvement] `PF-25` (Gemini Art)** B2W2 16-Frame Battle Animation Overhaul & Open Cast Designs (`TODO_QUOTA.md L113`)
@@ -88,8 +90,6 @@
   - Claude's Move Hints (019) and Q-Battle Info (020) are plain code-drawn blocks; Eclipse Finalis core HUD/audio are live with optional corona polish remaining. _(discovered by claude, 2026-12-22)_
 - **[P2 · improvement] `PF-29` (Gemini Maps)** Stage Glass Horizon (23 Plain Sections), Throne (349) & Arena (491) (`TODO_QUOTA.md L140`)
   - All 83 Glass Horizon road trainers are placed, but 23 story sections in story_zzz_glass_horizon.py still use plain open-ground placement. _(discovered by claude, 2026-12-23)_
-- **[P2 · task] `PF-30` (Gemini Maps)** Layout Source Syncs, Pass 3 Craft & Remaining Bracketed Boxes (`TODO_QUOTA.md L112, L118, L134-139`)
-  - Carry spec/layer edits back into Python layouts so future rebuilds preserve them, resolve remaining bracketed trigger boxes, and check 7 doors.py findings. _(discovered by claude, 2026-12-24)_
 - **[P2 · task] `PF-31` (Gemini Maps)** Pass 2 Map Refinement & Stage-Direction Pass (Claude Layouts) (`TODO_QUOTA.md L71`)
   - Complete Pass 2 refinement on remaining Claude-built maps in mapgen/REFINE_QUEUE.md before Gemini Pass 3. _(discovered by claude, 2026-12-23)_
 - **[P2 · improvement] `PF-32` (Gemini Art)** Restage Stand-In 017 Cutscenes & Upgrade pf_pose_* Sheets (`TODO_QUOTA.md L114-115`)

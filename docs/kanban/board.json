@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "project": "Pokémon Prismfall",
-    "updated_at": "2027-01-02T07:54:55Z",
-    "base_commit": "6b939be3",
+    "updated_at": "2027-01-02T08:08:37Z",
+    "base_commit": "875f0374",
     "play_commit": "be108b2",
     "checks_summary": "95/95 PASS (CHECKS_REPORT.md @ 379480eb + endings_reach.py added @ fc708724)",
     "next_id": 87,
@@ -284,7 +284,7 @@
     },
     {
       "id": "PF-22",
-      "col": "backlog",
+      "col": "active",
       "agent": "gemini-voice",
       "handoff": "Large multi-wave Gemini dialogue elevation backlog",
       "prio": "P2",
@@ -296,7 +296,8 @@
       "summary": "Multiple Claude-built story layers and dialogue tables still carry functional stand-ins waiting for Gemini's prestige-media voice pass.",
       "details": [
         "story_zzz_who_you_become.py (Tessa Loomhouse, Kyogre, Throne, Juno Verdance, Crucible, 7 new NPCs, Mila's Ch11 broadcast, Ruin Warden lines).",
-        "story_zzz_new_story_lines.py (~70 maps, 10 recast quests, Trials 158 IDLE_LINES), 135_Boss_NewStoryLines.rb (5 Legendaries), story_reboot_ch13..18.py (~30 crowd lines), story_zzz_item_curve.py leftovers, 108+17 badge-tier rumours / Brush / Fossil Tech, and Falk's 18 vs 17 Plates joke."
+        "story_zzz_new_story_lines.py (~70 maps, 10 recast quests, Trials 158 IDLE_LINES), 135_Boss_NewStoryLines.rb (5 Legendaries), story_reboot_ch13..18.py (~30 crowd lines), story_zzz_item_curve.py leftovers, 108+17 badge-tier rumours / Brush / Fossil Tech, and Falk's 18 vs 17 Plates joke.",
+        "[2027-01-02] REVIEW 102: Voiced 140_BadgeTier_Rumours (249/249, 0 rendered >95c), 020_Trials_EarlyFaces, 127_Quests_Fernveil, 088_RuinPatrols, 072_GlassHorizon_PavilionVoice, 073_FieldHelp_Guilds, 066_SpireVoice & 026_RebootStaging_Hooks under Natural Flow law; 071_GlassHorizon_EpisodesVoice in progress."
       ],
       "refs": [
         "TODO_QUOTA.md L96, L105-108, L139",
@@ -441,7 +442,7 @@
     },
     {
       "id": "PF-30",
-      "col": "backlog",
+      "col": "active",
       "agent": "gemini-maps",
       "handoff": "Gemini Pass 3 map craft & layout source sync",
       "prio": "P2",
@@ -453,7 +454,8 @@
       "summary": "Carry spec/layer edits back into Python layouts so future rebuilds preserve them, resolve remaining bracketed trigger boxes, and check 7 doors.py findings.",
       "details": [
         "Carry 420 gate landing & 49-map text tidies into underveil_town.py & layouts; sync 181/209/585/625/685 and 12 stone gates into layouts; restore Nyx nod (433) & Echo line (806) without brackets.",
-        "Convert remaining bracketed narration boxes in Gemini trigger scripts (443, 425, 440, 826, 963...); review 7 doors.py findings noted in CHECKS_REPORT.md."
+        "Convert remaining bracketed narration boxes in Gemini trigger scripts (443, 425, 440, 826, 963...); review 7 doors.py findings noted in CHECKS_REPORT.md.",
+        "[2027-01-02] REVIEW 102: Fixed hardcoded paths in all 8 batch6* layouts + synced 5 gym/duneholt bracketed-box layouts; remaining layout syncs & doors.py audit in progress."
       ],
       "refs": [
         "TODO_QUOTA.md L112, L118, L134-139",

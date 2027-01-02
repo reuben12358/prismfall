@@ -14,7 +14,7 @@
 # a third one who was slower up the hill, and you don't get to rest first. (Not on Casual, either of those.)
 #
 # Their Pokemon are sets the game's own trainers use (065), at your level cap. No bosses, no bars. Losing is an ordinary loss.
-# Test: tools/harness/run_ruin_patrols.rb. The lines are stand-ins for Gemini.
+# Test: tools/harness/run_ruin_patrols.rb. Voiced by Gemini (PF-22).
 #===============================================================================
 module Prismfall
   module RuinPatrols
@@ -48,32 +48,32 @@ module Prismfall
     # [the first one's line, the second one's]. {1}: the type they've heard about
     LINES = {
       13 => [["Hold it right there. Same coat as the Cragholm handbill.", "Half the size of the bounty stories, too. Don't blink."],
-             ["My brother's still coughing quarry-dust because of that stunt in the shaft.", "Mine never made it back up the hoist. Draw."]],
-      14 => [["Packs down, hands where the lanterns hit 'em. We don't hail twice on Antumbra roads.", "Two bell-watches I waited for these boots to pass."],
-             ["Harlan drilled my whole company. Still can't hold a sword straight after the throne.", "So we're holding the flagstones for him."]],
-      15 => [["Relay match on the southbound verge. Call the spire?", "Wire can wait till they're pinned. Lock the line."],
-             ["Director Orin ordered containment squads only—no lone engagements.", "Orin isn't standing in a dark Cogsworth foundry."]],
-      16 => [["Half the sump lamps went black before dawn. You carry cold air with you.", "Good thing our flints still strike. Step off the grate."],
-             ["Funny. My kid pinned your Saltmere bracket sheet over the stove.", "Save the speech and send your lead."]],
-      17 => [["Heavy tread for someone the whole canopy wants gone.", "Every owl on Gloaming ridge called your stride a mile back."],
-             ["Warden Celestine told the Watch not to hate you when we caught up.", "Still working on the polite half of that order."]],
-      18 => [["Six weeks ago she was lobbing cinders over my glacier trench.", "And you nearly frosted my supply sleds. Even now?"],
-             ["Ashkaar and Isenmar can't agree on how to salt venison.", "Agreed on you in about three seconds, though."]],
-      19 => [["Last mile under the Eighteen Gates. Nothing left behind us to stop you.", "Then we stretch this mile till dawn."],
-             ["Save the pity stare. We saw the lists from Cragholm to Wyrmrest.", "We can count, too. Send out your lead."]]
+             ["My brother's still coughing quarry-dust after what you did down there.", "Mine stayed down under the shale. Send out your team."]],
+      14 => [["Packs down, hands in the lantern glow. We don't hail twice on Antumbra roads.", "Two bell-watches I waited for these boots to pass."],
+             ["Harlan drilled my whole company. His hands still shake after Lucent.", "He can't walk this road right now, so we're walking it for him."]],
+      15 => [["Relay match on the southbound verge. Ping dispatch?", "Dispatch can wait till we've got them pinned. Lock the road."],
+             ["Director Orin ordered full containment squads, no small patrols.", "Orin isn't out here watching them slip past Cogsworth's perimeter."]],
+      16 => [["Half the sump lamps went dark at dawn. You bring cold air with you.", "Ours are still burning. Step out where we can see your belt."],
+             ["My kid still had your Saltmere bracket pinned beside the stove.", "Took mine down after Cragholm. Let's get this over with."]],
+      17 => [["Heavy stride for someone half of Elowen is watching for.", "Every Noctowl along Gloaming ridge called your turn a mile back."],
+             ["Warden Celestine asked the Watch not to bring hate onto this road.", "Harder to keep that promise once you're standing right in front of us."]],
+      18 => [["Six weeks back she was raining embers over my glacier trench.", "And your squad froze our supply sleds. Truce holds till you drop."],
+             ["Isenmar and Ashkaar couldn't share a ridge without drawing teams.", "Took one word about Wyrmrest to put us on the same side."]],
+      19 => [["Last stretch before the Eighteen Gates. Nobody left behind us to call.", "Then we hold this stretch as long as our teams can stand."],
+             ["Don't look at us like that. We know how far you walked to get here.", "We know the odds, too. Send out your lead."]]
     }.freeze
-    HEARD = ["Runner from the last post flagged your {1} lead. Packed for it.",
-             "Always {1} with you—every relay bird sang the same note.",
-             "The road-watch logged {1} twice over. Try breaking through now.",
-             "Should've mixed up your calls. Everybody on this stretch braced for {1}."].freeze
-    THIRD = ["Hold—wait up! Don't close the ring without me!",
-             "Bad knee on that scree—still made it! My turn!",
-             "Still standing? Good. Save one for the rear guard!",
-             "Told you I'd make the ridge! Step back and let me in!"].freeze
-    BEATEN = ["Hold the flank—leave the kits and fall back!",
-              "Run for the signal-post! Tell the next garrison every trick they threw!",
+    HEARD = ["Runner from the last post flagged your {1} calls. We packed ready.",
+             "Every relay bird from the last ridge brought the same word: {1}.",
+             "Road-watch logged your {1} hits twice over. Try breaking through.",
+             "Word travels fast down this stretch. Whole post braced for {1}."].freeze
+    THIRD = ["Wait up! Don't close the line without me!",
+             "Bad knee on that scree, still made it. My turn!",
+             "Still standing? Good. Save some breath for the rear guard.",
+             "Told them I'd make the ridge. Step back and let me in."].freeze
+    BEATEN = ["Hold the flank! Leave the packs and fall back!",
+              "Get to the signal-post! Tell the next watch every move they threw!",
               "We bought the town ahead ten minutes. That's all a road-watch owes.",
-              "Keep walking, then. Every lantern down this highway already knows your step."].freeze
+              "Keep walking, then. Every post down this road knows your face."].freeze
 
     module_function
 

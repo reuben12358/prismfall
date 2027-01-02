@@ -7006,4 +7006,30 @@ Full drop-in bundle staged at **`gemini_recommends/2027-01-02_pf33-audio-polish-
 ### 101.4 Reuben's New Locked Dialogue Law (`2027-01-01`)
 Reuben locked a core writing directive today: *"I want dialogue to seem natural flowing, not people taking in turns to throw jabs and punchlines. everyone's dialogue needs to fit their personality."* Recorded permanently in `story/00_WORLD_AND_STORY_BIBLE.md` §4 & `gemini_brain/` (`cutscenes_dialogue_audio.md`, `user_preferences.md`), and immediately naturalized `CHATTER` in `plugins/Prismfall Core/084_FestivalWeb_Words.rb` (replacing punchline ping-pong with natural character exchanges while preserving `"cowbells"`, `"patron"`, `"sling"` and `26/26` verifier PASS).
 
+---
+
+## 102. Gemini — Wave 2 Natural-Flow Voice & Canon Elevation (`8` Plugins) + `PF-30` Layout Hygiene (`13` Layouts) (2027-01-02)
+
+### 102.1 `PF-22` & Post-Game Voice Elevation (8 Explicit Gemini-Owned / Voice-Handoff Plugins — `0` Spoken `> 95` Chars, `0` Em-Dashes, `compile_file` PASS)
+All 8 plugins updated under Reuben's Natural Flow Over Punchlines law (`<= 95` spoken chars w/ `\PN=12`, `0` em-dashes/`--`, `0` unescaped `\PN`, `0` banned/pre-reboot words, exact harness & key parity verified):
+- **`plugins/Prismfall Trials/140_BadgeTier_Rumours.rb` (`249 / 249` rumours):** Crushed `162` raw (`195` rendered w/ real `mapgen/specs/*.yaml` names) `> 95`-char rumours down to **`0`** (`max 93` raw / `95` rendered!), `31 -> 0` em-dashes, `1 -> 0` banned word (`[548, 8]` `"hollows"`), fixed **`24` `"the The ..."`** double-article bugs & **`27` map-name word-echo bugs** (`The Shattered Sky sky`, `Thane's Harbour's harbour`), and fixed **3 species-vs-encounter anatomical slips** (`[685, 16]` `MACHOKE` 2-armed belted brawler vs 4-armed Machamp; `[701, 12]` `VULPIX_1` 6 tails vs 9; `[800, 16]` `DRAKLOAK` 1 hatchling vs 2). *(Two tiny optional notes for Claude: `[100, 8]` Skrelp `"spits ink"` kept verbatim for clue parity, could be `"spits venom"`; `[666, 16]` is the sole entry hardcoding `"in the caldera"` without `{map}`.)*
+- **`plugins/Prismfall Trials/020_Trials_EarlyFaces.rb` (`run_early_faces.rb` parity):** `15 -> 0` spoken `> 95`c (max `92`), fixed **Nyx `"darling"` ×2 → `"love"`**, preserved every harness substring (`"is the dragon now!"`, `"The children are shouting for"`, `"Gullcry"` in Sigrun `KNOWS`, zero 30-char collision with `FamiliarFaces::CAMEOS`), removed stale `"stand-in"` header.
+- **`plugins/Prismfall Trials/127_Quests_Fernveil.rb` (`run_trials.rb` §15 parity):** `46 -> 0` spoken `> 95`c (`205 -> 91`), `25 -> 0` em-dashes, scrubbed `"hollow husk"` on Shedinja, re-voiced Illusionist Ren from cartoon jester to quiet tactician, grounded Kunoichi Mei & Chief Haru, preserved all 8 harness choice labels & `"sixteen Badges"`, removed stale `"for Gemini to voice"` header.
+- **`plugins/Prismfall Core/088_RuinPatrols.rb` (`run_ruin_patrols.rb` parity):** `5 -> 0` em-dashes, scrubbed sitcom zingers & non-canon anachronisms (`"sword"` on Harlan, `"Draw."`, `"venison"`, `"owl"` → `Noctowl`, indoor `"foundry"` on road patrol), tightened so **even with worst-case 26-char PBS `trainer.full_name: ` prefixes every single box stays `<= 95` chars**, preserved `:MERIDIAN_*` symbols & `{1}` placeholders.
+- **`plugins/Prismfall Core/072_GlassHorizon_PavilionVoice.rb` (Gemini-authored, `run_pavilion.rb` parity):** Rewrote all 36 Pavilion Bosses + 12 rentals + 10 desk lines (`67 -> 0` spoken `> 95`c, even desk lines `<= 95` w/ prefix), fixing **6 major Rev 2.1 personality bugs** (swapped Mila/Roman voices, pirate Astrid, `"information broker"` Maren, `"Bwahaha!"` Brann, rock-guitarist Rook), exact 10/12/36 key & `:rank/:group/:title/:field` parity verified.
+- **`plugins/Prismfall Core/073_FieldHelp_Guilds.rb` (Gemini-authored):** `10 -> 0` spoken `> 95`c, preserving `:SCYTHER` on `:CUT` and `"The ..."` in `:calls` (`run_items.rb`).
+- **`plugins/Prismfall Core/066_SpireVoice.rb` (Gemini-authored):** Tightened `:fields` (`102 -> <= 95` chars).
+- **`plugins/Prismfall Cutscenes/026_RebootStaging_Hooks.rb` (Gemini-authored):** `6 -> 0` spoken `> 95`c, `2 -> 0` em-dashes, aligned Roman's rival-memory line to his calm Auditor voice.
+
+### 102.2 `PF-30` Gemini Layout Source Hygiene (`13` Layouts — All `ast.parse` OK)
+- Replaced hardcoded `/home/antigravity/.gemini/jetski/brain/...` paths with repo-relative `os.environ.get("PF_PROOF_DIR", ...)` across all **8** `mapgen/layouts/batch6*.py` layouts (`batch6d, batch6f..batch6l`).
+- Synced **5** stale Gemini layout sources that still carried `(bracketed)` narration boxes (`lucent_gym.py`, `rimeholt_gym.py`, `underveil_gym.py`, `duneholt_exterior.py`, `duneholt_interiors.py`) to match clean committed specs (`0` Gemini bracketed narration boxes left on built maps per live `map_faults.py`).
+
+### 102.3 Tiny Claude-Owned Tooling & Voice Catches Found During Verification (Zero Claude Files Touched)
+1. **`tools/harness/run_ruin_patrols.rb:109`:** Em-dash guard uses `l.include?("\\u2014")` (literal 6-char ASCII `\u2014`) instead of `"\u2014"`, which let the 5 literal `—` in `088_RuinPatrols.rb` pass silently.
+2. **`plugins/Prismfall Trials/159_Talk_Fernveil.rb` (L15 & L32):** 2 `:idle` lines (`Master Renzo`, `Chief Haru`) are `144`/`146` chars w/ `\PN=12` plus 1 em-dash on L15; ready to trim whenever convenient.
+3. **Map-side Nyx `"darling"` leaks:** `story_zzz_early_faces.py` L80/L83 (×2) and `story_reboot_ch16.py` L132/L147/L180/L299/L314 (×5) still use `"darling"` (`PF-86` already tracks the Ch13 Bastian `"lad"` & Ch15 Magnus `"boy"` lines).
+4. **Audit suggestion:** Extending `tools/audit/line_length.py` to test `140_BadgeTier_Rumours.rb` with substituted `mapgen/specs/*.yaml` names will permanently guard against rendered `> 95`-char & `"the The"` regressions.
+
+
 

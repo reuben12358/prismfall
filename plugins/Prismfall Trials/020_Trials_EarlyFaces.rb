@@ -19,7 +19,7 @@
 # At their gyms they know how it went (KNOWS, once, first thing). Orin is not on the list on purpose: he never shows a
 # Pokemon before Chapter 20.
 # Teams: tools/content/early_faces.py (version 5). Map events: mapgen/layouts/story_zzz_early_faces.py.
-# Every line here and there is a stand-in: Gemini owns the words and the staging.
+# Battle lines and gym callbacks voiced by Gemini (PF-22).
 #===============================================================================
 module Prismfall
   module EarlyFaces
@@ -38,21 +38,21 @@ module Prismfall
     }.freeze
     # the Warden at the gym => which early fight, and what they say by how it went
     KNOWS = {
-      [:LEADER_SIGRUN, "Sigrun"]       => [:sigrun, { :won    => "The cliffs at Gullcry. You felled her with rookies and salt-wind at your back. She's been spoiling for this rematch longer than I have.",
-                                                      :marked => "The cliffs at Gullcry. You carved a real notch into her hide that day. She wears it like a medal. Now answer the whole wing.",
-                                                      :lost   => "The cliffs at Gullcry. One dragon was enough to bury you on the ridge. Let's see how you stand against six." }],
-      [:LEADER_ANJA, "Anja"]           => [:anja, { :won  => "You beat them half-thawed in Duneholt's dust. Welcome to the ice, Challenger. Nothing melts in my hall.",
-                                                    :lost => "They broke your line while dripping wet in a desert. Now try holding your footing on Lake Rime." }],
-      [:LEADER_NYX, "Nyx"]             => [:nyx, { :won  => "Mirefen's dark lane. I killed every lamp and you still read my footwork. Yes, darling, that was me. Shall we dance with the lights half up?",
-                                                   :lost => "Mirefen's dark lane. Kept staring up at dead lanterns while the floor shifted under you. Yes, darling, that was me." }],
-      [:LEADER_BASTIAN, "Bastian"]     => [:stonework, { :won  => "Ironreach! You and young Kaito rattled our old bones good that day. Let's see what you make of the deep seam at full weight!",
-                                                         :lost => "Ironreach! You and young Kaito went down swinging against two old fossils. Hope you brought a sharper pickaxe this time!" }],
-      [:LEADER_MAGNUS, "Magnus"]       => [:stonework, { :won  => "Those prototypes you chipped in Ironreach? Every fault you exposed went straight back to the drafting board. Meet the finished line.",
-                                                         :lost => "You couldn't scratch my test-bed prototypes in Ironreach. Now you're facing the production run." }],
-      [:LEADER_CELESTINE, "Celestine"] => [:celestine, { :won  => "Look closely, dear. Do you recognize these two? So small in the snow, with half the market cheering them on. They grew tall. So did you.",
-                                                         :lost => "Look closely, dear. They were knee-high in the snow when they bested the dragon. They still tell that story to every new hatchling." }],
-      [:CHAMPION_HARLAN, "Harlan"]     => [:harlan, { :won  => "Ten percent on the bridge at Skyreach, and you pushed him to the rail. You always wondered what the rest of him looked like.",
-                                                      :lost => "Ten percent on the bridge at Skyreach was only a handshake. Step forward, Challenger. Meet the rest of Velmora's balance." }]
+      [:LEADER_SIGRUN, "Sigrun"]       => [:sigrun, { :won    => "Gullcry Cliffs. You put her down with rookies. She's waited since then for a rematch.",
+                                                      :marked => "Gullcry Cliffs. You left a mark on her crest. She wears it proud. Now face all six.",
+                                                      :lost   => "Gullcry Cliffs. One dragon flattened you on that ridge. Let's see how you take six." }],
+      [:LEADER_ANJA, "Anja"]           => [:anja, { :won  => "You beat them half-thawed in Duneholt's dust. Welcome to Lake Rime. Nothing melts here.",
+                                                    :lost => "Dripping wet in a desert and they still broke your line. Let's see your footing on real ice." }],
+      [:LEADER_NYX, "Nyx"]             => [:nyx, { :won  => "Mirefen's dark walk. Every wick out, and you still read my step. Yes, love, that was me.",
+                                                   :lost => "Mirefen's dark walk. You stared at dead wicks while I shifted. Yes, love, that was me." }],
+      [:LEADER_BASTIAN, "Bastian"]     => [:stonework, { :won  => "Ironreach! You and Kaito rattled our old bones good, young 'un. Now test the deep seam!",
+                                                         :lost => "Ironreach! You and Kaito went down swinging, young 'un. Bring a sharper pick this time?" }],
+      [:LEADER_MAGNUS, "Magnus"]       => [:stonework, { :won  => "Every fault you found in Ironreach went back to the bench, kid. Meet the production run.",
+                                                         :lost => "You couldn't dent my test-bed frames in Ironreach, kid. Now face the production run." }],
+      [:LEADER_CELESTINE, "Celestine"] => [:celestine, { :won  => "Look close, dear. Remember these two in Rimeholt's snow? They grew tall. So did you.",
+                                                         :lost => "Look close, little walker. Knee-high in the snow when they beat the dragon. They remember." }],
+      [:CHAMPION_HARLAN, "Harlan"]     => [:harlan, { :won  => "Ten percent on Skyreach's bridge, and you pushed him to the rail. Here's the rest of him.",
+                                                      :lost => "Ten percent on Skyreach's bridge was just a handshake. Step up, kid. Meet the rest of him." }]
     }.freeze
 
     module_function
@@ -125,7 +125,7 @@ module Prismfall
       z = foes(battle).find { |b| b.isSpecies?(:ZYGARDE) && b.hp <= b.totalhp / CALL_OFF }
       st = z && defined?(Prismfall::Bosses) ? Prismfall::Bosses.state_for(z) : nil
       return if !z || (st && st.bars_left > 1)
-      FieldEffects::StoryHooks.speak(battle, battle.opponent[0], "Hold it, that's enough. One hit lower and the rest of him wakes up, and I'd rather keep this bridge standing.")
+      FieldEffects::StoryHooks.speak(battle, battle.opponent[0], "Easy. That's enough. Push him lower and the rest wakes up. I'd rather keep this bridge.")
       battle.pbDisplay(_INTL("Harlan called {1} back.", z.pbThis(true)))
       battle.decision = 1
     end
@@ -142,7 +142,7 @@ module Prismfall
         battle.pbDisplay(_INTL(["The children are shouting for {1}!",
                                 "The children stomp their boots and cheer! {1} squares its tiny shoulders!",
                                 "Every child on the benches is up on their feet! {1} refuses to blink!",
-                                "The whole market square roars at once! {1} stands like the bravest hero in the storybook!"][n - 1], b.pbThis(true).sub(/\Athe opposing /i, "")))
+                                "The whole market square roars! {1} stands tall like a storybook knight!"][n - 1], b.pbThis(true).sub(/\Athe opposing /i, "")))
         [:ATTACK, :SPECIAL_ATTACK, :SPEED].each { |s| b.stages[s] = [b.stages[s] + n, 6].min }
         battle.pbCommonAnimation("StatUp", b)
         return

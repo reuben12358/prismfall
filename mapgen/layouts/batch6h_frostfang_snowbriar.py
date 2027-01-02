@@ -100,10 +100,7 @@ S_STAG_DONE_701 = 842     # 701 The Hoarwood: IS_WHITE_STAG resolved
 S_FANG_CLEFT_704 = 843    # 704 Frostfang Pass 1F: Secret Frozen Fang-Cleft Cache
 S_SUMMIT_CACHE_705 = 844  # 705 Frostfang Pass 2F: Summit Watch-Cairn Relic Cache
 
-PROOF_245_PATH = (
-    '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/'
-    '35a0eb5b-dca3-4ebf-8927-6f6312c8e5f0/previews/245_batch6h_elowen_black_site_snowbriar_proof.png'
-)
+PROOF_245_PATH = os.path.join(os.environ.get('PF_PROOF_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'previews')), '245_batch6h_elowen_black_site_snowbriar_proof.png')
 
 # Register 4-row glacial frost-stone (`cvS4_h6`), dark granite (`cvB4_h6`) & snow (`shs4_h6`) cliff kits!
 if 'cvS4_h6' not in K.KITS and 'cvS' in K.KITS:
