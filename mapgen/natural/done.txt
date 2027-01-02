@@ -463,7 +463,7 @@
 106 0.3 hand
 107 12.5 hand
 108 13.8 hand
-109 6.7 hand
+109 18.1 hand
 110 16.7 hand
 111 25.9 hand
 143 16.2 hand

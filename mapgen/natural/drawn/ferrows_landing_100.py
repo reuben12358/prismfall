@@ -48,7 +48,7 @@ mass(h, 2, 1, (-1, 3), (6, 3), (6, 2), (14, 2), (14, 1), (22, 1), (22, 2), (28, 
 mass(h, 2, 1, (69, 2), (62, 2), (62, 1), (47, 1), (47, 2), (45, 2), (45, 4), (43, 4), (43, 18), (49, 18), (49, 19), (57, 19), (57, 21), (69, 21)); mass(h, 3, 1, (69, 3), (61, 3), (61, 2), (48, 2), (48, 3), (46, 3), (46, 5), (44, 5), (44, 17), (50, 17), (50, 18), (58, 18), (58, 20), (69, 20))
 h.settle(); h.wild &= h.ht > 0; h.sand &= h.ht == 0; h.wet |= (h.ht == 0) & ~h.sand
 for x, y, w in ((25, 35, 3), (47, 35, 3), (24, 17, 2), (45, 16, 2)): h.flight(x, y, w, 2, 'chalk')
-h.planks(50, 40, 52, 45, (50, 51, 52)); h.planks(21, 48, 22, 51, 'pier'); h.planks(19, 46, 52, 47, (33, 34, 35, 21, 22)); h.planks(33, 48, 35, 59, 'pier'); h.raws += [(1 if z == 0 else 2, x, y, t) for x, y, z, t in K.SHIP]
+h.planks(50, 40, 52, 45, (50, 51, 52)); h.planks(21, 48, 22, 51, 'pier'); h.planks(19, 46, 52, 47, (33, 34, 35, 21, 22)); h.planks(33, 48, 35, 59, 'pier'); h.put('ferry', 36, 46)                                       # the Dovetail, alongside
 # ---- the houses.  Every one's painted its own colour, so that whoever's in a boat can find their own door: that's the story, and nobody's ever repainted.  The yellow's the inn, the pink one's the lighthouse keeper's
 for n, x, y in (('dp92', 53, 11),                                                                      # Larch's Tidewatch station, on the headland: a hall, and a glass room on a tower to watch the water from
                 ('ap_pcred', 24, 14), ('gl_martblue', 46, 28), ('dp80', 11, 30), ('port_house', 22, 44), ('ap_row', 44, 43), ('dp64', 56, 37)): h.house(n, x, y)      # the Center, the Mart, the inn, the customs, the dockmaster, the ring

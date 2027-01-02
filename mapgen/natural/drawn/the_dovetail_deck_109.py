@@ -1,48 +1,64 @@
-"""The Dovetail, on deck (109).
-WHOSE          Captain Morrow's.  Thirty-one years.  She'll tell you about the rail.
-THIS MORNING   It's the last crossing there'll be, so everybody's brought everything.
-WHAT SHE'D RATHER YOU DIDN'T SEE   The knitting.
-THE SHAPE      A boat: blunt at the back, where she stands, and sharp at the front, where you'd look from.  There's a deckhouse in the middle to walk round.
-THE THING      Somebody's kitchen.  All of it, set down on the foredeck the way it stood at home, with the kettle on, and the sea going past the sink.
-WHO ELSE       A Lapras, alongside.  They like the company."""
+"""The Dovetail, on deck (109).  The first place in the game.
+WHOSE          Captain Edda's, and she'll tell you.
+THIS MORNING   It's the last crossing there'll ever be, so everybody's brought everything.
+THE SHAPE      It's the packet ferry you'll see alongside in a minute (map 100), and the same drawing of it: you're up on her top deck, with the saloon windows under your feet, her wheelhouse forward and her bow out past the end of the rail.
+THE THING      Somebody's whole front room is on the foredeck, set out the way it was at home, rug and all, because that's how they know how to put it down.
+ROUND THE REST The captain's chair and her knitting aft, where she can see who's leaving.  The lifeboat on its chocks, the hatch in front of it, and a Wattrel that's moved in behind it.  Luggage by the gate in the rail.
+WHO ELSE       A Snubbull on the rug, whose rug it is.  A Lapras, keeping up.
+Every square of her is off one real boat (TerribleJared's): her boards, rails, windows, wheelhouse and bow, laid out longer and wider."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-from natural.inside34 import *
-W, H = 34, 22
-SEA = 48
-f = plan(W, H)
-for y, a, b in ((6, 4, 21), (7, 4, 24), (8, 3, 26), (9, 3, 28), (10, 3, 29), (11, 3, 28), (12, 3, 28), (13, 4, 26), (14, 4, 22)): box(f, 'd', a, y, b, y)
-h = Inside(W, H); h.f = f; h.open = f != ' '; h.base[0] = SEA; h.base[0][h.open] = 512
-# ---- the rail, which goes where the deck stops, and the side of her under it
-RAIL = {(0, 1, 0, 0): 4337, (1, 0, 0, 0): 4353, (0, 0, 0, 1): 4267, (0, 0, 1, 0): 4269, (0, 1, 0, 1): 4339, (0, 1, 1, 0): 4341, (1, 0, 0, 1): 4331, (1, 0, 1, 0): 4333}
-TURN = ((1, 1, 4312), (-1, 1, 4362), (1, -1, 4304), (-1, -1, 4381))
-on = lambda x, y: 0 <= x < W and 0 <= y < H and bool(h.open[y, x])
-for y in range(3, 17):
-    for x in range(1, 32):
-        if on(x, y): continue
-        side = (int(on(x, y - 1)), int(on(x, y + 1)), int(on(x - 1, y)), int(on(x + 1, y)))
-        t = RAIL.get(side) or next((t for a, b, t in TURN if on(x + a, y + b)), None)
-        if t: h.at(t, (x, y))
-        if on(x, y - 1): h.base[0, y, x] = BOARDS + 20
-        elif y > 1 and on(x, y - 2) and not on(x, y - 1): h.base[0, y, x] = BOARDS + 28
-# ---- the gangway: a gap in the rail, and four boards
-h.ops = [o for o in h.ops if o[:2] not in ((8, 15), (9, 15), (10, 15))]; h.open[15, 9] = True
-h.rows(8, 15, (4267, 4268, 4269), (4267, 4268, 4269), (4283, 4284, 4285)); h.lay(2195, 2, 1, 14, 16)
-# ---- the deckhouse, with the way down in it
-for i in range(3): h.at(WHITEPANEL + 3 + i, (14 + i, 7)); h.at(WHITEPANEL + 11 + i, (14 + i, 8)); h.at(WHITEPANEL + 19 + i, (14 + i, 9))
-h.at(WHITEPANEL + 27, (14, 10)); h.at(WHITEPANEL + 29, (16, 10)); h.floor(472, (15, 10))
-h.rows(14, 9, (2075, 2076, 2077), (2083, 0, 2085))
-# ---- the mast
-h.rows(9, 1, (3726,), (3726,), (3726,), (3726,), (3726,), (3726,), (3726,)); h.rows(9, 7, (3667,), (3675,)); h.rows(8, 2, (4443, 4444, 4445)); h.at(3664, (8, 8), (9, 6)); h.shut((9, 6))
-# ---- hers: the wheel, the chair, and that isn't rope, it's wool
-h.rows(5, 8, (4492,), (4500,)); h.at(3016, (5, 8)); h.rows(4, 8, (3508,), (3516,)); h.at(3664, (3, 9))
-h.at(4790, (12, 5)); h.open[2, 9] = True                                            # the yard's on the mast there, three things deep, and nobody climbs it
-# ---- the kitchen
-h.lay(3504, 4, 2, 19, 11); h.at(2483, (20, 11)); h.lay(3466, 2, 2, 20, 13); h.rows(19, 13, (3508,), (3516,)); h.lay(3632, 2, 3, 23, 10); h.rows(18, 11, (2287,), (2295,))
-# ---- what everybody else has brought
-h.lay(7486, 2, 2, 17, 9); h.at(5580, (13, 10), (19, 10)); h.lay(4826, 2, 2, 4, 13); h.rows(6, 13, (4822,), (4830,)); h.at(5580, (25, 12))
-h.lay(7875, 3, 2, 11, 13); h.shut((11, 14), (12, 14), (13, 14)); h.lay(7875, 3, 2, 19, 5); h.shut((19, 6), (20, 6), (21, 6))
-h.at(3664, (27, 12), (28, 9)); h.lay(4118, 2, 2, 22, 6)
-h.life('LAPRAS', 7, 3, 'swims', [(17, 3)], face='right', why="alongside.  They like the company.  This one's come every crossing for thirty-one years")
-h.life('WINGULL', 2, 15, 'flies', [(1, 11), (2, 17), (6, 19), (2, 15)], face='right', why="after the galley slops")
-if __name__ == '__main__': done(h)
+from natural.sketch import *
+W, H = 40, 24; P1 = K.P1
+h = Sketch(W, H, 51, rock('chalk'), "0-23| 0", Canvas(W, H, '~').text(), {}, water=('auto', 'Ocean', 'rejuvenation'), ground=P1('deck_board'))
+bit = lambda n, c, r: max(int(K.STAMPS[n]['layers'][z][r][c]) for z in range(3))
+def ship(c, r, x, y, n='ferry'): h.raws.extend(((1, x, y, bit(n, c, r)), (2, x, y, 0)))
+# ---- the rail along the top, and the one along the bottom
+for x in range(4, 30):
+    c = 6 + (x - 4) % 6; ship(c, 2, x, 4); ship(c, 3, x, 5); ship(c, 6, x, 15); ship(c, 7, x, 16)
+# ---- the saloon under your feet, and her side: eleven squares of windows, twice, and four more
+SALOON = [*range(6, 17), *range(6, 17), 6, 7, 8, 9]; SIDE = [*range(6, 17), *range(6, 17), 6, 7, 8, 8]
+for i, x in enumerate(range(4, 30)):
+    for r in (8, 9, 10): ship(SALOON[i], r, x, r + 9)
+    for r in (11, 12): ship(SIDE[i], r, x, r + 9)
+# ---- the stern: her own left-hand rail, and what you can see of the deck below
+for r, y in ((2, 4), (3, 5), *((4, y) for y in range(6, 15)), (6, 15), (7, 16), (8, 17), (9, 18), (10, 19), (11, 20), (12, 21)): ship(5, r, 3, y)
+for r, y in ((6, 15), (7, 16), (8, 17), (9, 18), (10, 19), (11, 20), (12, 21)): ship(0, r, 1, y); ship(1, 8 if r == 9 else r, 2, y)
+# ---- forward: the right-hand rail, and the bow out beyond it
+for r, y in ((0, 4), (1, 5), *((2, y) for y in range(6, 15)), (4, 15)): ship(0, r, 30, y, 'deck_e')
+for r, y in ((7, 16), (8, 17), (9, 18), (10, 19), (11, 20), (12, 21)): ship(17, r, 30, y)
+for c in range(18, 24):
+    for r in range(5, 13): ship(c, r, c + 13, r + 9)
+# ---- the deck itself, and the gate in the rail
+h.raws += [(z, x, y, P1('deck_board') if z == 0 else 0) for x in range(4, 30) for y in range(6, 15) for z in (0, 1, 2)]
+h.raws += [(0, 9, 15, P1('deck_board')), (1, 9, 15, 0)]; ship(4, 10, 9, 16)
+h.wet[:] = True; h.wet[6:15, 4:30] = False; h.wet[15, 9] = False
+def late(L, was=h.late):
+    """what stands on her goes down after her"""
+    was(L); sea = L[1, 0, 0]
+    for z, x, y, t in h.raws:
+        if z == 1 and h.wet[y, x] and (x, y) != (9, 15): L[0, y, x] = sea                               # the sea shows round the curve of her, not more deck
+    for n, x, y in ON:
+        S = K.STAMPS[n]
+        for j in range(S['h']):
+            for i in range(S['w']):
+                t = bit(n, i, j)
+                if t: z = 1 if not L[1, y + j, x + i] else 2; L[z, y + j, x + i] = t
+h.late = late
+ON = [('ferry_bridge', 20, 0),
+      # the lifeboat and the hatch
+      ('hb_boat1', 14, 8), ('mn_trap', 15, 10), ('hb_keg', 14, 10), ('hb_bollard1', 16, 10),
+      # aft: the captain's
+      ('mn_dch_right', 4, 8), ('mn_sideboard', 5, 7), ('hb_rope', 4, 6), ('hb_barrel2', 7, 6),
+      # luggage
+      ('mn_trunk', 4, 13), ('mn_hatboxes', 5, 13), ('mn_trunk', 5, 14), ('hb_washline', 8, 9), ('hb_boxes', 11, 13), ('wr_sacks', 4, 14), ('mn_trunk_open', 12, 14),
+      # forward: the front room
+      ('mn_rugG_nw', 19, 10), ('mn_rugG_n', 20, 10), ('mn_rugG_n', 21, 10), ('mn_rugG_ne', 22, 10), ('mn_rugG_sw', 19, 11), ('mn_rugG_s', 20, 11), ('mn_rugG_s', 21, 11), ('mn_rugG_se', 22, 11),
+      ('mn_sofa', 20, 9), ('mn_books', 18, 9), ('mn_candelabra', 22, 8), ('mn_table_s', 22, 11), ('mn_chairR_left', 23, 10), ('lm_plant', 18, 11), ('mn_orchid', 20, 12),
+      # the rest of it
+      ('hb_rope', 27, 12), ('pf_logbench', 26, 6), ('hb_barrel2', 29, 13), ('lm_viewer', 29, 8), ('hb_bollard0', 28, 14)]
+L = h.life
+L('SNUBBULL', 20, 10, 'stands', [(21, 10)], face='down', why="is on its own rug, in front of its own sofa, and doesn't see what the fuss is about")
+L('LAPRAS', 6, 2, 'swims', [(18, 2)], face='right', why='keeps up, for the company')
+L('WINGULL', 26, 20, 'flies', [(33, 12)], face='right', why="has followed the chowder since Hollowmere")
+if __name__ == '__main__': h.paint(); print(h.picture(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1), h.bad, h.deep)

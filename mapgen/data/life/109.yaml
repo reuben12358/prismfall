@@ -1,3 +1,4 @@
 # Who lives on map 109.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
-- {who: LAPRAS, at: [7, 3], does: swims, path: [[17, 3]], face: right, shy: 3, why: "alongside.  They like the company.  This one's come every crossing for thirty-one years"}
-- {who: WINGULL, at: [2, 15], does: flies, path: [[1, 11], [2, 17], [6, 19], [2, 15]], face: right, shy: 3, why: "after the galley slops"}
+- {who: SNUBBULL, at: [20, 10], does: stands, path: [[21, 10]], face: down, shy: 3, why: "is on its own rug, in front of its own sofa, and doesn't see what the fuss is about"}
+- {who: LAPRAS, at: [6, 2], does: swims, path: [[18, 2]], face: right, shy: 3, why: "keeps up, for the company"}
+- {who: WINGULL, at: [26, 20], does: flies, path: [[33, 12]], face: right, shy: 3, why: "has followed the chowder since Hollowmere"}

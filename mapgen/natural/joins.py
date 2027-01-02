@@ -17,7 +17,9 @@ if __name__ == '__main__':
     n = 0
     for name in names:
         if name.endswith('.py'): sys.path.insert(0, os.path.dirname(os.path.abspath(name))); name = os.path.basename(name)[:-3]      # a draft: the file you name, not the one that's in the game
-        h = importlib.import_module(name).h; road = h.c == '_'
+        h = importlib.import_module(name).h
+        if not hasattr(h, 'c'): continue                                                          # a room: no roads in it
+        road = h.c == '_'
         for x, y, w, k, *_ in h.flights:
             for side, r in (('above', y - 1), ('below', y + k)):
                 if not 0 <= r < h.H: continue

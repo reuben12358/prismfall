@@ -79,6 +79,7 @@ SHEETS = {
     'sn': ('ee_sirmalo_hgss/sheets/NatureRMXP.png', 2, ((255, 245, 104), (240, 91, 161)), 'HeartGold and SoulSilver, SirMalo'),
     'su': ('ee_sirmalo_hgss/sheets/UrbanRMXP.png', 2, ((255, 245, 104), (240, 91, 161)), 'HeartGold and SoulSilver, SirMalo'),
     'tc': ('da_terriblejared/Campground And Bug Catching Contest Tiles.png', 2, (), 'TerribleJared'),
+    'tb': ('da_terriblejared/Big Boats_ Small Boats_ Ferry_ Yacht_ and more.png', 2, (), 'TerribleJared'),
     'tm': ('da_terriblejared/Machines and Power Plant Stuff.png', 2, (), 'TerribleJared'),
     'tr': ('da_terriblejared/Ruin Maniac Stuff.png', 2, (), 'TerribleJared'),
     'ts': ('da_terriblejared/Stantler Sleighs and Some Snowy Stuff.png', 2, (), 'TerribleJared'),
