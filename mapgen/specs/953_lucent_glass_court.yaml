@@ -508,7 +508,7 @@ events:
           - through_off
           wait: true
       - {script: 'pbSEPlay("Anim/Water3", 100, 60)'}
-      - {script: 'pfm_tone(-96, -84, -40, 70, 20)'}
+      - {script: 'pfm_tone(-60, -50, -16, 50, 20)'}
       - {script: Prismfall.checkpoint}
       - {script: 'pfm_set(:ch13_court, 5)'}
       - {script: pfm_fade_out(20)}

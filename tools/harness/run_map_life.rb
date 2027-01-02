@@ -90,7 +90,9 @@ end
 def them; $game_map.events.values.select { |e| e.pf_life }; end
 def one(does, n = 0); them.select { |e| e.pf_life[:does] == does }[n]; end
 def gone?(e); e.instance_variable_get(:@erased) ? true : false; end
-def ground?(e, x, y); e.pf_life[:does] == :swims ? $game_map.terrain_tag(x, y).can_surf_freely : $game_map.playerPassable?(x, y, 2) || $game_map.playerPassable?(x, y, 4); end
+# (one that's `held` is only half there, and may be seen in a pool: The pool in 858 shows each of them what they'll be)
+def ground?(e, x, y); return true if e.pf_life[:does] == :held && $game_map.terrain_tag(x, y).can_surf
+  e.pf_life[:does] == :swims ? $game_map.terrain_tag(x, y).can_surf_freely : $game_map.playerPassable?(x, y, 2) || $game_map.playerPassable?(x, y, 4); end
 # Squares beside it that you could stand on: [x, y, the way from there to it]
 def sides(e)
   [[0, 1, 8], [0, -1, 2], [1, 0, 4], [-1, 0, 6]].map { |dx, dy, d| [e.x + dx, e.y + dy, d] }

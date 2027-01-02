@@ -474,7 +474,7 @@ def build_954():
     head = {
         'id': 954, 'name': 'Lucent Athenaeum - Court Undercroft', 'parent': 953, 'bgm': 'Mood - Tension',
         'field': 'MINDSCAPE', 'map_audio': {'bgm': 'Mood - Tension', 'bgs': 'Glassfall Bleed', 'bgs_volume': 50, 'rain': False},
-        'tone': [-96, -84, -40, 70],
+        'tone': [-60, -50, -16, 50],
         'metadata': {'Name': 'Lucent', 'MapPosition': LUCENT_POS, 'BattleBack': 'cave1'},
         'biome': 'interior', '_file': '954_lucent_court_undercroft.yaml',
     }

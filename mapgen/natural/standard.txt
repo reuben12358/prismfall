@@ -439,3 +439,17 @@
 318 Whalebone Keep - Ice Vault Depths
 544 Brinecut Mine 1F
 545 Brinecut Mine B1F
+206 Elector's Palace - Hall of Audience
+207 Elector's Palace - Mural Gallery
+344 Lucent Athenaeum - Great Reading Hall
+345 Lucent Athenaeum - Sealed Stacks
+348 Palace of Glass - Hall of Mirrors
+349 Palace of Glass - Veiled Throne  open=32 the floor in front of the glass is bare on purpose: you're meant to cross it with everybody looking, and the last fight's on it
+355 Palace of Glass - Undercroft of Echoes
+383 Vane Hall
+606 Temple of the Noon Sun
+625 Ossuary of Dunes - Script Vault
+923 Skaldfast - Great Hall
+941 Elector's Palace - Shelf Archive
+953 Lucent Athenaeum - The Glass Court
+954 Lucent Athenaeum - Court Undercroft

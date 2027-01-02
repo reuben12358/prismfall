@@ -1,0 +1,7 @@
+# Who lives on map 355.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DUSCLOPS, at: [21, 26], does: flies, path: [[21, 26]], face: down, shy: 3, why: "gives you a ticket for your coat.  It's very particular that you keep the ticket"}
+- {who: GREAVARD, at: [9, 11], does: stands, path: [], face: up, shy: 3, why: "is waiting for him.  It's been a good dog since 281"}
+- {who: YAMASK, at: [19, 9], does: flies, path: [[19, 9]], face: left, shy: 3, why: "carries a face about, and has come to see if it's anybody's"}
+- {who: MISDREAVUS, at: [20, 14], does: flies, path: [[20, 14]], face: left, shy: 3, why: "does the voices.  It doesn't know who they are, it only says what the water says"}
+- {who: LITWICK, at: [28, 15], does: stands, path: [], face: up, shy: 3, why: "was lit by somebody who said he'd be five minutes, and it hasn't burned down, and it hasn't gone to look"}
+- {who: DUSKULL, at: [23, 21], does: flies, path: [[23, 21]], face: left, shy: 3, why: "tries them on when there's nobody here"}

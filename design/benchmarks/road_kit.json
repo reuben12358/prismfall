@@ -3161,7 +3161,7 @@
           "ROCKGEM": 2,
           "ROCKYHELMET": 1,
           "SAFETYGOGGLES": 1,
-          "SHARPBEAK": 2,
+          "SHARPBEAK": 3,
           "SHARPEDONITE": 2,
           "SILKSCARF": 7,
           "SILVERPOWDER": 3,
@@ -3504,7 +3504,7 @@
           "ROCKGEM": 2,
           "ROCKYHELMET": 1,
           "SAFETYGOGGLES": 1,
-          "SHARPBEAK": 2,
+          "SHARPBEAK": 3,
           "SHARPEDONITE": 2,
           "SILKSCARF": 7,
           "SILVERPOWDER": 3,
@@ -3873,7 +3873,7 @@
           "ROCKGEM": 2,
           "ROCKYHELMET": 99,
           "SAFETYGOGGLES": 99,
-          "SHARPBEAK": 2,
+          "SHARPBEAK": 3,
           "SHARPEDONITE": 2,
           "SILKSCARF": 7,
           "SILVERPOWDER": 3,
@@ -4267,7 +4267,7 @@
           "ROCKGEM": 2,
           "ROCKYHELMET": 99,
           "SAFETYGOGGLES": 99,
-          "SHARPBEAK": 2,
+          "SHARPBEAK": 3,
           "SHARPEDONITE": 2,
           "SILKSCARF": 7,
           "SILVERPOWDER": 3,
@@ -5513,7 +5513,7 @@
       "id": "SUPERPOTION",
       "n": 1,
       "road": false,
-      "where": "156 Saltmere Tidal Sea-Cave Fernhole (item ball)",
+      "where": "156 The Night Landing (item ball)",
       "gym": false
     },
     {
@@ -5522,7 +5522,7 @@
       "id": "SUPERPOTION",
       "n": 1,
       "road": false,
-      "where": "157 Saltmere Sea-Cave Fernhole (item ball)",
+      "where": "157 The Nodding Bed (item ball)",
       "gym": false
     },
     {
@@ -5531,7 +5531,7 @@
       "id": "MENTALHERB",
       "n": 1,
       "road": false,
-      "where": "157 Saltmere Sea-Cave Fernhole (item ball)",
+      "where": "157 The Nodding Bed (item ball)",
       "gym": false
     },
     {
@@ -8924,7 +8924,7 @@
       "id": "SILVERPOWDER",
       "n": 1,
       "road": false,
-      "where": "515 Gossamer Wood Grotto (item ball)",
+      "where": "515 The Count (item ball)",
       "gym": false
     },
     {
@@ -8933,7 +8933,7 @@
       "id": "SUPERPOTION",
       "n": 1,
       "road": false,
-      "where": "517 Windfall Row Hollow (item ball)",
+      "where": "517 The Long Larder (item ball)",
       "gym": false
     },
     {
@@ -8942,7 +8942,7 @@
       "id": "DRAGONFANG",
       "n": 1,
       "road": false,
-      "where": "517 Windfall Row Hollow (item ball)",
+      "where": "517 The Long Larder (item ball)",
       "gym": false
     },
     {
@@ -8951,7 +8951,7 @@
       "id": "SUPERPOTION",
       "n": 1,
       "road": false,
-      "where": "518 Ferrymen's Mile Grotto (item ball)",
+      "where": "518 Under the Old Well (item ball)",
       "gym": false
     },
     {
@@ -8960,7 +8960,7 @@
       "id": "SUPERPOTION",
       "n": 1,
       "road": false,
-      "where": "519 Windfall Row Burrow (item ball)",
+      "where": "519 The Barrel Organ (item ball)",
       "gym": false
     },
     {
@@ -8969,7 +8969,7 @@
       "id": "MYSTICWATER",
       "n": 1,
       "road": false,
-      "where": "519 Windfall Row Burrow (item ball)",
+      "where": "519 The Barrel Organ (item ball)",
       "gym": false
     },
     {
@@ -9285,7 +9285,7 @@
       "id": "SUPERPOTION",
       "n": 1,
       "road": false,
-      "where": "532 Marram Down Rootway (item ball)",
+      "where": "532 The Carters' Ovens (item ball)",
       "gym": false
     },
     {
@@ -9294,7 +9294,7 @@
       "id": "SUPERPOTION",
       "n": 1,
       "road": false,
-      "where": "533 Lacecliff Walk Rootway (item ball)",
+      "where": "533 The Last Word (item ball)",
       "gym": false
     },
     {
@@ -9303,7 +9303,7 @@
       "id": "DRAGONFANG",
       "n": 1,
       "road": false,
-      "where": "533 Lacecliff Walk Rootway (item ball)",
+      "where": "533 The Last Word (item ball)",
       "gym": false
     },
     {
@@ -9312,7 +9312,7 @@
       "id": "SUPERPOTION",
       "n": 1,
       "road": false,
-      "where": "534 Marram Down Hollow (item ball)",
+      "where": "534 The Understudies (item ball)",
       "gym": false
     },
     {
@@ -9321,7 +9321,7 @@
       "id": "WHITEHERB",
       "n": 1,
       "road": false,
-      "where": "536 Grey Saltings Den (item ball)",
+      "where": "536 Twice a Day (item ball)",
       "gym": false
     },
     {
@@ -9330,7 +9330,7 @@
       "id": "POWERHERB",
       "n": 1,
       "road": false,
-      "where": "537 Thistledown Lea Hollow (item ball)",
+      "where": "537 The Lodgers (item ball)",
       "gym": false
     },
     {
@@ -9339,7 +9339,7 @@
       "id": "DRAGONFANG",
       "n": 1,
       "road": false,
-      "where": "538 Grey Saltings Rootway (item ball)",
+      "where": "538 No Swimming (item ball)",
       "gym": false
     },
     {
@@ -9348,7 +9348,7 @@
       "id": "SOFTSAND",
       "n": 1,
       "road": false,
-      "where": "539 Thistledown Lea Burrow (item ball)",
+      "where": "539 The Feather Bed (item ball)",
       "gym": false
     },
     {
@@ -9420,7 +9420,7 @@
       "id": "MIRACLESEED",
       "n": 1,
       "road": false,
-      "where": "543 Thistledown Manor Fernhole (item ball)",
+      "where": "543 Until the Curtain Call (item ball)",
       "gym": false
     },
     {
@@ -9494,7 +9494,7 @@
       "id": "MAGNET",
       "n": 1,
       "road": false,
-      "where": "550 Brinecut Mine Grotto (item ball)",
+      "where": "550 The Mule Way (item ball)",
       "gym": false
     },
     {
@@ -9503,7 +9503,7 @@
       "id": "SILVERPOWDER",
       "n": 1,
       "road": false,
-      "where": "551 Dyers' Ford Burrow (item ball)",
+      "where": "551 Out of the Sun (item ball)",
       "gym": false
     },
     {
@@ -9566,7 +9566,7 @@
       "id": "POISONBARB",
       "n": 1,
       "road": false,
-      "where": "558 Gullcry Caves Ice Hole (item ball)",
+      "where": "558 The Standing Wave (item ball)",
       "gym": false
     },
     {
@@ -9575,7 +9575,7 @@
       "id": "SOFTSAND",
       "n": 1,
       "road": false,
-      "where": "559 Rimewood Burrow (item ball)",
+      "where": "559 The Live Root (item ball)",
       "gym": false
     },
     {
@@ -9809,7 +9809,7 @@
       "id": "SOFTSAND",
       "n": 1,
       "road": false,
-      "where": "567 Gullcry Caves Icefall (item ball)",
+      "where": "567 Gullcry Icefall (item ball)",
       "gym": false
     },
     {
@@ -10258,7 +10258,7 @@
       "id": "MIRACLESEED",
       "n": 1,
       "road": false,
-      "where": "586 Rimewood Path Burrow (item ball)",
+      "where": "586 The Last Autumn (item ball)",
       "gym": false
     },
     {
@@ -10267,7 +10267,7 @@
       "id": "METALCOAT",
       "n": 1,
       "road": false,
-      "where": "587 Icefall Locks Burrow (item ball)",
+      "where": "587 The Missing Yard (item ball)",
       "gym": false
     },
     {
@@ -10285,7 +10285,7 @@
       "id": "POWERHERB",
       "n": 1,
       "road": false,
-      "where": "589 Reedholms Drift Hollow (item ball)",
+      "where": "589 The Long Slide (item ball)",
       "gym": false
     },
     {
@@ -10402,7 +10402,7 @@
       "id": "SILVERPOWDER",
       "n": 1,
       "road": false,
-      "where": "597 Arc-Lamp Mile Den (item ball)",
+      "where": "597 Forty Seven (item ball)",
       "gym": false
     },
     {
@@ -10411,7 +10411,7 @@
       "id": "NEVERMELTICE",
       "n": 1,
       "road": false,
-      "where": "598 Sluiceworks Turbine Hall Burrow (item ball)",
+      "where": "598 The Strongroom (item ball)",
       "gym": false
     },
     {
@@ -10564,7 +10564,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "609 Rib Road Dune Grotto (item ball)",
+      "where": "609 The Dry Lantern (item ball)",
       "gym": false
     },
     {
@@ -10636,7 +10636,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "614 Static Tunnels Rootway (item ball)",
+      "where": "614 Big Sister (item ball)",
       "gym": false
     },
     {
@@ -10645,7 +10645,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "615 Static Tunnels Grotto (item ball)",
+      "where": "615 First Class (item ball)",
       "gym": false
     },
     {
@@ -10654,7 +10654,7 @@
       "id": "MAGNET",
       "n": 1,
       "road": false,
-      "where": "615 Static Tunnels Grotto (item ball)",
+      "where": "615 First Class (item ball)",
       "gym": false
     },
     {
@@ -10663,7 +10663,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "616 Brass Dunes Rootway (item ball)",
+      "where": "616 Lost Property (item ball)",
       "gym": false
     },
     {
@@ -10672,7 +10672,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "617 Rib Road Sunken Cellar (item ball)",
+      "where": "617 The Gizzard (item ball)",
       "gym": false
     },
     {
@@ -10681,7 +10681,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "618 Static Tunnels Den (item ball)",
+      "where": "618 The Turntable (item ball)",
       "gym": false
     },
     {
@@ -10690,7 +10690,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "619 Static Tunnels Hollow (item ball)",
+      "where": "619 The Sandglass (item ball)",
       "gym": false
     },
     {
@@ -10699,7 +10699,7 @@
       "id": "SILVERPOWDER",
       "n": 1,
       "road": false,
-      "where": "619 Static Tunnels Hollow (item ball)",
+      "where": "619 The Sandglass (item ball)",
       "gym": false
     },
     {
@@ -10798,7 +10798,7 @@
       "id": "MENTALHERB",
       "n": 1,
       "road": false,
-      "where": "626 Ossuary of Dunes Glyph Hollow (item ball)",
+      "where": "626 The Spoiled Letters (item ball)",
       "gym": false
     },
     {
@@ -10807,7 +10807,7 @@
       "id": "POISONBARB",
       "n": 1,
       "road": false,
-      "where": "629 Leach Canyons Rootway (item ball)",
+      "where": "629 The Paintbox (item ball)",
       "gym": false
     },
     {
@@ -10942,7 +10942,7 @@
       "id": "HARDSTONE",
       "n": 1,
       "road": false,
-      "where": "637 Marrow Road Sand Den (item ball)",
+      "where": "637 Moving Day (item ball)",
       "gym": false
     },
     {
@@ -10951,7 +10951,7 @@
       "id": "DRAGONFANG",
       "n": 1,
       "road": false,
-      "where": "638 Leach Canyons Fernhole (item ball)",
+      "where": "638 The Clay Company (item ball)",
       "gym": false
     },
     {
@@ -10960,7 +10960,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "639 Leechman's Walk Sump (item ball)",
+      "where": "639 The Cutters' Sump (item ball)",
       "gym": false
     },
     {
@@ -11059,7 +11059,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "642 Lake Sallow Burrow (item ball)",
+      "where": "642 Stand Well Back (item ball)",
       "gym": false
     },
     {
@@ -11068,7 +11068,7 @@
       "id": "SHARPBEAK",
       "n": 1,
       "road": false,
-      "where": "642 Lake Sallow Burrow (item ball)",
+      "where": "642 Stand Well Back (item ball)",
       "gym": false
     },
     {
@@ -11077,7 +11077,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "643 Miasma Caverns Soot Cellar (item ball)",
+      "where": "643 The Soot Cellar (item ball)",
       "gym": false
     },
     {
@@ -11158,7 +11158,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "646 Miasma Caverns Rust Hollow (item ball)",
+      "where": "646 Wipe Your Feet (item ball)",
       "gym": false
     },
     {
@@ -11167,7 +11167,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "647 Lake Sallow Den (item ball)",
+      "where": "647 The Ferry's In (item ball)",
       "gym": false
     },
     {
@@ -11176,7 +11176,7 @@
       "id": "WIDELENS",
       "n": 1,
       "road": false,
-      "where": "647 Lake Sallow Den (item ball)",
+      "where": "647 The Ferry's In (item ball)",
       "gym": false
     },
     {
@@ -11203,7 +11203,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "649 Miasma Caverns Sump (item ball)",
+      "where": "649 The Swallet (item ball)",
       "gym": false
     },
     {
@@ -11212,7 +11212,7 @@
       "id": "HARDSTONE",
       "n": 1,
       "road": false,
-      "where": "649 Miasma Caverns Sump (item ball)",
+      "where": "649 The Swallet (item ball)",
       "gym": false
     },
     {
@@ -11284,7 +11284,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "653 Leechman's Walk Rat Run (item ball)",
+      "where": "653 The Coil (item ball)",
       "gym": false
     },
     {
@@ -11293,7 +11293,7 @@
       "id": "SOFTSAND",
       "n": 1,
       "road": false,
-      "where": "653 Leechman's Walk Rat Run (item ball)",
+      "where": "653 The Coil (item ball)",
       "gym": false
     },
     {
@@ -11302,7 +11302,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "654 Miasma Caverns Gutter Hole (item ball)",
+      "where": "654 Best in Show (item ball)",
       "gym": false
     },
     {
@@ -11311,7 +11311,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "655 Lake Sallow Grotto (item ball)",
+      "where": "655 Wants Salt (item ball)",
       "gym": false
     },
     {
@@ -11320,7 +11320,7 @@
       "id": "TWISTEDSPOON",
       "n": 1,
       "road": false,
-      "where": "655 Lake Sallow Grotto (item ball)",
+      "where": "655 Wants Salt (item ball)",
       "gym": false
     },
     {
@@ -11329,7 +11329,7 @@
       "id": "SILVERPOWDER",
       "n": 1,
       "road": false,
-      "where": "656 Ironway Grotto (item ball)",
+      "where": "656 After You (item ball)",
       "gym": false
     },
     {
@@ -11356,7 +11356,7 @@
       "id": "METALCOAT",
       "n": 1,
       "road": false,
-      "where": "659 Cinderhorn Ember Den (item ball)",
+      "where": "659 The Airing Cupboard (item ball)",
       "gym": false
     },
     {
@@ -11635,7 +11635,7 @@
       "id": "BLACKBELT",
       "n": 1,
       "road": false,
-      "where": "674 Cinderglass Barrens Dune Grotto (item ball)",
+      "where": "674 Window Seats (item ball)",
       "gym": false
     },
     {
@@ -11644,7 +11644,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "677 Royal Chase Rootway (item ball)",
+      "where": "677 The Lick (item ball)",
       "gym": false
     },
     {
@@ -11653,7 +11653,7 @@
       "id": "METALCOAT",
       "n": 1,
       "road": false,
-      "where": "677 Royal Chase Rootway (item ball)",
+      "where": "677 The Lick (item ball)",
       "gym": false
     },
     {
@@ -11662,7 +11662,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "678 Prism Falls Hollow (item ball)",
+      "where": "678 Where It Comes Down (item ball)",
       "gym": false
     },
     {
@@ -11671,7 +11671,7 @@
       "id": "HARDSTONE",
       "n": 1,
       "road": false,
-      "where": "678 Prism Falls Hollow (item ball)",
+      "where": "678 Where It Comes Down (item ball)",
       "gym": false
     },
     {
@@ -11680,7 +11680,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "679 Rootdeep Hollow (item ball)",
+      "where": "679 Best of Three (item ball)",
       "gym": false
     },
     {
@@ -11797,7 +11797,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "683 Grudgestone Quarry Drain Den (item ball)",
+      "where": "683 Made Up (item ball)",
       "gym": false
     },
     {
@@ -11806,7 +11806,7 @@
       "id": "BLACKGLASSES",
       "n": 1,
       "road": false,
-      "where": "683 Grudgestone Quarry Drain Den (item ball)",
+      "where": "683 Made Up (item ball)",
       "gym": false
     },
     {
@@ -11887,7 +11887,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "686 Grudgestone Quarry Sump (item ball)",
+      "where": "686 The Loser's Bench (item ball)",
       "gym": false
     },
     {
@@ -11896,7 +11896,7 @@
       "id": "MIRACLESEED",
       "n": 1,
       "road": false,
-      "where": "686 Grudgestone Quarry Sump (item ball)",
+      "where": "686 The Loser's Bench (item ball)",
       "gym": false
     },
     {
@@ -11905,7 +11905,7 @@
       "id": "HEARTSCALE",
       "n": 1,
       "road": false,
-      "where": "687 Grudgestone Quarry Rat Run (item ball)",
+      "where": "687 The Big One (item ball)",
       "gym": false
     },
     {
@@ -12013,7 +12013,7 @@
       "id": "POWERHERB",
       "n": 1,
       "road": false,
-      "where": "695 Hart's Run Burrow (item ball)",
+      "where": "695 Second Sitting (item ball)",
       "gym": false
     },
     {
@@ -12022,7 +12022,7 @@
       "id": "WHITEHERB",
       "n": 1,
       "road": false,
-      "where": "696 Hoarwood Rootway (item ball)",
+      "where": "696 The King's Ices (item ball)",
       "gym": false
     },
     {
@@ -12175,7 +12175,7 @@
       "id": "POISONBARB",
       "n": 1,
       "road": false,
-      "where": "702 Hart's Run Fernhole (item ball)",
+      "where": "702 The Hind (item ball)",
       "gym": false
     },
     {
@@ -12328,7 +12328,7 @@
       "id": "METALCOAT",
       "n": 1,
       "road": false,
-      "where": "709 Frostfang Pass Drift Hollow (item ball)",
+      "where": "709 Top Step (item ball)",
       "gym": false
     },
     {
@@ -12382,7 +12382,7 @@
       "id": "MENTALHERB",
       "n": 1,
       "road": false,
-      "where": "713 Frostfang Pass Rime Grotto (item ball)",
+      "where": "713 The Ballroom (item ball)",
       "gym": false
     },
     {
@@ -12391,7 +12391,7 @@
       "id": "MENTALHERB",
       "n": 1,
       "road": false,
-      "where": "714 Frostfang Pass Frost Den (item ball)",
+      "where": "714 The Whistle (item ball)",
       "gym": false
     },
     {
@@ -12400,7 +12400,7 @@
       "id": "SILKSCARF",
       "n": 1,
       "road": false,
-      "where": "719 Yesterday's Road Dusk Hole (item ball)",
+      "where": "719 Back Shortly (item ball)",
       "gym": false
     },
     {
@@ -12643,7 +12643,7 @@
       "id": "NEVERMELTICE",
       "n": 1,
       "road": false,
-      "where": "736 Stormwatch Spire Cable Cut (item ball)",
+      "where": "736 Number Please (item ball)",
       "gym": false
     },
     {
@@ -12652,7 +12652,7 @@
       "id": "POWERHERB",
       "n": 1,
       "road": false,
-      "where": "737 Wired Wood Hollow (item ball)",
+      "where": "737 Spring Bulbs (item ball)",
       "gym": false
     },
     {
@@ -12661,7 +12661,7 @@
       "id": "HARDSTONE",
       "n": 1,
       "road": false,
-      "where": "738 Conductors' Causeway Spark Hollow (item ball)",
+      "where": "738 What Holds It Up (item ball)",
       "gym": false
     },
     {
@@ -12670,7 +12670,7 @@
       "id": "METALCOAT",
       "n": 1,
       "road": false,
-      "where": "739 Antumbra Threshold Grotto (item ball)",
+      "where": "739 Fair Exchange (item ball)",
       "gym": false
     },
     {
@@ -12796,7 +12796,7 @@
       "id": "BLACKBELT",
       "n": 1,
       "road": false,
-      "where": "747 Stormwatch Spire Bolt Hole (item ball)",
+      "where": "747 The Bolt Hole (item ball)",
       "gym": false
     },
     {
@@ -12985,7 +12985,7 @@
       "id": "METALCOAT",
       "n": 1,
       "road": false,
-      "where": "758 Obsidian Barrows Dune Grotto (item ball)",
+      "where": "758 The Other Half (item ball)",
       "gym": false
     },
     {
@@ -13057,7 +13057,7 @@
       "id": "METALCOAT",
       "n": 1,
       "road": false,
-      "where": "767 Geode Hollow Sunken Cellar (item ball)",
+      "where": "767 A Good Year (item ball)",
       "gym": false
     },
     {
@@ -13093,7 +13093,7 @@
       "id": "SILKSCARF",
       "n": 1,
       "road": false,
-      "where": "769 Geode Hollow Dune Grotto (item ball)",
+      "where": "769 Out of Reach (item ball)",
       "gym": false
     },
     {
@@ -13174,7 +13174,7 @@
       "id": "MAGNET",
       "n": 1,
       "road": false,
-      "where": "774 Hindmoor Shade Grotto (item ball)",
+      "where": "774 The Stone's Foot (item ball)",
       "gym": false
     },
     {
@@ -13183,7 +13183,7 @@
       "id": "CHARCOAL",
       "n": 1,
       "road": false,
-      "where": "775 Duneholt Undersands Tomb Cut (item ball)",
+      "where": "775 Where Were We (item ball)",
       "gym": false
     },
     {
@@ -13192,7 +13192,7 @@
       "id": "POISONBARB",
       "n": 1,
       "road": false,
-      "where": "776 Jawbone Ridge Tomb Cut (item ball)",
+      "where": "776 Open Wide (item ball)",
       "gym": false
     },
     {
@@ -13201,7 +13201,7 @@
       "id": "POISONBARB",
       "n": 1,
       "road": false,
-      "where": "777 Darkglass Mine Tomb Cut (item ball)",
+      "where": "777 No Naked Lights (item ball)",
       "gym": false
     },
     {
@@ -13210,7 +13210,7 @@
       "id": "MIRACLESEED",
       "n": 1,
       "road": false,
-      "where": "778 Hindmoor Mirror Den (item ball)",
+      "where": "778 The Skylight (item ball)",
       "gym": false
     },
     {
@@ -13300,7 +13300,7 @@
       "id": "POWERHERB",
       "n": 1,
       "road": false,
-      "where": "782 Hindmoor Veil Hollow (item ball)",
+      "where": "782 Veil Hollow (item ball)",
       "gym": false
     },
     {
@@ -13381,7 +13381,7 @@
       "id": "WHITEHERB",
       "n": 1,
       "road": false,
-      "where": "787 Duneholt Undersands Sand Den (item ball)",
+      "where": "787 Pending (item ball)",
       "gym": false
     },
     {
@@ -13399,7 +13399,7 @@
       "id": "MYSTICWATER",
       "n": 1,
       "road": false,
-      "where": "789 Darkglass Mine Bone Hole (item ball)",
+      "where": "789 Crocodile Tears (item ball)",
       "gym": false
     },
     {
@@ -13426,7 +13426,7 @@
       "id": "POWERHERB",
       "n": 1,
       "road": false,
-      "where": "792 Darkglass Mine Sand Den (item ball)",
+      "where": "792 One More (item ball)",
       "gym": false
     },
     {
@@ -13435,7 +13435,7 @@
       "id": "SOFTSAND",
       "n": 1,
       "road": false,
-      "where": "794 Duneholt Undersands Glyph Hollow (item ball)",
+      "where": "794 The Bottom Line (item ball)",
       "gym": false
     },
     {
@@ -13444,7 +13444,7 @@
       "id": "POWERHERB",
       "n": 1,
       "road": false,
-      "where": "795 Darkglass Mine Glyph Hollow (item ball)",
+      "where": "795 Breakages (item ball)",
       "gym": false
     },
     {
@@ -13453,7 +13453,7 @@
       "id": "SPELLTAG",
       "n": 1,
       "road": false,
-      "where": "796 Hindmoor Gloam Cut (item ball)",
+      "where": "796 The Shepherd's Howff (item ball)",
       "gym": false
     },
     {
@@ -13462,7 +13462,7 @@
       "id": "DRAGONFANG",
       "n": 1,
       "road": false,
-      "where": "797 Darkglass Mine Bone Hole 2 (item ball)",
+      "where": "797 Five Opinions (item ball)",
       "gym": false
     },
     {
@@ -13471,7 +13471,7 @@
       "id": "MAGNET",
       "n": 1,
       "road": false,
-      "where": "798 Jawbone Ridge Dune Grotto (item ball)",
+      "where": "798 Tools Down (item ball)",
       "gym": false
     },
     {
@@ -13543,7 +13543,7 @@
       "id": "NEVERMELTICE",
       "n": 1,
       "road": false,
-      "where": "803 Hindmoor Dusk Hole (item ball)",
+      "where": "803 The Waiting House (item ball)",
       "gym": false
     },
     {
@@ -13615,7 +13615,7 @@
       "id": "MENTALHERB",
       "n": 1,
       "road": false,
-      "where": "807 Darkglass Mine Glyph Hollow 2 (item ball)",
+      "where": "807 One Flower (item ball)",
       "gym": false
     },
     {
@@ -13642,7 +13642,7 @@
       "id": "TWISTEDSPOON",
       "n": 1,
       "road": false,
-      "where": "809 Jawbone Ridge Sunken Cellar (item ball)",
+      "where": "809 The Pip (item ball)",
       "gym": false
     },
     {
@@ -13732,7 +13732,7 @@
       "id": "SOFTSAND",
       "n": 1,
       "road": false,
-      "where": "812 Duneholt Undersands Dune Grotto (item ball)",
+      "where": "812 Breakfast for One (item ball)",
       "gym": false
     },
     {
@@ -13741,7 +13741,7 @@
       "id": "SILVERPOWDER",
       "n": 1,
       "road": false,
-      "where": "816 Giratina's Reverse Dusk Hole (item ball)",
+      "where": "816 How Many Does It Take (item ball)",
       "gym": false
     },
     {
@@ -13750,7 +13750,7 @@
       "id": "WHITEHERB",
       "n": 1,
       "road": false,
-      "where": "819 Barrow of the Wardens Shade Grotto (item ball)",
+      "where": "819 The Tide Stair (item ball)",
       "gym": false
     },
     {
@@ -13957,7 +13957,7 @@
       "id": "MIRACLESEED",
       "n": 1,
       "road": false,
-      "where": "827 Giratina's Reverse Shade Grotto (item ball)",
+      "where": "827 Feeling Sleepy (item ball)",
       "gym": false
     },
     {
@@ -13984,7 +13984,7 @@
       "id": "MAGNET",
       "n": 1,
       "road": false,
-      "where": "829 Slag Mesa Grotto (item ball)",
+      "where": "829 Mind the Fire (item ball)",
       "gym": false
     },
     {
@@ -14056,7 +14056,7 @@
       "id": "TWISTEDSPOON",
       "n": 1,
       "road": false,
-      "where": "833 Barrow Sanctum Gloam Cut (item ball)",
+      "where": "833 Many Happy Returns (item ball)",
       "gym": false
     },
     {
@@ -14065,7 +14065,7 @@
       "id": "WHITEHERB",
       "n": 1,
       "road": false,
-      "where": "834 Barrow of the Wardens Mirror Den (item ball)",
+      "where": "834 The Third Ship (item ball)",
       "gym": false
     },
     {
@@ -14074,7 +14074,7 @@
       "id": "SHARPBEAK",
       "n": 1,
       "road": false,
-      "where": "835 Noonless Road Shade Grotto (item ball)",
+      "where": "835 It's Only Me (item ball)",
       "gym": false
     },
     {
@@ -14083,7 +14083,7 @@
       "id": "SILVERPOWDER",
       "n": 1,
       "road": false,
-      "where": "836 Giratina's Reverse Gloam Cut (item ball)",
+      "where": "836 The Deep End (item ball)",
       "gym": false
     },
     {
@@ -14110,7 +14110,7 @@
       "id": "DRAGONFANG",
       "n": 1,
       "road": false,
-      "where": "839 Barrow Sanctum Wraith Den (item ball)",
+      "where": "839 The Last Piece (item ball)",
       "gym": false
     },
     {
@@ -14218,7 +14218,7 @@
       "id": "CHARCOAL",
       "n": 1,
       "road": false,
-      "where": "846 Giratina's Reverse Wraith Den (item ball)",
+      "where": "846 Any Day Now (item ball)",
       "gym": false
     },
     {
@@ -14254,7 +14254,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "849 Lightless Deep Soot Cellar (item ball)",
+      "where": "849 The Scarecrows (item ball)",
       "gym": false
     },
     {
@@ -14317,7 +14317,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "853 Blindwater Fernhole (item ball)",
+      "where": "853 Growing Up (item ball)",
       "gym": false
     },
     {
@@ -14326,7 +14326,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "854 Gloamwood Verge Rootway (item ball)",
+      "where": "854 The Big Day (item ball)",
       "gym": false
     },
     {
@@ -14335,7 +14335,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "855 Lightless Deep Gutter Hole (item ball)",
+      "where": "855 Two Minds (item ball)",
       "gym": false
     },
     {
@@ -14344,7 +14344,7 @@
       "id": "DRAGONFANG",
       "n": 1,
       "road": false,
-      "where": "855 Lightless Deep Gutter Hole (item ball)",
+      "where": "855 Two Minds (item ball)",
       "gym": false
     },
     {
@@ -14353,7 +14353,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "856 Lightless Deep Drain Den (item ball)",
+      "where": "856 Company (item ball)",
       "gym": false
     },
     {
@@ -14362,7 +14362,7 @@
       "id": "SPELLTAG",
       "n": 1,
       "road": false,
-      "where": "856 Lightless Deep Drain Den (item ball)",
+      "where": "856 Company (item ball)",
       "gym": false
     },
     {
@@ -14371,7 +14371,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "857 Blindwater Burrow (item ball)",
+      "where": "857 Pick One (item ball)",
       "gym": false
     },
     {
@@ -14380,7 +14380,7 @@
       "id": "WHITEHERB",
       "n": 1,
       "road": false,
-      "where": "857 Blindwater Burrow (item ball)",
+      "where": "857 Pick One (item ball)",
       "gym": false
     },
     {
@@ -14389,7 +14389,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "858 Gloamwood Verge Fernhole (item ball)",
+      "where": "858 What You'll Be (item ball)",
       "gym": false
     },
     {
@@ -14398,7 +14398,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "859 Lightless Deep Rat Run (item ball)",
+      "where": "859 The Long Game (item ball)",
       "gym": false
     },
     {
@@ -14407,7 +14407,7 @@
       "id": "BLACKGLASSES",
       "n": 1,
       "road": false,
-      "where": "859 Lightless Deep Rat Run (item ball)",
+      "where": "859 The Long Game (item ball)",
       "gym": false
     },
     {
@@ -14488,7 +14488,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "862 Lightless Deep Sump (item ball)",
+      "where": "862 Ear to the Wall (item ball)",
       "gym": false
     },
     {
@@ -14497,7 +14497,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "863 Blindwater Grotto (item ball)",
+      "where": "863 The Lighthouse (item ball)",
       "gym": false
     },
     {
@@ -14506,7 +14506,7 @@
       "id": "BLACKBELT",
       "n": 1,
       "road": false,
-      "where": "863 Blindwater Grotto (item ball)",
+      "where": "863 The Lighthouse (item ball)",
       "gym": false
     },
     {
@@ -14587,7 +14587,7 @@
       "id": "MAXREVIVE",
       "n": 1,
       "road": false,
-      "where": "866 Gloamwood Verge Den (item ball)",
+      "where": "866 Quiet Please (item ball)",
       "gym": false
     },
     {
@@ -14596,7 +14596,7 @@
       "id": "NEVERMELTICE",
       "n": 1,
       "road": false,
-      "where": "866 Gloamwood Verge Den (item ball)",
+      "where": "866 Quiet Please (item ball)",
       "gym": false
     },
     {
@@ -14604,8 +14604,8 @@
       "kind": "heal",
       "id": "MAXREVIVE",
       "n": 1,
-      "road": false,
-      "where": "867 Lightless Deep Rust Hollow (item ball)",
+      "road": true,
+      "where": "867 Up There (item ball)",
       "gym": false
     },
     {
@@ -14613,8 +14613,8 @@
       "kind": "held",
       "id": "SHARPBEAK",
       "n": 1,
-      "road": false,
-      "where": "867 Lightless Deep Rust Hollow (item ball)",
+      "road": true,
+      "where": "867 Up There (item ball)",
       "gym": false
     },
     {
@@ -14641,7 +14641,7 @@
       "id": "PPUP",
       "n": 1,
       "road": false,
-      "where": "869 Wyrmscar Ash Hollow (item ball)",
+      "where": "869 How Far (item ball)",
       "gym": false
     },
     {
@@ -14650,7 +14650,7 @@
       "id": "POISONBARB",
       "n": 1,
       "road": false,
-      "where": "869 Wyrmscar Ash Hollow (item ball)",
+      "where": "869 How Far (item ball)",
       "gym": false
     },
     {
@@ -14830,7 +14830,7 @@
       "id": "PPUP",
       "n": 1,
       "road": false,
-      "where": "873 Thornwar Marches Hollow (item ball)",
+      "where": "873 Halfway (item ball)",
       "gym": false
     },
     {
@@ -14839,7 +14839,7 @@
       "id": "SOFTSAND",
       "n": 1,
       "road": false,
-      "where": "873 Thornwar Marches Hollow (item ball)",
+      "where": "873 Halfway (item ball)",
       "gym": false
     },
     {
@@ -14848,7 +14848,7 @@
       "id": "PPUP",
       "n": 1,
       "road": false,
-      "where": "874 Wyrmscar Rift Brand Den (item ball)",
+      "where": "874 Again Again (item ball)",
       "gym": false
     },
     {
@@ -14857,7 +14857,7 @@
       "id": "WIDELENS",
       "n": 1,
       "road": false,
-      "where": "874 Wyrmscar Rift Brand Den (item ball)",
+      "where": "874 Again Again (item ball)",
       "gym": false
     },
     {
@@ -14866,7 +14866,7 @@
       "id": "PPUP",
       "n": 1,
       "road": false,
-      "where": "875 Gloamwood Burrow (item ball)",
+      "where": "875 The Dancing Floor (item ball)",
       "gym": false
     },
     {
@@ -14875,7 +14875,7 @@
       "id": "TWISTEDSPOON",
       "n": 1,
       "road": false,
-      "where": "875 Gloamwood Burrow (item ball)",
+      "where": "875 The Dancing Floor (item ball)",
       "gym": false
     },
     {
@@ -14884,7 +14884,7 @@
       "id": "PPUP",
       "n": 1,
       "road": false,
-      "where": "876 Wyrmscar Rift Ember Den (item ball)",
+      "where": "876 Staring It Out (item ball)",
       "gym": false
     },
     {
@@ -14893,7 +14893,7 @@
       "id": "MIRACLESEED",
       "n": 1,
       "road": false,
-      "where": "876 Wyrmscar Rift Ember Den (item ball)",
+      "where": "876 Staring It Out (item ball)",
       "gym": false
     },
     {

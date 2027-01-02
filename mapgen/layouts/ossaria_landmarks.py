@@ -1550,7 +1550,7 @@ def build_625():
         _sign('East Scroll — Missing Mural Letter', (24, 18),
               "SEALED ARCHIVE TABLET (CURATOR NASRIN'S CLUE): A complete rubbing of the Mural Gallery's third inscription! The chiseled-out letter at the end of the Elector's sentence is Unown 'S' — turning 'SEALED' into 'STOLEN.'"),
         _sign('Archive Index Plinth', (19, 24),
-              "THE SCRIPT VAULT — 'All things written on bone endure longer than crowns. Do not disturb the Hallowed Stone on the east dais unless you carry an Odd Keystone.'"),
+              "THE SCRIPT VAULT — 'All things written on bone endure longer than crowns. Do not disturb the Hallowed Stone in the east well unless you carry an Odd Keystone.'"),
     ]
 
     # Static Spiritomb Encounter on East Hallowed Stone Shrine (lm_cradle_cracked at (28, 16..17), solid pas=0xf base!)

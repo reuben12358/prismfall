@@ -67,7 +67,7 @@ events:
   name: Archive Index Plinth
   at: [19, 24]
   post: false
-  text: THE SCRIPT VAULT — 'All things written on bone endure longer than crowns. Do not disturb the Hallowed Stone on the east dais unless you carry an Odd Keystone.'
+  text: THE SCRIPT VAULT — 'All things written on bone endure longer than crowns. Do not disturb the Hallowed Stone in the east well unless you carry an Odd Keystone.'
 - type: event
   name: Hallowed Stone (Spiritomb)
   at: [28, 17]

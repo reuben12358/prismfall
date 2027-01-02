@@ -1,0 +1,5 @@
+# Who lives on map 606.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SANDYGAST, at: [14, 11], does: stands, path: [], face: left, shy: 3, why: "isn't one of the three.  It's been dug twice and it hasn't liked to say"}
+- {who: SUNKERN, at: [5, 5], does: stands, path: [], face: right, shy: 3, why: "is one of the plants.  It can't see the sun down here, and it faces the right way anyway"}
+- {who: BALTOY, at: [4, 10], does: walks, path: [[4, 10], [4, 11], [5, 11], [6, 11], [7, 11], [8, 11], [9, 11], [10, 11], [11, 11], [12, 11]], face: right, shy: 3, why: "goes round once a day.  It's the only hand the clock's got left"}
+- {who: FLETCHLING, at: [2, 8], does: flies, path: [[2, 8]], face: right, shy: 3, why: "does six o'clock.  Nobody's ever asked it to do any of the others"}

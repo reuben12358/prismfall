@@ -25,10 +25,7 @@ places:
   983: {trim: mahogany, walls: {Z: mahogany}, floors: {H: navy, Z: lattice}}                                      # the Director's office
   582: {trim: parchment, walls: {Y: parchment}, floors: {Z: lattice}}
   # Ossaria
-  206: {trim: harvest, walls: {H: harvest, B: harvest}, floors: {H: clay, G: sunset}}                             # the Elector's Palace
-  207: {trim: harvest, walls: {H: harvest}, floors: {H: clay, G: sunset}}
   211-213: {trim: tan, walls: {E: tan}, floors: {G: sunset, E: cream}}
-  606: {trim: tan, walls: {E: tan}, floors: {G: yellow}}
   # Mirefen
   220: {floors: {N: mauve}}
   230-233: {trim: moss, walls: {F: moss, T: moss, Q: moss}, floors: {T: flag, Q: grey, N: plank}}
@@ -42,24 +39,15 @@ places:
   # Isenmar
   310-313: {trim: frost, walls: {T: frost, B: frost}, floors: {T: seatile, N: plank}}                             # Rimeholt Gym
   315: {trim: frost, walls: {T: frost}, floors: {T: seatile, N: plank}}
-  923: {trim: saddle, walls: {T: saddle, B: saddle}, floors: {T: grey, H: parquet, N: plank}}
   # Skyreach
   325: {trim: parlour, walls: {Y: parlour}, floors: {N: oak, Y: diamond}}                                         # the Gale Post
   330-333: {trim: stripe, walls: {Q: stripe}, floors: {N: oak, T: diamond, Q: grey}}
   744-745: {trim: slate, walls: {Q: slate}, floors: {Q: tread, T: grey}}
   # Lucent
-  344: {trim: regency, walls: {Y: regency, G: regency, H: mahogany, B: regency}, floors: {H: parquet}}            # the Athenaeum
-  345: {trim: regency, walls: {Y: regency, H: mahogany, B: regency}, floors: {H: plank, Q: grey}}
-  348: {trim: glass, walls: {Y: glass}, floors: {Y: diamond, Z: lattice}}                                         # the Palace of Glass
-  349: {trim: glass, walls: {Y: glass}, floors: {Y: diamond}}
-  355: {trim: water, walls: {L: water, S: water}, floors: {T: seatile, Z: lattice}}
   350-354: {trim: velvet, walls: {Z: tent, Y: velvet}, floors: {Z: amethyst}}                                     # Lucent Gym
-  953: {trim: glass, walls: {Y: glass}, floors: {T: grey, Z: lattice, Y: diamond}}
-  954: {trim: slate, walls: {Z: slate}, floors: {T: grey, Z: lattice}}
   # Cragholm
   370-374: {trim: tan, walls: {E: tan}, floors: {Z: umber, Q: taupe}}
   # Gravenmoor
-  383: {trim: night, walls: {H: night, B: night, N: slate, P: parchment, F: slate}, floors: {H: plank, N: dark, T: crypt, P: mauve}}   # Vane Hall
   384: {trim: taupewall, walls: {F: taupewall, H: taupewall}, floors: {H: mauve, N: plank}}                       # the Hospice
   390-394: {trim: night, walls: {N: night, G: night}, floors: {T: crypt, F: flag, H: dark, N: plank, Z: crypt}}   # the Hollow Cathedral
   # Cogsworth

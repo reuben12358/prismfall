@@ -664,7 +664,7 @@ module PrismfallMaps
     951 => [-14, -18, 8, 30],   # Lumen Spire - Service Lifts
     952 => [-12, -16, 16, 28],   # Lumen Spire - Plate Vault
     953 => [-4, -2, 10, 14],   # Lucent Athenaeum - The Glass Court
-    954 => [-96, -84, -40, 70],   # Lucent Athenaeum - Court Undercroft
+    954 => [-60, -50, -16, 50],   # Lucent Athenaeum - Court Undercroft
     955 => [44, 40, 30, 0],   # The Mindscape - Lower Crownhaven
     956 => [40, 36, 24, 0],   # The Mindscape - The Chapel
     959 => [-2, 0, 6, 2],   # Skyport Customs

@@ -563,7 +563,7 @@ def throne():
         ev(SMALL, (11, 15), BLANK, page([], 'Followers/ZYGARDE_1', 'right', opacity=0, through=True, **at1), page([], **at2)),
         ev(MI, (10, 21), BLANK, page([], 'MILA', 'up', opacity=0, through=True, **at1), page([], **at2)),
         extra(PL[3:], (16, 12), 'pf_mirror_plate', 'up', at1['cond'], at2['cond'], step=True),
-    ] + [extra(n[3:], at, 'pf_cave_%s_L' % look, 'down', at1['cond'], at2['cond']) for n, at, look in zip(GLASS, ((11, 10), (12, 10), (13, 10)), ('rock', 'boulder', 'rock'))], tag=TAG)
+    ] + [extra(n[3:], at, look, 'down', at1['cond'], at2['cond']) for n, at, look in zip(GLASS, ((11, 10), (12, 10), (13, 10)), ('pf_glass_shard', 'pf_mirror_cracked', 'pf_glass_shard'))], tag=TAG)
 
 
 # ==== Frostwick, if you stayed for Solis (569): Gran is at Cragholm, and somebody has to mind the pups =========================

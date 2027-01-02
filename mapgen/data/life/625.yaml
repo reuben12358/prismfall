@@ -1,0 +1,7 @@
+# Who lives on map 625.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: UNOWN, at: [14, 6], does: flies, path: [[14, 6], [18, 6]], face: down, shy: 3, why: "is an S.  It's the one that's missing from the gallery, and it's been here the whole time"}
+- {who: UNOWN, at: [19, 8], does: flies, path: [[19, 8], [19, 5]], face: down, shy: 3, why: "goes up to the wall, and has another look at where it used to be"}
+- {who: UNOWN, at: [13, 9], does: flies, path: [[13, 9]], face: down, shy: 3, why: "can't spell"}
+- {who: GOLETT, at: [14, 21], does: stands, path: [], face: right, shy: 3, why: "takes round the returns.  It's got one left to put back, and it's that one"}
+- {who: CUBONE, at: [13, 25], does: stands, path: [], face: left, shy: 3, why: "has had one out for years.  It isn't going to give it back, and nobody's going to ask it to"}
+- {who: SANDILE, at: [24, 22], does: stands, path: [], face: right, shy: 3, why: "came in with the sand, and is keeping its voice down"}

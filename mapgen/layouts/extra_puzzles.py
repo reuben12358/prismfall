@@ -247,7 +247,7 @@ def build_941():
          'to': {'map': 207, 'x': 12, 'y': 9, 'dir': 'down'}, 'se': 'Door exit'},
         _sign('Archive Ledger Plaque', (14, 15),
               [
-                  "THE SHELF LEDGER (X3): Pull a lever down (+1) or push it up (-1) to move its shelves.",
+                  "THE SHELF LEDGER (X3): Turn a wheel on (+1) or back (-1) to move its shelves.",
                   "A shelf at height 3 opens its aisle. Open all five aisles to unlock the Ledger Vault!",
               ]),
         _ev('Archive Librarian (Reset)', (18, 15), 'NPC 18', 'left',
@@ -255,7 +255,7 @@ def build_941():
             's = st[:x3] = { :h => [2, 1, 2, 1, 1], :d => [false, false, false, false, false] }\n'
             + sync_rb +
             'pbSEPlay("PC close", 80, 100) rescue nil\n'
-            'pbMessage(_INTL("Librarian: Every lever is back up, and shelves reset to [2, 1, 2, 1, 1]."))'),
+            'pbMessage(_INTL("Librarian: Every wheel is back where it was, and shelves reset to [2, 1, 2, 1, 1]."))'),
     ]
 
     # Shelf Gate blockers at both ends of each aisle (south y=11, north y=6) — Page 1 self A = through when shelf height == 3!
@@ -267,7 +267,7 @@ def build_941():
                     'name': f'Shelf Gate {i}_{suf}{dx}',
                     'at': [ax + dx, gy],
                     'pages': [
-                        {'graphic': {'sprite': 'Object boulder', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+                        {'graphic': {'sprite': 'pf_shelf_truck', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                          'commands': [{'script': init_rb + f'pbMessage(_INTL("Shelf {i} blocks Aisle {i} (height {{1}}/3, needs 3).", s[:h][{i - 1}]))'}]},
                         {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
                     ],
@@ -290,17 +290,17 @@ def build_941():
             f'ts = {t_str}\n'
             'if ts.any? { |k| s[:h][k] + delta < 0 || s[:h][k] + delta > 3 }\n'
             '  pbSEPlay("Player bump", 80, 80) rescue nil\n'
-            f'  pbMessage(_INTL("Lever {key} jams: a shelf is at its limit! Heights: {{1}}", s[:h].inspect))\n'
+            f'  pbMessage(_INTL("Wheel {key} jams: a shelf is at its limit! Heights: {{1}}", s[:h].inspect))\n'
             'else\n'
             '  ts.each { |k| s[:h][k] += delta }\n'
             f'  s[:d][{idx}] = !down\n'
             '  pbSEPlay("Anim/Switch", 85, down ? 90 : 115) rescue nil\n'
             + sync_rb +
-            f'  pbMessage(_INTL("Lever {key} {{1}}! Shelves: {{2}}", down ? "pushed UP (-1)" : "pulled DOWN (+1)", s[:h].inspect))\n'
+            f'  pbMessage(_INTL("Wheel {key} {{1}}! Shelves: {{2}}", down ? "turned BACK (-1)" : "turned ON (+1)", s[:h].inspect))\n'
             '  pbMessage(_INTL("All five aisles stand open! The Ledger Vault in the north gallery is unlocked!")) if s[:h].all? { |x| x >= 3 }\n'
             'end'
         )
-        events.append(_ev(f'Lever {key}', pos, 'Object ball', 'down', lev_rb))
+        events.append(_ev(f'Lever {key}', pos, 'pf_shelf_wheel', 'down', lev_rb))
 
     # North Ledger Vault Chest (Ability Capsule)
     vault_rb = (

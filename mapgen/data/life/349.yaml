@@ -1,0 +1,6 @@
+# Who lives on map 349.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: XATU, at: [3, 18], does: stands, path: [], face: right, shy: 3, why: "sees today with one eye and tomorrow with the other, and votes with whichever's nearer"}
+- {who: LUNATONE, at: [23, 13], does: flies, path: [[23, 13]], face: left, shy: 3, why: "is one of the moons.  They're waiting for the other one"}
+- {who: SLOWKING, at: [22, 18], does: stands, path: [], face: left, shy: 3, why: "seconded something in the spring, and is about to"}
+- {who: CHINGLING, at: [21, 20], does: flies, path: [[21, 20]], face: left, shy: 3, why: "says everything after Halda, twice"}
+- {who: MEOWSTIC, at: [20, 22], does: stands, path: [], face: left, shy: 3, why: "keeps its ears shut, like the Provost, and keeps her chair"}

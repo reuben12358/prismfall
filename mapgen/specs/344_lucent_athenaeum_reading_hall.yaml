@@ -19,7 +19,7 @@ metadata:
   - 16
   SnapEdges: true
 biome: interior
-tileset: 59
+tileset: 60
 events:
 - type: exit
   name: Exit to Athenaeum Quarter 19

@@ -23,7 +23,7 @@ metadata:
   - 16
   BattleBack: cave1
 biome: dungeon
-tileset: 57
+tileset: 58
 raw: data/raw/355.npy
 events:
 - type: event

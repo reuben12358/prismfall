@@ -68,7 +68,7 @@ CLERK = 'Clerk of the Court'
 COURT_MAP, UNDER_MAP = 953, 954     # the Glass Court and its undercroft (layouts/story_places.py); 349 / 355 keep their own
 COURT_TONE = 'pfm_tone(-4, -2, 10, 14, %d)'          # under the dome of clear glass
 EVENING = 'pfm_tone(-24, -36, -30, 30, %d)'          # the evening session
-DARKWATER = 'pfm_tone(-96, -84, -40, 70, %d)'        # the undercroft, the black pool rising
+DARKWATER = 'pfm_tone(-60, -50, -16, 50, %d)'        # the undercroft, the black pool rising
 
 
 def V(n, **kw): return dict({'var': [STEP, n]}, **kw)

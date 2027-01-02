@@ -1,0 +1,6 @@
+# Who lives on map 206.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: PERSIAN, at: [14, 5], does: flies, path: [[14, 5]], face: down, shy: 3, why: "keeps the throne warm between audiences.  It's never been asked to get down"}
+- {who: INDEEDEE, at: [9, 5], does: walks, path: [[8, 5], [9, 5], [10, 5], [11, 5], [12, 5], [12, 6]], face: left, shy: 3, why: "takes round the three dinners, and has to remember which one's been told what"}
+- {who: GIMMIGHOUL, at: [16, 6], does: stands, path: [], face: down, shy: 3, why: "is the treasury.  You can hear there isn't much in it"}
+- {who: MURKROW, at: [10, 11], does: flies, path: [[10, 11]], face: left, shy: 3, why: "has got the pen.  There's only the one, and it goes round after the soup"}
+- {who: CACNEA, at: [18, 18], does: flies, path: [[18, 18]], face: left, shy: 3, why: "is standing in for a pillar.  Nobody's asked it to, and nobody's asked what it'd fetch"}

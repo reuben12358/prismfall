@@ -101,7 +101,7 @@ events:
   - graphic: {sprite: NPC 12, dir: down}
     trigger: action
     move: fixed
-    commands: ['Grand Chamberlain: You stand in the Hall of Audience of Ossaria. Every pillar along the nave incorporates fossil bone quarried from the Rib Road.',
+    commands: ['Grand Chamberlain: You stand in the Hall of Audience of Ossaria. Every pillar we have left has fossil bone in it, cut from the Rib Road.',
       'Grand Chamberlain: His Excellency Prince-Elector Kassan is presently in Lumen conferring with the Accord. When the Festival delegation is named, it departs
         from this very court.']
 - type: event

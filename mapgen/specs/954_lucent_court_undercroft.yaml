@@ -5,14 +5,14 @@ parent: 953
 bgm: Mood - Tension
 field: MINDSCAPE
 map_audio: {bgm: Mood - Tension, bgs: Glassfall Bleed, bgs_volume: 50, rain: false}
-tone: [-96, -84, -40, 70]
+tone: [-60, -50, -16, 50]
 metadata:
   Name: Lucent
   MapPosition: [0, 28, 16]
   BattleBack: cave1
 biome: interior
 raw: data/raw/954.npy
-tileset: 59
+tileset: 58
 events:
 - type: warp
   name: South stair 15
@@ -56,7 +56,7 @@ events:
           wait: true
       - {script: '$game_player.center($game_player.x, $game_player.y)'}
       - {script: pbBGMFade(1.0)}
-      - {script: 'pfm_tone(-96, -84, -40, 70, 40)'}
+      - {script: 'pfm_tone(-60, -50, -16, 50, 40)'}
       - {script: 'pbSEPlay("Anim/Water3", 80, 50)'}
       - {script: 'pfm_glow(-30, -20, 10, 10, 6)'}
       - {wait: 20}

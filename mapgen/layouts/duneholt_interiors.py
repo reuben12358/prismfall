@@ -1000,7 +1000,7 @@ def build_206():
               "The sandstone-and-ivory throne of Prince-Elector Idris Kassan of Ossaria. Carved into its plinth: 'ELECTED FOR LIFE — BY SEAL OF THE EIGHTEEN.'"),
         # Canonical Court NPCs
         _make_npc('Grand Chamberlain', (17, 7), 'NPC 12', 'down', [
-            "Grand Chamberlain: You stand in the Hall of Audience of Ossaria. Every pillar along the nave incorporates fossil bone quarried from the Rib Road.",
+            "Grand Chamberlain: You stand in the Hall of Audience of Ossaria. Every pillar we have left has fossil bone in it, cut from the Rib Road.",
             "Grand Chamberlain: His Excellency Prince-Elector Kassan is presently in Lumen conferring with the Accord. When the Festival delegation is named, it departs from this very court.",
         ]),
         _make_npc('Palace Guard', (11, 14), 'trainer_WARDGUARD', 'right', [

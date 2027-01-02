@@ -772,12 +772,12 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"A brass-bound archive door marked 'THE SHELF LEDGER — ABILITY CAPSULE'. Enter the archive?\"))\n  pbSEPlay(\"Door enter\"\
+    - {script: "if pbConfirmMessage(_INTL(\"A brass-bound hatch in the floor, marked 'THE SHELF LEDGER: ABILITY CAPSULE'. Climb down?\"))\n  pbSEPlay(\"Door enter\"\
         , 80, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 941\n    $game_temp.player_new_x = 11\n    $game_temp.player_new_y = 16\n    $game_temp.player_new_direction\
         \ = 8\n    $scene.transfer_player\n  end\nend"}
     trigger: action
     move: fixed
-    graphic: {sprite: Object rock, dir: down}
+    graphic: {sprite: pf_floor_hatch, dir: down}
     cond: {switch: 195}
   story: reboot_extra_puzzles
 - type: event

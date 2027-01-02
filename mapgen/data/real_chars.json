@@ -586,5 +586,108 @@
     ]
    ]
   ]
+ },
+ "pf_shelf_truck": {
+  "what": "a bookshelf, full, that runs on rails",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "in",
+     98,
+     14560,
+     28,
+     62,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_shelf_wheel": {
+  "what": "a red wheel on a post, that moves the shelves",
+  "frame": [
+   32,
+   64
+  ],
+  "rows": [
+   [
+    [
+     "in",
+     38,
+     12050,
+     22,
+     42,
+     0
+    ],
+    [
+     "as",
+     2,
+     208,
+     18,
+     16,
+     36
+    ]
+   ]
+  ]
+ },
+ "pf_mirror_cracked": {
+  "what": "a great round mirror, cracked across, and its stand",
+  "frame": [
+   96,
+   96
+  ],
+  "rows": [
+   [
+    [
+     "us",
+     96,
+     10400,
+     96,
+     96,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_glass_shard": {
+  "what": "a spray of broken glass",
+  "frame": [
+   32,
+   32
+  ],
+  "rows": [
+   [
+    [
+     "jc",
+     64,
+     160,
+     32,
+     32,
+     0
+    ]
+   ]
+  ]
+ },
+ "pf_floor_hatch": {
+  "what": "an iron hatch in a floor",
+  "frame": [
+   32,
+   32
+  ],
+  "rows": [
+   [
+    [
+     "tg",
+     224,
+     336,
+     16,
+     16,
+     0
+    ]
+   ]
+  ]
  }
 }
