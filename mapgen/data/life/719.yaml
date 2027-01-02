@@ -1,0 +1,5 @@
+# Who lives on map 719.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SNUBBULL, at: [14, 9], does: sleeps, path: [], face: down, shy: 3, why: "in front of the fire.  He said he would not be long"}
+- {who: LITWICK, at: [17, 12], does: stands, path: [], face: left, shy: 3, why: "is the candle he reads by, and has kept itself in"}
+- {who: BRONZOR, at: [21, 10], does: stands, path: [], face: left, shy: 3, why: "hangs where a mirror would go, and does for one"}
+- {who: MISDREAVUS, at: [10, 15], does: flies, path: [[12, 16], [9, 16]], face: right, shy: 3, why: "is the draught that comes under the door"}

@@ -1,0 +1,21 @@
+# Who lives on map 901.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DHELMISE, at: [8, 24], does: stands, path: [], face: up, shy: 3, why: "has had an anchor to look after since AF 290, and it is not its own"}
+- {who: LUMINEON, at: [12, 20], does: flies, path: [[14, 26], [10, 25]], face: down, shy: 3, why: "up and down the light"}
+- {who: FINNEON, at: [13, 21], does: flies, path: [[15, 27], [11, 26]], face: down, shy: 3, why: "behind it"}
+- {who: FINNEON, at: [14, 22], does: flies, path: [[16, 28], [12, 27]], face: down, shy: 3, why: "behind that"}
+- {who: GOREBYSS, at: [22, 30], does: flies, path: [[31, 35], [23, 38]], face: down, shy: 3, why: "comes into the light to be looked at"}
+- {who: HUNTAIL, at: [19, 28], does: stands, path: [], face: right, shy: 3, why: "stays where it is dark, and looks"}
+- {who: CLAMPERL, at: [21, 27], does: stands, path: [], face: down, shy: 3, why: "at the edge of the light, and has not decided"}
+- {who: CLAMPERL, at: [23, 27], does: stands, path: [], face: down, shy: 3, why: "has not decided either"}
+- {who: CLAMPERL, at: [26, 27], does: stands, path: [], face: down, shy: 3, why: "is leaning one way"}
+- {who: LANTURN, at: [17, 26], does: grazes, path: [], face: down, shy: 3, why: "the only lamp on the way through"}
+- {who: OCTILLERY, at: [43, 25], does: stands, path: [], face: left, shy: 3, why: "moved into the cask the week it came down"}
+- {who: BRUXISH, at: [41, 27], does: stands, path: [], face: up, shy: 3, why: "sets the table every day, with what there is"}
+- {who: CURSOLA, at: [39, 31], does: stands, path: [], face: right, shy: 3, why: "stands by the dead oak: it thinks it has found another one"}
+- {who: MAREANIE, at: [44, 19], does: stands, path: [], face: right, shy: 3, why: "has decided the chain is coral"}
+- {who: SHELLDER, at: [29, 40], does: stands, path: [], face: right, shy: 3, why: "holds on to the chain as if it were going somewhere"}
+- {who: RELICANTH, at: [31, 8], does: sleeps, path: [], face: down, shy: 3, why: "was here when the place was cut"}
+- {who: FRILLISH, at: [20, 17], does: flies, path: [[30, 17]], face: down, shy: 3, why: "to and fro before the steps, as somebody must have asked it to"}
+- {who: FRILLISH, at: [30, 19], does: flies, path: [[21, 19]], face: down, shy: 3, why: "the other way"}
+- {who: QWILFISH, at: [13, 18], does: bolts, path: [], face: down, shy: 3, why: "lives under the boat, blows itself up and goes"}
+- {who: VELUZA, at: [36, 23], does: walks, path: [[35, 21]], face: down, shy: 3, why: "waits under the big ship for whatever comes over the side"}

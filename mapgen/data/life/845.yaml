@@ -1,0 +1,6 @@
+# Who lives on map 845.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: MIGHTYENA, at: [14, 29], does: stands, path: [], face: left, shy: 3, why: "the Old Sump-Hand's. Came down after him and has sat at the foot of the stair since, facing the way he went"}
+- {who: MIGHTYENA, at: [21, 30], does: sleeps, path: [], face: left, shy: 3, why: "the second of them. It sleeps when the other one is watching"}
+- {who: POOCHYENA, at: [13, 30], does: walks, path: [[12, 30]], face: left, shy: 3, why: "the pup. A step toward him, as far as it dares, and back"}
+- {who: CACTURNE, at: [29, 19], does: stands, path: [], face: left, shy: 3, why: "stands in the row as still as they do, facing the way they face. It does this in the desert, behind whatever is getting tired"}
+- {who: MANDIBUZZ, at: [6, 25], does: stands, path: [], face: down, shy: 3, why: "waits near the oldest of them. It can tell who is nearest the end"}

@@ -17,10 +17,10 @@ def anchor(mid):
     os.makedirs(C, exist_ok=True); pickle.dump(d, open(f, 'wb')); return d
 
 
-def check(h, mid, moved=None, waive=()):
+def check(h, mid, moved=None, waive=(), a=None):
     """moved: {(x, y): (x, y)} for the things that go somewhere else on the new map"""
     import passguard, contextlib, io
-    a = anchor(mid); mv = moved or {}
+    a = a or anchor(mid); mv = moved or {}
     with contextlib.redirect_stdout(io.StringIO()): passguard.guard(h.out, h.tid, [(e[0], e[1]) for e in a['events']], 'map %d' % mid)          # the build shuts what is solid under a decoration: judge the map as it will be
     L = h.out; ts = RD.tilesets()[h.tid]; H, W = L.shape[1:]; msg = []
     def op(x, y):
@@ -72,5 +72,8 @@ def people(h, mid, moved=None):
 
 if __name__ == '__main__':
     m = importlib.import_module(sys.argv[1]); mid = int(sys.argv[2]); h = m.h; h.paint(); mv = getattr(m, 'MOVED', None)
-    for l in check(h, mid, mv, getattr(m, 'WAIVE', ()))[0]: print(l)
+    from natural import put as PUT; doors, signs = getattr(m, 'DOORS', None), getattr(m, 'SIGNS', None); a = PUT.furnish(mid, doors, signs)[1] if doors is not None or signs else None
+    PUT.shut_doorways(h, h.out, (a or anchor(mid))['events'])
+    for l in check(h, mid, mv, getattr(m, 'WAIVE', ()), a)[0]: print(l)
+    print('PAINTED BY CODE:', ' '.join(PUT.painted(h)) or 'no building')
     if len(sys.argv) > 3: h.people = []; people(h, mid, mv); print(h.picture(sys.argv[3], float(sys.argv[4]) if len(sys.argv) > 4 else 0.7))

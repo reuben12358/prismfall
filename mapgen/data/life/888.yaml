@@ -1,0 +1,13 @@
+# Who lives on map 888.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: DRIFLOON, at: [21, 32], does: stands, path: [], face: down, shy: 3, turns: false, why: "somebody tied it to the table for a minute and went to look at the lights"}
+- {who: RALTS, at: [19, 23], does: stands, path: [], face: up, shy: 3, turns: false, why: "won't go any nearer to the little space than this"}
+- {who: CHIMECHO, at: [27, 24], does: stands, path: [], face: left, shy: 3, turns: false, why: "holding the last note of the trumpet"}
+- {who: FROSLASS, at: [22, 26], does: stands, path: [], face: up, shy: 3, turns: false, why: "stands behind the two who are looking up, and looks where they're looking"}
+- {who: ROTOM, at: [26, 29], does: stands, path: [], face: left, shy: 3, why: "lives in the lamp.  It's the only one that ever comes on"}
+- {who: PIDOVE, at: [28, 29], does: bolts, path: [], face: left, shy: 3, why: "there were crumbs here once"}
+- {who: PIDOVE, at: [30, 29], does: bolts, path: [], face: down, shy: 3, why: "there were crumbs here once"}
+- {who: FEEBAS, at: [13, 32], does: swims, path: [[10, 33], [12, 33]], face: left, shy: 3, why: "keeps to the half that's still water-coloured"}
+- {who: BUDEW, at: [33, 16], does: grazes, path: [], face: down, shy: 3, why: "comes up where the glass isn't"}
+- {who: CARBINK, at: [4, 15], does: stands, path: [], face: right, shy: 3, why: "takes the wave for a relation, and waits for it to say something"}
+- {who: KLEFKI, at: [8, 11], does: stands, path: [], face: down, shy: 3, why: "has the key to every crate here.  The scout hasn't counted"}
+- {who: MURKROW, at: [21, 10], does: flies, path: [[27, 16], [18, 22], [9, 16]], face: right, shy: 3, why: "keeps coming down for the shiny thing, and it's always all of it"}

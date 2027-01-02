@@ -1,0 +1,5 @@
+# Who lives on map 727.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: EXCADRILL, at: [21, 12], does: stands, path: [], face: left, shy: 3, why: "came down the cutting after the machine died.  It has been looking at a hole it did not make ever since"}
+- {who: ARON, at: [21, 9], does: stands, path: [], face: right, shy: 3, why: "is eating the railway, from this end"}
+- {who: ARON, at: [18, 7], does: stands, path: [], face: right, shy: 3, why: "has a length of rail to itself"}
+- {who: GLIGAR, at: [8, 14], does: stands, path: [], face: right, shy: 3, why: "drinks here, because nothing in it moves"}

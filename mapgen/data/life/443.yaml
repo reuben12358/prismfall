@@ -1,0 +1,15 @@
+# Who lives on map 443.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: HOOTHOOT, at: [22, 31], does: stands, path: [], face: left, shy: 3, why: "is the clock. It tips its head over at the same minute every day, and that's dusk"}
+- {who: SUDOWOODO, at: [15, 30], does: stands, path: [], face: down, shy: 3, why: "is the end of the root. It joined on a while ago, and everybody's hand goes over it on the way in"}
+- {who: VOLBEAT, at: [18, 27], does: flies, path: [[18, 28], [18, 26]], face: up, shy: 3, why: "a light on the trail. It goes out when somebody comes down that it doesn't know"}
+- {who: VOLBEAT, at: [21, 16], does: flies, path: [[21, 15], [20, 16]], face: up, shy: 3, why: "the next light up. It watches the first one"}
+- {who: ILLUMISE, at: [23, 12], does: flies, path: [[22, 12], [24, 11]], face: down, shy: 3, why: "tells the two on the trail who's allowed a light"}
+- {who: CLEFABLE, at: [16, 16], does: stands, path: [], face: down, shy: 3, why: "can hear a pin drop on the stair in the town. When it lifts its head, they stop singing"}
+- {who: WHISMUR, at: [14, 11], does: stands, path: [], face: right, shy: 3, why: "on the end of the back row. Everybody here learned it in a whisper; it's the only one that found that easy"}
+- {who: CHATOT, at: [23, 8], does: stands, path: [], face: left, shy: 3, why: "has all six verses by heart and will say them to anybody. It has never been allowed further than the door"}
+- {who: SHIINOTIC, at: [16, 8], does: stands, path: [], face: up, shy: 3, why: "the one light that's always in. Look at it and you're asleep, so it's been asked to face the root"}
+- {who: AZUMARILL, at: [31, 23], does: swims, path: [[33, 23], [32, 22]], face: right, shy: 3, why: "keeps the font. It lays its ears on the water to hear the bass come through"}
+- {who: CLEFFA, at: [33, 26], does: sleeps, path: [], face: left, shy: 3, why: "asleep in the flowers. It couldn't tell you why here"}
+- {who: CLEFFA, at: [33, 27], does: sleeps, path: [], face: right, shy: 3, why: "and so's this one"}
+- {who: FLOETTE, at: [33, 25], does: stands, path: [], face: down, shy: 3, why: "has brought its own flower down to be with the others"}
+- {who: FOONGUS, at: [14, 21], does: stands, path: [], face: down, shy: 3, why: "next to the real one, doing its impression"}

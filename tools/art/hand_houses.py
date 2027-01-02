@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""The houses of the cities, painted again as buildings (Claude 2026-12-28).  Every th_*, sp_* and wh_* used to be a flat wall with a flat roof of the same width on top of it, put together by a
+"""Retired 2027-01-02.  Reuben: "no pixel art to be made by code... no using code to do pixel art, period."  Nothing here may be run again: real drawings come in through tools/art/real_kit.py, new ones from Gemini.
+
+The houses of the cities, painted again as buildings (Claude 2026-12-28).  Every th_*, sp_* and wh_* used to be a flat wall with a flat roof of the same width on top of it, put together by a
 script out of textures.  Now each one is painted by hand in tools/art/houses/ (brush.py has the brushes; row.py, street.py, lane.py, hill.py, shops.py and works.py the houses, more.py fourteen new ones), under its old name, on its old tiles,
 with its door where it was.  Since then the same for the slabs of Lumen (lumen.py), the Lowlight under it (lowlight.py, and the same houses with the lights out, lb_*_d), the towers, gates and walls of five
 kingdoms (castle.py), the great hall and the office (halls.py).
@@ -11,6 +13,9 @@ kingdoms (castle.py), the great hall and the office (halls.py).
 Safe to run again: a tile of a house always gets the same number (mapgen/data/house_tiles.json), whatever is painted on it.  Run it after merging a map somebody drew with the old houses; it finds
 them by their old numbers and changes them.  Who stands where a front stood twice, whose stone a gate is, and where the lights are out is in mapgen/house_swap.py.  Writes both copies of the PF Rejuv sheet, the walk flags of every PF Rejuv tileset, the stamps (stamps_rjc.json), data/house_shade.json and data/raw;
 then the maps it names have to be built."""
+import sys
+if __name__ == '__main__': sys.exit('retired: no pixel art by code (see the top of this file)')
+
 import collections, glob, json, os, sys
 import numpy as np
 from PIL import Image

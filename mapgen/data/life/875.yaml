@@ -1,0 +1,7 @@
+# Who lives on map 875.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: SHIINOTIC, at: [19, 12], does: stands, path: [], face: down, shy: 3, why: "is the light they go round"}
+- {who: GARDEVOIR, at: [19, 8], does: walks, path: [[21, 8], [23, 9], [24, 11], [24, 13], [23, 15]], face: right, shy: 3, why: "is dancing, this way round"}
+- {who: GALLADE, at: [16, 16], does: walks, path: [[15, 15], [14, 13], [14, 11], [15, 9]], face: left, shy: 3, why: "is dancing, the same way round, half a ring behind"}
+- {who: KLEFKI, at: [28, 11], does: flies, path: [[28, 12], [29, 12]], face: left, shy: 3, why: "is the music"}
+- {who: MORELULL, at: [22, 17], does: stands, path: [], face: left, shy: 3, why: "has the door"}
+- {who: MIMIKYU, at: [12, 14], does: stands, path: [], face: right, shy: 3, why: "has not been asked"}

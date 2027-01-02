@@ -1,0 +1,10 @@
+# Who lives on map 488.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: WATCHOG, at: [6, 10], does: stands, path: [], face: left, shy: 3, why: "counts everybody in from the Throne Room, and out again"}
+- {who: KLEFKI, at: [22, 10], does: flies, path: [[20, 11], [22, 12]], face: right, shy: 3, why: "has the key to a case with nothing in it, and checks"}
+- {who: ORANGURU, at: [29, 11], does: stands, path: [], face: left, shy: 3, why: "has brought the infants to see the Plates.  There are no Plates.  It is explaining"}
+- {who: HAPPINY, at: [27, 11], does: stands, path: [], face: right, shy: 3, why: "is listening"}
+- {who: AZURILL, at: [26, 12], does: stands, path: [], face: right, shy: 3, why: "is listening"}
+- {who: BUDEW, at: [27, 10], does: stands, path: [], face: right, shy: 3, why: "is looking at the grass in bay nine, right down the room"}
+- {who: VANILLITE, at: [6, 19], does: stands, path: [], face: up, shy: 3, why: "is why the ice has not melted in three hundred years.  It is not the same Vanillite"}
+- {who: WOOPER, at: [29, 7], does: stands, path: [], face: down, shy: 3, why: "came in with the marsh, by mistake, and has been fed ever since"}
+- {who: MEOWTH, at: [22, 7], does: sleeps, path: [], face: down, shy: 3, why: "sleeps in the sand, which is warm, and is why there are paw marks in an exhibit"}

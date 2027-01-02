@@ -1,0 +1,4 @@
+# Who lives on map 778.  Written by mapgen/natural/put.py from the map's own drawing: change it there.
+- {who: TREVENANT, at: [20, 17], does: stands, path: [], face: left, shy: 3, turns: false, why: "came down to stand by the only other tree for miles"}
+- {who: MISDREAVUS, at: [17, 11], does: stands, path: [], face: up, shy: 3, turns: false, why: "looking up at the pool from underneath.  From on top it only ever shows it its back"}
+- {who: SKUNTANK, at: [15, 11], does: grazes, path: [], face: down, shy: 3, why: "in the grass; there isn't any other"}
