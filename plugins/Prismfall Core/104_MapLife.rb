@@ -14,6 +14,8 @@
 #     Life:PELIPPER 1 stands face=2                  on the spot; looks round at you now and then
 #     Life:WOOLOO 3 sleeps face=2
 #     Life:KRABBY 2 bolts shy=3 face=2               sees you at three squares, and it's off
+#     Life:DELIBIRD 1 held face=8                    stopped in the middle of a step, half there (Stillwater): nothing moves it,
+#                                                    it answers nothing, and you walk through it
 # This file does the rest. Speak to one and it turns, its cry plays and a balloon comes up: no text, ever.
 #
 # They are never in anybody's way:
@@ -317,6 +319,11 @@ module Prismfall
         @pf_life = l
         return l if !l
         @through = true
+        if l[:does] == :held                                          # as its page has it, and it stays so: nothing here is for it
+          l[:still] = true
+          l[:calm] = 0
+          return l
+        end
         @pattern = rand(4)
         l[:beat] = rand
         l[:seed] = (l[:kin]) ? ((map.events.object_id / 8) + (l[:kin] * 131)) % 9973 : rand(9973)       # a family's is the same
@@ -403,6 +410,7 @@ module Prismfall
         l = pf_life
         return super if !l
         return if @erased || $game_temp.in_menu
+        return pf_life_hold(l) if l[:does] == :held
         return pf_life_fly(l) if l[:pts]
         return pf_life_lift(l) if l[:lift]
         seen = pf_life_in_view?
@@ -424,6 +432,12 @@ module Prismfall
         l = pf_life
         return super if !l
         pf_life_think(l, @delta_t)
+      end
+
+      # A held one: it's there to be seen, and that's all
+      def pf_life_hold(l)
+        @pf_near = pf_life_in_view?
+        l[:ghost] -= pf_life_dt(l) if l[:ghost] && l[:ghost] > 0
       end
 
       def pf_life_in_view?
@@ -618,6 +632,7 @@ module Prismfall
       # With somebody already on its square (`under`) any way out will do: on ahead, or back.
       def pf_life_aside(dir, under = false)
         l = pf_life
+        return l[:ghost] = 0.8 if l[:does] == :held                   # it can't: they go through it
         dir = 2 if !BY_DIR[dir]
         side = nil
         if !moving? && !jumping?
@@ -652,6 +667,7 @@ module Prismfall
       # False when it has nothing to say to you, so the button goes on to whatever else it would do there (surfing, say)
       def pf_life_greet
         l = pf_life
+        return false if l[:does] == :held                             # not a sound
         return true if (l[:hold] || 0) > 0.4 && (l[:met] || 0) > 0
         return false if l[:does] == :swims && (l[:met] || 0) > 0
         if l[:still]                                                  # you hear it, and it doesn't look round
@@ -767,7 +783,7 @@ module Prismfall
         c = MapLife.curve(@event.name, l[:pts])
         all = c[-1][2]
         return if all <= 0
-        l[:s] = (l[:s] + (l[:pace] * dt)) % all
+        l[:s] = (l[:s] + ([l[:pace], all / 3.5].min * dt)) % all      # (one that only hangs about doesn't whizz)
         k = l[:k] || 1
         k = 1 if k >= c.length || c[k - 1][2] > l[:s]
         k += 1 while c[k][2] < l[:s] && k < c.length - 1

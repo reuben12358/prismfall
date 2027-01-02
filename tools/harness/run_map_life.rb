@@ -6,6 +6,7 @@
 # scene, make room for its actors, live through a save, and clear off on the Ruin Route.
 #===============================================================================
 load File.join(__dir__, "boot.rb")
+load File.expand_path("../../maps_out/Plugins/Prismfall Maps/011_Caves.rb", __dir__) if !respond_to?(:pfm_tide_tick, true)      # Gullcry Caves (564) counts your steps
 $fails = []; $n = 0
 def check(name, ok, detail = "")
   $n += 1
@@ -133,11 +134,14 @@ begin
     # (every square of a way, or as many as there's been time for)
     ways = all.select { |e| e.pf_life[:way] != "" }.to_h { |e| [e, way_squares(e)] }
     lazy = ways.select { |e, w| went[e].length < [w.length, 5].min }.map { |e, w| [e.name[/:(\S+ \d+)/, 1], went[e].length, w.length] }
-    check("the ones that go anywhere do", lazy.empty? && all.all? { |e| !e.pf_life[:pts] || went[e].length > 3 }, lazy.inspect)
+    still = all.select { |e| e.pf_life[:pts] && ML.curve(e.name, e.pf_life[:pts])[-1][2] > 8 && went[e].length < 4 }
+    check("the ones that go anywhere do", lazy.empty? && still.empty?, [lazy, still.map(&:name)].inspect)
     check("and only where they were sent", ways.all? { |e, w| (went[e].keys - w).empty? }, ways.map { |e, w| [e.name[/:(\S+ \d+)/, 1], went[e].keys - w] }.reject { |r| r[1].empty? }.first(4).inspect)
     # (a step more for the ones somebody out walking has moved on)
     off = all.select { |e| e.pf_life[:does] == :grazes }.to_h { |e| [e.name[/:(\S+ \d+)/, 1], went[e].keys.map { |x, y| (x - e.original_x).abs + (y - e.original_y).abs }.max] }
     check("the ones that graze stay about home", off.values.all? { |n| n <= 4 }, off.select { |_k, n| n > 4 }.inspect)
+    frozen = all.select { |e| e.pf_life[:does] == :held }
+    check("the held ones haven't moved, turned or changed by a hair", frozen.all? { |e| went[e].length == 1 && e.direction == e.pf_life[:face] && e.opacity == 175 && e.pattern.odd? }, frozen.map { |e| [e.name, went[e].keys, e.direction, e.opacity, e.pattern] }.first(3).inspect) if frozen.any?
     strays = all.select { |e| %i[stands sleeps bolts].include?(e.pf_life[:does]) && went[e].keys.any? { |x, y| (x - e.original_x).abs + (y - e.original_y).abs > 1 } }
     check("the ones that don't, don't (but for a step out of somebody's way)", strays.empty?, strays.map { |e| [e.name, went[e].keys] }.inspect)
 
@@ -150,13 +154,13 @@ begin
           far = Math.hypot(p.real_x - q.real_x, p.real_y - q.real_y) / 128
           near[b] += 1.0 / time / b.length if p.pf_life[:pts] && far < 0.7
           home = Math.hypot(p.original_x - q.original_x, p.original_y - q.original_y)
-          apart[b] += 1.0 / time / (b.length * (b.length - 1) / 2) if !p.pf_life[:pts] && far > home + 4
+          apart[b] += 1.0 / time / (b.length * (b.length - 1) / 2) if p.pf_life[:way] != "" && p.pf_life[:way] == q.pf_life[:way] && far > home + 4
         end
       end
     end
     call = lambda { |h, n| h.select { |_b, v| v > n }.map { |b, v| [b.map { |e| e.name[/:(\S+ \d+)/, 1] }, v.round(2)] }.inspect }
     check("a family that flies doesn't fly through each other", near.values.all? { |v| v < 0.08 }, call.call(near, 0.08)) if kin.any?
-    check("a family that walks stays together", apart.values.all? { |v| v < 0.2 }, call.call(apart, 0.2)) if kin.any?
+    check("a family that walks the same way stays together", apart.values.all? { |v| v < 0.2 }, call.call(apart, 0.2)) if kin.any?
 
     # into every one of them, from every side you can get at it, on foot
     slow = []; tried = 0
@@ -164,7 +168,7 @@ begin
       (LONG ? 4 : 2).times do |k|
         go(id, 0, 0)
         e = $game_map.events[i]
-        next if !%i[stands grazes walks sleeps].include?(e.pf_life[:does])
+        next if !%i[stands grazes walks sleeps held].include?(e.pf_life[:does])
         s = sides(e)[k]
         next if !s
         x, y = e.x, e.y
@@ -194,7 +198,7 @@ begin
 
     e.pf_life[:still] = true                         # one that doesn't turn (h.life(..., turns=False))
     $cries.clear; $balloons.clear
-    e.direction = 8
+    e.direction = e.pf_life[:face] = 8
     tick(600)
     $game_player.check_event_trigger_there([0, 2])
     tick(30)
@@ -202,6 +206,31 @@ begin
     $dir = 4; tick(40); $dir = 0; tick(30)
     check("and doesn't look round when it's moved over, either", e.direction == 8 && e.y != 14, [e.direction, e.x, e.y].inspect)
 
+    # one that's held (the built ones come with their page; here the Kingler is told it is)
+    go(821, 0, 0)
+    e = them.find { |o| o.pf_life[:who] == "KINGLER" }
+    e.instance_variable_set(:@pf_life, ML.read("Life:KINGLER 1 held face=4").tap { |h| e.pf_life_begin(h) })
+    e.instance_variable_set(:@step_anime, false)
+    x, y, pat = e.x, e.y, e.pattern
+    $cries.clear; $balloons.clear
+    s = sides(e)[0]
+    put_me(s[0], s[1], s[2])
+    tick(300)
+    said = $game_player.check_event_trigger_there([0, 2])
+    tick(30)
+    check("a held one doesn't look round, breathe or answer", e.direction == 4 && e.pattern == pat && e.bob_height == 0 && !said && $cries.empty? && $balloons.empty?, [e.direction, e.pattern, said, $cries].inspect)
+    $dir = s[2]; n = 0
+    (tick; n += 1) until [$game_player.x, $game_player.y] == [x, y] || n > 90
+    $dir = 0
+    check("you walk through it after one bump, and it hasn't stirred", n <= 45 && [e.x, e.y, e.direction, e.pattern] == [x, y, 4, pat], [n, e.x, e.y].inspect)
+    put_me(0, 0)
+    npc = $game_map.events.values.find { |o| !o.pf_life && o.character_name != "" && !o.through }
+    npc.moveto(x, y - 1); npc.direction = 2; npc.move_down
+    tick(40)
+    check("nor for anybody who's walked onto it in a scene", [npc.x, npc.y] == [x, y] && [e.x, e.y] == [x, y])
+    npc.moveto(0, 1)
+
+    go(821, 31, 14, 4)
     e = one(:sleeps)
     put_me(e.x - 1, e.y, 6)
     tick(30)

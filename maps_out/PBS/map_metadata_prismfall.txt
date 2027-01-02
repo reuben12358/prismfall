@@ -235,7 +235,7 @@ Outdoor = true
 ShowArea = true
 MapPosition = 0,3,7
 BattleBack = field
-Weather = Rain,30
+Weather = Snow,30
 #-------------------------------
 [161]   # Ebbmouth Pokémon Center
 Name = Ebbmouth Pokémon Center
@@ -269,7 +269,7 @@ Outdoor = true
 ShowArea = true
 MapPosition = 0,3,7
 BattleBack = field
-Weather = Rain,30
+Weather = Snow,30
 #-------------------------------
 [170]   # Tidelock Gym - Lock Hall
 Name = Tidelock Gym
@@ -1909,7 +1909,7 @@ Outdoor = true
 ShowArea = true
 MapPosition = 0,3,9
 BattleBack = snow
-Weather = Rain,20
+Weather = Snow,20
 #-------------------------------
 [562]   # The Rimewood
 Name = The Rimewood
