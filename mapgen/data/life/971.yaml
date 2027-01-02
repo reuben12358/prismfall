@@ -6,9 +6,9 @@
 - {who: BRAVIARY, at: [6, 27], does: flies, path: [[16, 18], [27, 10]], face: down, shy: 3, why: "the falconer has it out along the windward side"}
 - {who: RUFFLET, at: [10, 34], does: stands, path: [], face: up, shy: 3, why: "watching how it is done"}
 - {who: RUFFLET, at: [11, 35], does: stands, path: [], face: up, shy: 3, why: "has been told it can go next"}
-- {who: HOPPIP, at: [18, 24], does: flies, path: [[34, 19], [58, 26]], face: down, shy: 3, why: "gets blown over the top every afternoon"}
+- {who: HOPPIP, at: [17, 26], does: flies, path: [[33, 21], [57, 28]], face: down, shy: 3, why: "gets blown over the top every afternoon"}
 - {who: SKIPLOOM, at: [21, 23], does: flies, path: [[37, 18], [61, 26]], face: down, shy: 3, why: "so does this"}
-- {who: JUMPLUFF, at: [24, 21], does: flies, path: [[40, 18], [64, 27]], face: down, shy: 3, why: "this one does it on purpose"}
+- {who: JUMPLUFF, at: [25, 20], does: flies, path: [[42, 15], [66, 24]], face: down, shy: 3, why: "this one does it on purpose"}
 - {who: MIENFOO, at: [26, 24], does: stands, path: [], face: down, shy: 3, why: "practises standing on the edge"}
 - {who: CHIMECHO, at: [41, 18], does: stands, path: [], face: down, shy: 3, why: "hangs about the arch for the wind"}
 - {who: EMOLGA, at: [42, 21], does: flies, path: [[48, 37], [46, 40]], face: down, shy: 3, why: "jumps off the crest and walks back up"}

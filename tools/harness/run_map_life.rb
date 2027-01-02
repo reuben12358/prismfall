@@ -40,6 +40,7 @@ $cries = []; $balloons = []
 ML.define_singleton_method(:cry) { |who, vol| $cries << [who, vol] }
 ML.define_singleton_method(:balloon) { |e, kind| $balloons << [e, kind] }
 def pbSEPlay(*) = nil
+def pbFadeOutIn(*) = yield                     # out of breath in the drowned city (824): the clock here doesn't go while a screen fades
 def pbWild(*) = nil
 def pbBattleOnStepTaken(*) = nil                # no wild battles while we look
 
@@ -60,6 +61,7 @@ def go(map_id, x, y, dir = 2, ruin: false)
   $game_map.setup(map_id)
   $game_player = Game_Player.new
   put_me(x, y, dir)
+  Prismfall::Breath.fill if map_id == 824                          # you come in with your lungs full, as you do in the game
   tick(2)
 end
 
